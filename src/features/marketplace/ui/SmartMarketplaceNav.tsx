@@ -200,7 +200,7 @@ export default function SmartMarketplaceNav() {
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="max-w-4xl mx-auto text-center space-y-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-montserrat font-bold tracking-[0.25em] uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-montserrat font-bold tracking-[0.25em] uppercase mb-4">
             <Sparkles className="w-3 h-3" />
             <span>RED DE PROVEEDORES & PRODUCCIÓN HOMOLOGADA</span>
           </div>
@@ -215,7 +215,7 @@ export default function SmartMarketplaceNav() {
         {/* Dual Search Input Container — S-Class Dark Glass Surface */}
         <form
           onSubmit={handleSearch}
-          className="relative bg-[#0c0c12]/95 border border-white/15 rounded-3xl p-2.5 shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col md:flex-row items-stretch gap-2 text-white focus-within:border-[#ecb613]/50 focus-within:shadow-[0_0_35px_rgba(236,182,19,0.15)] transition-all backdrop-blur-2xl"
+          className="relative bg-[#0c0c12]/95 border border-white/15 rounded-3xl p-2.5 shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col md:flex-row items-stretch gap-2 text-white focus-within:border-[#FFEEC8]/50 focus-within:shadow-[0_0_35px_rgba(236,182,19,0.15)] transition-all backdrop-blur-2xl"
         >
           {/* Input 1: Servicio / Categoría / Nombre */}
           <div ref={categoryRef} className="relative flex-1">
@@ -226,7 +226,7 @@ export default function SmartMarketplaceNav() {
               }}
               className="flex items-center gap-3 px-4 py-3.5 rounded-2xl hover:bg-white/[0.04] transition-colors cursor-pointer"
             >
-              <Search className="w-5 h-5 text-[#ecb613] shrink-0" />
+              <Search className="w-5 h-5 text-[#FFEEC8] shrink-0" />
               <input
                 type="text"
                 value={searchTerm}
@@ -246,9 +246,9 @@ export default function SmartMarketplaceNav() {
                   <div className="space-y-3">
                     <div
                       onClick={() => handleSelectCategory('Lugares para Boda', '/fincas/p/toledo')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Building2 className="w-4 h-4 text-[#ecb613]" />
+                      <Building2 className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Lugares para Boda</span>
                     </div>
                     <div className="space-y-2 pl-6">
@@ -256,7 +256,7 @@ export default function SmartMarketplaceNav() {
                         <div
                           key={sub}
                           onClick={() => handleSelectCategory(sub)}
-                          className="text-zinc-400 hover:text-[#ecb613] hover:translate-x-1 transition-all cursor-pointer font-normal"
+                          className="text-zinc-400 hover:text-[#FFEEC8] hover:translate-x-1 transition-all cursor-pointer font-normal"
                         >
                           {sub}
                         </div>
@@ -265,9 +265,9 @@ export default function SmartMarketplaceNav() {
 
                     <div
                       onClick={() => handleSelectCategory('Catering Gourmet')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-3 border-t border-white/10 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-3 border-t border-white/10 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Utensils className="w-4 h-4 text-[#ecb613]" />
+                      <Utensils className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Catering Gourmet</span>
                     </div>
                   </div>
@@ -276,9 +276,9 @@ export default function SmartMarketplaceNav() {
                   <div className="space-y-3">
                     <div
                       onClick={() => handleSelectCategory('Música para Boda', '/artistas/edwin-agudelo')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Music className="w-4 h-4 text-[#ecb613]" />
+                      <Music className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Música & Artistas</span>
                     </div>
                     <div className="space-y-2 pl-6">
@@ -292,7 +292,7 @@ export default function SmartMarketplaceNav() {
                         <div
                           key={item.title}
                           onClick={() => handleSelectCategory(item.title, item.url)}
-                          className="text-zinc-400 hover:text-[#ecb613] hover:translate-x-1 transition-all cursor-pointer font-normal"
+                          className="text-zinc-400 hover:text-[#FFEEC8] hover:translate-x-1 transition-all cursor-pointer font-normal"
                         >
                           {item.title}
                         </div>
@@ -301,33 +301,33 @@ export default function SmartMarketplaceNav() {
 
                     <div
                       onClick={() => handleSelectCategory('Coches de Boda & Chófer VIP', '/servicios/chofer-vip')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-2 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-2 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Car className="w-4 h-4 text-[#ecb613]" />
+                      <Car className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Coches de Boda VIP</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Fotógrafos de Autor')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Camera className="w-4 h-4 text-[#ecb613]" />
+                      <Camera className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Fotógrafos & Vídeo 4K</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Autobuses & Minivans')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Bus className="w-4 h-4 text-[#ecb613]" />
+                      <Bus className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Autobuses para Invitados</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Mobiliario & Carpas')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-1 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Layers className="w-4 h-4 text-[#ecb613]" />
+                      <Layers className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Mobiliario & Carpas</span>
                     </div>
                   </div>
@@ -336,33 +336,33 @@ export default function SmartMarketplaceNav() {
                   <div className="space-y-3">
                     <div
                       onClick={() => handleSelectCategory('Food Trucks & Mesas Dulces')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pb-1 border-b border-white/10 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Cake className="w-4 h-4 text-[#ecb613]" />
+                      <Cake className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Food Truck & Dulces</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Floristerías & Ramos')}
-                      className="flex items-center gap-2 font-bold text-white text-sm hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Flower2 className="w-4 h-4 text-[#ecb613]" />
+                      <Flower2 className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Floristerías</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Joyería & Alianzas')}
-                      className="flex items-center gap-2 font-bold text-white text-sm hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Crown className="w-4 h-4 text-[#ecb613]" />
+                      <Crown className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Joyería & Alianzas</span>
                     </div>
 
                     <div
                       onClick={() => handleSelectCategory('Novias & Alta Costura')}
-                      className="flex items-center gap-2 font-bold text-white text-sm pt-2 hover:text-[#ecb613] transition-colors cursor-pointer"
+                      className="flex items-center gap-2 font-bold text-white text-sm pt-2 hover:text-[#FFEEC8] transition-colors cursor-pointer"
                     >
-                      <Heart className="w-4 h-4 text-[#ecb613]" />
+                      <Heart className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Novias & Trajes</span>
                     </div>
                     <div className="space-y-2 pl-6">
@@ -370,7 +370,7 @@ export default function SmartMarketplaceNav() {
                         <div
                           key={sub}
                           onClick={() => handleSelectCategory(sub)}
-                          className="text-zinc-400 hover:text-[#ecb613] hover:translate-x-1 transition-all cursor-pointer font-normal"
+                          className="text-zinc-400 hover:text-[#FFEEC8] hover:translate-x-1 transition-all cursor-pointer font-normal"
                         >
                           {sub}
                         </div>
@@ -380,15 +380,15 @@ export default function SmartMarketplaceNav() {
                 </div>
 
                 {/* Banner S-Class Care */}
-                <div className="mt-6 p-4 rounded-2xl bg-[#14141e] border border-[#ecb613]/25 flex items-center justify-between gap-4">
+                <div className="mt-6 p-4 rounded-2xl bg-[#14141e] border border-[#FFEEC8]/25 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <ShieldCheck className="w-7 h-7 text-[#ecb613] shrink-0" />
+                    <ShieldCheck className="w-7 h-7 text-[#FFEEC8] shrink-0" />
                     <div>
                       <h4 className="text-xs font-bold text-white">Garantía de Solvencia S-Class</h4>
                       <p className="text-[11px] text-zinc-400">Todos los proveedores cuentan con verificación técnica y póliza de responsabilidad civil.</p>
                     </div>
                   </div>
-                  <span className="px-3.5 py-1.5 rounded-xl bg-[#ecb613] text-black font-bold text-xs uppercase tracking-wider shrink-0 font-montserrat">
+                  <span className="px-3.5 py-1.5 rounded-xl bg-[#FFEEC8] text-black font-bold text-xs uppercase tracking-wider shrink-0 font-montserrat">
                     S-Class Shield
                   </span>
                 </div>
@@ -405,7 +405,7 @@ export default function SmartMarketplaceNav() {
               }}
               className="flex items-center gap-3 px-4 py-3.5 rounded-2xl hover:bg-white/[0.04] transition-colors cursor-pointer"
             >
-              <span className="text-xs text-[#ecb613] font-bold uppercase">en</span>
+              <span className="text-xs text-[#FFEEC8] font-bold uppercase">en</span>
               <input
                 type="text"
                 value={selectedLocation}
@@ -424,7 +424,7 @@ export default function SmartMarketplaceNav() {
                   <button
                     type="button"
                     onClick={() => setLocationTab('provincia')}
-                    className={`flex-1 py-1.5 text-xs font-bold text-center border-b-2 transition-all ${locationTab === 'provincia' ? 'border-[#ecb613] text-[#ecb613]' : 'border-transparent text-zinc-400'
+                    className={`flex-1 py-1.5 text-xs font-bold text-center border-b-2 transition-all ${locationTab === 'provincia' ? 'border-[#FFEEC8] text-[#FFEEC8]' : 'border-transparent text-zinc-400'
                       }`}
                   >
                     España (Provincias)
@@ -432,7 +432,7 @@ export default function SmartMarketplaceNav() {
                   <button
                     type="button"
                     onClick={() => setLocationTab('internacional')}
-                    className={`flex-1 py-1.5 text-xs font-bold text-center border-b-2 transition-all ${locationTab === 'internacional' ? 'border-[#ecb613] text-[#ecb613]' : 'border-transparent text-zinc-400'
+                    className={`flex-1 py-1.5 text-xs font-bold text-center border-b-2 transition-all ${locationTab === 'internacional' ? 'border-[#FFEEC8] text-[#FFEEC8]' : 'border-transparent text-zinc-400'
                       }`}
                   >
                     Destinos VIP
@@ -448,7 +448,7 @@ export default function SmartMarketplaceNav() {
                       className="w-full text-left px-3 py-2 rounded-xl text-xs text-zinc-300 hover:bg-white/10 hover:text-white font-medium transition-colors flex items-center justify-between"
                     >
                       <span>{prov}</span>
-                      {selectedLocation === prov && <Check className="w-3.5 h-3.5 text-[#ecb613]" />}
+                      {selectedLocation === prov && <Check className="w-3.5 h-3.5 text-[#FFEEC8]" />}
                     </button>
                   ))}
                 </div>
@@ -459,7 +459,7 @@ export default function SmartMarketplaceNav() {
           {/* Botón de Búsqueda S-Class */}
           <button
             type="submit"
-            className="px-8 py-3.5 rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-extrabold font-montserrat text-sm sm:text-base transition-all shadow-lg shadow-[#ecb613]/25 hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] cursor-pointer flex items-center justify-center gap-2 shrink-0"
+            className="px-8 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-extrabold font-montserrat text-sm sm:text-base transition-all shadow-lg shadow-[#FFEEC8]/25 hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <Search className="w-4 h-4 text-black stroke-[2.5]" />
             <span>Buscar</span>
@@ -492,12 +492,12 @@ export default function SmartMarketplaceNav() {
             <Link
               key={idx}
               href={catItem.url}
-              className="p-4 rounded-2xl bg-[#0c0c12]/90 border border-white/10 hover:border-[#ecb613]/50 hover:bg-[#151520] transition-all flex items-center gap-4 group"
+              className="p-4 rounded-2xl bg-[#0c0c12]/90 border border-white/10 hover:border-[#FFEEC8]/50 hover:bg-[#151520] transition-all flex items-center gap-4 group"
             >
-              <div className="p-3 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 group-hover:scale-110 transition-transform">
-                <catItem.icon className="w-5 h-5 text-[#ecb613]" />
+              <div className="p-3 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 group-hover:scale-110 transition-transform">
+                <catItem.icon className="w-5 h-5 text-[#FFEEC8]" />
               </div>
-              <span className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors font-montserrat">
+              <span className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors font-montserrat">
                 {catItem.title}
               </span>
             </Link>
@@ -518,7 +518,7 @@ export default function SmartMarketplaceNav() {
               <button
                 key={tag}
                 onClick={() => handleSelectCategory(tag)}
-                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#ecb613] hover:text-black border border-white/10 text-xs text-zinc-300 transition-all font-medium cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#FFEEC8] hover:text-black border border-white/10 text-xs text-zinc-300 transition-all font-medium cursor-pointer"
               >
                 {tag}
               </button>
@@ -572,7 +572,7 @@ export default function SmartMarketplaceNav() {
               className="flex flex-col items-center text-center group shrink-0 w-28 sm:w-36 cursor-pointer"
             >
               {/* Circular Avatar with Zoom Effect */}
-              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white/15 group-hover:border-[#ecb613] group-hover:shadow-[0_0_25px_rgba(236,182,19,0.4)] transition-all duration-300 relative bg-neutral-900 mb-3">
+              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-white/15 group-hover:border-[#FFEEC8] group-hover:shadow-[0_0_25px_rgba(236,182,19,0.4)] transition-all duration-300 relative bg-neutral-900 mb-3">
                 <img
                   src={zone.image}
                   alt={zone.name}
@@ -582,7 +582,7 @@ export default function SmartMarketplaceNav() {
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
               </div>
 
-              <h4 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors">
+              <h4 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors">
                 {zone.name}
               </h4>
               <span className="text-[11px] text-neutral-400 font-mono">

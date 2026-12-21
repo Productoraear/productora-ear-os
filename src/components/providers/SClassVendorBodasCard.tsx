@@ -58,7 +58,7 @@ function StarRating({ rating }: { rating: number }): React.ReactElement {
           <span key={index} className="relative inline-flex h-[14px] w-[14px]">
             <Star size={14} className="absolute inset-0 text-white/15" fill="currentColor" />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${pct}%` }}>
-              <Star size={14} className="text-[#ecb613]" fill="currentColor" />
+              <Star size={14} className="text-[#FFEEC8]" fill="currentColor" />
             </span>
           </span>
         );
@@ -100,7 +100,7 @@ export default function SClassVendorBodasCard({
   const tempCta = resolveSilentTemperatureCta({ temperature: funnelTemp });
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_24px_60px_-20px_rgba(236,182,19,0.18)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FFEEC8]/40 hover:shadow-[0_24px_60px_-20px_rgba(236,182,19,0.18)]">
       {/* Imagen cinematográfica con zoom suave en hover */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#0a0a0f]">
         <img
@@ -111,17 +111,17 @@ export default function SClassVendorBodasCard({
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
         {/* Velo cinematográfico */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/25 to-transparent" />
 
         {/* Badge Wedding Awards / Homologación EAR */}
-        <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-[#ecb613]/30 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ecb613] backdrop-blur-md">
+        <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-[#FFEEC8]/30 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8] backdrop-blur-md">
           <BadgeCheck size={12} />
           {badgeLabel}
         </div>
 
         {/* Sello premium */}
         {vendor.isPreferred && (
-          <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#ecb613]/40 bg-black/60 text-[#ecb613] backdrop-blur-md">
+          <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#FFEEC8]/40 bg-black/60 text-[#FFEEC8] backdrop-blur-md">
             <Sparkles size={14} />
           </div>
         )}
@@ -145,11 +145,11 @@ export default function SClassVendorBodasCard({
         {/* Ubicación con pin geográfico */}
         <div className="flex items-center justify-between text-xs text-neutral-300 font-medium">
           <div className="flex items-center gap-1.5">
-            <MapPin size={13} className="shrink-0 text-[#258DCD]" />
+            <MapPin size={13} className="shrink-0 text-[#BDBAB3]" />
             <span className="truncate font-mono">{location}</span>
           </div>
           {vendor.capacidadMaxPax && (
-            <span className="font-mono text-[10px] text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full border border-[#ecb613]/20 font-semibold">
+            <span className="font-mono text-[10px] text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-full border border-[#FFEEC8]/20 font-semibold">
               {vendor.capacidadMaxPax} pax
             </span>
           )}
@@ -166,11 +166,11 @@ export default function SClassVendorBodasCard({
             <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-300 font-semibold">
               {hasPrice ? (vendor.priceLabel || 'Desde') : 'Precio'}
             </p>
-            <p className="truncate font-syne text-xl font-black text-[#ecb613]">
+            <p className="truncate font-syne text-xl font-black text-[#FFEEC8]">
               {hasPrice ? rawPrice : 'Consultar'}
             </p>
           </div>
-          <span className="shrink-0 rounded-full border border-[#ecb613]/20 bg-[#ecb613]/5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
+          <span className="shrink-0 rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]">
             contratación directa transparente
           </span>
         </div>
@@ -180,7 +180,7 @@ export default function SClassVendorBodasCard({
           <a
             href={vendor.customUrl}
             aria-label={`Ver Ficha VIP y Menús de ${vendor.name}`}
-            className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#ecb613]/85 hover:shadow-lg hover:shadow-[#ecb613]/20 active:scale-[0.98]"
+            className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#FFEEC8]/85 hover:shadow-lg hover:shadow-[#FFEEC8]/20 active:scale-[0.98]"
           >
             <span>Ver Ficha VIP & Menús</span>
             <ArrowRight size={15} />
@@ -193,7 +193,7 @@ export default function SClassVendorBodasCard({
               onSelect?.();
             }}
             aria-label={`${tempCta.primaryLabel} de ${vendor.name}`}
-            className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#258DCD] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#258DCD]/85 hover:shadow-lg hover:shadow-[#258DCD]/20 active:scale-[0.98]"
+            className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#BDBAB3] px-4 py-3 text-xs font-bold uppercase tracking-wider text-black transition-all duration-300 ease-out hover:bg-[#BDBAB3]/85 hover:shadow-lg hover:shadow-[#BDBAB3]/20 active:scale-[0.98]"
           >
             <span>{tempCta.primaryLabel}</span>
             <ArrowRight size={15} />

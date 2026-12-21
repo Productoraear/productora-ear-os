@@ -298,8 +298,8 @@ function OmniAuthLoginForm() {
   if (!mounted) return null;
 
   return (
-    <div suppressHydrationWarning className="min-h-screen bg-[#030305] text-white flex items-center justify-center p-4 font-sans selection:bg-amber-500 selection:text-black">
-      <div className="max-w-md w-full bg-[#030305]/95 border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl">
+    <div suppressHydrationWarning className="min-h-screen bg-[#080807] text-white flex items-center justify-center p-4 font-sans selection:bg-amber-500 selection:text-black">
+      <div className="max-w-md w-full bg-[#080807]/95 border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl">
 
         {/* CABECERA */}
         <div className="text-center mb-6">
@@ -354,7 +354,7 @@ function OmniAuthLoginForm() {
                   setError(null); 
                 }}
                 className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'admin' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#030305] border-neutral-800 text-neutral-500'
+                  authRole === 'admin' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
                 }`}
               >
                 <ShieldCheck className="w-4 h-4 text-amber-400 mb-1" />
@@ -372,7 +372,7 @@ function OmniAuthLoginForm() {
                   setError(null); 
                 }}
                 className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'editor' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#030305] border-neutral-800 text-neutral-500'
+                  authRole === 'editor' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
                 }`}
               >
                 <Edit3 className="w-4 h-4 text-amber-400 mb-1" />
@@ -386,7 +386,7 @@ function OmniAuthLoginForm() {
                 type="button"
                 onClick={() => { setAuthRole('partner'); setError(null); }}
                 className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'partner' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#030305] border-neutral-800 text-neutral-500'
+                  authRole === 'partner' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
                 }`}
               >
                 <UserCheck className="w-4 h-4 text-amber-400 mb-1" />
@@ -411,7 +411,7 @@ function OmniAuthLoginForm() {
             {/* PASO 1 (ADMIN / EDITOR) */}
             {authRole !== 'partner' && step === 1 && (
               <form onSubmit={handleStep1} className="space-y-4">
-                <div className="p-3 bg-[#030305] border border-neutral-800 rounded-xl text-xs font-mono text-neutral-400 flex items-center justify-between">
+                <div className="p-3 bg-[#080807] border border-neutral-800 rounded-xl text-xs font-mono text-neutral-400 flex items-center justify-between">
                   <span className="truncate">Destino: {fromPath}</span>
                   <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded border border-amber-500/30 uppercase">
                     {authRole}
@@ -494,7 +494,7 @@ function OmniAuthLoginForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="email@productoraear.com"
-                      className="w-full pl-10 pr-4 py-3 bg-[#030305] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
+                      className="w-full pl-10 pr-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
                     />
                     <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -511,7 +511,7 @@ function OmniAuthLoginForm() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••••••"
-                      className="w-full pl-4 pr-11 py-3 bg-[#030305] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
+                      className="w-full pl-4 pr-11 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
                     />
                     <button
                       type="button"
@@ -571,7 +571,7 @@ function OmniAuthLoginForm() {
                     value={code2fa}
                     onChange={(e) => setCode2fa(e.target.value)}
                     placeholder="000000"
-                    className="w-full px-4 py-3.5 bg-[#030305] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-4 py-3.5 bg-[#080807] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
@@ -670,7 +670,7 @@ function OmniAuthLoginForm() {
                       required
                       value={recEmail}
                       onChange={(e) => setRecEmail(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 bg-[#030305] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
+                      className="w-full pl-10 pr-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
                     />
                     <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
@@ -720,7 +720,7 @@ function OmniAuthLoginForm() {
                     value={recOtp}
                     onChange={(e) => setRecOtp(e.target.value)}
                     placeholder="123456"
-                    className="w-full px-4 py-3 bg-[#030305] border border-neutral-800 rounded-xl text-center text-lg font-mono tracking-widest text-amber-400 focus:outline-none focus:border-amber-500 transition"
+                    className="w-full px-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-center text-lg font-mono tracking-widest text-amber-400 focus:outline-none focus:border-amber-500 transition"
                   />
                 </div>
 
@@ -734,7 +734,7 @@ function OmniAuthLoginForm() {
                     value={recPassword}
                     onChange={(e) => setRecPassword(e.target.value)}
                     placeholder="••••••••••••••••"
-                    className="w-full px-4 py-3 bg-[#030305] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
+                    className="w-full px-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
                   />
                 </div>
 
@@ -791,7 +791,7 @@ function OmniAuthLoginForm() {
                     value={rec2fa}
                     onChange={(e) => setRec2fa(e.target.value)}
                     placeholder="000000"
-                    className="w-full px-4 py-3.5 bg-[#030305] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
+                    className="w-full px-4 py-3.5 bg-[#080807] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
                   />
                 </div>
 
@@ -849,7 +849,7 @@ function OmniAuthLoginForm() {
 
 export default function OmniAuthLoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#030305] flex items-center justify-center text-amber-400 font-mono text-xs">Cargando Identidad S-Class...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#080807] flex items-center justify-center text-amber-400 font-mono text-xs">Cargando Identidad S-Class...</div>}>
       <OmniAuthLoginForm />
     </Suspense>
   );

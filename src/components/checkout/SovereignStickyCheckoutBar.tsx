@@ -212,10 +212,10 @@ export function SovereignStickyCheckoutBar({
 
   return (
     <div className={className ?? "pointer-events-none absolute inset-x-0 bottom-[calc(1rem+var(--ear-dock-h,0px))] z-40 px-3 lg:bottom-4"}>
-      <div className="pointer-events-auto mx-auto flex w-full max-w-3xl flex-col gap-1 rounded-2xl border border-white/10 bg-[#030305]/95 px-3 py-2.5 shadow-[0_-12px_44px_-14px_rgba(0,0,0,0.92)] backdrop-blur-xl">
+      <div className="pointer-events-auto mx-auto flex w-full max-w-3xl flex-col gap-1 rounded-2xl border border-white/10 bg-[#080807]/95 px-3 py-2.5 shadow-[0_-12px_44px_-14px_rgba(0,0,0,0.92)] backdrop-blur-xl">
         <div className="flex items-center gap-3">
           <div className="hidden min-w-0 flex-1 flex-col sm:flex">
-            <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-[#ecb613]/80">
+            <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-[#FFEEC8]/80">
               Acto {terminal.code}
             </span>
             <span className="truncate text-[11px] font-medium text-white/70">{terminal.title}</span>
@@ -223,7 +223,7 @@ export function SovereignStickyCheckoutBar({
 
           {terminal.kind === 'deposit' && (
             <label className="flex shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-2.5 py-1.5">
-              <CalendarDays size={14} className="text-[#ecb613]" aria-hidden="true" />
+              <CalendarDays size={14} className="text-[#FFEEC8]" aria-hidden="true" />
               <span className="sr-only">Fecha del evento</span>
               <input
                 type="date"
@@ -244,7 +244,7 @@ export function SovereignStickyCheckoutBar({
               onClick={handleDeposit}
               disabled={pending}
               aria-busy={pending}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#030305] transition-colors hover:bg-[#f5d97a] disabled:cursor-progress disabled:opacity-70 sm:flex-none"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5d97a] disabled:cursor-progress disabled:opacity-70 sm:flex-none"
             >
               {pending ? (
                 <Loader2 size={16} className="animate-spin" aria-hidden="true" />
@@ -256,7 +256,7 @@ export function SovereignStickyCheckoutBar({
           ) : (
             <Link
               href={terminal.href ?? '/'}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#030305] transition-colors hover:bg-[#f5d97a] sm:flex-none"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5d97a] sm:flex-none"
             >
               <CreditCard size={15} aria-hidden="true" />
               <span className="truncate">{terminal.label}</span>
@@ -268,7 +268,7 @@ export function SovereignStickyCheckoutBar({
         <p
           role="status"
           aria-live="polite"
-          className="h-4 truncate text-center font-mono text-[10px] text-[#ecb613]/80"
+          className="h-4 truncate text-center font-mono text-[10px] text-[#FFEEC8]/80"
         >
           {notice}
         </p>

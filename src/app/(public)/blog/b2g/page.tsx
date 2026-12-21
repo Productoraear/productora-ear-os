@@ -69,12 +69,12 @@ function B2GDossierContent() {
   const totalConIva = (presupuestoNum * 1.21).toFixed(2);
 
   return (
-    <div className="max-w-4xl mx-auto bg-[#0a0a0c] border border-[#ecb613]/30 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(236,182,19,0.1)] my-6">
+    <div className="max-w-4xl mx-auto bg-[#0a0a0c] border border-[#FFEEC8]/30 rounded-2xl p-6 md:p-8 shadow-[0_0_50px_rgba(236,182,19,0.1)] my-6">
       
       {/* Encabezado Oficial */}
       <div className="flex flex-col md:flex-row justify-between items-start border-b border-white/10 pb-6 mb-8 gap-4">
         <div>
-          <span className="text-[#ecb613] text-xs font-mono tracking-widest uppercase border border-[#ecb613]/30 px-3 py-1 rounded-full bg-[#ecb613]/5">
+          <span className="text-[#FFEEC8] text-xs font-mono tracking-widest uppercase border border-[#FFEEC8]/30 px-3 py-1 rounded-full bg-[#FFEEC8]/5">
             Propuesta Técnica B2G :: Contrato Menor (Art. 118 LCSP)
           </span>
           <h1 className="text-2xl md:text-3xl font-extrabold mt-3 text-white">
@@ -84,7 +84,7 @@ function B2GDossierContent() {
         </div>
         <button 
           onClick={() => window.print()}
-          className="flex items-center gap-2 bg-[#ecb613] text-black font-bold px-4 py-2.5 rounded-xl text-xs hover:bg-[#d4a210] transition-all cursor-pointer shadow-lg shrink-0"
+          className="flex items-center gap-2 bg-[#FFEEC8] text-black font-bold px-4 py-2.5 rounded-xl text-xs hover:bg-[#d4a210] transition-all cursor-pointer shadow-lg shrink-0"
         >
           <Download className="w-4 h-4" /> Exportar PDF Oficial
         </button>
@@ -94,7 +94,7 @@ function B2GDossierContent() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
           <span className="text-xs text-slate-400">Base Imponible (95% Techo)</span>
-          <p className="text-xl font-bold text-[#ecb613] mt-1">
+          <p className="text-xl font-bold text-[#FFEEC8] mt-1">
             {Number(presupuestoNum).toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
           </p>
         </div>
@@ -116,7 +116,7 @@ function B2GDossierContent() {
       <div className="space-y-6 text-sm text-slate-300 leading-relaxed">
         <section>
           <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-2">
-            <ShieldCheck className="w-5 h-5 text-[#ecb613]" /> 1. Justificación Normativa y Marco Legal
+            <ShieldCheck className="w-5 h-5 text-[#FFEEC8]" /> 1. Justificación Normativa y Marco Legal
           </h2>
           <div className="bg-white/5 p-4 rounded-xl border border-white/5 text-xs font-mono space-y-2">
             <p>
@@ -125,24 +125,24 @@ function B2GDossierContent() {
             <p className="text-slate-400">
               Garantiza la adjudicación directa por razón de la cuantía (inferior al umbral legal de 15.000 € netos en servicios) con plena transparencia, idoneidad del objeto, acreditación de solvencia técnica e inexistencia de fraccionamiento de contrato.
             </p>
-            <p className="text-[#ecb613]">Clasificación CPV Asignada: {cpv}</p>
+            <p className="text-[#FFEEC8]">Clasificación CPV Asignada: {cpv}</p>
           </div>
         </section>
 
         <section>
           <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-2">
-            <Award className="w-5 h-5 text-[#ecb613]" /> 2. Compromiso ODS 2030 e Impacto Social (Programa VIMUME)
+            <Award className="w-5 h-5 text-[#FFEEC8]" /> 2. Compromiso ODS 2030 e Impacto Social (Programa VIMUME)
           </h2>
           <p className="text-xs text-slate-400 mb-2">
             Productora EAR certifica la integración de criterios de sostenibilidad ambiental y cohesión social en la ejecución del servicio:
           </p>
           <ul className="space-y-2 text-xs">
             <li className="flex items-start gap-2 bg-white/5 p-3 rounded-lg border border-white/5">
-              <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
               <span><strong className="text-white">ODS 3 (Salud y Bienestar):</strong> Inclusión de sesiones de estimulación cognitiva mediante el programa VIMUME para la tercera edad en centros de día y residencias municipales del territorio.</span>
             </li>
             <li className="flex items-start gap-2 bg-white/5 p-3 rounded-lg border border-white/5">
-              <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
               <span><strong className="text-white">ODS 11 (Ciudades Sostenibles):</strong> Control riguroso de contaminación acústica en entornos urbanos mediante el uso de arreglos de sonido direccionable vertical Bose F1 Model 812.</span>
             </li>
           </ul>
@@ -150,7 +150,7 @@ function B2GDossierContent() {
 
         <section>
           <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-2">
-            <Music className="w-5 h-5 text-[#ecb613]" /> 3. Solvencia Técnica y Rider Homologado
+            <Music className="w-5 h-5 text-[#FFEEC8]" /> 3. Solvencia Técnica y Rider Homologado
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-white/5 p-4 rounded-xl border border-white/5">
             <div>
@@ -168,7 +168,7 @@ function B2GDossierContent() {
       {/* Pie de Firma e Identidad Soberana */}
       <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-2">
         <span>Productora EAR S.L. :: Inscrita en el ROLECE (Registro de Licitadores del Estado)</span>
-        <span className="text-[#ecb613] font-mono bg-[#ecb613]/10 px-2 py-1 rounded border border-[#ecb613]/20">
+        <span className="text-[#FFEEC8] font-mono bg-[#FFEEC8]/10 px-2 py-1 rounded border border-[#FFEEC8]/20">
           HASH BÓVEDA: 0x8F92A1B7C4E3D8F0...E4A1
         </span>
       </div>
@@ -181,7 +181,7 @@ export default function B2GDossierPage() {
   return (
     <div className="min-h-screen bg-[#050505] text-white p-4 md:p-12 font-sans">
       <Suspense fallback={
-        <div className="text-center py-20 text-[#ecb613] font-mono animate-pulse">
+        <div className="text-center py-20 text-[#FFEEC8] font-mono animate-pulse">
           Cargando Dossier Institucional B2G...
         </div>
       }>

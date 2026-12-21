@@ -90,7 +90,7 @@ function VimumeField({ id, label, hint, required = false, children }: FieldProps
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[11px] font-mono font-bold uppercase tracking-wide text-zinc-300">
         {label}
-        {required ? <span className="text-[#ecb613]"> *</span> : null}
+        {required ? <span className="text-[#FFEEC8]"> *</span> : null}
       </label>
       {children}
       {hint ? <p className="text-[10px] leading-relaxed text-zinc-500">{hint}</p> : null}
@@ -99,8 +99,8 @@ function VimumeField({ id, label, hint, required = false, children }: FieldProps
 }
 
 const INPUT_CLASS =
-  'w-full rounded-xl bg-[#030305] border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-zinc-600 ' +
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:border-[#ecb613]/60 transition-all duration-300 ease-out';
+  'w-full rounded-xl bg-[#080807] border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-zinc-600 ' +
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:border-[#FFEEC8]/60 transition-all duration-300 ease-out';
 
 export default function VimumePortalPage() {
   const [selectedRole, setSelectedRole] = useState<StakeholderRole>('director');
@@ -240,7 +240,7 @@ export default function VimumePortalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
+    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
         <div className="mb-6 pt-4">
           <SceneRule
@@ -255,7 +255,7 @@ export default function VimumePortalPage() {
         </div>
         {/* CABECERA VIMUME CON IDENTIDAD SOCIAL */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
             <Brain size={13} />
             <span>VIAJE MUSICAL POR LA MEMORIA · NEUROACÚSTICA NO FARMACOLÓGICA</span>
           </div>
@@ -272,8 +272,8 @@ export default function VimumePortalPage() {
           </p>
 
           {/* MANIFIESTO DE RIGOR ÉTICO Y TRANSPARENCIA (CERO VENTA DE HUMO) */}
-          <div className="p-5 rounded-[2px] bg-[#0d0d0b] border border-[#ecb613]/30 text-left max-w-3xl mx-auto mb-10">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] mb-2">
+          <div className="p-5 rounded-[2px] bg-[#0d0d0b] border border-[#FFEEC8]/30 text-left max-w-3xl mx-auto mb-10">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] mb-2">
               <ShieldCheck size={16} />
               <span>MANIFIESTO ÉTICO VIMUME · RIGOR CIENTÍFICO SIN ENGAÑOS</span>
             </div>
@@ -332,11 +332,11 @@ export default function VimumePortalPage() {
                   onClick={() => setSelectedRole(tab.id as StakeholderRole)}
                   className={`p-3.5 rounded-2xl border text-center flex flex-col items-center gap-1.5 transition-all ${
                     isSelected
-                      ? 'bg-[#ecb613]/15 text-[#FFEEC8] border-[#ecb613]'
+                      ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] border-[#FFEEC8]'
                       : 'bg-[#0d0d0b] text-[#BDBAB3] border-white/10 hover:border-white/25'
                   }`}
                 >
-                  <IconComp size={18} className={isSelected ? 'text-[#ecb613]' : 'opacity-60'} />
+                  <IconComp size={18} className={isSelected ? 'text-[#FFEEC8]' : 'opacity-60'} />
                   <span className="text-xs font-bold leading-tight">{tab.label}</span>
                 </button>
               );
@@ -502,8 +502,8 @@ export default function VimumePortalPage() {
 
         {/* ═══ CERTIFICADO 40 Hz + MECENAZGO LEY 49/2002 (ESCRITURA REAL) ═══ */}
         <section className="mb-16" aria-labelledby="certificado-rsc-title">
-          <div className="p-6 sm:p-10 rounded-3xl bg-[#09090d]/90 border border-[#ecb613]/25 backdrop-blur-xl shadow-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-bold bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/25 mb-4">
+          <div className="p-6 sm:p-10 rounded-3xl bg-[#09090d]/90 border border-[#FFEEC8]/25 backdrop-blur-xl shadow-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-bold bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/25 mb-4">
               <FileText size={13} />
               <span>DOSSIER 40 Hz + CERTIFICADO RSC · ESCRITURA REAL, NO MAQUETA</span>
             </div>
@@ -537,14 +537,14 @@ export default function VimumePortalPage() {
                       setCertificate(null);
                       setFormError(null);
                     }}
-                    className={`text-left p-4 rounded-2xl border transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                    className={`text-left p-4 rounded-2xl border transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
                       active
-                        ? 'bg-[#ecb613]/10 border-[#ecb613]/60 text-white'
-                        : 'bg-[#030305] border-white/10 text-zinc-300 hover:border-white/25'
+                        ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/60 text-white'
+                        : 'bg-[#080807] border-white/10 text-zinc-300 hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1 text-xs font-bold font-mono">
-                      <Icon size={14} className={active ? 'text-[#ecb613]' : 'opacity-60'} />
+                      <Icon size={14} className={active ? 'text-[#FFEEC8]' : 'opacity-60'} />
                       <span>{meta?.label ?? option.id}</span>
                     </div>
                     <p className="text-[11px] leading-relaxed text-zinc-400">
@@ -558,7 +558,7 @@ export default function VimumePortalPage() {
             {catalogueError !== null && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2 p-3.5 rounded-xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[11px] text-[#D94F4F]"
+                className="mb-5 flex items-start gap-2 p-3.5 rounded-xl bg-[#E5412D]/10 border border-[#E5412D]/30 text-[11px] text-[#E5412D]"
               >
                 <AlertTriangle size={14} className="shrink-0 mt-0.5" />
                 <span>{catalogueError}</span>
@@ -632,7 +632,7 @@ export default function VimumePortalPage() {
 
               {/* ════ CANAL: B2G O RSC ════ */}
               {channel === 'B2G' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#030305] border border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#080807] border border-white/10">
                   <VimumeField
                     id="rsc-dir3"
                     label="Código DIR3 del órgano contratante"
@@ -668,7 +668,7 @@ export default function VimumePortalPage() {
                   </VimumeField>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#030305] border border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#080807] border border-white/10">
                   <VimumeField
                     id="rsc-donor"
                     label="Tipo de donante"
@@ -697,7 +697,7 @@ export default function VimumePortalPage() {
                         type="checkbox"
                         checked={form.recurring}
                         onChange={(event) => updateField('recurring', event.target.checked)}
-                        className="h-4 w-4 rounded border-white/20 bg-[#030305] text-[#ecb613] focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                        className="h-4 w-4 rounded border-white/20 bg-[#080807] text-[#FFEEC8] focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                       />
                       <span>Sí, misma entidad al menos 3 años</span>
                     </label>
@@ -821,7 +821,7 @@ export default function VimumePortalPage() {
                 </VimumeField>
               </div>
 
-              <div aria-live="polite" className="min-h-[1.25rem] text-[11px] leading-relaxed text-[#D94F4F]">
+              <div aria-live="polite" className="min-h-[1.25rem] text-[11px] leading-relaxed text-[#E5412D]">
                 {formError !== null ? formError : ''}
               </div>
 
@@ -829,7 +829,7 @@ export default function VimumePortalPage() {
                 <button
                   type="submit"
                   disabled={submitting || catalogue === null}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#ecb613] text-black font-mono font-bold text-xs transition-all duration-300 ease-out hover:bg-[#4df0ff] hover:scale-[1.02] shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFEEC8] text-black font-mono font-bold text-xs transition-all duration-300 ease-out hover:bg-[#4df0ff] hover:scale-[1.02] shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {submitting ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>
@@ -842,7 +842,7 @@ export default function VimumePortalPage() {
                   onClick={() => void handleRepeat()}
                   disabled={submitting || certificate === null}
                   aria-label="Reenviar el mismo expediente para comprobar la idempotencia"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 text-zinc-300 font-mono font-bold text-xs transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 text-zinc-300 font-mono font-bold text-xs transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <CheckCircle2 size={14} />
                   <span>Reenviar igual (probar idempotencia)</span>
@@ -855,15 +855,15 @@ export default function VimumePortalPage() {
             {certificate !== null && (
               <div className="mt-8 space-y-5" aria-live="polite">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/25">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/25">
                     <CheckCircle2 size={12} />
                     EXPEDIENTE EMITIDO
                   </span>
                   <span
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold border ${
                       certificate.delivery.delivered
-                        ? 'bg-[#ecb613]/10 text-[#ecb613] border-[#ecb613]/25'
-                        : 'bg-[#D94F4F]/10 text-[#D94F4F] border-[#D94F4F]/30'
+                        ? 'bg-[#FFEEC8]/10 text-[#FFEEC8] border-[#FFEEC8]/25'
+                        : 'bg-[#E5412D]/10 text-[#E5412D] border-[#E5412D]/30'
                     }`}
                   >
                     {certificate.delivery.delivered ? 'WEBHOOK ENTREGADO' : 'EN COLA DE MUERTOS (VISIBLE)'}
@@ -876,25 +876,25 @@ export default function VimumePortalPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[11px] font-mono">
-                  <div className="p-3 rounded-xl bg-[#030305] border border-white/10">
+                  <div className="p-3 rounded-xl bg-[#080807] border border-white/10">
                     <span className="block text-zinc-500 text-[10px]">EXPEDIENTE</span>
                     <span className="text-white break-all">{certificate.expedienteId}</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#030305] border border-white/10">
+                  <div className="p-3 rounded-xl bg-[#080807] border border-white/10">
                     <span className="block text-zinc-500 text-[10px]">SELLO DE AUTENTICIDAD</span>
                     <span className="text-white break-all" title={certificate.payloadSha256}>
                       {certificate.payloadSha256.slice(0, 24)}…
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#030305] border border-white/10">
+                  <div className="p-3 rounded-xl bg-[#080807] border border-white/10">
                     <span className="block text-zinc-500 text-[10px]">INTENTOS DE ENTREGA</span>
                     <span className="text-white">{certificate.delivery.attempts}</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#030305] border border-white/10">
+                  <div className="p-3 rounded-xl bg-[#080807] border border-white/10">
                     <span className="block text-zinc-500 text-[10px]">ESTADO n8n</span>
                     <span
                       className={
-                        certificate.delivery.delivered ? 'text-[#ecb613]' : 'text-[#D94F4F]'
+                        certificate.delivery.delivered ? 'text-[#FFEEC8]' : 'text-[#E5412D]'
                       }
                     >
                       {certificate.delivery.delivered
@@ -906,8 +906,8 @@ export default function VimumePortalPage() {
 
                 {/* ════ DESGLOSE ════ */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                    <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                  <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                    <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                       {certificate.channel === 'B2G' ? 'Presupuesto del contrato menor' : 'Donativo y régimen fiscal'}
                     </h3>
                     <dl className="space-y-2 text-xs">
@@ -923,11 +923,11 @@ export default function VimumePortalPage() {
                           </div>
                           <div className="flex justify-between gap-3 border-t border-white/10 pt-2">
                             <dt className="text-zinc-300 font-bold">Total factura</dt>
-                            <dd className="text-[#ecb613] font-mono font-bold">{formatMoney(certificate.financials.totalBudget)}</dd>
+                            <dd className="text-[#FFEEC8] font-mono font-bold">{formatMoney(certificate.financials.totalBudget)}</dd>
                           </div>
                           <div className="flex justify-between gap-3">
                             <dt className="text-zinc-400">Art. 118.1 LCSP</dt>
-                            <dd className={certificate.financials.isLCSPCompliant ? 'text-[#ecb613] font-mono' : 'text-[#D94F4F] font-mono'}>
+                            <dd className={certificate.financials.isLCSPCompliant ? 'text-[#FFEEC8] font-mono' : 'text-[#E5412D] font-mono'}>
                               {certificate.financials.isLCSPCompliant ? 'CONFORME' : 'FUERA DE TECHO'}
                             </dd>
                           </div>
@@ -936,7 +936,7 @@ export default function VimumePortalPage() {
                         <>
                           <div className="flex justify-between gap-3">
                             <dt className="text-zinc-400">Donativo aportado</dt>
-                            <dd className="text-[#ecb613] font-mono font-bold">{formatMoney(certificate.donation.importeEur)}</dd>
+                            <dd className="text-[#FFEEC8] font-mono font-bold">{formatMoney(certificate.donation.importeEur)}</dd>
                           </div>
                           <div className="flex justify-between gap-3">
                             <dt className="text-zinc-400">IVA</dt>
@@ -952,8 +952,8 @@ export default function VimumePortalPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                    <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                  <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                    <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                       Reparto del split (calculado en servidor)
                     </h3>
                     <dl className="space-y-2 text-xs">
@@ -977,7 +977,7 @@ export default function VimumePortalPage() {
                       </div>
                       <div className="flex justify-between gap-3 border-t border-white/10 pt-2">
                         <dt className="text-zinc-300 font-bold">Base del reparto</dt>
-                        <dd className="text-[#ecb613] font-mono font-bold">{formatMoney(certificate.split.base)}</dd>
+                        <dd className="text-[#FFEEC8] font-mono font-bold">{formatMoney(certificate.split.base)}</dd>
                       </div>
                     </dl>
                     <p className="mt-3 text-[10px] text-zinc-500 font-mono break-all">
@@ -989,8 +989,8 @@ export default function VimumePortalPage() {
                 {/* ════ FISCAL Y ACÚSTICA ════ */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {certificate.fiscal !== null ? (
-                    <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                      <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                    <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                      <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                         Deducción Ley 49/2002 · Modelo {certificate.fiscal.modeloAeat} AEAT
                       </h3>
                       <table className="w-full text-[11px] font-mono">
@@ -1008,14 +1008,14 @@ export default function VimumePortalPage() {
                               <td className="py-1.5 pr-2 text-zinc-300">{tramo.concepto}</td>
                               <td className="py-1.5 text-right text-white">{formatMoney(tramo.base)}</td>
                               <td className="py-1.5 text-right text-white">{Math.round(tramo.tipo * 100)} %</td>
-                              <td className="py-1.5 text-right text-[#ecb613]">{formatMoney(tramo.deduccion)}</td>
+                              <td className="py-1.5 text-right text-[#FFEEC8]">{formatMoney(tramo.deduccion)}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                       <div className="mt-3 flex items-center justify-between text-xs border-t border-white/10 pt-2">
                         <span className="text-zinc-300 font-bold">Deducción total estimada</span>
-                        <span className="text-[#ecb613] font-mono font-bold">
+                        <span className="text-[#FFEEC8] font-mono font-bold">
                           {formatMoney(certificate.fiscal.deduccionTotal)}
                         </span>
                       </div>
@@ -1026,8 +1026,8 @@ export default function VimumePortalPage() {
                       </ul>
                     </div>
                   ) : (
-                    <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                      <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                    <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                      <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                         Régimen del contrato menor
                       </h3>
                       <p className="text-[11px] leading-relaxed text-zinc-400">
@@ -1037,8 +1037,8 @@ export default function VimumePortalPage() {
                     </div>
                   )}
 
-                  <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                    <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                  <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                    <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                       Rider acústico 40 Hz homologado
                     </h3>
                     <dl className="space-y-2 text-xs">
@@ -1060,7 +1060,7 @@ export default function VimumePortalPage() {
                       </div>
                       <div className="flex justify-between gap-3 border-t border-white/10 pt-2">
                         <dt className="text-zinc-300 font-bold">Veredicto</dt>
-                        <dd className="text-[#ecb613] font-mono">{certificate.acoustic.veredicto}</dd>
+                        <dd className="text-[#FFEEC8] font-mono">{certificate.acoustic.veredicto}</dd>
                       </div>
                     </dl>
                     <p className="mt-3 text-[10px] leading-relaxed text-zinc-500">
@@ -1071,22 +1071,22 @@ export default function VimumePortalPage() {
 
                 {/* ════ DOCUMENTACIÓN Y DOSSIER ════ */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                    <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                  <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                    <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                       Documentación exigida antes de presentar
                     </h3>
                     <ul className="space-y-1.5 text-[11px] leading-relaxed text-zinc-400">
                       {certificate.documentacionRequerida.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <CheckCircle2 size={12} className="mt-0.5 shrink-0 text-[#ecb613]" />
+                          <CheckCircle2 size={12} className="mt-0.5 shrink-0 text-[#FFEEC8]" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                    <h3 className="text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide mb-3">
+                  <div className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                    <h3 className="text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide mb-3">
                       Entrega y trazabilidad
                     </h3>
                     <ul className="space-y-2 text-[11px] leading-relaxed text-zinc-400">
@@ -1116,7 +1116,7 @@ export default function VimumePortalPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Enviar el expediente ${certificate.expedienteId} por WhatsApp`}
-                      className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#ecb613]/40 text-[#ecb613] font-mono font-bold text-[11px] transition-all duration-300 ease-out hover:bg-[#ecb613]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                      className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#FFEEC8]/40 text-[#FFEEC8] font-mono font-bold text-[11px] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                     >
                       <MessageCircle size={13} />
                       <span>Enviar el expediente por WhatsApp</span>
@@ -1124,8 +1124,8 @@ export default function VimumePortalPage() {
                   </div>
                 </div>
 
-                <details className="p-4 rounded-2xl bg-[#030305] border border-white/10">
-                  <summary className="cursor-pointer rounded text-[11px] font-mono font-bold text-[#ecb613] uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]">
+                <details className="p-4 rounded-2xl bg-[#080807] border border-white/10">
+                  <summary className="cursor-pointer rounded text-[11px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]">
                     Ver el dossier completo (Markdown · {certificate.dossierMarkdown.length} caracteres)
                   </summary>
                   <pre className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words font-mono text-[10px] leading-relaxed text-zinc-300">

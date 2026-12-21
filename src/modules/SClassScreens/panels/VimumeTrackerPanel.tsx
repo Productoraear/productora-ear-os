@@ -87,12 +87,12 @@ export default function VimumeTrackerPanel() {
             {/* Header: Estatus Global */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-8 bg-zinc-950/40 backdrop-blur-3xl border border-white/5 rounded-[2.5rem]">
                 <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center border border-[#d4af37]/30 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
-                        <Puzzle size={32} className="text-[#d4af37]" />
+                    <div className="w-16 h-16 bg-[#FFEEC8]/10 rounded-2xl flex items-center justify-center border border-[#FFEEC8]/30 shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                        <Puzzle size={32} className="text-[#FFEEC8]" />
                     </div>
                     <div>
                         <h1 className="text-3xl font-black italic uppercase tracking-tighter leading-none">
-                            Vimume <span className="text-[#d4af37]">Tracker</span>
+                            Vimume <span className="text-[#FFEEC8]">Tracker</span>
                         </h1>
                         <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.4em] mt-2">
                             Viaje Musical por la Memoria {"//"} Silver Economy OS
@@ -107,7 +107,7 @@ export default function VimumeTrackerPanel() {
                             onClick={() => setActiveTab(tab)}
                             className={`px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                                 activeTab === tab 
-                                ? 'bg-[#d4af37] text-black shadow-[0_0_20px_rgba(212,175,55,0.4)]' 
+                                ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(212,175,55,0.4)]' 
                                 : 'bg-white/5 text-zinc-500 hover:bg-white/10'
                             }`}
                         >
@@ -146,14 +146,14 @@ export default function VimumeTrackerPanel() {
                                     onClick={() => setSelectedLevel(level)}
                                     className={`p-4 rounded-2xl border cursor-pointer transition-all group relative overflow-hidden ${
                                         selectedLevel.id === level.id 
-                                        ? 'bg-[#d4af37] border-[#d4af37] text-black' 
+                                        ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black' 
                                         : 'bg-white/5 border-white/5 hover:border-white/20'
                                     }`}
                                 >
                                     <div className="flex items-center justify-between relative z-10">
                                         <div className="flex items-center gap-4">
                                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs ${
-                                                selectedLevel.id === level.id ? 'bg-black text-[#d4af37]' : 'bg-white/5 text-zinc-500'
+                                                selectedLevel.id === level.id ? 'bg-black text-[#FFEEC8]' : 'bg-white/5 text-zinc-500'
                                             }`}>
                                                 {level.id < 10 ? `0${level.id}` : level.id}
                                             </div>
@@ -186,13 +186,13 @@ export default function VimumeTrackerPanel() {
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                         
                         <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 group-hover:rotate-6 transition-transform duration-1000">
-                            <Brain size={220} className="text-[#d4af37]" />
+                            <Brain size={220} className="text-[#FFEEC8]" />
                         </div>
 
                         <div className="flex justify-between items-start mb-10 relative z-10">
                             <div className="space-y-4">
                                 <div className="flex items-center gap-3">
-                                    <span className="px-4 py-1.5 bg-[#d4af37]/10 border border-[#d4af37]/30 rounded-full text-[9px] font-black text-[#d4af37] uppercase tracking-[0.2em]">
+                                    <span className="px-4 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[9px] font-black text-[#FFEEC8] uppercase tracking-[0.2em]">
                                         NIVEL {selectedLevel.id < 10 ? `0${selectedLevel.id}` : selectedLevel.id} {/* SECURE_ID */}
                                     </span>
                                     <span className={`px-3 py-1 rounded-full text-[8px] font-bold uppercase tracking-widest bg-white/5 border border-white/10 ${selectedLevel.color}`}>
@@ -208,7 +208,7 @@ export default function VimumeTrackerPanel() {
                                 </p>
                             </div>
                             <div className="text-right">
-                                <div className="text-6xl font-black italic text-[#d4af37] tracking-tighter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                                <div className="text-6xl font-black italic text-[#FFEEC8] tracking-tighter drop-shadow-[0_0_15px_rgba(212,175,55,0.3)]">
                                     {selectedLevel.impact}
                                 </div>
                                 <div className="text-[10px] text-zinc-500 font-black uppercase tracking-[0.3em] mt-3">Impacto Realizado</div>
@@ -222,8 +222,8 @@ export default function VimumeTrackerPanel() {
                                 { label: 'Frecuencia Terapia', val: '0hz', icon: Music },
                                 { label: 'Integridad RAG', val: '0.0%', icon: ShieldCheck }
                             ].map((stat, i) => (
-                                <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-3xl group/stat hover:border-[#d4af37]/40 transition-all hover:-translate-y-1">
-                                    <stat.icon size={18} className="text-zinc-600 mb-3 group-hover/stat:text-[#d4af37] transition-colors" />
+                                <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-3xl group/stat hover:border-[#FFEEC8]/40 transition-all hover:-translate-y-1">
+                                    <stat.icon size={18} className="text-zinc-600 mb-3 group-hover/stat:text-[#FFEEC8] transition-colors" />
                                     <div className="text-sm font-black text-white italic tracking-tight">{stat.val}</div>
                                     <div className="text-[8px] text-zinc-500 font-black uppercase tracking-widest mt-1">{stat.label}</div>
                                 </div>
@@ -265,7 +265,7 @@ export default function VimumeTrackerPanel() {
                                         { title: 'Alzheimer Engine', desc: 'Lógica predictiva de deterioro cognitivo.' },
                                     ].map((item, i) => (
                                         <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-2xl hover:border-white/20 transition-colors">
-                                            <div className="text-xs font-black text-[#d4af37] uppercase mb-2 italic">{item.title}</div>
+                                            <div className="text-xs font-black text-[#FFEEC8] uppercase mb-2 italic">{item.title}</div>
                                             <p className="text-[10px] text-zinc-500 leading-relaxed font-bold uppercase tracking-wide">{item.desc}</p>
                                         </div>
                                     ))}
@@ -334,7 +334,7 @@ export default function VimumeTrackerPanel() {
                                             )}
                                             {session.type === 'Evaluación' && (
                                                 <div className="absolute bottom-1">
-                                                    <Target size={8} className="text-[#d4af37]" />
+                                                    <Target size={8} className="text-[#FFEEC8]" />
                                                 </div>
                                             )}
                                         </div>
@@ -356,7 +356,7 @@ export default function VimumeTrackerPanel() {
                                              <span className="text-white">0</span> Beneficiarios Reales en Fase Audit
                                          </div>
                                      </div>
-                                     <button className="px-8 py-3 bg-[#d4af37] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#d4af37]/10">
+                                     <button className="px-8 py-3 bg-[#FFEEC8] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#FFEEC8]/10">
                                          Generar Reporte Forense
                                      </button>
                                 </div>

@@ -94,7 +94,7 @@ const DOORS_CONFIG: readonly DoorItem[] = Object.freeze([
  * DISTRIBUIDOR SOBERANO DE 3 PUERTAS · RESTAURACIÓN CHAMPAGNE & NOCHE DE GALA
  * ════════════════════════════════════════════════════════════════════════════
  * Experiencia emocional, cálida y cinematográfica sobre lienzo #040407
- * (compatibilidad Onyx #030305), con micro-respiración en oro suave (#ecb613)
+ * (compatibilidad Onyx #080807), con micro-respiración en oro suave (#FFEEC8)
  * y tipografía Syne + Montserrat/Inter.
  * ════════════════════════════════════════════════════════════════════════════
  */
@@ -108,7 +108,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-14 sm:space-y-20">
       {/* ── HERO EMOCIONAL DE ALTO IMPACTO (HUMANO Y CÁLIDO) ──────────────── */}
       <header className="text-center space-y-6 max-w-4xl mx-auto">
-        <div className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#ecb613]/10 border border-amber-500/20 text-[#ecb613] text-xs font-inter font-semibold tracking-[0.14em] uppercase">
+        <div className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-[#FFEEC8]/10 border border-amber-500/20 text-[#FFEEC8] text-xs font-inter font-semibold tracking-[0.14em] uppercase">
           <span>✨ ALTA PRODUCCIÓN · GASTRONOMÍA DE CASERÍO · ARTISTAS</span>
         </div>
 
@@ -130,7 +130,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           </span>
           <a
             href={centralitaTelHref}
-            className="min-h-[44px] px-4 py-2 rounded-2xl bg-[#ecb613] text-[#040407] hover:bg-amber-300 transition-colors duration-200 font-montserrat text-xs sm:text-sm font-bold inline-flex items-center shadow-[0_0_24px_rgba(236,182,19,0.22)]"
+            className="min-h-[44px] px-4 py-2 rounded-2xl bg-[#FFEEC8] text-[#040407] hover:bg-amber-300 transition-colors duration-200 font-montserrat text-xs sm:text-sm font-bold inline-flex items-center shadow-[0_0_24px_rgba(236,182,19,0.22)]"
           >
             📞 Centralita Directa: {CENTRALITA_EAR_OS}
           </a>
@@ -145,20 +145,20 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
             <Link
               key={door.id}
               href={door.href}
-              className="group flex flex-col justify-between rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:shadow-[0_0_32px_rgba(236,182,19,0.16)] hover:-translate-y-1"
+              className="group flex flex-col justify-between rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 backdrop-blur-xl transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:shadow-[0_0_32px_rgba(236,182,19,0.16)] hover:-translate-y-1"
             >
               <div className="space-y-6">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] transition-transform duration-300 group-hover:scale-105 shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] transition-transform duration-300 group-hover:scale-105 shrink-0">
                     <Icon className="w-6 h-6" strokeWidth={1.5} />
                   </div>
-                  <span className="text-[11px] font-inter font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-amber-500/20 text-amber-300 text-right">
+                  <span className="text-[11px] font-inter font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-amber-500/20 text-amber-300 text-right">
                     {door.kicker}
                   </span>
                 </div>
 
                 <div className="space-y-3">
-                  <h2 className="font-syne font-bold text-[#f4f4f5] !text-xl sm:!text-2xl !leading-snug tracking-tight group-hover:text-[#ecb613] transition-colors">
+                  <h2 className="font-syne font-bold text-[#f4f4f5] !text-xl sm:!text-2xl !leading-snug tracking-tight group-hover:text-[#FFEEC8] transition-colors">
                     {door.title}
                   </h2>
                   <p className="font-montserrat text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
@@ -172,7 +172,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
                       <CheckCircle2
                         size={16}
                         strokeWidth={1.5}
-                        className="text-[#ecb613] shrink-0 mt-0.5"
+                        className="text-[#FFEEC8] shrink-0 mt-0.5"
                       />
                       <span>{item}</span>
                     </li>
@@ -181,7 +181,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
               </div>
 
               <div className="pt-6 mt-6 border-t border-amber-500/15">
-                <span className="w-full min-h-[44px] px-5 py-3 rounded-2xl bg-[#ecb613] text-[#040407] group-hover:bg-amber-300 transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm flex items-center justify-center text-center">
+                <span className="w-full min-h-[44px] px-5 py-3 rounded-2xl bg-[#FFEEC8] text-[#040407] group-hover:bg-amber-300 transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm flex items-center justify-center text-center">
                   {door.cta}
                 </span>
               </div>
@@ -193,10 +193,10 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
       {/* ── SECCIÓN SOCIAL Y REGALO EMOCIONAL ─────────────────────────────── */}
       <section aria-label="Cortesía para novios y compromiso social" className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {/* Cortesía Pulpetti 3D */}
-        <div className="rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ecb613]/45 transition-colors duration-300">
+        <div className="rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#FFEEC8]/45 transition-colors duration-300">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-amber-500/20 text-[#ecb613] font-inter text-xs font-semibold uppercase tracking-[0.12em]">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-amber-500/20 text-[#FFEEC8] font-inter text-xs font-semibold uppercase tracking-[0.12em]">
                 <LayoutGrid size={14} strokeWidth={1.5} />
                 <span>Cortesía para Novios · Valorado en {SEATING_PLANNER_COURTESY_EUR} €</span>
               </span>
@@ -206,7 +206,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
             </h2>
             <p className="font-montserrat text-sm sm:text-base text-zinc-300 leading-relaxed">
               Organiza cada mesa, las familias y las intolerancias alimentarias en un plano interactivo 3D sin hojas de cálculo interminables. Valorado en{' '}
-              <strong className="text-[#ecb613] font-semibold">
+              <strong className="text-[#FFEEC8] font-semibold">
                 {SEATING_PLANNER_COURTESY_EUR} € bonificado para novios
               </strong>{' '}
               al confirmar tu celebración.
@@ -215,7 +215,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           <div>
             <Link
               href="/seating-planner"
-              className="min-h-[44px] px-5 py-3 rounded-2xl bg-[#ecb613] text-[#040407] hover:bg-amber-300 transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm inline-flex items-center gap-2.5"
+              className="min-h-[44px] px-5 py-3 rounded-2xl bg-[#FFEEC8] text-[#040407] hover:bg-amber-300 transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm inline-flex items-center gap-2.5"
             >
               <span>Diseñar mis Mesas en 3D</span>
               <ArrowRight size={16} strokeWidth={1.75} />
@@ -224,10 +224,10 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
         </div>
 
         {/* Bloque Humanitario VIMUME */}
-        <div className="rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ecb613]/45 transition-colors duration-300">
+        <div className="rounded-3xl bg-[#08080e]/90 border border-amber-500/20 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#FFEEC8]/45 transition-colors duration-300">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-amber-500/20 text-amber-300 font-inter text-xs font-semibold uppercase tracking-[0.12em]">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-amber-500/20 text-amber-300 font-inter text-xs font-semibold uppercase tracking-[0.12em]">
                 <Heart size={14} strokeWidth={1.5} />
                 <span>Obra Social VIMUME · {vimumePct}% de Mediación</span>
               </span>
@@ -237,7 +237,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
             </h2>
             <p className="font-montserrat text-sm sm:text-base text-zinc-300 leading-relaxed">
               Celebrar con Sentido: El{' '}
-              <strong className="text-[#ecb613] font-semibold">{vimumePct}%</strong> de nuestra mediación financia música terapéutica para personas mayores en residencias.
+              <strong className="text-[#FFEEC8] font-semibold">{vimumePct}%</strong> de nuestra mediación financia música terapéutica para personas mayores en residencias.
             </p>
             <p className="font-inter text-xs sm:text-sm text-zinc-300">
               Reparto transparente: {artistPct}% íntegro para el artista · {earOsPct}% plataforma · {vimumePct}% terapias sonoras VIMUME.
@@ -246,7 +246,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           <div>
             <Link
               href="/vimume"
-              className="min-h-[44px] px-5 py-3 rounded-2xl bg-white/[0.04] border border-amber-500/30 text-[#f4f4f5] hover:bg-[#ecb613] hover:text-[#040407] transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm inline-flex items-center gap-2.5"
+              className="min-h-[44px] px-5 py-3 rounded-2xl bg-white/[0.04] border border-amber-500/30 text-[#f4f4f5] hover:bg-[#FFEEC8] hover:text-[#040407] transition-colors duration-200 font-montserrat font-bold text-xs sm:text-sm inline-flex items-center gap-2.5"
             >
               <span>Conocer el Proyecto VIMUME</span>
               <ArrowRight size={16} strokeWidth={1.75} />
@@ -258,7 +258,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
       {/* ── GARANTÍAS DE TRANQUILIDAD (4 PILARES CHAMPAGNE & GALA) ───────────── */}
       <section aria-label="Garantías de celebración" className="pt-8 border-t border-amber-500/20 space-y-6">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <span className="text-xs font-inter uppercase tracking-[0.18em] text-[#ecb613] font-semibold">
+          <span className="text-xs font-inter uppercase tracking-[0.18em] text-[#FFEEC8] font-semibold">
             TRATO DIRECTO · CONTRATO BLINDADO · CERO SORPRESAS
           </span>
           <h3 className="font-syne font-bold text-[#f4f4f5] !text-lg sm:!text-xl tracking-tight">
@@ -268,9 +268,9 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* 1. AIRBNB */}
-          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#ecb613]/45 transition-colors">
+          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#FFEEC8]/45 transition-colors">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#FFEEC8]/10 border border-amber-500/20">
                 <ShieldCheck size={14} strokeWidth={1.5} />
                 <span>AIRBNB</span>
               </span>
@@ -286,9 +286,9 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           </div>
 
           {/* 2. UBER */}
-          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#ecb613]/45 transition-colors">
+          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#FFEEC8]/45 transition-colors">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#FFEEC8]/10 border border-amber-500/20">
                 <Compass size={14} strokeWidth={1.5} />
                 <span>UBER</span>
               </span>
@@ -304,9 +304,9 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           </div>
 
           {/* 3. TINDER */}
-          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#ecb613]/45 transition-colors">
+          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#FFEEC8]/45 transition-colors">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#FFEEC8]/10 border border-amber-500/20">
                 <Sparkles size={14} strokeWidth={1.5} />
                 <span>TINDER</span>
               </span>
@@ -322,9 +322,9 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           </div>
 
           {/* 4. BODAS.NET */}
-          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#ecb613]/45 transition-colors">
+          <div className="p-6 rounded-2xl bg-[#08080e]/90 border border-amber-500/20 space-y-3 hover:border-[#FFEEC8]/45 transition-colors">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-amber-500/20">
+              <span className="inline-flex items-center gap-1.5 text-xs font-inter font-bold uppercase tracking-wider text-amber-300 px-2.5 py-1 rounded-lg bg-[#FFEEC8]/10 border border-amber-500/20">
                 <Crown size={14} strokeWidth={1.5} />
                 <span>BODAS.NET</span>
               </span>
@@ -344,29 +344,29 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
       {/* ── FOOTER DE GALA Y SALVAGUARDAS ─────────────────────────────────── */}
       <footer className="w-full max-w-full overflow-x-hidden pt-8 border-t border-amber-500/20 flex flex-col lg:flex-row items-center justify-between gap-4 text-sm leading-relaxed font-inter text-zinc-300">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Crown size={16} strokeWidth={1.5} className="text-[#ecb613] shrink-0" />
+          <Crown size={16} strokeWidth={1.5} className="text-[#FFEEC8] shrink-0" />
           <span>Productora EAR · Contratación Directa (52 Provincias)</span>
         </div>
         <nav aria-label="Enlaces principales" className="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 gap-y-2 text-sm leading-relaxed">
-          <Link href="/fincas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/fincas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Fincas
           </Link>
-          <Link href="/artistas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/artistas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Artistas
           </Link>
-          <Link href="/produccion" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/produccion" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Producción
           </Link>
-          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Cotizador
           </Link>
-          <Link href="/seating-planner" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/seating-planner" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Seating Planner
           </Link>
-          <Link href="/confianza" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/confianza" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Garantías
           </Link>
-          <Link href="/portal/proveedor" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#ecb613] transition-colors">
+          <Link href="/portal/proveedor" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Área Proveedor
           </Link>
         </nav>

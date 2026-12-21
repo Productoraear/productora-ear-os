@@ -35,7 +35,7 @@ const INSTITUTIONAL_OPTIONS = [
     desc: 'Demostración acústica in situ, catálogo de orquestas/mariachis y dossier técnico impreso sellado.',
     icon: Building2,
     tag: 'Presencial',
-    color: 'border-[#ecb613] text-[#ecb613]'
+    color: 'border-[#FFEEC8] text-[#FFEEC8]'
   },
   {
     id: 'VIDEO_EXPRESS',
@@ -121,7 +121,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-[#0b0b10] border border-[#ecb613]/40 rounded-[2.5rem] p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-[0_0_80px_rgba(236,182,19,0.15)] text-white space-y-6 relative"
+        className="bg-[#0b0b10] border border-[#FFEEC8]/40 rounded-[2.5rem] p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-[0_0_80px_rgba(236,182,19,0.15)] text-white space-y-6 relative"
       >
         
         {/* BOTÓN CERRAR */}
@@ -148,7 +148,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
             <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href={CENTRALITA.tel}
-                className="px-6 py-3 bg-[#ecb613] text-black font-mono text-xs font-bold uppercase rounded-xl inline-flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase rounded-xl inline-flex items-center justify-center gap-2"
               >
                 <Phone size={14} /> Llamar Centralita Directa
               </a>
@@ -164,11 +164,11 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
           <>
             {/* CABECERA */}
             <div className="space-y-2 border-b border-white/10 pb-6 pr-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold tracking-widest uppercase">
                 <ShieldCheck size={12} /> PROTOCOLO INSTITUCIONAL B2G
               </div>
               <h2 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tight font-syne text-white">
-                Agendar <span className="text-[#ecb613]">Presentación Institucional</span>
+                Agendar <span className="text-[#FFEEC8]">Presentación Institucional</span>
               </h2>
               <p className="text-xs text-slate-400 font-light">
                 Selecciona la modalidad de coordinación requerida para tu ayuntamiento, residencia o entidad pública.
@@ -192,7 +192,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                         onClick={() => setSelectedOption(opt.id)}
                         className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
                           isSelected
-                            ? 'bg-white/10 border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                            ? 'bg-white/10 border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                             : 'bg-white/5 border-white/5 hover:bg-white/10'
                         }`}
                       >
@@ -230,7 +230,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                     placeholder="Ayuntamiento / Entidad (ej: Ayto. de Pozuelo)"
                     value={entidad}
                     onChange={(e) => setEntidad(e.target.value)}
-                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <input
                     required
@@ -238,7 +238,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                     placeholder="Cargo (ej: Concejal de Festejos, Director)"
                     value={cargo}
                     onChange={(e) => setCargo(e.target.value)}
-                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <input
                     required
@@ -246,7 +246,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                     placeholder="Email Institucional (@ayto.es)"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <input
                     required
@@ -254,7 +254,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                     placeholder="Teléfono Directo de Contacto"
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
-                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -266,7 +266,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                   type="date"
                   value={fecha}
                   onChange={(e) => setFecha(e.target.value)}
-                  className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full h-11 bg-white/5 border border-white/10 rounded-xl px-3.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -275,7 +275,7 @@ export function InstitutionalBookingModal({ isOpen, onClose, defaultOption = 'PR
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-2xl bg-[#ecb613] hover:bg-[#d4a210] text-black font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 transition-all cursor-pointer active:scale-[0.99]"
+                  className="w-full py-4 rounded-2xl bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/20 transition-all cursor-pointer active:scale-[0.99]"
                 >
                   {isSubmitting ? (
                     <>

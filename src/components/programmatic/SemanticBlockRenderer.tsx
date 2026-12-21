@@ -603,7 +603,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
   const formattedIntent = intent.replace(/-/g, ' ');
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white overflow-hidden selection:bg-[#ecb613]/30">
+    <div className="relative min-h-screen bg-[#050505] text-white overflow-hidden selection:bg-[#FFEEC8]/30">
       {/* Mesh Gradient Background */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <motion.div
@@ -614,7 +614,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
         <motion.div
           animate={{ x: ['10%', '-15%', '20%', '10%'], y: ['20%', '-15%', '25%', '20%'], scale: [1.1, 0.85, 1.15, 1.1] }}
           transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-[20%] right-[-10%] w-[40%] h-[60%] bg-[#ecb613]/8 blur-[150px] rounded-full"
+          className="absolute top-[20%] right-[-10%] w-[40%] h-[60%] bg-[#FFEEC8]/8 blur-[150px] rounded-full"
         />
         <motion.div
           animate={{ x: ['-5%', '10%', '-15%', '-5%'], y: ['10%', '-20%', '15%', '10%'] }}
@@ -623,7 +623,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
         />
         <div
           className="absolute inset-0 opacity-[0.02] mix-blend-overlay"
-          style={{ backgroundImage: `radial-gradient(#ecb613 1px, transparent 1px)`, backgroundSize: '40px 40px' }}
+          style={{ backgroundImage: `radial-gradient(#FFEEC8 1px, transparent 1px)`, backgroundSize: '40px 40px' }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/80 via-transparent to-[#050505]" />
       </div>
@@ -632,7 +632,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
 
         {/* ━━━ Block 1: Hero Intent Block ━━━ */}
         <motion.div {...fadeUp} className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-widest mb-6">
             <Zap className="w-3.5 h-3.5" />
             <span>Respuesta Adaptada: {formattedIntent}</span>
           </div>
@@ -705,7 +705,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
           className="max-w-5xl mx-auto bg-[#0a0a0d] border border-white/10 rounded-3xl p-6 sm:p-8"
         >
           <div className="flex items-center gap-3 mb-4">
-            <Mic2 className="w-5 h-5 text-[#ecb613]" />
+            <Mic2 className="w-5 h-5 text-[#FFEEC8]" />
             <h3 className="text-lg sm:text-xl font-bold font-syne text-white">Infraestructura y Equipamiento Homologado</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-neutral-300 font-mono">
@@ -728,7 +728,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
           className="max-w-3xl mx-auto space-y-4"
         >
           <div className="text-center mb-6">
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">Respuestas Claras &amp; Precios</span>
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">Respuestas Claras &amp; Precios</span>
             <h3 className="text-xl font-bold font-syne text-white mt-1">Preguntas Frecuentes</h3>
           </div>
 

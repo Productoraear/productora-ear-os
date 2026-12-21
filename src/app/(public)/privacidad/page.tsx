@@ -8,7 +8,7 @@ export default function PrivacidadPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: '#030305',
+        backgroundColor: '#080807',
         color: '#e5e5e5',
         padding: '48px 24px',
         fontFamily: 'system-ui, sans-serif',

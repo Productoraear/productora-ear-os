@@ -163,15 +163,15 @@ export default function PanelAgentesPage(): React.JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-6 md:p-10 font-sans">
+    <div className="min-h-screen bg-[#080807] text-white p-6 md:p-10 font-sans">
       <div className="mx-auto max-w-6xl space-y-6">
         {/* TOP BAR */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
               <span className="flex h-3 w-3 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ecb613] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#ecb613]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFEEC8] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FFEEC8]"></span>
               </span>
               <h1 className="font-mono text-2xl font-bold tracking-tight text-white">
                 CENTRO DE MANDO // AGENTES EAR OS
@@ -195,7 +195,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="rounded-xl border border-white/10 bg-[#09090d] p-4">
             <span className="font-mono text-[10px] text-white/40 uppercase tracking-wider">CPU · Nodo</span>
-            <div className="mt-1 font-mono text-sm font-bold text-[#ecb613]">
+            <div className="mt-1 font-mono text-sm font-bold text-[#FFEEC8]">
               {hardware ? `${hardware.cpu.physicalCores} Cores / ${hardware.cpu.logicalCores} Hilos` : 'Sondeando…'}
             </div>
             <span className="block truncate font-mono text-xs text-white/60">
@@ -229,7 +229,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
               type="button"
               onClick={() => void replayDlq()}
               disabled={replaying || !fleet || fleet.dlq.depth === 0}
-              className="mt-1 rounded-md border border-[#ecb613]/40 bg-[#ecb613]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#ecb613] transition-all hover:bg-[#ecb613] hover:text-black disabled:cursor-not-allowed disabled:opacity-40"
+              className="mt-1 rounded-md border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FFEEC8] transition-all hover:bg-[#FFEEC8] hover:text-black disabled:cursor-not-allowed disabled:opacity-40"
             >
               {replaying ? 'Reintentando…' : '↻ Replay DLQ'}
             </button>
@@ -247,7 +247,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
                 <div
                   className={`max-w-[80%] rounded-2xl px-5 py-3.5 text-sm leading-relaxed shadow-lg ${
                     m.sender === 'user'
-                      ? 'rounded-tr-sm bg-gradient-to-r from-[#ecb613] to-[#d4a010] font-sans font-medium text-black'
+                      ? 'rounded-tr-sm bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] font-sans font-medium text-black'
                       : 'rounded-tl-sm border border-white/10 bg-[#0c0c14] text-white/90'
                   }`}
                 >
@@ -255,7 +255,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
 
                   {m.traces && m.traces.length > 0 && (
                     <div className="mt-3.5 border-t border-white/10 pt-3">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613]">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
                         ⚡ Trazas de Delegación en el Bus:
                       </span>
                       <div className="mt-2 space-y-1.5">
@@ -264,7 +264,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
                             key={tIdx}
                             className="flex items-start gap-2 rounded border border-white/5 bg-black/50 p-2 font-mono text-xs"
                           >
-                            <span className="rounded bg-[#ecb613]/20 px-1.5 py-0.5 text-[10px] text-[#ecb613]">
+                            <span className="rounded bg-[#FFEEC8]/20 px-1.5 py-0.5 text-[10px] text-[#FFEEC8]">
                               {t.to}
                             </span>
                             <span className="text-white/80">{t.reply.summary}</span>
@@ -285,7 +285,7 @@ export default function PanelAgentesPage(): React.JSX.Element {
               </div>
             ))}
             {loading && (
-              <div className="flex items-center gap-2 font-mono text-xs text-[#ecb613] animate-pulse">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#FFEEC8] animate-pulse">
                 <span>●</span>
                 <span>Omni-Supervisor coordinando a los agentes en el bus...</span>
               </div>
@@ -297,25 +297,25 @@ export default function PanelAgentesPage(): React.JSX.Element {
           <div className="flex flex-wrap gap-2 border-t border-white/10 bg-[#09090d] px-6 py-2.5">
             <button
               onClick={() => send('Cotiza un bolo de Edwin Agudelo en Toledo a 120 km terminando a las 3:30 AM para 150 personas')}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white"
             >
               📊 Cotizar bolo 120km Toledo
             </button>
             <button
               onClick={() => send('Calcula el rider acústico de presión sonora para 200 invitados en boda exterior')}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white"
             >
               🔊 Rider acústico 200 pax
             </button>
             <button
               onClick={() => send('Audita si una propuesta de 12.500 € cumple el límite menor B2G de la LCSP')}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white"
             >
               ⚖️ Licitación menor B2G (Art. 118)
             </button>
             <button
               onClick={() => send('Estima el protocolo VIMUME de 4 sesiones a 40 Hz y su deducción en IRPF Ley 49/2002')}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white"
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white"
             >
               🧠 VIMUME 40 Hz & Deducción
             </button>
@@ -335,13 +335,13 @@ export default function PanelAgentesPage(): React.JSX.Element {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Escribe tu consulta o pide asistencia al Omni-Supervisor (ej. 'cotiza un bolo', 'redacta un contrato')..."
-                className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-3 font-mono text-sm text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none focus:ring-1 focus:ring-[#ecb613]"
+                className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-3 font-mono text-sm text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-black transition-all hover:scale-105 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-black transition-all hover:scale-105 disabled:opacity-50"
               >
                 <span>ENVIAR</span>
                 <span>➔</span>

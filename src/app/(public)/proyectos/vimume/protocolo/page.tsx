@@ -21,22 +21,22 @@ import Link from 'next/link';
  */
 export default function ProtocoloPage() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🖼️ HERO SECTION */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#050505]" />
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ecb613]/5 blur-[150px] rounded-full" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFEEC8]/5 blur-[150px] rounded-full" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center space-y-8">
           <Link 
             href="/vimume" 
-            className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/40 hover:text-[#ecb613] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/40 hover:text-[#FFEEC8] transition-colors mb-8"
           >
             <ArrowLeft size={14} /> Volver al Hub VIMUME
           </Link>
           <h1 className="text-6xl md:text-9xl font-black uppercase tracking-tighter leading-none italic">
             PROTOCOLO <br />
-            <span className="text-[#ecb613]">V2.0</span>
+            <span className="text-[#FFEEC8]">V2.0</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/50 max-w-3xl mx-auto italic">
             "De espectáculos musicales a intervenciones terapéuticas medibles. Metodología VIMUME para centros de vanguardia."
@@ -59,9 +59,9 @@ export default function ProtocoloPage() {
               whileInView={{ opacity: 1, y: 0 }}
               className="p-8 bg-white/[0.02] border border-white/5 rounded-3xl space-y-4"
             >
-              <item.icon size={24} className="text-[#ecb613]" />
+              <item.icon size={24} className="text-[#FFEEC8]" />
               <div className="space-y-1">
-                <p className="text-[8px] font-black uppercase tracking-[0.3em] text-[#ecb613]">{item.label}</p>
+                <p className="text-[8px] font-black uppercase tracking-[0.3em] text-[#FFEEC8]">{item.label}</p>
                 <h3 className="text-xl font-black italic uppercase tracking-tighter">{item.title}</h3>
               </div>
               <p className="text-white/40 text-xs leading-relaxed italic">"{item.desc}"</p>
@@ -73,15 +73,15 @@ export default function ProtocoloPage() {
       {/* 📋 DETAILED PHASES */}
       <section className="px-6 py-20 max-w-4xl mx-auto space-y-32">
         <div className="space-y-12">
-          <h2 className="text-5xl font-black uppercase italic tracking-tighter text-[#ecb613]">Filosofía del Protocolo</h2>
+          <h2 className="text-5xl font-black uppercase italic tracking-tighter text-[#FFEEC8]">Filosofía del Protocolo</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="p-8 bg-white/5 rounded-3xl border border-white/5 space-y-4">
               <p className="text-[10px] font-black uppercase tracking-widest text-white/30">Antes (v1.0)</p>
               <p className="text-white/50 text-sm italic italic">"Artistas llegan → Tocan canciones bonitas → Residentes se emocionan → Fin"</p>
             </div>
-            <div className="p-8 bg-[#ecb613]/10 rounded-3xl border border-[#ecb613]/20 space-y-4">
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#ecb613]">Ahora (v2.0)</p>
-              <p className="text-[#ecb613] text-sm italic font-bold">"Evaluación → Activación → Evocación 40Hz → Conexión → Anclaje → Medición"</p>
+            <div className="p-8 bg-[#FFEEC8]/10 rounded-3xl border border-[#FFEEC8]/20 space-y-4">
+              <p className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Ahora (v2.0)</p>
+              <p className="text-[#FFEEC8] text-sm italic font-bold">"Evaluación → Activación → Evocación 40Hz → Conexión → Anclaje → Medición"</p>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function ProtocoloPage() {
             <Calendar size={120} />
           </div>
           <div className="space-y-4 relative z-10">
-            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-[#ecb613]">Informe de Sesión</h3>
+            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-[#FFEEC8]">Informe de Sesión</h3>
             <p className="text-white/40 text-sm italic">Ejemplo de entregable institucional generado por el sistema.</p>
           </div>
           <div className="space-y-6 bg-black/40 p-8 rounded-3xl border border-white/5 relative z-10">
@@ -116,8 +116,8 @@ export default function ProtocoloPage() {
               <span className="text-white/60 font-bold">4.2 / 10</span>
             </div>
             <div className="flex justify-between border-b border-white/5 pb-4">
-              <span className="text-[10px] font-black uppercase text-[#ecb613] tracking-widest font-bold">Ánimo POST-sesión</span>
-              <span className="text-[#ecb613] font-black">+3.6 pts</span>
+              <span className="text-[10px] font-black uppercase text-[#FFEEC8] tracking-widest font-bold">Ánimo POST-sesión</span>
+              <span className="text-[#FFEEC8] font-black">+3.6 pts</span>
             </div>
             <div className="flex justify-between border-b border-white/5 pb-4">
               <span className="text-[10px] font-black uppercase text-white/30 tracking-widest">Participación Instrumental</span>
@@ -132,17 +132,17 @@ export default function ProtocoloPage() {
       </section>
 
       {/* 🧲 LEAD MAGNET & RECURSIVE LINKING */}
-      <section className="px-6 py-32 bg-[#ecb613]/5 border-y border-[#ecb613]/10">
+      <section className="px-6 py-32 bg-[#FFEEC8]/5 border-y border-[#FFEEC8]/10">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
             <h2 className="text-5xl font-black uppercase italic tracking-tighter leading-none">
               Checklist de <br />
-              <span className="text-[#ecb613]">Humanización</span>
+              <span className="text-[#FFEEC8]">Humanización</span>
             </h2>
             <p className="text-white/50 text-xl leading-relaxed italic">
               "Descargue la guía de auditoría sensorial para centros de día y residencias. ¿Qué evaluar antes de implantar un programa musical?"
             </p>
-            <button className="px-12 py-5 bg-[#ecb613] text-black rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-3 hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
+            <button className="px-12 py-5 bg-[#FFEEC8] text-black rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-3 hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
               <Download size={18} /> Descargar Checklist VIMUME
             </button>
           </div>
@@ -157,13 +157,13 @@ export default function ProtocoloPage() {
               <Link 
                 key={i} 
                 href={link.href}
-                className="p-8 bg-black border border-white/5 rounded-3xl flex items-center justify-between group hover:border-[#ecb613]/50 transition-all"
+                className="p-8 bg-black border border-white/5 rounded-3xl flex items-center justify-between group hover:border-[#FFEEC8]/50 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <link.icon size={20} className="text-[#ecb613]/40 group-hover:text-[#ecb613]" />
+                  <link.icon size={20} className="text-[#FFEEC8]/40 group-hover:text-[#FFEEC8]" />
                   <span className="font-black text-sm uppercase tracking-tighter group-hover:translate-x-2 transition-transform">{link.title}</span>
                 </div>
-                <ArrowLeft size={16} className="rotate-180 text-white/20 group-hover:text-[#ecb613]" />
+                <ArrowLeft size={16} className="rotate-180 text-white/20 group-hover:text-[#FFEEC8]" />
               </Link>
             ))}
           </div>

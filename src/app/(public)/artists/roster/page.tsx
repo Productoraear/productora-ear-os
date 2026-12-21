@@ -54,8 +54,8 @@ function LoadingState(): React.ReactElement {
       aria-busy="true"
       className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-16 flex flex-col items-center justify-center text-center space-y-6"
     >
-      <div className="w-16 h-16 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 flex items-center justify-center">
-        <Loader2 size={24} className="text-[#ecb613] animate-spin" aria-hidden="true" />
+      <div className="w-16 h-16 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 flex items-center justify-center">
+        <Loader2 size={24} className="text-[#FFEEC8] animate-spin" aria-hidden="true" />
       </div>
       <div className="space-y-2">
         <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">
@@ -81,8 +81,8 @@ function EmptyState(): React.ReactElement {
       aria-live="polite"
       className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-16 flex flex-col items-center justify-center text-center space-y-6"
     >
-      <div className="w-16 h-16 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 flex items-center justify-center">
-        <Users size={24} className="text-[#ecb613]" aria-hidden="true" />
+      <div className="w-16 h-16 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 flex items-center justify-center">
+        <Users size={24} className="text-[#FFEEC8]" aria-hidden="true" />
       </div>
       <div className="space-y-2">
         <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">
@@ -94,7 +94,7 @@ function EmptyState(): React.ReactElement {
       </div>
       <Link
         href="/"
-        className="bg-white/5 hover:bg-white text-white hover:text-black px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+        className="bg-white/5 hover:bg-white text-white hover:text-black px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
       >
         Volver al inicio <ArrowRight size={12} aria-hidden="true" />
       </Link>
@@ -142,7 +142,7 @@ function RosterHeader({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+        <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
           Roster
         </span>
         <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -172,7 +172,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
 
   if (loadError) {
     return (
-      <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans">
+      <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans">
         <div className="max-w-7xl mx-auto px-6">
           <ErrorState message={loadError} />
         </div>
@@ -182,7 +182,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
 
   if (artists.length === 0) {
     return (
-      <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans">
+      <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans">
         <div className="max-w-7xl mx-auto px-6 space-y-16">
           <RosterHeader
             totalArtists={0}
@@ -199,7 +199,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
   const { totalArtists, totalRoles, totalCities, topRoles, topCities } = computeRosterStats(artists);
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans">
       <div className="max-w-7xl mx-auto px-6 space-y-16">
         {/* Header */}
         <RosterHeader
@@ -211,7 +211,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
         {/* Datos reales del roster */}
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-[#0b0b0b] border border-white/5 rounded-3xl p-8 space-y-4">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#ecb613]">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FFEEC8]">
               Distribución por rol
             </h2>
             {topRoles.length === 0 ? (
@@ -232,7 +232,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
             )}
           </div>
           <div className="bg-[#0b0b0b] border border-white/5 rounded-3xl p-8 space-y-4">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#ecb613]">
+            <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FFEEC8]">
               Base por ciudad
             </h2>
             {topCities.length === 0 ? (
@@ -259,13 +259,13 @@ export default function PublicArtistRosterPage(): React.ReactElement {
           {artists.map((artist) => (
             <div
               key={artist.id}
-              className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 flex flex-col justify-between hover:border-[#ecb613]/30 transition-all group"
+              className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 flex flex-col justify-between hover:border-[#FFEEC8]/30 transition-all group"
             >
               <div className="space-y-6">
                 <div className="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest">
-                  <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" /> {artist.homeBase}
+                  <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" /> {artist.homeBase}
                 </div>
-                <h2 className="text-3xl md:text-4xl font-black uppercase text-white font-syne group-hover:text-[#ecb613] transition-colors">
+                <h2 className="text-3xl md:text-4xl font-black uppercase text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
                   {artist.displayName}
                 </h2>
                 <p className="text-white/50 text-sm leading-relaxed">
@@ -276,7 +276,7 @@ export default function PublicArtistRosterPage(): React.ReactElement {
               <div className="pt-8 mt-8 border-t border-white/5 flex items-center justify-between">
                 <Link
                   href={`/artists/${artist.slug}`}
-                  className="bg-white/5 hover:bg-white text-white hover:text-black px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="bg-white/5 hover:bg-white text-white hover:text-black px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   Ver Perfil <ArrowRight size={12} aria-hidden="true" />
                 </Link>

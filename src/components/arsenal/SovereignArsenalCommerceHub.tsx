@@ -22,7 +22,7 @@ import { TARIFA_BASE_SOLISTA_EUR, DEPOSITO_STRIPE_EUR } from "@/lib/constants/ea
  * SOVEREIGN ARSENAL COMMERCE HUB — OMEGA DIAMANTE V10
  * ══════════════════════════════════════════════════════════════════════════════
  * Componente híbrido: E-commerce Audiovisual + SaaS Calibrador + Directorio de Stock.
- * Diseñado con estética OLED ultra-profunda (#030305), acentos oro (#ecb613) y rubí (#D94F4F).
+ * Diseñado con estética OLED ultra-profunda (#080807), acentos oro (#FFEEC8) y rubí (#E5412D).
  * Código 100% offline, adaptado con micro-interacciones inspiradas en 21st.dev.
  */
 
@@ -150,14 +150,14 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
     <section className="relative mx-auto my-16 max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
       {/* 1. CABECERA & INTELIGENCIA ACÚSTICA */}
       <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-8 backdrop-blur-md relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#ecb613]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
               <ShieldCheck className="w-3.5 h-3.5" /> E-Commerce Audiovisual S-Class
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Arsenal Técnico de Élite & <span className="text-[#ecb613]">Stock en Tiempo Real</span>
+              Arsenal Técnico de Élite & <span className="text-[#FFEEC8]">Stock en Tiempo Real</span>
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl">
               Alquiler directo sin intermediarios. Configura tu rider homologado bajo la Ley 37/2003 del Ruido.
@@ -169,7 +169,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono uppercase text-zinc-400">Calibrador sonido profesional calibrado</span>
-              <span className="text-xs font-mono text-[#ecb613]">{guestsCount} Invitados</span>
+              <span className="text-xs font-mono text-[#FFEEC8]">{guestsCount} Invitados</span>
             </div>
             <input
               type="range"
@@ -178,7 +178,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               step="10"
               value={guestsCount}
               onChange={(e) => setGuestsCount(Number(e.target.value))}
-              className="w-full accent-[#ecb613] bg-white/[0.06] rounded-lg cursor-pointer h-2"
+              className="w-full accent-[#FFEEC8] bg-white/[0.06] rounded-lg cursor-pointer h-2"
             />
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="rounded-xl border border-white/5 bg-black/40 p-3 text-center">
@@ -187,7 +187,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               </div>
               <div className="rounded-xl border border-white/5 bg-black/40 p-3 text-center">
                 <span className="text-[10px] uppercase font-mono text-zinc-400">Presión Legal</span>
-                <p className="text-lg font-bold text-[#ecb613]">&lt; 85 dBA</p>
+                <p className="text-lg font-bold text-[#FFEEC8]">&lt; 85 dBA</p>
               </div>
             </div>
           </div>
@@ -205,7 +205,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               onClick={() => setSelectedCat(cat.id)}
               className={`shrink-0 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all duration-300 ease-out border ${
                 isActive
-                  ? "bg-[#ecb613] text-[#030305] border-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.3)]"
+                  ? "bg-[#FFEEC8] text-[#080807] border-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.3)]"
                   : "bg-white/[0.03] text-zinc-400 border-white/10 hover:border-white/20 hover:text-white"
               }`}
             >
@@ -229,12 +229,12 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
               key={item.id}
               className={`rounded-3xl border p-6 flex flex-col justify-between backdrop-blur-md relative transition-all duration-300 ${
                 item.popular
-                  ? "border-[#ecb613]/40 bg-[#09090d]/90 shadow-[0_4px_24px_-4px_rgba(236,182,19,0.1)]"
+                  ? "border-[#FFEEC8]/40 bg-[#09090d]/90 shadow-[0_4px_24px_-4px_rgba(236,182,19,0.1)]"
                   : "border-white/10 bg-[#09090d]/60 hover:border-white/20"
               }`}
             >
               {item.popular && (
-                <span className="absolute top-5 right-5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[#ecb613]">
+                <span className="absolute top-5 right-5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-[#FFEEC8]">
                   Rider Oficial
                 </span>
               )}
@@ -269,7 +269,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
 
                 <button
                   onClick={() => addToCart(item.id)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#ecb613] hover:text-[#030305] text-white px-4 py-2 text-xs font-bold transition-all duration-300"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#FFEEC8] hover:text-[#080807] text-white px-4 py-2 text-xs font-bold transition-all duration-300"
                 >
                   <Plus className="w-3.5 h-3.5" /> Añadir
                 </button>
@@ -284,10 +284,10 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
         <motion.div
           initial={shouldReduceMotion ? false : { y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="fixed bottom-6 left-4 right-4 max-w-4xl mx-auto rounded-3xl border border-[#ecb613]/50 bg-[#030305]/95 p-5 backdrop-blur-xl shadow-[0_0_25px_rgba(236,182,19,0.12)] z-50 flex flex-wrap items-center justify-between gap-4"
+          className="fixed bottom-6 left-4 right-4 max-w-4xl mx-auto rounded-3xl border border-[#FFEEC8]/50 bg-[#080807]/95 p-5 backdrop-blur-xl shadow-[0_0_25px_rgba(236,182,19,0.12)] z-50 flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="h-10 w-10 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <ShoppingCart className="w-5 h-5" />
             </div>
             <div>
@@ -303,7 +303,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
           <div className="flex items-center gap-3">
             <a
               href={`/reservar/solista?items=${Object.keys(cart).join(",")}&intent=alquiler`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#ecb613] hover:bg-[#f5cf5b] text-[#030305] px-6 py-3 text-xs font-extrabold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(236,182,19,0.4)]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FFEEC8] hover:bg-[#f5cf5b] text-[#080807] px-6 py-3 text-xs font-extrabold uppercase tracking-wider transition-all duration-300 shadow-[0_0_20px_rgba(236,182,19,0.4)]"
             >
               Bloquear con {DEPOSITO_STRIPE_EUR} € <ArrowRight className="w-4 h-4" />
             </a>

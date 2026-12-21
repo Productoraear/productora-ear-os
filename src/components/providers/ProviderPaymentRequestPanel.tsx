@@ -36,7 +36,7 @@ interface ProviderPaymentRequestPanelProps {
 }
 
 const FIELD_CLASS =
-  'w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:border-[#ecb613]/60 focus:outline-none transition-colors duration-300';
+  'w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:border-[#FFEEC8]/60 focus:outline-none transition-colors duration-300';
 const LABEL_CLASS = 'text-[10px] font-mono uppercase tracking-widest text-zinc-400';
 
 export function ProviderPaymentRequestPanel({
@@ -105,7 +105,7 @@ export function ProviderPaymentRequestPanel({
   return (
     <div className="p-5 sm:p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md space-y-4">
       <div className="space-y-1">
-        <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+        <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
           Cobro directo con el proveedor
         </span>
         <h4 className="text-base font-bold text-white font-syne">
@@ -127,7 +127,7 @@ export function ProviderPaymentRequestPanel({
                 setOpenKind(offer.kind);
                 setError(null);
               }}
-              className="px-3.5 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/40 text-[#ecb613] text-xs font-bold hover:bg-[#ecb613]/25 transition-all duration-300 ease-out"
+              className="px-3.5 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-bold hover:bg-[#FFEEC8]/25 transition-all duration-300 ease-out"
             >
               Pedir {offer.label}
             </button>
@@ -138,7 +138,7 @@ export function ProviderPaymentRequestPanel({
       {openKind !== null && (
         <form onSubmit={submit} className="space-y-3">
           <p className="text-[11px] font-mono text-zinc-300">
-            Solicitando: <span className="text-[#ecb613] font-bold">{activeLabel}</span>
+            Solicitando: <span className="text-[#FFEEC8] font-bold">{activeLabel}</span>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <label className="space-y-1 block">
@@ -193,7 +193,7 @@ export function ProviderPaymentRequestPanel({
             <button
               type="submit"
               disabled={pending}
-              className="px-4 py-2.5 rounded-xl bg-[#ecb613] text-black text-xs font-black uppercase tracking-wide hover:bg-[#f5c62a] transition-colors duration-300 disabled:opacity-60"
+              className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] text-black text-xs font-black uppercase tracking-wide hover:bg-[#f5c62a] transition-colors duration-300 disabled:opacity-60"
             >
               {pending ? 'Verificando…' : 'Ver datos de pago'}
             </button>
@@ -209,7 +209,7 @@ export function ProviderPaymentRequestPanel({
       )}
 
       {error !== null && (
-        <p role="alert" className="text-xs text-[#D94F4F] font-mono leading-relaxed">
+        <p role="alert" className="text-xs text-[#E5412D] font-mono leading-relaxed">
           {error}
         </p>
       )}
@@ -217,8 +217,8 @@ export function ProviderPaymentRequestPanel({
       {delivered !== null && (
         <div className="space-y-2.5" aria-live="polite">
           {delivered.map((method) => (
-            <div key={method.kind} className="p-3.5 rounded-2xl bg-black/40 border border-[#ecb613]/30 space-y-1.5">
-              <span className="block text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+            <div key={method.kind} className="p-3.5 rounded-2xl bg-black/40 border border-[#FFEEC8]/30 space-y-1.5">
+              <span className="block text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
                 {method.label}
               </span>
               {method.reference !== null && (

@@ -64,7 +64,7 @@ export function MasterUrlGovernanceMatrix() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 text-[#ecb613] font-mono text-[10px] font-bold border border-[#ecb613]/30">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] font-mono text-[10px] font-bold border border-[#FFEEC8]/30">
               AUDITORÍA S-CLASS ACTIVA
             </span>
             <span className="text-zinc-500 font-mono text-[11px]">2.054 URLs Canónicas</span>
@@ -97,14 +97,14 @@ export function MasterUrlGovernanceMatrix() {
             placeholder="Buscar ruta (ej. /ezkertza-berria, /bodas)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#050507] border border-white/10 rounded-xl pl-10 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-[#050507] border border-white/10 rounded-xl pl-10 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-[#050507] border border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#ecb613]"
+          className="bg-[#050507] border border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#FFEEC8]"
         >
           <option value="ALL">Todos los Estados (Público, Revisión, Pendiente)</option>
           <option value="PUBLICO">🟢 Solo Públicos (En Producción)</option>
@@ -116,7 +116,7 @@ export function MasterUrlGovernanceMatrix() {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="bg-[#050507] border border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#ecb613]"
+          className="bg-[#050507] border border-white/10 rounded-xl px-3 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#FFEEC8]"
         >
           <option value="ALL">Todas las Categorías</option>
           <option value="CORE">Flujos de Dinero (CORE)</option>
@@ -146,7 +146,7 @@ export function MasterUrlGovernanceMatrix() {
                   <Link
                     href={item.path}
                     target="_blank"
-                    className="text-cyan-400 hover:text-[#ecb613] hover:underline flex items-center gap-1 font-semibold"
+                    className="text-cyan-400 hover:text-[#FFEEC8] hover:underline flex items-center gap-1 font-semibold"
                   >
                     <span>🔗</span> {item.path}
                   </Link>
@@ -174,7 +174,7 @@ export function MasterUrlGovernanceMatrix() {
                   <select
                     value={item.status}
                     onChange={(e) => updateItemStatus(item.path, e.target.value as UrlStatus)}
-                    className="bg-black/60 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none focus:border-[#ecb613]"
+                    className="bg-black/60 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-zinc-200 focus:outline-none focus:border-[#FFEEC8]"
                   >
                     <option value="PUBLICO">Público</option>
                     <option value="REVISADO">Revisado</option>
@@ -186,7 +186,7 @@ export function MasterUrlGovernanceMatrix() {
                   <Link
                     href={item.path}
                     target="_blank"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#ecb613]/10 hover:bg-[#ecb613] text-[#ecb613] hover:text-black font-bold text-[10px] transition-all"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFEEC8]/10 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black font-bold text-[10px] transition-all"
                   >
                     Probar <ExternalLink size={11} />
                   </Link>

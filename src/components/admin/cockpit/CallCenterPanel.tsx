@@ -122,7 +122,7 @@ export default function CallCenterPanel({
             <select
               value={leadId}
               onChange={(event) => setLeadId(event.target.value)}
-              className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 focus:border-[#ecb613]/60 focus:outline-none"
+              className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 focus:border-[#FFEEC8]/60 focus:outline-none"
             >
               <option value="">Elige un cliente…</option>
               {options.map((option) => (
@@ -140,7 +140,7 @@ export default function CallCenterPanel({
               onChange={(event) => setMessage(event.target.value)}
               rows={3}
               placeholder="Escribe la respuesta que se enviará al cliente."
-              className="rounded-lg border border-white/10 bg-[#050508] p-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#ecb613]/60 focus:outline-none"
+              className="rounded-lg border border-white/10 bg-[#050508] p-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#FFEEC8]/60 focus:outline-none"
             />
           </label>
 
@@ -150,7 +150,7 @@ export default function CallCenterPanel({
             disabled={!ready}
             className={`min-h-[44px] rounded-lg text-xs font-bold ${
               ready
-                ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f]'
+                ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f]'
                 : 'cursor-not-allowed bg-white/[0.06] text-zinc-500'
             }`}
           >
@@ -159,7 +159,7 @@ export default function CallCenterPanel({
 
           {state.text ? (
             <p
-              className={`text-[11px] ${state.ok ? 'text-emerald-400' : 'text-[#D94F4F]'}`}
+              className={`text-[11px] ${state.ok ? 'text-emerald-400' : 'text-[#E5412D]'}`}
               role="status"
             >
               {state.text}

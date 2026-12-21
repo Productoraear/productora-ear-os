@@ -95,12 +95,12 @@ export default function MariachiCulturalDiplomacy() {
     return (
         <div id="diplomacia-cultural" className="space-y-10">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
                     <Globe2 size={14} />
                     Diplomacia Cultural · Soft Power · Hermanamiento
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
-                    Del Escenario a la <span className="text-[#ecb613]">Marca País</span>
+                    Del Escenario a la <span className="text-[#FFEEC8]">Marca País</span>
                 </h2>
                 <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
                     El mariachi no es solo música: es la figura emblemática más reconocible de la cultura iberoamericana.
@@ -112,7 +112,7 @@ export default function MariachiCulturalDiplomacy() {
             {/* Manifiesto de lo que NO hacemos (realismo) */}
             <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8">
                 <div className="flex items-start gap-3">
-                    <ScrollText size={20} className="text-[#ecb613] shrink-0 mt-1" />
+                    <ScrollText size={20} className="text-[#FFEEC8] shrink-0 mt-1" />
                     <div className="space-y-2 text-sm text-white/70">
                         <h3 className="font-bold font-syne text-white text-base">Nuestra doctrina de dato verificado en el sector público</h3>
                         <p>
@@ -128,10 +128,10 @@ export default function MariachiCulturalDiplomacy() {
                 {TIERS.map((t) => (
                     <div
                         key={t.id}
-                        className="rounded-3xl bg-[#060609] border border-white/10 hover:border-[#ecb613]/40 p-6 md:p-8 flex flex-col justify-between space-y-5 transition-all duration-300"
+                        className="rounded-3xl bg-[#060609] border border-white/10 hover:border-[#FFEEC8]/40 p-6 md:p-8 flex flex-col justify-between space-y-5 transition-all duration-300"
                     >
                         <div className="space-y-3">
-                            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+                            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                                 {t.icon}
                                 {t.audience}
                             </span>
@@ -140,7 +140,7 @@ export default function MariachiCulturalDiplomacy() {
                             <ul className="space-y-2 pt-1">
                                 {t.bullets.map((b) => (
                                     <li key={b} className="flex gap-2 text-xs text-white/70">
-                                        <Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />
+                                        <Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                                         {b}
                                     </li>
                                 ))}
@@ -151,7 +151,7 @@ export default function MariachiCulturalDiplomacy() {
                             href={`https://wa.me/34693693048?text=${encodeURIComponent(t.waMessage)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
                         >
                             <MessageCircle size={14} /> {t.cta}
                         </a>
@@ -161,7 +161,7 @@ export default function MariachiCulturalDiplomacy() {
 
             {/* Cierre: un solo ecosistema */}
             <div className="rounded-3xl bg-gradient-to-r from-[#0d0d15] via-[#09090e] to-[#0d0d15] border border-white/10 p-6 md:p-8 space-y-3 text-center">
-                <Music size={22} className="text-[#ecb613] mx-auto" />
+                <Music size={22} className="text-[#FFEEC8] mx-auto" />
                 <p className="text-sm text-white/70 max-w-3xl mx-auto font-sans leading-relaxed">
                     Un mismo ecosistema cubre la recepción de una embajada, el concierto de una feria patronal y la sesión
                     regalada a los mayores de un municipio hermano. Sin intermediarios: producción, facturación FACe e

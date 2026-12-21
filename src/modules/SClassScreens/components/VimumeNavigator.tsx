@@ -27,13 +27,13 @@ const NAV_ITEMS = [
   { id: 'TRACKER', label: 'Métrica Clínica', icon: Activity, color: 'text-blue-400' },
   { id: 'SOCIAL', label: 'Impacto ODS', icon: Heart, color: 'text-pink-400' },
   { id: 'LEGACY', label: 'Viaje Musical', icon: Music, color: 'text-purple-400' },
-  { id: 'ATLAS', label: 'Bóveda de Datos', icon: Database, color: 'text-[#ecb613]' },
+  { id: 'ATLAS', label: 'Bóveda de Datos', icon: Database, color: 'text-[#FFEEC8]' },
   { id: 'PROJECTS', label: 'Proyectos VIMUME', icon: Layers, color: 'text-emerald-400' },
 ] as const;
 
 export default function VimumeNavigator({ activeView, onViewChange }: VimumeNavigatorProps) {
   return (
-    <nav className="w-full h-24 bg-[#0a0a0a]/80 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] flex items-center justify-between px-10 z-30 shrink-0 select-none">
+    <nav className="w-full h-24 bg-[#11110F]/80 backdrop-blur-3xl border border-white/5 rounded-[2.5rem] flex items-center justify-between px-10 z-30 shrink-0 select-none">
       <div className="flex items-center gap-6">
         <div className="flex flex-col">
           <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.4em] leading-tight">Vertical</span>

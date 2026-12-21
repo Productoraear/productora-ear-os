@@ -24,7 +24,7 @@ export function SovereignHomeClosingSection() {
 
   return (
     <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-950/90 via-black to-[#030305] p-8 sm:p-12 backdrop-blur-2xl relative overflow-hidden shadow-2xl">
+      <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-950/90 via-black to-[#080807] p-8 sm:p-12 backdrop-blur-2xl relative overflow-hidden shadow-2xl">
         {/* Glow de Fondo */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />

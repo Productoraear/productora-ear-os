@@ -76,9 +76,9 @@ const waLink = (text: string) =>
   `https://wa.me/34693693048?text=${encodeURIComponent(text)}`;
 
 const SPOTLIGHT_STYLES: Record<SpotlightAccent, string> = {
-  gold: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
-  ruby: 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]',
-  cyan: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
+  gold: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
+  ruby: 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]',
+  cyan: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
 };
 
 /** Título de menú sin el paréntesis de métricas (el dato va en el badge). */
@@ -89,7 +89,7 @@ const dockItemClass = (active: boolean) =>
     'flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1',
     'font-mono text-[9px] font-bold uppercase tracking-wider touch-manipulation select-none',
     'transition-all duration-300 ease-out active:scale-95',
-    active ? 'bg-white/10 text-[#ecb613]' : 'text-zinc-400 hover:text-white'
+    active ? 'bg-white/10 text-[#FFEEC8]' : 'text-zinc-400 hover:text-white'
   );
 
 /**
@@ -197,9 +197,9 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
 
   // Un solo acento por vista (Taste Engine): oro · rubí · cyan
   const accentColor = useMemo(() => {
-    if (isArtistas) return '#D94F4F';
-    if (isProveedor || isB2G) return '#ecb613';
-    return '#ecb613';
+    if (isArtistas) return '#E5412D';
+    if (isProveedor || isB2G) return '#FFEEC8';
+    return '#FFEEC8';
   }, [isArtistas, isProveedor, isB2G]);
 
   const home = useMemo<{ href: string; label: string }>(() => {
@@ -600,7 +600,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                         });
                         closeSheet();
                       }}
-                      className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 text-[#D94F4F] transition-all duration-300 ease-out hover:bg-[#D94F4F]/20 active:scale-[0.99]"
+                      className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-3 text-[#E5412D] transition-all duration-300 ease-out hover:bg-[#E5412D]/20 active:scale-[0.99]"
                     >
                       <Activity size={18} className="shrink-0" />
                       <span className="font-syne text-sm font-bold">Urgencia &lt; 7 días</span>
@@ -665,13 +665,13 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
             className={dockItemClass(false)}
           >
             <span className="relative flex items-center justify-center">
-              <Bot size={18} strokeWidth={2.2} className="text-[#ecb613]" />
+              <Bot size={18} strokeWidth={2.2} className="text-[#FFEEC8]" />
               <span className="absolute -top-1 -right-1 flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
             </span>
-            <span className="text-[#ecb613]">Agente</span>
+            <span className="text-[#FFEEC8]">Agente</span>
           </button>
 
           {/* 3 · CONTACTO DIRECTO */}

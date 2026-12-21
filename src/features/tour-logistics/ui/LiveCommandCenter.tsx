@@ -47,12 +47,12 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
       {/* Header Logístico */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-white/10 p-6">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-[#ecb613]/10 rounded-xl flex items-center justify-center border border-[#ecb613]/30">
-            <Radio className="text-[#ecb613] animate-pulse" size={24} />
+          <div className="w-12 h-12 bg-[#FFEEC8]/10 rounded-xl flex items-center justify-center border border-[#FFEEC8]/30">
+            <Radio className="text-[#FFEEC8] animate-pulse" size={24} />
           </div>
           <div>
             <h2 className="text-2xl font-black uppercase tracking-tighter text-white font-syne">
-              Radar Nacional <span className="text-[#ecb613]">Multiorigen</span>
+              Radar Nacional <span className="text-[#FFEEC8]">Multiorigen</span>
             </h2>
             <span className="text-[10px] font-black tracking-[0.3em] uppercase text-white/40 font-mono">
               Telemetría de Gira: {tourId}
@@ -63,7 +63,7 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsRunning((v) => !v)}
-            className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] text-[10px] font-black tracking-widest uppercase text-white/70 hover:text-white hover:border-[#ecb613]/40 transition-all cursor-pointer"
+            className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.02] text-[10px] font-black tracking-widest uppercase text-white/70 hover:text-white hover:border-[#FFEEC8]/40 transition-all cursor-pointer"
           >
             {isRunning ? '⏸ Pausar' : '▶ Reanudar'}
           </button>
@@ -71,7 +71,7 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
             onClick={() => setInjectOvertime((v) => !v)}
             className={`px-4 py-2 rounded-full border text-[10px] font-black tracking-widest uppercase transition-all cursor-pointer ${
               injectOvertime
-                ? 'border-[#D94F4F]/50 bg-[#D94F4F]/10 text-[#D94F4F]'
+                ? 'border-[#E5412D]/50 bg-[#E5412D]/10 text-[#E5412D]'
                 : 'border-white/10 bg-white/[0.02] text-white/70 hover:text-white'
             }`}
           >
@@ -83,7 +83,7 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
       {/* Grid de Sensores */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 px-6">
         <div className="bg-white/[0.02] p-5 rounded-2xl flex items-center gap-4 border border-white/5">
-          <Zap className="text-[#ecb613]" size={28} />
+          <Zap className="text-[#FFEEC8]" size={28} />
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1 font-mono">
               Convoyes Activos
@@ -96,12 +96,12 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
         </div>
 
         <div className="bg-white/[0.02] p-5 rounded-2xl flex items-center gap-4 border border-white/5">
-          <Clock className="text-[#ecb613]" size={28} />
+          <Clock className="text-[#FFEEC8]" size={28} />
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1 font-mono">
               SLA Compliance
             </div>
-            <div className="text-2xl font-black text-[#ecb613] font-mono">
+            <div className="text-2xl font-black text-[#FFEEC8] font-mono">
               {report.slaCompliance}
             </div>
           </div>
@@ -120,12 +120,12 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
         </div>
 
         <div className="bg-white/[0.02] p-5 rounded-2xl flex items-center gap-4 border border-white/5">
-          <Layers className="text-[#D94F4F]" size={28} />
+          <Layers className="text-[#E5412D]" size={28} />
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-1 font-mono">
               Bases Arsenal
             </div>
-            <div className="text-2xl font-black text-[#D94F4F] font-mono">
+            <div className="text-2xl font-black text-[#E5412D] font-mono">
               {ARSENAL_WAREHOUSE_NETWORK.length}
             </div>
           </div>
@@ -150,7 +150,7 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
         <div className="flex items-center gap-2 mb-4">
           <AlertTriangle
             size={16}
-            className={report.successfulReassignments > 0 ? 'text-[#D94F4F]' : 'text-emerald-500'}
+            className={report.successfulReassignments > 0 ? 'text-[#E5412D]' : 'text-emerald-500'}
           />
           <span className="text-[10px] font-black uppercase tracking-widest text-white/60 font-mono">
             Registro Forense de Reasignaciones
@@ -164,8 +164,8 @@ export const LiveCommandCenter: React.FC<LiveCommandCenterProps> = ({ tourId }) 
           </div>
         ) : (
           <div className="space-y-2">
-            <div className="text-[#D94F4F] text-xs font-mono flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D94F4F] animate-pulse" />
+            <div className="text-[#E5412D] text-xs font-mono flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E5412D] animate-pulse" />
               {report.successfulReassignments} reasignaciones Uber Failover ejecutadas con
               éxito. Tasa de cancelación: {report.cancellationRate}
             </div>

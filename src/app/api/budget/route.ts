@@ -34,10 +34,10 @@ export async function GET() {
 
     if (!budget) {
       const cleanCategories = [
-        { name: 'Ceremonia & Protocolo', estimatedCost: 0, order: 1, icon: '💍', color: '#ecb613' },
+        { name: 'Ceremonia & Protocolo', estimatedCost: 0, order: 1, icon: '💍', color: '#FFEEC8' },
         { name: 'Espacio / Finca', estimatedCost: 0, order: 2, icon: '🏰', color: '#a855f7' },
         { name: 'Catering & Banquete', estimatedCost: 0, order: 3, icon: '🍽️', color: '#f59e0b' },
-        { name: 'Música & Sonorización Bose', estimatedCost: 0, order: 4, icon: '🎙️', color: '#ecb613' },
+        { name: 'Música & Sonorización Bose', estimatedCost: 0, order: 4, icon: '🎙️', color: '#FFEEC8' },
         { name: 'Foto & Vídeo Cinematográfico', estimatedCost: 0, order: 5, icon: '📸', color: '#3b82f6' },
         { name: 'Flores & Decoración', estimatedCost: 0, order: 6, icon: '🌸', color: '#ec4899' },
         { name: 'Iluminación & Efectos Especiales', estimatedCost: 0, order: 7, icon: '✨', color: '#8b5cf6' },

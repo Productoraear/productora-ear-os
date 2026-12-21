@@ -90,10 +90,10 @@ export function ReservaConfirmadaLiveView({
         className: 'venue-pin',
         html: `
           <div style="position: relative; transform: translate(-50%, -100%);">
-            <div style="background: rgba(10,10,18,0.95); border: 2px solid #ecb613; color: #fff; font-family: monospace; font-size: 10px; font-weight: bold; padding: 5px 10px; border-radius: 10px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.85);">
+            <div style="background: rgba(10,10,18,0.95); border: 2px solid #FFEEC8; color: #fff; font-family: monospace; font-size: 10px; font-weight: bold; padding: 5px 10px; border-radius: 10px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.85);">
               🏛️ ${data!.venueName}
             </div>
-            <div style="width: 2px; height: 12px; background: #ecb613; margin: 0 auto;"></div>
+            <div style="width: 2px; height: 12px; background: #FFEEC8; margin: 0 auto;"></div>
           </div>
         `,
         iconSize: [120, 40],
@@ -106,7 +106,7 @@ export function ReservaConfirmadaLiveView({
         className: 'convoy-pin',
         html: `
           <div style="position: relative; transform: translate(-50%, -50%);">
-            <div style="width: 34px; height: 34px; border-radius: 50%; background: #ecb613; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px #ecb613;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: #FFEEC8; border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px #FFEEC8;">
               <span style="font-size: 16px;">🚐</span>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function ReservaConfirmadaLiveView({
           [origin.lat, origin.lng],
           [dest.lat, dest.lng]
         ],
-        { color: '#ecb613', weight: 3, opacity: 0.7, dashArray: '6, 8' }
+        { color: '#FFEEC8', weight: 3, opacity: 0.7, dashArray: '6, 8' }
       ).addTo(map);
 
       const bounds = L.latLngBounds([
@@ -148,8 +148,8 @@ export function ReservaConfirmadaLiveView({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#030305] flex flex-col items-center justify-center gap-4 text-white">
-        <Loader2 className="animate-spin text-[#ecb613]" size={48} />
+      <div className="min-h-screen bg-[#080807] flex flex-col items-center justify-center gap-4 text-white">
+        <Loader2 className="animate-spin text-[#FFEEC8]" size={48} />
         <p className="font-mono text-sm text-zinc-400">Verificando fianza Stripe y localizando convoy...</p>
       </div>
     );
@@ -157,7 +157,7 @@ export function ReservaConfirmadaLiveView({
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#030305] flex flex-col items-center justify-center gap-4 text-white p-8">
+      <div className="min-h-screen bg-[#080807] flex flex-col items-center justify-center gap-4 text-white p-8">
         <AlertTriangle className="text-rose-500" size={48} />
         <h1 className="font-syne font-black text-2xl">No pudimos localizar tu reserva</h1>
         <p className="font-mono text-sm text-zinc-400 max-w-md text-center">
@@ -169,7 +169,7 @@ export function ReservaConfirmadaLiveView({
   }
 
   return (
-    <div className="relative w-full h-screen bg-[#030305] overflow-hidden">
+    <div className="relative w-full h-screen bg-[#080807] overflow-hidden">
       {/* Mapa Leaflet HD a pantalla completa */}
       <div ref={mapContainerRef} className="absolute inset-0 z-0" />
 
@@ -185,7 +185,7 @@ export function ReservaConfirmadaLiveView({
                 <h1 className="font-syne font-black text-sm sm:text-base text-white uppercase tracking-tight">
                   Reserva Confirmada
                 </h1>
-                <Sparkles size={14} className="text-[#ecb613]" />
+                <Sparkles size={14} className="text-[#FFEEC8]" />
               </div>
               <p className="font-mono text-[10px] text-emerald-400">
                 Fianza 100 € verificada en Stripe
@@ -194,7 +194,7 @@ export function ReservaConfirmadaLiveView({
           </div>
 
           <div className="pointer-events-auto hidden sm:flex bg-black/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-3 items-center gap-2 shadow-2xl">
-            <MapPin size={16} className="text-[#ecb613]" />
+            <MapPin size={16} className="text-[#FFEEC8]" />
             <span className="font-mono text-[11px] text-zinc-300">
               {data.venueName}
             </span>

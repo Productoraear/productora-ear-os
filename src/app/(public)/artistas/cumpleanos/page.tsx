@@ -54,7 +54,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
   const schema = generateEventSchema('cumpleaños', 'España');
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-36 sm:pt-40 pb-24 font-sans antialiased selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white pt-36 sm:pt-40 pb-24 font-sans antialiased selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -64,7 +64,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
         {/* Hero */}
         <section className="space-y-6 text-center max-w-3xl mx-auto">
           <div className="flex justify-center items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 flex items-center gap-1.5 font-mono transition-all duration-300 ease-out hover:bg-[#ecb613]/15 hover:border-[#ecb613]/40 hover:shadow-[0_0_20px_-6px_rgba(236,182,19,0.5)]">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 flex items-center gap-1.5 font-mono transition-all duration-300 ease-out hover:bg-[#FFEEC8]/15 hover:border-[#FFEEC8]/40 hover:shadow-[0_0_20px_-6px_rgba(236,182,19,0.5)]">
               <Smile size={12} aria-hidden="true" /> Celebración Familiar
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -82,7 +82,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <a
               href="#reservar"
-              className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#ecb613] text-[#030305] text-[11px] font-black uppercase tracking-[0.2em] font-mono transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.6)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] overflow-hidden"
+              className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FFEEC8] text-[#080807] text-[11px] font-black uppercase tracking-[0.2em] font-mono transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.6)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] overflow-hidden"
             >
               <span
                 aria-hidden="true"
@@ -98,7 +98,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
             </a>
             <a
               href="#repertorio"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/5 text-white text-[11px] font-black uppercase tracking-[0.2em] font-mono border border-white/10 transition-all duration-300 ease-out hover:bg-white/10 hover:border-white/25 hover:-translate-y-0.5 hover:shadow-[0_0_30px_-10px_rgba(255,255,255,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/5 text-white text-[11px] font-black uppercase tracking-[0.2em] font-mono border border-white/10 transition-all duration-300 ease-out hover:bg-white/10 hover:border-white/25 hover:-translate-y-0.5 hover:shadow-[0_0_30px_-10px_rgba(255,255,255,0.25)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <Music2
                 size={14}
@@ -118,9 +118,9 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
           {BIRTHDAY_FACTS.map((fact) => (
             <div
               key={fact.label}
-              className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-4 sm:p-5 space-y-1.5 transition-all duration-300 ease-out hover:border-[#ecb613]/30 hover:bg-[#0d0d0d] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]"
+              className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-4 sm:p-5 space-y-1.5 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30 hover:bg-[#0d0d0d] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]"
             >
-              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 font-mono transition-colors duration-300 group-hover:text-[#ecb613]/70">
+              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 font-mono transition-colors duration-300 group-hover:text-[#FFEEC8]/70">
                 {fact.label}
               </p>
               <p className="text-sm sm:text-base font-black text-white font-syne tracking-tight">
@@ -150,7 +150,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#ecb613] transition-all duration-300 ease-out group-hover:scale-150 group-hover:shadow-[0_0_8px_rgba(236,182,19,0.8)]"
+                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#FFEEC8] transition-all duration-300 ease-out group-hover:scale-150 group-hover:shadow-[0_0_8px_rgba(236,182,19,0.8)]"
                   />
                   <span>{item}</span>
                 </li>
@@ -159,7 +159,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
           </div>
           <div className="group/card bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 transition-all duration-500 ease-out hover:bg-white/[0.07] hover:border-white/20 hover:shadow-[0_20px_50px_-25px_rgba(236,182,19,0.2)]">
             <Sparkles
-              className="text-[#ecb613] transition-transform duration-500 ease-out group-hover/card:rotate-12 group-hover/card:scale-110"
+              className="text-[#FFEEC8] transition-transform duration-500 ease-out group-hover/card:rotate-12 group-hover/card:scale-110"
               size={32}
               aria-hidden="true"
             />
@@ -168,10 +168,10 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
               {BIRTHDAY_REPERTOIRE.map((track) => (
                 <li
                   key={track.title}
-                  className="group border-b border-white/5 last:border-b-0 pb-3 last:pb-0 space-y-1 transition-colors duration-300 hover:border-[#ecb613]/20"
+                  className="group border-b border-white/5 last:border-b-0 pb-3 last:pb-0 space-y-1 transition-colors duration-300 hover:border-[#FFEEC8]/20"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-black text-white font-syne tracking-tight transition-colors duration-300 group-hover:text-[#ecb613]">
+                    <span className="text-sm font-black text-white font-syne tracking-tight transition-colors duration-300 group-hover:text-[#FFEEC8]">
                       {track.title}
                     </span>
                     <span className="text-[10px] font-mono text-white/40 tabular-nums transition-colors duration-300 group-hover:text-white/70">

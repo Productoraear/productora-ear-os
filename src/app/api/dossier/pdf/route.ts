@@ -415,7 +415,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     .container {
       max-width: 820px;
       margin: 0 auto;
-      border: 2px solid #ecb613;
+      border: 2px solid #FFEEC8;
       border-radius: 24px;
       padding: 40px;
       background: linear-gradient(180deg, #0d0d0d 0%, #050505 100%);
@@ -451,7 +451,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     .brand h1 {
       font-size: 24px;
       font-weight: 900;
-      color: #ecb613;
+      color: #FFEEC8;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
@@ -464,8 +464,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
     .badge {
       background: rgba(236, 182, 19, 0.1);
-      border: 1px solid #ecb613;
-      color: #ecb613;
+      border: 1px solid #FFEEC8;
+      color: #FFEEC8;
       padding: 6px 14px;
       border-radius: 100px;
       font-size: 10px;
@@ -477,7 +477,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
     .section-title {
       font-size: 12px;
-      color: #ecb613;
+      color: #FFEEC8;
       font-family: 'JetBrains Mono', monospace;
       text-transform: uppercase;
       letter-spacing: 1.5px;
@@ -533,7 +533,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       text-align: left;
       padding: 10px 14px;
       background: rgba(236, 182, 19, 0.08);
-      color: #ecb613;
+      color: #FFEEC8;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       text-transform: uppercase;
@@ -549,7 +549,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     .total-row {
       font-size: 14px;
       font-weight: 800;
-      color: #ecb613;
+      color: #FFEEC8;
       background: rgba(236, 182, 19, 0.05);
     }
 
@@ -570,7 +570,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       color: #bbb;
     }
     .ods-card strong {
-      color: #ecb613;
+      color: #FFEEC8;
       display: block;
       margin-bottom: 4px;
     }
@@ -612,7 +612,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       border-radius: 12px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
-      color: #ecb613;
+      color: #FFEEC8;
       text-align: center;
       position: relative;
       z-index: 1;
@@ -624,7 +624,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     }
 
     .btn-print {
-      background: #ecb613;
+      background: #FFEEC8;
       color: #000;
       border: none;
       padding: 12px 28px;
@@ -712,7 +712,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       <p style="font-size: 13px; font-weight: 500; color: #ddd; margin-bottom: 8px;">
         ${safeDisplay(quote.technicalSpecs.riderSummary)}
       </p>
-      <p style="font-size: 11px; color: #ecb613; font-family: 'JetBrains Mono', monospace;">
+      <p style="font-size: 11px; color: #FFEEC8; font-family: 'JetBrains Mono', monospace;">
         ✓ ${safeDisplay(quote.technicalSpecs.warranty)}
       </p>
     </div>
@@ -751,7 +751,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     <div class="signatures">
       <div class="signature-box">
         <span>Por la Dirección Técnica (Productora EAR):</span>
-        <div style="font-size: 11px; font-weight: 700; color: #ecb613;">
+        <div style="font-size: 11px; font-weight: 700; color: #FFEEC8;">
           Edwin Agudelo · Dirección General<br>
           <span style="font-size: 9px; color: #888;">Certificado Digital Emitido / FacturaE FACe</span>
         </div>

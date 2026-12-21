@@ -37,16 +37,16 @@ export default function FundacionPage() {
     <main className="bg-black text-white min-h-screen">
       {/* Hero Section */}
       <section className="relative pt-40 pb-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#ecb613]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FFEEC8]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="space-y-8"
           >
-            <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.5em] block">VIMUME • FUNDACIÓN</span>
+            <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em] block">VIMUME • FUNDACIÓN</span>
             <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter uppercase leading-[0.8] max-w-4xl">
-              El Fundamento de la <br /> <span className="text-[#ecb613]">Dignidad Sonora</span>
+              El Fundamento de la <br /> <span className="text-[#FFEEC8]">Dignidad Sonora</span>
             </h1>
             <p className="text-white/40 text-xl max-w-2xl leading-relaxed italic">
               "Una infraestructura dedicada a la preservación del legado humano y la salud emocional mediante la excelencia técnica."
@@ -64,16 +64,16 @@ export default function FundacionPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="glass-panel p-12 rounded-[3rem] border-white/5 flex flex-col gap-8 group hover:border-[#ecb613]/30 transition-all"
+              className="glass-panel p-12 rounded-[3rem] border-white/5 flex flex-col gap-8 group hover:border-[#FFEEC8]/30 transition-all"
             >
-              <div className="w-16 h-16 rounded-2xl bg-[#ecb613]/5 flex items-center justify-center text-[#ecb613]">
+              <div className="w-16 h-16 rounded-2xl bg-[#FFEEC8]/5 flex items-center justify-center text-[#FFEEC8]">
                 <s.icon size={32} />
               </div>
               <h2 className="text-3xl font-black uppercase tracking-tighter italic">{s.title}</h2>
               <p className="text-white/40 text-sm leading-relaxed italic">"{s.content}"</p>
               
               <div className="space-y-4 pt-8 border-t border-white/5">
-                <p className="text-[9px] font-black uppercase tracking-widest text-[#ecb613]/60">Áreas de profundización:</p>
+                <p className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]/60">Áreas de profundización:</p>
                 <div className="flex flex-col gap-3">
                   {s.subtopics.map(sub => (
                     <Link 

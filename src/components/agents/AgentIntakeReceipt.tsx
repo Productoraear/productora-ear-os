@@ -55,11 +55,11 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
     >
       <header className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 p-2 text-[#ecb613]">
+          <span className="mt-0.5 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 p-2 text-[#FFEEC8]">
             <Radar className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFEEC8]">
               Flota Ω · {result.qualified ? 'lead cualificado' : 'solicitud en revisión'}
             </p>
             <p className="mt-1 text-sm font-semibold text-white">{result.headline}</p>
@@ -76,7 +76,7 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
 
       <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10" role="presentation">
         <div
-          className="h-full rounded-full bg-[#ecb613] transition-all duration-500 ease-out"
+          className="h-full rounded-full bg-[#FFEEC8] transition-all duration-500 ease-out"
           style={{ width: `${Math.max(4, Math.min(100, result.score))}%` }}
         />
       </div>
@@ -90,7 +90,7 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
             {step.ok ? (
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D94F4F]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
             )}
             <span className="min-w-0">
               <span className="block font-mono text-[11px] text-white/70">{step.agent}</span>
@@ -110,7 +110,7 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.12em] text-white/40">Depósito</p>
-            <p className="mt-0.5 font-mono text-sm font-bold text-[#ecb613]">{formatEur(quote.deposito)}</p>
+            <p className="mt-0.5 font-mono text-sm font-bold text-[#FFEEC8]">{formatEur(quote.deposito)}</p>
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.12em] text-white/40">Resto</p>
@@ -132,7 +132,7 @@ export function AgentIntakeReceipt({ result, className = '' }: AgentIntakeReceip
 
       <Link
         href={result.nextAction.href}
-        className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-3 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:border-[#ecb613] hover:bg-[#ecb613]/20"
+        className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-3 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/20"
       >
         <span className="flex items-center gap-2">
           <ActionIcon className="h-4 w-4" aria-hidden="true" />

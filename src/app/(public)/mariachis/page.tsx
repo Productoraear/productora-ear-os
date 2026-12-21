@@ -116,7 +116,7 @@ export default function MariachisPage() {
   };
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
+    <main className="w-full overflow-x-hidden bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
       {/* Script JSON-LD Server-Side */}
       <script
         type="application/ld+json"
@@ -127,7 +127,7 @@ export default function MariachisPage() {
       <div className="w-full bg-[#07070b]/90 border-b border-white/10 backdrop-blur-md sticky top-0 z-40 py-2.5 px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-[#ecb613]">
+            <span className="flex items-center gap-1.5 text-[#FFEEC8]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               DESPACHO ACTIVO 24/7 EN TODA ESPAÑA
             </span>
@@ -135,7 +135,7 @@ export default function MariachisPage() {
             <a href="#cotizador-uber" className="hidden md:inline text-white/70 hover:text-white transition-colors">
               Cotizador 1-Clic &rarr;
             </a>
-            <a href="#ver-por-donde-va" className="hidden md:inline text-[#ecb613]/90 hover:text-[#ecb613] transition-colors">
+            <a href="#ver-por-donde-va" className="hidden md:inline text-[#FFEEC8]/90 hover:text-[#FFEEC8] transition-colors">
               Ver por dónde va (Uber) &rarr;
             </a>
             <a href="#precios" className="hidden lg:inline text-white/70 hover:text-white transition-colors">
@@ -147,7 +147,7 @@ export default function MariachisPage() {
             <ThemeToggle />
             <Link
               href="/studio/artist"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] font-bold transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 text-[#FFEEC8] font-bold transition-all"
             >
               <Lock size={12} />
               <span>Área Privada Artistas</span>
@@ -156,7 +156,7 @@ export default function MariachisPage() {
               href="/mariachis/unirse"
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white/80 hover:text-white transition-all hidden sm:inline-flex"
             >
-              <Users size={12} className="text-[#ecb613]" />
+              <Users size={12} className="text-[#FFEEC8]" />
               <span>Únete a la Red (0 € fijos)</span>
             </Link>
             <MariachiCtaLink
@@ -178,13 +178,13 @@ export default function MariachisPage() {
       {/* BLOQUE 2: HERO SECTION TRANSACCIONAL DE GALA (AWWWARDS COUTURE EDITION) */}
       <section className="relative px-6 pt-20 pb-20 md:pt-32 md:pb-32 border-b border-white/10 awwwards-mesh-gradient overflow-hidden">
         {/* Halos Orgánicos Respiratorios */}
-        <div className="absolute top-0 right-0 h-[700px] w-[700px] translate-x-1/4 -translate-y-1/4 rounded-full bg-[#ecb613]/15 blur-[200px] pointer-events-none animate-breathing-halo" />
-        <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#ecb613]/10 blur-[180px] pointer-events-none" />
+        <div className="absolute top-0 right-0 h-[700px] w-[700px] translate-x-1/4 -translate-y-1/4 rounded-full bg-[#FFEEC8]/15 blur-[200px] pointer-events-none animate-breathing-halo" />
+        <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#FFEEC8]/10 blur-[180px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto space-y-8 relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-xl text-[#ecb613] text-[11px] font-mono uppercase tracking-[0.3em] shadow-lg shadow-black/50">
-              <Sparkles size={14} className="text-[#ecb613] animate-pulse" />
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-xl text-[#FFEEC8] text-[11px] font-mono uppercase tracking-[0.3em] shadow-lg shadow-black/50">
+              <Sparkles size={14} className="text-[#FFEEC8] animate-pulse" />
               <span>RED NACIONAL PRODUCTORA EAR // PRECIO CERRADO &amp; RESERVA INMEDIATA</span>
             </div>
 
@@ -208,7 +208,7 @@ export default function MariachisPage() {
 
           <p className="max-w-3xl text-sm sm:text-base md:text-xl text-white/80 font-sans leading-relaxed font-light">
             Sin llamadas a ciegas ni regateos interminables. Selecciona tu agrupación de mariachis (5, 9 o 13 músicos) —y si buscas formato solista visita{' '}
-            <a href="/reservar/solista" className="text-[#ecb613] underline">
+            <a href="/reservar/solista" className="text-[#FFEEC8] underline">
               /reservar/solista
             </a>
             — y asegura tu fecha en segundos con un
@@ -218,7 +218,7 @@ export default function MariachisPage() {
           {/* Badges de Lujo Biselados (Couture Glass) */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 text-xs font-mono">
             <div className="couture-glass-card p-4 rounded-2xl flex items-center gap-3">
-              <ShieldCheck size={20} className="text-[#ecb613] shrink-0" />
+              <ShieldCheck size={20} className="text-[#FFEEC8] shrink-0" />
               <div>
                 <span className="text-white font-bold block">Traje Gran Gala</span>
                 <span className="text-white/40 text-[10px]">Botonadura plata</span>
@@ -226,7 +226,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="couture-glass-card p-4 rounded-2xl flex items-center gap-3">
-              <Zap size={20} className="text-[#ecb613] shrink-0" />
+              <Zap size={20} className="text-[#FFEEC8] shrink-0" />
               <div>
                 <span className="text-white font-bold block">Despacho 24/7</span>
                 <span className="text-white/40 text-[10px]">WhatsApp directo</span>
@@ -242,7 +242,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="couture-glass-card p-4 rounded-2xl flex items-center gap-3">
-              <Heart size={20} className="text-[#D94F4F] shrink-0" />
+              <Heart size={20} className="text-[#E5412D] shrink-0" />
               <div>
                 <span className="text-white font-bold block">Impacto Social</span>
                 <span className="text-white/40 text-[10px]">10% Sesiones VIMUME</span>
@@ -253,14 +253,14 @@ export default function MariachisPage() {
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <a
               href="#cotizador-uber"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-amber-300 to-[#ecb613] hover:brightness-110 text-black font-syne text-xs uppercase font-black tracking-widest transition-all duration-300 shadow-2xl shadow-[#ecb613]/30 hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-[#FFEEC8] hover:brightness-110 text-black font-syne text-xs uppercase font-black tracking-widest transition-all duration-300 shadow-2xl shadow-[#FFEEC8]/30 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Elegir Pack y Reservar en 1 Clic</span>
               <ArrowRight size={16} />
             </a>
             <a
               href="#ver-por-donde-va"
-              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/35 text-[#ecb613] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
+              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/35 text-[#FFEEC8] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <Zap size={16} />
               <span>Ver por dónde va (Radar Uber)</span>
@@ -283,17 +283,17 @@ export default function MariachisPage() {
 
       {/* 🚀 MÓDULO ESTRATÉGICO: EL PUENTE SOBERANO (CLIENTES PAGAN SEGURO / ARTISTAS GESTIONAN SU CARRERA) */}
       <section className="max-w-7xl mx-auto px-6 pt-12 pb-4">
-        <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-r from-[#0d0d15] via-[#141420] to-[#0d0d15] p-6 sm:p-10 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl border border-[#FFEEC8]/30 bg-gradient-to-r from-[#0d0d15] via-[#141420] to-[#0d0d15] p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.25em]">
+              <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.25em]">
                 <Sparkles size={12} />
                 EL PUENTE TECNOLÓGICO Y FINANCIERO // EAR OS
               </div>
               <h2 className="text-2xl sm:text-4xl font-black font-syne uppercase text-white tracking-tight leading-tight">
-                El Puente de Confianza Entre <span className="text-[#ecb613]">Clientes Exigentes</span> y <span className="text-white">Artistas Profesionales</span>
+                El Puente de Confianza Entre <span className="text-[#FFEEC8]">Clientes Exigentes</span> y <span className="text-white">Artistas Profesionales</span>
               </h2>
               <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
                 A diferencia de directorios anticuados que canibalizan los precios a 150€ sin fianza, en EAR OS garantizamos que <strong>los clientes reservan con depósito de 100€ deducible en Stripe</strong> y los artistas gestionan su carrera en su <strong>Área Privada con cobro del 80% neto</strong> bajo una cuota plana transparente (29€/mes o 290€/año).
@@ -301,11 +301,11 @@ export default function MariachisPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs font-mono">
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
-                  <span className="text-[#ecb613] font-bold block uppercase text-[10px]">Para Clientes:</span>
+                  <span className="text-[#FFEEC8] font-bold block uppercase text-[10px]">Para Clientes:</span>
                   <p className="text-zinc-300 text-[11px]">Reserva protegida por Stripe Escrow, artistas de gala verificados, cálculo acústico Bose F1 y cero sorpresas.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
-                  <span className="text-[#ecb613] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
+                  <span className="text-[#FFEEC8] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
                   <p className="text-zinc-300 text-[11px]">Área Privada (`/studio/artist`), calendario sin duplicados, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default function MariachisPage() {
             <div className="lg:col-span-4 flex flex-col gap-3">
               <a
                 href="/mariachis/precios"
-                className="w-full py-4 px-6 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-black font-syne text-xs uppercase tracking-wider text-center transition-all shadow-xl shadow-[#ecb613]/20 flex items-center justify-center gap-2"
+                className="w-full py-4 px-6 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-black font-syne text-xs uppercase tracking-wider text-center transition-all shadow-xl shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
               >
                 <span>Contratar Mariachi (Desde 350€)</span>
                 <ArrowRight size={14} />
@@ -323,7 +323,7 @@ export default function MariachisPage() {
                 href="/studio/artist"
                 className="w-full py-4 px-6 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold font-syne text-xs uppercase tracking-wider text-center transition flex items-center justify-center gap-2"
               >
-                <Lock size={14} className="text-[#ecb613]" />
+                <Lock size={14} className="text-[#FFEEC8]" />
                 <span>Entrar al Área Privada de Artista</span>
               </Link>
               <Link
@@ -345,7 +345,7 @@ export default function MariachisPage() {
       {/* BLOQUE 4 & 5: CONSOLA DE DESPACHO UBER EN TIEMPO REAL & REPERTORIO */}
       <section id="cotizador-uber" className="max-w-7xl mx-auto px-6 py-12 border-t border-white/5">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
             <Zap size={14} />
             MOTOR LOGÍSTICO // DESPACHO INSTANTÁNEO
           </div>
@@ -354,8 +354,8 @@ export default function MariachisPage() {
           </h2>
           <p className="text-sm sm:text-base text-white/60 font-sans">
             Elige tu formación de mariachi y extras con precio oficial cerrado, bloquea tu fecha con 100 € en Stripe y coordina la llegada en vivo. Si buscas solo voz solista sin agrupación, accede a{' '}
-            <a href="/reservar/solista" className="text-[#ecb613] underline underline-offset-2">/reservar/solista</a> o visita la{' '}
-            <a href="/artistas/edwin-agudelo" className="text-[#ecb613] underline underline-offset-2">ficha oficial de Edwin Agudelo</a>.
+            <a href="/reservar/solista" className="text-[#FFEEC8] underline underline-offset-2">/reservar/solista</a> o visita la{' '}
+            <a href="/artistas/edwin-agudelo" className="text-[#FFEEC8] underline underline-offset-2">ficha oficial de Edwin Agudelo</a>.
           </p>
         </div>
 
@@ -385,7 +385,7 @@ export default function MariachisPage() {
       {/* BLOQUE 8: CÓMO FUNCIONA EN 3 PASOS */}
       <section className="max-w-7xl mx-auto px-6 py-16 border-t border-white/5">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
             <CheckCircle2 size={14} />
             CONTRATACIÓN EN 3 PASOS
           </div>
@@ -399,16 +399,16 @@ export default function MariachisPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
           <div className="p-8 rounded-3xl bg-[#060609] border border-white/10 space-y-4 relative">
-            <span className="text-5xl font-black font-mono text-[#ecb613]/60">01</span>
+            <span className="text-5xl font-black font-mono text-[#FFEEC8]/60">01</span>
             <h3 className="text-xl font-bold font-syne text-white">Elige Formato y Destino</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
               Selecciona entre formación de 5, 9 o 13 músicos. Nuestro motor calcula la distancia exacta y te muestra el precio final cerrado.
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-[#060609] border border-[#ecb613]/30 space-y-4 relative shadow-xl shadow-[#ecb613]/5">
-            <span className="text-5xl font-black font-mono text-[#ecb613]">02</span>
-            <h3 className="text-xl font-bold font-syne text-white">Bloquea con <strong className="text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</strong> en Stripe</h3>
+          <div className="p-8 rounded-3xl bg-[#060609] border border-[#FFEEC8]/30 space-y-4 relative shadow-xl shadow-[#FFEEC8]/5">
+            <span className="text-5xl font-black font-mono text-[#FFEEC8]">02</span>
+            <h3 className="text-xl font-bold font-syne text-white">Bloquea con <strong className="text-[#FFEEC8]">{DEPOSITO_STRIPE_EUR} €</strong> en Stripe</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
               El depósito de <strong className="text-white">{DEPOSITO_STRIPE_EUR} €</strong> reserva garantizada bloquea de forma atómica la fecha y hora en el calendario de los músicos.
               <strong> 100% deducible</strong>: se descuenta íntegro de la liquidación final.
@@ -416,7 +416,7 @@ export default function MariachisPage() {
           </div>
 
           <div className="p-8 rounded-3xl bg-[#060609] border border-white/10 space-y-4 relative">
-            <span className="text-5xl font-black font-mono text-[#ecb613]/60">03</span>
+            <span className="text-5xl font-black font-mono text-[#FFEEC8]/60">03</span>
             <h3 className="text-xl font-bold font-syne text-white">Disfruta de la Serenata</h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
               El grupo llega uniformado con traje de charro de gala y equipo de sonido Bose calibrado.
@@ -444,7 +444,7 @@ export default function MariachisPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
             <div className="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2">
-              <Lock size={18} className="text-[#ecb613]" />
+              <Lock size={18} className="text-[#FFEEC8]" />
               <h4 className="font-bold text-white uppercase font-syne">Bloqueo Atómico de Agenda</h4>
               <p className="text-white/50 font-sans leading-relaxed">
                 Ningún músico duplica una fecha reservada. Nuestro motor atómico bloquea la exclusividad del servicio al instante.
@@ -460,7 +460,7 @@ export default function MariachisPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2">
-              <Heart size={18} className="text-[#D94F4F]" />
+              <Heart size={18} className="text-[#E5412D]" />
               <h4 className="font-bold text-white uppercase font-syne">pago directo transparente</h4>
               <p className="text-white/50 font-sans leading-relaxed">
                 80% directo al artista ejecutor, 10% plataforma tecnológica y 10% financia sesiones de neuroacústica VIMUME en residencias de mayores.
@@ -508,7 +508,7 @@ export default function MariachisPage() {
       {/* BLOQUE 14: CTA FINAL DE ALTA CONVERSIÓN & URGENCIA */}
       <section className="border-t border-white/10 py-20 bg-gradient-to-b from-[#050508] to-[#020204] text-center px-6">
         <div className="max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
             <PhoneCall size={14} />
             COORDINACIÓN ARTÍSTICA INMEDIATA // 24 HORAS
           </div>
@@ -540,7 +540,7 @@ export default function MariachisPage() {
               surface="inline"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-mono text-xs uppercase tracking-wider transition-all"
             >
-              <PhoneCall size={16} className="text-[#ecb613]" />
+              <PhoneCall size={16} className="text-[#FFEEC8]" />
               Llamar a Centralita 24/7
             </MariachiCtaLink>
           </div>
@@ -553,7 +553,7 @@ export default function MariachisPage() {
       </section>
 
       {/* GUARDIÁN VECTORIAL S-CLASS: EL COLIBRÍ CUÁNTICO */}
-      <QuantumColibri primaryAccent="#ecb613" />
+      <QuantumColibri primaryAccent="#FFEEC8" />
       <div className="fixed bottom-4 left-4 right-4 z-50 flex gap-3 md:hidden">
         <MariachiCtaLink
           href="tel:+34693693048"

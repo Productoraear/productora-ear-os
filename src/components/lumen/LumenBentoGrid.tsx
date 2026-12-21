@@ -22,7 +22,7 @@ import {
 /**
  * LumenBentoGrid
  * Asymmetric OLED Glass cards displaying real SSOT business metrics and telemetry.
- * Styled in the award-winning HorizonX Bento standard: #030305 background, border-white/10,
+ * Styled in the award-winning HorizonX Bento standard: #080807 background, border-white/10,
  * ambient glow, micro-data provenance, zero mock data.
  */
 export function LumenBentoGrid() {

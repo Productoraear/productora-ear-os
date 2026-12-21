@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 function AuraPortfolioSkeleton(): React.JSX.Element {
   return (
     <div
-      className="w-full min-h-screen bg-[#030305] flex flex-col items-center justify-center gap-6 px-6"
+      className="w-full min-h-screen bg-[#080807] flex flex-col items-center justify-center gap-6 px-6"
       role="status"
       aria-live="polite"
       aria-busy="true"
       aria-label="Cargando portafolio cinemático Aura S-Class"
     >
       <div className="relative w-16 h-16">
-        <div className="absolute inset-0 rounded-full border-2 border-[#030305] border-t-[#C9A227] animate-spin motion-reduce:animate-none" />
+        <div className="absolute inset-0 rounded-full border-2 border-[#080807] border-t-[#C9A227] animate-spin motion-reduce:animate-none" />
         <div className="absolute inset-2 rounded-full border border-[#C9A227]/20 animate-pulse motion-reduce:animate-none" />
       </div>
       <p className="text-[#C9A227]/80 text-sm tracking-[0.3em] uppercase font-light animate-pulse motion-reduce:animate-none">
@@ -33,7 +33,7 @@ function AuraPortfolioSkeleton(): React.JSX.Element {
 function AuraPortfolioErrorFallback(): React.JSX.Element {
   return (
     <div
-      className="w-full min-h-screen bg-[#030305] flex flex-col items-center justify-center gap-4 px-6 text-center"
+      className="w-full min-h-screen bg-[#080807] flex flex-col items-center justify-center gap-4 px-6 text-center"
       role="alert"
       aria-live="assertive"
     >
@@ -54,7 +54,7 @@ function AuraPortfolioErrorFallback(): React.JSX.Element {
             window.location.reload();
           }
         }}
-        className="group relative mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/5 text-[#C9A227] text-xs tracking-[0.25em] uppercase font-light transition-all duration-500 ease-out hover:border-[#C9A227] hover:bg-[#C9A227]/15 hover:shadow-[0_0_30px_-5px_rgba(201,162,39,0.5)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:scale-[0.97] active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="group relative mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#C9A227]/40 bg-[#C9A227]/5 text-[#C9A227] text-xs tracking-[0.25em] uppercase font-light transition-all duration-500 ease-out hover:border-[#C9A227] hover:bg-[#C9A227]/15 hover:shadow-[0_0_30px_-5px_rgba(201,162,39,0.5)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:scale-[0.97] active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         aria-label="Recargar portafolio cinemático"
       >
         <span className="relative z-10">Recargar</span>
@@ -84,7 +84,7 @@ function AuraPortfolioErrorFallback(): React.JSX.Element {
 function AuraPortfolioEmptyState(): React.JSX.Element {
   return (
     <div
-      className="w-full min-h-screen bg-[#030305] flex flex-col items-center justify-center gap-4 px-6 text-center"
+      className="w-full min-h-screen bg-[#080807] flex flex-col items-center justify-center gap-4 px-6 text-center"
       role="status"
       aria-live="polite"
     >
@@ -105,7 +105,7 @@ function AuraPortfolioEmptyState(): React.JSX.Element {
 function AuraConciergeSkeleton(): React.JSX.Element {
   return (
     <div
-      className="fixed bottom-[calc(var(--ear-dock-h)+0.5rem)] lg:bottom-6 right-4 lg:right-6 z-50 w-14 h-14 rounded-full bg-[#030305] border border-[#C9A227]/30 animate-pulse motion-reduce:animate-none"
+      className="fixed bottom-[calc(var(--ear-dock-h)+0.5rem)] lg:bottom-6 right-4 lg:right-6 z-50 w-14 h-14 rounded-full bg-[#080807] border border-[#C9A227]/30 animate-pulse motion-reduce:animate-none"
       role="status"
       aria-live="polite"
       aria-busy="true"
@@ -118,7 +118,7 @@ function AuraConciergeSkeleton(): React.JSX.Element {
 
 export default function AuraShowcasePage(): React.JSX.Element {
   return (
-    <main className="relative w-full min-h-screen bg-[#030305] overflow-x-hidden">
+    <main className="relative w-full min-h-screen bg-[#080807] overflow-x-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,162,39,0.06),transparent_60%)]"

@@ -133,7 +133,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-zinc-100 font-sans p-6 sm:p-10 space-y-8">
+    <div className="min-h-screen bg-[#080807] text-zinc-100 font-sans p-6 sm:p-10 space-y-8">
       {/* Cabecera */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
@@ -163,7 +163,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
             href="/api/legal/contrato-blindado"
             download="el-contrato-blindado-productora-ear.md"
             data-testid="legal-download-contrato-blindado"
-            className="min-h-[44px] px-4 py-2 rounded-xl border border-[#ecb613]/50 bg-[#ecb613]/15 font-mono text-xs font-bold text-[#ecb613] hover:bg-[#ecb613]/25 transition-colors flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 font-mono text-xs font-bold text-[#FFEEC8] hover:bg-[#FFEEC8]/25 transition-colors flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Descargar El Contrato Blindado (.md)</span>
@@ -229,7 +229,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
           <button
             type="button"
             onClick={() => void persistLegalAction('SET_KYC_POLICY')}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#ecb613] text-black text-xs font-bold hover:bg-amber-300 transition-colors"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFEEC8] text-black text-xs font-bold hover:bg-amber-300 transition-colors"
           >
             Guardar Preferencia KYC
           </button>
@@ -245,7 +245,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
                 aria-pressed={active}
                 className={`min-h-[44px] rounded-2xl border p-3 text-left transition-colors ${
                   active
-                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-white'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-white'
                     : 'border-white/10 bg-black/40 text-zinc-300 hover:border-white/25'
                 }`}
               >
@@ -263,7 +263,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
         <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="font-mono text-xs font-bold text-[#ecb613] uppercase flex items-center gap-1.5">
+              <span className="font-mono text-xs font-bold text-[#FFEEC8] uppercase flex items-center gap-1.5">
                 <Cookie className="w-4 h-4" /> Cookies &amp; Rastreo AEPD
               </span>
               <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
@@ -284,7 +284,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
               <button
                 type="button"
                 onClick={() => setCookieConsentStatus(cookieConsentStatus === 'STRICT' ? 'STANDARD' : 'STRICT')}
-                className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/15 text-white font-bold hover:border-[#ecb613]"
+                className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/15 text-white font-bold hover:border-[#FFEEC8]"
               >
                 {cookieConsentStatus}
               </button>
@@ -322,7 +322,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
             </div>
             <div className="flex items-center justify-between font-mono">
               <span className="text-zinc-400">Depósito Stripe Price-Lock:</span>
-              <span className="text-[#ecb613] font-bold">{formatEur(DEPOSITO_STRIPE_EUR)}</span>
+              <span className="text-[#FFEEC8] font-bold">{formatEur(DEPOSITO_STRIPE_EUR)}</span>
             </div>
           </div>
         </div>
@@ -430,7 +430,7 @@ export default function AdminLegalCompliancePage(): React.JSX.Element {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">

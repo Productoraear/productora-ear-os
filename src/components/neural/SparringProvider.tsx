@@ -48,7 +48,7 @@ export function SparringProvider({ children }: { children: React.ReactNode }) {
               <span className="text-4xl font-mono font-bold text-red-500">{timeLeft}s</span>
               <button
                 onClick={() => setIsActive(false)}
-                className="bg-[#ecb613] text-black px-8 py-3 min-h-[48px] touch-manipulation rounded-md font-bold uppercase hover:bg-amber-400"
+                className="bg-[#FFEEC8] text-black px-8 py-3 min-h-[48px] touch-manipulation rounded-md font-bold uppercase hover:bg-amber-400"
               >
                 Ejecutar Cierre
               </button>

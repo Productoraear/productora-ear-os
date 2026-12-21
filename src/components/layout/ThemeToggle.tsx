@@ -44,12 +44,12 @@ export default function ThemeToggle() {
     >
       {isLightMode ? (
         <>
-          <Moon size={15} className="text-[#ecb613]" />
+          <Moon size={15} className="text-[#FFEEC8]" />
           <span className="hidden sm:inline">Modo OLED</span>
         </>
       ) : (
         <>
-          <Sun size={15} className="text-[#ecb613]" />
+          <Sun size={15} className="text-[#FFEEC8]" />
           <span className="hidden sm:inline">Modo Día</span>
         </>
       )}

@@ -110,20 +110,20 @@ export default function DJsElectronicPage() {
   };
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-40 pb-24 font-sans selection:bg-[#ecb613]/30">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-40 pb-24 font-sans selection:bg-[#FFEEC8]/30">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#ecb613]/5 blur-[150px] rounded-full pointer-events-none translate-x-1/4 -translate-y-1/4" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FFEEC8]/5 blur-[150px] rounded-full pointer-events-none translate-x-1/4 -translate-y-1/4" />
       <div className="absolute bottom-1/3 left-0 w-[500px] h-[500px] bg-white/[0.02] blur-[120px] rounded-full pointer-events-none -translate-x-1/4" />
 
       <div className="max-w-7xl mx-auto px-6 space-y-24 relative z-10">
         {/* HERO */}
         <section className="space-y-6 text-center max-w-4xl mx-auto">
           <div className="flex justify-center items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 flex items-center gap-1.5 font-mono transition-all duration-500 hover:bg-[#ecb613]/20 hover:border-[#ecb613]/40">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 flex items-center gap-1.5 font-mono transition-all duration-500 hover:bg-[#FFEEC8]/20 hover:border-[#FFEEC8]/40">
               <Disc size={12} /> Ingeniería de Sonido V2
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -133,7 +133,7 @@ export default function DJsElectronicPage() {
 
           <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
             DJs &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-white/70">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">
               Electronic
             </span>{' '}
             S-Class
@@ -145,7 +145,7 @@ export default function DJsElectronicPage() {
           </p>
 
           <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
-            <span className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/25 font-mono transition-all duration-500 hover:bg-[#ecb613]/20 hover:border-[#ecb613]/50 hover:scale-105">
+            <span className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/25 font-mono transition-all duration-500 hover:bg-[#FFEEC8]/20 hover:border-[#FFEEC8]/50 hover:scale-105">
               Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} €
             </span>
             <span className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] bg-white/5 text-white/60 border border-white/10 font-mono transition-all duration-500 hover:bg-white/10 hover:border-white/20 hover:scale-105">
@@ -155,11 +155,11 @@ export default function DJsElectronicPage() {
         </section>
 
         {/* DETAILS */}
-        <section className="bg-gradient-to-br from-[#0d0d0d] to-[#030305] border border-white/10 rounded-3xl p-8 md:p-16 relative overflow-hidden group transition-all duration-500 hover:border-[#ecb613]/30 hover:shadow-[0_0_60px_-15px_rgba(236,182,19,0.15)]">
+        <section className="bg-gradient-to-br from-[#0d0d0d] to-[#080807] border border-white/10 rounded-3xl p-8 md:p-16 relative overflow-hidden group transition-all duration-500 hover:border-[#FFEEC8]/30 hover:shadow-[0_0_60px_-15px_rgba(236,182,19,0.15)]">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-8">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/25 font-mono transition-all duration-500 hover:bg-[#ecb613]/20">
+                <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/25 font-mono transition-all duration-500 hover:bg-[#FFEEC8]/20">
                   Curaduría Rítmica de Precisión
                 </span>
                 <span className="text-white/30 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -169,7 +169,7 @@ export default function DJsElectronicPage() {
 
               <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-syne">
                 Ingeniería <br />
-                <span className="text-[#ecb613]">Rítmica</span>
+                <span className="text-[#FFEEC8]">Rítmica</span>
               </h2>
 
               <p className="text-white/50 text-sm md:text-base leading-relaxed">
@@ -182,7 +182,7 @@ export default function DJsElectronicPage() {
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Link
                   href="/reservar/solista"
-                  className="group/cta relative px-8 py-4 bg-white text-black hover:bg-[#ecb613] rounded-xl text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-300 text-center overflow-hidden hover:scale-[1.03] hover:shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] active:scale-[0.98]"
+                  className="group/cta relative px-8 py-4 bg-white text-black hover:bg-[#FFEEC8] rounded-xl text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-300 text-center overflow-hidden hover:scale-[1.03] hover:shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] active:scale-[0.98]"
                 >
                   <span className="relative z-10 inline-flex items-center justify-center gap-2">
                     Reservar DJ Premium · {TARIFA_BASE_SOLISTA_EUR} €
@@ -195,7 +195,7 @@ export default function DJsElectronicPage() {
                 </Link>
                 <Link
                   href={ROUTES.artistas}
-                  className="group/cta2 relative px-8 py-4 bg-white/5 border border-white/10 hover:border-[#ecb613]/50 hover:bg-white/10 rounded-xl text-[10px] font-black uppercase tracking-[0.3em] text-white transition-all duration-300 text-center hover:scale-[1.03] active:scale-[0.98]"
+                  className="group/cta2 relative px-8 py-4 bg-white/5 border border-white/10 hover:border-[#FFEEC8]/50 hover:bg-white/10 rounded-xl text-[10px] font-black uppercase tracking-[0.3em] text-white transition-all duration-300 text-center hover:scale-[1.03] active:scale-[0.98]"
                 >
                   <span className="inline-flex items-center justify-center gap-2">
                     Ver Catálogo de Artistas
@@ -208,8 +208,8 @@ export default function DJsElectronicPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#09090d]/80 border border-white/10 rounded-3xl p-8 md:p-10 space-y-6 transition-all duration-500 hover:border-[#ecb613]/30 hover:bg-[#09090d]">
-              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-[#ecb613] transition-all duration-500 hover:bg-[#ecb613]/10 hover:scale-110">
+            <div className="lg:col-span-5 bg-[#09090d]/80 border border-white/10 rounded-3xl p-8 md:p-10 space-y-6 transition-all duration-500 hover:border-[#FFEEC8]/30 hover:bg-[#09090d]">
+              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-[#FFEEC8] transition-all duration-500 hover:bg-[#FFEEC8]/10 hover:scale-110">
                 <Disc size={24} />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight font-syne">Ficha de Ingeniería</h3>
@@ -234,7 +234,7 @@ export default function DJsElectronicPage() {
         {/* PRICING */}
         <section className="space-y-16">
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.5em]">
+            <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em]">
               Excelencia Técnica EAR OS
             </span>
             <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne">
@@ -242,7 +242,7 @@ export default function DJsElectronicPage() {
             </h2>
             <p className="text-white/40 text-sm md:text-base leading-relaxed">
               Tarifa solista oficial desde{' '}
-              <span className="text-[#ecb613] font-bold">{TARIFA_BASE_SOLISTA_EUR} €</span> con depósito
+              <span className="text-[#FFEEC8] font-bold">{TARIFA_BASE_SOLISTA_EUR} €</span> con depósito
               Stripe de {DEPOSITO_STRIPE_EUR} €. Sin costes de intermediarios.
             </p>
           </div>
@@ -255,9 +255,9 @@ export default function DJsElectronicPage() {
 
         {/* PREVENTS DEAD ENDS */}
         <section className="border-t border-white/5 pt-20">
-          <div className="bg-[#09090d]/80 rounded-3xl border border-white/10 p-10 md:p-16 flex flex-col md:flex-row justify-between items-center gap-8 transition-all duration-500 hover:border-[#ecb613]/30 hover:shadow-[0_0_60px_-15px_rgba(236,182,19,0.15)]">
+          <div className="bg-[#09090d]/80 rounded-3xl border border-white/10 p-10 md:p-16 flex flex-col md:flex-row justify-between items-center gap-8 transition-all duration-500 hover:border-[#FFEEC8]/30 hover:shadow-[0_0_60px_-15px_rgba(236,182,19,0.15)]">
             <div className="space-y-4 max-w-xl text-center md:text-left">
-              <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
+              <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
                 Ecosistema EAR OS
               </span>
               <h3 className="text-3xl font-black uppercase italic tracking-tight font-syne">
@@ -284,7 +284,7 @@ export default function DJsElectronicPage() {
                 href={WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/cta4 px-8 py-5 bg-[#ecb613] hover:bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] text-center transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-[0.98] hover:shadow-[0_0_40px_-10px_rgba(236,182,19,0.7)]"
+                className="group/cta4 px-8 py-5 bg-[#FFEEC8] hover:bg-white text-black rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] text-center transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-[0.98] hover:shadow-[0_0_40px_-10px_rgba(236,182,19,0.7)]"
               >
                 <Phone
                   size={14}
@@ -301,9 +301,9 @@ export default function DJsElectronicPage() {
           {TRUST_ITEMS.map((item) => (
             <div
               key={item.title}
-              className="group/trust bg-[#09090d]/80 border border-white/10 rounded-3xl p-8 space-y-3 transition-all duration-500 hover:border-[#ecb613]/30 hover:-translate-y-1 hover:shadow-[0_0_40px_-15px_rgba(236,182,19,0.25)]"
+              className="group/trust bg-[#09090d]/80 border border-white/10 rounded-3xl p-8 space-y-3 transition-all duration-500 hover:border-[#FFEEC8]/30 hover:-translate-y-1 hover:shadow-[0_0_40px_-15px_rgba(236,182,19,0.25)]"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center transition-all duration-500 group-hover/trust:bg-[#ecb613]/20 group-hover/trust:scale-110">
+              <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center transition-all duration-500 group-hover/trust:bg-[#FFEEC8]/20 group-hover/trust:scale-110">
                 {item.icon}
               </div>
               <h4 className="text-sm font-black uppercase tracking-widest font-syne">{item.title}</h4>

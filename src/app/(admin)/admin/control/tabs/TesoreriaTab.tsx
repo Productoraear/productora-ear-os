@@ -126,7 +126,7 @@ const MIN_DEPOSIT_EUR = EAR_OS_SSOT.DEPOSITO_STRIPE_EUR;
 const NO_HASH = 'NO_HASH';
 
 const FIELD_CLASS =
-    'w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40';
+    'w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40';
 const LABEL_CLASS = 'mb-1.5 block text-xs font-medium text-white/60';
 
 type FormValues = {
@@ -305,9 +305,9 @@ async function copyToClipboard(value: string): Promise<boolean> {
 /* ── Piezas de presentación ──────────────────────────────────────────────── */
 
 const NOTICE_TONE: Readonly<Record<Notice['kind'], string>> = {
-    ok: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
-    info: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
-    error: 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]',
+    ok: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
+    info: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
+    error: 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]',
 };
 
 function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => void }) {
@@ -367,10 +367,10 @@ function CopyButton({
             disabled={disabled}
             aria-label={`${label}: ${value}`}
             title={copied ? 'Copiado' : `Copiar ${value}`}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
         >
             {copied ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
             ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -391,13 +391,13 @@ function SplitCard({
     return (
         <article
             className={`rounded-2xl border p-4 ${
-                highlight ? 'border-[#ecb613]/30 bg-[#ecb613]/10' : 'border-white/10 bg-white/5'
+                highlight ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10' : 'border-white/10 bg-white/5'
             }`}
         >
             <p className="text-xs uppercase tracking-wide text-white/40">{label}</p>
             <p
                 className={`mt-2 text-xl font-semibold tabular-nums ${
-                    highlight ? 'text-[#ecb613]' : 'text-white'
+                    highlight ? 'text-[#FFEEC8]' : 'text-white'
                 }`}
             >
                 {value === null ? '—' : value}
@@ -424,9 +424,9 @@ function PriceLockAckPanel({
     const tampered = !ack.created && ack.originMatchesStored === false;
 
     return (
-        <section className="mb-6 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/5 p-4">
+        <section className="mb-6 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 p-4">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                 <h3 className="text-sm font-semibold text-white">
                     {ack.created
                         ? 'Depósito registrado en el ledger'
@@ -441,7 +441,7 @@ function PriceLockAckPanel({
                 <div className="min-w-0">
                     <dt className="text-white/40">Referencia Price-Lock</dt>
                     <dd className="mt-1 flex items-center gap-2">
-                        <code className="truncate font-mono text-[11px] text-[#ecb613]" title={ack.reference}>
+                        <code className="truncate font-mono text-[11px] text-[#FFEEC8]" title={ack.reference}>
                             {ack.reference}
                         </code>
                         <CopyButton
@@ -504,7 +504,7 @@ function PriceLockAckPanel({
             {tampered ? (
                 <p
                     role="alert"
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 p-3 text-xs text-[#D94F4F]"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-[#E5412D]/40 bg-[#E5412D]/10 p-3 text-xs text-[#E5412D]"
                 >
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -662,7 +662,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     <h2 className="text-lg font-semibold text-white">Tesorería · Split Soberano</h2>
                     <span
                         title="Depósitos devueltos por la API (ventana ?limit=50)"
-                        className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]"
+                        className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]"
                     >
                         {listingFailed || loading ? '—' : transactions.length}
                     </span>
@@ -674,7 +674,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     type="button"
                     onClick={() => void reload()}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     {loading ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -692,9 +692,9 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
             </div>
 
             <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <article className="rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 p-4">
+                <article className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 p-4">
                     <p className="text-xs uppercase tracking-wide text-white/40">Custodia total</p>
-                    <p className="mt-2 text-xl font-semibold tabular-nums text-[#ecb613]">
+                    <p className="mt-2 text-xl font-semibold tabular-nums text-[#FFEEC8]">
                         {metrics === null ? '—' : formatEur(metrics.totalDepositsAmount)}
                     </p>
                     <p className="mt-1 text-[11px] text-white/40">
@@ -731,7 +731,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                 className="mb-6 rounded-2xl border border-white/10 bg-black/20 p-4"
             >
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <Plus className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                    <Plus className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                     <h3 className="text-sm font-semibold text-white">Registrar depósito Price-Lock</h3>
                     <span className="text-[11px] text-white/40">
                         Idempotente por sesión de Stripe: el reintento devuelve la misma referencia.
@@ -821,7 +821,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     <button
                         type="submit"
                         disabled={busy}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-xs font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         {busy ? (
                             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -836,7 +836,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
             {formError !== null ? (
                 <p
                     role="alert"
-                    className="mb-5 flex items-center gap-2 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-3 text-sm text-[#D94F4F]"
+                    className="mb-5 flex items-center gap-2 rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-3 text-sm text-[#E5412D]"
                 >
                     <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {formError}
@@ -856,7 +856,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
                 </div>
             ) : listingFailed && error !== null ? (
-                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
+                <div className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]">
                     <p className="font-semibold">
                         Error {error.status !== 0 ? `HTTP ${error.status}` : 'de red'} · {error.code}
                     </p>
@@ -867,7 +867,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                     {error.code === 'UNAUTHORIZED' ? (
                         <a
                             href="/login?from=/admin/control"
-                            className="mt-3 inline-flex rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25"
+                            className="mt-3 inline-flex rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25"
                         >
                             Volver a iniciar sesión
                         </a>
@@ -907,7 +907,7 @@ export function TesoreriaTab({ query = '' }: { query?: string }): ReactElement {
                                     <td className="px-4 py-3">
                                         <div className="flex items-center gap-2">
                                             <code
-                                                className="max-w-[240px] truncate font-mono text-[11px] text-[#ecb613]"
+                                                className="max-w-[240px] truncate font-mono text-[11px] text-[#FFEEC8]"
                                                 title={row.reference}
                                             >
                                                 {row.reference}

@@ -34,37 +34,37 @@ export default function DossierHub() {
       title: 'Sonorización Profesional', 
       desc: 'Ingeniería acústica de alta fidelidad para proyectos de gran escala.', 
       href: '/servicios/sonorizacion',
-      icon: <Mic2 className="text-[#ecb613]" />
+      icon: <Mic2 className="text-[#FFEEC8]" />
     },
     { 
       title: 'VIMUME • Innovación Social', 
       desc: 'Programas de intervención terapéutica y recuperación de identidad.', 
       href: '/vimume',
-      icon: <Globe className="text-[#ecb613]" />
+      icon: <Globe className="text-[#FFEEC8]" />
     },
     { 
       title: 'Iluminación Arquitectónica', 
       desc: 'Diseño lumínico profesional para entornos institucionales.', 
       href: '/servicios/iluminacion',
-      icon: <Lightbulb className="text-[#ecb613]" />
+      icon: <Lightbulb className="text-[#FFEEC8]" />
     },
     { 
       title: 'Producción Audiovisual', 
       desc: 'Cobertura multicámara y streaming para actos oficiales.', 
       href: '/servicios/produccion-audiovisual',
-      icon: <Camera className="text-[#ecb613]" />
+      icon: <Camera className="text-[#FFEEC8]" />
     },
     { 
       title: 'Curaduría Musical', 
       desc: 'Selección artística bajo estándares de calidad institucional.', 
       href: '/servicios/dj-premium',
-      icon: <Music className="text-[#ecb613]" />
+      icon: <Music className="text-[#FFEEC8]" />
     },
     { 
       title: 'Configurador Técnico', 
       desc: 'Asistente para la planificación técnica de su próximo evento.', 
       href: '/contacto',
-      icon: <Settings className="text-[#ecb613]" />
+      icon: <Settings className="text-[#FFEEC8]" />
     },
   ];
 
@@ -92,10 +92,10 @@ export default function DossierHub() {
   ];
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#ecb613] selection:text-black pb-32">
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#FFEEC8] selection:text-black pb-32">
       {/* HERO SECTION */}
       <section className="relative pt-40 pb-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ecb613]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FFEEC8]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <motion.div 
@@ -103,19 +103,19 @@ export default function DossierHub() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-6"
           >
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#ecb613] border-l-2 border-[#ecb613] pl-4">
+            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#FFEEC8] border-l-2 border-[#FFEEC8] pl-4">
               Calidad Institucional • Dossier de Trayectoria
             </span>
             <h1 className="text-7xl md:text-9xl font-black uppercase tracking-tighter leading-[0.8] italic">
               INFRAESTRUCTURA<br />
-              <span className="text-[#ecb613]">DE IMPACTO</span>
+              <span className="text-[#FFEEC8]">DE IMPACTO</span>
             </h1>
             <p className="text-white/40 max-w-2xl text-xl uppercase font-bold tracking-widest italic leading-relaxed">
               "Garantizamos el éxito mediante el despliegue de infraestructura técnica y narrativa profesional."
             </p>
             
             <div className="flex gap-4 pt-8">
-              <Link href={ROUTES.contacto} className="px-10 py-5 bg-[#ecb613] text-black font-black uppercase tracking-widest text-[11px] rounded-full hover:bg-white transition-all shadow-[0_20px_40px_rgba(236,182,19,0.3)]">
+              <Link href={ROUTES.contacto} className="px-10 py-5 bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-[11px] rounded-full hover:bg-white transition-all shadow-[0_20px_40px_rgba(236,182,19,0.3)]">
                 SOLICITAR PROPUESTA
               </Link>
               <Link href="/servicios" className="px-10 py-5 border border-white/10 text-white font-black uppercase tracking-widest text-[11px] rounded-full hover:bg-white/5 transition-all">
@@ -134,7 +134,7 @@ export default function DossierHub() {
                 transition={{ delay: i * 0.1 }}
                 className="space-y-2"
               >
-                <div className="text-[#ecb613] mb-4 opacity-50">{stat.icon}</div>
+                <div className="text-[#FFEEC8] mb-4 opacity-50">{stat.icon}</div>
                 <div className="text-4xl font-black italic">{stat.value}</div>
                 <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">{stat.label}</div>
               </motion.div>
@@ -147,8 +147,8 @@ export default function DossierHub() {
       <section className="py-32 bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-end mb-16">
-            <h2 className="text-5xl font-black uppercase tracking-tighter">Servicios <span className="text-[#ecb613]">Institucionales</span></h2>
-            <Link href="/servicios" className="text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-[#ecb613] transition-colors flex items-center gap-2 mb-2">
+            <h2 className="text-5xl font-black uppercase tracking-tighter">Servicios <span className="text-[#FFEEC8]">Institucionales</span></h2>
+            <Link href="/servicios" className="text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-[#FFEEC8] transition-colors flex items-center gap-2 mb-2">
               VER TODO <ChevronRight size={14} />
             </Link>
           </div>
@@ -160,7 +160,7 @@ export default function DossierHub() {
                 whileHover={{ y: -10 }}
                 className="glass-panel p-10 rounded-[2.5rem] border border-white/5 flex flex-col gap-8 group"
               >
-                <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-[#ecb613]/10 transition-all">
+                <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-[#FFEEC8]/10 transition-all">
                   {service.icon}
                 </div>
                 <div className="space-y-4">
@@ -169,7 +169,7 @@ export default function DossierHub() {
                     {service.desc}
                   </p>
                 </div>
-                <Link href={service.href} className="text-[10px] font-black uppercase tracking-widest text-[#ecb613] flex items-center gap-2 mt-auto">
+                <Link href={service.href} className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] flex items-center gap-2 mt-auto">
                   VER DETALLES <ChevronRight size={14} />
                 </Link>
               </motion.div>
@@ -186,13 +186,13 @@ export default function DossierHub() {
               <Link href={service.href} key={i}>
                 <motion.div 
                   whileHover={{ x: 10 }}
-                  className="p-10 border border-white/5 rounded-[2rem] hover:border-[#ecb613]/30 transition-all flex justify-between items-center group bg-gradient-to-r from-transparent to-white/[0.01]"
+                  className="p-10 border border-white/5 rounded-[2rem] hover:border-[#FFEEC8]/30 transition-all flex justify-between items-center group bg-gradient-to-r from-transparent to-white/[0.01]"
                 >
                   <div className="space-y-2">
-                    <h4 className="text-2xl font-black uppercase tracking-tight group-hover:text-[#ecb613] transition-colors">{service.title}</h4>
+                    <h4 className="text-2xl font-black uppercase tracking-tight group-hover:text-[#FFEEC8] transition-colors">{service.title}</h4>
                     <p className="text-white/40 text-[10px] uppercase font-bold tracking-widest">{service.desc}</p>
                   </div>
-                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#ecb613] group-hover:text-black transition-all">
+                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#FFEEC8] group-hover:text-black transition-all">
                     <ChevronRight size={20} />
                   </div>
                 </motion.div>
@@ -207,8 +207,8 @@ export default function DossierHub() {
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
           <div className="space-y-10">
             <div className="space-y-4">
-              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#ecb613]">Estructura de Ejecución Eficiente</span>
-              <h2 className="text-6xl font-black uppercase tracking-tighter">GESTIÓN DE <span className="text-[#ecb613]">PROYECTOS</span></h2>
+              <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#FFEEC8]">Estructura de Ejecución Eficiente</span>
+              <h2 className="text-6xl font-black uppercase tracking-tighter">GESTIÓN DE <span className="text-[#FFEEC8]">PROYECTOS</span></h2>
               <p className="text-white/40 uppercase font-bold tracking-widest text-sm leading-relaxed">
                 Nuestra arquitectura optimiza cada fase del evento, desde la planificación logística hasta el cierre institucional, asegurando un retorno de valor medible y una ejecución sin fricciones.
               </p>
@@ -231,13 +231,13 @@ export default function DossierHub() {
               </div>
             </div>
 
-            <button className="w-full py-6 bg-white/5 border border-white/10 hover:border-[#ecb613] text-white font-black uppercase tracking-[0.5em] text-[11px] rounded-2xl transition-all">
+            <button className="w-full py-6 bg-white/5 border border-white/10 hover:border-[#FFEEC8] text-white font-black uppercase tracking-[0.5em] text-[11px] rounded-2xl transition-all">
               SOLICITAR AUDITORÍA TÉCNICA
             </button>
           </div>
 
           <div className="glass-panel p-12 rounded-[3rem] border-white/5 bg-white/[0.02] space-y-12">
-            <h5 className="text-[10px] font-black uppercase tracking-widest text-[#ecb613]">Nodos de Intervención • Casos de Éxito</h5>
+            <h5 className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Nodos de Intervención • Casos de Éxito</h5>
             
             {[
               { label: 'Gala Institucional Madrid', path: '/servicios/institucional', audience: 'Sector Público', perf: '98%' },
@@ -246,9 +246,9 @@ export default function DossierHub() {
             ].map((node, i) => (
               <div key={i} className="flex justify-between items-center group cursor-pointer border-b border-white/5 pb-8 last:border-0 last:pb-0">
                 <div className="space-y-2">
-                  <h6 className="text-lg font-black uppercase group-hover:text-[#ecb613] transition-colors">{node.label}</h6>
+                  <h6 className="text-lg font-black uppercase group-hover:text-[#FFEEC8] transition-colors">{node.label}</h6>
                   <div className="flex gap-4 text-[9px] font-bold text-white/20 uppercase tracking-widest">
-                    <span className="text-[#ecb613]">{node.path}</span>
+                    <span className="text-[#FFEEC8]">{node.path}</span>
                     <span>{node.audience}</span>
                   </div>
                 </div>
@@ -270,9 +270,9 @@ export default function DossierHub() {
                     <div className="text-xs font-black">ÉLITE</div>
                     <div className="text-[8px] font-bold text-white/20 uppercase tracking-widest mt-1">Autoridad Moral</div>
                   </div>
-                  <div className="flex-1 p-4 bg-[#ecb613]/10 rounded-xl text-center">
-                    <div className="text-xs font-black text-[#ecb613]">TOTAL</div>
-                    <div className="text-[8px] font-bold text-[#ecb613]/50 uppercase tracking-widest mt-1">Trazabilidad</div>
+                  <div className="flex-1 p-4 bg-[#FFEEC8]/10 rounded-xl text-center">
+                    <div className="text-xs font-black text-[#FFEEC8]">TOTAL</div>
+                    <div className="text-[8px] font-bold text-[#FFEEC8]/50 uppercase tracking-widest mt-1">Trazabilidad</div>
                   </div>
                </div>
             </div>
@@ -281,13 +281,13 @@ export default function DossierHub() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-40 bg-[#ecb613]/5">
+      <section className="py-40 bg-[#FFEEC8]/5">
         <div className="max-w-7xl mx-auto px-6 text-center space-y-12">
           <h2 className="text-7xl font-black uppercase tracking-tighter leading-none italic">
             ¿SU PROYECTO EXIGE UN<br />
-            <span className="text-[#ecb613]">ESTÁNDAR PROFESIONAL?</span>
+            <span className="text-[#FFEEC8]">ESTÁNDAR PROFESIONAL?</span>
           </h2>
-          <Link href={ROUTES.contacto} className="inline-block px-16 py-8 bg-[#ecb613] text-black font-black uppercase tracking-[0.5em] text-[13px] rounded-full hover:scale-105 transition-all shadow-[0_30px_60px_rgba(236,182,19,0.4)]">
+          <Link href={ROUTES.contacto} className="inline-block px-16 py-8 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.5em] text-[13px] rounded-full hover:scale-105 transition-all shadow-[0_30px_60px_rgba(236,182,19,0.4)]">
             ACTIVAR CONTACTO
           </Link>
           <div className="pt-20 opacity-20">

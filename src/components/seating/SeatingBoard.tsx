@@ -480,13 +480,13 @@ export default function SeatingBoard({
               </span>
             ) : null}
             {selectedIds.length > 0 ? (
-              <span className="text-[#ecb613]">
+              <span className="text-[#FFEEC8]">
                 {selectedIds.length === 1 ? '1 seleccionado' : `${selectedIds.length} seleccionados`}
               </span>
             ) : null}
             {rulerEnabled ? (
-              <span className="inline-flex items-center gap-1.5 font-mono text-[#ecb613]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613] animate-pulse" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[#FFEEC8]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8] animate-pulse" aria-hidden="true" />
                 Cinta métrica: {rulerPoints.length === 0 ? 'clic en el origen' : 'clic en el segundo punto'}
               </span>
             ) : null}
@@ -531,7 +531,7 @@ export default function SeatingBoard({
                     strokeWidth={0.65}
                     opacity={0.55}
                   />
-                  <circle cx={0} cy={0} r={1.1} fill="#ecb613" opacity={0.22} />
+                  <circle cx={0} cy={0} r={1.1} fill="#FFEEC8" opacity={0.22} />
                   <circle cx={23} cy={23} r={0.7} fill={FLOOR_MATERIAL_SPECS['obsidian-cad'].accentHex} opacity={0.9} />
                 </pattern>
 
@@ -820,7 +820,7 @@ export default function SeatingBoard({
                   </svg>
                   <div
                     data-testid="seating-underlay-pdf-badge"
-                    className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#ecb613]/50 bg-[#07070a]/90 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]"
+                    className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#FFEEC8]/50 bg-[#07070a]/90 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]"
                     style={{ zIndex: 5 }}
                   >
                     <span>PDF</span>
@@ -918,7 +918,7 @@ export default function SeatingBoard({
                   {table.locked === true ? (
                     <span
                       title="Mesa bloqueada"
-                      className="pointer-events-none absolute right-2 top-2 inline-flex items-center rounded bg-[#07070a]/90 p-0.5 text-[#ecb613] ring-1 ring-[#ecb613]/40"
+                      className="pointer-events-none absolute right-2 top-2 inline-flex items-center rounded bg-[#07070a]/90 p-0.5 text-[#FFEEC8] ring-1 ring-[#FFEEC8]/40"
                     >
                       <Lock size={10} aria-hidden="true" />
                     </span>
@@ -966,7 +966,7 @@ export default function SeatingBoard({
               <div
                 aria-hidden="true"
                 data-testid="seating-marquee"
-                className="pointer-events-none absolute border border-dashed border-[#ecb613] bg-[#ecb613]/15"
+                className="pointer-events-none absolute border border-dashed border-[#FFEEC8] bg-[#FFEEC8]/15"
                 style={{
                   left: marqueeRect.left,
                   top: marqueeRect.top,
@@ -984,7 +984,7 @@ export default function SeatingBoard({
                 className="pointer-events-none absolute"
                 style={{ left: rulerPoints[0]!.x, top: rulerPoints[0]!.y, zIndex: 950 }}
               >
-                <span className="inline-flex h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#ecb613] bg-[#ecb613]/30" />
+                <span className="inline-flex h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#FFEEC8] bg-[#FFEEC8]/30" />
               </div>
             ) : null}
             {rulerEnabled && rulerPoints.length === 2 && rulerDistanceM !== null ? (
@@ -1004,15 +1004,15 @@ export default function SeatingBoard({
                     y1={rulerPoints[0]!.y}
                     x2={rulerPoints[1]!.x}
                     y2={rulerPoints[1]!.y}
-                    stroke="#ecb613"
+                    stroke="#FFEEC8"
                     strokeWidth={1.5}
                     strokeDasharray="4 3"
                   />
-                  <circle cx={rulerPoints[0]!.x} cy={rulerPoints[0]!.y} r={3} fill="#ecb613" />
-                  <circle cx={rulerPoints[1]!.x} cy={rulerPoints[1]!.y} r={3} fill="#ecb613" />
+                  <circle cx={rulerPoints[0]!.x} cy={rulerPoints[0]!.y} r={3} fill="#FFEEC8" />
+                  <circle cx={rulerPoints[1]!.x} cy={rulerPoints[1]!.y} r={3} fill="#FFEEC8" />
                 </svg>
                 <div
-                  className="absolute -translate-x-1/2 -translate-y-full rounded-md border border-[#ecb613]/50 bg-[#07070a]/95 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-[#ecb613]"
+                  className="absolute -translate-x-1/2 -translate-y-full rounded-md border border-[#FFEEC8]/50 bg-[#07070a]/95 px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-[#FFEEC8]"
                   style={{
                     left: (rulerPoints[0]!.x + rulerPoints[1]!.x) / 2,
                     top: (rulerPoints[0]!.y + rulerPoints[1]!.y) / 2 - 8,

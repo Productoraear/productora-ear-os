@@ -97,13 +97,13 @@ export default async function EduardoMartinezMasterPage({
       data-ear-asin={EZKERTZA_ASIN}
       data-ear-entity-name="Ezkertza Berria"
       data-ear-category="Fincas"
-      className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-28 pb-24 overflow-x-hidden font-sans"
+      className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black pt-28 pb-24 overflow-x-hidden font-sans"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         
         {/* ━━━ 1. CABECERA MAESTRA EDITORIAL CON LOGO OFICIAL ━━━ */}
         <section className="text-center space-y-6 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 via-[#ecb613]/10 to-amber-500/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.08)]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 via-[#FFEEC8]/10 to-amber-500/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.08)]">
             <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
             <span>PROPUESTA ESTRATÉGICA S-CLASS · EDUARDO MARTÍNEZ & EDWIN AGUDELO</span>
           </div>
@@ -118,7 +118,7 @@ export default async function EduardoMartinezMasterPage({
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.08]">
             Ezkertza Berria
-            <span className="block text-xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] font-serif italic font-normal mt-2">
+            <span className="block text-xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-[#FFEEC8] font-serif italic font-normal mt-2">
               Parrilla Vasca de Autor & Banquetes Nupciales en Derio (Txorierri · Bizkaia)
             </span>
           </h1>
@@ -136,11 +136,11 @@ export default async function EduardoMartinezMasterPage({
               <div className="text-[11px] font-mono text-zinc-400 mt-0.5">{EZKERTZA_DERIO_VENUE.reviewCount} Opiniones Verificadas</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 text-center">
-              <div className="text-2xl font-black text-[#ecb613] font-mono">{EZKERTZA_DERIO_VENUE.recommendationPercent}%</div>
+              <div className="text-2xl font-black text-[#FFEEC8] font-mono">{EZKERTZA_DERIO_VENUE.recommendationPercent}%</div>
               <div className="text-[11px] font-mono text-zinc-400 mt-0.5">Parejas Recomiendan</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 text-center">
-              <div className="text-2xl font-black text-[#ecb613] font-mono">350 pax</div>
+              <div className="text-2xl font-black text-[#FFEEC8] font-mono">350 pax</div>
               <div className="text-[11px] font-mono text-zinc-400 mt-0.5">Aforo Máximo Grupo</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 text-center">
@@ -153,7 +153,7 @@ export default async function EduardoMartinezMasterPage({
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href={calendarBlockHref}
-              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] text-black font-extrabold text-sm sm:text-base hover:brightness-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.25)] flex items-center gap-2.5 hover:scale-[1.02] active:scale-[0.98]"
+              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-[#f7cb45] to-[#FFEEC8] text-black font-extrabold text-sm sm:text-base hover:brightness-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.25)] flex items-center gap-2.5 hover:scale-[1.02] active:scale-[0.98]"
             >
               <CreditCard className="w-5 h-5" />
               <span>Bloquear Fecha con {DEPOSITO_STRIPE_EUR} € (Deducible)</span>
@@ -171,7 +171,7 @@ export default async function EduardoMartinezMasterPage({
 
             <a
               href={calendarVisitHref}
-              className="px-6 py-4 rounded-2xl bg-[#ecb613]/10 text-[#7DF0FF] font-semibold text-sm sm:text-base hover:bg-[#ecb613]/20 transition-all border border-[#ecb613]/40 flex items-center gap-2.5 backdrop-blur-md"
+              className="px-6 py-4 rounded-2xl bg-[#FFEEC8]/10 text-[#7DF0FF] font-semibold text-sm sm:text-base hover:bg-[#FFEEC8]/20 transition-all border border-[#FFEEC8]/40 flex items-center gap-2.5 backdrop-blur-md"
             >
               <CalendarCheck className="w-5 h-5" />
               <span>Solicitar visita técnica</span>
@@ -276,7 +276,7 @@ export default async function EduardoMartinezMasterPage({
                     </a>
                     <Link
                       href="/booking?tier=vip&venue=restaurante-ezkertza-berria"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-zinc-950 text-xs font-mono font-bold transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-zinc-950 text-xs font-mono font-bold transition-all"
                     >
                       <span>Bloquear Fecha VIP</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -289,17 +289,17 @@ export default async function EduardoMartinezMasterPage({
         </section>
 
         {/* ━━━ 4. ANÁLISIS FINANCIERO: POR QUÉ EAR OS RINDE MÁS QUE UN DIRECTORIO PASIVO (PROPUESTA PARA EDUARDO) ━━━ */}
-        <section className="rounded-3xl bg-gradient-to-b from-[#0e0e14] via-[#09090d] to-[#050507] border border-[#ecb613]/30 p-8 sm:p-12 lg:p-16 backdrop-blur-md relative overflow-hidden shadow-[0_24px_60px_rgba(69,26,3,0.2)]">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-[120px] pointer-events-none" />
+        <section className="rounded-3xl bg-gradient-to-b from-[#0e0e14] via-[#09090d] to-[#050507] border border-[#FFEEC8]/30 p-8 sm:p-12 lg:p-16 backdrop-blur-md relative overflow-hidden shadow-[0_24px_60px_rgba(69,26,3,0.2)]">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="space-y-4 text-center max-w-4xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono tracking-wider">
-              <TrendingUp className="w-4 h-4 text-[#ecb613]" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono tracking-wider">
+              <TrendingUp className="w-4 h-4 text-[#FFEEC8]" />
               <span>ANÁLISIS DE RETORNO DE INVERSIÓN (ROI) · PROPUESTA EJECUTIVA PARA EDUARDO</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight font-display">
               Por Qué EAR OS es la Mejor Opción para Ezkertza Berria
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] text-2xl sm:text-4xl mt-2 font-serif italic font-normal">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-[#FFEEC8] text-2xl sm:text-4xl mt-2 font-serif italic font-normal">
                 Cero Fuga de Parejas a la Competencia y 126 Landings Propietarias
               </span>
             </h2>
@@ -363,45 +363,45 @@ export default async function EduardoMartinezMasterPage({
             </div>
 
             {/* Modelo EAR OS Soberano */}
-            <div className="rounded-3xl bg-gradient-to-b from-[#141209] to-[#09090d] border-2 border-[#ecb613] p-8 space-y-6 flex flex-col justify-between shadow-[0_20px_50px_rgba(236,182,19,0.1)]">
+            <div className="rounded-3xl bg-gradient-to-b from-[#141209] to-[#09090d] border-2 border-[#FFEEC8] p-8 space-y-6 flex flex-col justify-between shadow-[0_20px_50px_rgba(236,182,19,0.1)]">
               <div className="space-y-5">
-                <div className="flex items-center justify-between border-b border-[#ecb613]/30 pb-4">
+                <div className="flex items-center justify-between border-b border-[#FFEEC8]/30 pb-4">
                   <div>
-                    <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider">TECNOLOGÍA PROPIA S-CLASS</span>
+                    <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">TECNOLOGÍA PROPIA S-CLASS</span>
                     <h3 className="text-2xl font-bold text-white">EAR OS Engine (Activo Soberano)</h3>
                   </div>
-                  <div className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold">
+                  <div className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold">
                     100% Exclusivo
                   </div>
                 </div>
 
                 <div className="space-y-4 text-xs sm:text-sm text-gray-200">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white">126 Landings Exclusivas y Propietarias:</strong> 72 páginas locales (18 municipios y comarcas de Bizkaia: Derio, Bilbao, Txorierri, Mungia, Uribe Kosta y Bizkaia central) + 54 de intención posicionadas en Google y motores IA (ChatGPT/Perplexity).
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white">0% Fuga a Competidores:</strong> El 100% del tráfico, los clics y la atención de novios son para ti. Ni un solo anuncio ajeno.
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white">Cotizador con tus 7 Menús Oficiales:</strong> Las parejas configuran su banquete al céntimo (Cantábrico 100 €, Paloma 125 €, Imperial 123,40 €, Temporada 142,50 €, Vasco 138 €, Ezkertza 155 €, Caserío Beko 173 €).
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white">Bloqueo Atómico con Depósito Stripe de 100 €:</strong> Depósito 100% deducible que filtra a los curiosos y sella la fecha en exclusiva en tu calendario.
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-white">Leads filtrados y visibilidad medida:</strong> Cada petición llega pre-cualificada por la Conserjería (fecha, presupuesto y aforo verificados) antes de contactarte. Sin cuotas fijas ni letra pequeña.
                     </div>
@@ -409,15 +409,15 @@ export default async function EduardoMartinezMasterPage({
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-[#ecb613]/30 flex flex-wrap items-center justify-between gap-4">
-                <div className="text-xs font-mono text-[#ecb613]">
+              <div className="pt-6 border-t border-[#FFEEC8]/30 flex flex-wrap items-center justify-between gap-4">
+                <div className="text-xs font-mono text-[#FFEEC8]">
                   Tarifa justa · Leads filtrados y visibilidad medida
                 </div>
                 <a
                   href={whatsappConciergeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-extrabold text-xs hover:bg-[#ffe066] transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(236,182,19,0.2)]"
+                  className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-extrabold text-xs hover:bg-[#ffe066] transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(236,182,19,0.2)]"
                 >
                   <span>Firmar Alianza Directa</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -430,7 +430,7 @@ export default async function EduardoMartinezMasterPage({
         {/* ━━━ 5. SEDE CANÓNICA DE EDUARDO: DERIO (TXORIERRI · BIZKAIA) ━━━ */}
         <section className="space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">
               ENCLAVE PRIVILEGIADO EN TXORIERRI · BIZKAIA
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -445,16 +445,16 @@ export default async function EduardoMartinezMasterPage({
             {OTZARRETA_ENTITY.affiliatedVenues.slice(0, 1).map((venue) => (
               <div
                 key={venue.slug}
-                className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 space-y-6 backdrop-blur-md hover:border-[#ecb613]/40 transition-all"
+                className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 space-y-6 backdrop-blur-md hover:border-[#FFEEC8]/40 transition-all"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                       <Building2 className="w-6 h-6" />
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-white font-display">{venue.name}</h3>
-                      <div className="text-xs text-[#ecb613] font-mono">{venue.municipality} ({venue.province})</div>
+                      <div className="text-xs text-[#FFEEC8] font-mono">{venue.municipality} ({venue.province})</div>
                     </div>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300">
@@ -464,7 +464,7 @@ export default async function EduardoMartinezMasterPage({
 
                 <div className="space-y-2 text-xs sm:text-sm text-gray-300 font-sans">
                   <p className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#ecb613] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                     <span>{venue.address}</span>
                   </p>
                   <p className="flex items-center gap-2">
@@ -496,13 +496,13 @@ export default async function EduardoMartinezMasterPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300">
-                <Award className="w-3.5 h-3.5 text-[#ecb613]" />
+                <Award className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 <span>LA HISTORIA TRAS LA ALIANZA</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight font-display">
                 Dos Maestros, Una Visión Soberana:
-                <span className="block text-[#ecb613]">Eduardo Martínez & Edwin Agudelo</span>
+                <span className="block text-[#FFEEC8]">Eduardo Martínez & Edwin Agudelo</span>
               </h2>
 
               <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
@@ -526,7 +526,7 @@ export default async function EduardoMartinezMasterPage({
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-                  <div className="text-xs font-mono text-[#ecb613] uppercase font-bold">La Acústica de Edwin</div>
+                  <div className="text-xs font-mono text-[#FFEEC8] uppercase font-bold">La Acústica de Edwin</div>
                   <div className="text-sm font-bold text-white">Hardware Bose S-Class (sonido profesional calibrado)</div>
                   <AudioReactiveVisualizer peakDba={85.0} theme="gold" className="mt-2" />
                 </div>
@@ -543,7 +543,7 @@ export default async function EduardoMartinezMasterPage({
                   />
                   <div>
                     <h3 className="text-base font-bold text-white font-display">Eduardo Martínez</h3>
-                    <div className="text-xs text-[#ecb613] font-mono">Gerente & Maestro Asador</div>
+                    <div className="text-xs text-[#FFEEC8] font-mono">Gerente & Maestro Asador</div>
                   </div>
                 </div>
                 <p className="text-xs text-gray-400 italic">
@@ -572,9 +572,9 @@ export default async function EduardoMartinezMasterPage({
         </section>
 
         {/* ━━━ 7. MALLA DE DOMINANCIA: 126 LANDINGS PROPIETARIAS PARA EDUARDO ━━━ */}
-        <section className="rounded-3xl border border-[#ecb613]/25 bg-[#09090d]/80 p-8 sm:p-12 space-y-8 backdrop-blur-md">
+        <section className="rounded-3xl border border-[#FFEEC8]/25 bg-[#09090d]/80 p-8 sm:p-12 space-y-8 backdrop-blur-md">
           <div className="space-y-3">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider font-bold">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider font-bold">
               MALLA DE DOMINANCIA · {OTZARRETA_HUB.total} PÁGINAS DEDICADAS EXCLUSIVAS
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white font-display">
@@ -589,7 +589,7 @@ export default async function EduardoMartinezMasterPage({
 
           {OTZARRETA_HUB.groups.map((group) => (
             <div key={group.vertical.slug} className="space-y-3">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-[#ecb613] font-bold">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] font-bold">
                 {group.vertical.label} · {group.landings.length} municipios
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -597,10 +597,10 @@ export default async function EduardoMartinezMasterPage({
                   <Link
                     key={landing.slug}
                     href={landing.path}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-gray-300 hover:text-white hover:border-[#ecb613]/50 hover:bg-[#ecb613]/5 transition-all duration-300 ease-out font-mono"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-gray-300 hover:text-white hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/5 transition-all duration-300 ease-out font-mono"
                   >
                     <span>{landing.municipalityName}</span>
-                    <ArrowRight className="w-3 h-3 text-[#ecb613]" />
+                    <ArrowRight className="w-3 h-3 text-[#FFEEC8]" />
                   </Link>
                 ))}
               </div>
@@ -608,7 +608,7 @@ export default async function EduardoMartinezMasterPage({
           ))}
 
           <div className="space-y-3 pt-4 border-t border-white/10">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#ecb613] font-bold">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] font-bold">
               Intenciones provinciales · {OTZARRETA_HUB.provinceIntents.length} URLs
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -616,10 +616,10 @@ export default async function EduardoMartinezMasterPage({
                 <Link
                   key={landing.slug}
                   href={landing.path}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-gray-300 hover:text-white hover:border-[#ecb613]/50 hover:bg-[#ecb613]/5 transition-all duration-300 ease-out font-mono"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-gray-300 hover:text-white hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/5 transition-all duration-300 ease-out font-mono"
                 >
                   <span>{landing.h1}</span>
-                  <ArrowRight className="w-3 h-3 text-[#ecb613]" />
+                  <ArrowRight className="w-3 h-3 text-[#FFEEC8]" />
                 </Link>
               ))}
             </div>
@@ -673,7 +673,7 @@ export default async function EduardoMartinezMasterPage({
             className="border border-amber-500/30 shadow-[0_24px_60px_rgba(69,26,3,0.3)]"
           >
             <div className="p-8 sm:p-12 text-center space-y-6">
-              <div className="w-16 h-16 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] mx-auto">
                 <ShieldCheck className="w-8 h-8" />
               </div>
 
@@ -689,7 +689,7 @@ export default async function EduardoMartinezMasterPage({
               <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                 <a
                   href={calendarBlockHref}
-                  className="px-8 py-4 rounded-xl bg-[#ecb613] text-black font-extrabold text-sm hover:bg-[#ffe066] transition-all flex items-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.2)]"
+                  className="px-8 py-4 rounded-xl bg-[#FFEEC8] text-black font-extrabold text-sm hover:bg-[#ffe066] transition-all flex items-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.2)]"
                 >
                   <CreditCard className="w-4 h-4" />
                   Bloquear Fecha en Exclusiva ({DEPOSITO_STRIPE_EUR} €)
@@ -720,7 +720,7 @@ export default async function EduardoMartinezMasterPage({
           <div className="flex flex-wrap gap-2">
             <a
               href="/presupuesto?vertical=FINCAS_Y_ESPACIOS&subsector=restaurante_boda&provincia=Bizkaia"
-              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#ecb613]"
+              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#FFEEC8]"
             >
               Calcular presupuesto
             </a>

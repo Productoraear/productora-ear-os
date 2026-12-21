@@ -27,7 +27,7 @@ export function InjectHeroButton({ artistId, artistName, basePrice, formats }: {
       className="w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all min-h-[48px]"
     >
       <span>+ Inyectar y Cotizar Inmediato</span>
-      <ArrowRight size={16} className="text-[#ecb613]" />
+      <ArrowRight size={16} className="text-[#FFEEC8]" />
     </button>
   );
 }
@@ -51,7 +51,7 @@ export function InjectCatalogButton({ artistId, artistName, category, basePrice 
   return (
     <button
       onClick={handleInject}
-      className="flex-1 py-3 rounded-xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider text-center shadow-lg shadow-[#ecb613]/10 active:scale-95 transition-all flex items-center justify-center gap-1.5 min-h-[44px]"
+      className="flex-1 py-3 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider text-center shadow-lg shadow-[#FFEEC8]/10 active:scale-95 transition-all flex items-center justify-center gap-1.5 min-h-[44px]"
     >
       <span>+ Inyectar Formato</span>
       <ArrowRight size={14} />

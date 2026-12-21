@@ -103,7 +103,7 @@ export default function AfiliadosPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-[#f5f5f5] pt-28 pb-20 px-4 sm:px-6 lg:px-8 selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-[#f5f5f5] pt-28 pb-20 px-4 sm:px-6 lg:px-8 selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
@@ -111,12 +111,12 @@ export default function AfiliadosPage() {
 
       <div className="max-w-6xl mx-auto space-y-16">
         <header className="text-center space-y-6 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-[#ecb613]/15 hover:border-[#ecb613]/50">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-[#FFEEC8]/15 hover:border-[#FFEEC8]/50">
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-pulse" />
             Alianzas Estratégicas S-Class
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-            Prescriptores &amp; Afiliados <span className="text-[#ecb613]">EAR OS</span>
+            Prescriptores &amp; Afiliados <span className="text-[#FFEEC8]">EAR OS</span>
           </h1>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
             Recomienda artistas solistas, sonorización homologada y espectáculos de gala.
@@ -127,8 +127,8 @@ export default function AfiliadosPage() {
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#ecb613]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#ecb613]/10">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#ecb613] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
+          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#FFEEC8]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#FFEEC8]/10">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
               01 · Transparencia SSOT
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Tarifas Transparentes</h3>
@@ -144,8 +144,8 @@ export default function AfiliadosPage() {
             </div>
           </div>
 
-          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#ecb613]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#ecb613]/10">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#ecb613] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
+          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#FFEEC8]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#FFEEC8]/10">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
               02 · Blindaje VIP
             </div>
             <h3 className="text-xl font-bold text-white mb-2">
@@ -187,14 +187,14 @@ export default function AfiliadosPage() {
                 Wedding Planners, Directores de Fincas, Maitres y Agencias de Eventos.
               </p>
             </div>
-            <div className="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono text-[#ecb613] transition-all duration-300 hover:bg-white/10 hover:border-[#ecb613]/40">
+            <div className="px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono text-[#FFEEC8] transition-all duration-300 hover:bg-white/10 hover:border-[#FFEEC8]/40">
               Liquidación en {LIQUIDACION_HORAS}h tras el evento
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/10">
-            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#ecb613]/40 hover:bg-black/60 hover:-translate-y-0.5">
-              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#ecb613]">
+            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#FFEEC8]/40 hover:bg-black/60 hover:-translate-y-0.5">
+              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#FFEEC8]">
                 Solista en Cóctel / Ceremonia
               </span>
               <div className="text-lg font-bold text-white">
@@ -205,8 +205,8 @@ export default function AfiliadosPage() {
                 ({comisionPctLabel}% de honorarios brutos concertados).
               </p>
             </div>
-            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#ecb613]/40 hover:bg-black/60 hover:-translate-y-0.5">
-              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#ecb613]">
+            <div className="group p-5 rounded-2xl bg-black/40 border border-white/5 space-y-2 transition-all duration-300 hover:border-[#FFEEC8]/40 hover:bg-black/60 hover:-translate-y-0.5">
+              <span className="text-xs text-neutral-400 uppercase font-mono transition-colors duration-300 group-hover:text-[#FFEEC8]">
                 Sonorización &amp; Iluminación
               </span>
               <div className="text-lg font-bold text-white">
@@ -233,8 +233,8 @@ export default function AfiliadosPage() {
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-3xl bg-[#09090d]/85 border border-[#ecb613]/30 p-7 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] block">
+          <div className="rounded-3xl bg-[#09090d]/85 border border-[#FFEEC8]/30 p-7 space-y-3">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] block">
               Suscripción Anual de Pago · Comisión Fija B2B
             </span>
             <h2 className="text-2xl font-bold text-white">
@@ -242,14 +242,14 @@ export default function AfiliadosPage() {
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
               Los afiliados y prescriptores con suscripción anual de pago activa liquidan al{' '}
-              <strong className="text-[#ecb613]">{AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % fijo</strong> en
+              <strong className="text-[#FFEEC8]">{AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % fijo</strong> en
               operaciones B2B (frente al 10 %–20 % por tramos estándar), con abono garantizado en ≤ 7 días hábiles.
             </p>
             <div className="pt-2">
               <a
                 href="/api/legal/contrato-blindado"
                 download="el-contrato-blindado-productora-ear.md"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8]/20 transition-colors"
               >
                 Descargar El Contrato Blindado (.md)
               </a>
@@ -276,7 +276,7 @@ export default function AfiliadosPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl bg-gradient-to-b from-[#09090d] to-black border border-white/10 p-8 sm:p-12 text-center space-y-8 transition-all duration-300 hover:border-[#ecb613]/30">
+        <section className="rounded-3xl bg-gradient-to-b from-[#09090d] to-black border border-white/10 p-8 sm:p-12 text-center space-y-8 transition-all duration-300 hover:border-[#FFEEC8]/30">
           <div className="max-w-2xl mx-auto space-y-3">
             <h2 className="text-3xl font-black text-white">Activa tu Alianza S-Class Hoy Mismo</h2>
             <p className="text-sm sm:text-base text-neutral-400">
@@ -290,21 +290,21 @@ export default function AfiliadosPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[#ecb613] hover:bg-[#d4a310] text-black font-bold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#ecb613]/20 hover:shadow-xl hover:shadow-[#ecb613]/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-[#FFEEC8] hover:bg-[#d4a310] text-black font-bold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#FFEEC8]/20 hover:shadow-xl hover:shadow-[#FFEEC8]/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span className="transition-transform duration-300 group-hover:scale-110">💬</span>
               Contactar por WhatsApp ({CENTRALITA_EAR_OS})
             </a>
             <Link
               href="/reservar/solista"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm tracking-wide border border-white/15 hover:border-white/30 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm tracking-wide border border-white/15 hover:border-white/30 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
               Reservar Solista ({TARIFA_BASE_SOLISTA_EUR.toFixed(0)} €)
             </Link>
             <Link
               href="/alquiler"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white font-medium text-sm tracking-wide border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white font-medium text-sm tracking-wide border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
               Catálogo de Alquiler

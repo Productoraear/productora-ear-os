@@ -68,7 +68,7 @@ export const SOVEREIGN_MASTER_TAXONOMY_SUPREME: readonly SovereignMasterCategory
     id: 'musica-artistas',
     name: 'Música en Directo, Solistas & Animación Sonora',
     icon: 'music',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     description: 'Catálogo de voces líricas, mariachis, ensambles clásicos, orquestas y DJs.',
     subcategories: [
       { id: 'solistas-liricos', name: 'Tenores & Solistas Líricos (Edwin Agudelo)', slug: 'solistas-liricos', description: 'Voz lírica de gala para ceremonias y cócteles.', requiredAttributes: ['repertorioFormal', 'formatoAcustico', 'riderSonidoMinimo'] },
@@ -91,7 +91,7 @@ export const SOVEREIGN_MASTER_TAXONOMY_SUPREME: readonly SovereignMasterCategory
     id: 'tecnica-audiovisual',
     name: 'Sonido Profesional, Pantallas LED & Robótica DMX',
     icon: 'tv',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     description: 'Equipos homologados bajo Ley 37/2003 (< 75 dB SPL, 12 W/pax).',
     subcategories: [
       { id: 'pa-bose-linearray', name: 'Sistemas Line Array Bose F1 / L-Acoustics', slug: 'pa-bose-linearray', description: 'Cobertura sonora balanceada para grandes aforos.', requiredAttributes: ['potenciaRmsWatts', 'homologacionDb', 'tecnicoSonidoPresencial'] },

@@ -195,7 +195,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
         ref={toggleButtonRef}
         type="button"
         onClick={handleToggle}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-[#ecb613] text-neutral-950 hover:bg-amber-300 font-mono font-bold text-xs shadow-2xl shadow-amber-400/30 transition-all cursor-pointer border border-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-[#FFEEC8] text-neutral-950 hover:bg-amber-300 font-mono font-bold text-xs shadow-2xl shadow-amber-400/30 transition-all cursor-pointer border border-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         title="Copiloto Global EAR OS"
         aria-expanded={isOpen}
         aria-controls="global-admin-copilot-panel"
@@ -221,7 +221,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
             <div className="flex items-center justify-between border-b border-neutral-800 pb-2.5">
               <div className="flex items-center gap-2">
                 <div
-                  className="w-7 h-7 rounded-xl bg-[#ecb613] text-neutral-950 flex items-center justify-center font-bold shadow-md shadow-amber-400/20"
+                  className="w-7 h-7 rounded-xl bg-[#FFEEC8] text-neutral-950 flex items-center justify-center font-bold shadow-md shadow-amber-400/20"
                   aria-hidden="true"
                 >
                   <Bot className="w-4 h-4" aria-hidden="true" focusable="false" />
@@ -243,7 +243,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
               <button
                 type="button"
                 onClick={handleClose}
-                className="text-neutral-500 hover:text-white transition-colors p-1 cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                className="text-neutral-500 hover:text-white transition-colors p-1 cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
                 aria-label="Cerrar Copiloto Global"
               >
                 <X className="w-4 h-4" aria-hidden="true" focusable="false" />
@@ -279,7 +279,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
                 type="submit"
                 disabled={busyAction}
                 aria-label="Enviar consulta al Copiloto"
-                className="inline-flex items-center justify-center rounded-lg bg-[#ecb613] p-2 text-neutral-950 hover:bg-amber-300 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-[#FFEEC8] p-2 text-neutral-950 hover:bg-amber-300 disabled:opacity-50"
               >
                 {busyAction ? (
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -313,7 +313,7 @@ export default function GlobalAdminCopilot(): React.JSX.Element {
                     key={`${idx}-${opt}`}
                     onClick={() => handleOptionClick(opt)}
                     aria-label={`Ejecutar acción recomendada: ${opt}`}
-                    className="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-amber-400/50 text-xs font-mono text-neutral-200 hover:text-white transition-all cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                    className="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-amber-400/50 text-xs font-mono text-neutral-200 hover:text-white transition-all cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
                   >
                     <span className="flex items-center gap-2">
                       <Zap

@@ -10,7 +10,7 @@ interface LiquidGlassCardProps {
 }
 
 const ACCENT_STYLES = {
-  gold: 'border-[#ecb613]/20 shadow-[0_30px_90px_-20px_rgba(236,182,19,0.15)]',
+  gold: 'border-[#FFEEC8]/20 shadow-[0_30px_90px_-20px_rgba(236,182,19,0.15)]',
   cyan: 'border-cyan-400/20 shadow-[0_30px_90px_-20px_rgba(0,229,255,0.15)]',
   ruby: 'border-rose-500/20 shadow-[0_30px_90px_-20px_rgba(255,43,68,0.15)]',
 };

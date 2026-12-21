@@ -54,14 +54,14 @@ export default function PublicNavbar() {
   const textColor = isVimumeContext ? "text-[#1a1a1a]" : "text-white";
   const sublineColor = isVimumeContext ? "text-black/30" : "text-white/20";
   const navColor = isVimumeContext ? "text-[#1a1a1a]/60 hover:text-[#1a1a1a]" : "text-white/60 hover:text-white";
-  const activeNavColor = "text-[#ecb613]";
+  const activeNavColor = "text-[#FFEEC8]";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 py-4 ${headerBg}`}>
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* 🏛️ BRAND BLOCK */}
         <Link href="/" className="group flex items-center gap-5">
-          <div className="w-10 h-10 bg-[#ecb613] rounded-full flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)]">
+          <div className="w-10 h-10 bg-[#FFEEC8] rounded-full flex items-center justify-center group-hover:scale-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)]">
             <span className="text-black font-black text-xl italic leading-none">E</span>
           </div>
           
@@ -98,7 +98,7 @@ export default function PublicNavbar() {
               href={item.href}
               className={`text-[11px] uppercase tracking-[0.25em] font-black transition-all ${
                 item.isPill 
-                  ? "bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] px-4 py-2 rounded-full hover:bg-[#ecb613] hover:text-black shadow-[0_0_20px_rgba(236,182,19,0.1)]"
+                  ? "bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] px-4 py-2 rounded-full hover:bg-[#FFEEC8] hover:text-black shadow-[0_0_20px_rgba(236,182,19,0.1)]"
                   : pathname === item.href 
                     ? activeNavColor 
                     : navColor
@@ -115,13 +115,13 @@ export default function PublicNavbar() {
               href={isVimumeContext ? ROUTES.vimumeContacto : ROUTES.contacto}
               className={`group relative px-7 py-3 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-3 transition-all overflow-hidden ${
                 isVimumeContext 
-                  ? "bg-[#1a1a1a] text-white hover:bg-[#ecb613] hover:text-black"
-                  : "bg-white text-black hover:bg-[#ecb613] hover:text-black"
+                  ? "bg-[#1a1a1a] text-white hover:bg-[#FFEEC8] hover:text-black"
+                  : "bg-white text-black hover:bg-[#FFEEC8] hover:text-black"
               }`}
             >
-              <RadioIcon size={14} className={isVimumeContext ? "text-[#ecb613]" : "text-[#ecb613]"} />
+              <RadioIcon size={14} className={isVimumeContext ? "text-[#FFEEC8]" : "text-[#FFEEC8]"} />
               <span>{isVimumeContext ? "Solicitar Información" : "Activar"}</span>
-              <div className="absolute inset-0 bg-[#ecb613] opacity-0 group-hover:opacity-20 blur-xl transition-opacity" />
+              <div className="absolute inset-0 bg-[#FFEEC8] opacity-0 group-hover:opacity-20 blur-xl transition-opacity" />
             </Link>
           </div>
         </nav>
@@ -156,7 +156,7 @@ export default function PublicNavbar() {
                   onClick={() => setOpen(false)}
                   className={`text-3xl font-black italic uppercase tracking-tighter ${
                     pathname === item.href 
-                      ? "text-[#ecb613]" 
+                      ? "text-[#FFEEC8]" 
                       : (isVimumeContext ? "text-black/30" : "text-white/30")
                   }`}
                 >
@@ -167,7 +167,7 @@ export default function PublicNavbar() {
               <Link
                 href={isVimumeContext ? ROUTES.vimumeContacto : ROUTES.contacto}
                 onClick={() => setOpen(false)}
-                className="mt-4 px-8 py-5 bg-[#ecb613] text-black text-lg font-black uppercase italic tracking-tighter rounded-full text-center"
+                className="mt-4 px-8 py-5 bg-[#FFEEC8] text-black text-lg font-black uppercase italic tracking-tighter rounded-full text-center"
               >
                 {isVimumeContext ? "Solicitar Información" : "Activar"}
               </Link>

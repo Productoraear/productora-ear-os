@@ -64,16 +64,16 @@ export default async function OccasionMusicaNivel3IndexPage({ params }: Props) {
   const profile = OCCASION_PROFILES[occasion];
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
         <nav aria-label="Miga de pan" className="flex items-center flex-wrap gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/" className="hover:text-[#ecb613] transition-colors">Inicio</Link>
+          <Link href="/" className="hover:text-[#FFEEC8] transition-colors">Inicio</Link>
           <span aria-hidden>/</span>
-          <Link href={`/${occasion}`} className="hover:text-[#ecb613] transition-colors">{profile.label}</Link>
+          <Link href={`/${occasion}`} className="hover:text-[#FFEEC8] transition-colors">{profile.label}</Link>
           <span aria-hidden>/</span>
-          <Link href={`/${occasion}/musica`} className="hover:text-[#ecb613] transition-colors">Música</Link>
+          <Link href={`/${occasion}/musica`} className="hover:text-[#FFEEC8] transition-colors">Música</Link>
           <span aria-hidden>/</span>
-          <span className="text-[#ecb613] font-bold" aria-current="page">{isProv ? prov.name : ARTIST_SUBCATEGORY_LABELS[seg as ArtistCanonicalSubcategory]}</span>
+          <span className="text-[#FFEEC8] font-bold" aria-current="page">{isProv ? prov.name : ARTIST_SUBCATEGORY_LABELS[seg as ArtistCanonicalSubcategory]}</span>
         </nav>
 
         <header className="space-y-3">
@@ -93,7 +93,7 @@ export default async function OccasionMusicaNivel3IndexPage({ params }: Props) {
               <Link
                 key={genre}
                 href={`/${occasion}/musica/${prov.slug}/${genre}/edwin-agudelo`}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#ecb613]/30 transition-all"
+                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#FFEEC8]/30 transition-all"
               >
                 <h2 className="text-lg font-bold font-syne text-white">{ARTIST_SUBCATEGORY_LABELS[genre as ArtistCanonicalSubcategory]}</h2>
                 <p className="text-[11px] font-mono text-zinc-500 mt-1">Ver Edwin Agudelo en {prov.name}</p>
@@ -108,7 +108,7 @@ export default async function OccasionMusicaNivel3IndexPage({ params }: Props) {
                 <Link
                   key={p}
                   href={`/${occasion}/musica/${seg}/${pResolved.slug}/edwin-agudelo`}
-                  className="px-3.5 py-2 rounded-xl bg-white/[0.03] hover:bg-[#ecb613]/10 border border-white/10 hover:border-[#ecb613]/30 text-xs font-mono text-zinc-400 hover:text-[#ecb613] transition-all"
+                  className="px-3.5 py-2 rounded-xl bg-white/[0.03] hover:bg-[#FFEEC8]/10 border border-white/10 hover:border-[#FFEEC8]/30 text-xs font-mono text-zinc-400 hover:text-[#FFEEC8] transition-all"
                 >
                   {pResolved.name} · {pResolved.distanceFromHubKm} km
                 </Link>

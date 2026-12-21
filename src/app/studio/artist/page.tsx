@@ -15,7 +15,7 @@
  *   4. Sparkline 30d DETERMINISTA: buckets diarios a partir de filas reales;
  *      los días sin capturas son 0 explícito, no interpolación.
  *   5. CONSULTA QUIRÚRGICA (INV-20): `select` explícito y ventana acotada.
- *   6. Cero `any`, fondos #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   6. Cero `any`, fondos #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import type { ReactNode } from 'react';
@@ -188,7 +188,7 @@ async function DashboardSection({ artistId }: { artistId: string }) {
         <div className="flex items-center gap-2">
           <StatusBadge source={payload.source} />
           {payload.source === 'demo' && (
-            <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-[#ecb613]">
+            <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">
               DEMO
             </span>
           )}
@@ -196,7 +196,7 @@ async function DashboardSection({ artistId }: { artistId: string }) {
       </div>
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin capturas reales en la ventana: no se generan cifras. Conecta una
           plataforma o importa un CSV para ver datos reales (source=demo).
         </div>
@@ -259,7 +259,7 @@ async function DashboardSection({ artistId }: { artistId: string }) {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-xs font-black text-[#ecb613]">
+                      <p className="font-mono text-xs font-black text-[#FFEEC8]">
                         {formatDateOnly(gig.eventDate)}
                       </p>
                       <p className="text-[10px] text-white/40">{formatCents(gig.feeCents)}</p>
@@ -303,7 +303,7 @@ async function DashboardSection({ artistId }: { artistId: string }) {
           <div className="px-5 pb-5">
             <Link
               href="/studio/artist/conexiones"
-              className="text-[10px] font-black uppercase tracking-widest text-[#ecb613] hover:underline"
+              className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] hover:underline"
             >
               Abrir Hub de Conexiones
             </Link>
@@ -319,7 +319,7 @@ function Card({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
   return (
     <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-5">
       {icon !== undefined && (
-        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#ecb613]">{icon}</div>
+        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#FFEEC8]">{icon}</div>
       )}
       {children}
     </div>
@@ -338,7 +338,7 @@ function SectionTitle({
   return (
     <section className="overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02]">
       <header className="flex items-center gap-2.5 border-b border-white/5 px-5 py-4">
-        <span className="text-[#ecb613]">{icon}</span>
+        <span className="text-[#FFEEC8]">{icon}</span>
         <h3 className="text-xs font-black uppercase tracking-wider">{title}</h3>
       </header>
       <div className="py-4">{children}</div>
@@ -357,7 +357,7 @@ function StatusBadge({ source }: { source: MetricsSource }) {
   }
   if (source === 'demo') {
     return (
-      <span className="rounded-full border border-[#ecb613]/25 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#ecb613]">
+      <span className="rounded-full border border-[#FFEEC8]/25 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#FFEEC8]">
         source: demo
       </span>
     );
@@ -384,7 +384,7 @@ function SparklineBars({ values }: { values: readonly number[] }) {
           <div
             key={index}
             title={`Día ${values.length - index}: ${value.toLocaleString('es-ES')}`}
-            className="w-full rounded-sm bg-[#ecb613]/70 transition-colors hover:bg-[#ecb613]"
+            className="w-full rounded-sm bg-[#FFEEC8]/70 transition-colors hover:bg-[#FFEEC8]"
             style={{ height: `${height}px` }}
           />
         );
@@ -449,7 +449,7 @@ export default async function ArtistDashboardPage() {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Resumen del artista</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           La variable de servidor CAREER_OWNER_ARTIST_ID no está configurada:

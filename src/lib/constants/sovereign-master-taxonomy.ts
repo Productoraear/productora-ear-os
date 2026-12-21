@@ -131,7 +131,7 @@ export const SOVEREIGN_MASTER_TAXONOMY: readonly SovereignMasterCategory[] = Obj
     id: 'musica-artistas',
     name: 'Música en Directo & Animación Sonora',
     icon: 'music',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     description: 'Solistas de gala, mariachis, ensambles de cuerda, bandas y DJs profesionales.',
     subcategories: [
       {
@@ -189,7 +189,7 @@ export const SOVEREIGN_MASTER_TAXONOMY: readonly SovereignMasterCategory[] = Obj
     id: 'tecnica-audiovisual',
     name: 'Sonido, Iluminación & Pantallas LED',
     icon: 'tv',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     description: 'Equipamiento técnico homologado bajo la Ley 37/2003 y microfonía de emisión.',
     subcategories: [
       {

@@ -144,7 +144,7 @@ export default function TransmutationGesture({
               cy="64"
               r="48"
               fill="none"
-              stroke="#ecb613"
+              stroke="#FFEEC8"
               strokeWidth="5"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -155,7 +155,7 @@ export default function TransmutationGesture({
 
           {/* Icono Central e Indicador de Segundos */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <Radio size={20} className="text-[#ecb613] animate-pulse mb-1" />
+            <Radio size={20} className="text-[#FFEEC8] animate-pulse mb-1" />
             <span className="text-xl font-bold font-mono text-white tracking-tight">
               {secondsRemaining}s
             </span>
@@ -164,7 +164,7 @@ export default function TransmutationGesture({
 
         {/* Textos Tácticos de Protocolo */}
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-center gap-1.5 text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+          <div className="flex items-center justify-center gap-1.5 text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
             <Sparkles size={12} />
             <span>TRANSMUTACIÓN ACTIVA</span>
           </div>

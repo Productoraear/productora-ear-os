@@ -96,12 +96,12 @@ export default async function PropuestasAdminPage() {
   const vistas = validatedItems.filter((p) => p.estado === 'visto');
 
   return (
-    <div className="w-full min-h-screen bg-[#030305] text-white p-6 sm:p-10 font-sans">
+    <div className="w-full min-h-screen bg-[#080807] text-white p-6 sm:p-10 font-sans">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Cabecera y acciones */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#ecb613]">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#FFEEC8]">
               Productora EAR · Motor de Ventas &amp; Cierre
             </span>
             <h1 className="text-3xl font-extrabold text-white font-syne tracking-tight mt-1">
@@ -115,7 +115,7 @@ export default async function PropuestasAdminPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/admin/propuestas/nueva"
-              className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] flex items-center gap-2 transition-all shadow-lg shadow-[#ecb613]/20"
+              className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] flex items-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20"
             >
               <Mic className="w-4 h-4" />
               + Nueva por Voz
@@ -145,12 +145,12 @@ export default async function PropuestasAdminPage() {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-5">
-            <span className="text-xs text-[#ecb613] font-mono uppercase">Leídas por el Cliente</span>
-            <div className="mt-2 text-3xl font-bold font-mono text-[#ecb613]">
+          <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-5">
+            <span className="text-xs text-[#FFEEC8] font-mono uppercase">Leídas por el Cliente</span>
+            <div className="mt-2 text-3xl font-bold font-mono text-[#FFEEC8]">
               {vistas.length}
             </div>
-            <span className="text-[11px] text-[#ecb613]/80 mt-1 block">
+            <span className="text-[11px] text-[#FFEEC8]/80 mt-1 block">
               Telemetría de apertura registrada
             </span>
           </div>
@@ -163,7 +163,7 @@ export default async function PropuestasAdminPage() {
               Bandeja de Propuestas Comerciales
             </h2>
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-              <Lock className="w-3.5 h-3.5 text-[#ecb613]" />
+              <Lock className="w-3.5 h-3.5 text-[#FFEEC8]" />
               <span>Sello eIDAS y Checkout Directo</span>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default async function PropuestasAdminPage() {
                 href="/admin/propuestas/nueva"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
               >
-                <Mic className="w-4 h-4 text-[#ecb613]" />
+                <Mic className="w-4 h-4 text-[#FFEEC8]" />
                 Crear la primera propuesta dictando notas
               </Link>
             </div>
@@ -193,7 +193,7 @@ export default async function PropuestasAdminPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2.5">
-                        <span className="text-xs font-mono font-bold text-[#ecb613]">
+                        <span className="text-xs font-mono font-bold text-[#FFEEC8]">
                           #{p.numero}
                         </span>
                         <h3 className="text-sm sm:text-base font-semibold text-white truncate">
@@ -254,7 +254,7 @@ export default async function PropuestasAdminPage() {
                         className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-300 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
                       >
                         <span>Ver Dossier</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#ecb613]" />
+                        <ExternalLink className="w-3.5 h-3.5 text-[#FFEEC8]" />
                       </a>
                     </div>
                   </div>

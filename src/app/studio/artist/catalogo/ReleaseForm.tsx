@@ -136,7 +136,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
               name="title"
               required
               maxLength={200}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block">
@@ -144,7 +144,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
             <select
               name="type"
               defaultValue="SINGLE"
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             >
               {RELEASE_TYPES.map((type) => (
                 <option key={type} value={type}>
@@ -162,7 +162,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
               onChange={(event) => setUpc(event.target.value)}
               placeholder="ej. 0060251729314"
               maxLength={18}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block">
@@ -172,7 +172,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
             <input
               name="label"
               maxLength={120}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block">
@@ -182,7 +182,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
             <input
               name="releaseDate"
               type="date"
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block">
@@ -194,7 +194,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
               onChange={(event) => setCoverUrl(event.target.value)}
               placeholder="https://…"
               maxLength={500}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
         </div>
@@ -208,7 +208,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
             <button
               type="button"
               onClick={addTrack}
-              className="flex items-center gap-1.5 rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/10 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#ecb613] transition-colors hover:bg-[#ecb613]/20"
+              className="flex items-center gap-1.5 rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20"
             >
               <Plus size={11} aria-hidden="true" />
               <span>Añadir track</span>
@@ -228,7 +228,7 @@ export default function ReleaseForm({ artistId }: { artistId: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-xl bg-[#ecb613] px-4 py-3 text-[11px] font-black uppercase tracking-wider text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="w-full rounded-xl bg-[#FFEEC8] px-4 py-3 text-[11px] font-black uppercase tracking-wider text-black transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {busy ? 'Creando…' : 'Crear release'}
         </button>
@@ -268,7 +268,7 @@ function TrackRow({ index, track, onChange, onRemove }: TrackRowProps) {
             value={track.title}
             onChange={(event) => onChange(track.key, { title: event.target.value })}
             maxLength={200}
-            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#030305] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ecb613]"
+            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#080807] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#FFEEC8]"
           />
         </label>
         <label className="block">
@@ -278,7 +278,7 @@ function TrackRow({ index, track, onChange, onRemove }: TrackRowProps) {
             onChange={(event) => onChange(track.key, { isrc: event.target.value })}
             placeholder="ESXXXYYNNNNN"
             maxLength={12}
-            className={`mt-0.5 w-full rounded-lg border bg-[#030305] px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#ecb613] ${
+            className={`mt-0.5 w-full rounded-lg border bg-[#080807] px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8] ${
               isrcInvalid ? 'border-red-500/40' : 'border-white/10'
             }`}
           />
@@ -289,7 +289,7 @@ function TrackRow({ index, track, onChange, onRemove }: TrackRowProps) {
             value={track.iswc}
             onChange={(event) => onChange(track.key, { iswc: event.target.value })}
             maxLength={32}
-            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#030305] px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#080807] px-2.5 py-1.5 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
           />
         </label>
         <label className="block">
@@ -303,7 +303,7 @@ function TrackRow({ index, track, onChange, onRemove }: TrackRowProps) {
             }
             type="number"
             min={0}
-            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#030305] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ecb613]"
+            className="mt-0.5 w-full rounded-lg border border-white/10 bg-[#080807] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#FFEEC8]"
           />
         </label>
       </div>

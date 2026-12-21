@@ -11,7 +11,7 @@ export const MotorTactico = () => (
         <span className="text-[10px] font-black text-ear-gold uppercase tracking-[0.4em]">Flujo de Capital Real</span>
         <h2 className="text-5xl font-black text-white italic tracking-tighter">€128,450<span className="text-lg text-gray-600">.00</span></h2>
       </div>
-      <div className="bg-[#d4a855]/10 p-4 rounded-2xl border border-[#d4a855]/20">
+      <div className="bg-[#BDBAB3]/10 p-4 rounded-2xl border border-[#BDBAB3]/20">
         <TrendingUp className="text-ear-gold" size={24} />
       </div>
     </div>

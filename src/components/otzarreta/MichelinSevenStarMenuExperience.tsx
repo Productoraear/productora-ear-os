@@ -105,7 +105,7 @@ export function MichelinSevenStarMenuExperience({
       <div className="mb-14 rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6 sm:p-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>ACTO II · PATRIMONIO Y RAÍZ DEL CASERÍO (1902) · DERIO (BIZKAIA)</span>
             </div>
@@ -136,9 +136,9 @@ export function MichelinSevenStarMenuExperience({
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/[0.08] bg-[#030305] p-3 text-center"
+                  className="rounded-2xl border border-white/[0.08] bg-[#080807] p-3 text-center"
                 >
-                  <span className="font-syne text-xl font-black text-[#ecb613]">{stat.pct}</span>
+                  <span className="font-syne text-xl font-black text-[#FFEEC8]">{stat.pct}</span>
                   <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#C9C4B8]">
                     {stat.label}
                   </p>
@@ -156,7 +156,7 @@ export function MichelinSevenStarMenuExperience({
                 loading="lazy"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
-                <span className="font-mono text-[10px] text-[#ecb613]">SEDE ÚNICA · DERIO</span>
+                <span className="font-mono text-[10px] text-[#FFEEC8]">SEDE ÚNICA · DERIO</span>
                 <p className="text-xs font-semibold text-white">Caserío Ezkertza Berria</p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export function MichelinSevenStarMenuExperience({
                 loading="lazy"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
-                <span className="font-mono text-[10px] text-[#ecb613]">RAÍZ HISTÓRICA · 1902</span>
+                <span className="font-mono text-[10px] text-[#FFEEC8]">RAÍZ HISTÓRICA · 1902</span>
                 <p className="text-xs font-semibold text-white">4 Generaciones de Asador</p>
               </div>
             </div>
@@ -179,7 +179,7 @@ export function MichelinSevenStarMenuExperience({
       {/* ── ACTO III · GASTRONOMÍA DE CASERÍO VASCO & ALTA BRASA ──────────────── */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
             <UtensilsCrossed className="h-3.5 w-3.5" />
             <span>ACTO III · EL FUEGO, LA PARRILLA & LA MATERIA PRIMA · EDUARDO MARTÍNEZ</span>
           </div>
@@ -206,7 +206,7 @@ export function MichelinSevenStarMenuExperience({
               &ldquo;Es para nosotros un placer ofrecer lo mejor de nuestra tierra y nuestros mares
               en cada celebración en Derio.&rdquo;
             </p>
-            <p className="mt-1.5 font-mono font-semibold text-[#ecb613]">
+            <p className="mt-1.5 font-mono font-semibold text-[#FFEEC8]">
               — Eduardo Martínez · Conserjería 24h: {CENTRALITA_EAR_OS}
             </p>
           </div>
@@ -247,9 +247,9 @@ export function MichelinSevenStarMenuExperience({
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/45 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-4">
-              <span className="rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 text-[10px] font-mono text-[#ecb613] backdrop-blur-md">
+              <span className="rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 text-[10px] font-mono text-[#FFEEC8] backdrop-blur-md">
                 {card.tag}
               </span>
               <p className="mt-1.5 text-xs font-semibold text-white sm:text-sm">{card.title}</p>
@@ -260,7 +260,7 @@ export function MichelinSevenStarMenuExperience({
 
       {/* ── ACTO IV · EL BANQUETE DE GALA & LA CARTA EN CRISTAL LÍQUIDO ─── */}
       <div className="mt-14 space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
           <BookOpen className="h-3.5 w-3.5" />
           <span>ACTO IV · EL BANQUETE DE GALA & LA CARTA EN CRISTAL LÍQUIDO</span>
         </div>
@@ -298,7 +298,7 @@ export function MichelinSevenStarMenuExperience({
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all ${
                 isActive
-                  ? 'border border-[#ecb613] bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'border border-[#FFEEC8] bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'border border-white/[0.08] bg-[#0A0A0E] text-[#C9C4B8] hover:border-white/20 hover:text-white'
               }`}
             >
@@ -322,12 +322,12 @@ export function MichelinSevenStarMenuExperience({
                   onClick={() => setSelectedWeddingIndex(idx)}
                   className={`flex flex-col items-start justify-between rounded-xl border p-4 text-left transition-all ${
                     isSelected
-                      ? 'border-[#ecb613] bg-[#ecb613]/10 shadow-sm'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-sm'
                       : 'border-white/[0.08] bg-[#0A0A0E] hover:border-white/20'
                   }`}
                 >
                   <span className="text-xs font-bold text-[#F4F1EA]">{menu.name}</span>
-                  <span className="mt-2 font-syne text-lg font-black text-[#ecb613]">
+                  <span className="mt-2 font-syne text-lg font-black text-[#FFEEC8]">
                     {menu.priceEur} € + IVA
                   </span>
                 </button>
@@ -335,7 +335,7 @@ export function MichelinSevenStarMenuExperience({
             })}
           </div>
 
-          <div className="rounded-3xl border border-[#ecb613]/30 bg-[#0A0A0E] p-6 shadow-2xl sm:p-10">
+          <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-6 shadow-2xl sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-center">
               <div>
                 <span className="font-mono text-xs text-[#8E8A80]">
@@ -347,7 +347,7 @@ export function MichelinSevenStarMenuExperience({
                 <p className="mt-2 max-w-2xl text-sm text-[#C9C4B8]">{activeWeddingMenu.note}</p>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="font-syne text-3xl font-black text-[#ecb613] sm:text-4xl">
+                <span className="font-syne text-3xl font-black text-[#FFEEC8] sm:text-4xl">
                   {formatOtzarretaMenuPrice(activeWeddingMenu.priceEur)}
                 </span>
                 <span className="font-mono text-xs text-[#8E8A80]">+ IVA / persona</span>
@@ -361,7 +361,7 @@ export function MichelinSevenStarMenuExperience({
               <a
                 href={blockHref}
                 onClick={() => trackBlockIntent('ezkertza_berria_bloquear_menu_gala')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
               >
                 Bloquear Fecha ({DEPOSITO_STRIPE_EUR} € deducibles)
                 <ChevronRight className="h-4 w-4" />
@@ -384,14 +384,14 @@ export function MichelinSevenStarMenuExperience({
                   onClick={() => setSelectedDossierIndex(idx)}
                   className={`flex flex-col items-start justify-between rounded-xl border p-3 text-left transition-all ${
                     isSelected
-                      ? 'border-[#ecb613] bg-[#ecb613]/10 shadow-sm'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-sm'
                       : 'border-white/[0.08] bg-[#0A0A0E] hover:border-white/20'
                   }`}
                 >
                   <span className="line-clamp-1 text-xs font-bold text-[#F4F1EA]">
                     {menu.name.replace('Menú ', '')}
                   </span>
-                  <span className="mt-2 font-syne text-sm font-black text-[#ecb613]">
+                  <span className="mt-2 font-syne text-sm font-black text-[#FFEEC8]">
                     {menu.offerPriceEur ? `${menu.offerPriceEur} €` : `${menu.priceEur} €`}
                   </span>
                 </button>
@@ -399,7 +399,7 @@ export function MichelinSevenStarMenuExperience({
             })}
           </div>
 
-          <div className="rounded-3xl border border-[#ecb613]/30 bg-[#0A0A0E] p-6 shadow-2xl sm:p-10">
+          <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-6 shadow-2xl sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-center">
               <div>
                 <span className="font-mono text-xs text-[#8E8A80]">
@@ -418,12 +418,12 @@ export function MichelinSevenStarMenuExperience({
                       <span className="text-sm text-gray-500 line-through">
                         {formatOtzarretaMenuPrice(activeDossierMenu.priceEur)}
                       </span>
-                      <span className="font-syne text-3xl font-black text-[#ecb613] sm:text-4xl">
+                      <span className="font-syne text-3xl font-black text-[#FFEEC8] sm:text-4xl">
                         {formatOtzarretaMenuPrice(activeDossierMenu.offerPriceEur)}
                       </span>
                     </>
                   ) : (
-                    <span className="font-syne text-3xl font-black text-[#ecb613] sm:text-4xl">
+                    <span className="font-syne text-3xl font-black text-[#FFEEC8] sm:text-4xl">
                       {formatOtzarretaMenuPrice(activeDossierMenu.priceEur)}
                     </span>
                   )}
@@ -435,7 +435,7 @@ export function MichelinSevenStarMenuExperience({
                     {activeDossierMenu.extras.map((extra) => (
                       <span
                         key={extra}
-                        className="rounded-full border border-[#ecb613]/40 bg-[#ecb613]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#ecb613]"
+                        className="rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFEEC8]"
                       >
                         {extra}
                       </span>
@@ -451,8 +451,8 @@ export function MichelinSevenStarMenuExperience({
                   key={course.category}
                   className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5"
                 >
-                  <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" />
+                  <h4 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#FFEEC8]" />
                     {course.category}
                   </h4>
                   <ul className="mt-3 space-y-2 text-xs text-[#D6D2C7] sm:text-sm">
@@ -466,7 +466,7 @@ export function MichelinSevenStarMenuExperience({
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#030305] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#080807] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold text-[#F4F1EA]">
                   ¿Deseas degustar los platos del dossier en tu visita técnica en Derio?
@@ -479,7 +479,7 @@ export function MichelinSevenStarMenuExperience({
               <a
                 href={blockHref}
                 onClick={() => trackBlockIntent('ezkertza_berria_bloquear_dossier')}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-6 py-3 text-xs font-extrabold text-black transition-all hover:bg-[#ffe066] sm:text-sm"
               >
                 Bloquear este Menú ({DEPOSITO_STRIPE_EUR} € deducibles)
                 <ChevronRight className="h-4 w-4" />
@@ -496,12 +496,12 @@ export function MichelinSevenStarMenuExperience({
             <p className="text-xs text-[#C9C4B8] sm:text-sm">
               <strong>Nuestra Carta Oficial (Derio):</strong> todos los platos elaborados de manera
               artesana con producto fresco de proximidad y pescados tratados según RDI 1420/2006.{' '}
-              <span className="text-[#ecb613]">Precios con IVA incluido.</span>
+              <span className="text-[#FFEEC8]">Precios con IVA incluido.</span>
             </p>
             <button
               type="button"
               onClick={() => setActiveTab('cartavirtual')}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/15 px-4 py-2 text-xs font-bold text-[#ecb613] hover:bg-[#ecb613] hover:text-black"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-4 py-2 text-xs font-bold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black"
             >
               <BookOpen className="h-3.5 w-3.5" />
               Abrir Carta Virtual Original
@@ -514,7 +514,7 @@ export function MichelinSevenStarMenuExperience({
                 key={section.category}
                 className="rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6"
               >
-                <h3 className="border-b border-[#ecb613]/30 pb-3 font-syne text-lg font-black uppercase tracking-wide text-[#ecb613]">
+                <h3 className="border-b border-[#FFEEC8]/30 pb-3 font-syne text-lg font-black uppercase tracking-wide text-[#FFEEC8]">
                   {section.category}
                 </h3>
                 <ul className="mt-4 divide-y divide-white/[0.06]">
@@ -524,7 +524,7 @@ export function MichelinSevenStarMenuExperience({
                       className="flex items-baseline justify-between gap-4 py-2.5 text-xs sm:text-sm"
                     >
                       <span className="font-medium text-[#F4F1EA]">{item.name}</span>
-                      <span className="shrink-0 font-mono font-bold text-[#ecb613]">
+                      <span className="shrink-0 font-mono font-bold text-[#FFEEC8]">
                         {item.priceLabel}
                       </span>
                     </li>
@@ -541,7 +541,7 @@ export function MichelinSevenStarMenuExperience({
         <div className="mt-8 rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6 sm:p-10">
           <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
                 CARTA VIRTUAL INTERACTIVA · PÁGINA {activeVirtualPage.page} DE {totalVirtualPages}
               </span>
               <h3 className="mt-1 font-syne text-xl font-black text-[#F4F1EA] sm:text-2xl">
@@ -556,7 +556,7 @@ export function MichelinSevenStarMenuExperience({
                     (prev) => (prev - 1 + totalVirtualPages) % totalVirtualPages,
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#030305] px-4 py-2.5 text-xs font-bold text-white hover:border-[#ecb613] hover:text-[#ecb613]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#080807] px-4 py-2.5 text-xs font-bold text-white hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Anterior
@@ -564,7 +564,7 @@ export function MichelinSevenStarMenuExperience({
               <button
                 type="button"
                 onClick={() => setVirtualCartaIndex((prev) => (prev + 1) % totalVirtualPages)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-extrabold text-black hover:bg-[#ffe066]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFEEC8] px-4 py-2.5 text-xs font-extrabold text-black hover:bg-[#ffe066]"
               >
                 Siguiente
                 <ChevronRight className="h-4 w-4" />
@@ -580,8 +580,8 @@ export function MichelinSevenStarMenuExperience({
                 onClick={() => setVirtualCartaIndex(idx)}
                 className={`rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors ${
                   virtualCartaIndex === idx
-                    ? 'bg-[#ecb613] font-bold text-black'
-                    : 'border border-white/10 bg-[#030305] text-[#C9C4B8] hover:text-white'
+                    ? 'bg-[#FFEEC8] font-bold text-black'
+                    : 'border border-white/10 bg-[#080807] text-[#C9C4B8] hover:text-white'
                 }`}
               >
                 Pág. {pg.page}
@@ -589,7 +589,7 @@ export function MichelinSevenStarMenuExperience({
             ))}
           </div>
 
-          <div className="mt-6 flex justify-center rounded-2xl border border-white/10 bg-[#030305] p-4">
+          <div className="mt-6 flex justify-center rounded-2xl border border-white/10 bg-[#080807] p-4">
             <img
               src={activeVirtualPage.image}
               alt={`Carta Virtual Ezkertza Berria — ${activeVirtualPage.title}`}
@@ -610,7 +610,7 @@ export function MichelinSevenStarMenuExperience({
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                       {menu.schedule}
                     </span>
                     <h3 className="mt-1 font-syne text-xl font-black text-[#F4F1EA] sm:text-2xl">
@@ -618,7 +618,7 @@ export function MichelinSevenStarMenuExperience({
                     </h3>
                   </div>
                   <div className="text-right">
-                    <span className="font-syne text-2xl font-black text-[#ecb613] sm:text-3xl">
+                    <span className="font-syne text-2xl font-black text-[#FFEEC8] sm:text-3xl">
                       {menu.priceEur.toFixed(2).replace('.', ',')} €
                     </span>
                     <p className="font-mono text-[10px] text-emerald-400">IVA INCLUIDO</p>
@@ -628,7 +628,7 @@ export function MichelinSevenStarMenuExperience({
                 <ul className="mt-4 space-y-2.5 text-xs text-[#D6D2C7] sm:text-sm">
                   {menu.courses.map((course, idx) => (
                     <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" />
                       <span>{course}</span>
                     </li>
                   ))}
@@ -642,7 +642,7 @@ export function MichelinSevenStarMenuExperience({
                 <a
                   href={blockHref}
                   onClick={() => trackBlockIntent('ezkertza_berria_reservar_mesa')}
-                  className="rounded-xl bg-[#ecb613] px-4 py-2 text-xs font-extrabold text-black hover:bg-[#ffe066]"
+                  className="rounded-xl bg-[#FFEEC8] px-4 py-2 text-xs font-extrabold text-black hover:bg-[#ffe066]"
                 >
                   Reservar Mesa en Derio
                 </a>
@@ -660,8 +660,8 @@ export function MichelinSevenStarMenuExperience({
               key={cat.category}
               className="rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6"
             >
-              <div className="flex items-center gap-2 border-b border-[#ecb613]/30 pb-3">
-                <Wine className="h-5 w-5 text-[#ecb613]" />
+              <div className="flex items-center gap-2 border-b border-[#FFEEC8]/30 pb-3">
+                <Wine className="h-5 w-5 text-[#FFEEC8]" />
                 <h3 className="font-syne text-lg font-black text-[#F4F1EA]">{cat.category}</h3>
               </div>
               <ul className="mt-4 divide-y divide-white/[0.06]">
@@ -671,7 +671,7 @@ export function MichelinSevenStarMenuExperience({
                     className="flex items-baseline justify-between gap-4 py-2.5 text-xs sm:text-sm"
                   >
                     <span className="text-[#D6D2C7]">{wine.name}</span>
-                    <span className="shrink-0 font-mono font-bold text-[#ecb613]">
+                    <span className="shrink-0 font-mono font-bold text-[#FFEEC8]">
                       {wine.priceLabel}
                     </span>
                   </li>
@@ -733,7 +733,7 @@ export function MichelinSevenStarMenuExperience({
       {/* ── TAB: COMUNIONES 2025–2027 & EXTRAS OFICIALES ──────────────── */}
       {activeTab === 'comuniones' && (
         <div className="mt-8 space-y-8">
-          <div className="rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-5 text-xs text-[#C9C4B8] sm:text-sm">
+          <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-5 text-xs text-[#C9C4B8] sm:text-sm">
             <p className="font-semibold text-[#F4F1EA]">
               Celebra la Comunión en Familia en el Caserío Ezkertza Berria (Derio)
             </p>
@@ -748,13 +748,13 @@ export function MichelinSevenStarMenuExperience({
             {OTZARRETA_COMMUNION_MENUS.map((menu) => (
               <div
                 key={menu.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6 transition-all hover:border-[#ecb613]/40"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6 transition-all hover:border-[#FFEEC8]/40"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="font-syne text-lg font-bold text-[#F4F1EA]">{menu.name}</h4>
                     <div className="text-right">
-                      <span className="font-syne text-xl font-black text-[#ecb613]">
+                      <span className="font-syne text-xl font-black text-[#FFEEC8]">
                         {menu.price2026Eur} €
                       </span>
                       <p className="font-mono text-[10px] text-[#8E8A80]">
@@ -769,7 +769,7 @@ export function MichelinSevenStarMenuExperience({
                   <a
                     href={blockHref}
                     onClick={() => trackBlockIntent('ezkertza_berria_reservar_comunion')}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 py-2.5 text-xs font-bold text-[#ecb613] transition-all hover:bg-[#ecb613] hover:text-black"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 py-2.5 text-xs font-bold text-[#FFEEC8] transition-all hover:bg-[#FFEEC8] hover:text-black"
                   >
                     Reservar Comunión en Derio
                   </a>
@@ -780,17 +780,17 @@ export function MichelinSevenStarMenuExperience({
 
           {/* Extras de Comunión (Página 8 del PDF oficial) */}
           <div className="rounded-3xl border border-white/[0.08] bg-[#0A0A0E] p-6">
-            <h4 className="font-syne text-lg font-bold text-[#ecb613]">
+            <h4 className="font-syne text-lg font-bold text-[#FFEEC8]">
               Extras de Animación, Recena y Dulces para Comuniones
             </h4>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {EZKERTZA_COMMUNION_EXTRAS_AND_RULES.extras.map((extra) => (
                 <div
                   key={extra.name}
-                  className="flex flex-col justify-between rounded-xl border border-white/[0.06] bg-[#030305] p-4"
+                  className="flex flex-col justify-between rounded-xl border border-white/[0.06] bg-[#080807] p-4"
                 >
                   <span className="text-xs font-semibold text-[#F4F1EA]">{extra.name}</span>
-                  <span className="mt-2 font-mono text-xs font-bold text-[#ecb613]">
+                  <span className="mt-2 font-mono text-xs font-bold text-[#FFEEC8]">
                     {extra.priceLabel}
                   </span>
                 </div>
@@ -815,12 +815,12 @@ export function MichelinSevenStarMenuExperience({
             {OTZARRETA_GROUP_MENUS.map((menu) => (
               <div
                 key={menu.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6 transition-all hover:border-[#ecb613]/40"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-6 transition-all hover:border-[#FFEEC8]/40"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="font-syne text-lg font-bold text-[#F4F1EA]">{menu.name}</h4>
-                    <span className="font-syne text-xl font-black text-[#ecb613]">
+                    <span className="font-syne text-xl font-black text-[#FFEEC8]">
                       {menu.priceEur} € + IVA
                     </span>
                   </div>
@@ -845,10 +845,10 @@ export function MichelinSevenStarMenuExperience({
       {/* ── TAB: EXCLUSIVIDAD HASTA LAS 06:00 AM & SERVICIOS ──────────── */}
       {activeTab === 'servicios' && (
         <div className="mt-8 space-y-8">
-          <div className="rounded-3xl border border-[#ecb613] bg-gradient-to-r from-[#1a1608] to-[#0A0A0E] p-6 sm:p-10">
+          <div className="rounded-3xl border border-[#FFEEC8] bg-gradient-to-r from-[#1a1608] to-[#0A0A0E] p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
-                <span className="rounded-full border border-[#ecb613]/50 bg-[#ecb613]/20 px-3 py-1 font-mono text-xs text-[#ecb613]">
+                <span className="rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/20 px-3 py-1 font-mono text-xs text-[#FFEEC8]">
                   FÓRMULA EXCLUSIVA RESTAURANTE EZKERTZA BERRIA (DERIO)
                 </span>
                 <h3 className="mt-2 font-syne text-2xl font-black text-white sm:text-3xl">
@@ -859,7 +859,7 @@ export function MichelinSevenStarMenuExperience({
                 </p>
               </div>
               <div className="flex flex-col items-start sm:items-end">
-                <span className="font-syne text-3xl font-black text-[#ecb613] sm:text-4xl">
+                <span className="font-syne text-3xl font-black text-[#FFEEC8] sm:text-4xl">
                   {OTZARRETA_ADDITIONAL_SERVICES.exclusivityPremium.priceEur} €
                 </span>
                 <span className="font-mono text-xs text-[#8E8A80]">
@@ -876,11 +876,11 @@ export function MichelinSevenStarMenuExperience({
                 className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-5"
               >
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#ecb613]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFEEC8]" />
                   <p className="text-xs font-semibold text-[#F4F1EA] sm:text-sm">{item.service}</p>
                 </div>
                 <div className="mt-4 border-t border-white/[0.06] pt-3 text-right">
-                  <span className="font-mono text-xs font-bold text-[#ecb613]">
+                  <span className="font-mono text-xs font-bold text-[#FFEEC8]">
                     {'fromPriceEur' in item ? `Desde ${item.fromPriceEur} €` : item.prices}
                   </span>
                 </div>
@@ -893,7 +893,7 @@ export function MichelinSevenStarMenuExperience({
       {/* ── ACTO V · ESPACIOS PRIVADOS EN SANTO DOMINGO HIRIBIDEA, 13 (DERIO) ─ */}
       <div className="mt-20 space-y-8">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
             <MapPin className="h-3.5 w-3.5" />
             <span>ACTO V · ESPACIOS PRIVADOS EN SANTO DOMINGO HIRIBIDEA, 13 (DERIO)</span>
           </div>
@@ -919,7 +919,7 @@ export function MichelinSevenStarMenuExperience({
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute left-4 top-4 rounded-xl bg-black/80 px-3 py-1 font-mono text-xs font-bold text-[#ecb613]">
+                <div className="absolute left-4 top-4 rounded-xl bg-black/80 px-3 py-1 font-mono text-xs font-bold text-[#FFEEC8]">
                   {inst.code}.
                 </div>
               </div>
@@ -938,8 +938,8 @@ export function MichelinSevenStarMenuExperience({
       <div className="mt-20 space-y-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
-              <Star className="h-3.5 w-3.5 fill-[#ecb613]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
+              <Star className="h-3.5 w-3.5 fill-[#FFEEC8]" />
               <span>ACTO VI · LA VOZ DE LAS PAREJAS & COMENSALES (CONFIANZA MULTICANAL)</span>
             </div>
             <h3 className="mt-2 font-syne text-2xl font-black text-[#F4F1EA] sm:text-4xl">
@@ -964,7 +964,7 @@ export function MichelinSevenStarMenuExperience({
                 onClick={() => setReviewFilter(f.id as typeof reviewFilter)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                   reviewFilter === f.id
-                    ? 'border border-[#ecb613] bg-[#ecb613] text-black shadow-md'
+                    ? 'border border-[#FFEEC8] bg-[#FFEEC8] text-black shadow-md'
                     : 'border border-white/10 bg-[#0A0A0E] text-gray-300 hover:border-white/25'
                 }`}
               >
@@ -982,9 +982,9 @@ export function MichelinSevenStarMenuExperience({
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex gap-1 text-[#ecb613]">
+                  <div className="flex gap-1 text-[#FFEEC8]">
                     {Array.from({ length: rev.rating ?? 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-[#ecb613]" />
+                      <Star key={i} className="h-3.5 w-3.5 fill-[#FFEEC8]" />
                     ))}
                   </div>
                   <span
@@ -1005,7 +1005,7 @@ export function MichelinSevenStarMenuExperience({
               </div>
               <div className="mt-4 border-t border-white/[0.06] pt-3">
                 <p className="text-xs font-bold text-[#F4F1EA]">{rev.author}</p>
-                <p className="font-mono text-[10px] text-[#ecb613]">{rev.role}</p>
+                <p className="font-mono text-[10px] text-[#FFEEC8]">{rev.role}</p>
               </div>
             </div>
           ))}
@@ -1015,7 +1015,7 @@ export function MichelinSevenStarMenuExperience({
       {/* ── ACTO VII · CÁMARA CANÓNICA: FAQ OFICIAL Y HORARIOS 7 DÍAS ─ */}
       <div className="mt-20 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#ecb613]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-xs font-mono tracking-wider text-[#FFEEC8]">
             <HelpCircle className="h-3.5 w-3.5" />
             <span>ACTO VII · CÁMARA CANÓNICA DE INFORMACIÓN (DERIO)</span>
           </div>
@@ -1028,7 +1028,7 @@ export function MichelinSevenStarMenuExperience({
                 key={faq.question}
                 className="rounded-2xl border border-white/[0.08] bg-[#0A0A0E] p-4"
               >
-                <p className="text-xs font-bold text-[#ecb613] sm:text-sm">{faq.question}</p>
+                <p className="text-xs font-bold text-[#FFEEC8] sm:text-sm">{faq.question}</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#C9C4B8] sm:text-sm">
                   {faq.answer}
                 </p>
@@ -1038,8 +1038,8 @@ export function MichelinSevenStarMenuExperience({
         </div>
 
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-3xl border border-[#ecb613]/30 bg-[#0A0A0E] p-6 sm:p-8">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#ecb613]">
+          <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-6 sm:p-8">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#FFEEC8]">
               ABIERTOS LOS 7 DÍAS DE LA SEMANA EN DERIO
             </span>
             <h4 className="mt-2 font-syne text-xl font-black text-[#F4F1EA]">
@@ -1052,7 +1052,7 @@ export function MichelinSevenStarMenuExperience({
                   className="flex items-center justify-between text-xs sm:text-sm"
                 >
                   <span className="flex items-center gap-2 text-[#C9C4B8]">
-                    <Calendar className="h-3.5 w-3.5 text-[#ecb613]" />
+                    <Calendar className="h-3.5 w-3.5 text-[#FFEEC8]" />
                     {item.days}
                   </span>
                   <span className="font-mono font-bold text-[#F4F1EA]">{item.hours}</span>
@@ -1062,11 +1062,11 @@ export function MichelinSevenStarMenuExperience({
 
             <div className="mt-5 space-y-3 text-xs text-[#D6D2C7] sm:text-sm">
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFEEC8]" />
                 <span>{OTZARRETA_ENTITY.fullAddress}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#ecb613]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#FFEEC8]" />
                 <span>
                   Conserjería de Reservas: <strong>{CENTRALITA_EAR_OS}</strong> · Línea directa{' '}
                   <strong>{supplierLineMask(OTZARRETA_ENTITY.primaryPhone)}</strong> (al confirmar visita)
@@ -1078,9 +1078,9 @@ export function MichelinSevenStarMenuExperience({
       </div>
 
       {/* ── SELLO CONSTITUCIONAL Y FIANZA ─────────────────────────────── */}
-      <div className="mt-12 flex flex-col gap-4 rounded-3xl border border-[#ecb613]/30 bg-[#ecb613]/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="mt-12 flex flex-col gap-4 rounded-3xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 font-mono text-xs text-[#ecb613]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#FFEEC8]">
             <ShieldCheck className="h-4 w-4" />
             <span>BLINDAJE DE FECHA & DEVOLUCIÓN DE FIANZA</span>
           </div>
@@ -1090,7 +1090,7 @@ export function MichelinSevenStarMenuExperience({
           <p className="mt-1 text-xs text-[#8E8A80]">
             El depósito sella tu fecha en la agenda de Eduardo Martínez (Restaurante Ezkertza
             Berria · Derio) y se descuenta al 100% de la factura final del banquete.{' '}
-            <Link href={contractHref} className="text-[#ecb613] underline hover:brightness-125">
+            <Link href={contractHref} className="text-[#FFEEC8] underline hover:brightness-125">
               Consultar condiciones del acuerdo directo
             </Link>
           </p>
@@ -1099,7 +1099,7 @@ export function MichelinSevenStarMenuExperience({
         <a
           href={blockHref}
           onClick={() => trackBlockIntent('ezkertza_berria_bloquear_fecha_footer')}
-          className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#ecb613] px-8 py-3 text-sm font-extrabold text-black transition-all hover:bg-[#ffe066]"
+          className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#FFEEC8] px-8 py-3 text-sm font-extrabold text-black transition-all hover:bg-[#ffe066]"
         >
           Bloquear Fecha con {DEPOSITO_STRIPE_EUR} € Deducibles
         </a>

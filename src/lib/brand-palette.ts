@@ -127,7 +127,7 @@ export const EAR_PALETTE: EarPalette = {
   // 1. Fondos y Superficies de Élite (Deep Space Obsidian)
   obsidian: {
     pure: '#000000',
-    core: '#030305',
+    core: '#080807',
     subtle: '#06070a',
     surface: '#0c0d14',
     card: '#11131e',
@@ -141,13 +141,13 @@ export const EAR_PALETTE: EarPalette = {
   // Fuente: Cuaderno Manuscrito de Marca & Logotipo Oficial EAR
   diamondRed: {
     primary: '#E11D48',
-    action: '#D94F4F',
+    action: '#E5412D',
     highlight: '#FF6B7D',
     deep: '#9F1239',
     light: '#FEE2E2',
     glow: 'rgba(255, 43, 68, 0.35)',
     gradient:
-      'linear-gradient(135deg, #FF6B7D 0%, #D94F4F 50%, #E11D48 75%, #9F1239 100%)',
+      'linear-gradient(135deg, #FF6B7D 0%, #E5412D 50%, #E11D48 75%, #9F1239 100%)',
     borderGlow: '0 0 25px rgba(255, 43, 68, 0.4)'
   },
 
@@ -156,24 +156,24 @@ export const EAR_PALETTE: EarPalette = {
   diamondBlue: {
     obsidian: '#030712',
     technical: '#0284C7',
-    electric: '#258DCD',
+    electric: '#BDBAB3',
     ice: '#BAE6FD',
     sky: '#44A3D8',
     glow: 'rgba(37, 141, 205, 0.35)',
     gradient:
-      'linear-gradient(135deg, #BAE6FD 0%, #44A3D8 35%, #258DCD 70%, #0284C7 100%)',
+      'linear-gradient(135deg, #BAE6FD 0%, #44A3D8 35%, #BDBAB3 70%, #0284C7 100%)',
     borderGlow: '0 0 25px rgba(37, 141, 205, 0.35)'
   },
 
   // 4. Oro & Ámbar S-Class (Espectáculos & Núcleo Productora EAR)
   gold: {
     base: '#c3983c', // Pantone P 15-14 C
-    glow: '#ecb613', // EAR S-Class Highlight
+    glow: '#FFEEC8', // EAR S-Class Highlight
     light: '#faf08f', // Pantone 602 CP
     deep: '#744527', // Pantone 7588 CP
     dark: '#4d2a1f',
     gradient:
-      'linear-gradient(135deg, #ffd000 0%, #ecb613 40%, #c3983c 75%, #744527 100%)',
+      'linear-gradient(135deg, #ffd000 0%, #FFEEC8 40%, #c3983c 75%, #744527 100%)',
     borderGlow: '0 0 25px rgba(236, 182, 19, 0.35)',
     boxGlow: '0 8px 32px rgba(236, 182, 19, 0.18)'
   },

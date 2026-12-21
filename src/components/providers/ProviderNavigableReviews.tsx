@@ -58,11 +58,11 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
       {/* Summary Ratings & Badges */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 rounded-3xl bg-[#09090e] border border-white/10 items-center">
         <div className="text-center md:text-left space-y-1 md:border-r border-white/10 md:pr-6">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-[#ecb613]">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-[#FFEEC8]">
             <span className="text-4xl font-black font-syne">{rating.toFixed(1)}</span>
-            <div className="flex text-[#ecb613]">
+            <div className="flex text-[#FFEEC8]">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={16} className="fill-[#ecb613] text-[#ecb613]" />
+                <Star key={i} size={16} className="fill-[#FFEEC8] text-[#FFEEC8]" />
               ))}
             </div>
           </div>
@@ -73,7 +73,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
 
         <div className="col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-[#ecb613]">5.0 / 5</span>
+            <span className="text-lg font-black font-syne text-[#FFEEC8]">5.0 / 5</span>
             <span className="text-[10px] font-mono text-zinc-400 uppercase block">Gastronomía & Parrilla</span>
           </div>
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
@@ -94,7 +94,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
             onClick={() => handleFilterChange('all')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
               activeFilter === 'all'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
             }`}
           >
@@ -145,12 +145,12 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
           {currentReviews.map((rev, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-[#0a0a0f] border border-white/10 hover:border-[#ecb613]/40 transition-all space-y-3 flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-[#0a0a0f] border border-white/10 hover:border-[#FFEEC8]/40 transition-all space-y-3 flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3 border-b border-white/5 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#ecb613]/30 to-amber-900/40 border border-[#ecb613]/50 flex items-center justify-center text-[#ecb613] font-bold text-sm font-syne shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FFEEC8]/30 to-amber-900/40 border border-[#FFEEC8]/50 flex items-center justify-center text-[#FFEEC8] font-bold text-sm font-syne shrink-0">
                       {rev.author?.charAt(0) || 'P'}
                     </div>
                     <div>
@@ -179,7 +179,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                 </div>
 
                 <div className="relative">
-                  <Quote size={16} className="text-[#ecb613]/20 absolute -top-1 -left-1" />
+                  <Quote size={16} className="text-[#FFEEC8]/20 absolute -top-1 -left-1" />
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light italic pl-4">
                     "{maskContactInfo(sanitizeCommercialIdentity(rev.comment))}"
                   </p>
@@ -219,7 +219,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                 onClick={() => setCurrentPage(i + 1)}
                 className={`w-8 h-8 rounded-xl font-mono text-xs font-bold transition-all ${
                   currentPage === i + 1
-                    ? 'bg-[#ecb613] text-black'
+                    ? 'bg-[#FFEEC8] text-black'
                     : 'bg-white/5 text-zinc-400 hover:text-white'
                 }`}
               >

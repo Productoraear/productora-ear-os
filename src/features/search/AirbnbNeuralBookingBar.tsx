@@ -156,19 +156,19 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
     <div className="w-full relative z-40">
 
       {/* 🚀 AIRBNB STYLE BAR CONTAINING 4 SEGMENTS */}
-      <div className="bg-[#030305]/95 border border-white/15 rounded-3xl p-2 sm:p-3 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all">
+      <div className="bg-[#080807]/95 border border-white/15 rounded-3xl p-2 sm:p-3 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
 
           {/* 1. CALENDARIO / FECHA */}
           <div
             onClick={() => setActiveSegment(activeSegment === 'date' ? null : 'date')}
             className={`md:col-span-3 p-3 rounded-2xl cursor-pointer transition-all border ${activeSegment === 'date'
-              ? 'bg-white/10 border-[#ecb613]/50 shadow-inner'
+              ? 'bg-white/10 border-[#FFEEC8]/50 shadow-inner'
               : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
               }`}
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613]">
+              <div className="p-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8]">
                 <Calendar size={16} />
               </div>
               <div className="truncate">
@@ -186,12 +186,12 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
           <div
             onClick={() => setActiveSegment(activeSegment === 'location' ? null : 'location')}
             className={`md:col-span-3 p-3 rounded-2xl cursor-pointer transition-all border ${activeSegment === 'location'
-              ? 'bg-white/10 border-[#ecb613]/50 shadow-inner'
+              ? 'bg-white/10 border-[#FFEEC8]/50 shadow-inner'
               : 'bg-white/[0.02] border-white/5 hover:bg-white/5'
               }`}
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613]">
+              <div className="p-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8]">
                 <MapPin size={16} />
               </div>
               <div className="truncate">
@@ -199,7 +199,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                   <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                     Ubicación (GPS)
                   </span>
-                  <span className="text-[9px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-1.5 py-0.2 rounded font-bold">
+                  <span className="text-[9px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-1.5 py-0.2 rounded font-bold">
                     {distanceKm} km Méntrida
                   </span>
                 </div>
@@ -244,13 +244,13 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
               onClick={() => setIsFilterModalOpen(true)}
               className="flex-1 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-syne font-bold text-xs flex items-center justify-center gap-2 transition-all"
             >
-              <SlidersHorizontal size={16} className="text-[#ecb613]" />
+              <SlidersHorizontal size={16} className="text-[#FFEEC8]" />
               <span>Filtros ({activeFilterCount})</span>
             </button>
 
             <button
               onClick={handleSearchTrigger}
-              className="p-3.5 rounded-2xl bg-[#ecb613] text-black font-syne font-black text-xs uppercase tracking-wider hover:bg-amber-300 transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2"
+              className="p-3.5 rounded-2xl bg-[#FFEEC8] text-black font-syne font-black text-xs uppercase tracking-wider hover:bg-amber-300 transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
             >
               <Search size={18} />
             </button>
@@ -266,11 +266,11 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mt-3 p-4 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 flex items-start gap-3"
+            className="mt-3 p-4 rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/40 flex items-start gap-3"
           >
-            <AlertCircle size={18} className="text-[#D94F4F] shrink-0 mt-0.5" />
+            <AlertCircle size={18} className="text-[#E5412D] shrink-0 mt-0.5" />
             <div className="flex-1">
-              <span className="text-xs font-bold font-syne text-[#D94F4F] block">
+              <span className="text-xs font-bold font-syne text-[#E5412D] block">
                 Fecha No Disponible
               </span>
               <p className="text-[11px] font-mono text-zinc-300 leading-snug">
@@ -304,7 +304,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
               type="date"
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-2xl p-3 text-sm text-white font-mono focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-white/5 border border-white/10 rounded-2xl p-3 text-sm text-white font-mono focus:outline-none focus:border-[#FFEEC8]"
             />
             <p className="text-[10px] text-zinc-400 font-mono">
               * La fecha bloquea la exclusividad del artista mediante depósito SHA-256 Stripe.
@@ -334,8 +334,8 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold font-mono uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50 shrink-0 ${gpsStatus === 'success'
                     ? 'bg-[#10b981]/20 text-[#10b981] border border-[#10b981]/40'
                     : gpsStatus === 'error'
-                      ? 'bg-[#D94F4F]/20 text-[#D94F4F] border border-[#D94F4F]/40'
-                      : 'bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 hover:bg-[#ecb613]/20'
+                      ? 'bg-[#E5412D]/20 text-[#E5412D] border border-[#E5412D]/40'
+                      : 'bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 hover:bg-[#FFEEC8]/20'
                     }`}
                 >
                   <Compass size={12} className={gpsStatus === 'loading' ? 'animate-spin' : ''} />
@@ -345,7 +345,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
               <select
                 value={province}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-2xl p-3 text-sm text-white font-mono focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl p-3 text-sm text-white font-mono focus:outline-none focus:border-[#FFEEC8]"
               >
                 {ALL_SPANISH_PROVINCES.map(p => (
                   <option key={p} value={p} className="bg-black text-white">{p}</option>
@@ -354,10 +354,10 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
             </div>
 
             {/* Telemetría Logística */}
-            <div className="p-3 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 text-xs font-mono space-y-1">
+            <div className="p-3 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 text-xs font-mono space-y-1">
               <div className="flex justify-between text-zinc-300">
                 <span>Distancia desde Méntrida:</span>
-                <strong className="text-[#ecb613]">{distanceKm} km</strong>
+                <strong className="text-[#FFEEC8]">{distanceKm} km</strong>
               </div>
               <div className="flex justify-between text-zinc-300">
                 <span>Tarifa de Transporte (0,50 €/km &gt;50km):</span>
@@ -437,11 +437,11 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#030305] border border-white/15 rounded-3xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-6 text-white"
+              className="bg-[#080807] border border-white/15 rounded-3xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-6 text-white"
             >
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="text-[#ecb613]" size={20} />
+                  <SlidersHorizontal className="text-[#FFEEC8]" size={20} />
                   <h2 className="text-lg font-bold font-syne uppercase">Filtros Inteligentes S-Class</h2>
                 </div>
                 <button onClick={() => setIsFilterModalOpen(false)} className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400">
@@ -460,7 +460,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                         key={cat}
                         onClick={() => toggleCategory(cat)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-syne font-bold transition-all border ${selected
-                          ? 'bg-[#ecb613] text-black border-[#ecb613] shadow'
+                          ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow'
                           : 'bg-white/5 text-zinc-300 border-white/10 hover:border-white/20'
                           }`}
                       >
@@ -480,7 +480,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                       key={type}
                       onClick={() => setEventType(type)}
                       className={`p-2 rounded-xl text-center transition-all border ${eventType === type
-                        ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                         : 'bg-white/5 text-zinc-400 border-white/10 hover:text-white'
                         }`}
                     >
@@ -495,7 +495,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                 <button
                   onClick={() => setSClassOnly(!sClassOnly)}
                   className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${sClassOnly
-                    ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]'
+                    ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]'
                     : 'bg-white/5 border-white/10 text-zinc-400'
                     }`}
                 >
@@ -542,7 +542,7 @@ export const AirbnbNeuralBookingBar: React.FC = () => {
                     setIsFilterModalOpen(false);
                     handleSearchTrigger();
                   }}
-                  className="px-6 py-3 rounded-2xl bg-[#ecb613] text-black font-syne font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all shadow-lg shadow-[#ecb613]/20"
+                  className="px-6 py-3 rounded-2xl bg-[#FFEEC8] text-black font-syne font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-all shadow-lg shadow-[#FFEEC8]/20"
                 >
                   Aplicar Filtros Inteligentes
                 </button>

@@ -61,7 +61,7 @@ export const ProductNodeCard: React.FC<ProductNodeProps> = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       style={{ x: magneticX, y: magneticY }}
-      className="group relative bg-[#0d0d0d] border border-white/5 rounded-[2rem] overflow-hidden hover:border-[#d4a855]/30 transition-colors"
+      className="group relative bg-[#0d0d0d] border border-white/5 rounded-[2rem] overflow-hidden hover:border-[#BDBAB3]/30 transition-colors"
     >
       <div className="grid grid-cols-4 grid-rows-3 gap-1 h-[400px]">
         {/* Main Video Section (Bento 1) */}
@@ -77,12 +77,12 @@ export const ProductNodeCard: React.FC<ProductNodeProps> = ({
           
           {/* EAR Forensic Seal */}
           <div className="absolute top-6 left-6 flex items-center gap-2 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
-            <ShieldCheck size={14} className="text-[#d4a855]" />
+            <ShieldCheck size={14} className="text-[#BDBAB3]" />
             <span className="text-[8px] font-black uppercase tracking-[0.2em] text-white">Validación Forense EAR</span>
           </div>
 
           <div className="absolute bottom-6 left-8">
-            <h3 className="text-2xl font-black tracking-tighter text-white group-hover:text-[#d4a855] transition-colors">
+            <h3 className="text-2xl font-black tracking-tighter text-white group-hover:text-[#BDBAB3] transition-colors">
               {signal.isB2G ? title.replace('Mariachi', 'Protocolo Cultural') : title}
             </h3>
             <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.3em]">{provider}</p>
@@ -91,7 +91,7 @@ export const ProductNodeCard: React.FC<ProductNodeProps> = ({
 
         {/* ROI Stats (Bento 2) */}
         <div className="col-span-2 row-span-1 bg-white/5 flex flex-col justify-center px-8 border-r border-white/5">
-          <div className="flex items-center gap-2 text-[#d4a855] mb-1">
+          <div className="flex items-center gap-2 text-[#BDBAB3] mb-1">
             <TrendingUp size={12} />
             <span className="text-[10px] font-black uppercase tracking-widest">ROI Proyectado</span>
           </div>
@@ -99,7 +99,7 @@ export const ProductNodeCard: React.FC<ProductNodeProps> = ({
         </div>
 
         {/* Pricing / Button (Bento 3) */}
-        <div className="col-span-2 row-span-1 bg-[#d4a855]/5 flex items-center justify-between px-8">
+        <div className="col-span-2 row-span-1 bg-[#BDBAB3]/5 flex items-center justify-between px-8">
           <div className="flex flex-col">
             <span className="text-[8px] font-black text-white/20 uppercase tracking-widest">
               {signal.isB2G ? 'INVERSIÓN SOCIAL' : 'COSTO S-CLASS'}
@@ -110,7 +110,7 @@ export const ProductNodeCard: React.FC<ProductNodeProps> = ({
           <motion.button 
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-[#d4a855] text-black px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-[0_0_20px_rgba(212,168,85,0.3)]"
+            className="bg-[#BDBAB3] text-black px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-[0_0_20px_rgba(212,168,85,0.3)]"
           >
             CONTRATAR
           </motion.button>

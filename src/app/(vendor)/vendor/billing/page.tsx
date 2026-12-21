@@ -113,7 +113,7 @@ export default function VendorBillingPage() {
       {/* Desglose Gráfico Split Soberano 80/10/10 */}
       <div className="p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-4">
         <h3 className="text-sm font-bold font-syne text-white uppercase tracking-wider flex items-center gap-2">
-          <Lock size={14} className="text-[#ecb613]" />
+          <Lock size={14} className="text-[#FFEEC8]" />
           <span>Estructura Canónica del Split 80/10/10</span>
         </h3>
         

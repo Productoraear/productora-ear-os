@@ -45,7 +45,7 @@ export default function FincaExecutiveCockpitPage() {
   );
 
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-white pt-16">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-white pt-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -73,7 +73,7 @@ export default function FincaExecutiveCockpitPage() {
       <section className="relative border-b border-white/10 py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[11px] font-mono uppercase tracking-[0.3em]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[11px] font-mono uppercase tracking-[0.3em]">
               <Gauge size={14} />
               FINCASPARABODA.COM · VERTICAL DE FINCAS
             </div>
@@ -84,24 +84,24 @@ export default function FincaExecutiveCockpitPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-zinc-300 text-[11px] font-mono transition-colors"
             >
               <span>fincasparaboda.com</span>
-              <ArrowRight size={11} className="text-[#ecb613]" />
+              <ArrowRight size={11} className="text-[#FFEEC8]" />
             </a>
           </div>
 
           <div className="max-w-4xl space-y-6">
             <h1 className="font-syne text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95]">
-              FincasParaBoda.com // Su finca factura <span className="text-[#ecb613]">más</span> sin intermediarios
+              FincasParaBoda.com // Su finca factura <span className="text-[#FFEEC8]">más</span> sin intermediarios
             </h1>
             <p className="font-body text-lg sm:text-xl text-white/60 leading-relaxed max-w-3xl">
-              Ecosistema B2B conectado directamente con <strong className="text-[#ecb613]">fincasparaboda.com</strong> y Productora EAR: métricas reales de
+              Ecosistema B2B conectado directamente con <strong className="text-[#FFEEC8]">fincasparaboda.com</strong> y Productora EAR: métricas reales de
               rentabilidad, 0 € en cuotas publicitarias, blindaje acústico inferior a{' '}
               <strong className="text-white">75 dB SPL</strong> y cierres inmediatos con
-              depósito de <strong className="text-[#ecb613]">100 €</strong> en Stripe.
+              depósito de <strong className="text-[#FFEEC8]">100 €</strong> en Stripe.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/fincasparaboda"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#ecb613] text-black font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] transition-all font-mono"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] transition-all font-mono"
               >
                 Ver FincasParaBoda.com
                 <ArrowRight size={18} />
@@ -129,7 +129,7 @@ export default function FincaExecutiveCockpitPage() {
       <section className="py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#ecb613]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFEEC8]">
               Telemetría de la red homologada
             </p>
             <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase tracking-tight">
@@ -139,7 +139,7 @@ export default function FincaExecutiveCockpitPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-[#050507] border border-white/10 rounded-2xl p-6 space-y-2">
-              <ShieldCheck size={22} className="text-[#ecb613]" />
+              <ShieldCheck size={22} className="text-[#FFEEC8]" />
               <p className="font-mono text-4xl font-black text-white">
                 {dashboard.totalFincasHomologadas}
               </p>
@@ -149,8 +149,8 @@ export default function FincaExecutiveCockpitPage() {
             </div>
 
             <div className="bg-[#050507] border border-white/10 rounded-2xl p-6 space-y-2">
-              <TrendingUp size={22} className="text-[#ecb613]" />
-              <p className="font-mono text-4xl font-black text-[#ecb613]">
+              <TrendingUp size={22} className="text-[#FFEEC8]" />
+              <p className="font-mono text-4xl font-black text-[#FFEEC8]">
                 {formatEuros(dashboard.mercadoPotencialEur)}
               </p>
               <p className="font-body text-sm text-white/50">
@@ -159,7 +159,7 @@ export default function FincaExecutiveCockpitPage() {
             </div>
 
             <div className="bg-[#050507] border border-white/10 rounded-2xl p-6 space-y-2">
-              <Banknote size={22} className="text-[#ecb613]" />
+              <Banknote size={22} className="text-[#FFEEC8]" />
               <p className="font-mono text-4xl font-black text-white">
                 {formatEuros(totalMargenRed)}
               </p>
@@ -169,7 +169,7 @@ export default function FincaExecutiveCockpitPage() {
             </div>
 
             <div className="bg-[#050507] border border-white/10 rounded-2xl p-6 space-y-2">
-              <CalendarCheck size={22} className="text-[#ecb613]" />
+              <CalendarCheck size={22} className="text-[#FFEEC8]" />
               <p className="font-mono text-4xl font-black text-white">
                 {formatEuros(totalComisionesRed)}
               </p>
@@ -192,12 +192,12 @@ export default function FincaExecutiveCockpitPage() {
       <section className="py-16 px-4 sm:px-6 md:px-8 bg-[#050507]/50 border-y border-white/10">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#ecb613]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFEEC8]">
               Blindaje acústico certificado
             </p>
             <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase tracking-tight">
               Cero multas. Cero quejas vecinales.{' '}
-              <span className="text-[#ecb613]">Menos de 75 dB SPL</span>
+              <span className="text-[#FFEEC8]">Menos de 75 dB SPL</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -221,7 +221,7 @@ export default function FincaExecutiveCockpitPage() {
       <section className="py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#ecb613]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFEEC8]">
               Rentabilidad por finca
             </p>
             <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase tracking-tight">
@@ -245,7 +245,7 @@ export default function FincaExecutiveCockpitPage() {
                   <p className="font-body text-sm font-bold text-white truncate">
                     {r.fincaName}
                   </p>
-                  <p className="text-right font-mono text-sm text-[#ecb613] font-black">
+                  <p className="text-right font-mono text-sm text-[#FFEEC8] font-black">
                     {formatEuros(r.margenFincaAnual)}
                   </p>
                   <p className="text-right font-mono text-sm text-white/70">
@@ -271,8 +271,8 @@ export default function FincaExecutiveCockpitPage() {
       {/* ── CTA FINAL ── */}
       <section className="py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="rounded-3xl bg-[#050507] border border-[#ecb613]/30 p-10 md:p-16 text-center space-y-6">
-            <BadgeCheck size={40} className="text-[#ecb613] mx-auto" />
+          <div className="rounded-3xl bg-[#050507] border border-[#FFEEC8]/30 p-10 md:p-16 text-center space-y-6">
+            <BadgeCheck size={40} className="text-[#FFEEC8] mx-auto" />
             <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase tracking-tight">
               Deje de pagar por leads fríos
             </h2>
@@ -284,7 +284,7 @@ export default function FincaExecutiveCockpitPage() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Link
                 href="/fincas"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-[#ecb613] text-black font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_35px_rgba(236,182,19,0.5)] transition-all"
+                className="inline-flex items-center gap-2 px-10 py-5 bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_35px_rgba(236,182,19,0.5)] transition-all"
               >
                 Acceder al portal B2B de fincas
                 <ArrowRight size={18} />

@@ -97,7 +97,7 @@ function renderQrSvg(data: string): string {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dimension} ${dimension}" role="img" aria-label="Código QR de peticiones musicales" shape-rendering="crispEdges">`,
     `<rect width="${dimension}" height="${dimension}" fill="#050505"/>`,
-    `<g fill="#ecb613">${blocks.join('')}</g>`,
+    `<g fill="#FFEEC8">${blocks.join('')}</g>`,
     `</svg>`,
   ].join('');
 }
@@ -202,7 +202,7 @@ export default function ProhibitedSongsVault() {
     const markup = [
       '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>QR Peticiones DJ</title>',
       '<style>body{margin:0;padding:40px;background:#050505;color:#fff;font-family:system-ui,sans-serif;text-align:center}',
-      'h1{font-size:20px;letter-spacing:.2em;color:#ecb613;text-transform:uppercase}',
+      'h1{font-size:20px;letter-spacing:.2em;color:#FFEEC8;text-transform:uppercase}',
       'p{font-size:14px;color:#a1a1aa;margin:8px 0 24px}',
       '.qr{max-width:360px;margin:0 auto}</style></head><body>',
       '<h1>Peticiones musicales</h1>',
@@ -220,12 +220,12 @@ export default function ProhibitedSongsVault() {
   return (
     <section aria-labelledby="boveda-titulo" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#ecb613]/30">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30">
           <div className="flex items-center justify-between mb-5">
             <h2 id="boveda-titulo" className="font-syne text-2xl font-bold tracking-tight text-white">
               Bóveda de Canciones Prohibidas
             </h2>
-            <span className="rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 px-3 py-1 text-xs font-mono text-[#ecb613]">
+            <span className="rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1 text-xs font-mono text-[#FFEEC8]">
               {prohibitedList.length} vetadas
             </span>
           </div>
@@ -243,7 +243,7 @@ export default function ProhibitedSongsVault() {
                     htmlFor={song.id}
                     className={`flex items-start gap-3 rounded-2xl border p-3 transition-all duration-300 ease-out cursor-pointer ${
                       active
-                        ? 'bg-[#D94F4F]/10 border-[#D94F4F]/30'
+                        ? 'bg-[#E5412D]/10 border-[#E5412D]/30'
                         : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05]'
                     }`}
                   >
@@ -252,7 +252,7 @@ export default function ProhibitedSongsVault() {
                       type="checkbox"
                       checked={active}
                       onChange={() => toggleSong(song.id)}
-                      className="mt-1 h-4 w-4 accent-[#ecb613]"
+                      className="mt-1 h-4 w-4 accent-[#FFEEC8]"
                     />
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-medium text-white">
@@ -260,7 +260,7 @@ export default function ProhibitedSongsVault() {
                         <span className="text-zinc-500 font-normal">— {song.artist}</span>
                       </span>
                       <span className="block text-xs text-zinc-500 mt-0.5">{song.reason}</span>
-                      <span className="block text-xs text-[#ecb613] mt-0.5">
+                      <span className="block text-xs text-[#FFEEC8] mt-0.5">
                         Alternativa: {song.alternative}
                       </span>
                     </span>
@@ -286,18 +286,18 @@ export default function ProhibitedSongsVault() {
                 onChange={(event) => setCustomTitle(event.target.value)}
                 placeholder="Título (ej. Mi canción)"
                 aria-label="Título de la canción personalizada"
-                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613]/50 transition-all"
+                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]/50 transition-all"
               />
               <input
                 value={customArtist}
                 onChange={(event) => setCustomArtist(event.target.value)}
                 placeholder="Artista (opcional)"
                 aria-label="Artista de la canción personalizada"
-                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613]/50 transition-all"
+                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]/50 transition-all"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#ecb613] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
+                className="rounded-xl bg-[#FFEEC8] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
               >
                 Añadir
               </button>
@@ -317,7 +317,7 @@ export default function ProhibitedSongsVault() {
                       type="button"
                       onClick={() => removeCustomSong(song.id)}
                       aria-label={`Quitar ${song.title} de la lista negra`}
-                      className="text-zinc-500 hover:text-[#D94F4F] transition-colors text-xs"
+                      className="text-zinc-500 hover:text-[#E5412D] transition-colors text-xs"
                     >
                       Quitar
                     </button>
@@ -329,7 +329,7 @@ export default function ProhibitedSongsVault() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#ecb613]/30">
+          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30">
             <h2 className="font-syne text-2xl font-bold tracking-tight text-white mb-2">
               QR de peticiones para las mesas
             </h2>
@@ -347,7 +347,7 @@ export default function ProhibitedSongsVault() {
               id="request-url"
               value={requestUrl}
               onChange={(event) => setRequestUrl(event.target.value)}
-              className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#ecb613]/50 transition-all mb-5"
+              className="w-full rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-[#FFEEC8]/50 transition-all mb-5"
             />
             <div className="rounded-2xl bg-white/[0.02] border border-white/10 p-4 flex items-center justify-center min-h-[200px]">
               {qrSvg ? (
@@ -360,7 +360,7 @@ export default function ProhibitedSongsVault() {
               <button
                 type="button"
                 onClick={downloadQr}
-                className="flex-1 rounded-xl bg-[#ecb613] text-black px-4 py-2.5 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
+                className="flex-1 rounded-xl bg-[#FFEEC8] text-black px-4 py-2.5 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
               >
                 Descargar QR
               </button>
@@ -374,7 +374,7 @@ export default function ProhibitedSongsVault() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#ecb613]/30">
+          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30">
             <h2 className="font-syne text-2xl font-bold tracking-tight text-white mb-2">
               Simulador de petición para invitados
             </h2>
@@ -394,11 +394,11 @@ export default function ProhibitedSongsVault() {
                 onChange={(event) => setGuestQuery(event.target.value)}
                 placeholder="Ej. La Macarena"
                 aria-label="Canción solicitada por el invitado"
-                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613]/50 transition-all"
+                className="flex-1 rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]/50 transition-all"
               />
               <button
                 type="submit"
-                className="rounded-xl bg-[#ecb613] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
+                className="rounded-xl bg-[#FFEEC8] text-black px-4 py-2 text-sm font-bold hover:brightness-110 transition-all duration-300 ease-out"
               >
                 Solicitar
               </button>
@@ -406,7 +406,7 @@ export default function ProhibitedSongsVault() {
 
             <div aria-live="polite">
               {guestQuery.trim().length > 0 && liveMatch ? (
-                <p className="text-sm text-[#D94F4F] font-medium">
+                <p className="text-sm text-[#E5412D] font-medium">
                   ⛔ «{guestQuery.trim()}» está en la lista negra.
                 </p>
               ) : guestQuery.trim().length > 0 ? (
@@ -419,7 +419,7 @@ export default function ProhibitedSongsVault() {
                 <div
                   className={`mt-3 rounded-2xl border p-4 transition-all duration-300 ease-out ${
                     guestResult.verdict === 'bloqueada'
-                      ? 'bg-[#D94F4F]/10 border-[#D94F4F]/40'
+                      ? 'bg-[#E5412D]/10 border-[#E5412D]/40'
                       : 'bg-emerald-400/10 border-emerald-400/40'
                   }`}
                 >
@@ -430,14 +430,14 @@ export default function ProhibitedSongsVault() {
                       </p>
                       <p className="text-sm text-zinc-300">
                         «{guestResult.requested}» coincide con{' '}
-                        <span className="text-[#D94F4F]">{guestResult.matched.title}</span>
+                        <span className="text-[#E5412D]">{guestResult.matched.title}</span>
                         {guestResult.matched.artist ? ` (${guestResult.matched.artist})` : ''} y está
                         vetado por los anfitriones.
                       </p>
                       <p className="text-sm text-zinc-400 mt-2">
                         Motivo: {guestResult.matched.reason}.
                       </p>
-                      <p className="text-sm text-[#ecb613] mt-2 font-medium">
+                      <p className="text-sm text-[#FFEEC8] mt-2 font-medium">
                         Recomendación de alta gama:{' '}
                         {guestResult.matched.alternative || GALA_SAFE_FALLBACK}
                       </p>

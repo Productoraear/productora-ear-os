@@ -36,7 +36,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPostBySlug(slug);
 
   return (
-    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] font-sans selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] font-sans selection:bg-[#FFEEC8] selection:text-black">
       <article className="max-w-4xl mx-auto px-4 md:px-8 pt-32 pb-24">
         <div className="mb-6">
           <SceneRule
@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
         </header>
 
-        <div className="prose prose-invert prose-lg max-w-none font-serif prose-headings:font-bold prose-headings:text-white prose-a:text-[#ecb613] hover:prose-a:text-amber-400 prose-p:text-gray-300">
+        <div className="prose prose-invert prose-lg max-w-none font-serif prose-headings:font-bold prose-headings:text-white prose-a:text-[#FFEEC8] hover:prose-a:text-amber-400 prose-p:text-gray-300">
           {post ? (
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {post.content}
@@ -101,8 +101,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </>
           )}
 
-          <div className="my-12 p-6 rounded-none bg-[#11110F] border border-[#2B2A26] border-l-4 border-l-[#ecb613]">
-            <h4 className="text-[#ecb613] font-mono text-sm uppercase tracking-wider mb-2">Directiva Soberana</h4>
+          <div className="my-12 p-6 rounded-none bg-[#11110F] border border-[#2B2A26] border-l-4 border-l-[#FFEEC8]">
+            <h4 className="text-[#FFEEC8] font-mono text-sm uppercase tracking-wider mb-2">Directiva Soberana</h4>
             <p className="text-sm text-gray-300 m-0 font-sans">
               &quot;La calidad es una métrica; la soberanía es un estado. No vendemos servicios, homologamos 
               ecosistemas para que el cliente opere de forma segura bajo nuestros protocolos.&quot;

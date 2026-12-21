@@ -20,7 +20,7 @@ export default async function SeguimientoPage({
   const id = sanitizeId(resolvedParams.id);
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] px-4 py-16 text-white">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] px-4 py-16 text-white">
       <div className="mx-auto max-w-3xl">
         <LiveFleetTracker missionId={id || "SIN-ID"} />
       </div>

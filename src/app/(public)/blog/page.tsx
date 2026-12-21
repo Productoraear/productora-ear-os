@@ -52,7 +52,7 @@ const ESSAYS = [
 
 export default function BlogPensamientoPage() {
   return (
-    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
+    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
         <div className="mb-6 pt-4">
           <SceneRule
@@ -67,7 +67,7 @@ export default function BlogPensamientoPage() {
         </div>
         {/* CABECERA EDITORIAL */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#FFEEC8]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
             <BookOpen size={13} />
             <span>PENSAMIENTO Y VISIÓN DEL FUNDADOR · EDWIN AGUDELO</span>
           </div>
@@ -92,7 +92,7 @@ export default function BlogPensamientoPage() {
               className="p-6 sm:p-10 rounded-none bg-[#11110F] border border-[#2B2A26] space-y-6"
             >
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#ecb613] font-bold uppercase tracking-wider">
+                <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
                   {essay.tag}
                 </span>
                 <span className="text-[#BDBAB3]">{essay.readTime}</span>
@@ -129,7 +129,7 @@ export default function BlogPensamientoPage() {
                 </div>
                 <Link
                   href="/reservar/solista"
-                  className="px-5 py-2.5 rounded-[2px] bg-[#ecb613] hover:bg-[#FFEEC8] text-[#080807] font-mono font-bold text-xs transition-colors whitespace-nowrap"
+                  className="px-5 py-2.5 rounded-[2px] bg-[#FFEEC8] hover:bg-[#FFEEC8] text-[#080807] font-mono font-bold text-xs transition-colors whitespace-nowrap"
                 >
                   Ver Disponibilidad en Calendario
                 </Link>

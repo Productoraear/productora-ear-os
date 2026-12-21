@@ -92,7 +92,7 @@ function StarRow({ rating }: { rating: number }): React.JSX.Element {
         <span className="relative inline-flex" role="img" aria-label={`Valoración ${formatRating(rating)} de 5`}>
             {row('text-zinc-700')}
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${percent}%` }}>
-                {row('text-[#ecb613]')}
+                {row('text-[#FFEEC8]')}
             </span>
         </span>
     );
@@ -155,11 +155,11 @@ export function EzkertzaVenueLanding({
                     defaultMode="cinema"
                     autoPlayInterval={5500}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/35 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/35 to-transparent pointer-events-none" />
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-10 pointer-events-none">
                     <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
                         <div className="min-w-0 max-w-2xl space-y-3">
-                            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/15 px-3 py-1.5 text-[11px] font-mono tracking-wider text-[#ecb613] backdrop-blur-md sm:px-4 sm:text-xs">
+                            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-3 py-1.5 text-[11px] font-mono tracking-wider text-[#FFEEC8] backdrop-blur-md sm:px-4 sm:text-xs">
                                 <MapPin className="w-4 h-4 shrink-0" />
                                 <span className="min-w-0 truncate">
                                     {EZKERTZA_DERIO_VENUE.municipality} · {EZKERTZA_DERIO_VENUE.provinceAlias}
@@ -179,7 +179,7 @@ export function EzkertzaVenueLanding({
                                     </span>
                                 </div>
                                 <span className="hidden sm:flex items-center gap-1.5 text-xs text-gray-300">
-                                    <Users className="w-4 h-4 text-[#ecb613]" />
+                                    <Users className="w-4 h-4 text-[#FFEEC8]" />
                                     Recomendado por el {EZKERTZA_DERIO_VENUE.recommendationPercent}% de las parejas
                                 </span>
                             </div>
@@ -189,7 +189,7 @@ export function EzkertzaVenueLanding({
                                 href={blockHref}
                                 intent="ezkertza_berria_bloquear_fecha_hero"
                                 trackAttr="deposit-lock"
-                                className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-5 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#ecb613]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-7"
+                                className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-[#f7cb45] to-[#FFEEC8] px-5 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#FFEEC8]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-7"
                             >
                                 <CalendarCheck className="w-5 h-5 shrink-0" />
                                 Solicitar presupuesto
@@ -235,7 +235,7 @@ export function EzkertzaVenueLanding({
                     <p className="text-[11px] font-mono text-gray-500">Opiniones</p>
                 </div>
                 <div className="min-w-0 rounded-2xl border border-white/10 bg-[#09090d]/80 p-3 text-center sm:p-4">
-                    <p className="text-xl font-extrabold text-[#ecb613] sm:text-2xl">{EZKERTZA_DERIO_VENUE.recommendationPercent}%</p>
+                    <p className="text-xl font-extrabold text-[#FFEEC8] sm:text-2xl">{EZKERTZA_DERIO_VENUE.recommendationPercent}%</p>
                     <p className="text-[11px] font-mono text-gray-500">Recomiendan</p>
                 </div>
                 <div className="min-w-0 rounded-2xl border border-white/10 bg-[#09090d]/80 p-3 text-center sm:p-4">
@@ -254,9 +254,9 @@ export function EzkertzaVenueLanding({
                         <VenueReviewsCarousel reviews={EZKERTZA_DERIO_VENUE.reviews} />
                     </div>
                 ) : (
-                    <div className="flex flex-col items-start gap-5 rounded-3xl border border-[#ecb613]/25 bg-gradient-to-r from-[#141209] to-[#09090d] p-5 sm:flex-row sm:p-10 sm:gap-6">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10">
-                            <Lock className="w-6 h-6 text-[#ecb613]" />
+                    <div className="flex flex-col items-start gap-5 rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#141209] to-[#09090d] p-5 sm:flex-row sm:p-10 sm:gap-6">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10">
+                            <Lock className="w-6 h-6 text-[#FFEEC8]" />
                         </div>
                         <div className="min-w-0 space-y-2">
                             <h3 className="text-lg font-bold text-white">
@@ -273,7 +273,7 @@ export function EzkertzaVenueLanding({
                                 href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-sm font-semibold text-[#ecb613] hover:brightness-125 transition-all"
+                                className="inline-flex items-center gap-2 text-sm font-semibold text-[#FFEEC8] hover:brightness-125 transition-all"
                             >
                                 Activar la alianza con la Conserjería EAR OS
                                 <ChevronDown className="w-4 h-4 -rotate-90" />
@@ -294,7 +294,7 @@ export function EzkertzaVenueLanding({
                             const SpaceIcon = SPACE_ICONS[index] ?? Sparkles;
                             return (
                                 <li key={space} className="flex items-center gap-2.5 text-sm text-gray-300">
-                                    <SpaceIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
+                                    <SpaceIcon className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                                     {space}
                                 </li>
                             );
@@ -308,7 +308,7 @@ export function EzkertzaVenueLanding({
                             const ServiceIcon = SERVICE_ICONS[index] ?? Sparkles;
                             return (
                                 <li key={service} className="flex items-center gap-2.5 text-sm text-gray-300">
-                                    <ServiceIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
+                                    <ServiceIcon className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                                     {service}
                                 </li>
                             );
@@ -320,7 +320,7 @@ export function EzkertzaVenueLanding({
                     <ul className="space-y-3">
                         {EZKERTZA_DERIO_VENUE.datosDeInteres.map((item) => (
                             <li key={item} className="flex items-center gap-2.5 text-sm text-gray-300">
-                                <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                                 {item}
                             </li>
                         ))}
@@ -336,16 +336,16 @@ export function EzkertzaVenueLanding({
                         {EZKERTZA_DERIO_VENUE.promos.map((promo) => (
                             <details
                                 key={promo.title}
-                                className="group rounded-2xl border border-[#ecb613]/25 bg-gradient-to-r from-[#141209] to-[#09090d] p-5"
+                                className="group rounded-2xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#141209] to-[#09090d] p-5"
                             >
                                 <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
                                     <span className="flex items-center gap-3 text-sm font-bold text-white">
-                                        <span className="px-3 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[11px] font-mono">
+                                        <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[11px] font-mono">
                                             {promo.badge}
                                         </span>
                                         {promo.title}
                                     </span>
-                                    <ChevronDown className="w-5 h-5 text-[#ecb613] transition-transform duration-300 group-open:rotate-180" />
+                                    <ChevronDown className="w-5 h-5 text-[#FFEEC8] transition-transform duration-300 group-open:rotate-180" />
                                 </summary>
                                 <p className="pt-4 text-sm text-gray-300 leading-relaxed">{promo.detail}</p>
                             </details>
@@ -358,10 +358,10 @@ export function EzkertzaVenueLanding({
                             >
                                 <summary className="cursor-pointer list-none flex items-center justify-between gap-4">
                                     <span className="flex items-center gap-3 text-sm font-bold text-white">
-                                        <UtensilsCrossed className="w-4 h-4 text-[#ecb613]" />
+                                        <UtensilsCrossed className="w-4 h-4 text-[#FFEEC8]" />
                                         {menu.name}
                                         {menu.badge ? (
-                                            <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono">
+                                            <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono">
                                                 {menu.badge}
                                             </span>
                                         ) : null}
@@ -409,7 +409,7 @@ export function EzkertzaVenueLanding({
             <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6 sm:mt-16">
                 <div className="min-w-0 space-y-4 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 sm:p-8">
                     <h3 className="text-base font-bold text-white flex items-center gap-2">
-                        <MapPin className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                        <MapPin className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                         Dónde estamos
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
@@ -420,21 +420,21 @@ export function EzkertzaVenueLanding({
                         data-ear-track="map-route"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:bg-white/5"
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-white/5"
                     >
-                        <ExternalLink className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                        <ExternalLink className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                         Abrir mapa
                     </a>
                 </div>
                 <div className="min-w-0 space-y-4 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 sm:p-8">
                     <h3 className="text-base font-bold text-white flex items-center gap-2">
-                        <Bus className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                        <Bus className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                         Accesos y logística
                     </h3>
                     <ul className="space-y-3">
                         {EZKERTZA_DERIO_VENUE.location.map((item) => (
                             <li key={item} className="flex items-center gap-2.5 text-sm text-gray-300">
-                                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                                 <span className="min-w-0">{item}</span>
                             </li>
                         ))}
@@ -450,7 +450,7 @@ export function EzkertzaVenueLanding({
             <PartnerShowcaseMetricsPanel />
 
             {/* ━━━ 9. CTA FINAL: VISITA TÉCNICA ━━━ */}
-            <div className="mt-12 space-y-6 rounded-3xl border border-[#ecb613]/25 bg-gradient-to-r from-[#141209] via-[#0e0e14] to-[#09090d] p-5 text-center sm:mt-16 sm:p-12">
+            <div className="mt-12 space-y-6 rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#141209] via-[#0e0e14] to-[#09090d] p-5 text-center sm:mt-16 sm:p-12">
                 <h3 className="text-xl font-extrabold leading-tight text-white [overflow-wrap:break-word] sm:text-3xl">
                     Reserva tu visita técnica al caserío
                 </h3>
@@ -464,7 +464,7 @@ export function EzkertzaVenueLanding({
                         href={visitHref}
                         intent="ezkertza_berria_visita_tecnica"
                         trackAttr="visit-request"
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-6 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#ecb613]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-8"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-[#f7cb45] to-[#FFEEC8] px-6 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#FFEEC8]/25 transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto sm:px-8"
                     >
                         <CalendarCheck className="w-5 h-5 shrink-0" />
                         Pedir visita técnica

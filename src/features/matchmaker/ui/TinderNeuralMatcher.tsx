@@ -124,12 +124,12 @@ export const TinderNeuralMatcher: React.FC = () => {
       
       {/* Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em]">
+        <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em]">
           <Sparkles size={14} className="animate-pulse" />
           TINDER NEURAL MATCHER // UBER DISPATCH ENGINE
         </div>
         <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight font-syne">
-          MATCH PERFECTO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-white italic">ARTISTAS S-CLASS</span>
+          MATCH PERFECTO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white italic">ARTISTAS S-CLASS</span>
         </h1>
         <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xl mx-auto">
           Cálculo exacto con IVA 21%, verificación de franja horaria con buffer de 60 min y cascada de relevo tipo Uber.
@@ -146,7 +146,7 @@ export const TinderNeuralMatcher: React.FC = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, x: -200 }}
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              className="bg-[#030305]/95 border border-white/15 rounded-3xl p-5 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] space-y-5 relative overflow-hidden"
+              className="bg-[#080807]/95 border border-white/15 rounded-3xl p-5 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] space-y-5 relative overflow-hidden"
             >
               {/* Photo & Badge */}
               <div className="relative h-64 rounded-2xl overflow-hidden group">
@@ -156,14 +156,14 @@ export const TinderNeuralMatcher: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                <div className="absolute top-3 left-3 bg-[#ecb613] text-black font-syne font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
+                <div className="absolute top-3 left-3 bg-[#FFEEC8] text-black font-syne font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-full shadow-lg">
                   {candidate.badge}
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold font-syne text-white">{candidate.name}</h2>
                     <p className="text-xs text-zinc-300 font-mono flex items-center gap-1">
-                      <MapPin size={12} className="text-[#ecb613]" /> {candidate.province} • ★ {candidate.rating} ({candidate.reviews})
+                      <MapPin size={12} className="text-[#FFEEC8]" /> {candidate.province} • ★ {candidate.rating} ({candidate.reviews})
                     </p>
                   </div>
                 </div>
@@ -181,11 +181,11 @@ export const TinderNeuralMatcher: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Logística S-Class ({financial.distanceKm} km):</span>
-                  <strong className="text-[#ecb613]">+{financial.logisticsFee} €</strong>
+                  <strong className="text-[#FFEEC8]">+{financial.logisticsFee} €</strong>
                 </div>
                 <div className="pt-2 border-t border-white/10 flex justify-between items-center text-sm font-syne font-bold">
                   <span className="text-white">PRESUPUESTO FINAL TOTAL:</span>
-                  <span className="text-2xl text-[#ecb613]">{financial.totalGrossPrice} €</span>
+                  <span className="text-2xl text-[#FFEEC8]">{financial.totalGrossPrice} €</span>
                 </div>
                 <div className="text-[10px] text-zinc-400 flex items-center gap-1 pt-1">
                   <Lock size={12} className="text-emerald-400" />
@@ -204,7 +204,7 @@ export const TinderNeuralMatcher: React.FC = () => {
 
                 <button
                   onClick={handleSwipeRight}
-                  className="w-16 h-16 rounded-full bg-[#ecb613] text-black hover:bg-amber-300 transition-all flex items-center justify-center shadow-xl shadow-[#ecb613]/30 cursor-pointer hover:scale-110"
+                  className="w-16 h-16 rounded-full bg-[#FFEEC8] text-black hover:bg-amber-300 transition-all flex items-center justify-center shadow-xl shadow-[#FFEEC8]/30 cursor-pointer hover:scale-110"
                 >
                   <Heart size={28} fill="currentColor" />
                 </button>
@@ -216,13 +216,13 @@ export const TinderNeuralMatcher: React.FC = () => {
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-[#030305] border border-[#ecb613]/50 rounded-3xl p-6 text-center space-y-6 shadow-[0_0_80px_rgba(236,182,19,0.2)]"
+              className="bg-[#080807] border border-[#FFEEC8]/50 rounded-3xl p-6 text-center space-y-6 shadow-[0_0_80px_rgba(236,182,19,0.2)]"
             >
-              <div className="w-16 h-16 rounded-full bg-[#ecb613]/20 border border-[#ecb613] text-[#ecb613] flex items-center justify-center mx-auto animate-bounce">
+              <div className="w-16 h-16 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8] text-[#FFEEC8] flex items-center justify-center mx-auto animate-bounce">
                 <Heart size={32} fill="currentColor" />
               </div>
               <div>
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block mb-1">MATCH PERFECTO S-CLASS</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block mb-1">MATCH PERFECTO S-CLASS</span>
                 <h2 className="text-2xl font-black font-syne text-white">{matchSuccess.name}</h2>
                 <p className="text-xs text-zinc-400 mt-2 font-mono">
                   Presupuesto Final Con IVA (21%): <strong className="text-white">{financial.totalGrossPrice} €</strong>
@@ -231,7 +231,7 @@ export const TinderNeuralMatcher: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono space-y-1 text-left">
                 <div className="flex justify-between"><span>Depósito Lock:</span><strong className="text-emerald-400">100,00 € Stripe</strong></div>
-                <div className="flex justify-between"><span>Exclusividad:</span><strong className="text-[#ecb613]">Garantizada SHA-256</strong></div>
+                <div className="flex justify-between"><span>Exclusividad:</span><strong className="text-[#FFEEC8]">Garantizada SHA-256</strong></div>
                 <div className="flex justify-between"><span>Garantía Acústica:</span><strong className="text-amber-400">12 W/pax Bose/Shure</strong></div>
               </div>
 
@@ -244,7 +244,7 @@ export const TinderNeuralMatcher: React.FC = () => {
                 </button>
                 <a
                   href={`/checkout/presupuesto?proveedor=${encodeURIComponent(matchSuccess.name)}&base=${matchSuccess.basePrice}`}
-                  className="flex-1 py-3 rounded-2xl bg-[#ecb613] text-black font-syne font-bold text-xs uppercase tracking-wider hover:bg-amber-300 flex items-center justify-center gap-1 shadow-lg"
+                  className="flex-1 py-3 rounded-2xl bg-[#FFEEC8] text-black font-syne font-bold text-xs uppercase tracking-wider hover:bg-amber-300 flex items-center justify-center gap-1 shadow-lg"
                 >
                   <span>1-Click Confirmar</span>
                   <ArrowRight size={14} />
@@ -259,12 +259,12 @@ export const TinderNeuralMatcher: React.FC = () => {
       <div className="bg-[#0a0a0f] border border-white/10 rounded-3xl p-6 space-y-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
-            <Clock size={18} className="text-[#ecb613]" />
+            <Clock size={18} className="text-[#FFEEC8]" />
             <h3 className="text-base font-bold font-syne text-white uppercase">
               Simulador de Despacho & Buffer de Tránsito Uber (Caso Mariachi Real)
             </h3>
           </div>
-          <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full border border-[#ecb613]/20">
+          <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-full border border-[#FFEEC8]/20">
             BUFFER MÍNIMO: 60 MINUTOS
           </span>
         </div>
@@ -273,7 +273,7 @@ export const TinderNeuralMatcher: React.FC = () => {
         <div className="space-y-2">
           <div className="flex justify-between text-xs font-mono">
             <span className="text-zinc-400">Horas Extra Solicitadas en Gig 1 (Alcorcón 09:00 AM):</span>
-            <strong className="text-[#ecb613]">+{overtimeHours} h extra (Duración Total: {gig1TotalDuration} min)</strong>
+            <strong className="text-[#FFEEC8]">+{overtimeHours} h extra (Duración Total: {gig1TotalDuration} min)</strong>
           </div>
           <input 
             type="range"
@@ -282,7 +282,7 @@ export const TinderNeuralMatcher: React.FC = () => {
             step="1"
             value={overtimeHours}
             onChange={(e) => setOvertimeHours(Number(e.target.value))}
-            className="w-full accent-[#ecb613] cursor-pointer"
+            className="w-full accent-[#FFEEC8] cursor-pointer"
           />
           <div className="flex justify-between text-[10px] font-mono text-zinc-400">
             <span>0h (Fin 10:00)</span>
@@ -336,7 +336,7 @@ export const TinderNeuralMatcher: React.FC = () => {
                 <p className="text-rose-300 text-[11px]">
                   {scheduleCheck.reason}
                 </p>
-                <div className="p-2.5 rounded-xl bg-black/60 border border-[#ecb613]/30 text-[11px] text-[#ecb613]">
+                <div className="p-2.5 rounded-xl bg-black/60 border border-[#FFEEC8]/30 text-[11px] text-[#FFEEC8]">
                   ⚡ Reasignado Automáticamente a: <strong>{failover?.assignedVendorName}</strong>
                 </div>
               </div>

@@ -101,7 +101,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
   );
 
   return (
-    <div className="rounded-2xl border border-[#1a1a24] bg-[#050508] p-5 shadow-xl hover:border-[#ecb613]/40 transition-all font-sans">
+    <div className="rounded-2xl border border-[#1a1a24] bg-[#050508] p-5 shadow-xl hover:border-[#FFEEC8]/40 transition-all font-sans">
       {/* HEADER DE CONTROL */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#1a1a24] pb-4">
         <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
                 Daemon Sub-Agent #4595
               </span>
               <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
@@ -138,7 +138,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
               aria-label="Auto-sync de telemetría"
-              className="rounded bg-zinc-900 border-zinc-700 text-[#ecb613] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
+              className="rounded bg-zinc-900 border-zinc-700 text-[#FFEEC8] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
             />
             <span>Auto-Sync (3.5s)</span>
           </label>
@@ -147,11 +147,11 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
             type="button"
             onClick={() => void fetchTelemetry()}
             disabled={isRefreshing}
-            className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#ecb613]/50 text-xs font-mono text-zinc-300 flex items-center gap-1.5 transition-all"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#FFEEC8]/50 text-xs font-mono text-zinc-300 flex items-center gap-1.5 transition-all"
             title="Sincronizar ahora"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 text-[#ecb613] ${isRefreshing ? 'animate-spin' : ''}`}
+              className={`w-3.5 h-3.5 text-[#FFEEC8] ${isRefreshing ? 'animate-spin' : ''}`}
               aria-hidden="true"
             />
             <span>Refrescar</span>
@@ -161,10 +161,10 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
 
       {/* METRICAS DEL DAEMON */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 py-4 border-b border-[#1a1a24]">
-        <div className="bg-[#030305] p-3 rounded-xl border border-zinc-800/60">
+        <div className="bg-[#080807] p-3 rounded-xl border border-zinc-800/60">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1">
             <span className="flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" /> Capturados Hoy
+              <Flame className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" /> Capturados Hoy
             </span>
           </div>
           <div className="text-xl font-mono font-bold text-white">
@@ -175,7 +175,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
           </div>
         </div>
 
-        <div className="bg-[#030305] p-3 rounded-xl border border-zinc-800/60">
+        <div className="bg-[#080807] p-3 rounded-xl border border-zinc-800/60">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1">
             <span className="flex items-center gap-1">
               <Database className="w-3.5 h-3.5 text-cyan-400" aria-hidden="true" /> Bóveda SSOT
@@ -187,7 +187,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
           </div>
         </div>
 
-        <div className="bg-[#030305] p-3 rounded-xl border border-zinc-800/60">
+        <div className="bg-[#080807] p-3 rounded-xl border border-zinc-800/60">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1">
             <span className="flex items-center gap-1">
               <Zap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" /> Peticiones WAF
@@ -201,7 +201,7 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
           </div>
         </div>
 
-        <div className="bg-[#030305] p-3 rounded-xl border border-zinc-800/60">
+        <div className="bg-[#080807] p-3 rounded-xl border border-zinc-800/60">
           <div className="flex items-center justify-between text-zinc-400 text-xs mb-1">
             <span className="flex items-center gap-1">
               <Activity className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" /> Cola Caótica
@@ -234,14 +234,14 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
         >
           {loading ? (
             <div className="text-zinc-500 flex items-center gap-2 py-4">
-              <RefreshCw className="w-4 h-4 animate-spin text-[#ecb613]" aria-hidden="true" />
+              <RefreshCw className="w-4 h-4 animate-spin text-[#FFEEC8]" aria-hidden="true" />
               <span>Sincronizando flujo del scraper en segundo plano...</span>
             </div>
           ) : data?.log_tail && data.log_tail.length > 0 ? (
             data.log_tail.map((line, idx) => {
               let colorClass = 'text-zinc-400';
               if (line.includes('[CRAWL OK]')) colorClass = 'text-emerald-400 font-semibold';
-              else if (line.includes('[FLUSH]')) colorClass = 'text-[#ecb613] font-bold';
+              else if (line.includes('[FLUSH]')) colorClass = 'text-[#FFEEC8] font-bold';
               else if (line.includes('[PAUSA')) colorClass = 'text-cyan-300 font-medium';
               else if (line.includes('[WARN')) colorClass = 'text-amber-400/80';
               else if (line.includes('[WAF-BLOCK') || line.includes('[FATAL'))
@@ -284,13 +284,13 @@ export default function ScraperLiveMonitorWidget(): React.JSX.Element {
             href="/admin/proveedores"
             className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 text-xs font-mono flex items-center gap-1.5 transition-all"
           >
-            <Eye className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+            <Eye className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>Ver Fichas en Directorio</span>
           </Link>
 
           <Link
             href="/admin/call-center"
-            className="px-3 py-1.5 rounded-lg bg-[#ecb613] hover:bg-amber-400 text-black font-extrabold text-xs font-mono flex items-center gap-1.5 transition-all shadow-md shadow-[#ecb613]/20"
+            className="px-3 py-1.5 rounded-lg bg-[#FFEEC8] hover:bg-amber-400 text-black font-extrabold text-xs font-mono flex items-center gap-1.5 transition-all shadow-md shadow-[#FFEEC8]/20"
           >
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Abrir Call Center</span>

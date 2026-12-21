@@ -101,13 +101,13 @@ export const DemandEngine = () => {
       className="glass-pane p-8 relative overflow-hidden border-white/5"
     >
       {/* DECORACIÓN DE FONDO */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/5 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/5 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2" />
       
       <div className="flex flex-col lg:flex-row gap-8">
         {/* SIDEBAR: CONTROL DE MISIÓN */}
         <div className="w-full lg:w-1/3 space-y-6">
           <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-[#ecb613] rounded-lg shadow-lg shadow-[#ecb613]/20">
+            <div className="p-2 bg-[#FFEEC8] rounded-lg shadow-lg shadow-[#FFEEC8]/20">
               <Globe className="w-5 h-5 text-black" />
             </div>
             <div>
@@ -131,7 +131,7 @@ export const DemandEngine = () => {
             className={`w-full py-5 rounded-xl font-black text-[10px] tracking-[0.3em] uppercase transition-all flex items-center justify-center gap-3 ${
               isGenerating 
               ? 'bg-white/5 text-white/40 border border-white/10 cursor-not-allowed' 
-              : 'bg-[#ecb613] text-black hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_30px_rgba(236,182,19,0.3)] border-none'
+              : 'bg-[#FFEEC8] text-black hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_30px_rgba(236,182,19,0.3)] border-none'
             }`}
           >
             {isGenerating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
@@ -143,7 +143,7 @@ export const DemandEngine = () => {
         <div className="flex-1 space-y-6">
           <div className="flex justify-between items-center">
             <h3 className="text-xs font-black text-white/80 uppercase tracking-widest flex items-center gap-2">
-              <Layout className="w-4 h-4 text-[#ecb613]" />
+              <Layout className="w-4 h-4 text-[#FFEEC8]" />
               Nodos de Impacto Activos
             </h3>
             <div className="flex gap-2">
@@ -166,14 +166,14 @@ export const DemandEngine = () => {
                   onClick={() => router.push(lp.url)}
                 >
                   <div className="flex items-center gap-5">
-                    <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-[#ecb613]/30 group-hover:bg-[#ecb613]/5 transition-all">
-                      <Target className="w-6 h-6 text-white/30 group-hover:text-[#ecb613]" />
+                    <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-[#FFEEC8]/30 group-hover:bg-[#FFEEC8]/5 transition-all">
+                      <Target className="w-6 h-6 text-white/30 group-hover:text-[#FFEEC8]" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-black uppercase text-white tracking-wider group-hover:text-[#ecb613] transition-colors">{lp.title}</h4>
+                      <h4 className="text-xs font-black uppercase text-white tracking-wider group-hover:text-[#FFEEC8] transition-colors">{lp.title}</h4>
                       <div className="flex items-center gap-3 mt-1">
                         <span className="text-[10px] text-white/20 font-mono tracking-tighter">{lp.url}</span>
-                        <span className="text-[8px] px-2 py-0.5 bg-white/5 text-white/40 rounded border border-white/10 font-black uppercase group-hover:border-[#ecb613]/30 group-hover:text-[#ecb613]">
+                        <span className="text-[8px] px-2 py-0.5 bg-white/5 text-white/40 rounded border border-white/10 font-black uppercase group-hover:border-[#FFEEC8]/30 group-hover:text-[#FFEEC8]">
                           {lp.persona}
                         </span>
                       </div>
@@ -185,8 +185,8 @@ export const DemandEngine = () => {
                       <span className="text-[9px] text-white/20 uppercase block font-black">Rendimiento</span>
                       <span className="text-base font-black text-white">{lp.performance}%</span>
                     </div>
-                    <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#ecb613]/50 transition-all bg-white/[0.02] group-hover:bg-[#ecb613]/10">
-                      <ExternalLink className="w-4 h-4 text-white/20 group-hover:text-[#ecb613]" />
+                    <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#FFEEC8]/50 transition-all bg-white/[0.02] group-hover:bg-[#FFEEC8]/10">
+                      <ExternalLink className="w-4 h-4 text-white/20 group-hover:text-[#FFEEC8]" />
                     </div>
                   </div>
                 </motion.div>
@@ -217,13 +217,13 @@ export const DemandEngine = () => {
               <div className="space-y-3">
                 <div className="flex justify-between text-[10px] uppercase text-white/30 font-black">
                   <span>Semantic Authority</span>
-                  <span className="text-[#ecb613]">Élite</span>
+                  <span className="text-[#FFEEC8]">Élite</span>
                 </div>
                 <div className="h-1 bg-white/5 rounded-full overflow-hidden">
                   <motion.div 
                     initial={{ width: 0 }}
                     animate={{ width: '85%' }}
-                    className="h-full bg-[#ecb613]"
+                    className="h-full bg-[#FFEEC8]"
                   />
                 </div>
               </div>

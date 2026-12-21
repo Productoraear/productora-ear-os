@@ -87,7 +87,7 @@ export default function CancionesPersonalizadasPage() {
     : subtotalEur;
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black pt-24 pb-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         {/* CABECERA CON VÍDEO OFICIAL DE MUESTRA (aZ_AqeKO_QY) */}
         <div className="text-center mb-12">
@@ -523,7 +523,7 @@ export default function CancionesPersonalizadasPage() {
         </div>
 
         {/* TARJETA DESTACADA: ¿QUIERES QUE EDWIN CANTE EN TU BODA O EVENTO? */}
-        <div className="mt-16 p-8 rounded-3xl bg-gradient-to-br from-zinc-900 to-black border border-[#ecb613]/40 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-16 p-8 rounded-3xl bg-gradient-to-br from-zinc-900 to-black border border-[#FFEEC8]/40 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center sm:text-left">
             <span className="text-xs font-mono font-bold text-amber-500 uppercase tracking-wider">
               Contratación en Directo

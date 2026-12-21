@@ -92,7 +92,7 @@ export default function ArtistProfileManagementPage() {
         <button
           onClick={handleSave}
           disabled={isSaving}
-          className="flex items-center gap-2 px-6 py-3 bg-[#ecb613] hover:bg-[#d4a00f] text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#ecb613]/10 disabled:opacity-50"
+          className="flex items-center gap-2 px-6 py-3 bg-[#FFEEC8] hover:bg-[#d4a00f] text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#FFEEC8]/10 disabled:opacity-50"
         >
           {saveStatus === 'saved' ? <CheckCircle2 size={16} /> : saveStatus === 'error' ? <AlertCircle size={16} /> : <Save size={16} />}
           {isSaving ? 'Guardando...' : saveStatus === 'saved' ? 'Guardado' : saveStatus === 'error' ? 'Error' : 'Guardar Cambios'}
@@ -114,7 +114,7 @@ export default function ArtistProfileManagementPage() {
         {/* LEFT: AVATAR & SOCIAL */}
         <div className="space-y-6">
           <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 text-center">
-            <div className="w-32 h-32 mx-auto bg-white/5 rounded-full flex items-center justify-center border-2 border-[#ecb613]/30 mb-4">
+            <div className="w-32 h-32 mx-auto bg-white/5 rounded-full flex items-center justify-center border-2 border-[#FFEEC8]/30 mb-4">
               <Camera size={32} className="text-white/20" />
             </div>
             <h3 className="text-lg font-black uppercase tracking-tight">{profile.stageName}</h3>
@@ -138,7 +138,7 @@ export default function ArtistProfileManagementPage() {
         <div className="lg:col-span-2 space-y-6">
           {/* DATOS PERSONALES */}
           <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-6">
-            <h3 className="text-xs font-black uppercase tracking-widest text-[#ecb613]">Datos Profesionales</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#FFEEC8]">Datos Profesionales</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <InputField icon={<User size={14} />} label="Nombre Completo" value={profile.name} onChange={v => updateField('name', v)} />
               <InputField icon={<Music size={14} />} label="Nombre Artístico" value={profile.stageName} onChange={v => updateField('stageName', v)} />
@@ -151,7 +151,7 @@ export default function ArtistProfileManagementPage() {
                   type="number"
                   value={profile.radiusKm}
                   onChange={e => updateField('radiusKm', parseInt(e.target.value) || 0)}
-                  className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition"
+                  className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition"
                 />
               </div>
             </div>
@@ -159,19 +159,19 @@ export default function ArtistProfileManagementPage() {
 
           {/* BIO */}
           <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-4">
-            <h3 className="text-xs font-black uppercase tracking-widest text-[#ecb613]">Biografía Profesional</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#FFEEC8]">Biografía Profesional</h3>
             <textarea
               value={profile.bio}
               onChange={e => updateField('bio', e.target.value)}
               rows={4}
-              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition resize-none"
+              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition resize-none"
             />
             <p className="text-[9px] text-white/20">{profile.bio.length}/500 caracteres</p>
           </div>
 
           {/* TARIFA */}
           <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8">
-            <h3 className="text-xs font-black uppercase tracking-widest text-[#ecb613] mb-6">Tarifa Base</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-[#FFEEC8] mb-6">Tarifa Base</h3>
             <div className="flex items-center gap-6">
               <div className="flex-1">
                 <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">Tarifa Solista Base (€)</label>
@@ -179,7 +179,7 @@ export default function ArtistProfileManagementPage() {
                   type="number"
                   value={profile.baseFee}
                   onChange={e => updateField('baseFee', parseInt(e.target.value) || 0)}
-                  className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-lg font-bold text-[#ecb613] focus:outline-none focus:border-[#ecb613] transition"
+                  className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-lg font-bold text-[#FFEEC8] focus:outline-none focus:border-[#FFEEC8] transition"
                 />
               </div>
               <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 text-center min-w-[140px]">
@@ -213,7 +213,7 @@ function InputField({ icon, label, value, onChange, type = 'text' }: {
           type={type}
           value={value}
           onChange={e => onChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition"
+          className="w-full pl-10 pr-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition"
         />
       </div>
     </div>

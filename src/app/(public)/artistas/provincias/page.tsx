@@ -71,7 +71,7 @@ function ProvinciasLoadingFallback(): React.JSX.Element {
       aria-live="polite"
       aria-busy="true"
       aria-label="Cargando cobertura territorial de artistas por provincias"
-      className="min-h-screen w-full overflow-x-hidden bg-[#030305] pt-40"
+      className="min-h-screen w-full overflow-x-hidden bg-[#080807] pt-40"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 text-center">
         <div

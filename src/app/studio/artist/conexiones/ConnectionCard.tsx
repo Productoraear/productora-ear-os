@@ -217,7 +217,7 @@ export default function ConnectionCard({
         {def.syncMode === 'oauth_api' && !isLive && (
           <a
             href={connectHref}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#ecb613] transition-colors hover:bg-[#ecb613]/20"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20"
           >
             <Link2 size={13} aria-hidden="true" />
             <span>{status === 'error' ? 'Reconectar (OAuth)' : 'Conectar (OAuth)'}</span>
@@ -293,7 +293,7 @@ export default function ConnectionCard({
             <select
               name="metric"
               defaultValue={def.metrics[0] ?? 'plays'}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             >
               {def.metrics.map((metric) => (
                 <option key={metric} value={metric}>
@@ -312,7 +312,7 @@ export default function ConnectionCard({
               min={0}
               step={1}
               required
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block">
@@ -323,13 +323,13 @@ export default function ConnectionCard({
               name="capturedAt"
               type="datetime-local"
               required
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-white outline-none focus:border-[#ecb613]"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-xl bg-[#ecb613] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#FFEEC8] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             Guardar punto de dato
           </button>

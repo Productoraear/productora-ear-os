@@ -92,15 +92,15 @@ const CategoryRouter: React.FC<CategoryRouterProps> = ({ type }) => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Sparkles size={14} className="text-[#ecb613] animate-pulse" />
-            <span className="text-[#ecb613] text-[10px] font-black tracking-[0.4em] uppercase">Ecosistema Soberano</span>
+            <Sparkles size={14} className="text-[#FFEEC8] animate-pulse" />
+            <span className="text-[#FFEEC8] text-[10px] font-black tracking-[0.4em] uppercase">Ecosistema Soberano</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
             {title} <span className="text-white/10 block md:inline">S-Class</span>
           </h2>
         </div>
         <div className="max-w-xs">
-          <p className="text-white/40 text-xs md:text-sm font-medium leading-relaxed italic border-l border-[#ecb613]/20 pl-4">
+          <p className="text-white/40 text-xs md:text-sm font-medium leading-relaxed italic border-l border-[#FFEEC8]/20 pl-4">
             "La inteligencia del Nexo EAR OS deriva el tráfico hacia la categoría de mayor impacto operativo."
           </p>
         </div>
@@ -110,35 +110,35 @@ const CategoryRouter: React.FC<CategoryRouterProps> = ({ type }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {categories.map((cat) => (
           <Link key={cat.id} href={cat.path} className="group perspective-1000">
-            <div className="h-full bg-gradient-to-br from-[#0d0d0d] to-[#050505] border border-white/5 p-8 rounded-[2rem] group-hover:border-[#ecb613]/30 transition-all duration-500 relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+            <div className="h-full bg-gradient-to-br from-[#0d0d0d] to-[#050505] border border-white/5 p-8 rounded-[2rem] group-hover:border-[#FFEEC8]/30 transition-all duration-500 relative overflow-hidden flex flex-col justify-between min-h-[320px]">
               
               {/* Efecto de Profundidad */}
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#ecb613]/5 blur-[60px] rounded-full group-hover:bg-[#ecb613]/10 transition-all duration-700" />
+              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#FFEEC8]/5 blur-[60px] rounded-full group-hover:bg-[#FFEEC8]/10 transition-all duration-700" />
               
               <div>
                 <div className="flex justify-between items-start mb-8">
-                  <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-white/40 group-hover:bg-[#ecb613] group-hover:text-black group-hover:scale-110 transition-all duration-500 border border-white/5 group-hover:border-transparent group-hover:shadow-[0_0_30px_rgba(236,182,19,0.3)]">
+                  <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-white/40 group-hover:bg-[#FFEEC8] group-hover:text-black group-hover:scale-110 transition-all duration-500 border border-white/5 group-hover:border-transparent group-hover:shadow-[0_0_30px_rgba(236,182,19,0.3)]">
                     {cat.icon}
                   </div>
                   <button 
                     onClick={(e) => handlePricerAction(e, cat)}
-                    className="p-2 rounded-lg bg-white/5 text-white/20 hover:bg-[#ecb613]/20 hover:text-[#ecb613] transition-all text-[8px] font-black uppercase tracking-widest border border-white/5"
+                    className="p-2 rounded-lg bg-white/5 text-white/20 hover:bg-[#FFEEC8]/20 hover:text-[#FFEEC8] transition-all text-[8px] font-black uppercase tracking-widest border border-white/5"
                   >
                     Cotizar
                   </button>
                 </div>
                 
-                <h3 className="text-2xl font-bold text-white mb-3 uppercase tracking-tight group-hover:text-[#ecb613] transition-colors">{cat.name}</h3>
+                <h3 className="text-2xl font-bold text-white mb-3 uppercase tracking-tight group-hover:text-[#FFEEC8] transition-colors">{cat.name}</h3>
                 <p className="text-white/30 text-xs md:text-sm leading-relaxed group-hover:text-white/70 transition-colors font-medium">
                   {cat.description}
                 </p>
               </div>
               
               <div className="mt-8 flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#ecb613] opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0 duration-500">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0 duration-500">
                   Explorar Sector
                 </span>
-                <div className="p-2 rounded-full bg-white/5 group-hover:bg-[#ecb613]/20 group-hover:text-[#ecb613] transition-all">
+                <div className="p-2 rounded-full bg-white/5 group-hover:bg-[#FFEEC8]/20 group-hover:text-[#FFEEC8] transition-all">
                   <ChevronRight size={16} />
                 </div>
               </div>
@@ -155,7 +155,7 @@ const CategoryRouter: React.FC<CategoryRouterProps> = ({ type }) => {
             <button 
               key={t}
               onClick={() => window.location.href = `/${t === 'V1' ? 'eventos' : t === 'V2' ? 'artistas' : 'vimume'}`}
-              className="px-6 py-3 bg-white/5 border border-white/5 rounded-full text-[10px] font-black uppercase tracking-widest text-white/60 hover:bg-[#ecb613] hover:text-black hover:border-transparent transition-all active:scale-95"
+              className="px-6 py-3 bg-white/5 border border-white/5 rounded-full text-[10px] font-black uppercase tracking-widest text-white/60 hover:bg-[#FFEEC8] hover:text-black hover:border-transparent transition-all active:scale-95"
             >
               {t === 'V1' ? 'Eventos' : t === 'V2' ? 'Artistas' : 'Vimume'}
             </button>

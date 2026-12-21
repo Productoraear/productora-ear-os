@@ -161,7 +161,7 @@ export default function AlquilerPantallasLedMadridPage() {
   const whatsappHref = `https://wa.me/${CENTRALITA_EAR_OS}?text=Hola%20Edwin,%20deseo%20informaci%C3%B3n%20sobre%20el%20alquiler%20de%20pantallas%20LED%20en%20Madrid`;
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 font-sans selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 font-sans selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -169,11 +169,11 @@ export default function AlquilerPantallasLedMadridPage() {
 
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Hero Section S-Class */}
-        <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 md:p-12 relative overflow-hidden shadow-2xl hover:border-[#ecb613]/40 transition-colors duration-500">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#258DCD]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 md:p-12 relative overflow-hidden shadow-2xl hover:border-[#FFEEC8]/40 transition-colors duration-500">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#BDBAB3]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="max-w-3xl space-y-4 relative z-10">
-            <span className="px-3.5 py-1 bg-[#258DCD]/15 text-[#258DCD] border border-[#258DCD]/40 rounded-full text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+            <span className="px-3.5 py-1 bg-[#BDBAB3]/15 text-[#BDBAB3] border border-[#BDBAB3]/40 rounded-full text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5" /> Cobertura Integral Madrid & Toledo
             </span>
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white font-serif leading-tight">
@@ -184,7 +184,7 @@ export default function AlquilerPantallasLedMadridPage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span className="px-3 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-wider">
+              <span className="px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-wider">
                 Tarifa Solista desde {TARIFA_BASE_SOLISTA_EUR} €
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-wider">
@@ -195,7 +195,7 @@ export default function AlquilerPantallasLedMadridPage() {
             <div className="flex flex-wrap gap-4 pt-4">
               <Link
                 href="/reservar/solista"
-                className="group relative py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_10px_30px_rgba(236,182,19,0.3)] hover:shadow-[0_14px_40px_rgba(236,182,19,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                className="group relative py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-bold text-sm tracking-wide transition-all duration-300 shadow-[0_10px_30px_rgba(236,182,19,0.3)] hover:shadow-[0_14px_40px_rgba(236,182,19,0.45)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
               >
                 <CreditCard className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                 <span>Reservar Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} €</span>
@@ -203,16 +203,16 @@ export default function AlquilerPantallasLedMadridPage() {
               </Link>
               <Link
                 href="/alquiler"
-                className="group py-3.5 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-[#ecb613]/40 text-white font-medium text-sm flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                className="group py-3.5 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-[#FFEEC8]/40 text-white font-medium text-sm flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
               >
-                <Layers className="w-4 h-4 text-[#ecb613] transition-transform duration-300 group-hover:rotate-6" />
+                <Layers className="w-4 h-4 text-[#FFEEC8] transition-transform duration-300 group-hover:rotate-6" />
                 <span>Ver Packs de Inventario</span>
               </Link>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group py-3.5 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-emerald-500/40 text-white font-medium text-sm flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                className="group py-3.5 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-emerald-500/40 text-white font-medium text-sm flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
               >
                 <Phone className="w-4 h-4 text-emerald-400 transition-transform duration-300 group-hover:scale-110" />
                 <span>WhatsApp Directo (+34 {CENTRALITA_EAR_OS})</span>
@@ -228,9 +228,9 @@ export default function AlquilerPantallasLedMadridPage() {
             return (
               <div
                 key={badge.label}
-                className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 flex items-center gap-3 hover:border-[#ecb613]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(236,182,19,0.08)] transition-all duration-300"
+                className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 flex items-center gap-3 hover:border-[#FFEEC8]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(236,182,19,0.08)] transition-all duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#ecb613]/20 group-hover:scale-105">
+                <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[#FFEEC8]/20 group-hover:scale-105">
                   <Icon className="w-5 h-5" />
                 </div>
                 <span className="text-sm font-semibold text-white">{badge.label}</span>
@@ -242,7 +242,7 @@ export default function AlquilerPantallasLedMadridPage() {
         {/* Especificaciones Técnicas */}
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">
               Rider Audiovisual Homologado
             </span>
             <h2 className="text-2xl md:text-3xl font-bold text-white font-serif">
@@ -254,9 +254,9 @@ export default function AlquilerPantallasLedMadridPage() {
             {specs.map((spec) => (
               <div
                 key={spec.title}
-                className="group p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-2 hover:border-[#ecb613]/40 hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(236,182,19,0.1)] transition-all duration-300"
+                className="group p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-2 hover:border-[#FFEEC8]/40 hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(236,182,19,0.1)] transition-all duration-300"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] flex items-center justify-center mb-3 transition-all duration-300 group-hover:bg-[#ecb613]/20 group-hover:scale-105 group-hover:rotate-3">
+                <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] flex items-center justify-center mb-3 transition-all duration-300 group-hover:bg-[#FFEEC8]/20 group-hover:scale-105 group-hover:rotate-3">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <h3 className="text-sm font-bold text-white">{spec.title}</h3>
@@ -267,7 +267,7 @@ export default function AlquilerPantallasLedMadridPage() {
         </section>
 
         {/* Banner de Integración con el Repertorio de Edwin Agudelo */}
-        <section className="p-8 rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/30 flex flex-col md:flex-row justify-between items-center gap-6 hover:border-[#ecb613]/60 hover:shadow-[0_14px_40px_rgba(236,182,19,0.12)] transition-all duration-500">
+        <section className="p-8 rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/30 flex flex-col md:flex-row justify-between items-center gap-6 hover:border-[#FFEEC8]/60 hover:shadow-[0_14px_40px_rgba(236,182,19,0.12)] transition-all duration-500">
           <div className="space-y-1 text-center md:text-left">
             <h3 className="text-xl font-bold text-white font-serif">
               ¿Deseas combinar Pantallas LED con Música en Vivo?
@@ -279,14 +279,14 @@ export default function AlquilerPantallasLedMadridPage() {
           <div className="flex flex-wrap gap-3 justify-center shrink-0">
             <Link
               href="/reservar/solista"
-              className="group py-3 px-6 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_30px_rgba(236,182,19,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group py-3 px-6 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_30px_rgba(236,182,19,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span>Reservar Solista</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/checkout"
-              className="group py-3 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-[#ecb613]/40 text-white font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group py-3 px-6 rounded-xl bg-[#121218] hover:bg-[#1a1a24] border border-white/15 hover:border-[#FFEEC8]/40 text-white font-bold text-xs tracking-wider uppercase transition-all duration-300 flex items-center gap-2 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span>Ir al Checkout</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />

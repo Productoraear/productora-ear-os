@@ -56,11 +56,11 @@ export default function MunicipalFastTrackDrawer() {
   }, [mariachiCascade, elapsedMinutes]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto rounded-3xl bg-[#030305] border border-white/10 p-6 sm:p-8 space-y-6 text-white font-sans min-h-[380px]">
+    <div className="w-full max-w-5xl mx-auto rounded-3xl bg-[#080807] border border-white/10 p-6 sm:p-8 space-y-6 text-white font-sans min-h-[380px]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <Landmark className="w-3.5 h-3.5" />
             Adjudicación Rápida B2G · Art. 118 LCSP (&lt; 14.250 €)
           </div>
@@ -78,7 +78,7 @@ export default function MunicipalFastTrackDrawer() {
             onClick={() => setActiveTab('EXPEDIENTE')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'EXPEDIENTE'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -90,7 +90,7 @@ export default function MunicipalFastTrackDrawer() {
             onClick={() => setActiveTab('MARIACHI_SLA')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'MARIACHI_SLA'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -105,7 +105,7 @@ export default function MunicipalFastTrackDrawer() {
           {/* Configuración */}
           <div className="space-y-4 rounded-2xl bg-[#09090d]/80 border border-white/10 p-5">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#ecb613]" /> Parámetros de la Entidad Local
+              <Building2 className="w-4 h-4 text-[#FFEEC8]" /> Parámetros de la Entidad Local
             </h3>
 
             <div>
@@ -114,7 +114,7 @@ export default function MunicipalFastTrackDrawer() {
                 type="text"
                 value={municipality}
                 onChange={(e) => setMunicipality(e.target.value)}
-                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
@@ -124,7 +124,7 @@ export default function MunicipalFastTrackDrawer() {
                 type="text"
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
@@ -138,7 +138,7 @@ export default function MunicipalFastTrackDrawer() {
                     onClick={() => setProgramType(p)}
                     className={`py-2 px-2 rounded-xl text-[10px] font-mono font-bold uppercase transition-all ${
                       programType === p
-                        ? 'bg-[#ecb613] text-black'
+                        ? 'bg-[#FFEEC8] text-black'
                         : 'bg-zinc-900 border border-white/5 text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -159,11 +159,11 @@ export default function MunicipalFastTrackDrawer() {
                 step={250}
                 value={amountEur}
                 onChange={(e) => setAmountEur(Number(e.target.value))}
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
               <div className="text-[10px] font-mono text-zinc-500 mt-1 flex justify-between">
                 <span>Mínimo: 1.000 €</span>
-                <span className={amountEur > AJUSTE_PREVENTIVO_B2G_EUR ? 'text-[#D94F4F] font-bold' : 'text-zinc-400'}>
+                <span className={amountEur > AJUSTE_PREVENTIVO_B2G_EUR ? 'text-[#E5412D] font-bold' : 'text-zinc-400'}>
                   Techo Preventivo: {AJUSTE_PREVENTIVO_B2G_EUR.toFixed(2)} €
                 </span>
               </div>
@@ -216,7 +216,7 @@ export default function MunicipalFastTrackDrawer() {
                 onClick={() => alert(`Expediente ${expediente.expedienteId} listo para firma digital eIDAS.`)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-all ${
                   expediente.valid
-                    ? 'bg-[#ecb613] text-black hover:bg-amber-400'
+                    ? 'bg-[#FFEEC8] text-black hover:bg-amber-400'
                     : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                 }`}
               >
@@ -233,7 +233,7 @@ export default function MunicipalFastTrackDrawer() {
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#ecb613]" /> Cascada de Relevo Automático 15-Minutos
+                <Clock className="w-4 h-4 text-[#FFEEC8]" /> Cascada de Relevo Automático 15-Minutos
               </h3>
               <p className="text-xs text-zinc-400 font-mono mt-1">
                 Fianza de 100 € bloqueada · Si la agrupación #1 no acepta en 15 min, salta a la #2 sin perder el evento.
@@ -241,7 +241,7 @@ export default function MunicipalFastTrackDrawer() {
             </div>
             <div className="text-right font-mono">
               <span className="text-[10px] text-zinc-500 block">Tiempo Transcurrido</span>
-              <span className="text-lg font-bold text-[#ecb613]">{elapsedMinutes} min</span>
+              <span className="text-lg font-bold text-[#FFEEC8]">{elapsedMinutes} min</span>
             </div>
           </div>
 
@@ -253,7 +253,7 @@ export default function MunicipalFastTrackDrawer() {
               max={45}
               value={elapsedMinutes}
               onChange={(e) => setElapsedMinutes(Number(e.target.value))}
-              className="w-full accent-[#ecb613]"
+              className="w-full accent-[#FFEEC8]"
             />
           </div>
 
@@ -266,7 +266,7 @@ export default function MunicipalFastTrackDrawer() {
                   key={group.id}
                   className={`p-4 rounded-2xl border transition-all ${
                     isActive
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-lg shadow-[#ecb613]/15'
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/15'
                       : isPassed
                       ? 'bg-zinc-950/40 border-zinc-800/40 opacity-50'
                       : 'bg-zinc-900/60 border-white/5'
@@ -274,7 +274,7 @@ export default function MunicipalFastTrackDrawer() {
                 >
                   <div className="flex justify-between items-center text-[10px] font-mono mb-2">
                     <span className="font-bold uppercase text-zinc-400">Prioridad #{group.priorityOrder}</span>
-                    <span className={isActive ? 'text-[#ecb613] font-bold animate-pulse' : 'text-zinc-600'}>
+                    <span className={isActive ? 'text-[#FFEEC8] font-bold animate-pulse' : 'text-zinc-600'}>
                       {isActive ? 'EN ALERTA (15M)' : isPassed ? 'RELEVO EXPIRADO' : 'EN COLA'}
                     </span>
                   </div>

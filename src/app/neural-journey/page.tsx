@@ -120,9 +120,9 @@ const setSliderValue = (field: string, value: number) => {
                 className="relative flex items-center select-none touch-none w-full h-5"
               >
                 <Slider.Track className="bg-white/10 relative grow rounded-full h-[3px]">
-                  <Slider.Range className="absolute bg-[#258DCD] rounded-full h-full" />
+                  <Slider.Range className="absolute bg-[#BDBAB3] rounded-full h-full" />
                 </Slider.Track>
-                <Slider.Thumb className="block w-5 h-5 bg-white border-2 border-white/10 hover:border-[#258DCD] rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10" />
+                <Slider.Thumb className="block w-5 h-5 bg-white border-2 border-white/10 hover:border-[#BDBAB3] rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10" />
               </Slider.Root>
             )}
           </div>
@@ -145,9 +145,9 @@ const setSliderValue = (field: string, value: number) => {
                 className="relative flex items-center select-none touch-none w-full h-5"
               >
                 <Slider.Track className="bg-white/10 relative grow rounded-full h-[3px]">
-                  <Slider.Range className="absolute bg-[#258DCD] rounded-full h-full" />
+                  <Slider.Range className="absolute bg-[#BDBAB3] rounded-full h-full" />
                 </Slider.Track>
-                <Slider.Thumb className="block w-5 h-5 bg-white border-2 border-white/10 hover:border-[#258DCD] rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10" />
+                <Slider.Thumb className="block w-5 h-5 bg-white border-2 border-white/10 hover:border-[#BDBAB3] rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10" />
               </Slider.Root>
             )}
           </div>
@@ -157,7 +157,7 @@ const setSliderValue = (field: string, value: number) => {
               type="number"
               value={presupuestoTotal}
               onChange={(e) => setPresupuestoTotal(Number(e.target.value))}
-              className="w-full p-2 bg-white/10 border border-white/10 hover:border-[#258DCD] rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10"
+              className="w-full p-2 bg-white/10 border border-white/10 hover:border-[#BDBAB3] rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/10"
             />
           </div>
         </div>
@@ -173,7 +173,7 @@ const setSliderValue = (field: string, value: number) => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
-              className="bg-white/5 border border-white/10 hover:border-[#258DCD] rounded-lg p-4"
+              className="bg-white/5 border border-white/10 hover:border-[#BDBAB3] rounded-lg p-4"
             >
               <img src={provider.image} alt={provider.name} className="w-full h-40 object-cover rounded-t-lg" />
               <div className="mt-2">

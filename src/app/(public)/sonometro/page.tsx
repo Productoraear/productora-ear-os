@@ -65,7 +65,7 @@ const jsonLd = {
 
 export default function SonometroPage() {
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-[#f5f5f7] px-6 py-12">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-[#f5f5f7] px-6 py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -108,7 +108,7 @@ export default function SonometroPage() {
                 {DECIBEL_REFERENCE.map((row) => (
                   <tr key={row.context} className="border-b border-white/5">
                     <td className="py-3 pr-4 font-semibold text-white">{row.context}</td>
-                    <td className="py-3 pr-4 font-mono text-[#ecb613]">{row.range}</td>
+                    <td className="py-3 pr-4 font-mono text-[#FFEEC8]">{row.range}</td>
                     <td className="py-3 text-[#a1a1aa]">{row.note}</td>
                   </tr>
                 ))}
@@ -116,7 +116,7 @@ export default function SonometroPage() {
                   <td className="py-3 pr-4 font-semibold text-white">
                     Límite de salud pública general
                   </td>
-                  <td className="py-3 pr-4 font-mono text-[#D94F4F]">
+                  <td className="py-3 pr-4 font-mono text-[#E5412D]">
                     &lt; {LIMITE_SPL_DB} dB SPL
                   </td>
                   <td className="py-3 text-[#a1a1aa]">sonido profesional calibrado</td>

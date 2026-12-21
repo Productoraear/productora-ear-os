@@ -73,15 +73,15 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
   ];
 
   return (
-    <div className="rounded-3xl bg-gradient-to-br from-[#0e0e18] via-[#09090f] to-black border-2 border-[#ecb613]/60 p-6 sm:p-10 space-y-8 shadow-[0_20px_90px_rgba(236,182,19,0.2)] relative overflow-hidden">
+    <div className="rounded-3xl bg-gradient-to-br from-[#0e0e18] via-[#09090f] to-black border-2 border-[#FFEEC8]/60 p-6 sm:p-10 space-y-8 shadow-[0_20px_90px_rgba(236,182,19,0.2)] relative overflow-hidden">
       {/* Background Glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Tag */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5 relative z-10">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3.5 py-1.5 bg-[#ecb613]/20 border border-[#ecb613]/50 text-[#ecb613] text-xs font-mono font-bold uppercase rounded-full flex items-center gap-1.5 shadow-md">
+          <span className="px-3.5 py-1.5 bg-[#FFEEC8]/20 border border-[#FFEEC8]/50 text-[#FFEEC8] text-xs font-mono font-bold uppercase rounded-full flex items-center gap-1.5 shadow-md">
             <Sparkles size={14} /> DOSSIER DE GARANTÍA EJECUTIVA S-CLASS 2026
           </span>
           <span className="px-3 py-1 bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold rounded-full">
@@ -94,17 +94,17 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
       {/* Main Pitch */}
       <div className="space-y-3 relative z-10">
         <h3 className="text-2xl sm:text-4xl font-black font-syne text-white tracking-tight leading-tight">
-          Propuesta de Aceleración y Garantía ROI para <span className="text-[#ecb613]">{cleanName}</span>
+          Propuesta de Aceleración y Garantía ROI para <span className="text-[#FFEEC8]">{cleanName}</span>
         </h3>
         <p className="text-xs sm:text-base text-zinc-300 leading-relaxed max-w-4xl font-light">
-          A diferencia de los portales tradicionales que cobran cuotas anuales pasivas sin compromiso de contrataciones, <strong className="text-white">Productora EAR OS</strong> transforma esa misma inversión en un <strong className="text-[#ecb613]">Cluster de Landings Dedicadas y Reservas Directas Garantizadas con Fianza</strong>.
+          A diferencia de los portales tradicionales que cobran cuotas anuales pasivas sin compromiso de contrataciones, <strong className="text-white">Productora EAR OS</strong> transforma esa misma inversión en un <strong className="text-[#FFEEC8]">Cluster de Landings Dedicadas y Reservas Directas Garantizadas con Fianza</strong>.
         </p>
       </div>
 
       {/* Grid de las 6 Promesas Garantizadas */}
       <div className="space-y-5 relative z-10 pt-2">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-[#ecb613] font-bold flex items-center gap-2">
+          <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-[#FFEEC8] font-bold flex items-center gap-2">
             <Target size={16} /> Las 6 Promesas Garantizadas para {cleanName}
           </h4>
           <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-500/30 px-3 py-1 rounded-full">
@@ -116,11 +116,11 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
           {PROMISES.map((p) => (
             <div
               key={p.num}
-              className="p-6 rounded-2xl bg-black/60 border border-white/10 space-y-3 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between group hover:bg-[#0d0d14]"
+              className="p-6 rounded-2xl bg-black/60 border border-white/10 space-y-3 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between group hover:bg-[#0d0d14]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-sm font-mono font-bold flex items-center justify-center shadow-md">
+                  <span className="w-8 h-8 rounded-xl bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-sm font-mono font-bold flex items-center justify-center shadow-md">
                     0{p.num}
                   </span>
                   <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-white/5 text-zinc-400 border border-white/10">
@@ -128,7 +128,7 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
                   </span>
                 </div>
 
-                <h5 className="text-sm font-bold text-white font-syne group-hover:text-[#ecb613] transition-colors leading-snug">
+                <h5 className="text-sm font-bold text-white font-syne group-hover:text-[#FFEEC8] transition-colors leading-snug">
                   {p.title}
                 </h5>
 
@@ -152,7 +152,7 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto flex-1 py-4.5 px-6 rounded-2xl bg-gradient-to-r from-[#ecb613] via-amber-500 to-amber-600 hover:from-amber-400 hover:to-[#ecb613] text-black font-black text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-950/60 hover:scale-[1.02] transition-all text-center cursor-pointer"
+          className="w-full sm:w-auto flex-1 py-4.5 px-6 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-500 to-amber-600 hover:from-amber-400 hover:to-[#FFEEC8] text-black font-black text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-950/60 hover:scale-[1.02] transition-all text-center cursor-pointer"
         >
           <Zap size={16} />
           <span>Aceptar Propuesta & Generar Cluster de Landings 2026</span>

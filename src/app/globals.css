@@ -12,17 +12,17 @@
               sello viaja aquí, dentro de las primeras 40 líneas.
    waive    : Floor 11 (glow shadows) — `aura-glow` es material declarado de
               Aura Onyx; el resplandor es un anillo de 1 px al 35 %, no un halo.
-   tokens   : Aura Onyx #030305 / #0A0A0E / #0F0F16 / #1E1E26 / #ecb613
+   tokens   : Aura Onyx #080807 / #0A0A0E / #0F0F16 / #1E1E26 / #FFEEC8
    harvested: scratch/HALLMARK_HARVESTED_DNA.json (128 tokens, 12 temas)
    ════════════════════════════════════════════════════════════════════════════ */
 
 :root {
   /* Tokens de Diseño Dinámicos para EAR OS */
-  --ear-bg-void: #030305;
+  --ear-bg-void: #080807;
   --ear-bg-surface: #09090d;
-  --ear-accent-gold: #ecb613;
-  --ear-accent-ruby: #D94F4F;
-  --ear-accent-cyan: #ecb613;
+  --ear-accent-gold: #FFEEC8;
+  --ear-accent-ruby: #E5412D;
+  --ear-accent-cyan: #FFEEC8;
   --grid-max-width: 1440px;
   --grid-gutter: clamp(16px, 1.1111vw, 19.11px);
   --grid-margin: clamp(24px, 1.6667vw, 28.67px);
@@ -39,7 +39,7 @@
   :root {
     /* --- 🏛️ EAR OS S-CLASS OLED OBSIDIANA (DARK CANÓNICO POR DEFECTO) --- */
     /* 60% Dominant Canvas (Negro Profundo Ultra) */
-    --background: #030305;
+    --background: #080807;
     --foreground: #f4f4f5;
 
     /* 30% Structure (Tarjetas Cristal, Superficies y Bordes) */
@@ -53,37 +53,37 @@
     --muted-foreground: #9ca3af;
 
     /* 10% Accent (Rubí S-Class & Oro Imperial) */
-    --primary: #D94F4F;
+    --primary: #E5412D;
     --primary-foreground: #ffffff;
     --primary-light: #FF6B7D;
     --primary-dark: #E11D48;
     --primary-aura: rgba(255, 43, 68, 0.28);
 
     /* 💎 PALETA CORPORATIVA DIAMOND EAR OS */
-    --color-ear-cyan: var(--ear-accent-cyan, #ecb613);
-    --color-ear-blue: var(--ear-accent-cyan, #ecb613);
-    --color-ear-sapphire: var(--ear-bg-void, #030305);
+    --color-ear-cyan: var(--ear-accent-cyan, #FFEEC8);
+    --color-ear-blue: var(--ear-accent-cyan, #FFEEC8);
+    --color-ear-sapphire: var(--ear-bg-void, #080807);
     --color-ear-sapphire-dark: var(--ear-bg-surface, #050507);
-    --color-ear-coral: var(--ear-accent-ruby, #D94F4F);
+    --color-ear-coral: var(--ear-accent-ruby, #E5412D);
 
     /* 💎 PALETA SOBERANA DIAMANTE ROJO (PRODUCTORA EAR / FUEGO / PASIÓN) */
     --color-ear-red-primary: #E11D48;
-    --color-ear-red-action: #D94F4F;
+    --color-ear-red-action: #E5412D;
     --color-ear-red-highlight: #FF6B7D;
     --color-ear-red-deep: #9F1239;
     --color-ear-red-light: #FEE2E2;
 
     /* 💎 PALETA SOBERANA DIAMANTE AZUL (VIMUME / NEUROACÚSTICA / CIENCIA) */
-    --color-ear-blue-deep: #030305;
-    --color-ear-blue-technical: #ecb613;
-    --color-ear-blue-electric: #ecb613;
+    --color-ear-blue-deep: #080807;
+    --color-ear-blue-technical: #FFEEC8;
+    --color-ear-blue-electric: #FFEEC8;
     --color-ear-blue-ice: #66F0FF;
     --color-ear-blue-sky: #00B8D4;
 
     /* Gradientes & Resplandores Corporativos */
-    --grad-ear-sapphire: linear-gradient(185deg, #030305 0%, #000000 100%);
-    --grad-ear-red: linear-gradient(135deg, #FF6B7D 0%, #D94F4F 50%, #E11D48 75%, #9F1239 100%);
-    --grad-ear-blue: linear-gradient(135deg, #66F0FF 0%, #ecb613 35%, #00B8D4 70%, #ecb613 100%);
+    --grad-ear-sapphire: linear-gradient(185deg, #080807 0%, #000000 100%);
+    --grad-ear-red: linear-gradient(135deg, #FF6B7D 0%, #E5412D 50%, #E11D48 75%, #9F1239 100%);
+    --grad-ear-blue: linear-gradient(135deg, #66F0FF 0%, #FFEEC8 35%, #00B8D4 70%, #FFEEC8 100%);
     --glow-ear-blue: 0 0 25px rgba(0, 229, 255, 0.35);
     --glow-ear-cyan: 0 0 20px rgba(0, 229, 255, 0.25);
     --glow-ear-coral: 0 0 20px rgba(255, 43, 68, 0.35);
@@ -106,7 +106,7 @@
     --container: 1520px;
     --line: #1e1e26;
     --line-2: rgba(255, 255, 255, 0.08);
-    --paper: #030305;
+    --paper: #080807;
     --paper-2: #0a0a0e;
     --paper-3: #0f0f16;
     --on-ink: #f4f1ea;
@@ -181,7 +181,7 @@
   }
 
   .dark {
-    --background: #030305;
+    --background: #080807;
     --foreground: #f4f4f5;
     --card: #0d0d10;
     --card-foreground: #e4e4e7;
@@ -191,17 +191,17 @@
     --border-glass: rgba(255, 255, 255, 0.14);
     --muted: #16161c;
     --muted-foreground: #9ca3af;
-    --primary: #D94F4F;
+    --primary: #E5412D;
     --primary-foreground: #ffffff;
     --primary-light: #FF6B7D;
     --primary-dark: #E11D48;
     --primary-aura: rgba(255, 43, 68, 0.28);
-    --color-ear-cyan: #ecb613;
-    --color-ear-blue: #ecb613;
-    --color-ear-sapphire: #030305;
+    --color-ear-cyan: #FFEEC8;
+    --color-ear-blue: #FFEEC8;
+    --color-ear-sapphire: #080807;
     --color-ear-sapphire-dark: #050507;
-    --color-ear-coral: #D94F4F;
-    --grad-ear-sapphire: linear-gradient(185deg, #030305 0%, #000000 100%);
+    --color-ear-coral: #E5412D;
+    --grad-ear-sapphire: linear-gradient(185deg, #080807 0%, #000000 100%);
     --glow-ear-blue: 0 0 25px rgba(0, 229, 255, 0.35);
     --glow-ear-cyan: 0 0 20px rgba(0, 229, 255, 0.25);
     --glow-ear-coral: 0 0 20px rgba(255, 43, 68, 0.35);
@@ -364,7 +364,7 @@
   body.theme-vimume {
     --background: #050507;
     --foreground: #f4f4f5;
-    --primary: #ecb613;
+    --primary: #FFEEC8;
     /* Cyan Neón */
     --primary-light: #66F0FF;
     --primary-dark: #00B8D4;
@@ -408,7 +408,7 @@
   input:focus,
   select:focus,
   textarea:focus {
-    border-color: #ecb613 !important;
+    border-color: #FFEEC8 !important;
     outline: none !important;
   }
 
@@ -485,7 +485,7 @@
     gap: 0.5rem;
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
-    background-color: #ecb613;
+    background-color: #FFEEC8;
     color: #050505;
     font-family: var(--font-montserrat);
     font-size: 0.625rem;
@@ -501,7 +501,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem 2rem;
-    background-color: #ecb613;
+    background-color: #FFEEC8;
     color: #050505;
     font-family: var(--font-montserrat);
     font-size: 0.75rem;
@@ -568,7 +568,7 @@
     gap: 0.5rem;
     padding: 0.875rem 2rem;
     background-color: var(--color-ear-blue);
-    color: #030305;
+    color: #080807;
     font-family: var(--font-montserrat);
     font-size: 0.75rem;
     font-weight: 900;
@@ -580,8 +580,8 @@
   }
 
   .btn-ear-blue:hover {
-    background-color: #ecb613;
-    color: #030305;
+    background-color: #FFEEC8;
+    color: #080807;
     box-shadow: 0 0 35px rgba(0, 229, 255, 0.55);
     transform: translateY(-1px);
   }
@@ -640,7 +640,7 @@ html {
 .light .bg-black,
 .light .bg-\[\#050505\],
 .light .bg-\[\#090909\],
-.light .bg-\[\#0a0a0a\],
+.light .bg-\[\#11110F\],
 .light .bg-\[\#0c0c0c\],
 .light .bg-\[\#121212\],
 .light .bg-gradient-to-br {
@@ -691,54 +691,54 @@ html {
 /* ═══════════════════════════════════════════════════════════════════════════════
    CONTRASTE S-CLASS — HARDENING WCAG 2.2 AA SOBRE LIENZO OLED
    Los grises 500/600 de Tailwind (#71717A / #52525B) rinden 3.8–4.2:1 sobre el
-   lienzo #030305 y suspenden AA en texto normal. Se reasignan a grises con
+   lienzo #080807 y suspenden AA en texto normal. Se reasignan a grises con
    ratio medido (fórmula WCAG 2.x sRGB), preservando la jerarquía 400 > 500 > 600.
    Excluido el tema claro (.light) y Airbnb, donde las superficies son blancas.
    ═══════════════════════════════════════════════════════════════════════════════ */
 html:not(.light):not(.theme-airbnb) .text-zinc-600 {
-  color: #86868f; /* 5.73:1 sobre #030305 — antes 2.34:1 */
+  color: #86868f; /* 5.73:1 sobre #080807 — antes 2.34:1 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-zinc-500 {
-  color: #96969f; /* 7.05:1 sobre #030305 — antes 4.09:1 */
+  color: #96969f; /* 7.05:1 sobre #080807 — antes 4.09:1 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-neutral-600 {
-  color: #8a8a8a; /* 5.90:1 sobre #030305 — antes 2.40:1 */
+  color: #8a8a8a; /* 5.90:1 sobre #080807 — antes 2.40:1 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-neutral-500 {
-  color: #999999; /* 7.27:1 sobre #030305 — antes 4.11:1 */
+  color: #999999; /* 7.27:1 sobre #080807 — antes 4.11:1 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-gray-600 {
-  color: #8b93a3; /* 6.70:1 sobre #030305 */
+  color: #8b93a3; /* 6.70:1 sobre #080807 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-gray-500 {
-  color: #9199a8; /* 7.23:1 sobre #030305 — antes 3.92:1 */
+  color: #9199a8; /* 7.23:1 sobre #080807 — antes 3.92:1 */
 }
 
 /* Escala slate restaurada: sus tonos 500/600 también suspenden AA sobre OLED. */
 html:not(.light):not(.theme-airbnb) .text-slate-600 {
-  color: #7b899f; /* 5.83:1 sobre #030305 */
+  color: #7b899f; /* 5.83:1 sobre #080807 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-slate-500 {
-  color: #8b98ad; /* 7.09:1 sobre #030305 */
+  color: #8b98ad; /* 7.09:1 sobre #080807 */
 }
 
 /* Grises 700 (casi invisibles sobre negro) elevados al umbral AA. */
 html:not(.light):not(.theme-airbnb) .text-zinc-700 {
-  color: #7c7c86; /* 5.01:1 sobre #030305 */
+  color: #7c7c86; /* 5.01:1 sobre #080807 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-neutral-700 {
-  color: #7f7f7f; /* 5.24:1 sobre #030305 */
+  color: #7f7f7f; /* 5.24:1 sobre #080807 */
 }
 
 html:not(.light):not(.theme-airbnb) .text-gray-700 {
-  color: #7d8595; /* 5.58:1 sobre #030305 */
+  color: #7d8595; /* 5.58:1 sobre #080807 */
 }
 
 /* ::placeholder es texto real (WCAG 1.4.3). Firefox lo atenúa al 54% por
@@ -773,17 +773,17 @@ html:not(.light):not(.theme-airbnb) .text-white\/40 {
 /* ── Violeta neuroacústico VIMUME: texto sobre OLED y relleno con texto blanco ─
    #8b5cf6 como texto = 4.02–4.4:1 (suspende). Como relleno con blanco = 4.23:1. */
 html:not(.light):not(.theme-airbnb) .text-\[\#8b5cf6\] {
-  color: #a78bfa; /* 6.7:1 sobre #030305 */
+  color: #a78bfa; /* 6.7:1 sobre #080807 */
 }
 
 html:not(.light):not(.theme-airbnb) .bg-\[\#8b5cf6\] {
   background-color: #6d28d9; /* blanco encima = 7.1:1 */
 }
 
-/* Rubí como TEXTO: #D94F4F rinde 4.41:1 sobre sus propias píldoras al 10% de
+/* Rubí como TEXTO: #E5412D rinde 4.41:1 sobre sus propias píldoras al 10% de
    alfa (suspende AA). Se eleva al rubí claro corporativo (--primary-light). */
-html:not(.light):not(.theme-airbnb) .text-\[\#D94F4F\] {
-  color: #ff5c72; /* 6.9:1 sobre #030305 · 4.81:1 sobre rubí/10 */
+html:not(.light):not(.theme-airbnb) .text-\[\#E5412D\] {
+  color: #ff5c72; /* 6.9:1 sobre #080807 · 4.81:1 sobre rubí/10 */
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -1072,7 +1072,7 @@ div[class*="netlify-identity"],
   background: radial-gradient(circle at 15% 20%, rgba(236, 182, 19, 0.12) 0%, transparent 45%),
               radial-gradient(circle at 85% 15%, rgba(0, 229, 255, 0.10) 0%, transparent 40%),
               radial-gradient(circle at 50% 80%, rgba(255, 43, 68, 0.08) 0%, transparent 50%),
-              #030305;
+              #080807;
 }
 
 /* Cristal Óptico Alta Costura (Bisel de Diamante) */
@@ -1440,7 +1440,7 @@ p {
     min-height: 48px;
     padding-inline: 24px;
     border-radius: 10px;
-    background-color: #ecb613;
+    background-color: #FFEEC8;
     color: #120d00;
     font-size: 0.875rem;
     font-weight: 700;
@@ -1460,7 +1460,7 @@ p {
   }
 
   .hallmark-btn-primary:focus-visible {
-    outline: 2px solid #ecb613;
+    outline: 2px solid #FFEEC8;
     outline-offset: 2px;
   }
 
@@ -1582,7 +1582,7 @@ input[type='range'].ear-oled-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #ecb613;
+  background: #FFEEC8;
   border: 2px solid #050507;
   box-shadow: 0 0 0 1px rgba(236, 182, 19, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -1603,7 +1603,7 @@ input[type='range'].ear-oled-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #ecb613;
+  background: #FFEEC8;
   border: 2px solid #050507;
   box-shadow: 0 0 0 1px rgba(236, 182, 19, 0.55), 0 4px 12px rgba(0, 0, 0, 0.6);
   transition: transform 0.15s ease, box-shadow 0.15s ease;

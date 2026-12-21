@@ -25,7 +25,7 @@ export default function ProposalsPanel({ context }: { context: CockpitContext | 
       <div className="grid gap-2 sm:grid-cols-2">
         <a
           href={`/admin/propuestas/nueva${seed}`}
-          className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-3 text-xs font-bold text-black hover:bg-[#d8a40f]"
+          className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-3 text-xs font-bold text-black hover:bg-[#d8a40f]"
         >
           <Mic className="h-4 w-4" aria-hidden="true" />
           Nueva propuesta dictada
@@ -40,7 +40,7 @@ export default function ProposalsPanel({ context }: { context: CockpitContext | 
       </div>
 
       {context ? (
-        <p className="rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/[0.06] px-2.5 py-2 text-[11px] text-[#ecb613]">
+        <p className="rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] px-2.5 py-2 text-[11px] text-[#FFEEC8]">
           Se abrirá con el contexto «{context.label}» ya cargado.
         </p>
       ) : (

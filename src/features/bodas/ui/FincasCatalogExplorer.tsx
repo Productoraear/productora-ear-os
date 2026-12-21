@@ -127,8 +127,8 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
             {/* 🎛️ PANEL DE FILTROS INTELIGENTES */}
             <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-6">
                 <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20">
-                        <SlidersHorizontal size={18} className="text-[#ecb613]" />
+                    <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20">
+                        <SlidersHorizontal size={18} className="text-[#FFEEC8]" />
                     </div>
                     <div>
                         <h2 className="text-sm font-black uppercase tracking-wider text-white font-syne">
@@ -138,7 +138,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                             Filtros en tiempo real sobre datos técnicos y acústicos auditados
                         </p>
                     </div>
-                    <span className="ml-auto px-3.5 py-1.5 rounded-full bg-[#ecb613] text-black text-[11px] font-mono font-black uppercase tracking-wider">
+                    <span className="ml-auto px-3.5 py-1.5 rounded-full bg-[#FFEEC8] text-black text-[11px] font-mono font-black uppercase tracking-wider">
                         {results.length} / {fincas.length}
                     </span>
                 </div>
@@ -148,7 +148,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
                             <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                                <Users size={13} className="text-[#ecb613]" /> Aforo mínimo
+                                <Users size={13} className="text-[#FFEEC8]" /> Aforo mínimo
                             </span>
                             <span className="text-xs font-black text-white font-syne">
                                 {minPax === 0 ? 'Cualquiera' : `${minPax} pax`}
@@ -161,7 +161,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                             step={50}
                             value={minPax}
                             onChange={(e) => setMinPax(Number(e.target.value))}
-                            className="w-full accent-[#ecb613] cursor-pointer"
+                            className="w-full accent-[#FFEEC8] cursor-pointer"
                         />
                     </div>
 
@@ -169,7 +169,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                     <div className="space-y-3">
                         <div className="flex items-center justify-between">
                             <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                                <Compass size={13} className="text-[#ecb613]" /> Distancia máx. a Méntrida
+                                <Compass size={13} className="text-[#FFEEC8]" /> Distancia máx. a Méntrida
                             </span>
                             <span className="text-xs font-black text-white font-syne">{maxKm} km</span>
                         </div>
@@ -180,7 +180,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                             step={5}
                             value={maxKm}
                             onChange={(e) => setMaxKm(Number(e.target.value))}
-                            className="w-full accent-[#ecb613] cursor-pointer"
+                            className="w-full accent-[#FFEEC8] cursor-pointer"
                         />
                     </div>
 
@@ -223,7 +223,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                             type="button"
                             onClick={() => setSortKey(opt.key)}
                             className={`px-3.5 py-1.5 rounded-xl text-[11px] font-bold font-mono uppercase tracking-wide border transition-all cursor-pointer ${sortKey === opt.key
-                                ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                                ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                                 : 'bg-white/5 text-zinc-400 border-white/10 hover:text-white'
                                 }`}
                         >
@@ -234,14 +234,14 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
             </div>
 
             {/* 🛡️ SELLO DE EXCLUSIVIDAD B2B: 0% FUGA PUBLICITARIA */}
-            <div className="rounded-3xl bg-gradient-to-r from-[#09090d] via-[#12121a] to-[#09090d] border border-[#ecb613]/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="rounded-3xl bg-gradient-to-r from-[#09090d] via-[#12121a] to-[#09090d] border border-[#FFEEC8]/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
                 <div className="flex items-center gap-4">
-                    <div className="p-3.5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/20 shrink-0">
-                        <ShieldCheck size={28} className="text-[#ecb613]" />
+                    <div className="p-3.5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 shrink-0">
+                        <ShieldCheck size={28} className="text-[#FFEEC8]" />
                     </div>
                     <div>
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
                                 Pacto de los 100 Fundadores · Cláusula Anti-Fuga
                             </span>
                             <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
@@ -259,7 +259,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                 <div className="shrink-0 flex items-center gap-3">
                     <a
                         href="#simulador-2026"
-                        className="px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-300 text-black text-xs font-mono font-black uppercase tracking-wider transition-all cursor-pointer shadow-md"
+                        className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-300 text-black text-xs font-mono font-black uppercase tracking-wider transition-all cursor-pointer shadow-md"
                     >
                         Simular Menú 2026
                     </a>
@@ -281,7 +281,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                 </div>
             ) : (
                 <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-12 text-center space-y-4">
-                    <Sparkles size={32} className="mx-auto text-[#ecb613]" />
+                    <Sparkles size={32} className="mx-auto text-[#FFEEC8]" />
                     <h3 className="text-lg font-black uppercase font-syne text-white">
                         Ningún espacio con esos criterios
                     </h3>
@@ -295,7 +295,7 @@ export default function FincasCatalogExplorer({ fincas, provinceName }: FincasCa
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#ecb613] text-black font-mono text-xs font-black uppercase rounded-xl hover:bg-amber-300 transition-all"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFEEC8] text-black font-mono text-xs font-black uppercase rounded-xl hover:bg-amber-300 transition-all"
                     >
                         <Phone size={14} /> Búsqueda personalizada · {CENTRALITA.display}
                     </a>
@@ -351,7 +351,7 @@ function FincaCard({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="rounded-3xl overflow-hidden bg-[#09090d]/80 border border-white/10 backdrop-blur-md hover:border-[#ecb613]/50 transition-all flex flex-col group shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
+            className="rounded-3xl overflow-hidden bg-[#09090d]/80 border border-white/10 backdrop-blur-md hover:border-[#FFEEC8]/50 transition-all flex flex-col group shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
         >
             {/* FOTOGRAFÍA CON OVERLAYS S-CLASS */}
             <div className="relative h-52 overflow-hidden">
@@ -363,7 +363,7 @@ function FincaCard({
                     className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-[#09090d]/30 to-transparent" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur border border-[#ecb613]/30 text-[#ecb613] font-mono text-[10px] uppercase tracking-widest">
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] uppercase tracking-widest">
                     <ShieldCheck size={12} /> Certificada S-Class
                 </span>
                 <span
@@ -381,9 +381,9 @@ function FincaCard({
             <div className="p-6 space-y-4 flex flex-col flex-grow">
                 <div>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-white/40 flex items-center gap-1.5">
-                        <MapPin size={11} className="text-[#ecb613]" /> {finca.location}
+                        <MapPin size={11} className="text-[#FFEEC8]" /> {finca.location}
                     </p>
-                    <h3 className="font-syne text-xl font-black text-white mt-1 group-hover:text-[#ecb613] transition-colors">
+                    <h3 className="font-syne text-xl font-black text-white mt-1 group-hover:text-[#FFEEC8] transition-colors">
                         {publicFincaName}
                     </h3>
                 </div>
@@ -396,19 +396,19 @@ function FincaCard({
                 <div className="grid grid-cols-2 gap-3 font-mono text-xs">
                     <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
                         <span className="flex items-center gap-1.5 text-white/40 mb-1">
-                            <Users size={12} className="text-[#ecb613]" /> Aforo
+                            <Users size={12} className="text-[#FFEEC8]" /> Aforo
                         </span>
                         <span className="text-white font-bold">{finca.capacidadMaxPax} pax</span>
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
                         <span className="flex items-center gap-1.5 text-white/40 mb-1">
-                            <Zap size={12} className="text-[#ecb613]" /> Potencia
+                            <Zap size={12} className="text-[#FFEEC8]" /> Potencia
                         </span>
                         <span className="text-white font-bold">{finca.potenciaKw} kW</span>
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
                         <span className="flex items-center gap-1.5 text-white/40 mb-1">
-                            <Gauge size={12} className="text-[#ecb613]" /> Logística Hub
+                            <Gauge size={12} className="text-[#FFEEC8]" /> Logística Hub
                         </span>
                         <span className="text-white font-bold">
                             {finca.distanciaHubMentridaKm} km
@@ -417,7 +417,7 @@ function FincaCard({
                     </div>
                     <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
                         <span className="flex items-center gap-1.5 text-white/40 mb-1">
-                            <Building2 size={12} className="text-[#ecb613]" /> Póliza RC
+                            <Building2 size={12} className="text-[#FFEEC8]" /> Póliza RC
                         </span>
                         <span className="text-white font-bold">
                             {finca.polizaRC.coberturaEuros.toLocaleString('es-ES')} €
@@ -426,10 +426,10 @@ function FincaCard({
                 </div>
 
                 {/* CONTACT-GATE COMPLIANCE (AGENTS.md §4) */}
-                <div className="p-3 rounded-xl bg-[#030305] border border-white/10 space-y-1.5 text-[11px]">
+                <div className="p-3 rounded-xl bg-[#080807] border border-white/10 space-y-1.5 text-[11px]">
                     <div className="flex items-center justify-between">
                         <span className="text-zinc-400 font-mono flex items-center gap-1.5">
-                            <Lock size={11} className="text-[#ecb613]" /> Identidad & Contacto:
+                            <Lock size={11} className="text-[#FFEEC8]" /> Identidad & Contacto:
                         </span>
                         <span className="text-zinc-300 font-semibold">Protegido · Desbloqueo S-Class</span>
                     </div>
@@ -441,7 +441,7 @@ function FincaCard({
                     </div>
                     <div className="pt-1 border-t border-white/5 flex items-center justify-between text-[10px] text-zinc-500">
                         <span>Centralita Oficial EAR OS:</span>
-                        <span className="text-[#ecb613] font-bold">{CENTRALITA.display}</span>
+                        <span className="text-[#FFEEC8] font-bold">{CENTRALITA.display}</span>
                     </div>
                 </div>
 
@@ -451,7 +451,7 @@ function FincaCard({
                     <button
                         type="button"
                         onClick={onOpenVisitLock}
-                        className="w-full py-3.5 bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-syne font-black text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+                        className="w-full py-3.5 bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-syne font-black text-xs uppercase tracking-widest rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
                     >
                         <CreditCard size={15} />
                         Bloquear Visita Técnica ({DEPOSITO_STRIPE_EUR} € deducible)
@@ -462,9 +462,9 @@ function FincaCard({
                         href={waHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#ecb613]/40 text-white font-mono text-[11px] font-bold uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#FFEEC8]/40 text-white font-mono text-[11px] font-bold uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition-all"
                     >
-                        <Phone size={13} className="text-[#ecb613]" />
+                        <Phone size={13} className="text-[#FFEEC8]" />
                         Consultar Disponibilidad (Centralita)
                         <ArrowRight size={12} />
                     </a>
@@ -578,7 +578,7 @@ function TechnicalVisitLockModal({
 
                 {/* Header del Modal */}
                 <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[11px] uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[11px] uppercase tracking-wider">
                         <CreditCard size={12} />
                         <span>Depósito Stripe precio garantizado 100,00 € (100% Deducible)</span>
                     </div>
@@ -614,7 +614,7 @@ function TechnicalVisitLockModal({
                         {(apiResponse.priceLockSeal || apiResponse.priceLockSha256) && (
                             <div className="p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs space-y-1">
                                 <span className="text-[10px] uppercase text-zinc-500 block">Sello HMAC SHA-256 precio garantizado:</span>
-                                <span className="text-[#ecb613] font-bold break-all">
+                                <span className="text-[#FFEEC8] font-bold break-all">
                                     {apiResponse.priceLockSeal || apiResponse.priceLockSha256}
                                 </span>
                             </div>
@@ -627,7 +627,7 @@ function TechnicalVisitLockModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="w-full py-3 rounded-xl bg-[#ecb613] text-black font-mono font-black text-xs uppercase tracking-wider transition-all cursor-pointer"
+                            className="w-full py-3 rounded-xl bg-[#FFEEC8] text-black font-mono font-black text-xs uppercase tracking-wider transition-all cursor-pointer"
                         >
                             Entendido y Cerrar
                         </button>
@@ -653,7 +653,7 @@ function TechnicalVisitLockModal({
                                     value={formData.desiredVisitDate}
                                     onChange={(e) => setFormData({ ...formData, desiredVisitDate: e.target.value })}
                                     required
-                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#FFEEC8] focus:outline-none"
                                 />
                             </div>
 
@@ -669,7 +669,7 @@ function TechnicalVisitLockModal({
                                             timeSlot: e.target.value as 'MORNING' | 'AFTERNOON' | 'ALL_DAY',
                                         })
                                     }
-                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none cursor-pointer"
+                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#FFEEC8] focus:outline-none cursor-pointer"
                                 >
                                     <option value="MORNING">Mañana (10:00 - 14:00)</option>
                                     <option value="AFTERNOON">Tarde (16:00 - 20:00)</option>
@@ -688,7 +688,7 @@ function TechnicalVisitLockModal({
                                 value={formData.contactName}
                                 onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
                                 required
-                                className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-sans focus:border-[#ecb613] focus:outline-none"
+                                className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-sans focus:border-[#FFEEC8] focus:outline-none"
                             />
                         </div>
 
@@ -703,7 +703,7 @@ function TechnicalVisitLockModal({
                                     value={formData.contactEmail}
                                     onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
                                     required
-                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-sans focus:border-[#ecb613] focus:outline-none"
+                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-sans focus:border-[#FFEEC8] focus:outline-none"
                                 />
                             </div>
                             <div>
@@ -716,7 +716,7 @@ function TechnicalVisitLockModal({
                                     value={formData.contactPhone}
                                     onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
                                     required
-                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+                                    className="w-full rounded-xl bg-black/50 border border-white/15 px-3.5 py-2.5 text-xs text-white font-mono focus:border-[#FFEEC8] focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -730,7 +730,7 @@ function TechnicalVisitLockModal({
                                 placeholder="Aforo previsto, tipo de ceremonia, necesidades eléctricas o catering..."
                                 value={formData.notes}
                                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                                className="w-full rounded-xl bg-black/50 border border-white/15 p-3 text-xs text-white font-sans focus:border-[#ecb613] focus:outline-none resize-none"
+                                className="w-full rounded-xl bg-black/50 border border-white/15 p-3 text-xs text-white font-sans focus:border-[#FFEEC8] focus:outline-none resize-none"
                             />
                         </div>
 
@@ -760,7 +760,7 @@ function TechnicalVisitLockModal({
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="w-2/3 py-3.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-300 hover:from-white hover:to-white text-black font-syne font-black text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                                className="w-2/3 py-3.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-300 hover:from-white hover:to-white text-black font-syne font-black text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                             >
                                 {isSubmitting ? (
                                     <>

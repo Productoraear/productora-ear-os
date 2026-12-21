@@ -156,22 +156,22 @@ export default function ArtistCinematicProfile({
   };
 
   return (
-    <div className="relative min-h-screen bg-[#030305] text-white selection:bg-[#D94F4F] selection:text-white font-sans pt-28 md:pt-32">
+    <div className="relative min-h-screen bg-[#080807] text-white selection:bg-[#E5412D] selection:text-white font-sans pt-28 md:pt-32">
 
       {/* ── BARRA SUPERIOR DE DISPONIBILIDAD Y TRATO DIRECTO ── */}
       <aside aria-label="Contacto Directo" className="border-b border-white/10 bg-[#07070b]/90 backdrop-blur-xl px-6 py-2.5 text-xs text-white/70">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#D94F4F] animate-pulse" />
-            <span className="font-mono uppercase tracking-[0.15em] text-[#D94F4F] font-bold text-[11px]">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#E5412D] animate-pulse" />
+            <span className="font-mono uppercase tracking-[0.15em] text-[#E5412D] font-bold text-[11px]">
               Contratación Directa sin Intermediarios
             </span>
             <span className="text-white/20">•</span>
-            <span className="hidden sm:inline font-mono text-[11px] text-[#AAD6CD]">Solo 1 actuación por fecha para máxima entrega</span>
+            <span className="hidden sm:inline font-mono text-[11px] text-[#FFEEC8]">Solo 1 actuación por fecha para máxima entrega</span>
           </div>
           <div className="flex items-center gap-6 font-mono text-[11px]">
             <span>Base: <strong className="text-white">Méntrida (Toledo)</strong></span>
-            <span>WhatsApp Directo: <a href="tel:+34693693048" className="text-[#D94F4F] hover:underline font-bold">+34 693 693 048</a></span>
+            <span>WhatsApp Directo: <a href="tel:+34693693048" className="text-[#E5412D] hover:underline font-bold">+34 693 693 048</a></span>
           </div>
         </div>
       </aside>
@@ -179,7 +179,7 @@ export default function ArtistCinematicProfile({
       {/* ── HERO HIGH-END S-CLASS MASTER IMPACT ── */}
       <section className="relative overflow-hidden pt-8 pb-16 px-4 sm:px-8 lg:px-12 border-b border-white/10">
         {/* Halo volumétrico de alta gama */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[550px] w-[1000px] bg-gradient-radial from-[#D94F4F]/15 via-[#258DCD]/5 to-transparent blur-[140px]" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[550px] w-[1000px] bg-gradient-radial from-[#E5412D]/15 via-[#BDBAB3]/5 to-transparent blur-[140px]" />
 
         <div className="relative mx-auto max-w-7xl space-y-8">
 
@@ -203,13 +203,13 @@ export default function ArtistCinematicProfile({
                 {/* Barra de Telemetría Inferior */}
                 <div className="px-5 py-3.5 bg-[#08080c] border-t border-white/10 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-[#D94F4F] animate-ping" />
-                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#D94F4F] font-bold">
+                    <span className="h-2 w-2 rounded-full bg-[#E5412D] animate-ping" />
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-[#E5412D] font-bold">
                       Directo de Gala · Voz & Corazón
                     </span>
                   </div>
                   <div className="flex items-center gap-3 font-mono text-[11px] text-white/60">
-                    <span className="text-[#AAD6CD]">Sonido Bose 2.000W</span>
+                    <span className="text-[#FFEEC8]">Sonido Bose 2.000W</span>
                     <span className="text-white/20">•</span>
                     <span className="text-white/80">Pistas Master de Alta Fidelidad</span>
                   </div>
@@ -222,13 +222,13 @@ export default function ArtistCinematicProfile({
             <div className="lg:col-span-5 space-y-6">
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#D94F4F] px-3.5 py-1 text-[10px] font-mono font-black uppercase tracking-widest text-white shadow-[0_0_15px_rgba(255,43,68,0.4)]">
+                <span className="rounded-full bg-[#E5412D] px-3.5 py-1 text-[10px] font-mono font-black uppercase tracking-widest text-white shadow-[0_0_15px_rgba(255,43,68,0.4)]">
                   Cantante & Compositor
                 </span>
                 <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-white/80">
                   Música de Gala
                 </span>
-                <span className="rounded-full border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#AAD6CD]">
+                <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                   Proyecto VIMUME
                 </span>
               </div>
@@ -237,14 +237,14 @@ export default function ArtistCinematicProfile({
                 <h1 className="font-syne text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-none">
                   {name}
                 </h1>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#AAD6CD] font-bold">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFEEC8] font-bold">
                   Voz Lírica, Tradición y Conexión con tu Gente
                 </p>
               </div>
 
               {/* PROPUESTA CERCANA Y EMPÁTICA */}
               <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-white/[0.04] to-transparent p-5 space-y-2.5 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-[#D94F4F]" />
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#E5412D]" />
                 <h2 className="font-syne text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">
                   Hacer de vuestro día especial algo verdaderamente memorable
                 </h2>
@@ -256,7 +256,7 @@ export default function ArtistCinematicProfile({
               {/* DATOS DE CONFIANZA */}
               <div className="grid grid-cols-4 gap-2 pt-1">
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-[#D94F4F]">25+</span>
+                  <span className="block font-syne text-lg sm:text-xl font-black text-[#E5412D]">25+</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">Años Oficio</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
@@ -264,7 +264,7 @@ export default function ArtistCinematicProfile({
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">En Vivo</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-[#AAD6CD]">4</span>
+                  <span className="block font-syne text-lg sm:text-xl font-black text-[#FFEEC8]">4</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">Formatos</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
@@ -277,7 +277,7 @@ export default function ArtistCinematicProfile({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={() => handleSelectFormatAndQuote('solista-edwin-agudelo')}
-                  className="rounded-xl bg-[#D94F4F] px-6 py-3.5 font-mono text-xs font-black uppercase tracking-[0.15em] text-white shadow-[0_0_25px_rgba(255,43,68,0.4)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-2.5 cursor-pointer"
+                  className="rounded-xl bg-[#E5412D] px-6 py-3.5 font-mono text-xs font-black uppercase tracking-[0.15em] text-white shadow-[0_0_25px_rgba(255,43,68,0.4)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-2.5 cursor-pointer"
                 >
                   <Lock size={14} aria-hidden="true" />
                   <span>Reservar Fecha (100 €)</span>
@@ -290,7 +290,7 @@ export default function ArtistCinematicProfile({
                   }}
                   className="rounded-xl border border-white/20 bg-white/5 px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10 flex items-center gap-2 cursor-pointer"
                 >
-                  <Layers size={14} className="text-[#AAD6CD]" aria-hidden="true" />
+                  <Layers size={14} className="text-[#FFEEC8]" aria-hidden="true" />
                   <span>Ver las 4 Tarifas</span>
                 </button>
                 <a
@@ -299,7 +299,7 @@ export default function ArtistCinematicProfile({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl border border-[#AAD6CD]/40 bg-[#AAD6CD]/10 px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#AAD6CD] transition-colors hover:bg-[#AAD6CD]/20 flex items-center gap-2"
+                  className="rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20 flex items-center gap-2"
                 >
                   <Phone size={13} aria-hidden="true" />
                   <span>Hablar con Edwin</span>
@@ -314,14 +314,14 @@ export default function ArtistCinematicProfile({
           <div id="formatos-oficiales" className="rounded-3xl border border-white/15 bg-gradient-to-b from-[#0a0a0f] to-[#040407] p-5 sm:p-7 shadow-2xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3.5">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#D94F4F] font-black block">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5412D] font-black block">
                   De un vistazo · Tarifas Oficiales Homologadas
                 </span>
                 <h3 className="font-syne text-xl sm:text-2xl font-bold uppercase text-white mt-0.5">
                   Selecciona tu Formato y Consulta Presupuesto
                 </h3>
               </div>
-              <div className="flex items-center gap-2 font-mono text-xs text-[#AAD6CD] bg-[#AAD6CD]/10 border border-[#AAD6CD]/20 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-3 py-1.5 rounded-xl self-start sm:self-auto">
                 <ShieldCheck size={14} />
                 <span>Bloqueo de Fecha: 100 € en Stripe</span>
               </div>
@@ -338,17 +338,17 @@ export default function ArtistCinematicProfile({
                     key={format.id}
                     onClick={() => handleSelectFormatAndQuote(format.id)}
                     className={`rounded-2xl border p-4 flex flex-col justify-between space-y-3 transition-all cursor-pointer group ${isSelected
-                        ? 'border-[#D94F4F] bg-[#12080c] shadow-[0_0_30px_rgba(255,43,68,0.25)] ring-1 ring-[#D94F4F]'
+                        ? 'border-[#E5412D] bg-[#12080c] shadow-[0_0_30px_rgba(255,43,68,0.25)] ring-1 ring-[#E5412D]'
                         : 'border-white/10 bg-black/40 hover:border-white/30 hover:bg-black/70'
                       }`}
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className={`px-2 py-0.5 rounded-md font-mono text-[9px] font-bold uppercase ${isSolista ? 'bg-[#D94F4F]/20 text-[#D94F4F]' : 'bg-[#AAD6CD]/20 text-[#AAD6CD]'
+                        <span className={`px-2 py-0.5 rounded-md font-mono text-[9px] font-bold uppercase ${isSolista ? 'bg-[#E5412D]/20 text-[#E5412D]' : 'bg-[#FFEEC8]/20 text-[#FFEEC8]'
                           }`}>
                           {isSolista ? 'Show + Atrezzo' : `${format.members} Músicos`}
                         </span>
-                        <span className="font-mono text-xl font-black text-white group-hover:text-[#D94F4F] transition-colors">
+                        <span className="font-mono text-xl font-black text-white group-hover:text-[#E5412D] transition-colors">
                           {format.basePrice} €
                         </span>
                       </div>
@@ -363,7 +363,7 @@ export default function ArtistCinematicProfile({
                     </div>
 
                     <div className="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[10px]">
-                      <span className="text-[#AAD6CD]">{format.duration}</span>
+                      <span className="text-[#FFEEC8]">{format.duration}</span>
                       <span className="text-white group-hover:underline flex items-center gap-1 font-bold">
                         Cotizar <ArrowRight size={11} />
                       </span>
@@ -398,7 +398,7 @@ export default function ArtistCinematicProfile({
                 onClick={() => setActiveTab(tab.key)}
                 aria-pressed={isSelected}
                 className={`flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${isSelected
-                    ? 'bg-[#D94F4F] text-white shadow-md shadow-[#D94F4F]/25'
+                    ? 'bg-[#E5412D] text-white shadow-md shadow-[#E5412D]/25'
                     : 'text-white/60 hover:bg-white/5 hover:text-white'
                   }`}
               >
@@ -422,7 +422,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D94F4F] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                 A. Identidad & Misión Vital
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -438,8 +438,8 @@ export default function ArtistCinematicProfile({
 
               {/* Origen y Forja de Carácter */}
               {/* Origen y Forja de Carácter (Efecto Fénix & Hitos Innegociables) */}
-              <div className="md:col-span-12 rounded-3xl border border-[#D94F4F]/30 bg-gradient-to-br from-[#09090d] via-[#12080c] to-[#09090d] p-8 space-y-6 shadow-[0_0_40px_rgba(255,43,68,0.1)]">
-                <span className="rounded-full bg-[#D94F4F] px-3.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
+              <div className="md:col-span-12 rounded-3xl border border-[#E5412D]/30 bg-gradient-to-br from-[#09090d] via-[#12080c] to-[#09090d] p-8 space-y-6 shadow-[0_0_40px_rgba(255,43,68,0.1)]">
+                <span className="rounded-full bg-[#E5412D] px-3.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
                   Hitos Innegociables S-Class
                 </span>
                 <h3 className="font-syne text-2xl font-bold uppercase text-white">
@@ -451,19 +451,19 @@ export default function ArtistCinematicProfile({
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-white/10">
                   <div className="space-y-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#AAD6CD] font-bold">Hito 1: Identidad Sonora</span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8] font-bold">Hito 1: Identidad Sonora</span>
                     <p className="text-sm text-white leading-relaxed">
                       Tenor solista especialista en Rancheras, Boleros y Baladas. Dominio escénico absoluto y máxima potencia vocal sin compresión destructiva.
                     </p>
                   </div>
                   <div className="space-y-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#D94F4F] font-bold">Hito 2: Autoridad Técnica</span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5412D] font-bold">Hito 2: Autoridad Técnica</span>
                     <p className="text-sm text-white leading-relaxed">
                       Productor Audiovisual y "Paciente Cero" / Creador del ecosistema EAR OS. Garantiza la sonorización de alta gama con un despliegue acústico estricto de sonido profesional calibrado.
                     </p>
                   </div>
                   <div className="space-y-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613] font-bold">Hito 3: Propósito y Trascendencia</span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8] font-bold">Hito 3: Propósito y Trascendencia</span>
                     <p className="text-sm text-white leading-relaxed">
                       Director y arquitecto del Proyecto VIMUME (Intervención Neuroacústica a 40 Hz Gamma). Diseñador de terapias de reminiscencia sonora para el tratamiento cognitivo.
                     </p>
@@ -472,10 +472,10 @@ export default function ArtistCinematicProfile({
               </div>
 
               {/* El Manifiesto del Activo Patrimonial */}
-              <div className="md:col-span-12 rounded-3xl border border-white/10 bg-[#09090d] p-8 md:p-12 hover:border-[#D94F4F]/30 transition-colors">
+              <div className="md:col-span-12 rounded-3xl border border-white/10 bg-[#09090d] p-8 md:p-12 hover:border-[#E5412D]/30 transition-colors">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                   <div className="lg:col-span-2 space-y-3">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#D94F4F] font-bold">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                       Declaración Fundamental EAR OS
                     </span>
                     <h3 className="font-syne text-3xl font-black uppercase text-white">
@@ -486,7 +486,7 @@ export default function ArtistCinematicProfile({
                     </p>
                   </div>
                   <div className="flex flex-col items-center justify-center border-l-0 lg:border-l border-white/10 lg:pl-8 space-y-2 text-center">
-                    <ShieldCheck size={44} className="text-[#D94F4F]" />
+                    <ShieldCheck size={44} className="text-[#E5412D]" />
                     <span className="font-syne text-lg font-bold text-white uppercase">Cero Subcontratas</span>
                     <p className="font-mono text-xs text-white/50">Trato directo con la dirección de Productora EAR y el artista principal.</p>
                   </div>
@@ -603,7 +603,7 @@ export default function ArtistCinematicProfile({
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-3xl space-y-3">
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D94F4F] font-bold">
+                <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                   B. Formatos y Tarifas Oficiales
                 </span>
                 <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -615,12 +615,12 @@ export default function ArtistCinematicProfile({
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-[#09090e] p-4 text-xs font-mono text-white/70 space-y-1">
-                <div className="flex items-center gap-2 text-[#AAD6CD]">
+                <div className="flex items-center gap-2 text-[#FFEEC8]">
                   <CheckCircle2 size={14} />
                   <span>Reserva con solo 100 €</span>
                 </div>
                 <div className="flex items-center gap-2 text-white/60">
-                  <CheckCircle2 size={14} className="text-[#D94F4F]" />
+                  <CheckCircle2 size={14} className="text-[#E5412D]" />
                   <span>Solo 1 evento por día</span>
                 </div>
               </div>
@@ -637,7 +637,7 @@ export default function ArtistCinematicProfile({
                     key={format.id}
                     onClick={() => setSelectedFormatId(format.id)}
                     className={`rounded-3xl border p-6 flex flex-col justify-between space-y-6 transition-all cursor-pointer relative overflow-hidden group ${isSelected
-                        ? 'border-[#D94F4F] bg-[#0c090e] shadow-[0_0_35px_rgba(255,43,68,0.2)]'
+                        ? 'border-[#E5412D] bg-[#0c090e] shadow-[0_0_35px_rgba(255,43,68,0.2)]'
                         : 'border-white/10 bg-[#09090d] hover:border-white/25'
                       }`}
                   >
@@ -645,12 +645,12 @@ export default function ArtistCinematicProfile({
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${isSolista
-                            ? 'bg-[#D94F4F]/20 text-[#D94F4F] border border-[#D94F4F]/30'
-                            : 'bg-[#AAD6CD]/10 text-[#AAD6CD] border border-[#AAD6CD]/25'
+                            ? 'bg-[#E5412D]/20 text-[#E5412D] border border-[#E5412D]/30'
+                            : 'bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/25'
                           }`}>
                           {isSolista ? 'Show + Complementos' : `${format.members} Músicos en Vivo`}
                         </span>
-                        <span className="font-mono text-2xl font-black text-white group-hover:text-[#D94F4F] transition-colors">
+                        <span className="font-mono text-2xl font-black text-white group-hover:text-[#E5412D] transition-colors">
                           {format.basePrice} €
                         </span>
                       </div>
@@ -659,7 +659,7 @@ export default function ArtistCinematicProfile({
                         <h3 className="font-syne text-xl font-bold uppercase text-white leading-tight">
                           {format.name}
                         </h3>
-                        <p className="mt-1 font-mono text-[11px] text-[#AAD6CD]">
+                        <p className="mt-1 font-mono text-[11px] text-[#FFEEC8]">
                           {format.duration}
                         </p>
                       </div>
@@ -691,13 +691,13 @@ export default function ArtistCinematicProfile({
                           </ul>
                         ) : (
                           <ul className="space-y-1.5 text-xs text-white/80">
-                            <li className="flex items-center gap-1.5 text-[#AAD6CD]">
+                            <li className="flex items-center gap-1.5 text-[#FFEEC8]">
                               <Users size={12} /> Edwin + {format.members - 1} músicos acompañantes
                             </li>
-                            <li className="flex items-center gap-1.5 text-[#AAD6CD]">
+                            <li className="flex items-center gap-1.5 text-[#FFEEC8]">
                               <Check size={12} /> Trompetas, vihuela y guitarrón
                             </li>
-                            <li className="flex items-center gap-1.5 text-[#AAD6CD]">
+                            <li className="flex items-center gap-1.5 text-[#FFEEC8]">
                               <Check size={12} /> Fuerza y acústica viva en directo
                             </li>
                             <li className="flex items-center gap-1.5 text-white/50 text-[10px]">
@@ -720,7 +720,7 @@ export default function ArtistCinematicProfile({
                           handleSelectFormatAndQuote(format.id);
                         }}
                         className={`w-full rounded-xl py-3 text-center font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${isSelected
-                            ? 'bg-[#D94F4F] text-white shadow-lg shadow-[#D94F4F]/25'
+                            ? 'bg-[#E5412D] text-white shadow-lg shadow-[#E5412D]/25'
                             : 'bg-white/10 text-white hover:bg-white/20'
                           }`}
                       >
@@ -737,7 +737,7 @@ export default function ArtistCinematicProfile({
             <div id="cotizador-cierre" className="rounded-3xl border border-white/10 bg-[#09090d] p-6 md:p-10 space-y-6 shadow-2xl">
               <div className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#D94F4F] font-bold">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                     Cotización Rápida y Transparente
                   </span>
                   <h3 className="font-syne text-2xl font-black uppercase text-white mt-1">
@@ -747,8 +747,8 @@ export default function ArtistCinematicProfile({
                     Tarifa del formato elegido desde Méntrida (Toledo). 50 km incluidos; 0,50 €/km adicional.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-4 py-2 text-right">
-                  <span className="font-mono text-[10px] uppercase text-[#AAD6CD] block">Reserva Protegida</span>
+                <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-2 text-right">
+                  <span className="font-mono text-[10px] uppercase text-[#FFEEC8] block">Reserva Protegida</span>
                   <strong className="font-mono text-xs text-white">100 € Depósito en Stripe</strong>
                 </div>
               </div>
@@ -768,7 +768,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 C. Diseño Acústico & Emoción
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -784,11 +784,11 @@ export default function ArtistCinematicProfile({
               {REPERTOIRE_PILLARS.map((pillar, idx) => (
                 <div
                   key={idx}
-                  className="rounded-3xl border border-white/10 bg-[#09090d] p-8 flex flex-col justify-between space-y-6 hover:border-[#ecb613]/40 transition-colors"
+                  className="rounded-3xl border border-white/10 bg-[#09090d] p-8 flex flex-col justify-between space-y-6 hover:border-[#FFEEC8]/40 transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
+                      <span className="rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]">
                         {pillar.tag}
                       </span>
                       <Music size={18} className="text-white/40" />
@@ -796,7 +796,7 @@ export default function ArtistCinematicProfile({
                     <h3 className="font-syne text-2xl font-black uppercase text-white">
                       {pillar.genre}
                     </h3>
-                    <p className="font-mono text-xs text-[#AAD6CD] uppercase tracking-wide">
+                    <p className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wide">
                       {pillar.role}
                     </p>
                     <p className="text-xs text-white/60 leading-relaxed">
@@ -811,7 +811,7 @@ export default function ArtistCinematicProfile({
                     <ul className="grid grid-cols-2 gap-2 text-xs font-mono text-white/80">
                       {pillar.tracks.map((t, i) => (
                         <li key={i} className="flex items-center gap-1.5 truncate">
-                          <span className="h-1 w-1 rounded-full bg-[#ecb613]" />
+                          <span className="h-1 w-1 rounded-full bg-[#FFEEC8]" />
                           <span className="truncate">{t}</span>
                         </li>
                       ))}
@@ -824,8 +824,8 @@ export default function ArtistCinematicProfile({
             {/* AVISO DE PROTOCOLO ACÚSTICO */}
             <div className="rounded-2xl border border-white/10 bg-[#0c0c12] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-xl bg-[#ecb613]/10 flex items-center justify-center shrink-0">
-                  <Sliders size={22} className="text-[#ecb613]" />
+                <div className="h-12 w-12 rounded-xl bg-[#FFEEC8]/10 flex items-center justify-center shrink-0">
+                  <Sliders size={22} className="text-[#FFEEC8]" />
                 </div>
                 <div>
                   <h4 className="font-syne text-base font-bold text-white uppercase">Repertorio Personalizado con 30 Días de Antelación</h4>
@@ -853,7 +853,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 D. Transparencia de Autoridad & Ficha Técnica
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -871,15 +871,15 @@ export default function ArtistCinematicProfile({
                 return (
                   <div
                     key={idx}
-                    className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#ecb613]/30 transition-all flex flex-col justify-between"
+                    className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#FFEEC8]/30 transition-all flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613] font-bold">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8] font-bold">
                           {item.category}
                         </span>
                         <div className="h-10 w-10 rounded-xl bg-white/5 flex items-center justify-center">
-                          <Icon size={20} className="text-[#ecb613]" />
+                          <Icon size={20} className="text-[#FFEEC8]" />
                         </div>
                       </div>
                       <h3 className="font-syne text-xl font-bold uppercase text-white">
@@ -890,7 +890,7 @@ export default function ArtistCinematicProfile({
                       </p>
                     </div>
 
-                    <div className="border-t border-white/10 pt-3 flex items-center justify-between font-mono text-[11px] text-[#AAD6CD]">
+                    <div className="border-t border-white/10 pt-3 flex items-center justify-between font-mono text-[11px] text-[#FFEEC8]">
                       <span>Certificación EAR OS</span>
                       <strong>{item.metric}</strong>
                     </div>
@@ -900,9 +900,9 @@ export default function ArtistCinematicProfile({
             </div>
 
             {/* NORMATIVA ACÚSTICA MATRIZ */}
-            <div className="rounded-3xl border border-[#ecb613]/40 bg-gradient-to-br from-[#0c0c12] to-[#14141e] p-8 md:p-10 space-y-6">
+            <div className="rounded-3xl border border-[#FFEEC8]/40 bg-gradient-to-br from-[#0c0c12] to-[#14141e] p-8 md:p-10 space-y-6">
               <div className="flex items-center gap-3">
-                <Radio className="text-[#ecb613]" size={28} />
+                <Radio className="text-[#FFEEC8]" size={28} />
                 <h3 className="font-syne text-2xl font-black uppercase text-white">
                   Matriz de Cobertura y Logística S-Class
                 </h3>
@@ -910,17 +910,17 @@ export default function ArtistCinematicProfile({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs">
                 <div className="rounded-2xl border border-white/10 bg-black/40 p-5 space-y-2">
-                  <span className="text-[#ecb613] font-bold text-lg block">12 W / pax</span>
+                  <span className="text-[#FFEEC8] font-bold text-lg block">12 W / pax</span>
                   <span className="text-white uppercase font-bold block">Interiores de Gala</span>
                   <p className="text-white/50 leading-relaxed">Presión acústica óptima sin fatiga auditiva. Inteligibilidad de la palabra hablada superior al 90%.</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/40 p-5 space-y-2">
-                  <span className="text-[#ecb613] font-bold text-lg block">18 W / pax</span>
+                  <span className="text-[#FFEEC8] font-bold text-lg block">18 W / pax</span>
                   <span className="text-white uppercase font-bold block">Exteriores & Fincas</span>
                   <p className="text-white/50 leading-relaxed">Reserva dinámica contra viento y atenuación natural en espacios abiertos de hasta 500 invitados.</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/40 p-5 space-y-2">
-                  <span className="text-[#AAD6CD] font-bold text-lg block">&lt; 75 dB SPL</span>
+                  <span className="text-[#FFEEC8] font-bold text-lg block">&lt; 75 dB SPL</span>
                   <span className="text-white uppercase font-bold block">VIMUME Sociosanitario</span>
                   <p className="text-white/50 leading-relaxed">Techo acústico inmutable en residencias de mayores para proteger la salud auditiva de los residentes.</p>
                 </div>
@@ -928,7 +928,7 @@ export default function ArtistCinematicProfile({
 
               <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between text-xs text-white/50 font-mono gap-3">
                 <span>Logística S-Class: Hub Central Méntrida (Toledo) • Furgonetas 14 plazas de convoy con backline integrado.</span>
-                <span className="text-[#ecb613]">0,50 €/km a partir del km 50 • Hotel (+80 €) si fin &ge; 01:00 AM o &gt; 200 km.</span>
+                <span className="text-[#FFEEC8]">0,50 €/km a partir del km 50 • Hotel (+80 €) si fin &ge; 01:00 AM o &gt; 200 km.</span>
               </div>
             </div>
           </motion.div>
@@ -943,7 +943,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 E. Propósito Superior & Retorno Social
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -958,7 +958,7 @@ export default function ArtistCinematicProfile({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
 
               <div className="md:col-span-8 rounded-3xl border border-white/10 bg-[#09090d] p-8 md:p-10 space-y-5">
-                <span className="rounded-full bg-[#AAD6CD]/10 border border-[#AAD6CD]/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#AAD6CD]">
+                <span className="rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
                   Neuroacústica & Frecuencia Gamma 40Hz
                 </span>
                 <h3 className="font-syne text-2xl sm:text-3xl font-bold uppercase text-white">
@@ -972,11 +972,11 @@ export default function ArtistCinematicProfile({
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
                   <div className="space-y-1">
-                    <span className="font-mono text-xs text-[#ecb613] font-bold uppercase block">&bull; SROI Multiplicador</span>
+                    <span className="font-mono text-xs text-[#FFEEC8] font-bold uppercase block">&bull; SROI Multiplicador</span>
                     <p className="text-xs text-white/50">Retorno social verificado de 4.2x por cada euro invertido en centros sociosanitarios.</p>
                   </div>
                   <div className="space-y-1">
-                    <span className="font-mono text-xs text-[#ecb613] font-bold uppercase block">&bull; Split Solidario 80/10/10</span>
+                    <span className="font-mono text-xs text-[#FFEEC8] font-bold uppercase block">&bull; Split Solidario 80/10/10</span>
                     <p className="text-xs text-white/50">El 10% de cada evento privado o corporativo de Edwin Agudelo subsidia sesiones VIMUME en residencias públicas.</p>
                   </div>
                 </div>
@@ -984,7 +984,7 @@ export default function ArtistCinematicProfile({
 
               <div className="md:col-span-4 rounded-3xl border border-white/10 bg-gradient-to-b from-[#0e0e14] to-[#081226] p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <Activity size={36} className="text-[#AAD6CD]" />
+                  <Activity size={36} className="text-[#FFEEC8]" />
                   <h4 className="font-syne text-xl font-bold uppercase text-white">
                     Homologación B2G & Techo Art. 118 LCSP
                   </h4>
@@ -994,7 +994,7 @@ export default function ArtistCinematicProfile({
                 </div>
                 <Link
                   href="/vimume/b2g"
-                  className="rounded-xl border border-[#AAD6CD]/40 bg-[#AAD6CD]/10 px-5 py-3.5 text-center font-mono text-xs font-bold uppercase tracking-widest text-[#AAD6CD] hover:bg-[#AAD6CD] hover:text-black transition-all"
+                  className="rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-5 py-3.5 text-center font-mono text-xs font-bold uppercase tracking-widest text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-all"
                 >
                   Ver Dossier Clínico VIMUME
                 </Link>
@@ -1013,7 +1013,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 F. Autoridad Institucional
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -1029,10 +1029,10 @@ export default function ArtistCinematicProfile({
               {RECOGNITIONS.map((rec, i) => (
                 <div
                   key={i}
-                  className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#ecb613]/40 transition-colors"
+                  className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#FFEEC8]/40 transition-colors"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-black text-[#ecb613]">
+                    <span className="font-mono text-2xl font-black text-[#FFEEC8]">
                       {rec.year}
                     </span>
                     <Trophy size={22} className="text-white/30" />
@@ -1040,7 +1040,7 @@ export default function ArtistCinematicProfile({
                   <h3 className="font-syne text-xl font-bold uppercase text-white">
                     {rec.award}
                   </h3>
-                  <p className="font-mono text-xs text-[#AAD6CD]">
+                  <p className="font-mono text-xs text-[#FFEEC8]">
                     {rec.organization}
                   </p>
                   <p className="text-xs text-white/60 leading-relaxed">
@@ -1057,11 +1057,11 @@ export default function ArtistCinematicProfile({
                 <span className="font-mono text-xs text-white/50 uppercase">Años de Oficio Real</span>
               </div>
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-[#ecb613] block">350+</span>
+                <span className="font-syne text-3xl sm:text-4xl font-black text-[#FFEEC8] block">350+</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Obras Orquestadas</span>
               </div>
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-[#AAD6CD] block">100%</span>
+                <span className="font-syne text-3xl sm:text-4xl font-black text-[#FFEEC8] block">100%</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Voz en Directo</span>
               </div>
               <div>
@@ -1081,7 +1081,7 @@ export default function ArtistCinematicProfile({
             className="space-y-12"
           >
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#D94F4F] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                 G. Reserva y Presupuesto
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -1096,7 +1096,7 @@ export default function ArtistCinematicProfile({
             <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 md:p-10 space-y-6 shadow-2xl">
               <div className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#D94F4F] font-bold">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                     Tarifa Oficial Directa
                   </span>
                   <h3 className="font-syne text-2xl font-black uppercase text-white mt-1">
@@ -1106,8 +1106,8 @@ export default function ArtistCinematicProfile({
                     Sin intermediarios. Kilometraje: 0,50 €/km después de los primeros 50 km.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-4 py-2 text-right">
-                  <span className="font-mono text-[10px] uppercase text-[#AAD6CD] block">Depósito Inicial</span>
+                <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-2 text-right">
+                  <span className="font-mono text-[10px] uppercase text-[#FFEEC8] block">Depósito Inicial</span>
                   <strong className="font-mono text-xs text-white">100,00 € en Stripe</strong>
                 </div>
               </div>

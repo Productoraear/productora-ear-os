@@ -81,13 +81,13 @@ export function SplineHeroSClass({
               {/* Columna Izquierda: Editorial EAR OS V2 */}
               <div className="flex-1 p-6 sm:p-10 lg:p-12 relative z-10 flex flex-col justify-center space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 text-[10px] font-mono uppercase tracking-widest w-fit">
-                  <Sparkles size={12} className="text-[#ecb613]" />
+                  <Sparkles size={12} className="text-[#FFEEC8]" />
                   <span>Productora EAR · Visual & Hardware S-Class</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.03em] leading-[1.05] text-white font-syne">
                   {title} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white font-bold">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white font-bold">
                     {subtitle}
                   </span>
                 </h1>
@@ -104,14 +104,14 @@ export function SplineHeroSClass({
                   </div>
                   <div>
                     <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 block">Resolución Visual</span>
-                    <span className="text-xs sm:text-sm font-mono font-bold text-[#ecb613]">LED P2.9 Novastar 4K</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-[#FFEEC8]">LED P2.9 Novastar 4K</span>
                   </div>
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
                     href={primaryCtaLink}
-                    className="px-5 py-3 rounded-xl bg-[#ecb613] text-black text-xs font-mono uppercase tracking-wider font-bold hover:bg-white transition-colors flex items-center gap-2 shadow-xl shadow-amber-500/10"
+                    className="px-5 py-3 rounded-xl bg-[#FFEEC8] text-black text-xs font-mono uppercase tracking-wider font-bold hover:bg-white transition-colors flex items-center gap-2 shadow-xl shadow-amber-500/10"
                   >
                     <span>{primaryCtaText}</span>
                     <ArrowRight size={14} />
@@ -131,7 +131,7 @@ export function SplineHeroSClass({
               <div className="flex-1 p-6 sm:p-10 flex flex-col justify-center items-center relative z-10">
                 <div className="w-full max-w-md bg-[#050508]/90 border border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 backdrop-blur-xl relative overflow-hidden">
                   {/* Glow decorativo */}
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-[#ecb613]/5 rounded-full blur-2xl pointer-events-none" />
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-[#FFEEC8]/5 rounded-full blur-2xl pointer-events-none" />
 
                   {/* Cabecera del Rack de Hardware */}
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -148,7 +148,7 @@ export function SplineHeroSClass({
                   <div className="p-4 rounded-xl bg-black border border-white/15 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 text-xs text-zinc-300 font-mono">
-                        <Tv size={14} className="text-[#ecb613]" />
+                        <Tv size={14} className="text-[#FFEEC8]" />
                         <span>LED WALL P2.9 Novastar HDR</span>
                       </div>
                       <span className="text-[9px] font-mono text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">
@@ -163,7 +163,7 @@ export function SplineHeroSClass({
                           key={i}
                           style={{ height: `${height}%` }}
                           className={`w-full rounded-t-sm transition-all duration-500 ${i % 3 === 0
-                              ? 'bg-[#ecb613]'
+                              ? 'bg-[#FFEEC8]'
                               : i % 2 === 0
                                 ? 'bg-amber-400/80'
                                 : 'bg-emerald-400/70'
@@ -183,7 +183,7 @@ export function SplineHeroSClass({
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                     <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
                       <div className="flex items-center gap-1.5 text-zinc-400 text-[10px]">
-                        <Volume2 size={12} className="text-[#ecb613]" />
+                        <Volume2 size={12} className="text-[#FFEEC8]" />
                         <span>Audio Master</span>
                       </div>
                       <div className="font-bold text-white text-[11px]">Bose F1 Model 812</div>

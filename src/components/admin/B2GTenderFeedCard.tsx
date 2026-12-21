@@ -62,8 +62,8 @@ interface StatusConfigEntry {
 const STATUS_CONFIG: Record<B2GTenderOpportunity['status'], StatusConfigEntry> = {
   NUEVA: {
     label: 'Nueva',
-    color: 'text-[#ecb613]',
-    bg: 'bg-[#ecb613]/10 border-[#ecb613]/30',
+    color: 'text-[#FFEEC8]',
+    bg: 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30',
   },
   ANALIZADA: {
     label: 'Analizada',
@@ -144,7 +144,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <span className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-widest flex items-center gap-1.5">
+          <span className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-widest flex items-center gap-1.5">
             <Landmark className="w-3.5 h-3.5" aria-hidden="true" /> Escáner de Licitaciones PLACSP · Art. 118 LCSP
           </span>
           <h2 className="text-xl md:text-2xl font-bold text-white mt-1">
@@ -158,7 +158,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
           type="button"
           onClick={() => void fetchTenders()}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/40 text-white text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-50"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFEEC8]/40 text-white text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           {loading ? 'Escaneando PLACSP...' : 'Refrescar Feed'}
@@ -174,7 +174,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
         </div>
         <div className="p-3 rounded-xl bg-[#09090d] border border-white/10">
           <span className="text-[10px] text-gray-500 font-mono uppercase">Pipeline B2G</span>
-          <p className="text-2xl font-bold text-[#ecb613] mt-1">
+          <p className="text-2xl font-bold text-[#FFEEC8] mt-1">
             {totalPipelineValue.toLocaleString('es-ES')} €
           </p>
         </div>
@@ -202,7 +202,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
           return (
             <article
               key={tender.id}
-              className={`p-5 rounded-2xl bg-[#09090d] border transition-all hover:border-[#ecb613]/30 ${
+              className={`p-5 rounded-2xl bg-[#09090d] border transition-all hover:border-[#FFEEC8]/30 ${
                 isUrgent ? 'border-orange-500/30' : 'border-white/10'
               }`}
             >
@@ -240,14 +240,14 @@ export function B2GTenderFeedCard(): React.JSX.Element {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-gray-400 mb-4">
                 <div className="flex items-start gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-[#258DCD] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Building2 className="w-3.5 h-3.5 text-[#BDBAB3] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <span className="text-gray-500 block">Órgano Contratante</span>
                     <span className="text-white">{tender.organoContratante}</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#AAD6CD] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <span className="text-gray-500 block">Municipio</span>
                     <span className="text-white">
@@ -257,10 +257,10 @@ export function B2GTenderFeedCard(): React.JSX.Element {
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CircleDollarSign className="w-3.5 h-3.5 text-[#ecb613] shrink-0 mt-0.5" aria-hidden="true" />
+                  <CircleDollarSign className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <span className="text-gray-500 block">Importe Base (sin IVA)</span>
-                    <span className="text-[#ecb613] text-base font-bold">
+                    <span className="text-[#FFEEC8] text-base font-bold">
                       {tender.importeBase.toLocaleString('es-ES')} €
                     </span>
                     <span className="text-gray-600 block">CPV: {tender.cpvCode}</span>
@@ -298,7 +298,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
                     type="button"
                     onClick={() => handleGenerateExpediente(tender.id)}
                     disabled={isGenerating}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-50"
                   >
                     {isGenerating ? (
                       <>
@@ -320,7 +320,7 @@ export function B2GTenderFeedCard(): React.JSX.Element {
                   href={`/checkout/presupuesto?format=vimume-b2g&entity=${encodeURIComponent(
                     tender.organoContratante,
                   )}&base=${tender.importeBase}`}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/40 text-white text-xs font-mono uppercase tracking-wider transition-all"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFEEC8]/40 text-white text-xs font-mono uppercase tracking-wider transition-all"
                 >
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Calcular Split Soberano
                 </Link>

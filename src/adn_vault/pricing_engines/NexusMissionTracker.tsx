@@ -49,14 +49,14 @@ const milestones: Milestone[] = [
 
 const DriftDetector: React.FC = () => {
     return (
-        <div className="bg-[#d4a855]/5 border border-[#d4a855]/20 rounded-[1.5rem] p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative group">
-            <div className="absolute top-0 left-0 w-1 h-full bg-[#d4a855] animate-pulse" />
+        <div className="bg-[#BDBAB3]/5 border border-[#BDBAB3]/20 rounded-[1.5rem] p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative group">
+            <div className="absolute top-0 left-0 w-1 h-full bg-[#BDBAB3] animate-pulse" />
             <div className="flex items-center gap-5 relative z-10">
-                <div className="p-3 bg-[#d4a855]/10 rounded-xl text-[#d4a855] shadow-[0_0_20px_rgba(212,168,85,0.1)]">
+                <div className="p-3 bg-[#BDBAB3]/10 rounded-xl text-[#BDBAB3] shadow-[0_0_20px_rgba(212,168,85,0.1)]">
                     <Zap size={22} className="animate-pulse" />
                 </div>
                 <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#d4a855]">V101 Drift Detector</h4>
+                    <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3]">V101 Drift Detector</h4>
                     <p className="text-[10px] text-white/40 uppercase font-black tracking-widest mt-1">
                         SSOT Alignment: <span className="text-green-400">98.4%</span>
                     </p>
@@ -69,7 +69,7 @@ const DriftDetector: React.FC = () => {
                     { label: 'LINT', ok: true },
                     { label: 'BUILD', ok: true }
                 ].map(gate => (
-                    <div key={gate.label} className="flex items-center gap-2 px-3 py-2 bg-black/60 rounded-xl border border-white/5 hover:border-[#d4a855]/30 transition-all">
+                    <div key={gate.label} className="flex items-center gap-2 px-3 py-2 bg-black/60 rounded-xl border border-white/5 hover:border-[#BDBAB3]/30 transition-all">
                         <div className={`w-1.5 h-1.5 rounded-full ${gate.ok ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)]' : 'bg-red-500'} animate-pulse`} />
                         <span className="text-[9px] font-black text-white/60 tracking-tighter uppercase">{gate.label}</span>
                     </div>
@@ -80,8 +80,8 @@ const DriftDetector: React.FC = () => {
 };
 
 const StateIndicator: React.FC<{ active: boolean; icon: LucideIcon; label: string }> = ({ active, icon: Icon, label }) => (
-    <div className={`flex items-center gap-1.5 px-2 py-1 rounded-md border transition-all ${active ? 'bg-[#d4a855]/10 border-[#d4a855]/30 text-[#d4a855]' : 'bg-black/20 border-white/5 text-white/10'}`}>
-        <Icon size={10} className={active ? 'text-[#d4a855]' : ''} />
+    <div className={`flex items-center gap-1.5 px-2 py-1 rounded-md border transition-all ${active ? 'bg-[#BDBAB3]/10 border-[#BDBAB3]/30 text-[#BDBAB3]' : 'bg-black/20 border-white/5 text-white/10'}`}>
+        <Icon size={10} className={active ? 'text-[#BDBAB3]' : ''} />
         <span className="text-[7px] font-black uppercase tracking-widest">{label}</span>
     </div>
 );
@@ -90,16 +90,16 @@ export const NexusMissionTracker: React.FC = () => {
   const totalProgress = Math.round(milestones.reduce((acc, m) => acc + m.progress, 0) / milestones.length);
 
   return (
-    <div className="glass-pane p-8 border-[#d4a855]/10 backdrop-blur-3xl relative overflow-hidden">
-      <div className="absolute -top-32 -right-32 w-80 h-80 bg-[#d4a855]/5 blur-[120px] rounded-full pointer-events-none" />
+    <div className="glass-pane p-8 border-[#BDBAB3]/10 backdrop-blur-3xl relative overflow-hidden">
+      <div className="absolute -top-32 -right-32 w-80 h-80 bg-[#BDBAB3]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <DriftDetector />
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8 relative z-10">
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <ShieldCheck size={16} className="text-[#d4a855]" />
-            <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-[#d4a855]">SSOT Deterministic Engine</h2>
+            <ShieldCheck size={16} className="text-[#BDBAB3]" />
+            <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-[#BDBAB3]">SSOT Deterministic Engine</h2>
           </div>
           <h3 className="text-4xl font-black text-white uppercase tracking-tighter leading-none">
             Governance V101 <span className="text-white/10 font-serif italic lowercase tracking-normal">omega</span>
@@ -110,8 +110,8 @@ export const NexusMissionTracker: React.FC = () => {
                 <p className="text-[9px] text-white/30 uppercase font-black tracking-[0.3em] mb-2">Global Authority</p>
                 <div className="text-5xl font-black text-white tracking-tighter leading-none">{totalProgress}%</div>
             </div>
-            <div className="w-14 h-14 rounded-full border-2 border-white/5 border-t-[#d4a855] flex items-center justify-center relative">
-                <Activity size={16} className="text-[#d4a855] animate-pulse" />
+            <div className="w-14 h-14 rounded-full border-2 border-white/5 border-t-[#BDBAB3] flex items-center justify-center relative">
+                <Activity size={16} className="text-[#BDBAB3] animate-pulse" />
             </div>
         </div>
       </div>
@@ -131,8 +131,8 @@ export const NexusMissionTracker: React.FC = () => {
                   </div>
                   <div className="flex flex-col">
                       <div className="flex items-center gap-3">
-                          <h4 className="text-lg font-black text-white uppercase tracking-tight group-hover:text-[#d4a855] transition-colors">{m.title}</h4>
-                          {m.status === 'HECHO' && <CheckCircle2 className="text-[#d4a855]" size={16} />}
+                          <h4 className="text-lg font-black text-white uppercase tracking-tight group-hover:text-[#BDBAB3] transition-colors">{m.title}</h4>
+                          {m.status === 'HECHO' && <CheckCircle2 className="text-[#BDBAB3]" size={16} />}
                           {m.isNecrosisFixed && (
                               <div className="flex items-center gap-1.5 px-2 py-0.5 bg-green-500/10 border border-green-500/20 rounded text-[7px] text-green-400 font-black uppercase tracking-widest">
                                   Necrosis Saneada
@@ -141,7 +141,7 @@ export const NexusMissionTracker: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-3 mt-1.5">
                           <span className="text-[8px] text-white/20 uppercase font-black tracking-[0.2em]">Source: {m.source}</span>
-                          <span className="text-[8px] text-[#d4a855]/40 uppercase font-black tracking-[0.2em]">Impact: {m.impactScore}</span>
+                          <span className="text-[8px] text-[#BDBAB3]/40 uppercase font-black tracking-[0.2em]">Impact: {m.impactScore}</span>
                       </div>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export const NexusMissionTracker: React.FC = () => {
                   {/* Drift Score Display */}
                   <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
                       <div className="text-[8px] font-black text-white/30 uppercase tracking-widest">Drift Score:</div>
-                      <div className={`text-[10px] font-black ${driftScore === 100 ? 'text-green-400' : 'text-[#d4a855]'}`}>{driftScore}%</div>
+                      <div className={`text-[10px] font-black ${driftScore === 100 ? 'text-green-400' : 'text-[#BDBAB3]'}`}>{driftScore}%</div>
                   </div>
                   {/* Triple State Matrix */}
                   <div className="flex gap-2">
@@ -166,7 +166,7 @@ export const NexusMissionTracker: React.FC = () => {
                       initial={{ width: 0 }}
                       animate={{ width: `${m.progress}%` }}
                       transition={{ duration: 1.5, ease: "circOut" }}
-                      className={`h-full ${m.status === 'HECHO' ? 'bg-[#d4a855]' : 'bg-[#d4a855]/60'} relative`}
+                      className={`h-full ${m.status === 'HECHO' ? 'bg-[#BDBAB3]' : 'bg-[#BDBAB3]/60'} relative`}
                   >
                       {m.status === 'EN_PROCESO' && (
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
@@ -201,12 +201,12 @@ export const NexusMissionTracker: React.FC = () => {
 
       <div className="mt-16 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
         <div className="flex items-center gap-4 opacity-40">
-            <ShieldCheck size={14} className="text-[#d4a855]" />
+            <ShieldCheck size={14} className="text-[#BDBAB3]" />
             <p className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">
                 SSOT AUTHORITY RECONCILED • V101 OMEGA
             </p>
         </div>
-        <div className="glass-pane px-6 py-2 border-[#d4a855]/20 flex items-center gap-3">
+        <div className="glass-pane px-6 py-2 border-[#BDBAB3]/20 flex items-center gap-3">
             <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/60">Fase 4: Prepared / Not Authorized</span>
         </div>

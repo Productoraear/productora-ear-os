@@ -104,7 +104,7 @@ export const AllianceNetwork = () => {
           </div>
           <div className="glass-pane p-4 bg-white/[0.02]">
             <span className="text-[9px] uppercase tracking-widest text-white/30 font-black">Misiones Activas</span>
-            <p className="text-2xl font-black text-[#d4a855] mt-1 tracking-tighter">18</p>
+            <p className="text-2xl font-black text-[#BDBAB3] mt-1 tracking-tighter">18</p>
           </div>
         </div>
 

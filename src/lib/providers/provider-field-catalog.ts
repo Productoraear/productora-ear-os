@@ -182,7 +182,7 @@ const G_IDENTIDAD: readonly ProviderFieldDef[] = [
   fp('ident.diferencial_2', 'Diferencial 2', 'identidad'),
   fp('ident.diferencial_3', 'Diferencial 3', 'identidad'),
   f('ident.logo_url', 'URL del logotipo', 'identidad', 'url'),
-  f('ident.color_marca', 'Color de marca (#hex)', 'identidad', 'text', { hint: 'Ej. #ecb613' }),
+  f('ident.color_marca', 'Color de marca (#hex)', 'identidad', 'text', { hint: 'Ej. #FFEEC8' }),
   f('ident.tipografia', 'Tipografía de marca', 'identidad'),
   fp('ident.premios', 'Premios y reconocimientos', 'identidad', 'list', { hint: 'Uno por línea' }),
   fp('tax.verticales_soportadas', 'Verticales soportadas', 'identidad', 'list', { hint: 'Verticales comerciales activas del proveedor' }),

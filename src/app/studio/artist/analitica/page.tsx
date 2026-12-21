@@ -95,7 +95,7 @@ async function AnalyticsSection() {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Analítica</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se declaran métricas
@@ -122,7 +122,7 @@ async function AnalyticsSection() {
       </header>
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin capturas en la ventana: no se generan cifras. Conecta una plataforma o
           importa un CSV para ver datos reales (source=demo).
         </div>
@@ -158,7 +158,7 @@ async function AnalyticsSection() {
                       {METRIC_LABELS[metro.metric] ?? metro.metric}
                     </span>
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.04]">
-                      <div className="h-full rounded-full bg-[#ecb613]/70" style={{ width: `${ratio}%` }} />
+                      <div className="h-full rounded-full bg-[#FFEEC8]/70" style={{ width: `${ratio}%` }} />
                     </div>
                     <span className="w-28 text-right font-mono text-[10px] text-white/40">
                       {metro.metric === 'revenue_cents'

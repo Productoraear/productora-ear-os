@@ -96,8 +96,8 @@ export const VIMUME_CLINICAL_SSOT = {
     metaphor: 'El colibrí de VIMUME no pretende revertir por sí solo la neurodegeneración del planeta; vierte con precisión milimétrica su gota acústica en cada ser humano, extrayendo el néctar de los recuerdos más profundos cuando todo lo demás parece perdido.',
     aestheticPillars: [
       'Aristocracia visual True Black: La vejez no es decadencia ni caridad asistencial, es sabiduría que merece máxima dignidad.',
-      'Acentos Violeta Neón (#8b5cf6) y Cyan Hielo (#AAD6CD): Transmiten rigor neurocientífico y tecnología médica de vanguardia.',
-      'Oro Noble (#ecb613): El brillo inquebrantable de la memoria viva.'
+      'Acentos Violeta Neón (#8b5cf6) y Cyan Hielo (#FFEEC8): Transmiten rigor neurocientífico y tecnología médica de vanguardia.',
+      'Oro Noble (#FFEEC8): El brillo inquebrantable de la memoria viva.'
     ]
   },
 

@@ -192,7 +192,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
         'src/app/(admin)/admin/layout.tsx'
       ],
       macro:
-        'UNIFICACIÓN CROMÁTICA S-CLASS: 1) Estandarizar fondos OLED profundos (#030305, #050507). 2) Fijar acentos canónicos: Oro (#ecb613) para Admin y Comercial, Rubí (#D94F4F) para Bodas y Acción, y Cyan (#ecb613) para Ciencia/VIMUME. 3) Eliminar grises lavados y gradientes violeta/azul AI-slop.',
+        'UNIFICACIÓN CROMÁTICA S-CLASS: 1) Estandarizar fondos OLED profundos (#080807, #050507). 2) Fijar acentos canónicos: Oro (#FFEEC8) para Admin y Comercial, Rubí (#E5412D) para Bodas y Acción, y Cyan (#FFEEC8) para Ciencia/VIMUME. 3) Eliminar grises lavados y gradientes violeta/azul AI-slop.',
       validation: 'npx tsc --noEmit -> Exit Code 0'
     };
   }
@@ -416,7 +416,7 @@ function resolveSemanticFiles(cleanInput: string): SemanticResolution {
       'src/app/(admin)/admin/page.tsx',
       'src/app/(admin)/admin/command-center/page.tsx'
     ],
-    macro: `Construir integración Full-Stack para: ${cleanInput}. Respetar arquitectura S-Class OLED (#030305, oro #ecb613), Next.js App Router (params async) y validación de tipos estricta.`,
+    macro: `Construir integración Full-Stack para: ${cleanInput}. Respetar arquitectura S-Class OLED (#080807, oro #FFEEC8), Next.js App Router (params async) y validación de tipos estricta.`,
     validation: 'npx tsc --noEmit -> Exit Code 0'
   };
 }

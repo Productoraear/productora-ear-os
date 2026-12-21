@@ -43,8 +43,8 @@ export default function Archetype6_FastMatchDispatch() {
       {/* 🚀 TOP FAST-MATCH SPEED BAR */}
       <div className="flex items-center justify-between z-10">
         <div className="flex items-center gap-1.5 bg-black/60 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
-          <Zap size={14} className="text-[#ecb613] fill-[#ecb613]" />
-          <span className="text-[10px] font-mono font-black text-[#ecb613] uppercase tracking-wider">
+          <Zap size={14} className="text-[#FFEEC8] fill-[#FFEEC8]" />
+          <span className="text-[10px] font-mono font-black text-[#FFEEC8] uppercase tracking-wider">
             FAST-MATCH & DISPATCH
           </span>
         </div>
@@ -65,21 +65,21 @@ export default function Archetype6_FastMatchDispatch() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -15 }}
           transition={{ duration: 0.25 }}
-          className="my-auto rounded-3xl overflow-hidden border border-[#ecb613]/40 bg-gradient-to-b from-[#14141c] to-[#09090d] shadow-2xl relative p-5 space-y-4"
+          className="my-auto rounded-3xl overflow-hidden border border-[#FFEEC8]/40 bg-gradient-to-b from-[#14141c] to-[#09090d] shadow-2xl relative p-5 space-y-4"
         >
           <div
             className="h-44 rounded-2xl bg-cover bg-center relative overflow-hidden border border-white/10"
             style={{ backgroundImage: `url(${activeFormat.image})` }}
           >
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-            <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 flex items-center gap-1 text-[10px] font-mono text-[#ecb613]">
+            <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/10 flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8]">
               <Sparkles size={12} />
               <span>{activeFormat.matchScore}% MATCH</span>
             </div>
 
             <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end">
               <div>
-                <span className="text-[9px] font-mono text-[#ecb613] uppercase font-bold block">
+                <span className="text-[9px] font-mono text-[#FFEEC8] uppercase font-bold block">
                   {activeFormat.musiciansCount} Músicos de Gala
                 </span>
                 <h3 className="text-xl font-black uppercase text-white font-syne truncate">
@@ -99,7 +99,7 @@ export default function Archetype6_FastMatchDispatch() {
           {/* Guarantee Badges */}
           <div className="grid grid-cols-2 gap-2 text-[10px] font-mono">
             <div className="bg-white/5 p-2 rounded-xl border border-white/5 flex items-center gap-2">
-              <ShieldCheck size={14} className="text-[#ecb613] shrink-0" />
+              <ShieldCheck size={14} className="text-[#FFEEC8] shrink-0" />
               <span className="text-white/80">Seguro RC 1M€</span>
             </div>
             <div className="bg-white/5 p-2 rounded-xl border border-white/5 flex items-center gap-2">
@@ -137,7 +137,7 @@ export default function Archetype6_FastMatchDispatch() {
                   handleSlideLock();
                 }
               }}
-              className="w-12 h-12 rounded-xl bg-[#ecb613] text-black flex items-center justify-center cursor-grab active:cursor-grabbing shadow-lg z-20"
+              className="w-12 h-12 rounded-xl bg-[#FFEEC8] text-black flex items-center justify-center cursor-grab active:cursor-grabbing shadow-lg z-20"
             >
               <Zap size={20} className="fill-black stroke-black" />
             </motion.div>

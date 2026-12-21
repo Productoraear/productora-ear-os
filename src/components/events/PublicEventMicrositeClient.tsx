@@ -97,7 +97,7 @@ export function PublicEventMicrositeClient({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <section id="rsvp" className="lg:col-span-6 rounded-[2px] border border-white/15 bg-[#0d0d0b] p-6 md:p-8 space-y-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
           Confirmación de asistencia (RSVP)
         </p>
         <h2 className="font-serif text-2xl text-[#FFFBF2] md:text-3xl">
@@ -162,7 +162,7 @@ export function PublicEventMicrositeClient({
                     }
                     className={`rounded-[2px] border px-2.5 py-1 font-mono text-[10px] ${
                       active
-                        ? 'border-[#ecb613] bg-[#ecb613]/20 text-[#FFEEC8]'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-[#FFEEC8]'
                         : 'border-white/15 bg-[#080807] text-[#BDBAB3]'
                     }`}
                   >
@@ -178,21 +178,21 @@ export function PublicEventMicrositeClient({
               type="checkbox"
               checked={needsBus}
               onChange={(e) => setNeedsBus(e.target.checked)}
-              className="accent-[#ecb613]"
+              className="accent-[#FFEEC8]"
             />
-            <Bus size={14} className="text-[#ecb613]" /> Reservar plaza en el autobús del evento
+            <Bus size={14} className="text-[#FFEEC8]" /> Reservar plaza en el autobús del evento
           </label>
 
           {rsvpNotice ? (
-            <p className="flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-3 py-2 text-xs text-[#FFEEC8]">
-              <CheckCircle2 size={14} className="text-[#ecb613]" /> {rsvpNotice}
+            <p className="flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-3 py-2 text-xs text-[#FFEEC8]">
+              <CheckCircle2 size={14} className="text-[#FFEEC8]" /> {rsvpNotice}
             </p>
           ) : null}
 
           <button
             type="submit"
             disabled={submittingRsvp}
-            className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 font-mono text-xs font-bold uppercase text-[#080807]"
+            className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-bold uppercase text-[#080807]"
           >
             <Send size={13} /> {submittingRsvp ? 'Enviando...' : 'Confirmar asistencia'}
           </button>
@@ -200,11 +200,11 @@ export function PublicEventMicrositeClient({
       </section>
 
       <section id="album" className="lg:col-span-6 rounded-[2px] border border-white/15 bg-[#0d0d0b] p-6 md:p-8 space-y-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
           Álbum Colaborativo QR en WebP
         </p>
         <h2 className="font-serif text-2xl text-[#FFFBF2] md:text-3xl flex items-center gap-2">
-          <Camera size={22} className="text-[#ecb613]" /> Sube tus fotos del evento
+          <Camera size={22} className="text-[#FFEEC8]" /> Sube tus fotos del evento
         </h2>
 
         <div className="space-y-3">
@@ -224,8 +224,8 @@ export function PublicEventMicrositeClient({
               className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2 text-xs text-[#FFFBF2]"
             />
           </div>
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-[2px] border border-dashed border-white/25 bg-[#080807] p-5 text-center hover:border-[#ecb613]">
-            <Upload size={20} className="text-[#ecb613] mb-1.5" />
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-[2px] border border-dashed border-white/25 bg-[#080807] p-5 text-center hover:border-[#FFEEC8]">
+            <Upload size={20} className="text-[#FFEEC8] mb-1.5" />
             <span className="text-xs text-[#FFFBF2]">
               {uploadingPhoto ? 'Subiendo foto...' : 'Seleccionar fotografía (WebP / JPEG / PNG)'}
             </span>

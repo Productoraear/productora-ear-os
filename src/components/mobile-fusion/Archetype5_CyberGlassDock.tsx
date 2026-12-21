@@ -39,7 +39,7 @@ export default function Archetype5_CyberGlassDock() {
         className="w-full bg-[#121218]/90 border border-white/15 backdrop-blur-2xl rounded-full p-2 px-4 flex items-center justify-between shadow-2xl z-20"
       >
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-pulse" />
           <span className="text-[10px] font-mono font-bold text-white uppercase tracking-wider">
             EAR OS LIVE · S-CLASS
           </span>
@@ -47,7 +47,7 @@ export default function Archetype5_CyberGlassDock() {
         <div className="flex items-center gap-2 text-[10px] font-mono">
           <span className="text-emerald-400 font-bold">{pax * 12}W RMS</span>
           <span className="text-white/40">|</span>
-          <span className="text-[#ecb613] font-bold">100€ LOCK</span>
+          <span className="text-[#FFEEC8] font-bold">100€ LOCK</span>
         </div>
       </motion.div>
 
@@ -61,7 +61,7 @@ export default function Archetype5_CyberGlassDock() {
 
         <div className="relative z-10 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
               NIVEL {activeTierIndex + 1}
             </span>
             <span className="text-[10px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded-md border border-white/10">
@@ -72,7 +72,7 @@ export default function Archetype5_CyberGlassDock() {
           <h3 className="text-2xl font-black uppercase tracking-tight text-white font-syne">
             {currentTier.name}
           </h3>
-          <p className="text-xs text-[#ecb613] font-medium line-clamp-1">
+          <p className="text-xs text-[#FFEEC8] font-medium line-clamp-1">
             {currentTier.subtitle}
           </p>
 
@@ -88,7 +88,7 @@ export default function Archetype5_CyberGlassDock() {
             </div>
             <div className="bg-black/50 backdrop-blur-md p-2 rounded-xl border border-white/5">
               <span className="text-[8px] font-mono text-white/50 block">TARIFA</span>
-              <span className="text-xs font-black text-[#ecb613]">{currentTier.basePrice}€</span>
+              <span className="text-xs font-black text-[#FFEEC8]">{currentTier.basePrice}€</span>
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function Archetype5_CyberGlassDock() {
               key={tier.id}
               onClick={() => setActiveTierIndex(idx)}
               className={`py-2 px-1 min-h-[48px] touch-manipulation rounded-xl text-center transition-all ${isActive
-                  ? 'bg-[#ecb613] text-black font-black shadow-lg shadow-[#ecb613]/20 scale-[1.02]'
+                  ? 'bg-[#FFEEC8] text-black font-black shadow-lg shadow-[#FFEEC8]/20 scale-[1.02]'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
             >
@@ -122,13 +122,13 @@ export default function Archetype5_CyberGlassDock() {
           onClick={() => setIsDrawerOpen(true)}
           className="flex-1 py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase font-mono flex items-center justify-center gap-1.5 transition-all"
         >
-          <ChevronUp size={16} className="text-[#ecb613]" />
+          <ChevronUp size={16} className="text-[#FFEEC8]" />
           <span>Configurar Rider</span>
         </button>
 
         <button
           onClick={handleStripeLock}
-          className="flex-1 py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#ecb613]/30 active:scale-95 transition-all"
+          className="flex-1 py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#FFEEC8]/30 active:scale-95 transition-all"
         >
           <span>Bloquear 100€</span>
           <ArrowRight size={16} />
@@ -143,7 +143,7 @@ export default function Archetype5_CyberGlassDock() {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="absolute inset-x-0 bottom-0 top-16 bg-[#0c0c12]/95 backdrop-blur-3xl border-t border-[#ecb613]/40 rounded-t-[2.5rem] p-6 z-50 flex flex-col justify-between"
+            className="absolute inset-x-0 bottom-0 top-16 bg-[#0c0c12]/95 backdrop-blur-3xl border-t border-[#FFEEC8]/40 rounded-t-[2.5rem] p-6 z-50 flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -160,7 +160,7 @@ export default function Archetype5_CyberGlassDock() {
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-mono">
                   <span className="text-white/60">Asistentes previstos</span>
-                  <span className="font-bold text-[#ecb613]">{pax} personas</span>
+                  <span className="font-bold text-[#FFEEC8]">{pax} personas</span>
                 </div>
                 <input
                   type="range"
@@ -168,7 +168,7 @@ export default function Archetype5_CyberGlassDock() {
                   max="400"
                   value={pax}
                   onChange={(e) => setPax(Number(e.target.value))}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export default function Archetype5_CyberGlassDock() {
 
             <button
               onClick={handleStripeLock}
-              className="w-full py-4 rounded-2xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20"
+              className="w-full py-4 rounded-2xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/20"
             >
               <span>Confirmar Bloqueo y Cerrar Rider</span>
               <ArrowRight size={16} />

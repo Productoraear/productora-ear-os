@@ -43,7 +43,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     description: 'En EAR OS te ahorras más de 1.800€ al año. Recibe el 80% neto de tu caché sin cuotas fijas, con pasarela blindada y deducción fiscal VIMUME del 80% (Ley 49/2002) para tus parejas.',
     ctaText: 'Reclamar Ficha & Activar contratación directa transparente',
     icon: DollarSign,
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   B: {
     badge: 'RESERVA BLINDADA · Stripe (reserva segura) 100€',
@@ -51,7 +51,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red S-Class transmite prestigio y seriedad inmediata.',
     ctaText: 'Reclamar Ficha & Activar Garantía Stripe',
     icon: ShieldCheck,
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   C: {
     badge: 'MODELO HÍBRIDO · RED DE ÉLITE S-CLASS',
@@ -59,7 +59,7 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
     description: 'Ahorro directo sin intermediarios, cobro ágil garantizado y homologación acústica y técnica con soporte 24/7 de Productora EAR para bodas de alta distinción en tu provincia.',
     ctaText: 'Reclamar Ficha Homologada S-Class',
     icon: Sparkles,
-    accentColor: '#D94F4F'
+    accentColor: '#E5412D'
   }
 };
 
@@ -111,9 +111,9 @@ export const ClaimProfileTrigger: React.FC<ClaimProfileTriggerProps> = ({ provid
 
   return (
     <>
-      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#12121a] to-[#0a0a0f] border border-[#ecb613]/30 shadow-lg space-y-3">
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#12121a] to-[#0a0a0f] border border-[#FFEEC8]/30 shadow-lg space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-wider font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-wider font-bold">
             <IconComponent size={16} />
             <span>{currentVariant.headline}</span>
           </div>
@@ -122,7 +122,7 @@ export const ClaimProfileTrigger: React.FC<ClaimProfileTriggerProps> = ({ provid
           </span>
         </div>
 
-        <div className="inline-block px-2.5 py-0.5 rounded-md bg-[#ecb613]/10 border border-[#ecb613]/30 text-[10px] font-mono font-bold text-[#ecb613]">
+        <div className="inline-block px-2.5 py-0.5 rounded-md bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[10px] font-mono font-bold text-[#FFEEC8]">
           {currentVariant.badge}
         </div>
 
@@ -133,7 +133,7 @@ export const ClaimProfileTrigger: React.FC<ClaimProfileTriggerProps> = ({ provid
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
           <button
             onClick={handleClaimClick}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#ecb613] hover:bg-[#d4a311] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+            className="w-full py-2.5 px-3 rounded-xl bg-[#FFEEC8] hover:bg-[#d4a311] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
           >
             {isClaimed ? (
               <>

@@ -17,7 +17,7 @@ export function CommercialEventCalculator(): React.JSX.Element {
       aria-label="Calculadora comercial de eventos — Terminal Soberano Multi-Gremio"
       aria-describedby="commercial-event-calculator-description"
       data-testid="commercial-event-calculator"
-      className="w-full bg-[#030305] text-white"
+      className="w-full bg-[#080807] text-white"
     >
       <p id="commercial-event-calculator-description" className="sr-only">
         Planificador de riqueza nupcial con 14 partidas, packs canónicos de

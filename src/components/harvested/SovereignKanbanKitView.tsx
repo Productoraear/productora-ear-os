@@ -78,14 +78,14 @@ export function SovereignKanbanKitView() {
           <button
             type="button"
             onClick={() => setViewMode('board')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${viewMode === 'board' ? 'bg-[#ecb613] text-zinc-950 font-bold' : 'text-zinc-400'}`}
+            className={`px-3 py-1.5 rounded-lg transition-all ${viewMode === 'board' ? 'bg-[#FFEEC8] text-zinc-950 font-bold' : 'text-zinc-400'}`}
           >
             Tablero
           </button>
           <button
             type="button"
             onClick={() => setViewMode('list')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${viewMode === 'list' ? 'bg-[#ecb613] text-zinc-950 font-bold' : 'text-zinc-400'}`}
+            className={`px-3 py-1.5 rounded-lg transition-all ${viewMode === 'list' ? 'bg-[#FFEEC8] text-zinc-950 font-bold' : 'text-zinc-400'}`}
           >
             Lista
           </button>
@@ -112,7 +112,7 @@ export function SovereignKanbanKitView() {
                       className="p-3.5 rounded-xl bg-zinc-900/80 border border-white/5 space-y-2 shadow-lg"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono">
-                        <span className="text-[#ecb613] font-bold">{task.category}</span>
+                        <span className="text-[#FFEEC8] font-bold">{task.category}</span>
                         <span className="text-zinc-500 flex items-center gap-1">
                           <Clock className="w-3 h-3" /> {task.time}
                         </span>

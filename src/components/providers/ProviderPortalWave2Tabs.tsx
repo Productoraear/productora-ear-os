@@ -49,7 +49,7 @@ const TEMP_BADGE: Readonly<Record<LeadTemperature, { label: string; cls: string 
   },
   TIBIO: {
     label: 'TIBIO',
-    cls: 'border-[#ecb613]/50 bg-[#ecb613]/15 text-[#FFEEC8]',
+    cls: 'border-[#FFEEC8]/50 bg-[#FFEEC8]/15 text-[#FFEEC8]',
   },
   FRIO: {
     label: 'FRÍO',
@@ -210,7 +210,7 @@ export function ProviderPortalWave2Tabs({
         <button
           type="button"
           onClick={() => void fetchWorkspace()}
-          className="text-[#ecb613] underline"
+          className="text-[#FFEEC8] underline"
         >
           Reintentar
         </button>
@@ -224,10 +224,10 @@ export function ProviderPortalWave2Tabs({
   return (
     <div className="space-y-6">
       {/* Cabecera contextual por vertical (6 verticales canónicas) */}
-      <div className="rounded-2xl border border-[#ecb613]/30 bg-[#09090d] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#09090d] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/15 font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
+            <span className="px-2.5 py-0.5 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
               Vertical: {workspace.verticalContext.badge}
             </span>
             <span className="px-2.5 py-0.5 rounded-[2px] border border-white/15 bg-white/5 font-mono text-[10px] uppercase tracking-wider text-[#BDBAB3]">
@@ -248,7 +248,7 @@ export function ProviderPortalWave2Tabs({
         <ul className="space-y-1 text-xs text-[#BDBAB3]">
           {workspace.verticalContext.checklist.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <CheckCircle2 size={13} className="shrink-0 text-[#ecb613]" />
+              <CheckCircle2 size={13} className="shrink-0 text-[#FFEEC8]" />
               <span>{item}</span>
             </li>
           ))}
@@ -256,7 +256,7 @@ export function ProviderPortalWave2Tabs({
       </div>
 
       {notice ? (
-        <div className="rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2.5 text-xs text-[#FFEEC8] flex items-center justify-between">
+        <div className="rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs text-[#FFEEC8] flex items-center justify-between">
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice(null)} className="font-mono text-[10px] underline">
             Cerrar
@@ -271,7 +271,7 @@ export function ProviderPortalWave2Tabs({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-bold text-[#FFFBF2] uppercase tracking-wide flex items-center gap-2">
-                  <Activity size={16} className="text-[#ecb613]" />
+                  <Activity size={16} className="text-[#FFEEC8]" />
                   Embudo Visual en 5 Pasos (Métricas reales sin capar)
                 </h3>
                 <p className="text-xs text-[#BDBAB3]">
@@ -280,7 +280,7 @@ export function ProviderPortalWave2Tabs({
               </div>
               <a
                 href={`/api/portal/proveedor/leads/export?slug=${encodeURIComponent(workspace.providerSlug)}`}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs text-[#FFFBF2] hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs text-[#FFFBF2] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
               >
                 <Download size={14} />
                 <span>Exportar Leads CSV (Gratis)</span>
@@ -293,7 +293,7 @@ export function ProviderPortalWave2Tabs({
                   key={step.step}
                   className="rounded-[2px] border border-white/10 bg-[#0b0b0f] p-4 space-y-1"
                 >
-                  <span className="font-mono text-[10px] text-[#ecb613] uppercase">
+                  <span className="font-mono text-[10px] text-[#FFEEC8] uppercase">
                     Paso {step.step}
                   </span>
                   <p className="font-serif text-2xl text-[#FFFBF2] tabular-nums">{step.count}</p>
@@ -316,7 +316,7 @@ export function ProviderPortalWave2Tabs({
                 <button
                   type="button"
                   onClick={() => void fetchWorkspace()}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-[#BDBAB3] hover:text-[#ecb613]"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-[#BDBAB3] hover:text-[#FFEEC8]"
                 >
                   <RefreshCw size={12} /> Actualizar
                 </button>
@@ -337,7 +337,7 @@ export function ProviderPortalWave2Tabs({
                       onClick={() => setSelectedLeadId(lead.id)}
                       className={`w-full text-left rounded-[2px] border p-4 transition-colors space-y-2 ${
                         isActive
-                          ? 'border-[#ecb613] bg-[#ecb613]/10'
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
                           : 'border-white/10 bg-[#09090d] hover:border-white/25'
                       }`}
                     >
@@ -377,7 +377,7 @@ export function ProviderPortalWave2Tabs({
                       <p className="font-mono text-xs text-[#BDBAB3]">
                         Teléfono: {activeLead.unlockedByVendor ? activeLead.clientPhoneMasked : 'Protegido hasta reserva'} · {activeLead.pax} invitados · Presupuesto {formatEur(activeLead.budgetCents)}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] text-[#ecb613]">
+                      <p className="mt-1 font-mono text-[11px] text-[#FFEEC8]">
                         Ventana SLA 24 h: {SLA_LABEL[activeLead.slaStage]} ({activeLead.slaRemainingMinutes} min restantes)
                       </p>
                     </div>
@@ -394,7 +394,7 @@ export function ProviderPortalWave2Tabs({
                               `Solicitud desbloqueada (-${activeLead.unlockCreditCost} créditos de proveedor).`,
                             )
                           }
-                          className="rounded-[2px] border border-[#ecb613] bg-[#ecb613]/15 px-3 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807]"
+                          className="rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8]/15 px-3 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
                         >
                           Desbloquear lead ({activeLead.unlockCreditCost} créditos)
                         </button>
@@ -429,7 +429,7 @@ export function ProviderPortalWave2Tabs({
                           key={msg.id}
                           className={`rounded-[2px] border p-3 text-xs ${
                             msg.sender === 'VENDOR'
-                              ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#FFFBF2] ml-6'
+                              ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFFBF2] ml-6'
                               : msg.sender === 'SYSTEM'
                                 ? 'border-emerald-500/30 bg-emerald-950/30 text-emerald-200'
                                 : 'border-white/10 bg-[#0b0b0f] text-[#BDBAB3] mr-6'
@@ -466,7 +466,7 @@ export function ProviderPortalWave2Tabs({
                               }),
                             )
                           }
-                          className="rounded-[2px] border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-[#FFEEC8] hover:border-[#ecb613]"
+                          className="rounded-[2px] border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-[#FFEEC8] hover:border-[#FFEEC8]"
                         >
                           {tpl.title}
                         </button>
@@ -480,7 +480,7 @@ export function ProviderPortalWave2Tabs({
                       value={replyBody}
                       onChange={(e) => setReplyBody(e.target.value)}
                       placeholder="Escribe tu respuesta al cliente..."
-                      className="flex-1 rounded-[2px] border border-white/15 bg-[#080807] p-2.5 text-xs text-[#FFFBF2] focus:border-[#ecb613] focus:outline-none"
+                      className="flex-1 rounded-[2px] border border-white/15 bg-[#080807] p-2.5 text-xs text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -494,7 +494,7 @@ export function ProviderPortalWave2Tabs({
                           'Mensaje enviado al hilo del cliente.',
                         );
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold text-[#080807] hover:bg-[#FFEEC8] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold text-[#080807] hover:bg-[#FFEEC8] disabled:opacity-50"
                     >
                       <Send size={13} /> Enviar
                     </button>
@@ -511,7 +511,7 @@ export function ProviderPortalWave2Tabs({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
             <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-              <ImageIcon size={16} className="text-[#ecb613]" />
+              <ImageIcon size={16} className="text-[#FFEEC8]" />
               Galería WebP Drag & Drop (Filtro Anti-Marcas de Agua)
             </h3>
 
@@ -527,10 +527,10 @@ export function ProviderPortalWave2Tabs({
                 void handleFileUpload(e.dataTransfer.files);
               }}
               className={`flex flex-col items-center justify-center rounded-[2px] border border-dashed p-6 text-center cursor-pointer transition-colors ${
-                dragActive ? 'border-[#ecb613] bg-[#ecb613]/10' : 'border-white/20 bg-[#09090d]'
+                dragActive ? 'border-[#FFEEC8] bg-[#FFEEC8]/10' : 'border-white/20 bg-[#09090d]'
               }`}
             >
-              <Upload size={22} className="text-[#ecb613] mb-2" />
+              <Upload size={22} className="text-[#FFEEC8] mb-2" />
               <span className="text-sm text-[#FFFBF2] font-medium">
                 Arrastra imágenes WebP / JPEG / PNG limpias (sin marcas de agua)
               </span>
@@ -589,7 +589,7 @@ export function ProviderPortalWave2Tabs({
 
           <section className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
             <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-              <Video size={16} className="text-[#ecb613]" />
+              <Video size={16} className="text-[#FFEEC8]" />
               Vídeos por ID (YouTube Sin Cookies / Vimeo)
             </h3>
             <div className="space-y-3">
@@ -601,7 +601,7 @@ export function ProviderPortalWave2Tabs({
                     onClick={() => setVideoProvider(prov)}
                     className={`flex-1 rounded-[2px] border py-2 font-mono text-xs uppercase ${
                       videoProvider === prov
-                        ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#FFEEC8]'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                         : 'border-white/15 bg-[#09090d] text-[#BDBAB3]'
                     }`}
                   >
@@ -638,7 +638,7 @@ export function ProviderPortalWave2Tabs({
                     'Vídeo añadido con embed seguro sin cookies.',
                   );
                 }}
-                className="w-full rounded-[2px] bg-[#ecb613] py-2 font-mono text-xs font-bold text-[#080807] hover:bg-[#FFEEC8] disabled:opacity-50"
+                className="w-full rounded-[2px] bg-[#FFEEC8] py-2 font-mono text-xs font-bold text-[#080807] hover:bg-[#FFEEC8] disabled:opacity-50"
               >
                 Añadir vídeo por ID
               </button>
@@ -679,7 +679,7 @@ export function ProviderPortalWave2Tabs({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
             <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-              <QrCode size={16} className="text-[#ecb613]" />
+              <QrCode size={16} className="text-[#FFEEC8]" />
               Enlace /valorar y QR Descargable
             </h3>
             <p className="text-xs text-[#BDBAB3]">
@@ -691,7 +691,7 @@ export function ProviderPortalWave2Tabs({
                 alt={`QR Valorar ${workspace.businessName}`}
                 width={112}
                 height={112}
-                className="h-28 w-28 rounded-[2px] border border-[#ecb613]/40 bg-[#FFFBF2] p-1.5"
+                className="h-28 w-28 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFFBF2] p-1.5"
               />
               <div className="space-y-2 text-xs">
                 <p className="font-mono text-[11px] text-[#FFEEC8] break-all">
@@ -701,7 +701,7 @@ export function ProviderPortalWave2Tabs({
                   <a
                     href={workspace.reputation.qrSvgDataUri}
                     download={`qr-valorar-${workspace.providerSlug}.svg`}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#ecb613] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
                   >
                     <Download size={12} /> Descargar QR SVG
                   </a>
@@ -717,7 +717,7 @@ export function ProviderPortalWave2Tabs({
             </div>
 
             <div className="border-t border-white/10 pt-4 space-y-2">
-              <span className="font-mono text-[11px] uppercase text-[#ecb613]">
+              <span className="font-mono text-[11px] uppercase text-[#FFEEC8]">
                 Widget / Sello Oficial para tu web
               </span>
               <pre className="overflow-x-auto rounded-[2px] border border-white/10 bg-black p-3 font-mono text-[10px] text-[#BDBAB3]">
@@ -738,7 +738,7 @@ export function ProviderPortalWave2Tabs({
 
           <section className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
             <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-              <Award size={16} className="text-[#ecb613]" />
+              <Award size={16} className="text-[#FFEEC8]" />
               Opiniones Recibidas ({workspace.reputation.totalReviews})
             </h3>
             {workspace.reputation.reviews.length === 0 ? (
@@ -750,7 +750,7 @@ export function ProviderPortalWave2Tabs({
                 <div key={rev.id} className="rounded-[2px] border border-white/10 bg-[#0b0b0f] p-4 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <strong className="text-[#FFFBF2]">{rev.clientName}</strong>
-                    <span className="font-mono text-[#ecb613]">{rev.rating}/5 ★ · {rev.eventDate}</span>
+                    <span className="font-mono text-[#FFEEC8]">{rev.rating}/5 ★ · {rev.eventDate}</span>
                   </div>
                   <p className="text-xs text-[#BDBAB3]">{rev.comment}</p>
                   <div className="flex gap-2 pt-1">
@@ -775,7 +775,7 @@ export function ProviderPortalWave2Tabs({
                           'Respuesta publicada en la reseña.',
                         )
                       }
-                      className="rounded-[2px] bg-[#ecb613] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
+                      className="rounded-[2px] bg-[#FFEEC8] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
                     >
                       Responder
                     </button>
@@ -792,10 +792,10 @@ export function ProviderPortalWave2Tabs({
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* auraWallet exclusivo proveedor (5-15 créditos/lead) */}
-            <section className="lg:col-span-6 rounded-2xl border border-[#ecb613]/30 bg-[#07070a]/90 p-5 space-y-4">
+            <section className="lg:col-span-6 rounded-2xl border border-[#FFEEC8]/30 bg-[#07070a]/90 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-                  <Coins size={16} className="text-[#ecb613]" />
+                  <Coins size={16} className="text-[#FFEEC8]" />
                   Cartera de Créditos de Proveedor (auraWallet)
                 </h3>
                 <span className="font-serif text-2xl text-[#FFEEC8] tabular-nums">
@@ -819,7 +819,7 @@ export function ProviderPortalWave2Tabs({
                         `Recarga acreditada: +${pack} créditos de proveedor.`,
                       )
                     }
-                    className="rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807]"
+                    className="rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
                   >
                     +{pack} créditos
                   </button>
@@ -830,7 +830,7 @@ export function ProviderPortalWave2Tabs({
             {/* Simulador ROI */}
             <section className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
               <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-                <TrendingUp size={16} className="text-[#ecb613]" />
+                <TrendingUp size={16} className="text-[#FFEEC8]" />
                 Simulador ROI en Directo
               </h3>
               <div className="grid grid-cols-2 gap-4 text-xs">
@@ -843,7 +843,7 @@ export function ProviderPortalWave2Tabs({
                     step={50}
                     value={roiTicketEur}
                     onChange={(e) => setRoiTicketEur(Number(e.target.value))}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                 </label>
                 <label className="space-y-1">
@@ -855,7 +855,7 @@ export function ProviderPortalWave2Tabs({
                     step={1}
                     value={roiMonthlyEvents}
                     onChange={(e) => setRoiMonthlyEvents(Number(e.target.value))}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                 </label>
               </div>
@@ -881,7 +881,7 @@ export function ProviderPortalWave2Tabs({
             <section className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-[#ecb613]" />
+                  <ShieldCheck size={16} className="text-[#FFEEC8]" />
                   Panel «Euro a Euro» ({workspace.euroAEuro.commissionMode === 'DIRECT_0_COMMISSION' ? 'Fundador 0% Comisión' : 'Reparto 80/10/10'})
                 </h3>
                 <span className="font-mono text-xs text-emerald-300">
@@ -901,7 +901,7 @@ export function ProviderPortalWave2Tabs({
                   <span className="font-mono text-[10px] text-[#BDBAB3]">Plataforma</span>
                   <p className="font-mono font-bold text-[#FFFBF2]">{formatEur(workspace.euroAEuro.platformCents)}</p>
                 </div>
-                <div className="rounded-[2px] border border-[#ecb613]/30 bg-[#ecb613]/10 p-3">
+                <div className="rounded-[2px] border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 p-3">
                   <span className="font-mono text-[10px] text-[#FFEEC8]">VIMUME</span>
                   <p className="font-mono font-bold text-[#FFEEC8]">{formatEur(workspace.euroAEuro.vimumeCents)}</p>
                 </div>
@@ -915,7 +915,7 @@ export function ProviderPortalWave2Tabs({
             <section className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#07070a]/90 p-5 space-y-5">
               <div className="space-y-2">
                 <h3 className="text-sm font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-                  <Users size={15} className="text-[#ecb613]" />
+                  <Users size={15} className="text-[#FFEEC8]" />
                   Programa de Afiliación ({workspace.affiliate.ratePct} %)
                 </h3>
                 <p className="text-xs text-[#BDBAB3]">
@@ -925,7 +925,7 @@ export function ProviderPortalWave2Tabs({
                   <button
                     type="button"
                     onClick={() => void runAction('REGISTER_AFFILIATE', {}, 'Enlace de afiliación 5% activado.')}
-                    className="rounded-[2px] border border-[#ecb613] bg-[#ecb613]/15 px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8]"
+                    className="rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8]/15 px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8]"
                   >
                     <Sparkles size={11} className="inline mr-1" /> Activar afiliación 5%
                   </button>
@@ -944,7 +944,7 @@ export function ProviderPortalWave2Tabs({
 
               <div className="border-t border-white/10 pt-4 space-y-2">
                 <h4 className="text-sm font-bold text-[#FFFBF2] uppercase flex items-center gap-2">
-                  <Layers size={15} className="text-[#ecb613]" />
+                  <Layers size={15} className="text-[#FFEEC8]" />
                   Gestión de Visibilidad y Baja (Pausa Gratuita)
                 </h4>
                 <p className="text-xs text-[#BDBAB3]">

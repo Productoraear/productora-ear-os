@@ -61,7 +61,7 @@ const DOCTRINE_CARDS: readonly DoctrineCard[] = [
   {
     id: 'split-soberano',
     label: 'pago directo transparente',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     metric: '80 / 10 / 10',
     detail:
       '80% Artista · 10% EAR OS · 10% VIMUME. Inmutable en cada liquidación firmada.',
@@ -69,7 +69,7 @@ const DOCTRINE_CARDS: readonly DoctrineCard[] = [
   {
     id: 'reserva garantizada',
     label: 'reserva garantizada',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     metric: '100 € · SHA-256',
     detail:
       'Firma criptográfica válida 24-72h. Depósito 100% reembolsable si no encaja la fecha.',
@@ -166,7 +166,7 @@ export default function AcgPage() {
   const totalRoutes = SMOKE_TEST_ROUTES.length;
 
   return (
-    <main className="min-h-screen bg-[#030305] text-[#f5f1e8] pt-28 pb-24 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-[#f5f1e8] pt-28 pb-24 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -273,9 +273,9 @@ export default function AcgPage() {
                     style={{
                       color:
                         route.method === 'GET'
-                          ? '#ecb613'
+                          ? '#FFEEC8'
                           : route.method === 'POST'
-                            ? '#ecb613'
+                            ? '#FFEEC8'
                             : route.method === 'PUT'
                               ? '#10B981'
                               : '#EF4444',

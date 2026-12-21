@@ -4,7 +4,7 @@ import React, { useCallback, useId, useMemo, useState } from 'react';
 
 /**
  * DiviTransmuter — EAR OS v2
- * Componente de transmutación visual OLED (#030305).
+ * Componente de transmutación visual OLED (#080807).
  * S-Class: sin imports muertos, tipos estrictos, cero `any`.
  * A11Y: aria-labels, roles ARIA, live regions y estados accesibles.
  */
@@ -18,7 +18,7 @@ interface DiviTransmuterProps {
   readonly className?: string;
 }
 
-const OLED_BG = '#030305' as const;
+const OLED_BG = '#080807' as const;
 const OLED_BORDER = 'rgba(255,255,255,0.08)' as const;
 const OLED_TEXT = '#E6E6E6' as const;
 const OLED_ACCENT = '#7CFFB2' as const;

@@ -20,22 +20,22 @@ import Link from 'next/link';
  */
 export default function ODS2030Page() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🖼️ HERO SECTION */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#050505]" />
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ecb613]/5 blur-[150px] rounded-full" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFEEC8]/5 blur-[150px] rounded-full" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10 text-center space-y-8">
           <Link 
             href="/vimume" 
-            className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/40 hover:text-[#ecb613] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/40 hover:text-[#FFEEC8] transition-colors mb-8"
           >
             <ArrowLeft size={14} /> Volver al Hub VIMUME
           </Link>
           <h1 className="text-6xl md:text-9xl font-black uppercase tracking-tighter leading-none italic">
             AGENDA <br />
-            <span className="text-[#ecb613]">2030 / ODS</span>
+            <span className="text-[#FFEEC8]">2030 / ODS</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/50 max-w-3xl mx-auto italic">
             "Navalcarnero y el Envejecimiento Activo de Élite. Cumplimiento de objetivos internacionales mediante innovación social."
@@ -55,12 +55,12 @@ export default function ODS2030Page() {
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="p-12 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 group hover:bg-[#ecb613]/5 transition-all"
+              className="p-12 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 group hover:bg-[#FFEEC8]/5 transition-all"
             >
-              <ods.icon size={32} className="text-[#ecb613]" />
+              <ods.icon size={32} className="text-[#FFEEC8]" />
               <div className="space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#ecb613]">{ods.label}</p>
-                <h3 className="text-3xl font-black italic uppercase tracking-tighter group-hover:text-[#ecb613] transition-colors">{ods.title}</h3>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">{ods.label}</p>
+                <h3 className="text-3xl font-black italic uppercase tracking-tighter group-hover:text-[#FFEEC8] transition-colors">{ods.title}</h3>
               </div>
               <p className="text-white/40 text-sm leading-relaxed italic">"{ods.desc}"</p>
             </motion.div>
@@ -70,7 +70,7 @@ export default function ODS2030Page() {
 
       {/* 📖 B2G CONTENT */}
       <section className="px-6 py-20 max-w-4xl mx-auto space-y-24">
-        <article className="prose prose-invert prose-zinc max-w-none prose-h2:text-4xl prose-h2:font-black prose-h2:uppercase prose-h2:tracking-tighter prose-h2:italic prose-p:text-lg prose-p:text-white/60 prose-strong:text-[#ecb613]">
+        <article className="prose prose-invert prose-zinc max-w-none prose-h2:text-4xl prose-h2:font-black prose-h2:uppercase prose-h2:tracking-tighter prose-h2:italic prose-p:text-lg prose-p:text-white/60 prose-strong:text-[#FFEEC8]">
           <h2>1. El Reto de la Soledad No Deseada</h2>
           <p>
             Las administraciones municipales se enfrentan al reto demográfico del siglo XXI. VIMUME ofrece un <strong>Protocolo de Intervención Sensorial</strong> que convierte el presupuesto municipal en un activo de salud pública real y medible.
@@ -90,7 +90,7 @@ export default function ODS2030Page() {
         {/* 📋 PROPOSAL BLUEPRINT */}
         <div className="bg-white/5 p-12 rounded-[4rem] border border-white/10 space-y-12">
           <div className="space-y-4">
-            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-[#ecb613]">Pack VIMUME Social</h3>
+            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-[#FFEEC8]">Pack VIMUME Social</h3>
             <p className="text-white/40 text-sm italic">Blueprint de implementación para Ayuntamientos.</p>
           </div>
           <div className="grid gap-6">
@@ -99,8 +99,8 @@ export default function ODS2030Page() {
               { title: "VIMUME Tracker para Gestión", desc: "Panel de métricas en tiempo real para justificación presupuestaria." },
               { title: "Jornada Intergeneracional", desc: "Evento de cierre para reconectar nietos y abuelos en el municipio." }
             ].map((row, i) => (
-              <div key={i} className="flex items-center gap-6 p-8 bg-black/40 rounded-3xl border border-white/5 group hover:border-[#ecb613]/30 transition-all">
-                <Target size={24} className="text-[#ecb613]/40 group-hover:text-[#ecb613] transition-colors" />
+              <div key={i} className="flex items-center gap-6 p-8 bg-black/40 rounded-3xl border border-white/5 group hover:border-[#FFEEC8]/30 transition-all">
+                <Target size={24} className="text-[#FFEEC8]/40 group-hover:text-[#FFEEC8] transition-colors" />
                 <div className="space-y-1">
                   <p className="font-black text-sm uppercase tracking-tighter">{row.title}</p>
                   <p className="text-white/40 text-xs italic">"{row.desc}"</p>
@@ -112,17 +112,17 @@ export default function ODS2030Page() {
       </section>
 
       {/* 🧲 LEAD MAGNET & RECURSIVE LINKING */}
-      <section className="px-6 py-32 bg-[#ecb613]/5 border-y border-[#ecb613]/10">
+      <section className="px-6 py-32 bg-[#FFEEC8]/5 border-y border-[#FFEEC8]/10">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-8">
             <h2 className="text-5xl font-black uppercase italic tracking-tighter leading-none">
               Dossier para <br />
-              <span className="text-[#ecb613]">Administraciones</span>
+              <span className="text-[#FFEEC8]">Administraciones</span>
             </h2>
             <p className="text-white/50 text-xl leading-relaxed italic">
               "Descargue el informe detallado sobre cómo VIMUME ayuda al cumplimiento de los ODS en el ámbito municipal."
             </p>
-            <button className="px-12 py-5 bg-[#ecb613] text-black rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-3 hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
+            <button className="px-12 py-5 bg-[#FFEEC8] text-black rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-3 hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
               <Download size={18} /> Descargar Dossier ODS
             </button>
           </div>
@@ -137,13 +137,13 @@ export default function ODS2030Page() {
               <Link 
                 key={i} 
                 href={link.href}
-                className="p-8 bg-black border border-white/5 rounded-3xl flex items-center justify-between group hover:border-[#ecb613]/50 transition-all"
+                className="p-8 bg-black border border-white/5 rounded-3xl flex items-center justify-between group hover:border-[#FFEEC8]/50 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <link.icon size={20} className="text-[#ecb613]/40 group-hover:text-[#ecb613]" />
+                  <link.icon size={20} className="text-[#FFEEC8]/40 group-hover:text-[#FFEEC8]" />
                   <span className="font-black text-sm uppercase tracking-tighter group-hover:translate-x-2 transition-transform">{link.title}</span>
                 </div>
-                <ArrowLeft size={16} className="rotate-180 text-white/20 group-hover:text-[#ecb613]" />
+                <ArrowLeft size={16} className="rotate-180 text-white/20 group-hover:text-[#FFEEC8]" />
               </Link>
             ))}
           </div>

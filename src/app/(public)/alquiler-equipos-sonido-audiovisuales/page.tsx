@@ -123,7 +123,7 @@ export default function AlquilerAudiovisualesPage() {
   )}?text=Hola,%20busco%20presupuesto%20para%20alquiler%20de%20pantalla%20LED%20y%20sonido`;
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-20 px-4">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-24 pb-20 px-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_JSON_LD) }}
@@ -137,7 +137,7 @@ export default function AlquilerAudiovisualesPage() {
         {/* HEADER AUDIOVISUAL S-CLASS */}
         <div className="border-b border-white/10 pb-12">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="bg-[#ecb613]/10 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+            <span className="bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
               <Tv size={14} /> Arsenal Técnico B2B // Cobertura Nacional
             </span>
             <span className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono px-3 py-1 rounded-full uppercase">
@@ -177,7 +177,7 @@ export default function AlquilerAudiovisualesPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#ecb613]">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#FFEEC8]">
                   <Tv size={24} />
                 </div>
                 <h3 className="text-xl font-bold font-fraunces text-white">
@@ -188,13 +188,13 @@ export default function AlquilerAudiovisualesPage() {
                 </p>
                 <ul className="space-y-2 text-xs text-white/50">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-[#ecb613]" /> Resolución 4K HDR P2.9
+                    <CheckCircle2 size={14} className="text-[#FFEEC8]" /> Resolución 4K HDR P2.9
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-[#ecb613]" /> Estructuras Truss en Aluminio
+                    <CheckCircle2 size={14} className="text-[#FFEEC8]" /> Estructuras Truss en Aluminio
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-[#ecb613]" /> Escalador &amp; Procesador de Vídeo
+                    <CheckCircle2 size={14} className="text-[#FFEEC8]" /> Escalador &amp; Procesador de Vídeo
                   </li>
                 </ul>
               </div>

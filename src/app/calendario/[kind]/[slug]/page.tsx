@@ -92,7 +92,7 @@ export default async function EntityCalendarPage({ params, searchParams }: PageP
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white w-full overflow-x-hidden selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-white w-full overflow-x-hidden selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -120,7 +120,7 @@ export default async function EntityCalendarPage({ params, searchParams }: PageP
 
         <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 grid gap-4 sm:grid-cols-3">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
               <CalendarDays size={13} /> Titularidad
             </div>
             <p className="text-[11px] text-zinc-400">
@@ -132,7 +132,7 @@ export default async function EntityCalendarPage({ params, searchParams }: PageP
             </p>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
               <Lock size={13} /> Bloqueo
             </div>
             <p className="text-[11px] text-zinc-400">
@@ -141,7 +141,7 @@ export default async function EntityCalendarPage({ params, searchParams }: PageP
             </p>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
               <ShieldCheck size={13} /> Sincronización
             </div>
             <p className="text-[11px] text-zinc-400">

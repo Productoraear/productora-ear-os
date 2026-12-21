@@ -52,7 +52,7 @@ const ENTRY_CARDS: readonly EntryCard[] = Object.freeze([
     title: 'Música en Directo & Artistas S-Class',
     subtitle:
       'Edwin Agudelo (Tenor Lírico), Mariachis de Gala, Cuerdas y Fiesta. Selección de alta gama con presupuesto cerrado y fianza 100% deducible.',
-    accentHex: '#ecb613',
+    accentHex: '#FFEEC8',
     accentGlow: 'rgba(236,182,19,0.22)',
     icon: CalendarCheck,
     priceLabel: 'Tarifa Base Solista',
@@ -71,7 +71,7 @@ const ENTRY_CARDS: readonly EntryCard[] = Object.freeze([
     title: 'Contratación Pública & Festejos',
     subtitle:
       'Tramitación express bajo Contrato Menor (Art. 118 LCSP). Conciertos de gala, grandes mariachis y ciclos culturales sin burocracia.',
-    accentHex: '#D94F4F',
+    accentHex: '#E5412D',
     accentGlow: 'rgba(255,43,68,0.22)',
     icon: Building2,
     priceLabel: 'Techo Contrato Menor',
@@ -90,7 +90,7 @@ const ENTRY_CARDS: readonly EntryCard[] = Object.freeze([
     title: 'Directorio Homologado de Proveedores',
     subtitle:
       'El censo nupcial y de eventos más riguroso de España. Filtro de calidad con verificación de sedes y contacto gestionado por Productora EAR.',
-    accentHex: '#ecb613',
+    accentHex: '#FFEEC8',
     accentGlow: 'rgba(0,229,255,0.22)',
     icon: Layers,
     priceLabel: 'Garantía Homologada',
@@ -114,8 +114,8 @@ export default function SovereignEntryBifurcation(): React.JSX.Element {
       <div className="mx-auto max-w-6xl">
         {/* Cabecera clara y directa */}
         <div className="mb-8 flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#09090d]/80 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ecb613] backdrop-blur-md">
-            <Sparkles size={13} className="text-[#ecb613]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#09090d]/80 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FFEEC8] backdrop-blur-md">
+            <Sparkles size={13} className="text-[#FFEEC8]" aria-hidden="true" />
             Ecosistema Productora EAR
           </span>
           <h1 className="mt-3 text-xl font-bold text-white tracking-tight">
@@ -222,15 +222,15 @@ export default function SovereignEntryBifurcation(): React.JSX.Element {
         </div>
 
         {/* 🌟 VIMUME: EL OCÉANO AZUL ARTÍSTICO Y SANITARIO DE EDWIN AGUDELO */}
-        <div className="mt-10 overflow-hidden rounded-3xl border border-[#ecb613]/30 bg-gradient-to-r from-[#030305] via-[#090915] to-[#030305] p-6 sm:p-8 backdrop-blur-md relative shadow-2xl">
+        <div className="mt-10 overflow-hidden rounded-3xl border border-[#FFEEC8]/30 bg-gradient-to-r from-[#080807] via-[#090915] to-[#080807] p-6 sm:p-8 backdrop-blur-md relative shadow-2xl">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#ecb613]/10 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFEEC8]/10 blur-3xl"
           />
 
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8]">
                 <HeartHandshake size={13} />
                 <span>Impacto Social · VIMUME</span>
               </div>
@@ -242,15 +242,15 @@ export default function SovereignEntryBifurcation(): React.JSX.Element {
               </p>
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-mono text-zinc-400 pt-1">
                 <span className="flex items-center gap-1.5 text-zinc-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8]" />
                   Modelo 182 AEAT
                 </span>
                 <span className="flex items-center gap-1.5 text-zinc-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8]" />
                   Certificado ESG / RSC
                 </span>
                 <span className="flex items-center gap-1.5 text-zinc-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8]" />
                   Acreditación Clínica
                 </span>
               </div>
@@ -261,7 +261,7 @@ export default function SovereignEntryBifurcation(): React.JSX.Element {
                 href="https://viajemusicalporlamemoria.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-2xl bg-[#ecb613] hover:bg-[#66F0FF] text-black font-mono text-sm font-bold px-6 py-3.5 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:scale-105"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] hover:bg-[#66F0FF] text-black font-mono text-sm font-bold px-6 py-3.5 transition-all shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:scale-105"
               >
                 <span>Conocer VIMUME</span>
                 <ExternalLink size={15} />

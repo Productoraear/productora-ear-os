@@ -66,7 +66,7 @@ export default function VendorPromocionesPage() {
             active: true,
             validUntil: '2026-12-31'
           })}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all self-start sm:self-auto shadow-lg shadow-amber-950/40"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all self-start sm:self-auto shadow-lg shadow-amber-950/40"
         >
           <Plus size={14} />
           <span>Crear Promoción</span>
@@ -83,7 +83,7 @@ export default function VendorPromocionesPage() {
               key={promo.id}
               className={`p-6 rounded-3xl border backdrop-blur-xl transition-all relative space-y-4 ${
                 promo.active 
-                  ? 'bg-[#09090d]/90 border-[#ecb613]/40 shadow-xl shadow-amber-500/5' 
+                  ? 'bg-[#09090d]/90 border-[#FFEEC8]/40 shadow-xl shadow-amber-500/5' 
                   : 'bg-[#09090d]/40 border-white/5 opacity-60'
               }`}
             >
@@ -143,7 +143,7 @@ export default function VendorPromocionesPage() {
           <div className="bg-[#09090d] border border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center border-b border-white/10 pb-4">
               <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2">
-                <Sparkles size={16} className="text-[#ecb613]" />
+                <Sparkles size={16} className="text-[#FFEEC8]" />
                 <span>Editar Promoción / Oferta</span>
               </h3>
               <button
@@ -162,7 +162,7 @@ export default function VendorPromocionesPage() {
                   value={editingPromo.title}
                   onChange={(e) => setEditingPromo({ ...editingPromo, title: e.target.value })}
                   required
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -173,7 +173,7 @@ export default function VendorPromocionesPage() {
                   value={editingPromo.description}
                   onChange={(e) => setEditingPromo({ ...editingPromo, description: e.target.value })}
                   required
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -183,7 +183,7 @@ export default function VendorPromocionesPage() {
                   <select
                     value={editingPromo.discountType}
                     onChange={(e) => setEditingPromo({ ...editingPromo, discountType: e.target.value as any })}
-                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#FFEEC8]"
                   >
                     <option value="PERCENT">Porcentaje (%)</option>
                     <option value="FIXED">Importe Fijo (€)</option>
@@ -199,7 +199,7 @@ export default function VendorPromocionesPage() {
                     onChange={(e) => setEditingPromo({ ...editingPromo, value: e.target.value })}
                     placeholder="ej. 10% o Regalo"
                     required
-                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export default function VendorPromocionesPage() {
                   value={editingPromo.validUntil}
                   onChange={(e) => setEditingPromo({ ...editingPromo, validUntil: e.target.value })}
                   required
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export default function VendorPromocionesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-bold uppercase hover:bg-amber-400"
+                  className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-bold uppercase hover:bg-amber-400"
                 >
                   Guardar Promoción
                 </button>

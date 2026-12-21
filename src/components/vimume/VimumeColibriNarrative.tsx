@@ -42,7 +42,7 @@ export function VimumeColibriNarrative() {
         <section className="relative rounded-[2.5rem] bg-gradient-to-b from-[#090810] via-[#050508] to-black border border-white/10 p-6 sm:p-12 overflow-hidden shadow-[0_0_90px_rgba(139,92,246,0.08)]">
       {/* GLOW ATMOSFÉRICO */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-[#8b5cf6]/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
@@ -52,8 +52,8 @@ export function VimumeColibriNarrative() {
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-gradient-to-tr from-black via-[#0d0a1a] to-[#1a1528] border border-[#8b5cf6]/40 p-8 flex items-center justify-center shadow-[0_0_60px_rgba(139,92,246,0.25)] group">
             
             {/* AURA CIRCULAR ORBITAL */}
-            <div className="absolute inset-2 rounded-full border border-dashed border-[#AAD6CD]/30 animate-spin" style={{ animationDuration: '40s' }} />
-            <div className="absolute inset-6 rounded-full border border-dotted border-[#ecb613]/20" />
+            <div className="absolute inset-2 rounded-full border border-dashed border-[#FFEEC8]/30 animate-spin" style={{ animationDuration: '40s' }} />
+            <div className="absolute inset-6 rounded-full border border-dotted border-[#FFEEC8]/20" />
 
             {/* SVG ILUSTRADO DE ALTA PRECISIÓN: EL COLIBRÍ S-CLASS */}
             <svg 
@@ -65,21 +65,21 @@ export function VimumeColibriNarrative() {
               <defs>
                 <linearGradient id="colibriWings" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#8b5cf6" />
-                  <stop offset="50%" stopColor="#AAD6CD" />
-                  <stop offset="100%" stopColor="#ecb613" />
+                  <stop offset="50%" stopColor="#FFEEC8" />
+                  <stop offset="100%" stopColor="#FFEEC8" />
                 </linearGradient>
                 <linearGradient id="colibriBody" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#ffffff" />
                   <stop offset="100%" stopColor="#8b5cf6" />
                 </linearGradient>
                 <linearGradient id="dropGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#AAD6CD" />
-                  <stop offset="100%" stopColor="#258DCD" />
+                  <stop offset="0%" stopColor="#FFEEC8" />
+                  <stop offset="100%" stopColor="#BDBAB3" />
                 </linearGradient>
               </defs>
 
               {/* Pico largo y afilado de precisión */}
-              <path d="M70,95 L15,100 L70,98 Z" fill="#ecb613" />
+              <path d="M70,95 L15,100 L70,98 Z" fill="#FFEEC8" />
 
               {/* Cabeza y ojo */}
               <circle cx="75" cy="95" r="14" fill="url(#colibriBody)" />
@@ -122,7 +122,7 @@ export function VimumeColibriNarrative() {
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] font-mono text-[#ecb613] tracking-widest uppercase font-bold block">
+            <span className="text-[10px] font-mono text-[#FFEEC8] tracking-widest uppercase font-bold block">
               IDENTIDAD VISUAL Y SOBERANÍA
             </span>
             <h4 className="text-xl font-bold font-syne text-white uppercase">
@@ -137,13 +137,13 @@ export function VimumeColibriNarrative() {
         {/* COLUMNA DERECHA: LA FÁBULA Y EL RIGOR ÉTICO (7 COLS) */}
         <div className="lg:col-span-7 space-y-6">
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase font-bold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
             <Quote size={13} />
             <span>LA FILOSOFÍA // PROTOCOLO COLIBRÍ</span>
           </div>
 
           <h3 className="text-3xl sm:text-4xl font-black uppercase text-white font-syne leading-tight">
-            "Yo solo hago <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#AAD6CD] to-[#8b5cf6]">mi parte</span>"
+            "Yo solo hago <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#FFEEC8] to-[#8b5cf6]">mi parte</span>"
           </h3>
 
           {/* LA FÁBULA TEXTUAL */}
@@ -170,11 +170,11 @@ export function VimumeColibriNarrative() {
               <p className="text-xs text-zinc-300 mt-1">Cero condescendencia. Máxima sobriedad y solemnidad médica.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
-              <span className="text-[10px] font-mono text-[#AAD6CD] block uppercase font-bold">Cyan Hielo</span>
+              <span className="text-[10px] font-mono text-[#FFEEC8] block uppercase font-bold">Cyan Hielo</span>
               <p className="text-xs text-zinc-300 mt-1">Evidencia clínica, pulso biológico y aire sináptico limpio.</p>
             </div>
             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
-              <span className="text-[10px] font-mono text-[#ecb613] block uppercase font-bold">Oro Noble</span>
+              <span className="text-[10px] font-mono text-[#FFEEC8] block uppercase font-bold">Oro Noble</span>
               <p className="text-xs text-zinc-300 mt-1">El valor inestimable de la memoria y la historia de una vida.</p>
             </div>
           </div>

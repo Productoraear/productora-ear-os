@@ -177,7 +177,7 @@ export const MOODBOARD_AESTHETICS = [
     name: "Black Tie & Velvet Gala",
     badge: "LUXURY & MINIMAL",
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop&q=80",
-    color: "#ecb613",
+    color: "#FFEEC8",
     acousticTarget: "Presión Acústica Cristalina sonido profesional calibrado",
     recommendedFormat: "cuarteto-imperial",
     quoteBonus: 0

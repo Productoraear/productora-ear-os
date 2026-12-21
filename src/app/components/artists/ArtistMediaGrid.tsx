@@ -36,7 +36,7 @@ export const ArtistMediaGrid: React.FC<ArtistMediaGridProps> = ({ displayName })
             <div key={asset.id} className="bg-[#0b0b0b] border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-white/10 transition-all group">
               <div className="space-y-4">
                 <div className="flex justify-between items-start">
-                  <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
+                  <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
                     {asset.type === 'IMAGE' && <ImageIcon size={20} />}
                     {asset.type === 'VIDEO' && <Video size={20} />}
                     {asset.type === 'AUDIO' && <Music size={20} />}
@@ -57,7 +57,7 @@ export const ArtistMediaGrid: React.FC<ArtistMediaGridProps> = ({ displayName })
                 <button className="flex-1 bg-white/5 text-white py-3 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all flex items-center justify-center gap-2">
                   Ver Asset <ExternalLink size={12} />
                 </button>
-                <button className="bg-white text-black p-3 rounded-xl hover:bg-[#ecb613] transition-colors">
+                <button className="bg-white text-black p-3 rounded-xl hover:bg-[#FFEEC8] transition-colors">
                   <Download size={14} />
                 </button>
               </div>

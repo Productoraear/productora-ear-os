@@ -71,7 +71,7 @@ function Particles() {
   const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uIntent: { value: 0 },
-    uColor: { value: new Color('#d4a855') },
+    uColor: { value: new Color('#BDBAB3') },
   }), []);
 
   const particles = useMemo(() => {
@@ -160,8 +160,8 @@ export default function GravityEngine() {
       <div className="fixed inset-0 pointer-events-none z-0 bg-[#050505] overflow-hidden">
         {/* Fallback Aura: High Fidelity CSS Gradients */}
         <div className="absolute top-[-10%] left-[-10%] w-[120%] h-[120%] opacity-20">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#d4a855]/10 rounded-full blur-[120px] animate-pulse" />
-          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-[#d4a855]/5 rounded-full blur-[80px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#BDBAB3]/10 rounded-full blur-[120px] animate-pulse" />
+          <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-[#BDBAB3]/5 rounded-full blur-[80px]" />
         </div>
       </div>
     );

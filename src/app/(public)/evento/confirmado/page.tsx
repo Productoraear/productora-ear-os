@@ -27,7 +27,7 @@ export default async function EventConfirmedPage({ searchParams }: PageProps) {
   const kind = /^[a-z_]{3,20}$/.test(rawKind) ? rawKind : 'servicios';
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white w-full overflow-x-hidden flex items-center justify-center px-4 py-24">
+    <main className="min-h-screen bg-[#080807] text-white w-full overflow-x-hidden flex items-center justify-center px-4 py-24">
       <div className="w-full max-w-xl rounded-3xl bg-[#09090d]/80 border border-emerald-500/25 backdrop-blur-md p-8 space-y-5 text-center">
         <div className="mx-auto size-14 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
           <CheckCircle2 className="w-7 h-7 text-emerald-400" />
@@ -60,7 +60,7 @@ export default async function EventConfirmedPage({ searchParams }: PageProps) {
           )}
           <Link
             href="/evento"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ecb613] text-black font-bold font-mono text-xs hover:bg-[#f5d273] transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs hover:bg-[#f5d273] transition-all"
           >
             <Lock size={13} /> Volver al plano del evento
           </Link>

@@ -85,7 +85,7 @@ export default function AddExpenseModal({
           <div className="flex items-center gap-2.5">
             <div
               aria-hidden="true"
-              className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]"
+              className="p-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]"
             >
               <DollarSign size={18} aria-hidden="true" />
             </div>
@@ -108,7 +108,7 @@ export default function AddExpenseModal({
             type="button"
             onClick={handleClose}
             aria-label="Cerrar modal de nuevo gasto"
-            className="p-2 text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+            className="p-2 text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -124,7 +124,7 @@ export default function AddExpenseModal({
               htmlFor="expense-description"
               className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5"
             >
-              <FileText size={13} className="text-[#ecb613]" aria-hidden="true" /> Concepto del Gasto *
+              <FileText size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Concepto del Gasto *
             </label>
             <input
               id="expense-description"
@@ -135,7 +135,7 @@ export default function AddExpenseModal({
               aria-label="Concepto del gasto"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-sm font-sans placeholder:text-white/20"
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-sm font-sans placeholder:text-white/20"
               placeholder="Ej: Señal Solista Edwin Agudelo (350 € Base)"
             />
           </div>
@@ -146,7 +146,7 @@ export default function AddExpenseModal({
                 htmlFor="expense-amount"
                 className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5"
               >
-                <DollarSign size={13} className="text-[#ecb613]" aria-hidden="true" /> Importe (€) *
+                <DollarSign size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Importe (€) *
               </label>
               <input
                 id="expense-amount"
@@ -160,7 +160,7 @@ export default function AddExpenseModal({
                 inputMode="decimal"
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-sm font-jetbrains placeholder:text-white/20"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-sm font-jetbrains placeholder:text-white/20"
                 placeholder="0.00"
               />
             </div>
@@ -169,7 +169,7 @@ export default function AddExpenseModal({
                 htmlFor="expense-date"
                 className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5"
               >
-                <Calendar size={13} className="text-[#ecb613]" aria-hidden="true" /> Fecha *
+                <Calendar size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Fecha *
               </label>
               <input
                 id="expense-date"
@@ -180,7 +180,7 @@ export default function AddExpenseModal({
                 aria-label="Fecha del gasto"
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-sm font-mono"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-sm font-mono"
               />
             </div>
           </div>
@@ -190,7 +190,7 @@ export default function AddExpenseModal({
               htmlFor="expense-category"
               className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5"
             >
-              <Tag size={13} className="text-[#ecb613]" aria-hidden="true" /> Categoría del Presupuesto *
+              <Tag size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Categoría del Presupuesto *
             </label>
             <select
               id="expense-category"
@@ -200,7 +200,7 @@ export default function AddExpenseModal({
               aria-label="Categoría del presupuesto"
               value={formData.categoryId}
               onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-              className="w-full px-4 py-3 bg-[#12121a] border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-sm font-sans"
+              className="w-full px-4 py-3 bg-[#12121a] border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-sm font-sans"
             >
               <option value="">Seleccionar Categoría</option>
               {categories.map((category) => (
@@ -228,7 +228,7 @@ export default function AddExpenseModal({
               aria-label="Proveedor homologado del directorio EAR OS"
               value={formData.vendorId}
               onChange={(e) => setFormData({ ...formData, vendorId: e.target.value })}
-              className="w-full px-4 py-3 bg-[#12121a] border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-sm font-sans"
+              className="w-full px-4 py-3 bg-[#12121a] border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-sm font-sans"
             >
               <option value="">Vincular Proveedor (Opcional)</option>
               {vendors.map((vendor) => (
@@ -257,7 +257,7 @@ export default function AddExpenseModal({
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               rows={2}
-              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] text-white text-xs font-sans placeholder:text-white/20"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] text-white text-xs font-sans placeholder:text-white/20"
               placeholder="Detalles sobre depósito Hold 100 €, acústica sonido profesional calibrado o fechas..."
             />
           </div>
@@ -267,14 +267,14 @@ export default function AddExpenseModal({
               type="button"
               onClick={handleClose}
               aria-label="Cancelar y cerrar el formulario de nuevo gasto"
-              className="px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white/70 text-xs font-mono rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+              className="px-5 py-2.5 bg-white/5 hover:bg-white/10 text-white/70 text-xs font-mono rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               aria-label="Registrar el nuevo gasto en el presupuesto"
-              className="px-6 py-2.5 bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black font-black text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 transition-all transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+              className="px-6 py-2.5 bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black font-black text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/20 transition-all transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
             >
               Registrar Gasto
             </button>

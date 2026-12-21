@@ -49,7 +49,7 @@ interface VoiceTimbreOption {
   subtitle: string;
   description: string;
   sampleAudio?: string;
-  accent: "#ecb613" | "#ecb613";
+  accent: "#FFEEC8" | "#FFEEC8";
   profile?: VoiceProfile;
 }
 
@@ -66,7 +66,7 @@ const TIMBRE_OPTIONS: VoiceTimbreOption[] = [
       EDWIN_PROFILE?.description ??
       "Timbre soberano de Edwin Agudelo para baladas, boleros y dedicatorias de boda.",
     sampleAudio: EDWIN_PROFILE?.sampleAudio,
-    accent: "#ecb613",
+    accent: "#FFEEC8",
     profile: EDWIN_PROFILE,
   },
   {
@@ -76,7 +76,7 @@ const TIMBRE_OPTIONS: VoiceTimbreOption[] = [
     description:
       "Mezcla estereofónica de la voz líder de Edwin con una soprano ceremonial para un cierre coral inolvidable.",
     sampleAudio: DUO_SAMPLE,
-    accent: "#ecb613",
+    accent: "#FFEEC8",
     profile: SOPRANO_PROFILE,
   },
 ];

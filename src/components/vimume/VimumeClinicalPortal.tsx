@@ -84,7 +84,7 @@ export function VimumeClinicalPortal() {
       <section className="relative rounded-[2.5rem] bg-[#050508] border border-white/10 p-6 sm:p-12 overflow-hidden shadow-[0_0_90px_rgba(139,92,246,0.1)]">
         {/* GLOW DE FONDO */}
         <div className="absolute -top-24 left-1/3 w-[500px] h-[500px] bg-[#8b5cf6]/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute -bottom-24 right-10 w-[400px] h-[400px] bg-[#ecb613]/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -bottom-24 right-10 w-[400px] h-[400px] bg-[#FFEEC8]/10 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="relative z-10 space-y-8">
 
@@ -104,11 +104,11 @@ export function VimumeClinicalPortal() {
               <Activity size={12} />
               <span>40 HZ GAMMA • N=45 (p &lt; 0.05)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F] text-[10px] font-mono tracking-widest uppercase font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D] text-[10px] font-mono tracking-widest uppercase font-bold">
               <ShieldCheck size={12} />
               <span>&lt; 75 dB SPL CALIBRADO</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
               <Sparkles size={12} />
               <span>LEY 49/2002 • 80% DEDUCCIÓN</span>
             </div>
@@ -118,7 +118,7 @@ export function VimumeClinicalPortal() {
           <div className="space-y-4 max-w-5xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[1.05]">
               Intervención Neuroacústica de Precisión y{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#AAD6CD] to-[#ecb613]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#FFEEC8] to-[#FFEEC8]">
                 Mecenazgo de Alto Impacto
               </span>
             </h1>
@@ -146,13 +146,13 @@ export function VimumeClinicalPortal() {
               type="button"
               data-proactive-zone="evidencia"
               onClick={() => setActiveTab('evidencia')}
-              className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#AAD6CD]/40 flex items-center justify-between group transition-all text-left cursor-pointer"
+              className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#FFEEC8]/40 flex items-center justify-between group transition-all text-left cursor-pointer"
             >
               <div>
-                <span className="text-[10px] font-mono text-[#AAD6CD] block uppercase font-bold">Evidencia Clínica & Audio</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] block uppercase font-bold">Evidencia Clínica & Audio</span>
                 <h4 className="text-sm font-bold text-white">40 Hz DSP & Estudio N=45</h4>
               </div>
-              <ArrowRight size={16} className="text-zinc-400 group-hover:text-[#AAD6CD] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={16} className="text-zinc-400 group-hover:text-[#FFEEC8] group-hover:translate-x-1 transition-transform" />
             </button>
 
             <a
@@ -284,12 +284,12 @@ export function VimumeClinicalPortal() {
               <div className="rounded-[2.5rem] bg-gradient-to-b from-[#090910] to-black border border-white/10 p-6 sm:p-10 space-y-8">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase font-bold">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
                       <Speaker size={13} />
                       <span>RIDER ACÚSTICO INSTITUCIONAL // HARDWARE Y CALIBRACIÓN IN SITU</span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
-                      Entrega Física de la Presión Sonora: <span className="text-[#ecb613]">Sistemas Bose (sonido profesional calibrado)</span>
+                      Entrega Física de la Presión Sonora: <span className="text-[#FFEEC8]">Sistemas Bose (sonido profesional calibrado)</span>
                     </h3>
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
@@ -299,7 +299,7 @@ export function VimumeClinicalPortal() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                       <Radio size={20} />
                     </div>
                     <h4 className="text-sm font-bold text-white font-syne">1. Dispersión Espacial Flexible</h4>
@@ -319,7 +319,7 @@ export function VimumeClinicalPortal() {
                   </div>
 
                   <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#AAD6CD]/10 border border-[#AAD6CD]/30 flex items-center justify-center text-[#AAD6CD]">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                       <ShieldCheck size={20} />
                     </div>
                     <h4 className="text-sm font-bold text-white font-syne">3. Calibración Clase 1 & Hash</h4>
@@ -353,16 +353,16 @@ export function VimumeClinicalPortal() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="rounded-[2.5rem] bg-[#07070a] border border-[#AAD6CD]/40 p-6 sm:p-10 space-y-8"
+              className="rounded-[2.5rem] bg-[#07070a] border border-[#FFEEC8]/40 p-6 sm:p-10 space-y-8"
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#AAD6CD]/10 border border-[#AAD6CD]/30 text-[#AAD6CD] text-[10px] font-mono tracking-widest uppercase font-bold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
                     <Building2 size={13} />
                     <span>CONTRATACIÓN MENOR ART. 118 LCSP (&lt; 15.000 €)</span>
                   </div>
                   <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne">
-                    Expedientes para <span className="text-[#AAD6CD]">Ayuntamientos y Residencias</span>
+                    Expedientes para <span className="text-[#FFEEC8]">Ayuntamientos y Residencias</span>
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl font-light">
                     Adjudicación directa en &lt; 24h con ajuste preventivo al 95% legal (14.250,00 €) y facturación electrónica Facturae v3.2.2 directa a FACe.
@@ -371,7 +371,7 @@ export function VimumeClinicalPortal() {
 
                 <Link
                   href="/b2g"
-                  className="px-5 py-3 rounded-xl bg-[#AAD6CD] hover:bg-white text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(170,214,205,0.4)] transition-all shrink-0"
+                  className="px-5 py-3 rounded-xl bg-[#FFEEC8] hover:bg-white text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(170,214,205,0.4)] transition-all shrink-0"
                 >
                   <span>Abrir Portal B2G</span>
                   <ArrowRight size={14} />
@@ -381,7 +381,7 @@ export function VimumeClinicalPortal() {
               {/* GRID DE CARACTERÍSTICAS B2G */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="text-[10px] font-mono text-[#AAD6CD] uppercase font-bold block">Código CPV Homologado</span>
+                  <span className="text-[10px] font-mono text-[#FFEEC8] uppercase font-bold block">Código CPV Homologado</span>
                   <h4 className="text-sm font-bold text-white">85311100-3 (Servicios Asistenciales)</h4>
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     Alineado con el Clasificador Central de Productos de la Unión Europea y memorias de necesidad sin fraccionamiento.
@@ -389,7 +389,7 @@ export function VimumeClinicalPortal() {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="text-[10px] font-mono text-[#ecb613] uppercase font-bold block">Triple Código DIR3</span>
+                  <span className="text-[10px] font-mono text-[#FFEEC8] uppercase font-bold block">Triple Código DIR3</span>
                   <h4 className="text-sm font-bold text-white">Oficina Contable, Gestor y Tramitador</h4>
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     Validación formal en tiempo real para evitar rechazos en Intervención Municipal y acelerar el pago administrativo a 30 días.

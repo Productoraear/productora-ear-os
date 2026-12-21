@@ -346,7 +346,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white font-sans selection:bg-[#ecb613] selection:text-black relative">
+    <div className="min-h-screen bg-[#080807] text-white font-sans selection:bg-[#FFEEC8] selection:text-black relative">
       {/* 📡 INYECCIÓN DE SCHEMA JSON-LD PARA GOOGLE & AI SGE */}
       <script
         type="application/ld+json"
@@ -354,11 +354,11 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
       />
 
       {/* 🎛️ DOCK DE EDICIÓN VISUAL TIPO ELEMENTOR / DIVI S-CLASS */}
-      <aside className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-neutral-900/95 border border-[#ecb613]/50 p-2 rounded-2xl shadow-2xl backdrop-blur-xl">
+      <aside className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-neutral-900/95 border border-[#FFEEC8]/50 p-2 rounded-2xl shadow-2xl backdrop-blur-xl">
         <button
           onClick={() => setIsEditMode(!isEditMode)}
           className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
-            isEditMode ? 'bg-[#ecb613] text-black shadow-lg' : 'bg-neutral-800 text-white hover:bg-neutral-700'
+            isEditMode ? 'bg-[#FFEEC8] text-black shadow-lg' : 'bg-neutral-800 text-white hover:bg-neutral-700'
           }`}
         >
           <Sliders className="w-3.5 h-3.5" />
@@ -392,14 +392,14 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
       </aside>
 
       {/* 🏆 HEADER S-CLASS HERO */}
-      <header className="relative border-b border-neutral-900 bg-gradient-to-b from-[#08080c] to-[#030305] pt-12 pb-16 px-6 md:px-12 overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <header className="relative border-b border-neutral-900 bg-gradient-to-b from-[#08080c] to-[#080807] pt-12 pb-16 px-6 md:px-12 overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
         
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div className="inline-flex items-center gap-2 bg-[#ecb613]/10 border border-[#ecb613]/30 px-3.5 py-1.5 rounded-full">
-              <span className="h-2 w-2 rounded-full bg-[#ecb613] animate-pulse"></span>
-              <span className="text-xs font-mono font-bold tracking-widest text-[#ecb613] uppercase">
+            <div className="inline-flex items-center gap-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3.5 py-1.5 rounded-full">
+              <span className="h-2 w-2 rounded-full bg-[#FFEEC8] animate-pulse"></span>
+              <span className="text-xs font-mono font-bold tracking-widest text-[#FFEEC8] uppercase">
                 COBERTURA OFICIAL {capitalizedLocation.toUpperCase()} · HUB MÉPOS
               </span>
             </div>
@@ -417,7 +417,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           {/* TÍTULO EDITABLE EN VIVO */}
           {isEditMode ? (
             <div className="space-y-1 mb-4">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase flex items-center gap-1">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase flex items-center gap-1">
                 <Edit3 className="w-3 h-3" /> Bloque de Título Principal (Editable)
               </span>
               <input
@@ -425,7 +425,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                 value={editableTitle}
                 onChange={(e) => setEditableTitle(e.target.value)}
                 placeholder="Título de la Landing..."
-                className="w-full text-3xl md:text-5xl font-black bg-neutral-900 border-2 border-[#ecb613] p-3 rounded-xl text-white font-serif uppercase tracking-tight focus:outline-none"
+                className="w-full text-3xl md:text-5xl font-black bg-neutral-900 border-2 border-[#FFEEC8] p-3 rounded-xl text-white font-serif uppercase tracking-tight focus:outline-none"
               />
             </div>
           ) : (
@@ -435,7 +435,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
               ) : (
                 <>
                   {safeCategory} en{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-amber-400">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-400">
                     {capitalizedLocation}
                   </span>
                 </>
@@ -446,7 +446,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           {/* DESCRIPCIÓN EDITABLE EN VIVO */}
           {isEditMode ? (
             <div className="space-y-1 mt-3">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase flex items-center gap-1">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase flex items-center gap-1">
                 <Edit3 className="w-3 h-3" /> Bloque de Descripción y Copywriting (Editable)
               </span>
               <textarea
@@ -454,7 +454,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                 value={editableDesc}
                 onChange={(e) => setEditableDesc(e.target.value)}
                 placeholder="Descripción del servicio..."
-                className="w-full text-sm md:text-base bg-neutral-900 border-2 border-[#ecb613]/80 p-3 rounded-xl text-neutral-200 focus:outline-none"
+                className="w-full text-sm md:text-base bg-neutral-900 border-2 border-[#FFEEC8]/80 p-3 rounded-xl text-neutral-200 focus:outline-none"
               />
             </div>
           ) : (
@@ -470,7 +470,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
             <div>
               <div className="text-xs font-mono text-neutral-400 uppercase">Hub Logístico</div>
               <div className="text-sm font-bold text-white mt-1 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#ecb613]" /> Méntrida ➔ {capitalizedLocation}
+                <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" /> Méntrida ➔ {capitalizedLocation}
               </div>
               <div className="text-xs text-neutral-400 mt-0.5">{distanceKm} km (+{totalLogistics} € transporte)</div>
             </div>
@@ -485,9 +485,9 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                   step="10" 
                   value={selectedPax} 
                   onChange={(e) => setSelectedPax(Number(e.target.value))}
-                  className="w-24 accent-[#ecb613] cursor-pointer"
+                  className="w-24 accent-[#FFEEC8] cursor-pointer"
                 />
-                <span className="text-sm font-mono font-bold text-[#ecb613]">{selectedPax} pax</span>
+                <span className="text-sm font-mono font-bold text-[#FFEEC8]">{selectedPax} pax</span>
               </div>
               <div className="text-xs text-neutral-400 mt-0.5">{requiredWatts} W RMS Calibrados</div>
             </div>
@@ -503,7 +503,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
             <div className="flex flex-col justify-center">
               <button
                 onClick={() => handleCotizarExpress(displayList[0]?.name || 'Servicio S-Class', basePriceCandidate)}
-                className="w-full py-2.5 bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-400 hover:to-[#ecb613] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-400 hover:to-[#FFEEC8] text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5" /> Bloquear (100 €)
               </button>
@@ -520,7 +520,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
             <div>
               <h2 className="text-2xl font-bold text-white flex items-center gap-2 font-serif">
                 <span>Catálogo Oficial Homologado</span>
-                <span className="text-xs bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
+                <span className="text-xs bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 px-2.5 py-0.5 rounded-full font-mono font-bold">
                   {displayList.length} Formatos S-Class
                 </span>
               </h2>
@@ -534,7 +534,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
             {displayList.map((item) => (
               <article
                 key={item.id}
-                className="bg-neutral-900/50 border border-neutral-800/80 hover:border-[#ecb613]/60 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group shadow-2xl hover:-translate-y-1"
+                className="bg-neutral-900/50 border border-neutral-800/80 hover:border-[#FFEEC8]/60 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group shadow-2xl hover:-translate-y-1"
               >
                 <div className="relative h-48 overflow-hidden bg-neutral-950">
                   <img
@@ -542,7 +542,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
                   />
-                  <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/30 text-xs font-semibold px-2.5 py-1 rounded-full">
+                  <span className="absolute top-3 right-3 bg-black/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/30 text-xs font-semibold px-2.5 py-1 rounded-full">
                     {item.badge}
                   </span>
                 </div>
@@ -552,13 +552,13 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                       <span>⭐ {item.rating} ({item.reviews} reseñas)</span>
                       <span className="text-white font-bold font-mono text-sm">{item.priceTag}</span>
                     </div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#ecb613] transition-colors leading-snug">
+                    <h3 className="text-lg font-bold text-white group-hover:text-[#FFEEC8] transition-colors leading-snug">
                       {item.name}
                     </h3>
                     <ul className="mt-3 space-y-1.5 text-xs text-neutral-300">
                       {item.features.map((f: string, i: number) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -566,7 +566,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                   </div>
                   <button
                     onClick={() => handleCotizarExpress(item.name, item.basePrice)}
-                    className="w-full py-3 bg-neutral-800 hover:bg-[#ecb613] text-white hover:text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-300 active:scale-95 shadow-md flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-neutral-800 hover:bg-[#FFEEC8] text-white hover:text-black font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-300 active:scale-95 shadow-md flex items-center justify-center gap-2"
                   >
                     <span>Reservar con reserva garantizada</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -579,10 +579,10 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
 
         {/* 💎 HORMOZI $100M GRAND SLAM VALUE STACK */}
         <section className="bg-gradient-to-br from-neutral-900/90 to-neutral-950 border border-neutral-800 rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
-          <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-[#ecb613]/5 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-[#FFEEC8]/5 rounded-full blur-2xl pointer-events-none" />
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] uppercase tracking-widest mb-2">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-widest mb-2">
               <Sparkles className="w-4 h-4" /> Oferta de Valor Total (Sin Trampa ni Cartón)
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-white uppercase font-serif">
@@ -596,7 +596,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
               {valueStackItems.map((v, i) => (
                 <div key={i} className="flex items-center justify-between p-3.5 bg-neutral-900/60 border border-neutral-800/80 rounded-xl text-xs md:text-sm">
                   <div className="flex items-center gap-2.5 text-neutral-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                     <span>{v.label}</span>
                   </div>
                   <div className="font-mono text-neutral-400 line-through shrink-0 ml-4">
@@ -615,7 +615,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
 
               <button
                 onClick={() => handleCotizarExpress(displayList[0]?.name || 'Pack Completo', basePriceCandidate)}
-                className="px-6 py-3.5 bg-[#ecb613] hover:bg-amber-400 text-black font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center gap-2"
+                className="px-6 py-3.5 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black text-xs uppercase tracking-widest rounded-xl transition-all shadow-xl active:scale-95 flex items-center gap-2"
               >
                 <Lock className="w-4 h-4" /> Bloquear Fecha con 100 €
               </button>
@@ -626,7 +626,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
         {/* ⚖️ EL ESCUDO DE VALOR: contratación directa */}
         <section className="border border-neutral-800 bg-neutral-950/60 rounded-3xl p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-2">
-            <div className="text-2xl font-black text-[#ecb613] font-mono">80%</div>
+            <div className="text-2xl font-black text-[#FFEEC8] font-mono">80%</div>
             <div className="text-sm font-bold text-white uppercase">Artista Ejecutor</div>
             <p className="text-xs text-neutral-400 leading-relaxed">
               Retribución soberana directa sin intermediarios. El 80% neto va íntegro a los músicos y técnicos in-situ.
@@ -663,10 +663,10 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-4 text-left flex items-center justify-between text-sm font-bold text-white hover:text-[#ecb613] transition-colors"
+                  className="w-full p-4 text-left flex items-center justify-between text-sm font-bold text-white hover:text-[#FFEEC8] transition-colors"
                 >
                   <span>{faq.q}</span>
-                  {openFaq === idx ? <ChevronUp className="w-4 h-4 text-[#ecb613]" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
+                  {openFaq === idx ? <ChevronUp className="w-4 h-4 text-[#FFEEC8]" /> : <ChevronDown className="w-4 h-4 text-neutral-400" />}
                 </button>
                 {openFaq === idx && (
                   <div className="px-4 pb-4 text-xs text-neutral-300 leading-relaxed border-t border-neutral-800/40 pt-3">

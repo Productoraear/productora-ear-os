@@ -99,8 +99,8 @@ const PROFILE_CONFIG: Record<ProfileContext, {
     glowFrom: 'rgba(236, 182, 19, 0.08)',
     glowVia: 'rgba(236, 182, 19, 0.25)',
     glowTo: 'rgba(236, 182, 19, 0.45)',
-    accentColor: '#ecb613',
-    borderColor: 'border-[#ecb613]/30',
+    accentColor: '#FFEEC8',
+    borderColor: 'border-[#FFEEC8]/30',
     icon: Heart,
     phases: [
       { id: 'intention', label: '01. Intención', desc: 'Captura de mapa de calor emocional: atmosferas de gala, fiesta rompedora o íntimo acústico.' },

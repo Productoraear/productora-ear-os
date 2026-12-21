@@ -71,7 +71,7 @@ export default function RoleHUD({
       >
         <RotateCcw
           size={13}
-          className={`transition-transform duration-300 group-hover:rotate-180 ${!selectedRole ? 'text-[#ecb613]' : 'text-zinc-500'
+          className={`transition-transform duration-300 group-hover:rotate-180 ${!selectedRole ? 'text-[#FFEEC8]' : 'text-zinc-500'
             }`}
         />
         <span className="font-semibold tracking-wider text-[10px] sm:text-[11px] uppercase hidden xs:inline sm:inline">
@@ -151,9 +151,9 @@ export default function RoleHUD({
           }
         }}
         title="Invocar Asistente Local Neural"
-        className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[48px] touch-manipulation rounded-full text-zinc-400 hover:text-[#ecb613] hover:bg-[#ecb613]/10 border border-transparent hover:border-[#ecb613]/30 transition-all text-[11px] sm:text-xs font-mono group shrink-0 cursor-pointer"
+        className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[48px] touch-manipulation rounded-full text-zinc-400 hover:text-[#FFEEC8] hover:bg-[#FFEEC8]/10 border border-transparent hover:border-[#FFEEC8]/30 transition-all text-[11px] sm:text-xs font-mono group shrink-0 cursor-pointer"
       >
-        <Sparkles size={13} className="text-[#ecb613] animate-pulse" />
+        <Sparkles size={13} className="text-[#FFEEC8] animate-pulse" />
         <span className="text-[10px] sm:text-[11px] tracking-wider hidden lg:inline">ASISTENTE</span>
       </button>
     </nav>

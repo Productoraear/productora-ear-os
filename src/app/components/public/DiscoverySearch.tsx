@@ -67,7 +67,7 @@ export default function DiscoverySearch({ onSearch }: DiscoverySearchProps) {
           aria-pressed={category === ALL_CATEGORY}
           className={`rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all duration-300 ease-out ${
             category === ALL_CATEGORY
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
               : 'text-white/50 hover:bg-white/5 hover:text-white'
           }`}
         >
@@ -84,7 +84,7 @@ export default function DiscoverySearch({ onSearch }: DiscoverySearchProps) {
               aria-pressed={isSelected}
               className={`rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-wider transition-all duration-300 ease-out ${
                 isSelected
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'text-white/50 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -97,7 +97,7 @@ export default function DiscoverySearch({ onSearch }: DiscoverySearchProps) {
       {/* 2. TERRITORIO + FECHA */}
       <div className="grid grid-cols-1 gap-2 rounded-[2rem] border border-white/10 bg-[#09090d]/80 p-3 shadow-xl backdrop-blur-md md:grid-cols-5">
         <div className="flex items-center gap-3 rounded-xl bg-white/[0.04] p-3 md:col-span-3">
-          <MapPin className="h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
           <label htmlFor="discovery-location" className="sr-only">
             Provincia o ciudad
           </label>
@@ -119,7 +119,7 @@ export default function DiscoverySearch({ onSearch }: DiscoverySearchProps) {
         </div>
 
         <div className="flex items-center gap-3 rounded-xl bg-white/[0.04] p-3 md:col-span-2">
-          <CalendarIcon className="h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+          <CalendarIcon className="h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
           <label htmlFor="discovery-date" className="sr-only">
             Fecha del evento
           </label>
@@ -140,7 +140,7 @@ export default function DiscoverySearch({ onSearch }: DiscoverySearchProps) {
           type="submit"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#ecb613] to-[#f5d76e] px-16 py-4 font-black uppercase italic tracking-widest text-black shadow-[0_10px_30px_rgba(236,182,19,0.25)] transition-all duration-300 ease-out md:w-auto"
+          className="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#FFEEC8] to-[#f5d76e] px-16 py-4 font-black uppercase italic tracking-widest text-black shadow-[0_10px_30px_rgba(236,182,19,0.25)] transition-all duration-300 ease-out md:w-auto"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           Descubrir proveedores

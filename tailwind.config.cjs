@@ -47,8 +47,8 @@ module.exports = {
         "text-secondary": "#9ca3af",
 
         // 10% Accent (S-Class Sovereign Ruby Red & Diamond Cyan)
-        gold: "#ecb613",
-        "gold-imperial": "#ecb613",
+        gold: "#FFEEC8",
+        "gold-imperial": "#FFEEC8",
         "gold-light": "#f5c538",
         "gold-dark": "#b38805",
         "gold-glow": "rgba(236, 182, 19, 0.35)",
@@ -58,7 +58,7 @@ module.exports = {
         // contraste en scratch/HALLMARK_HARVESTED_VAULT.json (6/6 PASS).
         // Se registran con nombres NUEVOS (`void-*`) para no redefinir los
         // tokens `obsidian`/`canvas` que ya consumen otras rutas.
-        "void": "#030305",
+        "void": "#080807",
         "void-surface": "#08080C",
         "void-elevated": "#0E0E14",
         "void-panel": "#0F0F16",
@@ -91,7 +91,7 @@ module.exports = {
         // 💎 PALETA CORPORATIVA DIAMOND EAR OS (HIGH-TECH SYSTEM)
         "ear-cyan": "#00E5FF",
         "ear-blue": "#00E5FF",
-        "ear-sapphire": "#030305",
+        "ear-sapphire": "#080807",
         "ear-sapphire-dark": "#050507",
         "ear-coral": "#FF2B44",
 
@@ -106,7 +106,7 @@ module.exports = {
         },
         "ear-blue-palette": {
           DEFAULT: "#00E5FF",
-          deep: "#030305",
+          deep: "#080807",
           technical: "#00E5FF",
           electric: "#00E5FF",
           ice: "#66F0FF",
@@ -117,13 +117,13 @@ module.exports = {
         "on-surface-variant": "#d0c5af",
         "surface-bright": "#3a3939",
         "surface-variant": "#353534",
-        "surface-container-lowest": "#0e0e0e",
-        "surface-container-low": "#1c1b1b",
+        "surface-container-lowest": "#11110F",
+        "surface-container-low": "#1A1A17",
         "surface-container": "#201f1f",
         "surface-container-high": "#2a2a2a",
         "surface-container-highest": "#353534",
         "on-surface": "#e5e2e1",
-        "primary-container": "#d4af37",
+        "primary-container": "#FFEEC8",
         "on-primary-container": "#554300",
         "secondary": "#c6c6c6",
         "outline": "#99907c",
@@ -200,7 +200,7 @@ module.exports = {
         "display-tighter": "-0.04em",
       },
       backgroundImage: {
-        "grad-ear-sapphire": "linear-gradient(185deg, #030305 0%, #000000 100%)",
+        "grad-ear-sapphire": "linear-gradient(185deg, #080807 0%, #000000 100%)",
         "grad-ear-cyan-blue": "linear-gradient(135deg, #00E5FF 0%, #00B8D4 100%)",
         "grad-ear-red": "linear-gradient(135deg, #FF6B7D 0%, #FF2B44 50%, #E11D48 75%, #9F1239 100%)",
         "grad-ear-blue": "linear-gradient(135deg, #66F0FF 0%, #00E5FF 35%, #00B8D4 70%, #00E5FF 100%)",
@@ -214,7 +214,7 @@ module.exports = {
           "linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px)",
         // Gradiente de gala: elevación por luminosidad en tres paradas
         // (máximo permitido por el suelo de Hallmark), nunca morado/azul.
-        "grad-gala": "linear-gradient(180deg, #0E0E14 0%, #08080C 55%, #030305 100%)",
+        "grad-gala": "linear-gradient(180deg, #0E0E14 0%, #08080C 55%, #080807 100%)",
       },
       backgroundSize: {
         blueprint: "24px 24px",

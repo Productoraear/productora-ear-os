@@ -226,7 +226,7 @@ export default function TinderMatcherClient() {
       <div className="bg-[#121212] border border-white/10 rounded-3xl p-6 shadow-xl space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#d4a855]/10 border border-[#d4a855]/30 flex items-center justify-center text-[#d4a855]">
+            <div className="w-10 h-10 rounded-2xl bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 flex items-center justify-center text-[#BDBAB3]">
               <Sliders size={20} />
             </div>
             <div>
@@ -251,7 +251,7 @@ export default function TinderMatcherClient() {
                 }}
                 className={`flex-1 min-h-[44px] px-3 sm:px-5 py-2 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center ${
                   clientSegment === seg
-                    ? 'bg-[#d4a855] text-black shadow-lg shadow-[#d4a855]/20'
+                    ? 'bg-[#BDBAB3] text-black shadow-lg shadow-[#BDBAB3]/20'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -266,12 +266,12 @@ export default function TinderMatcherClient() {
           {/* Province */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
             <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1">
-              <MapPin size={12} className="text-[#d4a855]" /> Provincia
+              <MapPin size={12} className="text-[#BDBAB3]" /> Provincia
             </label>
             <select
               value={province}
               onChange={e => setProvince(e.target.value)}
-              className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-[#d4a855]"
+              className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-[#BDBAB3]"
             >
               <option value="Madrid">Madrid (Sede Central)</option>
               <option value="Toledo">Toledo / Castilla</option>
@@ -285,7 +285,7 @@ export default function TinderMatcherClient() {
           {/* Attendees Slider */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
             <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center justify-between">
-              <span className="flex items-center gap-1"><Users size={12} className="text-[#d4a855]" /> Asistentes</span>
+              <span className="flex items-center gap-1"><Users size={12} className="text-[#BDBAB3]" /> Asistentes</span>
               <span className="text-white font-mono font-bold">{attendees} pax</span>
             </label>
             <input
@@ -295,7 +295,7 @@ export default function TinderMatcherClient() {
               step={20}
               value={attendees}
               onChange={e => setAttendees(Number(e.target.value))}
-              className="w-full accent-[#d4a855] bg-zinc-800 rounded-lg cursor-pointer h-2"
+              className="w-full accent-[#BDBAB3] bg-zinc-800 rounded-lg cursor-pointer h-2"
             />
           </div>
 
@@ -308,7 +308,7 @@ export default function TinderMatcherClient() {
               <button
                 onClick={() => setIsOutdoor(false)}
                 className={`flex-1 py-1.5 rounded-lg font-bold text-[10px] uppercase transition-all ${
-                  !isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-400'
+                  !isOutdoor ? 'bg-[#BDBAB3] text-black' : 'bg-black/40 text-zinc-400'
                 }`}
               >
                 Interior
@@ -316,7 +316,7 @@ export default function TinderMatcherClient() {
               <button
                 onClick={() => setIsOutdoor(true)}
                 className={`flex-1 py-1.5 rounded-lg font-bold text-[10px] uppercase transition-all ${
-                  isOutdoor ? 'bg-[#d4a855] text-black' : 'bg-black/40 text-zinc-400'
+                  isOutdoor ? 'bg-[#BDBAB3] text-black' : 'bg-black/40 text-zinc-400'
                 }`}
               >
                 Exterior
@@ -327,12 +327,12 @@ export default function TinderMatcherClient() {
           {/* Urgency */}
           <div className="space-y-1.5 bg-white/5 p-3 rounded-2xl border border-white/5">
             <label className="text-[9px] font-black uppercase tracking-widest text-zinc-400 flex items-center gap-1">
-              <Zap size={12} className="text-[#d4a855]" /> Plazo
+              <Zap size={12} className="text-[#BDBAB3]" /> Plazo
             </label>
             <select
               value={urgency}
               onChange={e => setUrgency(e.target.value as any)}
-              className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-[#d4a855]"
+              className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-[#BDBAB3]"
             >
               <option value="NORMAL">Estándar (&gt; 30 días)</option>
               <option value="ALTA">Prioritario (&lt; 15 días)</option>
@@ -353,16 +353,16 @@ export default function TinderMatcherClient() {
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="w-full bg-[#121212] border-2 border-[#d4a855] rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden"
+                className="w-full bg-[#121212] border-2 border-[#BDBAB3] rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 bg-[#d4a855] text-black text-[9px] font-black px-4 py-1 rounded-bl-xl uppercase tracking-widest">
+                <div className="absolute top-0 right-0 bg-[#BDBAB3] text-black text-[9px] font-black px-4 py-1 rounded-bl-xl uppercase tracking-widest">
                   MATCH CERTIFICADO ({matchSuccess.matchScore}%)
                 </div>
 
                 <div className="text-6xl pt-2">{matchSuccess.image}</div>
                 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#d4a855]">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#BDBAB3]">
                     {matchSuccess.badge}
                   </span>
                   <h3 className="text-2xl font-black uppercase italic tracking-tight text-white">
@@ -378,8 +378,8 @@ export default function TinderMatcherClient() {
                     <span className="text-2xl font-black text-white">{matchSuccess.basePrice}€ <span className="text-xs text-zinc-400 font-normal">+ IVA</span></span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[9px] text-[#d4a855] font-mono uppercase block">Depósito de Reserva (30%)</span>
-                    <span className="text-lg font-black text-[#d4a855]">{Math.round(matchSuccess.basePrice * 0.30)}€</span>
+                    <span className="text-[9px] text-[#BDBAB3] font-mono uppercase block">Depósito de Reserva (30%)</span>
+                    <span className="text-lg font-black text-[#BDBAB3]">{Math.round(matchSuccess.basePrice * 0.30)}€</span>
                   </div>
                 </div>
 
@@ -388,7 +388,7 @@ export default function TinderMatcherClient() {
                   <button
                     onClick={() => handleFastTrackCheckout(matchSuccess)}
                     disabled={isProcessing}
-                    className="w-full py-4 bg-[#d4a855] hover:bg-[#e0b666] text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#d4a855]/20 active:scale-95"
+                    className="w-full py-4 bg-[#BDBAB3] hover:bg-[#e0b666] text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#BDBAB3]/20 active:scale-95"
                   >
                     <CreditCard size={18} />
                     {isProcessing ? 'Conectando Stripe...' : 'Reserva Express 1-Click (Bloqueo Inmediato 30%)'}
@@ -420,7 +420,7 @@ export default function TinderMatcherClient() {
               >
                 {/* Score & Category Tag */}
                 <div className="flex justify-between items-center">
-                  <span className="px-3.5 py-1.5 bg-[#d4a855]/10 text-[#d4a855] border border-[#d4a855]/30 text-[10px] font-mono font-black tracking-widest uppercase rounded-full flex items-center gap-1.5">
+                  <span className="px-3.5 py-1.5 bg-[#BDBAB3]/10 text-[#BDBAB3] border border-[#BDBAB3]/30 text-[10px] font-mono font-black tracking-widest uppercase rounded-full flex items-center gap-1.5">
                     <Sparkles size={12} /> {currentCard.matchScore}% AFINIDAD SCORE
                   </span>
                   <span className="text-3xl">{currentCard.image}</span>
@@ -440,13 +440,13 @@ export default function TinderMatcherClient() {
 
                 {/* Specs Box */}
                 <div className="space-y-2.5 bg-black/60 p-4 rounded-2xl border border-white/5">
-                  <div className="text-[10px] font-black text-[#d4a855] uppercase tracking-widest flex items-center gap-1.5">
+                  <div className="text-[10px] font-black text-[#BDBAB3] uppercase tracking-widest flex items-center gap-1.5">
                     <ShieldCheck size={14} /> Ficha de Rendimiento & Rider:
                   </div>
                   <ul className="grid grid-cols-2 gap-2 text-[11px] text-zinc-300 font-medium">
                     {currentCard.specs.map((spec, i) => (
                       <li key={i} className="flex items-center gap-1.5">
-                        <CheckCircle2 size={13} className="text-[#d4a855] shrink-0" /> {spec}
+                        <CheckCircle2 size={13} className="text-[#BDBAB3] shrink-0" /> {spec}
                       </li>
                     ))}
                   </ul>
@@ -477,7 +477,7 @@ export default function TinderMatcherClient() {
                   </button>
                   <button
                     onClick={() => handleMatch(currentCard)}
-                    className="flex-1 py-4 bg-[#d4a855] hover:bg-[#e0b666] text-black font-black uppercase text-xs tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-xl shadow-[#d4a855]/20 transition-all active:scale-95"
+                    className="flex-1 py-4 bg-[#BDBAB3] hover:bg-[#e0b666] text-black font-black uppercase text-xs tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-xl shadow-[#BDBAB3]/20 transition-all active:scale-95"
                   >
                     <Heart size={16} fill="black" /> Seleccionar Match
                   </button>
@@ -490,27 +490,27 @@ export default function TinderMatcherClient() {
         {/* Right Arena: Prioritized Match Ranking & Alternative Breakdown */}
         <div className="lg:col-span-5 space-y-4">
           <div className="bg-[#121212] border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
-            <h4 className="text-xs font-black uppercase tracking-widest text-[#d4a855] flex items-center gap-2">
+            <h4 className="text-xs font-black uppercase tracking-widest text-[#BDBAB3] flex items-center gap-2">
               <Award size={16} /> Recomendación Nº 1 del Sistema
             </h4>
             
             {topMatch && (
               <div 
                 onClick={() => setMatchSuccess(topMatch)}
-                className="bg-black/60 border border-[#d4a855]/40 rounded-2xl p-4 hover:border-[#d4a855] cursor-pointer transition-all space-y-2 group"
+                className="bg-black/60 border border-[#BDBAB3]/40 rounded-2xl p-4 hover:border-[#BDBAB3] cursor-pointer transition-all space-y-2 group"
               >
                 <div className="flex justify-between items-start">
-                  <span className="text-xs font-black text-white group-hover:text-[#d4a855] transition-colors uppercase">
+                  <span className="text-xs font-black text-white group-hover:text-[#BDBAB3] transition-colors uppercase">
                     {topMatch.name}
                   </span>
-                  <span className="text-xs font-black text-[#d4a855] font-mono">
+                  <span className="text-xs font-black text-[#BDBAB3] font-mono">
                     {topMatch.matchScore}%
                   </span>
                 </div>
                 <p className="text-[10px] text-zinc-400 line-clamp-2">{topMatch.tagline}</p>
                 <div className="flex justify-between items-center text-xs pt-1">
                   <span className="font-bold text-white">{topMatch.basePrice}€</span>
-                  <span className="text-[10px] text-[#d4a855] uppercase font-bold flex items-center gap-1">
+                  <span className="text-[10px] text-[#BDBAB3] uppercase font-bold flex items-center gap-1">
                     Elegir Directo <ChevronRight size={14} />
                   </span>
                 </div>
@@ -536,7 +536,7 @@ export default function TinderMatcherClient() {
                       {alt.format} • {alt.basePrice}€
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-zinc-400 group-hover:text-[#d4a855]">
+                  <span className="text-[10px] font-mono font-bold text-zinc-400 group-hover:text-[#BDBAB3]">
                     {alt.matchScore}%
                   </span>
                 </div>

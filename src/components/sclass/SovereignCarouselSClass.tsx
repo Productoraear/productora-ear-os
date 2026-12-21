@@ -105,7 +105,7 @@ export default React.memo(function SovereignCarouselSClass({
 
   return (
     <>
-      <div className={`relative w-full rounded-2xl overflow-hidden bg-[#030305] border border-white/10 shadow-2xl flex flex-col group ${className}`}>
+      <div className={`relative w-full rounded-2xl overflow-hidden bg-[#080807] border border-white/10 shadow-2xl flex flex-col group ${className}`}>
         {/* BARRAS DE PROGRESO CINEMATOGRÁFICAS (ESTILO INSTAGRAM/TESLA) */}
         {total > 1 && (
           <div className="absolute top-2 left-3 right-3 z-20 flex gap-1 pointer-events-none">
@@ -115,7 +115,7 @@ export default React.memo(function SovereignCarouselSClass({
                 className="h-1 flex-1 rounded-full bg-white/20 overflow-hidden backdrop-blur-sm"
               >
                 <div
-                  className={`h-full bg-amber-400 transition-all duration-300 ${idx === currentIndex ? 'w-full shadow-[0_0_8px_#ecb613]' : idx < currentIndex ? 'w-full opacity-60' : 'w-0'
+                  className={`h-full bg-amber-400 transition-all duration-300 ${idx === currentIndex ? 'w-full shadow-[0_0_8px_#FFEEC8]' : idx < currentIndex ? 'w-full opacity-60' : 'w-0'
                     }`}
                 />
               </div>
@@ -141,7 +141,7 @@ export default React.memo(function SovereignCarouselSClass({
             className="object-cover transition-all duration-700 ease-out select-none group-hover:scale-[1.02]"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent opacity-80 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent opacity-80 pointer-events-none" />
 
           {/* CONTADOR DISCRETO & FULLSCREEN */}
           <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">

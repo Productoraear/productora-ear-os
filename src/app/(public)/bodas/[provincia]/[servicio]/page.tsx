@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import BodasProvinciaLanding from '@/components/bodas/BodasProvinciaLanding';
 
+export const dynamic = 'force-static';
+
 export async function generateMetadata(props: { params: Promise<{ provincia: string; servicio: string }> }): Promise<Metadata> {
   const { provincia, servicio } = await props.params;
   const prov = PROVINCIAS_52_GRAPH[provincia];

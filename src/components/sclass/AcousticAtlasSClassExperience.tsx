@@ -71,7 +71,7 @@ const CURATED_VERTICALS = [
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop',
     price: 'Desde 350 €',
     affinity: '99% Match',
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   {
     id: 'arsenal',
@@ -131,7 +131,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
     <div className={`w-full bg-[#050505] text-white flex flex-col justify-between overflow-x-hidden ${isSimulator ? 'p-3.5 h-full' : 'p-4 sm:p-8 min-h-[90vh]'}`}>
 
       {/* Dynamic Ambient Background */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[700px] h-[350px] rounded-full blur-[130px] bg-[#ecb613]/15 pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[700px] h-[350px] rounded-full blur-[130px] bg-[#FFEEC8]/15 pointer-events-none" />
 
       {/* TOP S-CLASS NAVIGATION PILLS */}
       <div className="w-full max-w-md mx-auto mb-4 relative z-20">
@@ -145,7 +145,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`py-2 px-1.5 rounded-xl text-[10px] font-mono font-bold transition-all flex flex-col items-center justify-center gap-0.5 ${isSelected
-                    ? 'bg-[#ecb613] text-black shadow-md scale-[1.02]'
+                    ? 'bg-[#FFEEC8] text-black shadow-md scale-[1.02]'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                   }`}
               >
@@ -169,7 +169,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           {/* Main Title */}
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
                 PACIENTE CERO // ATLAS S-CLASS
               </span>
               <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
@@ -194,19 +194,19 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                   Madrid Central · Despacho Activo
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full border border-[#ecb613]/30">
+              <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-full border border-[#FFEEC8]/30">
                 +34 693 693 048
               </span>
             </div>
 
             {/* Map Visual Graphic */}
             <div className="relative h-32 rounded-2xl bg-black/60 border border-white/10 overflow-hidden flex items-center justify-center p-3">
-              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#ecb613_1px,transparent_1px)] [background-size:16px_16px]" />
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#FFEEC8_1px,transparent_1px)] [background-size:16px_16px]" />
 
               {/* Highlight Points */}
               <div className="relative z-10 w-full flex items-center justify-around text-center">
                 <div className="space-y-0.5">
-                  <span className="w-2 h-2 rounded-full bg-[#ecb613] mx-auto block shadow-[0_0_8px_#ecb613]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFEEC8] mx-auto block shadow-[0_0_8px_#FFEEC8]" />
                   <span className="text-[9px] font-mono text-white/80 block">Madrid</span>
                   <span className="text-[7px] font-mono text-emerald-400">Hub Central</span>
                 </div>
@@ -232,7 +232,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
             <div className="grid grid-cols-3 gap-2 mt-3">
               <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 text-center">
                 <span className="text-[8px] font-mono text-white/40 block uppercase">Conciertos</span>
-                <span className="text-sm font-black text-[#ecb613]">37+ Giras</span>
+                <span className="text-sm font-black text-[#FFEEC8]">37+ Giras</span>
               </div>
               <div className="bg-white/5 p-2.5 rounded-xl border border-white/5 text-center">
                 <span className="text-[8px] font-mono text-white/40 block uppercase">Potencia</span>
@@ -249,7 +249,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           <div className="space-y-2">
             <button
               onClick={() => setActiveTab('catalog')}
-              className="w-full py-3.5 px-6 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#ecb613] transition-all active:scale-95"
+              className="w-full py-3.5 px-6 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#FFEEC8] transition-all active:scale-95"
             >
               <span>Explorar los 4 Perfiles Soberanos</span>
               <ArrowRight size={14} />
@@ -268,7 +268,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           className="w-full max-w-md mx-auto flex-1 flex flex-col justify-between space-y-4"
         >
           <div>
-            <span className="text-[9px] font-mono uppercase tracking-widest text-[#ecb613] block">
+            <span className="text-[9px] font-mono uppercase tracking-widest text-[#FFEEC8] block">
               CRONOLOGÍA & HITOS // EDWIN AGUDELO
             </span>
             <h2 className="text-xl sm:text-2xl font-black uppercase text-white font-syne mt-0.5">
@@ -285,7 +285,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-full bg-[#ecb613] text-black font-mono font-black text-[9px]">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8] text-black font-mono font-black text-[9px]">
                       {item.year}
                     </span>
                     <span className="text-[10px] font-mono text-white/50">{item.location}</span>
@@ -300,7 +300,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                 </h4>
                 <div className="flex items-center justify-between text-[9px] font-mono text-white/40 mt-2 pt-1.5 border-t border-white/5">
                   <span>{item.type}</span>
-                  <span className="text-[#ecb613] font-bold">{item.watts}</span>
+                  <span className="text-[#FFEEC8] font-bold">{item.watts}</span>
                 </div>
               </div>
             ))}
@@ -327,7 +327,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
         >
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[9px] font-mono uppercase tracking-widest text-[#ecb613] block">
+              <span className="text-[9px] font-mono uppercase tracking-widest text-[#FFEEC8] block">
                 CATÁLOGO DE ALTA DISTINCIÓN
               </span>
               <h2 className="text-xl sm:text-2xl font-black uppercase text-white font-syne">
@@ -347,7 +347,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                   className="rounded-2xl bg-gradient-to-b from-[#161622] to-[#0c0c12] border border-white/10 p-3 shadow-lg flex flex-col justify-between group hover:border-white/25 transition-all"
                 >
                   <div className="flex items-start justify-between mb-1">
-                    <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[#ecb613] text-[8px] font-mono font-bold uppercase truncate max-w-[90px]">
+                    <span className="px-1.5 py-0.5 rounded-full bg-white/10 text-[#FFEEC8] text-[8px] font-mono font-bold uppercase truncate max-w-[90px]">
                       {v.badge}
                     </span>
                     <button
@@ -367,7 +367,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                       sizes="(max-width: 640px) 50vw, 200px"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
                     />
-                    <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[8px] font-mono text-[#ecb613]">
+                    <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[8px] font-mono text-[#FFEEC8]">
                       {v.affinity}
                     </span>
                   </div>
@@ -381,12 +381,12 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
                     </p>
 
                     <div className="flex items-center justify-between pt-1.5 border-t border-white/10">
-                      <span className="text-[10px] font-mono font-bold text-[#ecb613]">
+                      <span className="text-[10px] font-mono font-bold text-[#FFEEC8]">
                         {v.price}
                       </span>
                       <Link
                         href={`https://wa.me/34693693048?text=Hola%20Productora%20EAR%2C%20quiero%20cotizar%20${encodeURIComponent(v.name)}.`}
-                        className="px-2 py-0.5 rounded bg-white/10 hover:bg-[#ecb613] hover:text-black text-white text-[8px] font-mono font-bold flex items-center gap-0.5"
+                        className="px-2 py-0.5 rounded bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white text-[8px] font-mono font-bold flex items-center gap-0.5"
                       >
                         <span>Cotizar</span>
                         <ArrowUpRight size={8} />
@@ -401,7 +401,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           {/* Bottom Action */}
           <Link
             href="/mobile-fusion"
-            className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#d99f0b] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 hover:brightness-110 active:scale-95"
+            className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#d99f0b] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 hover:brightness-110 active:scale-95"
           >
             <Sparkles size={14} />
             <span>Abrir Cotizador Combo 1 VIP</span>
@@ -430,7 +430,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           <div className="space-y-2 bg-[#0c0c14] p-4 rounded-3xl border border-white/10">
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-xs font-mono text-white/70">Presión Acústica Homologada</span>
-              <span className="text-xs font-black text-[#ecb613] font-mono">sonido profesional calibrado</span>
+              <span className="text-xs font-black text-[#FFEEC8] font-mono">sonido profesional calibrado</span>
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-xs font-mono text-white/70">Seguro de Responsabilidad Civil</span>
@@ -452,7 +452,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
               onClick={() => setLocked(!locked)}
               className={`w-full py-4 px-5 rounded-full font-black text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer transition-all ${locked
                   ? 'bg-emerald-500 text-black shadow-xl shadow-emerald-500/30'
-                  : 'bg-gradient-to-r from-[#ecb613] to-[#d99f0b] text-black shadow-xl shadow-[#ecb613]/25 hover:brightness-110 active:scale-95'
+                  : 'bg-gradient-to-r from-[#FFEEC8] to-[#d99f0b] text-black shadow-xl shadow-[#FFEEC8]/25 hover:brightness-110 active:scale-95'
                 }`}
             >
               <div className="flex items-center gap-2">

@@ -501,17 +501,17 @@ export default function SolistaReservationPage() {
       <header className="border-b border-white/10 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 min-w-0">
           <div className="flex min-w-0 items-center gap-2">
-            <ShieldCheck className="text-[#258DCD] shrink-0" size={20} />
+            <ShieldCheck className="text-[#BDBAB3] shrink-0" size={20} />
             <span className="truncate font-bold text-xs sm:text-sm tracking-widest uppercase">
-              Edwin Agudelo <span className="text-[#258DCD]">Directo</span>
+              Edwin Agudelo <span className="text-[#BDBAB3]">Directo</span>
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-4 text-xs font-mono text-zinc-400">
             <div className="hidden sm:flex items-center gap-1.5">
-              <Phone size={14} className="text-[#AAD6CD]" />
+              <Phone size={14} className="text-[#FFEEC8]" />
               <span>+34 693 693 048</span>
             </div>
-            <span className="whitespace-nowrap rounded-full border border-[#258DCD]/30 bg-[#258DCD]/10 px-2.5 py-1 text-[10px] font-semibold text-[#258DCD] sm:text-[11px]">
+            <span className="whitespace-nowrap rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-2.5 py-1 text-[10px] font-semibold text-[#BDBAB3] sm:text-[11px]">
               Temporada 2026/2027
             </span>
           </div>
@@ -523,15 +523,15 @@ export default function SolistaReservationPage() {
         {/* P1 ATRIBUCIÓN: procedencia verificada de la landing de origen.
             Convierte 488 URLs de SEO en datos de venta auditables. */}
         {attribution.landingSlug && (
-          <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl border border-white/10 bg-[#09090d]/80 px-4 py-3 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#258DCD]/40">
+          <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl border border-white/10 bg-[#09090d]/80 px-4 py-3 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#BDBAB3]/40">
             <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500">
               Origen verificado
             </span>
-            <span className="font-mono text-xs text-[#258DCD]">
+            <span className="font-mono text-xs text-[#BDBAB3]">
               {attribution.cluster}/{attribution.landingSlug}
             </span>
             {attribution.formatId && (
-              <span className="ml-auto rounded-full border border-[#258DCD]/30 bg-[#258DCD]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#AAD6CD]">
+              <span className="ml-auto rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFEEC8]">
                 Formato aplicado: {selectedArtist.name}
               </span>
             )}
@@ -543,19 +543,19 @@ export default function SolistaReservationPage() {
           <div
             className={`mb-8 p-5 rounded-3xl border backdrop-blur-md flex flex-col sm:flex-row items-start gap-4 shadow-xl ${
               depositConfirmStatus === 'confirmed'
-                ? 'bg-[#ecb613]/10 border-[#ecb613]/40'
+                ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40'
                 : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
                   ? 'bg-[#FF455B]/10 border-[#FF455B]/30'
-                  : 'bg-[#258DCD]/10 border-[#258DCD]/30'
+                  : 'bg-[#BDBAB3]/10 border-[#BDBAB3]/30'
             }`}
           >
             <div
               className={`shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center border ${
                 depositConfirmStatus === 'confirmed'
-                  ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/40 text-[#FFEEC8]'
                   : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
                     ? 'bg-[#FF455B]/15 border-[#FF455B]/40 text-[#FF455B]'
-                    : 'bg-[#258DCD]/15 border-[#258DCD]/40 text-[#258DCD]'
+                    : 'bg-[#BDBAB3]/15 border-[#BDBAB3]/40 text-[#BDBAB3]'
               }`}
             >
               {depositConfirmStatus === 'confirmed' ? (
@@ -570,10 +570,10 @@ export default function SolistaReservationPage() {
               <strong
                 className={`block font-bold mb-1 uppercase tracking-widest text-sm ${
                   depositConfirmStatus === 'confirmed'
-                    ? 'text-[#ecb613]'
+                    ? 'text-[#FFEEC8]'
                     : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
                       ? 'text-[#FF455B]'
-                      : 'text-[#258DCD]'
+                      : 'text-[#BDBAB3]'
                 }`}
               >
                 {depositConfirmStatus === 'confirmed'
@@ -595,7 +595,7 @@ export default function SolistaReservationPage() {
                 {depositConfirmStatus === 'confirmed' && depositConfirmMeta?.productionId && (
                   <>
                     {' '}
-                    Producción <span className="text-[#ecb613]">{depositConfirmMeta.productionId}</span> registrada de forma idempotente.
+                    Producción <span className="text-[#FFEEC8]">{depositConfirmMeta.productionId}</span> registrada de forma idempotente.
                   </>
                 )}
               </p>
@@ -611,12 +611,12 @@ export default function SolistaReservationPage() {
 
         {/* HERO TITLE */}
         <div className="mb-10 text-center sm:mb-12">
-          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#258DCD]/30 bg-[#258DCD]/10 px-3 py-1 text-[10px] font-mono text-[#AAD6CD] sm:text-xs">
-            <Sparkles size={13} className="shrink-0 text-[#258DCD]" />
+          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-3 py-1 text-[10px] font-mono text-[#FFEEC8] sm:text-xs">
+            <Sparkles size={13} className="shrink-0 text-[#BDBAB3]" />
             <span className="min-w-0 text-left">SISTEMA OFICIAL DE BLOQUEO DE FECHAS · PRODUCTORA EAR</span>
           </div>
           <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl md:text-5xl">
-            Reserva Oficial de Artista & <span className="text-[#258DCD]">Disponibilidad en Vivo</span>
+            Reserva Oficial de Artista & <span className="text-[#BDBAB3]">Disponibilidad en Vivo</span>
           </h1>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
             Consulta el calendario en tiempo real, bloquea tu fecha con garantía contractual y asegura rider Bose/Shure sin intermediarios ni cancelaciones.
@@ -634,10 +634,10 @@ export default function SolistaReservationPage() {
               {/* CALENDAR HEADER & MONTH SWITCHER */}
               <div className="mb-6 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
                 <div className="flex min-w-0 items-center gap-2">
-                  <CalendarIcon className="shrink-0 text-[#258DCD]" size={22} />
+                  <CalendarIcon className="shrink-0 text-[#BDBAB3]" size={22} />
                   <div className="min-w-0">
                     <h2 className="text-lg font-bold tracking-wide">Calendario de Actuaciones</h2>
-                    <p className="text-xs text-zinc-500 font-mono">Cobertura Territorial: {selectedProvince || 'Selecciona provincia'} · ¿Buscas grupo completo? <a href="/mariachis" className="text-[#258DCD] underline">Ver mariachis</a> o <a href="/artistas/edwin-agudelo" className="text-[#258DCD] underline">ficha de Edwin Agudelo</a></p>
+                    <p className="text-xs text-zinc-500 font-mono">Cobertura Territorial: {selectedProvince || 'Selecciona provincia'} · ¿Buscas grupo completo? <a href="/mariachis" className="text-[#BDBAB3] underline">Ver mariachis</a> o <a href="/artistas/edwin-agudelo" className="text-[#BDBAB3] underline">ficha de Edwin Agudelo</a></p>
                   </div>
                 </div>
 
@@ -661,7 +661,7 @@ export default function SolistaReservationPage() {
               {/* DYNAMIC ADVANCED FILTERS BAR */}
               <div className="mb-6 flex flex-col justify-between gap-3 rounded-xl border border-white/5 bg-[#050505] p-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-                  <Filter size={14} className="shrink-0 text-[#AAD6CD]" />
+                  <Filter size={14} className="shrink-0 text-[#FFEEC8]" />
                   <span>Filtro de Días:</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -673,7 +673,7 @@ export default function SolistaReservationPage() {
                   </button>
                   <button
                     onClick={() => setDayTypeFilter('weekends')}
-                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${dayTypeFilter === 'weekends' ? 'bg-[#258DCD]/20 text-[#7FD4FF] font-bold border border-[#258DCD]/30' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${dayTypeFilter === 'weekends' ? 'bg-[#BDBAB3]/20 text-[#7FD4FF] font-bold border border-[#BDBAB3]/30' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     Fines de Semana
                   </button>
@@ -703,9 +703,9 @@ export default function SolistaReservationPage() {
                 <span>MAR</span>
                 <span>MIÉ</span>
                 <span>JUE</span>
-                <span className="text-[#AAD6CD]">VIE</span>
-                <span className="text-[#258DCD]">SÁB</span>
-                <span className="text-[#258DCD]">DOM</span>
+                <span className="text-[#FFEEC8]">VIE</span>
+                <span className="text-[#BDBAB3]">SÁB</span>
+                <span className="text-[#BDBAB3]">DOM</span>
               </div>
 
               {/* CALENDAR DAYS GRID — 7 columnas a 360 px sólo funcionan con
@@ -767,7 +767,7 @@ export default function SolistaReservationPage() {
                       onClick={() => handleDateSelect(item)}
                       className={`flex h-16 flex-col items-start justify-between rounded-lg border p-1.5 transition-all sm:h-16 sm:rounded-xl sm:p-2 ${isSelected
                         ? 'bg-[#1B76B8] border-white text-white shadow-[0_0_20px_rgba(37,141,205,0.5)] scale-[1.03] z-10'
-                        : 'border-white/10 bg-[#050505] hover:border-[#258DCD]/50 text-zinc-300 hover:text-white'
+                        : 'border-white/10 bg-[#050505] hover:border-[#BDBAB3]/50 text-zinc-300 hover:text-white'
                         }`}
                     >
                       <span className="font-mono text-[11px] font-bold sm:text-xs">{item.day}</span>
@@ -782,7 +782,7 @@ export default function SolistaReservationPage() {
               {/* CALENDAR LEGEND */}
               <div className="flex flex-wrap items-center justify-between gap-4 mt-6 pt-4 border-t border-white/10 text-[11px] font-mono text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#258DCD]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#BDBAB3]" />
                   <span>Disponible</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -801,7 +801,7 @@ export default function SolistaReservationPage() {
               <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
                 <div className="min-w-0">
                   <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white sm:text-base">
-                    <Music size={18} className="shrink-0 text-[#258DCD]" /> Catálogo de Artistas & Formatos Homologados
+                    <Music size={18} className="shrink-0 text-[#BDBAB3]" /> Catálogo de Artistas & Formatos Homologados
                   </h3>
                   <p className="mt-0.5 text-xs text-zinc-400 font-sans">
                     Selecciona tu formato escénico. Precios oficiales con rider técnico Bose/Shure incluido.
@@ -815,7 +815,7 @@ export default function SolistaReservationPage() {
                     value={artistSearch}
                     onChange={(e) => setArtistSearch(e.target.value)}
                     placeholder="Buscar artista, repertorio..."
-                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-black/60 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#258DCD]"
+                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-black/60 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#BDBAB3]"
                   />
                 </div>
               </div>
@@ -845,7 +845,7 @@ export default function SolistaReservationPage() {
                       key={artist.id}
                       onClick={() => setSelectedArtistId(artist.id)}
                       className={`relative rounded-xl border p-4 transition-all cursor-pointer flex flex-col justify-between group ${isSelected
-                        ? 'bg-[#258DCD]/15 border-[#258DCD] shadow-[0_0_25px_rgba(37,141,205,0.3)] ring-1 ring-[#258DCD]'
+                        ? 'bg-[#BDBAB3]/15 border-[#BDBAB3] shadow-[0_0_25px_rgba(37,141,205,0.3)] ring-1 ring-[#BDBAB3]'
                         : 'bg-[#050505] border-white/10 hover:border-white/20'
                         }`}
                     >
@@ -857,7 +857,7 @@ export default function SolistaReservationPage() {
                         />
                         <div className="flex-1 min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center justify-between gap-1">
-                            <span className="max-w-full truncate text-[9px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#AAD6CD] uppercase">
+                            <span className="max-w-full truncate text-[9px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#FFEEC8] uppercase">
                               {artist.badge}
                             </span>
                             <div className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-amber-400">
@@ -865,7 +865,7 @@ export default function SolistaReservationPage() {
                               <span className="whitespace-nowrap">{artist.rating} ({artist.reviews})</span>
                             </div>
                           </div>
-                          <h4 className="font-bold text-sm text-white truncate group-hover:text-[#AAD6CD] transition-colors">
+                          <h4 className="font-bold text-sm text-white truncate group-hover:text-[#FFEEC8] transition-colors">
                             {artist.name}
                           </h4>
                           <p className="text-[10px] text-zinc-400 font-mono truncate">
@@ -890,7 +890,7 @@ export default function SolistaReservationPage() {
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3">
                         <div className="min-w-0">
                           <span className="text-[10px] font-mono text-zinc-500 uppercase block">Tarifa Oficial</span>
-                          <span className="whitespace-nowrap text-sm font-bold font-mono text-[#AAD6CD]">Desde {artist.baseRate.toFixed(2)} €</span>
+                          <span className="whitespace-nowrap text-sm font-bold font-mono text-[#FFEEC8]">Desde {artist.baseRate.toFixed(2)} €</span>
                         </div>
                         <button
                           type="button"
@@ -918,7 +918,7 @@ export default function SolistaReservationPage() {
             {/* CALCULATOR PANEL */}
             <div className="min-w-0 rounded-2xl border border-white/10 bg-[#0A0A0C] p-4 sm:p-8">
               <div className="mb-6 flex items-center gap-2">
-                <Calculator className="shrink-0 text-[#AAD6CD]" size={20} />
+                <Calculator className="shrink-0 text-[#FFEEC8]" size={20} />
                 <h2 className="min-w-0 text-lg font-bold leading-tight tracking-wide">Configuración Logística y Horaria</h2>
               </div>
 
@@ -926,7 +926,7 @@ export default function SolistaReservationPage() {
                 <div className="space-y-3">
                   <label className="flex items-center justify-between text-sm text-zinc-300">
                     <span className="flex items-center gap-2"><MapPin size={16} className="text-zinc-500" /> Distancia desde Méntrida (Toledo)</span>
-                    <span className="font-mono text-[#258DCD]">{distance} km</span>
+                    <span className="font-mono text-[#BDBAB3]">{distance} km</span>
                   </label>
                   <input
                     type="range"
@@ -935,7 +935,7 @@ export default function SolistaReservationPage() {
                     step="10"
                     value={distance}
                     onChange={(e) => setDistance(Number(e.target.value))}
-                    className="w-full accent-[#258DCD]"
+                    className="w-full accent-[#BDBAB3]"
                   />
                   <p className="text-[11px] text-zinc-500 font-mono">Los primeros 50 km son gratuitos. Exceso a 0,50 €/km.</p>
                 </div>
@@ -948,7 +948,7 @@ export default function SolistaReservationPage() {
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#258DCD] font-mono text-sm"
+                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
                   />
                   <p className="text-[11px] text-zinc-500 font-mono">Finalizaciones post 01:00 AM requieren suplemento de pernoctación.</p>
                 </div>
@@ -956,7 +956,7 @@ export default function SolistaReservationPage() {
                 <div className="space-y-3">
                   <label className="flex items-center justify-between text-sm text-zinc-300">
                     <span className="flex items-center gap-2"><Music size={16} className="text-zinc-500" /> Nº de invitados (aforo acústico)</span>
-                    <span className="font-mono text-[#258DCD]">{guestCount} pax</span>
+                    <span className="font-mono text-[#BDBAB3]">{guestCount} pax</span>
                   </label>
                   <input
                     type="range"
@@ -965,7 +965,7 @@ export default function SolistaReservationPage() {
                     step="10"
                     value={guestCount}
                     onChange={(e) => setGuestCount(Number(e.target.value))}
-                    className="w-full accent-[#258DCD]"
+                    className="w-full accent-[#BDBAB3]"
                   />
                   <p className="text-[11px] text-zinc-500 font-mono">Potencia acústica recomendada para el aforo seleccionado.</p>
                 </div>
@@ -977,7 +977,7 @@ export default function SolistaReservationPage() {
                   <select
                     value={venueType}
                     onChange={(e) => setVenueType(e.target.value as VenueType)}
-                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#258DCD] font-mono text-sm"
+                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
                   >
                     <option value="SALON_BODA">Salón de boda</option>
                     <option value="FINCA_EXTERIOR">Finca / Exterior</option>
@@ -998,7 +998,7 @@ export default function SolistaReservationPage() {
                       const next = ALL_SPANISH_PROVINCES.find((p) => p === e.target.value);
                       setSelectedProvince(next ?? '');
                     }}
-                    className="w-full max-w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#258DCD] font-mono text-sm"
+                    className="w-full max-w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
                   >
                     <option value="">Selecciona provincia…</option>
                     {ALL_SPANISH_PROVINCES.map((province) => (
@@ -1010,9 +1010,9 @@ export default function SolistaReservationPage() {
             </div>
 
             {/* CERO-FACHADAS: RIDER ACÚSTICO POR CONTEXTO (Ley 37/2003) */}
-            <div className="bg-[#0A0A0C] border border-[#258DCD]/40 rounded-2xl p-6 sm:p-8">
+            <div className="bg-[#0A0A0C] border border-[#BDBAB3]/40 rounded-2xl p-6 sm:p-8">
               <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
-                <ShieldCheck size={16} className="text-[#258DCD]" /> Rider Acústico por Contexto <span className="font-mono text-[#AAD6CD]">(Ley 37/2003)</span>
+                <ShieldCheck size={16} className="text-[#BDBAB3]" /> Rider Acústico por Contexto <span className="font-mono text-[#FFEEC8]">(Ley 37/2003)</span>
               </h3>
               {acousticLoading && !acousticRider && (
                 <p className="text-xs text-zinc-300 font-mono animate-pulse">Calculando presión sonora y sistema recomendado…</p>
@@ -1025,7 +1025,7 @@ export default function SolistaReservationPage() {
                   </div>
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-zinc-400">Sistema recomendado</span>
-                    <span className="font-mono text-[#AAD6CD]">{acousticRider.recommendedSystem}</span>
+                    <span className="font-mono text-[#FFEEC8]">{acousticRider.recommendedSystem}</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-zinc-400">Límite SPL</span>
@@ -1057,14 +1057,14 @@ export default function SolistaReservationPage() {
               </h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD] mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3] mt-2 shrink-0" />
                   <div>
                     <strong className="block text-sm text-white">Sistemas Bose F1 / S1 Pro</strong>
                     <span className="text-xs text-zinc-500">Presión acústica limpia de sonido calibrado. Cobertura uniforme sin distorsión armónica.</span>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD] mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3] mt-2 shrink-0" />
                   <div>
                     <strong className="block text-sm text-white">Microfonía Shure Beta 87A / Axient RF</strong>
                     <span className="text-xs text-zinc-500">Captura vocal de grado estudio en entornos de directo. Cero acoples.</span>
@@ -1076,17 +1076,17 @@ export default function SolistaReservationPage() {
 
           {/* RIGHT COLUMN: SUMMARY & CHECKOUT */}
           <div className="lg:col-span-5">
-            <div className="min-w-0 rounded-2xl border border-[#258DCD]/30 bg-[#0A0A0C] p-4 shadow-[0_0_50px_rgba(37,141,205,0.05)] sm:p-8 lg:sticky lg:top-24">
+            <div className="min-w-0 rounded-2xl border border-[#BDBAB3]/30 bg-[#0A0A0C] p-4 shadow-[0_0_50px_rgba(37,141,205,0.05)] sm:p-8 lg:sticky lg:top-24">
 
               {/* SELECTED ARTIST PREVIEW CARD */}
-              <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#258DCD]/30 bg-[#111] p-4">
+              <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#BDBAB3]/30 bg-[#111] p-4">
                 <img
                   src={selectedArtist.img}
                   alt={selectedArtist.name}
-                  className="w-12 h-12 rounded-lg object-cover border border-[#258DCD]/40 shrink-0"
+                  className="w-12 h-12 rounded-lg object-cover border border-[#BDBAB3]/40 shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[9px] font-mono text-[#AAD6CD] uppercase block">
+                  <span className="text-[9px] font-mono text-[#FFEEC8] uppercase block">
                     {selectedArtist.badge}
                   </span>
                   <strong className="block truncate text-sm text-white">
@@ -1104,7 +1104,7 @@ export default function SolistaReservationPage() {
                   Fecha Seleccionada para Bloqueo:
                 </span>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#258DCD]" />
+                  <CheckCircle2 size={16} className="text-[#BDBAB3]" />
                   <strong className="text-sm text-white capitalize">{formattedSelectedDate}</strong>
                 </div>
               </div>
@@ -1132,15 +1132,15 @@ export default function SolistaReservationPage() {
 
                 <div className="flex flex-wrap items-end justify-between gap-2 border-t border-white/10 pt-4">
                   <span className="min-w-0 text-sm text-zinc-400">Presupuesto Estimado</span>
-                  <span className="shrink-0 whitespace-nowrap font-mono text-2xl font-bold text-[#AAD6CD]">{totalCost.toFixed(2)} €</span>
+                  <span className="shrink-0 whitespace-nowrap font-mono text-2xl font-bold text-[#FFEEC8]">{totalCost.toFixed(2)} €</span>
                 </div>
               </div>
 
               {/* DEPOSIT CARD */}
-              <div className="mb-8 rounded-xl border border-[#258DCD]/20 bg-[#050505] p-4 sm:p-5">
+              <div className="mb-8 rounded-xl border border-[#BDBAB3]/20 bg-[#050505] p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span className="min-w-0 text-sm font-bold text-white">Depósito Vinculante de Reserva (precio garantizado)</span>
-                  <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#258DCD]">{DEPOSIT.toFixed(2)} €</span>
+                  <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#BDBAB3]">{DEPOSIT.toFixed(2)} €</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-zinc-400">
                   Pago seguro oficial vía Stripe. El abono de este depósito formaliza el bloqueo exclusivo de tu fecha en nuestro calendario oficial. <strong className="text-white">100% deducible del importe total:</strong> los {DEPOSITO_STRIPE_EUR.toFixed(0)} € se descuentan íntegros de la liquidación final el día del evento.
@@ -1155,11 +1155,11 @@ export default function SolistaReservationPage() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.5 }}
                   >
-                    <div className="bg-[#258DCD]/10 border border-[#258DCD]/30 p-4 rounded-xl">
+                    <div className="bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 p-4 rounded-xl">
                       <div className="flex items-start gap-3">
-                        <ShieldCheck className="text-[#258DCD] shrink-0 mt-0.5" size={18} />
+                        <ShieldCheck className="text-[#BDBAB3] shrink-0 mt-0.5" size={18} />
                         <div className="text-xs">
-                          <strong className="block text-[#258DCD] font-bold mb-0.5 uppercase tracking-widest">Garantía de Match Bilateral</strong>
+                          <strong className="block text-[#BDBAB3] font-bold mb-0.5 uppercase tracking-widest">Garantía de Match Bilateral</strong>
                           <span className="text-zinc-300">El 85% de las fincas en esta zona exigen limitación acústica. Nuestro equipo técnico asegura el cumplimiento normativo.</span>
                         </div>
                       </div>

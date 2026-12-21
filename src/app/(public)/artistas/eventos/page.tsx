@@ -171,7 +171,7 @@ export default function ArtistasEventosPage() {
   };
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-white">
+    <main className="w-full overflow-x-hidden bg-[#080807] text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

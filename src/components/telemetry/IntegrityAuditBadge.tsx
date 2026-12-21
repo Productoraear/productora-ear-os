@@ -41,7 +41,7 @@ export default function IntegrityAuditBadge() {
               </div>
               <div>
                 <span className="text-white/40 block text-[10px]">CONTRATACIÓN DIRECTA</span>
-                <span className="text-[#ecb613] font-bold">80% Artista</span>
+                <span className="text-[#FFEEC8] font-bold">80% Artista</span>
               </div>
               <div>
                 <span className="text-white/40 block text-[10px]">FIANZA STRIPE</span>
@@ -61,7 +61,7 @@ export default function IntegrityAuditBadge() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
               <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
-                  <Cpu size={14} className="text-[#ecb613]" />
+                  <Cpu size={14} className="text-[#FFEEC8]" />
                   <span>Motor Bare-Metal</span>
                 </div>
                 <p className="text-[11px] text-white/50 leading-relaxed">
@@ -71,7 +71,7 @@ export default function IntegrityAuditBadge() {
 
               <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
-                  <Lock size={14} className="text-[#ecb613]" />
+                  <Lock size={14} className="text-[#FFEEC8]" />
                   <span>Price-Lock Criptográfico</span>
                 </div>
                 <p className="text-[11px] text-white/50 leading-relaxed">
@@ -105,7 +105,7 @@ export default function IntegrityAuditBadge() {
                 <CheckCircle2 size={13} className="text-emerald-400" />
                 <span>Auditoría de Transparencia aprobada bajo Doctrina Antigravity Omega</span>
               </div>
-              <span className="text-[#ecb613]">Hostinger VPS Bare-Metal • Ubuntu 24.04 • Coolify</span>
+              <span className="text-[#FFEEC8]">Hostinger VPS Bare-Metal • Ubuntu 24.04 • Coolify</span>
             </div>
           </div>
         )}

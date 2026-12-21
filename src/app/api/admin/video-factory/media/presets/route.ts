@@ -74,7 +74,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "b-roll",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     duration: 15,
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     description:
       "Plano cinematográfico con iluminación cálida y ambiente de sala de conciertos.",
   },
@@ -84,7 +84,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "b-roll",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
     duration: 15,
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     description: "Gran escena de aplausos y emoción en directo.",
   },
   {
@@ -93,7 +93,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "b-roll",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
     duration: 15,
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     description:
       "Espacios de alta gama para bodas exclusivas y eventos corporativos.",
   },
@@ -124,7 +124,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "soundtrack",
     url: "https://actions.google.com/sounds/v1/ambiences/theatre_crowd_applause.ogg",
     duration: 30,
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     description: "Interpretación virtuosa acústica con armónicos cálidos.",
   },
   {
@@ -133,7 +133,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "soundtrack",
     url: "https://actions.google.com/sounds/v1/sports/baseball_stadium_organ_cheer.ogg",
     duration: 20,
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     description:
       "Crescendo sinfónico con percusión híbrida de alto impacto.",
   },
@@ -155,7 +155,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "sfx",
     url: "https://actions.google.com/sounds/v1/science_fiction/space_warp_burst.ogg",
     duration: 1.5,
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     description: "Transición rápida de barrido con baja frecuencia.",
   },
   {
@@ -164,7 +164,7 @@ const STOCK_MEDIA_LIBRARY: readonly StockMediaAsset[] = [
     category: "sfx",
     url: "https://actions.google.com/sounds/v1/science_fiction/force_field_hum.ogg",
     duration: 2,
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     description: "Impacto seco en graves para resaltar textos clave.",
   },
 ];

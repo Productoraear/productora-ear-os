@@ -16,7 +16,7 @@ type Mode = 'dark' | 'light';
 
 const PALETTE: Record<Mode, Record<string, string>> = {
   dark: {
-    '--bg': '#030305', '--card': '#0A0A0E', '--line': '#1E1E26', '--fg': '#FFFFFF', '--muted': '#94A3B8', '--gold': '#D4AF37', '--on-gold': '#030305',
+    '--bg': '#080807', '--card': '#0A0A0E', '--line': '#1E1E26', '--fg': '#FFFFFF', '--muted': '#94A3B8', '--gold': '#FFEEC8', '--on-gold': '#080807',
   },
   light: {
     '--bg': '#FAF8F3', '--card': '#FFFFFF', '--line': '#E7E2D6', '--fg': '#14141A', '--muted': '#5B6472', '--gold': '#9A7B1C', '--on-gold': '#FFFFFF',

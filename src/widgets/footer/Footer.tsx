@@ -34,7 +34,7 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-[#050505] pt-24 pb-12 border-t border-white/5 relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#ecb613]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#FFEEC8]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
@@ -45,10 +45,10 @@ const Footer: React.FC = () => {
                <img 
                  src="/images/brand/ear_logo_official_diamond.png" 
                  alt="Productora EAR Logotipo Oficial Diamante" 
-                 className="w-12 h-12 rounded-2xl object-cover border border-[#D94F4F]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)] bg-black"
+                 className="w-12 h-12 rounded-2xl object-cover border border-[#E5412D]/70 shadow-[0_0_20px_rgba(255,43,68,0.45)] bg-black"
                />
                <h2 className="text-2xl lg:text-3xl font-black uppercase tracking-tight text-white font-syne">
-                 PRODUCTORA <span className="text-[#D94F4F]">EAR</span>
+                 PRODUCTORA <span className="text-[#E5412D]">EAR</span>
                </h2>
             </div>
             <p className="text-white/40 font-body max-w-sm mb-10 leading-relaxed text-sm">
@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
             </p>
             
             <div className="flex flex-col gap-6">
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#ecb613]">Redes Operativas</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#FFEEC8]">Redes Operativas</span>
               <div className="flex space-x-4">
                 {[Instagram, Facebook, Twitter, Linkedin].map((Icon, i) => {
                   const names = ["Instagram", "Facebook", "Twitter", "Linkedin"];
@@ -67,7 +67,7 @@ const Footer: React.FC = () => {
                       target="_blank" 
                       rel="noopener noreferrer"
                       aria-label={`Visitar nuestro perfil de ${names[i]}`}
-                      className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-white hover:bg-[#ecb613] hover:text-black hover:border-[#ecb613] transition-all hover:-translate-y-1"
+                      className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-white hover:bg-[#FFEEC8] hover:text-black hover:border-[#FFEEC8] transition-all hover:-translate-y-1"
                     >
                       <Icon size={20} />
                     </a>
@@ -76,7 +76,7 @@ const Footer: React.FC = () => {
                 <button 
                   onClick={shareSite}
                   aria-label="Compartir Ecosistema EAR OS"
-                  className="w-12 h-12 rounded-2xl border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-all"
+                  className="w-12 h-12 rounded-2xl border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-all"
                   title="Compartir Ecosistema"
                 >
                   <Share2 size={20} />
@@ -91,8 +91,8 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 font-body text-sm text-white/40">
               {menuItems.filter(item => item.visible).map(item => (
                 <li key={item.name}>
-                  <Link href={item.path} className="hover:text-[#ecb613] transition-colors flex items-center gap-2 group">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <Link href={item.path} className="hover:text-[#FFEEC8] transition-colors flex items-center gap-2 group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] opacity-0 group-hover:opacity-100 transition-opacity" />
                     {item.name}
                   </Link>
                 </li>
@@ -116,16 +116,16 @@ const Footer: React.FC = () => {
                 </SovereignWhatsAppButton>
               </li>
               <li>
-                <a href={CENTRALITA.tel} className="flex items-center gap-4 group cursor-pointer hover:text-[#ecb613] transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#ecb613]/10 group-hover:text-[#ecb613] transition-colors">
+                <a href={CENTRALITA.tel} className="flex items-center gap-4 group cursor-pointer hover:text-[#FFEEC8] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#FFEEC8]/10 group-hover:text-[#FFEEC8] transition-colors">
                     <Phone size={18} />
                   </div>
                   <span>{CENTRALITA.display}</span>
                 </a>
               </li>
               <li>
-                <a href={CENTRALITA.email} className="flex items-center gap-4 group cursor-pointer hover:text-[#ecb613] transition-colors">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#ecb613]/10 group-hover:text-[#ecb613] transition-colors">
+                <a href={CENTRALITA.email} className="flex items-center gap-4 group cursor-pointer hover:text-[#FFEEC8] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#FFEEC8]/10 group-hover:text-[#FFEEC8] transition-colors">
                     <Mail size={18} />
                   </div>
                   <span>{CENTRALITA.emailDisplay}</span>
@@ -133,7 +133,7 @@ const Footer: React.FC = () => {
               </li>
               <li className="pt-6 border-t border-white/5 leading-relaxed text-[11px] uppercase font-black tracking-widest text-white/20">
                 Sede Central: Méntrida, Toledo<br/>
-                <span className="text-[#ecb613]/40 mt-1 block">Logística Global Activada</span>
+                <span className="text-[#FFEEC8]/40 mt-1 block">Logística Global Activada</span>
               </li>
             </ul>
           </div>
@@ -148,7 +148,7 @@ const Footer: React.FC = () => {
               <Link 
                 key={prov} 
                 href={`/servicios/sonorizacion-eventos/${prov.toLowerCase()}`}
-                className="text-[8px] font-bold uppercase tracking-widest hover:text-[#ecb613] transition-colors"
+                className="text-[8px] font-bold uppercase tracking-widest hover:text-[#FFEEC8] transition-colors"
               >
                 {prov}
               </Link>

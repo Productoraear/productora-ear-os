@@ -111,7 +111,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
   return (
     <div className="bg-white/5 border border-white/10 rounded-xl p-6 backdrop-blur-md shadow-2xl max-w-lg mx-auto text-white font-sans">
       <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 font-syne">
-        <ShieldCheck className="text-[#D94F4F]" /> Calculador de Presupuesto
+        <ShieldCheck className="text-[#E5412D]" /> Calculador de Presupuesto
       </h3>
       
       <div className="space-y-4 mb-6">
@@ -120,7 +120,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
           <select 
             value={formatoId}
             onChange={(e) => setFormatoId(e.target.value)}
-            className="w-full bg-black/60 border border-[#D94F4F]/40 rounded-lg py-2.5 px-3 text-white focus:ring-2 focus:ring-[#D94F4F] outline-none font-mono text-xs"
+            className="w-full bg-black/60 border border-[#E5412D]/40 rounded-lg py-2.5 px-3 text-white focus:ring-2 focus:ring-[#E5412D] outline-none font-mono text-xs"
           >
             {SCLASS_ROSTER_14_FORMATS.map((f) => (
               <option key={f.id} value={f.id}>
@@ -138,7 +138,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
               type="text"
               value={provincia}
               onChange={(e) => setProvincia(e.target.value)}
-              className="w-full bg-black/40 border border-white/20 rounded-lg py-2 pl-10 pr-4 text-white focus:ring-2 focus:ring-[#ecb613] outline-none text-sm"
+              className="w-full bg-black/40 border border-white/20 rounded-lg py-2 pl-10 pr-4 text-white focus:ring-2 focus:ring-[#FFEEC8] outline-none text-sm"
             />
           </div>
         </div>
@@ -148,7 +148,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
           <select 
             value={evento}
             onChange={(e) => setEvento(e.target.value)}
-            className="w-full bg-black/40 border border-white/20 rounded-lg py-2 px-4 text-white focus:ring-2 focus:ring-[#ecb613] outline-none text-sm"
+            className="w-full bg-black/40 border border-white/20 rounded-lg py-2 px-4 text-white focus:ring-2 focus:ring-[#FFEEC8] outline-none text-sm"
           >
             <option value="Boda">Boda S-Class Diamond (Suelo 3.800 €)</option>
             <option value="Cumpleaños">Cumpleaños / Serenata / Aniversario</option>

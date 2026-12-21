@@ -93,14 +93,14 @@ export default function VimumeFamiliaPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black font-sans">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
       <div className="max-w-5xl mx-auto space-y-10">
         
         {/* Navigation Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
           <Link 
             href="/vimume" 
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] hover:text-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] hover:text-amber-300 transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Volver al Hub VIMUME</span>
@@ -121,7 +121,7 @@ export default function VimumeFamiliaPage() {
 
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
             Mapeo de la <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-300 to-[#ecb613]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-300 to-[#FFEEC8]">
               Banda Sonora Vital™
             </span>
           </h1>
@@ -150,7 +150,7 @@ export default function VimumeFamiliaPage() {
                 </div>
               </div>
 
-              <div className="px-4 py-2 bg-white/5 rounded-xl border border-white/10 font-mono text-xs text-[#ecb613]">
+              <div className="px-4 py-2 bg-white/5 rounded-xl border border-white/10 font-mono text-xs text-[#FFEEC8]">
                 EXPEDIENTE: {sessionHash}
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function VimumeFamiliaPage() {
                   </div>
                   <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
                     <span className="text-[10px] font-mono text-white/40 uppercase block">Ventana de Reminiscencia</span>
-                    <p className="text-lg font-bold text-[#ecb613] font-mono">{calculateReminiscenceYears()}</p>
+                    <p className="text-lg font-bold text-[#FFEEC8] font-mono">{calculateReminiscenceYears()}</p>
                   </div>
                 </div>
 
@@ -175,14 +175,14 @@ export default function VimumeFamiliaPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold block">
+                  <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold block">
                     Canciones Ancla Registradas ({songs.length})
                   </span>
                   <div className="space-y-1.5 max-h-48 overflow-y-auto pr-2">
                     {songs.map((s, i) => (
                       <div key={i} className="flex items-center justify-between p-2.5 bg-black/40 rounded-xl border border-white/5 text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[#ecb613] font-bold">{i + 1}.</span>
+                          <span className="font-mono text-[#FFEEC8] font-bold">{i + 1}.</span>
                           <span className="text-white font-medium">{s.title || 'Canción sin título'}</span>
                           <span className="text-white/40">— {s.artist || 'Artista'}</span>
                         </div>
@@ -198,12 +198,12 @@ export default function VimumeFamiliaPage() {
               </div>
 
               {/* Tarjeta QR Passcard */}
-              <div className="bg-gradient-to-b from-[#181206] to-black p-6 rounded-3xl border border-[#ecb613]/30 text-center space-y-4 shadow-xl">
+              <div className="bg-gradient-to-b from-[#181206] to-black p-6 rounded-3xl border border-[#FFEEC8]/30 text-center space-y-4 shadow-xl">
                 <div className="p-4 bg-white rounded-2xl w-fit mx-auto shadow-md">
                   <QrCode size={140} className="text-black" />
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono uppercase text-[#ecb613] tracking-widest block font-bold">
+                  <span className="text-[9px] font-mono uppercase text-[#FFEEC8] tracking-widest block font-bold">
                     QR de Sesión Terapéutica
                   </span>
                   <p className="text-[10px] text-white/60 mt-1">
@@ -233,7 +233,7 @@ export default function VimumeFamiliaPage() {
 
                 <Link
                   href="/vimume/experiencia"
-                  className="px-6 py-3 bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-mono font-bold uppercase tracking-widest rounded-xl transition-all flex items-center gap-2 shadow-lg"
+                  className="px-6 py-3 bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-mono font-bold uppercase tracking-widest rounded-xl transition-all flex items-center gap-2 shadow-lg"
                 >
                   <span>Probar en Consola 40Hz</span>
                   <ArrowRight size={14} />
@@ -248,7 +248,7 @@ export default function VimumeFamiliaPage() {
             {/* Sección 1: Datos Biográficos */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                <User size={16} className="text-[#ecb613]" />
+                <User size={16} className="text-[#FFEEC8]" />
                 <h3 className="text-xs font-mono uppercase tracking-widest text-white font-bold">
                   1. Perfil del Homenajeado / Familiar
                 </h3>
@@ -265,7 +265,7 @@ export default function VimumeFamiliaPage() {
                     value={seniorName}
                     onChange={(e) => setSeniorName(e.target.value)}
                     placeholder="Ej. Carmen Gómez Pérez"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -280,7 +280,7 @@ export default function VimumeFamiliaPage() {
                     max={1965}
                     value={birthYear}
                     onChange={(e) => setBirthYear(e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613] font-mono"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8] font-mono"
                   />
                 </div>
 
@@ -293,7 +293,7 @@ export default function VimumeFamiliaPage() {
                     value={residencia}
                     onChange={(e) => setResidencia(e.target.value)}
                     placeholder="Ej. Residencia Municipal Los Álamos"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -304,7 +304,7 @@ export default function VimumeFamiliaPage() {
                   <select
                     value={parentesco}
                     onChange={(e) => setParentesco(e.target.value)}
-                    className="w-full bg-[#09090d] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#09090d] border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
                   >
                     <option value="Hijo/a">Hijo/a</option>
                     <option value="Cónyuge">Cónyuge</option>
@@ -323,7 +323,7 @@ export default function VimumeFamiliaPage() {
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+34 600 000 000"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613] font-mono"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8] font-mono"
                   />
                 </div>
               </div>
@@ -347,7 +347,7 @@ export default function VimumeFamiliaPage() {
                 {songs.map((song, idx) => (
                   <div key={idx} className="p-4 bg-white/[0.02] border border-white/10 rounded-2xl space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-[#ecb613] uppercase">
+                      <span className="text-[10px] font-mono font-bold text-[#FFEEC8] uppercase">
                         Canción #{idx + 1}
                       </span>
                       {songs.length > 1 && (
@@ -400,7 +400,7 @@ export default function VimumeFamiliaPage() {
                 <button
                   type="button"
                   onClick={addSongField}
-                  className="w-full py-3 border border-dashed border-white/20 rounded-2xl text-xs font-mono uppercase text-white/60 hover:text-white hover:border-[#ecb613] transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 border border-dashed border-white/20 rounded-2xl text-xs font-mono uppercase text-white/60 hover:text-white hover:border-[#FFEEC8] transition-all flex items-center justify-center gap-2"
                 >
                   <Plus size={14} />
                   <span>Añadir otra canción ({songs.length}/10)</span>
@@ -417,7 +417,7 @@ export default function VimumeFamiliaPage() {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-pink-500 via-rose-400 to-[#ecb613] text-black font-black text-xs font-mono uppercase tracking-widest rounded-2xl hover:brightness-110 transition-all shadow-[0_0_30px_rgba(244,63,94,0.3)] flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-pink-500 via-rose-400 to-[#FFEEC8] text-black font-black text-xs font-mono uppercase tracking-widest rounded-2xl hover:brightness-110 transition-all shadow-[0_0_30px_rgba(244,63,94,0.3)] flex items-center justify-center gap-2"
               >
                 <Sparkles size={16} />
                 <span>Guardar y Generar Código QR de Sesión</span>

@@ -193,13 +193,13 @@ function AcceptBookingContent() {
     const fianzaDeducibleEur = DEPOSITO_STRIPE_EUR; // 100 €
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white pt-28 pb-20 px-4 md:px-8 flex items-center justify-center selection:bg-[#ecb613] selection:text-black">
+        <main className="min-h-screen bg-[#080807] text-white pt-28 pb-20 px-4 md:px-8 flex items-center justify-center selection:bg-[#FFEEC8] selection:text-black">
             <div className="w-full max-w-xl space-y-6">
 
                 {/* Badge de Cabecera */}
                 <div className="text-center space-y-2">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-widest">
-                        <Sparkles size={13} className="text-[#ecb613]" />
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-widest">
+                        <Sparkles size={13} className="text-[#FFEEC8]" />
                         <span>Confirmación Soberana de Bolo</span>
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white">
@@ -213,7 +213,7 @@ function AcceptBookingContent() {
                 {/* ESTADO 1: CARGANDO */}
                 {state.loading && (
                     <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 text-center space-y-4 backdrop-blur-md">
-                        <div className="w-10 h-10 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
+                        <div className="w-10 h-10 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin mx-auto" />
                         <p className="text-xs font-mono text-zinc-400">Verificando firma criptográfica ...</p>
                     </div>
                 )}
@@ -233,7 +233,7 @@ function AcceptBookingContent() {
                                 href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs font-mono text-white hover:bg-white/10 transition-colors"
                             >
-                                <PhoneCall size={14} className="text-[#ecb613]" />
+                                <PhoneCall size={14} className="text-[#FFEEC8]" />
                                 <span>Contactar con Centralita Concierge</span>
                             </a>
                         </div>
@@ -245,19 +245,19 @@ function AcceptBookingContent() {
                     <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 sm:p-8 space-y-6 backdrop-blur-md shadow-2xl">
 
                         {/* Banner Cuenta Atrás SLA */}
-                        <div className="p-4 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-between">
+                        <div className="p-4 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <Clock size={18} className="text-[#ecb613] animate-pulse" />
+                                <Clock size={18} className="text-[#FFEEC8] animate-pulse" />
                                 <div>
                                     <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">
                                         Tiempo Restante para Aceptar
                                     </span>
-                                    <span className="text-lg font-mono font-black text-[#ecb613]">
+                                    <span className="text-lg font-mono font-black text-[#FFEEC8]">
                                         {formatTimeRemaining(timeLeftMs)}
                                     </span>
                                 </div>
                             </div>
-                            <span className="text-[9px] font-mono px-2 py-1 rounded bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/40 uppercase font-bold">
+                            <span className="text-[9px] font-mono px-2 py-1 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/40 uppercase font-bold">
                                 SLA 2 Horas
                             </span>
                         </div>
@@ -274,18 +274,18 @@ function AcceptBookingContent() {
                                 </div>
                                 <div className="flex items-center justify-between pb-2 border-b border-white/5">
                                     <span className="text-zinc-500">Proveedor / Artista</span>
-                                    <span className="text-[#AAD6CD] font-bold">{state.payload?.providerId}</span>
+                                    <span className="text-[#FFEEC8] font-bold">{state.payload?.providerId}</span>
                                 </div>
                                 <div className="flex items-center justify-between pb-2 border-b border-white/5">
                                     <span className="text-zinc-500">Fianza Deducible Cliente</span>
-                                    <span className="text-[#ecb613] font-bold">{fianzaDeducibleEur},00 € (Stripe)</span>
+                                    <span className="text-[#FFEEC8] font-bold">{fianzaDeducibleEur},00 € (Stripe)</span>
                                 </div>
                                 <div className="flex items-center justify-between pt-1">
                                     <div className="flex items-center gap-1.5">
-                                        <Sparkles size={14} className="text-[#ecb613]" />
+                                        <Sparkles size={14} className="text-[#FFEEC8]" />
                                         <span className="text-white font-bold">Tus Honorarios Netos (80%)</span>
                                     </div>
-                                    <span className="text-base font-black text-[#ecb613]">
+                                    <span className="text-base font-black text-[#FFEEC8]">
                                         {netoArtistaEur},00 €
                                     </span>
                                 </div>
@@ -295,7 +295,7 @@ function AcceptBookingContent() {
                         {/* Cláusula de Transparencia pago directo transparente */}
                         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-[11px] font-mono text-zinc-400 space-y-1">
                             <div className="flex items-center gap-1.5 text-white font-bold">
-                                <ShieldCheck size={14} className="text-[#ecb613]" />
+                                <ShieldCheck size={14} className="text-[#FFEEC8]" />
                                 <span>Garantía de Cobro pago directo transparente</span>
                             </div>
                             <p className="text-[10px] text-zinc-500 leading-tight">
@@ -316,7 +316,7 @@ function AcceptBookingContent() {
                             type="button"
                             onClick={handleAcceptBooking}
                             disabled={isPending || timeLeftMs <= 0}
-                            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#ecb613] via-amber-400 to-[#ecb613] hover:brightness-110 text-black font-syne font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.35)] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-400 to-[#FFEEC8] hover:brightness-110 text-black font-syne font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.35)] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                         >
                             {isPending ? (
                                 <>
@@ -356,13 +356,13 @@ function AcceptBookingContent() {
                                 <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
                                     Enlace de Fianza Generado para el Cliente (100 €)
                                 </span>
-                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#ecb613] break-all flex items-center justify-between gap-2">
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#FFEEC8] break-all flex items-center justify-between gap-2">
                                     <span className="truncate">{acceptResult.checkoutUrl}</span>
                                     <a
                                         href={acceptResult.checkoutUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="shrink-0 p-1.5 rounded-lg bg-[#ecb613]/20 text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
+                                        className="shrink-0 p-1.5 rounded-lg bg-[#FFEEC8]/20 text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors"
                                         title="Abrir Pasarela de Pago"
                                     >
                                         <ExternalLink size={14} />
@@ -399,8 +399,8 @@ function AcceptBookingContent() {
 export default function AceptarReservaPage() {
     return (
         <Suspense fallback={
-            <main className="min-h-screen bg-[#030305] text-white flex items-center justify-center p-4">
-                <div className="w-8 h-8 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin" />
+            <main className="min-h-screen bg-[#080807] text-white flex items-center justify-center p-4">
+                <div className="w-8 h-8 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin" />
             </main>
         }>
             <AcceptBookingContent />

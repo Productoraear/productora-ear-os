@@ -122,7 +122,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-slate-100 font-sans selection:bg-amber-400/30 selection:text-amber-100 overflow-x-hidden pt-20 sm:pt-24 pb-20">
+    <main className="min-h-screen bg-[#080807] text-slate-100 font-sans selection:bg-amber-400/30 selection:text-amber-100 overflow-x-hidden pt-20 sm:pt-24 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -137,22 +137,22 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 relative z-10">
         {/* BREADCRUMB NAVEGACIONAL */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-slate-400">
-          <Link href="/artistas" className="hover:text-[#ecb613] transition">
+          <Link href="/artistas" className="hover:text-[#FFEEC8] transition">
             Artistas & Shows
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
-          <span className="text-[#ecb613] font-bold">Mariachis & Folclore Tradicional</span>
+          <span className="text-[#FFEEC8] font-bold">Mariachis & Folclore Tradicional</span>
         </nav>
 
         {/* HERO S-CLASS */}
         <section className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Vertical Oficial · Red Nacional de Mariachis EAR OS</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase italic tracking-tight font-syne">
-            Mariachis en Directo · <span className="text-[#ecb613]">Tradición de Gala & Cierre Blindado</span>
+            Mariachis en Directo · <span className="text-[#FFEEC8]">Tradición de Gala & Cierre Blindado</span>
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
@@ -163,7 +163,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2 font-mono text-xs">
             <Link
               href="/mariachis"
-              className="bg-[#ecb613] hover:bg-white text-black font-black uppercase py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10"
+              className="bg-[#FFEEC8] hover:bg-white text-black font-black uppercase py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10"
             >
               <Lock className="w-4 h-4 fill-black" />
               <span>Abrir Cotizador Oficial de Mariachis (/mariachis)</span>
@@ -173,14 +173,14 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
               href="/artistas?subcategory=mariachi"
               className="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold uppercase py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2"
             >
-              <Users className="w-4 h-4 text-[#ecb613]" />
+              <Users className="w-4 h-4 text-[#FFEEC8]" />
               <span>Ver Catálogo de Artistas Mariachi</span>
             </Link>
           </div>
         </section>
 
         {/* BANNER TRANSACCIONAL DESTACADO: EL COTIZADOR INTELIGENTE */}
-        <section className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#0c0a06] via-[#09090e] to-[#12080a] border-2 border-[#ecb613]/60 p-6 sm:p-10 shadow-2xl overflow-hidden relative">
+        <section className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#0c0a06] via-[#09090e] to-[#12080a] border-2 border-[#FFEEC8]/60 p-6 sm:p-10 shadow-2xl overflow-hidden relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[11px] font-mono font-bold">
@@ -188,7 +188,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
                 <span>Despacho Directo por Distancia Real (0,50 €/km)</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
-                ¿Por qué cotizar con la plataforma oficial de <span className="text-[#ecb613]">Mariachis EAR OS</span>?
+                ¿Por qué cotizar con la plataforma oficial de <span className="text-[#FFEEC8]">Mariachis EAR OS</span>?
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
                 A diferencia de los directorios informales que tardan 48 horas en responder y no garantizan la asistencia de los músicos, nuestro motor conecta en tiempo real con la agenda del artista, calcula el kilometraje exacto, emite contrato oficial y bloquea tu fecha en Stripe con 100 € deducibles del precio final.
@@ -196,7 +196,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-mono text-xs">
                 <div className="p-3 rounded-xl bg-black/60 border border-slate-800">
                   <span className="text-slate-400 block text-[10px] uppercase">Rider Acústico</span>
-                  <span className="text-[#ecb613] font-bold">75 - 90 dB SPL</span>
+                  <span className="text-[#FFEEC8] font-bold">75 - 90 dB SPL</span>
                 </div>
                 <div className="p-3 rounded-xl bg-black/60 border border-slate-800">
                   <span className="text-slate-400 block text-[10px] uppercase">Split Justo</span>
@@ -212,7 +212,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             <div className="lg:col-span-4 flex flex-col gap-3">
               <Link
                 href="/mariachis"
-                className="w-full bg-[#ecb613] hover:bg-white text-black font-black uppercase py-4 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 text-xs font-mono shadow-md"
+                className="w-full bg-[#FFEEC8] hover:bg-white text-black font-black uppercase py-4 px-4 rounded-xl text-center transition flex items-center justify-center gap-2 text-xs font-mono shadow-md"
               >
                 <span>Cotizar en /mariachis</span>
                 <ArrowRight className="w-4 h-4" />
@@ -233,7 +233,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
         {/* 4 FORMATOS HOMOLOGADOS */}
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block">
               Tarifas Transparentes Homologadas
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white font-syne uppercase">
@@ -245,18 +245,18 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             {MARIACHI_PACKS.map((pack) => (
               <div
                 key={pack.id}
-                className="rounded-2xl bg-[#07070b] border border-slate-800 hover:border-[#ecb613]/60 transition-all duration-300 p-5 flex flex-col justify-between group shadow-lg"
+                className="rounded-2xl bg-[#07070b] border border-slate-800 hover:border-[#FFEEC8]/60 transition-all duration-300 p-5 flex flex-col justify-between group shadow-lg"
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-start">
-                    <span className="px-2 py-0.5 rounded-full bg-[#ecb613]/10 text-[#ecb613] text-[10px] font-mono font-bold uppercase border border-[#ecb613]/30">
+                    <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase border border-[#FFEEC8]/30">
                       {pack.members}
                     </span>
                     <span className="text-xl font-black text-white font-mono">
                       {pack.price} €
                     </span>
                   </div>
-                  <h3 className="text-lg font-black text-white font-syne uppercase group-hover:text-[#ecb613] transition-colors">
+                  <h3 className="text-lg font-black text-white font-syne uppercase group-hover:text-[#FFEEC8] transition-colors">
                     {pack.name}
                   </h3>
                   <p className="text-xs text-slate-400 font-light leading-relaxed">
@@ -271,7 +271,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
                 <div className="pt-4 mt-4 border-t border-slate-800/80">
                   <Link
                     href={`/mariachis#packs`}
-                    className="w-full bg-slate-900 group-hover:bg-[#ecb613] text-slate-200 group-hover:text-black text-xs font-bold font-mono uppercase py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5"
+                    className="w-full bg-slate-900 group-hover:bg-[#FFEEC8] text-slate-200 group-hover:text-black text-xs font-bold font-mono uppercase py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5"
                   >
                     <span>Ver Detalles & Reservar</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -285,7 +285,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
         {/* HUBS DE COBERTURA GEO */}
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block">
               Logística S-Class
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white font-syne uppercase">
@@ -300,9 +300,9 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             {HUBS_PROVINCIAS.map((hub) => (
               <div
                 key={hub.name}
-                className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-mono space-y-1 hover:border-[#ecb613]/50 transition"
+                className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-mono space-y-1 hover:border-[#FFEEC8]/50 transition"
               >
-                <div className="flex items-center justify-center gap-1 text-[#ecb613] text-xs font-bold">
+                <div className="flex items-center justify-center gap-1 text-[#FFEEC8] text-xs font-bold">
                   <MapPin className="w-3 h-3" />
                   <span>{hub.name}</span>
                 </div>
@@ -324,7 +324,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center font-mono text-xs">
             <Link
               href="/mariachis"
-              className="bg-[#ecb613] hover:bg-white text-black font-black uppercase py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2"
+              className="bg-[#FFEEC8] hover:bg-white text-black font-black uppercase py-3.5 px-6 rounded-xl transition flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4 fill-black" />
               <span>Ir a la Plataforma /mariachis</span>

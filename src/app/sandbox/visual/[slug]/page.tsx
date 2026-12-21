@@ -20,7 +20,7 @@ export default async function VisualDemoPage({ params }: PageProps) {
     const meta = DEMO_META[slug as keyof typeof DEMO_META];
 
     return (
-        <main className="min-h-screen bg-[#030305] px-6 py-14 text-white w-full overflow-x-hidden">
+        <main className="min-h-screen bg-[#080807] px-6 py-14 text-white w-full overflow-x-hidden">
             <div className="mx-auto max-w-5xl">
                 <header className="mb-8">
                     <a

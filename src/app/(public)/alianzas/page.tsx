@@ -109,7 +109,7 @@ export default function AlianzasPage() {
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-x-hidden">
+    <div className="min-h-screen bg-[#080807] text-white pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ALIANZAS_JSON_LD) }}
@@ -120,10 +120,10 @@ export default function AlianzasPage() {
       />
 
       <div className="mb-8">
-        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#ecb613] px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-500 ease-out hover:bg-[#ecb613]/20 hover:border-[#ecb613]/50 hover:scale-[1.03] cursor-default">
+        <span className="inline-block text-xs uppercase font-mono tracking-widest text-[#FFEEC8] px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 transition-all duration-500 ease-out hover:bg-[#FFEEC8]/20 hover:border-[#FFEEC8]/50 hover:scale-[1.03] cursor-default">
           ECOSISTEMA DE PARTNERS B2B
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white mt-3 transition-colors duration-500 ease-out hover:text-[#ecb613]/95">
+        <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white mt-3 transition-colors duration-500 ease-out hover:text-[#FFEEC8]/95">
           Red Soberana de Alianzas &amp; Fincas Homologadas
         </h1>
         <p className="text-sm text-zinc-400 font-mono mt-1 transition-colors duration-500 ease-out hover:text-zinc-300">
@@ -135,8 +135,8 @@ export default function AlianzasPage() {
 
       {/* 🛡️ Alianzas / Prescriptores & Músicos sin Web */}
       <section className="mt-10 grid gap-6 md:grid-cols-2">
-        <div className="rounded-[2px] border border-[#ecb613]/30 bg-[#080807] p-6 space-y-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ecb613]">
+        <div className="rounded-[2px] border border-[#FFEEC8]/30 bg-[#080807] p-6 space-y-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFEEC8]">
             Wedding Planners &amp; Agencias · 5 % Comisión Afiliado
           </p>
           <h2 className="font-serif text-2xl text-[#FFFBF2]">
@@ -154,7 +154,7 @@ export default function AlianzasPage() {
         </div>
 
         <div className="rounded-[2px] border border-white/15 bg-[#080807] p-6 space-y-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ecb613]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFEEC8]">
             Red de 438 Músicos y Agrupaciones sin Web
           </p>
           <h2 className="font-serif text-2xl text-[#FFFBF2]">
@@ -165,7 +165,7 @@ export default function AlianzasPage() {
           </p>
           <Link
             href="/mariachis/unirse"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
           >
             Dar de alta agrupación o artista →
           </Link>
@@ -173,17 +173,17 @@ export default function AlianzasPage() {
       </section>
 
       {/* 🛡️ Alianzas / Prescriptores */}
-      <section className="mt-14 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_0_60px_-15px_rgba(0,229,255,0.35)] shadow-2xl group/section">
+      <section className="mt-14 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 transition-all duration-500 ease-out hover:border-[#FFEEC8]/40 hover:shadow-[0_0_60px_-15px_rgba(0,229,255,0.35)] shadow-2xl group/section">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 transition-all duration-300 ease-out group-hover/section:bg-[#ecb613]/15 group-hover/section:border-[#ecb613]/40 group-hover/section:shadow-[0_0_20px_-6px_rgba(0,229,255,0.5)]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 transition-all duration-300 ease-out group-hover/section:bg-[#FFEEC8]/15 group-hover/section:border-[#FFEEC8]/40 group-hover/section:shadow-[0_0_20px_-6px_rgba(0,229,255,0.5)]">
               <Handshake
                 size={14}
                 className="transition-transform duration-300 ease-out group-hover/section:rotate-12 group-hover/section:scale-110"
               />{' '}
               pago directo transparente &bull; Sin Intermediarios
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white transition-colors duration-500 ease-out group-hover/section:text-[#ecb613]/95">
+            <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white transition-colors duration-500 ease-out group-hover/section:text-[#FFEEC8]/95">
               Prescribe con Garantía Técnica &amp; Comisión Inmutable
             </h2>
             <p className="text-sm text-zinc-400 leading-relaxed font-sans transition-colors duration-500 ease-out group-hover/section:text-zinc-300">
@@ -197,7 +197,7 @@ export default function AlianzasPage() {
           <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-4 w-full lg:w-auto shrink-0">
             <Link
               href="/reservar/solista"
-              className="group/cta relative overflow-hidden px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#ffcf4d] to-[#ecb613] bg-[length:200%_100%] bg-left text-black font-bold text-xs uppercase tracking-wider text-center transition-all duration-500 ease-out hover:bg-right hover:brightness-110 hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-[#ecb613]/20 hover:shadow-xl hover:shadow-[#ecb613]/40 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group/cta relative overflow-hidden px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-[#ffcf4d] to-[#FFEEC8] bg-[length:200%_100%] bg-left text-black font-bold text-xs uppercase tracking-wider text-center transition-all duration-500 ease-out hover:bg-right hover:brightness-110 hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-[#FFEEC8]/20 hover:shadow-xl hover:shadow-[#FFEEC8]/40 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span className="relative z-10">Contratar Solista ({TARIFA_BASE_SOLISTA_EUR} €)</span>
               <ArrowRight
@@ -214,7 +214,7 @@ export default function AlianzasPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/wa relative overflow-hidden px-6 py-3.5 rounded-2xl bg-[#092215] border border-emerald-500/40 text-emerald-400 font-bold text-xs uppercase tracking-wider text-center transition-all duration-300 ease-out hover:bg-emerald-500/20 hover:border-emerald-400/70 hover:scale-[1.03] active:scale-[0.98] hover:shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group/wa relative overflow-hidden px-6 py-3.5 rounded-2xl bg-[#092215] border border-emerald-500/40 text-emerald-400 font-bold text-xs uppercase tracking-wider text-center transition-all duration-300 ease-out hover:bg-emerald-500/20 hover:border-emerald-400/70 hover:scale-[1.03] active:scale-[0.98] hover:shadow-lg hover:shadow-emerald-500/20 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <MessageCircle
                 size={14}

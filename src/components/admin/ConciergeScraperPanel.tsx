@@ -126,14 +126,14 @@ export function ConciergeScraperPanel(): React.JSX.Element {
         <button
           type="button"
           onClick={() => handlePatientZeroPreset('edwin')}
-          className="rounded border border-[#ecb613]/25 bg-white/[0.05] px-2 py-1 text-xs text-[#ecb613] transition-colors duration-160 ease-hallmark hover:bg-white/[0.10]"
+          className="rounded border border-[#FFEEC8]/25 bg-white/[0.05] px-2 py-1 text-xs text-[#FFEEC8] transition-colors duration-160 ease-hallmark hover:bg-white/[0.10]"
         >
           Edwin Agudelo
         </button>
         <button
           type="button"
           onClick={() => handlePatientZeroPreset('otzarreta')}
-          className="rounded border border-[#ecb613]/25 bg-white/[0.05] px-2 py-1 text-xs text-[#ecb613] transition-colors duration-160 ease-hallmark hover:bg-white/[0.10]"
+          className="rounded border border-[#FFEEC8]/25 bg-white/[0.05] px-2 py-1 text-xs text-[#FFEEC8] transition-colors duration-160 ease-hallmark hover:bg-white/[0.10]"
         >
           Otzarreta
         </button>
@@ -144,13 +144,13 @@ export function ConciergeScraperPanel(): React.JSX.Element {
           placeholder="https://www.bodas.net/..."
           value={scraperUrl}
           onChange={(e) => setScraperUrl(e.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-white/[0.12] bg-[#0F0F16] px-2.5 py-1.5 text-xs text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#ecb613] focus:outline-none"
+          className="min-w-0 flex-1 rounded-lg border border-white/[0.12] bg-[#0F0F16] px-2.5 py-1.5 text-xs text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#FFEEC8] focus:outline-none"
         />
         <button
           type="button"
           onClick={handleScrapeSimulate}
           disabled={isScraping || !scraperUrl.trim()}
-          className="px-2.5 py-1 bg-[#ecb613] hover:bg-amber-400 text-black font-bold rounded-lg text-xs disabled:opacity-50 flex items-center gap-1"
+          className="px-2.5 py-1 bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold rounded-lg text-xs disabled:opacity-50 flex items-center gap-1"
         >
           {isScraping ? <Loader2 size={11} className="animate-spin" /> : 'Analizar'}
         </button>

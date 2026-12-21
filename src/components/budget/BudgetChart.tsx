@@ -40,7 +40,7 @@ function CustomTooltip({ active, payload }: CustomTooltipProps): React.ReactElem
         aria-live="polite"
       >
         <p className="text-xs font-bold text-white font-syne uppercase">{entry.name}</p>
-        <p className="text-sm font-jetbrains font-black text-[#ecb613] mt-0.5">
+        <p className="text-sm font-jetbrains font-black text-[#FFEEC8] mt-0.5">
           {formattedValue}
         </p>
       </div>
@@ -55,7 +55,7 @@ export default function BudgetChart({ categories }: Props): React.ReactElement {
     .map((cat) => ({
       name: cat.name,
       value: cat.finalCost,
-      color: cat.color || '#ecb613',
+      color: cat.color || '#FFEEC8',
     }));
 
   if (data.length === 0) {
@@ -99,7 +99,7 @@ export default function BudgetChart({ categories }: Props): React.ReactElement {
           id="budget-chart-title"
           className="text-sm font-bold font-syne uppercase tracking-wider text-white flex items-center gap-2"
         >
-          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#ecb613]" /> Distribución
+          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#FFEEC8]" /> Distribución
           Financiera por Partidas
         </h3>
         <span

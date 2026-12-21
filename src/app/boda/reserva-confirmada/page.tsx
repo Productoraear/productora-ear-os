@@ -284,7 +284,7 @@ export default async function ReservaConfirmadaPage({
             href={dossierHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#ecb613]/60 bg-black/90 px-4 py-2 text-xs font-bold text-[#ecb613] shadow-xl backdrop-blur-md transition hover:bg-[#ecb613] hover:text-black"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#FFEEC8]/60 bg-black/90 px-4 py-2 text-xs font-bold text-[#FFEEC8] shadow-xl backdrop-blur-md transition hover:bg-[#FFEEC8] hover:text-black"
           >
             <FileText className="h-4 w-4" />
             Descargar Dossier Oficial (PDF)

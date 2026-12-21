@@ -45,9 +45,9 @@ const MAPS_SEARCH_HREF = `https://www.google.com/maps/search/?api=1&query=${enco
 
 const SECTION_CARD = 'rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md';
 const PRIMARY_CTA =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-[#ecb613] px-7 py-3.5 text-sm font-bold text-[#030305] transition-all duration-300 ease-out hover:bg-[#f5cf5b]';
+    'inline-flex items-center justify-center gap-2 rounded-full bg-[#FFEEC8] px-7 py-3.5 text-sm font-bold text-[#080807] transition-all duration-300 ease-out hover:bg-[#f5cf5b]';
 const SECONDARY_CTA =
-    'inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:text-[#ecb613]';
+    'inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]';
 
 function formatRating(rating: number): string {
     return rating.toFixed(1).replace('.', ',');
@@ -66,7 +66,7 @@ function StarRow({ rating }: { rating: number }): React.JSX.Element {
         <span className="relative inline-flex" role="img" aria-label={`Valoración ${formatRating(rating)} de 5`}>
             {row('text-zinc-700')}
             <span className="absolute inset-0 overflow-hidden flex-nowrap" style={{ width: `${percent}%` }}>
-                {row('text-[#ecb613]')}
+                {row('text-[#FFEEC8]')}
             </span>
         </span>
     );
@@ -110,11 +110,11 @@ function Accordion({
     children: React.ReactNode;
 }): React.JSX.Element {
     return (
-        <details className={`group ${SECTION_CARD} open:border-[#ecb613]/30`}>
+        <details className={`group ${SECTION_CARD} open:border-[#FFEEC8]/30`}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-bold text-white [&::-webkit-details-marker]:hidden">
                 {title}
                 <ChevronDown
-                    className="h-5 w-5 shrink-0 text-[#ecb613] transition-all duration-300 ease-out group-open:rotate-180"
+                    className="h-5 w-5 shrink-0 text-[#FFEEC8] transition-all duration-300 ease-out group-open:rotate-180"
                     aria-hidden="true"
                 />
             </summary>
@@ -146,7 +146,7 @@ export function EzkertzaVenueListing({
             {/* 1 · HERO */}
             <header className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-center">
                 <div className="space-y-6">
-                    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#ecb613]">
+                    <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
                         <MapPin className="h-4 w-4" aria-hidden="true" />
                         {venue.municipality} · {venue.province}
                     </p>
@@ -166,7 +166,7 @@ export function EzkertzaVenueListing({
                         </span>
                     </div>
                     <p className="text-sm text-zinc-300">
-                        <CheckCircle2 className="mr-1.5 inline h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                        <CheckCircle2 className="mr-1.5 inline h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                         Recomendado por el {venue.recommendationPercent}% de las parejas · {venue.hiredByCouplesLabel}
                     </p>
 
@@ -204,22 +204,22 @@ export function EzkertzaVenueListing({
             {/* 2 · DATOS CLAVE */}
             <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <li className={`${SECTION_CARD} p-5`}>
-                    <UtensilsCrossed className="mb-2 h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+                    <UtensilsCrossed className="mb-2 h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
                     <p className="text-xl font-extrabold text-white">Menús desde {OTZARRETA_ENTITY.weddingPriceFromEur} €</p>
                     <p className="text-xs text-zinc-400">+ IVA por comensal</p>
                 </li>
                 <li className={`${SECTION_CARD} p-5`}>
-                    <Users className="mb-2 h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+                    <Users className="mb-2 h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
                     <p className="text-xl font-extrabold text-white">{venue.guestRange}</p>
                     <p className="text-xs text-zinc-400">Eventos ampliados hasta 350 comensales: se confirma en la visita</p>
                 </li>
                 <li className={`${SECTION_CARD} p-5`}>
-                    <Clock className="mb-2 h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+                    <Clock className="mb-2 h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
                     <p className="text-xl font-extrabold text-white">1 evento al día</p>
                     <p className="text-xs text-zinc-400">Exclusividad de fecha</p>
                 </li>
                 <li className={`${SECTION_CARD} p-5`}>
-                    <BadgePercent className="mb-2 h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+                    <BadgePercent className="mb-2 h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
                     <p className="text-xl font-extrabold text-white">Ahorra el {venue.discountPercent}%</p>
                     <p className="text-xs text-zinc-400">Promoción permanente para novios</p>
                 </li>
@@ -257,7 +257,7 @@ export function EzkertzaVenueListing({
                                 <div className="flex items-start justify-between gap-2">
                                     <h4 className="text-sm font-bold text-white">{menu.name}</h4>
                                     {menu.badge !== null && (
-                                        <span className="shrink-0 rounded border border-[#ecb613]/30 bg-[#ecb613]/10 px-2 py-0.5 font-mono text-[10px] text-[#ecb613]">
+                                        <span className="shrink-0 rounded border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[10px] text-[#FFEEC8]">
                                             {menu.badge}
                                         </span>
                                     )}
@@ -274,8 +274,8 @@ export function EzkertzaVenueListing({
 
                 <div className="space-y-4">
                     {venue.promos.map((promo) => (
-                        <div key={promo.title} className={`${SECTION_CARD} space-y-3 border-[#ecb613]/30 p-6`}>
-                            <span className="inline-block rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#ecb613]">
+                        <div key={promo.title} className={`${SECTION_CARD} space-y-3 border-[#FFEEC8]/30 p-6`}>
+                            <span className="inline-block rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
                                 {promo.badge}
                             </span>
                             <h4 className="text-lg font-extrabold text-white">{promo.title}</h4>
@@ -315,12 +315,12 @@ export function EzkertzaVenueListing({
                     <ul className="space-y-2">
                         {venue.datosDeInteres.map((item) => (
                             <li key={item} className="flex items-center gap-2">
-                                <TreePine className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                                <TreePine className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                                 {item}
                             </li>
                         ))}
                         <li className="flex items-center gap-2">
-                            <Car className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                            <Car className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                             {venue.location.join(' · ')}
                         </li>
                         <li className="text-xs text-zinc-400">
@@ -351,7 +351,7 @@ export function EzkertzaVenueListing({
             </div>
 
             {/* 8 · VISITA Y CIERRE */}
-            <div className={`${SECTION_CARD} grid gap-6 border-[#ecb613]/30 p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
+            <div className={`${SECTION_CARD} grid gap-6 border-[#FFEEC8]/30 p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
                 <div className="space-y-3">
                     <h3 className="text-2xl font-extrabold text-white sm:text-3xl">Ven a verlo con tus ojos</h3>
                     <p className="text-sm leading-relaxed text-zinc-300">
@@ -359,7 +359,7 @@ export function EzkertzaVenueListing({
                         con un depósito de 100 € que se descuenta íntegro de la liquidación final.
                     </p>
                     <p className="flex items-start gap-2 text-xs text-zinc-400">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                         {venue.fullAddress}
                     </p>
                 </div>

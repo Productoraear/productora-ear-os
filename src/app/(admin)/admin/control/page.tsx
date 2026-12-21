@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 function ControlDashboardSkeleton(): React.ReactElement {
     return (
         <div
-            className="min-h-screen w-full bg-[#030305] p-6"
+            className="min-h-screen w-full bg-[#080807] p-6"
             aria-busy="true"
             aria-live="polite"
             role="status"

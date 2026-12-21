@@ -144,12 +144,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
               to: [normalized],
               subject: `Código de Recuperación [${pin}] • EAR OS S-Class`,
               html: `
-                <div style="font-family: sans-serif; background: #030305; color: #fff; padding: 32px; border-radius: 16px;">
-                  <h2 style="color: #ecb613; margin-top: 0;">Recuperación en 3 Fases EAR OS</h2>
+                <div style="font-family: sans-serif; background: #080807; color: #fff; padding: 32px; border-radius: 16px;">
+                  <h2 style="color: #FFEEC8; margin-top: 0;">Recuperación en 3 Fases EAR OS</h2>
                   <p>Hola <strong>${member.name}</strong>,</p>
                   <p>Has iniciado el protocolo de recuperación de acceso para el rol <strong>${member.title}</strong>.</p>
-                  <div style="background: rgba(236,182,19,0.1); border: 1px solid #ecb613; padding: 20px; border-radius: 12px; text-align: center; margin: 24px 0;">
-                    <span style="font-size: 32px; font-weight: bold; font-family: monospace; letter-spacing: 6px; color: #ecb613;">${pin}</span>
+                  <div style="background: rgba(236,182,19,0.1); border: 1px solid #FFEEC8; padding: 20px; border-radius: 12px; text-align: center; margin: 24px 0;">
+                    <span style="font-size: 32px; font-weight: bold; font-family: monospace; letter-spacing: 6px; color: #FFEEC8;">${pin}</span>
                   </div>
                   <p style="color: #a1a1aa; font-size: 13px;">Este código expira en 15 minutos. Luego deberás ingresar la contraseña del sistema y tu autenticador 2FA.</p>
                 </div>

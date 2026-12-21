@@ -70,25 +70,25 @@ export function FoundersParityCalculatorCard({
   return (
     <div
       id="pacto-100-fundadores"
-      className="w-full min-h-[430px] rounded-3xl bg-[#09090d] border border-[#ecb613]/40 p-6 sm:p-8 shadow-2xl space-y-6"
+      className="w-full min-h-[430px] rounded-3xl bg-[#09090d] border border-[#FFEEC8]/40 p-6 sm:p-8 shadow-2xl space-y-6"
     >
       {/* Cabecera */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
             <Award className="w-3.5 h-3.5" /> Pacto de los {MAX_FOUNDERS_SLOTS} Fundadores Vitalicios · Doble Vía Soberana
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-white font-syne">
             Validador de Paridad de Contrato & Puente Split 80/10/10
           </h3>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-3xl">
-            Elige cómo entrar: <strong className="text-white">igualamos tu recibo anterior congelado de por vida</strong> (0% comisiones por boda) o entra con <strong className="text-[#ecb613]">0 € de cuota mensual bajo Split 80/10/10</strong> para que te demostremos resultados antes de cobrar un solo euro.
+            Elige cómo entrar: <strong className="text-white">igualamos tu recibo anterior congelado de por vida</strong> (0% comisiones por boda) o entra con <strong className="text-[#FFEEC8]">0 € de cuota mensual bajo Split 80/10/10</strong> para que te demostremos resultados antes de cobrar un solo euro.
           </p>
         </div>
 
         <div className="px-4 py-2.5 rounded-2xl bg-black border border-white/10 text-right shrink-0">
           <span className="text-[10px] font-mono uppercase text-zinc-500 block">Cupo Fundadores Vitalicios</span>
-          <span className="text-lg font-mono font-black text-[#ecb613]">
+          <span className="text-lg font-mono font-black text-[#FFEEC8]">
             {result.remainingFoundersSlots} / {result.maxFoundersSlots} plazas disponibles
           </span>
         </div>
@@ -101,15 +101,15 @@ export function FoundersParityCalculatorCard({
           onClick={() => setMode('PARIDAD_FUNDADOR_VITALICIO')}
           className={`p-4 rounded-2xl border text-left transition-all ${
             mode === 'PARIDAD_FUNDADOR_VITALICIO'
-              ? 'bg-[#ecb613]/15 border-[#ecb613] text-white shadow-lg shadow-amber-500/10'
+              ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white shadow-lg shadow-amber-500/10'
               : 'bg-black/60 border-white/10 text-zinc-400 hover:text-white'
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-mono uppercase font-bold text-[#ecb613] flex items-center gap-1.5">
+            <span className="text-xs font-mono uppercase font-bold text-[#FFEEC8] flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5" /> Vía 1 · Paridad Fundador Vitalicio
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613] text-black font-black">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8] text-black font-black">
               0% COMISIÓN POR BODA
             </span>
           </div>
@@ -143,7 +143,7 @@ export function FoundersParityCalculatorCard({
 
       {/* Cuerpo de Cálculo */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-4 bg-[#030305] p-5 rounded-2xl border border-white/10">
+        <div className="lg:col-span-7 space-y-4 bg-[#080807] p-5 rounded-2xl border border-white/10">
           <div className="space-y-2">
             <label className="text-xs font-mono uppercase text-zinc-400 block">
               Escalón que pagabas en el directorio tradicional (sin IVA)
@@ -156,7 +156,7 @@ export function FoundersParityCalculatorCard({
                   onClick={() => setReferenceTierId(tier.id)}
                   className={`p-3 rounded-xl border text-left transition-all ${
                     referenceTierId === tier.id
-                      ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                      ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white'
                       : 'bg-zinc-900/60 border-white/10 text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -202,7 +202,7 @@ export function FoundersParityCalculatorCard({
             <div>
               <div className="flex justify-between text-[11px] font-mono text-zinc-300 mb-1">
                 <span>Competidores en tu ficha vieja</span>
-                <span className="text-[#ecb613] font-bold">{competitorsOnOldProfile}</span>
+                <span className="text-[#FFEEC8] font-bold">{competitorsOnOldProfile}</span>
               </div>
               <input
                 type="range"
@@ -212,7 +212,7 @@ export function FoundersParityCalculatorCard({
                 value={competitorsOnOldProfile}
                 onChange={(e) => setCompetitorsOnOldProfile(Number(e.target.value))}
                 aria-label="Competidores anunciados en la ficha antigua"
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
             </div>
 
@@ -229,7 +229,7 @@ export function FoundersParityCalculatorCard({
                 value={avgTicketEur}
                 onChange={(e) => setAvgTicketEur(Number(e.target.value))}
                 aria-label="Ticket medio por evento"
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
             </div>
 
@@ -246,14 +246,14 @@ export function FoundersParityCalculatorCard({
                 value={bookingsPerYear}
                 onChange={(e) => setBookingsPerYear(Number(e.target.value))}
                 aria-label="Eventos estimados al año"
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
             </div>
           </div>
         </div>
 
         {/* Columna Derecha: Certificado de Paridad y Cierre */}
-        <div className="lg:col-span-5 bg-[#030305] p-5 rounded-2xl border border-[#ecb613]/40 space-y-4">
+        <div className="lg:col-span-5 bg-[#080807] p-5 rounded-2xl border border-[#FFEEC8]/40 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase text-zinc-500 block">
@@ -269,7 +269,7 @@ export function FoundersParityCalculatorCard({
                 €/mes
               </div>
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#ecb613]/15 border border-[#ecb613]/40 text-[10px] font-mono text-[#ecb613] font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[10px] font-mono text-[#FFEEC8] font-bold">
               {result.certificateCode}
             </span>
           </div>
@@ -291,7 +291,7 @@ export function FoundersParityCalculatorCard({
               <span className="font-bold">+{result.fiveYearIpcSavingsEur.toLocaleString('es-ES')} €</span>
             </div>
 
-            <div className="flex justify-between text-[#ecb613]">
+            <div className="flex justify-between text-[#FFEEC8]">
               <span>Facturación recuperada (0 fugas):</span>
               <span className="font-bold">
                 +{result.recoveredRevenuePerYearEur.toLocaleString('es-ES')} €/año ({result.leakedLeadsRecoveredPerYear} bodas)
@@ -325,7 +325,7 @@ export function FoundersParityCalculatorCard({
               href={result.whatsappActivationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
+              className="w-full py-3.5 px-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
             >
               <MessageCircle className="w-4 h-4" />
               <span>
@@ -339,7 +339,7 @@ export function FoundersParityCalculatorCard({
               href={`/reservar/contrato?proveedor=${encodeURIComponent(defaultProviderName.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}`}
               className="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-mono text-[11px] font-bold flex items-center justify-center gap-2 transition-all"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ecb613]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
               <span>Formalizar Contrato con Depósito Deducible ({result.splitSimulationPerBooking.clientDepositLockEur} €)</span>
             </Link>
           </div>

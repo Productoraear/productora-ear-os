@@ -216,7 +216,7 @@ export default function AdminMailerfindProspectingPage() {
       {/* CABECERA CON STATS DEL UNIVERSO COMPLETO */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase mb-1">
+          <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase mb-1">
             <Compass className="w-4 h-4" /> MAILERFIND MCP · RADAR B2B UNIVERSAL 2050
           </div>
           <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight font-syne">
@@ -229,7 +229,7 @@ export default function AdminMailerfindProspectingPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="px-3 py-1.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs font-mono text-zinc-300 flex items-center gap-2">
-            <Users className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Users className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>{grandTotal > 0 ? `${grandTotal.toLocaleString('es-ES')} Proveedores` : 'Proveedores: 0 leídos'}</span>
           </div>
 
@@ -273,9 +273,9 @@ export default function AdminMailerfindProspectingPage() {
       </div>
 
       {/* 🚀 BOTONES DE OPERACIÓN DIRECTA / TODOS LOS GREMIOS */}
-      <div className="p-4 bg-neutral-900/60 border border-[#ecb613]/30 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 bg-neutral-900/60 border border-[#FFEEC8]/30 rounded-2xl flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-300">
-          <Flame className="w-4 h-4 text-[#ecb613]" />
+          <Flame className="w-4 h-4 text-[#FFEEC8]" />
           <span className="font-bold text-white uppercase">Acceso Rápido por Gremio:</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -389,7 +389,7 @@ export default function AdminMailerfindProspectingPage() {
             type="button"
             onClick={() => handleSearch({ niche: g.id })}
             disabled={loading}
-            className="px-2 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-[#ecb613]/60 hover:text-white transition-colors disabled:opacity-50"
+            className="px-2 py-0.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-[#FFEEC8]/60 hover:text-white transition-colors disabled:opacity-50"
             title={`Filtrar por ${g.label}`}
           >
             {g.label} · {g.total.toLocaleString('es-ES')}
@@ -404,7 +404,7 @@ export default function AdminMailerfindProspectingPage() {
           <select
             value={niche}
             onChange={(e) => setNiche(e.target.value)}
-            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#ecb613]"
+            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#FFEEC8]"
           >
             <option value="todos">TODOS LOS GREMIOS ({grandTotal > 0 ? grandTotal.toLocaleString('es-ES') : 'sin sonda'})</option>
             {(gremios.length > 0
@@ -436,7 +436,7 @@ export default function AdminMailerfindProspectingPage() {
           <select
             value={province}
             onChange={(e) => setProvince(e.target.value)}
-            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#ecb613]"
+            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#FFEEC8]"
           >
             <option value="todas">Todas las Provincias de España (52)</option>
             <option value="A Coruña">A Coruña</option>
@@ -501,7 +501,7 @@ export default function AdminMailerfindProspectingPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Mariachi, cigarral, paella, bose..."
-            className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-[#ecb613]"
+            className="w-full bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-white outline-none focus:border-[#FFEEC8]"
           />
         </div>
 
@@ -512,7 +512,7 @@ export default function AdminMailerfindProspectingPage() {
             onChange={(e) => {
               void runSearch({ limit: Number(e.target.value), offset: 0 });
             }}
-            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#ecb613]"
+            className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-white outline-none focus:border-[#FFEEC8]"
           >
             <option value={15}>15 leads</option>
             <option value={30}>30 leads</option>
@@ -528,7 +528,7 @@ export default function AdminMailerfindProspectingPage() {
               void runSearch({ offset: 0 });
             }}
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-[#ecb613] hover:bg-[#d4a311] disabled:opacity-50 text-black font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+            className="w-full py-2.5 px-4 bg-[#FFEEC8] hover:bg-[#d4a311] disabled:opacity-50 text-black font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
           >
             {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             {loading ? 'Extrayendo...' : 'BUSCAR LEADS'}
@@ -617,7 +617,7 @@ export default function AdminMailerfindProspectingPage() {
                   const clampedPage = Math.max(1, Math.min(Math.trunc(requested), totalPages));
                   goToOffset((clampedPage - 1) * limit);
                 }}
-                className="w-16 bg-black/60 border border-neutral-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white outline-none focus:border-[#ecb613]"
+                className="w-16 bg-black/60 border border-neutral-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white outline-none focus:border-[#FFEEC8]"
                 title="Escribe el número de página y pulsa Enter"
               />
 
@@ -626,7 +626,7 @@ export default function AdminMailerfindProspectingPage() {
                 onChange={(e) => {
                   void runSearch({ limit: Number(e.target.value), offset: 0 });
                 }}
-                className="ml-auto bg-black/60 border border-neutral-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white outline-none focus:border-[#ecb613]"
+                className="ml-auto bg-black/60 border border-neutral-700 rounded-lg px-2 py-1 text-[11px] font-mono text-white outline-none focus:border-[#FFEEC8]"
                 title="Registros por pantalla"
               >
                 {[15, 30, 50, 100, 200].map((size) => (
@@ -643,7 +643,7 @@ export default function AdminMailerfindProspectingPage() {
                   key={lead.id}
                   onClick={() => setSelectedLead(lead)}
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${selectedLead?.id === lead.id
-                      ? 'border-[#ecb613] bg-[#ecb613]/10 shadow-lg'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-lg'
                       : 'border-neutral-800 bg-[#08080c] hover:border-neutral-700'
                     }`}
                 >
@@ -656,7 +656,7 @@ export default function AdminMailerfindProspectingPage() {
                         </span>
                       )}
                       {lead.phoneVerifiedType === 'SOVEREIGN_CENTRALITA' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-950/80 text-[#ecb613] border border-amber-800/70">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-950/80 text-[#FFEEC8] border border-amber-800/70">
                           Centralita Matriz EAR
                         </span>
                       )}
@@ -666,14 +666,14 @@ export default function AdminMailerfindProspectingPage() {
                         </span>
                       )}
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neutral-800 text-[#ecb613]">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neutral-800 text-[#FFEEC8]">
                       Fit: {lead.fitScore}%
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-400 font-mono">
                     <span className="flex items-center gap-1.5 truncate">
-                      <MapPin className="w-3.5 h-3.5 text-[#ecb613] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0" />
                       <span className="text-neutral-200 font-semibold">{lead.location}</span>
                       <span className="text-neutral-500">({lead.province})</span>
                     </span>
@@ -724,7 +724,7 @@ export default function AdminMailerfindProspectingPage() {
                 <div>
                   <span className="text-[10px] text-neutral-500 uppercase tracking-widest">DESPACHO ORGÁNICO ACTIVO</span>
                   <h3 className="font-bold text-white text-base truncate max-w-xs">{selectedLead.name}</h3>
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#ecb613] mt-0.5">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#FFEEC8] mt-0.5">
                     <MapPin className="w-3 h-3" /> {selectedLead.location} • {selectedLead.province}
                   </div>
                 </div>
@@ -736,7 +736,7 @@ export default function AdminMailerfindProspectingPage() {
               {/* WHATSAPP OUTREACH DIRECTO */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#ecb613] font-bold flex items-center gap-1.5">
+                  <span className="text-[#FFEEC8] font-bold flex items-center gap-1.5">
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-400" /> WhatsApp Directo ({selectedLead.whatsapp || 'sin número verificado'})
                   </span>
                   <button
@@ -766,7 +766,7 @@ export default function AdminMailerfindProspectingPage() {
                       href={`https://www.google.com/search?q=${encodeURIComponent(`${selectedLead.name} ${selectedLead.province} telefono contacto`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 flex items-center justify-center gap-1 text-[#ecb613] hover:underline font-bold"
+                      className="mt-1 flex items-center justify-center gap-1 text-[#FFEEC8] hover:underline font-bold"
                     >
                       <Search className="w-3 h-3" /> Buscar teléfono oficial en Google
                     </a>
@@ -811,7 +811,7 @@ export default function AdminMailerfindProspectingPage() {
                   href={selectedLead.outreach.claimUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#ecb613] hover:underline flex items-center gap-1 font-bold"
+                  className="text-[#FFEEC8] hover:underline flex items-center gap-1 font-bold"
                 >
                   Ver Ficha Pública <ExternalLink className="w-3 h-3" />
                 </a>

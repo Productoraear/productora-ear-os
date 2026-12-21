@@ -95,12 +95,12 @@ export default function B2bQuoteSimulator() {
             <Suspense fallback={<QuoteFallback />}>
                 <div className="w-full max-w-6xl mx-auto">
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-10">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 mb-4">
-                            <Calculator size={14} className="text-[#ecb613]" />
-                            <span className="text-[11px] font-mono font-black text-[#ecb613] uppercase tracking-widest">Simulador B2B · Finca Multi-Servicio</span>
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 mb-4">
+                            <Calculator size={14} className="text-[#FFEEC8]" />
+                            <span className="text-[11px] font-mono font-black text-[#FFEEC8] uppercase tracking-widest">Simulador B2B · Finca Multi-Servicio</span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-syne text-white leading-tight">
-                            Cotiza tu Evento <span className="text-[#ecb613]">Sin Sorpresas</span>
+                            Cotiza tu Evento <span className="text-[#FFEEC8]">Sin Sorpresas</span>
                         </h1>
                         <p className="mt-3 text-sm text-zinc-400 max-w-2xl mx-auto font-light">
                             Transparencia total: desglose de base, comisión EAR OS (10%) e IVA. Split soberano 80/10/10.
@@ -112,29 +112,29 @@ export default function B2bQuoteSimulator() {
                             className="lg:col-span-3 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md overflow-hidden">
                             <div className="p-6 border-b border-white/10">
                                 <div className="flex items-center gap-2 mb-4">
-                                    <Building2 size={16} className="text-[#ecb613]" />
+                                    <Building2 size={16} className="text-[#FFEEC8]" />
                                     <h2 className="text-sm font-black font-syne text-white uppercase tracking-wider">Datos de la Finca</h2>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1.5 block">Razón Social</label>
                                         <input type="text" value={finca} onChange={e => setFinca(e.target.value)} placeholder="Finca El Olivar S.L."
-                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
+                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] focus:outline-none transition-all" />
                                     </div>
                                     <div>
                                         <label className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1.5 block">CIF</label>
                                         <input type="text" value={cif} onChange={e => setCif(e.target.value.toUpperCase())} placeholder="B12345678" maxLength={9}
-                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
+                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono placeholder:text-zinc-600 focus:border-[#FFEEC8] focus:outline-none transition-all" />
                                     </div>
                                     <div>
                                         <label className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1.5 block"><Calendar size={10} className="inline mr-1" /> Fecha</label>
                                         <input type="date" value={date} onChange={e => setDate(e.target.value)}
-                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:border-[#ecb613] focus:outline-none transition-all [color-scheme:dark]" />
+                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:border-[#FFEEC8] focus:outline-none transition-all [color-scheme:dark]" />
                                     </div>
                                     <div>
                                         <label className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-1.5 block"><MapPin size={10} className="inline mr-1" /> Ubicación</label>
                                         <input type="text" value={loc} onChange={e => setLoc(e.target.value)} placeholder="Toledo, España"
-                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
+                                            className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] focus:outline-none transition-all" />
                                     </div>
                                 </div>
                             </div>
@@ -142,7 +142,7 @@ export default function B2bQuoteSimulator() {
                             <div className="p-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2">
-                                        <Sparkles size={16} className="text-[#ecb613]" />
+                                        <Sparkles size={16} className="text-[#FFEEC8]" />
                                         <h2 className="text-sm font-black font-syne text-white uppercase tracking-wider">Servicios</h2>
                                     </div>
                                     <button onClick={add} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300 hover:bg-white/10 transition-all">
@@ -159,23 +159,23 @@ export default function B2bQuoteSimulator() {
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Servicio {idx + 1}</label>
                                                             <input type="text" value={s.name} onChange={e => up(s.id, { name: e.target.value })} placeholder="Sonido, DJ…"
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] focus:outline-none transition-all" />
                                                         </div>
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Categoría</label>
                                                             <select value={s.cat} onChange={e => up(s.id, { cat: e.target.value as SC })}
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#ecb613] focus:outline-none transition-all">
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:border-[#FFEEC8] focus:outline-none transition-all">
                                                                 {CATS.map(c => <option key={c.v} value={c.v} className="bg-[#0a0a12]">{c.l}</option>)}
                                                             </select>
                                                         </div>
                                                         <div>
                                                             <label className="text-[9px] font-mono text-zinc-600 uppercase mb-1 block">Precio (€)</label>
                                                             <input type="number" min={0} max={100000} value={s.price || ''} onChange={e => up(s.id, { price: Number(e.target.value) || 0 })} placeholder="0.00"
-                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono placeholder:text-zinc-600 focus:border-[#ecb613] focus:outline-none transition-all" />
+                                                                className="w-full bg-[#08080e] border border-white/10 rounded-lg px-3 py-2 text-xs text-white font-mono placeholder:text-zinc-600 focus:border-[#FFEEC8] focus:outline-none transition-all" />
                                                         </div>
                                                     </div>
                                                     {svcs.length > 1 && (
-                                                        <button onClick={() => rm(s.id)} className="p-2 rounded-lg text-zinc-600 hover:text-[#D94F4F] hover:bg-[#D94F4F]/10 transition-all shrink-0">
+                                                        <button onClick={() => rm(s.id)} className="p-2 rounded-lg text-zinc-600 hover:text-[#E5412D] hover:bg-[#E5412D]/10 transition-all shrink-0">
                                                             <Trash2 size={14} />
                                                         </button>
                                                     )}
@@ -191,7 +191,7 @@ export default function B2bQuoteSimulator() {
                             className="lg:col-span-2 space-y-4">
                             <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6">
                                 <div className="flex items-center gap-2 mb-5">
-                                    <ShieldCheck size={16} className="text-[#ecb613]" />
+                                    <ShieldCheck size={16} className="text-[#FFEEC8]" />
                                     <h3 className="text-sm font-black font-syne text-white uppercase tracking-wider">Desglose Transparente</h3>
                                 </div>
                                 <div className="space-y-3">
@@ -201,7 +201,7 @@ export default function B2bQuoteSimulator() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs text-zinc-400">Comisión EAR OS (10%)</span>
-                                        <span className="text-sm font-mono font-bold text-[#ecb613]">-{eur(calc.fee)}</span>
+                                        <span className="text-sm font-mono font-bold text-[#FFEEC8]">-{eur(calc.fee)}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <span className="text-xs text-zinc-400">Neto Finca (80%)</span>
@@ -213,9 +213,9 @@ export default function B2bQuoteSimulator() {
                                         <span className="text-sm font-mono font-bold text-white">{eur(calc.vat)}</span>
                                     </div>
                                     <div className="h-px bg-white/10 my-2" />
-                                    <div className="flex justify-between items-center bg-[#ecb613]/5 rounded-xl px-3 py-2.5">
+                                    <div className="flex justify-between items-center bg-[#FFEEC8]/5 rounded-xl px-3 py-2.5">
                                         <span className="text-xs font-bold text-white">TOTAL CLIENTE</span>
-                                        <span className="text-lg font-mono font-black text-[#ecb613]">{eur(calc.tot)}</span>
+                                        <span className="text-lg font-mono font-black text-[#FFEEC8]">{eur(calc.tot)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -255,7 +255,7 @@ export default function B2bQuoteSimulator() {
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-zinc-500">Comisión EAR OS</span>
-                                                <span className="text-[#ecb613]">-{eur(quote.financials.earOsInfrastructureFee)}</span>
+                                                <span className="text-[#FFEEC8]">-{eur(quote.financials.earOsInfrastructureFee)}</span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-zinc-500">Neto Finca</span>
@@ -268,7 +268,7 @@ export default function B2bQuoteSimulator() {
                                             <div className="h-px bg-white/10 my-1" />
                                             <div className="flex justify-between font-bold">
                                                 <span className="text-white">TOTAL</span>
-                                                <span className="text-[#ecb613]">{eur(quote.financials.totalWithVat)}</span>
+                                                <span className="text-[#FFEEC8]">{eur(quote.financials.totalWithVat)}</span>
                                             </div>
                                             <div className="flex justify-between">
                                                 <span className="text-zinc-600">SHA-256</span>
@@ -280,16 +280,16 @@ export default function B2bQuoteSimulator() {
                             </AnimatePresence>
 
                             {err && (
-                                <div className="rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 p-4 flex items-start gap-2">
-                                    <AlertTriangle size={14} className="text-[#D94F4F] mt-0.5 shrink-0" />
-                                    <p className="text-[11px] text-[#D94F4F] font-mono">{err}</p>
+                                <div className="rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/30 p-4 flex items-start gap-2">
+                                    <AlertTriangle size={14} className="text-[#E5412D] mt-0.5 shrink-0" />
+                                    <p className="text-[11px] text-[#E5412D] font-mono">{err}</p>
                                 </div>
                             )}
 
                             <button
                                 onClick={gen}
                                 disabled={loading}
-                                className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#ecb613] hover:bg-[#f6c737] text-black text-sm font-mono font-black transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#FFEEC8] hover:bg-[#f6c737] text-black text-sm font-mono font-black transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {loading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
                                 {loading ? 'Generando…' : 'Generar Cotización Formal'}

@@ -29,7 +29,7 @@ const PROFILE_CATEGORIES = [
     name: 'UNIO Nupcial',
     pill: 'Bodas',
     icon: Heart,
-    color: '#ecb613',
+    color: '#FFEEC8',
     coverTitle: 'CURATED WEDDING LUXURY',
     coverSubtitle: 'Música en vivo y sonido de alta fidelidad para ceremonias y cócteles inolvidables con Reserva Garantizada.',
     items: [
@@ -194,7 +194,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             <button
               onClick={() => setMobileViewTab('editorial')}
               className={`py-1.5 px-2 rounded-xl text-[10px] font-mono font-bold transition-all flex items-center justify-center gap-1 ${mobileViewTab === 'editorial'
-                  ? 'bg-[#ecb613] text-black shadow-md'
+                  ? 'bg-[#FFEEC8] text-black shadow-md'
                   : 'text-white/60 hover:text-white'
                 }`}
             >
@@ -205,7 +205,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             <button
               onClick={() => setMobileViewTab('bento')}
               className={`py-1.5 px-2 rounded-xl text-[10px] font-mono font-bold transition-all flex items-center justify-center gap-1 ${mobileViewTab === 'bento'
-                  ? 'bg-[#ecb613] text-black shadow-md'
+                  ? 'bg-[#FFEEC8] text-black shadow-md'
                   : 'text-white/60 hover:text-white'
                 }`}
             >
@@ -224,7 +224,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
           >
             {/* Header Badge */}
             <div className="flex items-center justify-between">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
                 SELECCIÓN EDITORIAL
               </span>
               <span className="text-[10px] text-white/50 font-mono">
@@ -249,7 +249,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             <div className="space-y-2.5">
               <button
                 onClick={() => setMobileViewTab('bento')}
-                className="w-full py-3.5 px-4 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#ecb613] transition-all active:scale-95"
+                className="w-full py-3.5 px-4 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#FFEEC8] transition-all active:scale-95"
               >
                 <span>Explorar los 4 Perfiles</span>
                 <ArrowRight size={14} />
@@ -272,18 +272,18 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             <div className="space-y-2.5">
               <div className="flex items-center justify-between pb-2 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] font-bold text-[10px] font-syne">
+                  <div className="w-7 h-7 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] font-bold text-[10px] font-syne">
                     EA
                   </div>
                   <div>
                     <h4 className="text-[10px] font-black uppercase text-white tracking-wide flex items-center gap-1">
-                      Edwin Agudelo <CheckCircle2 size={10} className="text-[#ecb613]" />
+                      Edwin Agudelo <CheckCircle2 size={10} className="text-[#FFEEC8]" />
                     </h4>
                     <span className="text-[8px] text-white/40 font-mono">Dirección de Producción</span>
                   </div>
                 </div>
 
-                <span className="text-[9px] text-[#ecb613] font-mono font-bold flex items-center gap-1">
+                <span className="text-[9px] text-[#FFEEC8] font-mono font-bold flex items-center gap-1">
                   <ShieldCheck size={11} /> Cero Fallos
                 </span>
               </div>
@@ -344,7 +344,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                     {/* Info */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <span className="text-[8px] font-mono text-[#ecb613] uppercase font-bold truncate">
+                        <span className="text-[8px] font-mono text-[#FFEEC8] uppercase font-bold truncate">
                           {item.tag}
                         </span>
                         <button
@@ -363,12 +363,12 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                       </p>
 
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black text-[#ecb613] font-mono">
+                        <span className="text-[11px] font-black text-[#FFEEC8] font-mono">
                           {item.price}
                         </span>
                         <Link
                           href={`https://wa.me/34693693048?text=Hola%20Productora%20EAR%2C%20quiero%20reservar%20${encodeURIComponent(item.title)}.`}
-                          className="px-2 py-0.5 rounded bg-white/10 hover:bg-[#ecb613] hover:text-black text-white text-[8px] font-mono font-bold flex items-center gap-0.5"
+                          className="px-2 py-0.5 rounded bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white text-[8px] font-mono font-bold flex items-center gap-0.5"
                         >
                           <span>Bloquear</span>
                           <ArrowUpRight size={8} />
@@ -385,7 +385,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
               <span className="text-white/50 font-mono">● Temporada 2026</span>
               <button
                 onClick={() => setMobileViewTab('editorial')}
-                className="text-[#ecb613] font-mono font-bold hover:underline"
+                className="text-[#FFEEC8] font-mono font-bold hover:underline"
               >
                 ← Ver Portada
               </button>
@@ -416,7 +416,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
           <button
             onClick={() => setMobileViewTab('editorial')}
             className={`py-2 px-3 rounded-xl text-xs font-mono font-bold transition-all flex items-center justify-center gap-1.5 ${mobileViewTab === 'editorial'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-white/60 hover:text-white'
               }`}
           >
@@ -427,7 +427,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
           <button
             onClick={() => setMobileViewTab('bento')}
             className={`py-2 px-3 rounded-xl text-xs font-mono font-bold transition-all flex items-center justify-center gap-1.5 ${mobileViewTab === 'bento'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-white/60 hover:text-white'
               }`}
           >
@@ -449,14 +449,14 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#ecb613] text-black text-[9px] sm:text-[10px] font-black uppercase tracking-widest font-mono">
+              <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[9px] sm:text-[10px] font-black uppercase tracking-widest font-mono">
                 SELECCIÓN EDITORIAL
               </span>
               <span className="px-2.5 py-1 rounded-full bg-white/10 text-white/70 text-[9px] font-mono border border-white/10">
                 PRODUCCIÓN SOBERANA
               </span>
             </div>
-            <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#ecb613]">
+            <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#FFEEC8]">
               <Sparkles size={13} />
             </div>
           </div>
@@ -478,7 +478,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
             <div className="flex flex-col sm:flex-row gap-2.5">
               <button
                 onClick={() => setMobileViewTab('bento')}
-                className="py-3 px-5 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#ecb613] transition-all active:scale-95 group/btn lg:hidden"
+                className="py-3 px-5 rounded-full bg-white text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:bg-[#FFEEC8] transition-all active:scale-95 group/btn lg:hidden"
               >
                 <span>Ver Catálogo Bento</span>
                 <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -486,7 +486,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
 
               <Link
                 href="/mobile-fusion"
-                className="py-3 px-6 rounded-full bg-white text-black font-black text-xs uppercase tracking-widest hidden lg:flex items-center justify-center gap-2 shadow-2xl hover:bg-[#ecb613] transition-all active:scale-95 group/btn"
+                className="py-3 px-6 rounded-full bg-white text-black font-black text-xs uppercase tracking-widest hidden lg:flex items-center justify-center gap-2 shadow-2xl hover:bg-[#FFEEC8] transition-all active:scale-95 group/btn"
               >
                 <span>Descubrir Catálogo</span>
                 <ArrowRight size={15} className="group-hover/btn:translate-x-1 transition-transform" />
@@ -496,7 +496,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                 href="/presupuesto"
                 className="py-3 px-5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all"
               >
-                <ShieldCheck size={14} className="text-[#ecb613]" />
+                <ShieldCheck size={14} className="text-[#FFEEC8]" />
                 <span>Reserva Garantizada</span>
               </Link>
             </div>
@@ -518,12 +518,12 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] font-bold text-xs font-syne">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] font-bold text-xs font-syne">
                   EA
                 </div>
                 <div>
                   <h3 className="text-[11px] sm:text-xs font-black uppercase text-white tracking-wide flex items-center gap-1">
-                    Edwin Agudelo <CheckCircle2 size={11} className="text-[#ecb613]" />
+                    Edwin Agudelo <CheckCircle2 size={11} className="text-[#FFEEC8]" />
                   </h3>
                   <span className="text-[9px] text-white/40 font-mono">Dirección de Producción</span>
                 </div>
@@ -568,7 +568,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
               <span className="text-[9px] font-mono uppercase tracking-widest text-white/50 truncate max-w-[180px]">
                 {activeCategory.name}
               </span>
-              <span className="text-[9px] text-[#ecb613] font-mono font-bold flex items-center gap-1 shrink-0">
+              <span className="text-[9px] text-[#FFEEC8] font-mono font-bold flex items-center gap-1 shrink-0">
                 <ShieldCheck size={11} /> Cero Fallos
               </span>
             </div>
@@ -584,7 +584,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                     className="group relative rounded-2xl bg-gradient-to-b from-[#13131a] to-[#0d0d12] border border-white/10 p-3 hover:border-white/25 transition-all shadow-md flex flex-col justify-between"
                   >
                     <div className="flex items-start justify-between mb-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-white/10 text-[#ecb613] text-[8px] font-mono font-black uppercase truncate max-w-[120px]">
+                      <span className="px-2 py-0.5 rounded-full bg-white/10 text-[#FFEEC8] text-[8px] font-mono font-black uppercase truncate max-w-[120px]">
                         {item.tag}
                       </span>
                       <button
@@ -607,7 +607,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                       />
                       <button
                         onClick={(e) => toggleAudio(item.id, e)}
-                        className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-[8px] font-mono flex items-center gap-1 hover:bg-[#ecb613] hover:text-black transition-all"
+                        className="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-[8px] font-mono flex items-center gap-1 hover:bg-[#FFEEC8] hover:text-black transition-all"
                       >
                         {isAudioPlaying ? <Pause size={9} /> : <Play size={9} />}
                         <span>{isAudioPlaying ? '0:45' : 'Audio'}</span>
@@ -623,12 +623,12 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
                       </p>
 
                       <div className="flex items-center justify-between pt-1.5 border-t border-white/10">
-                        <span className="text-xs font-black text-[#ecb613] font-mono">
+                        <span className="text-xs font-black text-[#FFEEC8] font-mono">
                           {item.price}
                         </span>
                         <Link
                           href={`https://wa.me/34693693048?text=Hola%20Productora%20EAR%2C%20quiero%20reservar%20${encodeURIComponent(item.title)}.`}
-                          className="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-[#ecb613] hover:text-black text-white text-[9px] font-mono font-bold flex items-center gap-1 transition-all"
+                          className="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white text-[9px] font-mono font-bold flex items-center gap-1 transition-all"
                         >
                           <span>Bloquear</span>
                           <ArrowUpRight size={9} />
@@ -649,7 +649,7 @@ export default function EditorialCuratedHeroSClass({ isSimulator = false }: Edit
 
             <Link
               href="/mobile-fusion"
-              className="text-[10px] font-mono font-bold text-[#ecb613] hover:underline flex items-center gap-1"
+              className="text-[10px] font-mono font-bold text-[#FFEEC8] hover:underline flex items-center gap-1"
             >
               <span>10 Arquetipos</span>
               <ChevronRight size={12} />

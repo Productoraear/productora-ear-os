@@ -33,7 +33,7 @@ export default function CopySnippetButton({ text }: CopySnippetButtonProps) {
     <button
       type="button"
       onClick={() => void copy()}
-      className="inline-flex min-h-[36px] items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 font-mono text-xs font-bold text-[#ecb613] transition-colors hover:bg-[#ecb613]/20"
+      className="inline-flex min-h-[36px] items-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3.5 font-mono text-xs font-bold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? 'Copiado' : 'Copiar codigo / snippet'}

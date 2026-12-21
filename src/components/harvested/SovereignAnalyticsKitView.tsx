@@ -47,7 +47,7 @@ export function SovereignAnalyticsKitView() {
               <TrendingUp className="w-3.5 h-3.5" /> 4.85x
             </span>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold font-display text-[#ecb613]">4.85 : 1 €</div>
+          <div className="text-2xl sm:text-3xl font-extrabold font-display text-[#FFEEC8]">4.85 : 1 €</div>
           <p className="text-[11px] text-zinc-500 font-mono">VIMUME Impacto Senior</p>
         </div>
 
@@ -105,7 +105,7 @@ export function SovereignAnalyticsKitView() {
               <h3 className="text-base font-bold text-white font-display">Split Soberano Inmutable</h3>
               <p className="text-xs text-zinc-400 font-mono">Reparto exacto sin comisiones de intermediario</p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#ecb613] font-mono text-[10px]">
+            <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#FFEEC8] font-mono text-[10px]">
               SSOT S-Class
             </span>
           </div>
@@ -142,7 +142,7 @@ export function SovereignAnalyticsKitView() {
             { step: '01. Visita Finca / Landings', count: '4.341 visitas', width: '100%', color: 'bg-zinc-700' },
             { step: '02. Selector 10 Casillas', count: '1.280 packs', width: '75%', color: 'bg-amber-600' },
             { step: '03. Fecha Atómica Bloqueada', count: '320 citas', width: '45%', color: 'bg-amber-500' },
-            { step: '04. Depósito 100 € Stripe', count: '100% Sin Fuga', width: '25%', color: 'bg-[#ecb613]' },
+            { step: '04. Depósito 100 € Stripe', count: '100% Sin Fuga', width: '25%', color: 'bg-[#FFEEC8]' },
           ].map((item, i) => (
             <div key={i} className="p-4 rounded-2xl bg-zinc-900/60 border border-white/5 space-y-2">
               <div className="text-[11px] font-mono text-zinc-400">{item.step}</div>

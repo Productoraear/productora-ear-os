@@ -214,7 +214,7 @@ export default function RoleInspector({
           onClick={handleInvokeAssistant}
           className="w-full py-2.5 px-4 min-h-[48px] touch-manipulation rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-xs text-zinc-300 hover:text-white flex items-center justify-center gap-2 transition-all"
         >
-          <Sparkles size={13} className="text-[#ecb613]" />
+          <Sparkles size={13} className="text-[#FFEEC8]" />
           <span>CONSULTAR CON EL ASISTENTE LOCAL</span>
         </button>
       </div>

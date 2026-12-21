@@ -175,7 +175,7 @@ export default function ProviderCalibrator({
                     <div className="p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-[#0e0d0a] to-[#08080e]">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#ecb613] uppercase tracking-widest font-black">
+                                <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black">
                                     <SlidersHorizontal size={13} />
                                     <span>Calibrador de Captación · 100 Dimensiones</span>
                                 </div>
@@ -191,7 +191,7 @@ export default function ProviderCalibrator({
                                 <span className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300">
                                     {completionPercent}/100 dims
                                 </span>
-                                <span className="px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                                <span className="px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                                     {CALIBRATOR_PRESET_META.find((m) => m.slug === presetSlug)?.icon}{' '}
                                     {CALIBRATOR_PRESET_META.find((m) => m.slug === presetSlug)?.name ?? presetSlug}
                                 </span>
@@ -213,7 +213,7 @@ export default function ProviderCalibrator({
                                     key={meta.slug}
                                     onClick={() => handlePresetChange(meta.slug)}
                                     className={`px-3 py-1.5 rounded-full text-[10px] font-mono border transition-all ${presetSlug === meta.slug
-                                        ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
+                                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
                                         : 'bg-white/5 border-white/10 text-zinc-300 hover:border-white/25'
                                         }`}
                                 >
@@ -230,7 +230,7 @@ export default function ProviderCalibrator({
                                 key={p.pillar}
                                 onClick={() => setActivePillar(p.pillar)}
                                 className={`px-3.5 py-2 rounded-t-xl text-[11px] font-mono transition-all ${activePillar === p.pillar
-                                    ? 'bg-[#0c0c14] border border-b-0 border-white/10 text-[#ecb613] font-bold'
+                                    ? 'bg-[#0c0c14] border border-b-0 border-white/10 text-[#FFEEC8] font-bold'
                                     : 'text-zinc-500 hover:text-zinc-200'
                                     }`}
                             >
@@ -276,7 +276,7 @@ export default function ProviderCalibrator({
                         <button
                             onClick={handleSave}
                             disabled={saving || loading}
-                            className="px-5 py-2.5 rounded-2xl bg-[#ecb613] hover:bg-[#f6c737] text-black text-xs font-mono font-black transition-all flex items-center gap-2 disabled:opacity-50"
+                            className="px-5 py-2.5 rounded-2xl bg-[#FFEEC8] hover:bg-[#f6c737] text-black text-xs font-mono font-black transition-all flex items-center gap-2 disabled:opacity-50"
                         >
                             {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                             {adminMode ? 'Guardar como Admin' : 'Guardar Calibración'}
@@ -306,7 +306,7 @@ function DimensionControl({
                 <label className="text-xs text-zinc-300 font-medium leading-snug">
                     {dim.label}
                     {dim.isKnockout && (
-                        <span className="ml-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F]">
+                        <span className="ml-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D]">
                             KNOCKOUT
                         </span>
                     )}
@@ -320,7 +320,7 @@ function DimensionControl({
                 {dim.type === 'toggle' && (
                     <button
                         onClick={() => onChange(!current)}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${current ? 'bg-[#ecb613]' : 'bg-white/10'
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${current ? 'bg-[#FFEEC8]' : 'bg-white/10'
                             }`}
                     >
                         <span
@@ -339,11 +339,11 @@ function DimensionControl({
                             step={dim.step ?? 1}
                             value={Number(current) || dim.min || 0}
                             onChange={(e) => onChange(Number(e.target.value))}
-                            className="w-full accent-[#ecb613]"
+                            className="w-full accent-[#FFEEC8]"
                         />
                         <div className="flex justify-between text-[10px] font-mono text-zinc-500">
                             <span>{dim.min}</span>
-                            <span className="text-[#ecb613] font-bold">{current}</span>
+                            <span className="text-[#FFEEC8] font-bold">{current}</span>
                             <span>{dim.max}</span>
                         </div>
                     </div>
@@ -359,7 +359,7 @@ function DimensionControl({
                                     key={n}
                                     onClick={() => onChange(n)}
                                     className={`h-8 w-8 rounded-lg text-xs font-mono font-bold transition-all ${active
-                                        ? 'bg-[#ecb613] text-black'
+                                        ? 'bg-[#FFEEC8] text-black'
                                         : 'bg-white/5 text-zinc-400 border border-white/10 hover:border-white/25'
                                         }`}
                                 >
@@ -374,7 +374,7 @@ function DimensionControl({
                     <select
                         value={String(current ?? '')}
                         onChange={(e) => onChange(e.target.value)}
-                        className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-[#ecb613] focus:outline-none"
+                        className="w-full bg-[#0a0a12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FFEEC8] focus:outline-none"
                     >
                         {(dim.options ?? []).map((opt) => (
                             <option key={opt} value={opt} className="bg-[#0a0a12]">
@@ -399,7 +399,7 @@ function DimensionControl({
                                         onChange(next);
                                     }}
                                     className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono border transition-all ${selected
-                                        ? 'bg-[#ecb613]/15 border-[#ecb613]/50 text-[#ecb613]'
+                                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/50 text-[#FFEEC8]'
                                         : 'bg-white/5 border-white/10 text-zinc-400 hover:border-white/25'
                                         }`}
                                 >

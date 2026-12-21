@@ -62,7 +62,7 @@ export function AlturaRestaurantInteractiveTour() {
       {/* ━━━ RECORRIDO HERO CINEMÁTICO FORMATO ALTURA ━━━ */}
       <section
         aria-label="Storytelling inmersivo Ezkertza Berria"
-        className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[580px] sm:min-h-[720px] rounded-[32px] sm:rounded-[44px] overflow-hidden border border-white/10 bg-[#030305] shadow-[0_30px_100px_rgba(0,0,0,0.9)]"
+        className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[580px] sm:min-h-[720px] rounded-[32px] sm:rounded-[44px] overflow-hidden border border-white/10 bg-[#080807] shadow-[0_30px_100px_rgba(0,0,0,0.9)]"
       >
         {/* IMAGEN DE FONDO REAL CON ILUMINACIÓN CREPUSCULAR */}
         <div className="absolute inset-0 z-0 overflow-hidden">
@@ -81,10 +81,10 @@ export function AlturaRestaurantInteractiveTour() {
         {/* PÍLDORAS DE COLECCIÓN SUPERIORES DERECHAS */}
         <div className="absolute top-6 sm:top-8 right-6 sm:right-10 z-20 hidden md:flex items-center gap-2">
           <div className="px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-zinc-300">
-            <span className="text-[#ecb613] font-bold">01</span> Finca Canónica
+            <span className="text-[#FFEEC8] font-bold">01</span> Finca Canónica
           </div>
           <div className="px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-zinc-300">
-            <span className="text-[#ecb613] font-bold">02</span> 1 Evento / Día
+            <span className="text-[#FFEEC8] font-bold">02</span> 1 Evento / Día
           </div>
           <div className="px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-zinc-300">
             <span className="text-emerald-400 font-bold">03</span> Acústica S-Class
@@ -144,10 +144,10 @@ export function AlturaRestaurantInteractiveTour() {
             </p>
 
             <div className="pt-1 flex items-center justify-between text-[11px] font-mono border-t border-white/10 text-zinc-300">
-              <span className="text-[#ecb613] font-bold">Depósito {DEPOSITO_STRIPE_EUR.toFixed(0)} €</span>
+              <span className="text-[#FFEEC8] font-bold">Depósito {DEPOSITO_STRIPE_EUR.toFixed(0)} €</span>
               <a
                 href="#ficha-storytelling"
-                className="text-white hover:text-[#ecb613] underline underline-offset-4 flex items-center gap-1 transition-colors"
+                className="text-white hover:text-[#FFEEC8] underline underline-offset-4 flex items-center gap-1 transition-colors"
               >
                 <span>Ver Storytelling</span>
                 <ChevronRight className="w-3 h-3" />
@@ -159,7 +159,7 @@ export function AlturaRestaurantInteractiveTour() {
         {/* LÍNEA DE PROGRESO INFERIOR */}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
           <div
-            className="h-full bg-gradient-to-r from-[#ecb613] to-white transition-all duration-500 ease-out"
+            className="h-full bg-gradient-to-r from-[#FFEEC8] to-white transition-all duration-500 ease-out"
             style={{ width: `${((activeChapterIdx + 1) / EZKERTZA_STORYTELLING_CHAPTERS.length) * 100}%` }}
           />
         </div>

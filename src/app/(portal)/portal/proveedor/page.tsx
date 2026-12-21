@@ -103,7 +103,7 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
 
   if (!authorized) {
     return (
-      <main className="flex min-h-screen w-full items-center justify-center bg-[#030305] px-4 text-white">
+      <main className="flex min-h-screen w-full items-center justify-center bg-[#080807] px-4 text-white">
         <section className="w-full max-w-md space-y-4 rounded-3xl border border-white/10 bg-[#09090D] p-6 text-center">
           <h1 className="text-lg font-bold text-[#F4F1EA]">Acceso restringido a proveedores</h1>
           <p className="text-sm leading-relaxed text-[#8E8A80]">
@@ -112,7 +112,7 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
           </p>
           <Link
             href={`/login?from=${encodeURIComponent('/portal/proveedor')}`}
-            className="inline-flex items-center justify-center rounded-xl bg-[#ecb613] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45]"
+            className="inline-flex items-center justify-center rounded-xl bg-[#FFEEC8] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45]"
           >
             Iniciar sesión como proveedor
           </Link>
@@ -185,20 +185,20 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
   }
 
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305]">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807]">
       <section className="mx-auto w-full max-w-7xl px-4 pt-6 pb-8 sm:px-6 lg:px-8 space-y-6">
-        <div className="rounded-3xl border border-[#ecb613]/25 bg-[#09090D] p-5 sm:p-6 space-y-4">
+        <div className="rounded-3xl border border-[#FFEEC8]/25 bg-[#09090D] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-[11px] font-mono uppercase tracking-widest text-[#ecb613]">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                 Agenda Soberana &amp; Sincronización iCal Universal · {CALENDAR_SLUG}
               </p>
               <h2 className="text-lg sm:text-xl font-bold text-[#F4F1EA]">
                 Sincronizar calendario externo — {CALENDAR_DISPLAY_NAME}
               </h2>
               <p className="text-xs text-[#8E8A80] max-w-2xl">
-                Pega tu enlace secreto en formato <code className="text-[#ecb613]">https://</code> o{' '}
-                <code className="text-[#ecb613]">webcal://</code> de{' '}
+                Pega tu enlace secreto en formato <code className="text-[#FFEEC8]">https://</code> o{' '}
+                <code className="text-[#FFEEC8]">webcal://</code> de{' '}
                 <strong className="text-[#F4F1EA]">
                   Google Calendar, Apple iCloud, Outlook, Calendly o TPV (.ics)
                 </strong>
@@ -222,11 +222,11 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
               defaultValue={calendarRecord.externalIcalUrl ?? ''}
               placeholder="https://calendar.google.com/calendar/ical/.../basic.ics o webcal://p12-caldav.icloud.com/..."
               maxLength={500}
-              className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-xs font-mono text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#ecb613] focus:outline-none"
+              className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-2.5 text-xs font-mono text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#FFEEC8] focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#f7cb45] shrink-0"
+              className="rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#f7cb45] shrink-0"
             >
               Guardar y sincronizar
             </button>

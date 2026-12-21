@@ -73,7 +73,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
   const pageSubtitle = breadcrumb?.sub.description ?? `${currentTab.subTabs.length} módulos en ${currentTab.shortTitle}`;
 
   return (
-    <div className="min-h-screen bg-[#030305] text-zinc-100 flex flex-col font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
+    <div className="min-h-screen bg-[#080807] text-zinc-100 flex flex-col font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
 
       {/* ===================================================================== */}
       {/* 1. HEADER SUPERIOR STICKY                                             */}
@@ -96,16 +96,16 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               title="Alternar Menú Lateral"
               aria-label="Alternar Menú Lateral"
             >
-              <PanelLeft className="w-4 h-4 text-[#ecb613]" />
+              <PanelLeft className="w-4 h-4 text-[#FFEEC8]" />
             </button>
 
             <Link href="/admin" className="min-h-[44px] flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#ecb613]/40 flex items-center justify-center shadow-[0_0_10px_rgba(236,182,19,0.15)]">
-                <span className="text-[#ecb613] font-mono font-black text-xs">EAR</span>
+              <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#FFEEC8]/40 flex items-center justify-center shadow-[0_0_10px_rgba(236,182,19,0.15)]">
+                <span className="text-[#FFEEC8] font-mono font-black text-xs">EAR</span>
               </div>
               <div className="hidden sm:block">
                 <div className="text-xs font-bold text-white font-mono tracking-wider">
-                  PRODUCTORA <span className="text-[#ecb613]">EAR · MESA DE MANDO</span>
+                  PRODUCTORA <span className="text-[#FFEEC8]">EAR · MESA DE MANDO</span>
                 </div>
                 <div className="text-[11px] font-sans text-zinc-400">
                   Operación diaria y dirección
@@ -127,8 +127,8 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               <span className="text-emerald-400 font-semibold">En línea</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-xs text-[#ecb613]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-pulse" />
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-xs text-[#FFEEC8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] animate-pulse" />
               <span>Reparto 80/10/10</span>
             </div>
 
@@ -137,11 +137,11 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               className="min-h-[44px] flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-zinc-900 transition-colors group"
               title="Perfil de Edwin Agudelo (CEO)"
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#ecb613] to-amber-200 text-black font-black text-xs flex items-center justify-center shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#FFEEC8] to-amber-200 text-black font-black text-xs flex items-center justify-center shadow-sm">
                 EA
               </div>
               <div className="hidden xl:block text-left">
-                <div className="text-xs font-bold text-white group-hover:text-[#ecb613] transition-colors leading-none">
+                <div className="text-xs font-bold text-white group-hover:text-[#FFEEC8] transition-colors leading-none">
                   Edwin Agudelo
                 </div>
                 <div className="text-[11px] text-zinc-400 leading-none mt-1">
@@ -152,7 +152,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
 
             <a
               href="/api/auth/logout"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#D94F4F] transition-colors"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#E5412D] transition-colors"
               title="Cerrar Sesión"
               aria-label="Cerrar Sesión"
             >
@@ -179,11 +179,11 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                       setOpenDropdownId(openDropdownId === tab.id ? null : tab.id);
                     }}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-tight transition-all cursor-pointer ${isSelected
-                      ? 'bg-[#ecb613] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
+                      ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
                       : 'bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800'
                       }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-[#ecb613]'}`} />
+                    <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-[#FFEEC8]'}`} />
                     <span>{tab.title}</span>
                     <span className={`text-[9px] px-1 py-0.2 rounded border ${isSelected
                       ? 'bg-black/20 border-black/30 text-black'
@@ -209,8 +209,8 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                   onClick={() => setOpenDropdownId(null)}
                   aria-hidden="true"
                 />
-                <div className="absolute left-0 top-full mt-1 w-full max-w-3xl p-3 bg-[#09090f] border border-[#ecb613]/40 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-1.5 mb-2 text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-wider border-b border-white/10 flex items-center justify-between">
+                <div className="absolute left-0 top-full mt-1 w-full max-w-3xl p-3 bg-[#09090f] border border-[#FFEEC8]/40 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="px-3 py-1.5 mb-2 text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider border-b border-white/10 flex items-center justify-between">
                     <span>Sub-menús de {openTab.title} ({openTab.shortTitle})</span>
                     <div className="flex items-center gap-3">
                       <span className="text-zinc-400">{openTab.subTabs.length} módulos operativos</span>
@@ -235,15 +235,15 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                           href={sub.href}
                           onClick={() => setOpenDropdownId(null)}
                           className={`flex items-start gap-2.5 p-2.5 rounded-xl text-xs transition-colors group ${isSubActive
-                            ? 'bg-[#ecb613]/15 text-[#ecb613] font-bold border border-[#ecb613]/40'
+                            ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold border border-[#FFEEC8]/40'
                             : 'text-zinc-300 hover:bg-zinc-800/90 hover:text-white border border-transparent'
                             }`}
                         >
-                          <SubIcon className={`w-4 h-4 mt-0.5 shrink-0 ${isSubActive ? 'text-[#ecb613]' : 'text-zinc-400 group-hover:text-[#ecb613]'}`} />
+                          <SubIcon className={`w-4 h-4 mt-0.5 shrink-0 ${isSubActive ? 'text-[#FFEEC8]' : 'text-zinc-400 group-hover:text-[#FFEEC8]'}`} />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-2">
                               <span className="truncate font-medium">{sub.name}</span>
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-zinc-400 group-hover:text-[#ecb613] shrink-0">
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-zinc-400 group-hover:text-[#FFEEC8] shrink-0">
                                 {sub.badge}
                               </span>
                             </div>
@@ -275,14 +275,14 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 key={sub.id}
                 href={sub.href}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono shrink-0 transition-all ${isSubActive
-                  ? 'bg-[#ecb613]/20 text-[#ecb613] font-bold border border-[#ecb613]/50 shadow-[0_0_8px_rgba(236,182,19,0.2)]'
+                  ? 'bg-[#FFEEC8]/20 text-[#FFEEC8] font-bold border border-[#FFEEC8]/50 shadow-[0_0_8px_rgba(236,182,19,0.2)]'
                   : 'bg-zinc-950/70 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800/60'
                   }`}
               >
-                <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? 'text-[#ecb613]' : 'text-zinc-500'}`} />
+                <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? 'text-[#FFEEC8]' : 'text-zinc-500'}`} />
                 <span>{sub.name}</span>
                 <span className={`text-[9px] px-1 py-0.2 rounded border ${isSubActive
-                  ? 'bg-[#ecb613]/30 border-[#ecb613]/40 text-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/30 border-[#FFEEC8]/40 text-[#FFEEC8]'
                   : 'bg-zinc-900 border-zinc-800 text-zinc-500'
                   }`}>
                   {sub.badge}
@@ -316,12 +316,12 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
           <div className="p-3 border-b border-[#1a1a24] flex items-center justify-between">
             {(!collapsed || mobileOpen) ? (
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#ecb613]/30 flex items-center justify-center shrink-0 shadow-sm">
-                  <span className="text-[#ecb613] font-mono font-black text-xs">EAR</span>
+                <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#FFEEC8]/30 flex items-center justify-center shrink-0 shadow-sm">
+                  <span className="text-[#FFEEC8] font-mono font-black text-xs">EAR</span>
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs font-bold text-white font-mono truncate">
-                    CATMİN <span className="text-[#ecb613]">S-CLASS</span>
+                    CATMİN <span className="text-[#FFEEC8]">S-CLASS</span>
                   </div>
                   <div className="text-[10px] font-mono text-zinc-500 truncate">
                     Navegación 2050
@@ -329,8 +329,8 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 </div>
               </div>
             ) : (
-              <div className="w-8 h-8 mx-auto rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center">
-                <span className="text-[#ecb613] font-mono font-bold text-xs">E</span>
+              <div className="w-8 h-8 mx-auto rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center">
+                <span className="text-[#FFEEC8] font-mono font-bold text-xs">E</span>
               </div>
             )}
 
@@ -352,7 +352,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               return (
                 <div key={tab.id} className="space-y-1">
                   {!isColl && (
-                    <div className="px-2 pt-2 pb-1 text-[9px] font-mono font-black uppercase tracking-widest text-[#ecb613]/70 border-b border-white/5 flex items-center justify-between">
+                    <div className="px-2 pt-2 pb-1 text-[9px] font-mono font-black uppercase tracking-widest text-[#FFEEC8]/70 border-b border-white/5 flex items-center justify-between">
                       <span>{tab.title}</span>
                       <span className="text-zinc-600">{tab.subTabs.length}</span>
                     </div>
@@ -367,19 +367,19 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className={`flex items-center gap-3 px-2.5 py-2 rounded-xl text-xs transition-all group ${isActive
-                          ? 'bg-[#ecb613]/15 text-[#ecb613] font-bold border border-[#ecb613]/30 shadow-[0_0_12px_rgba(236,182,19,0.1)]'
+                          ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold border border-[#FFEEC8]/30 shadow-[0_0_12px_rgba(236,182,19,0.1)]'
                           : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60 border border-transparent'
                           }`}
                         title={isColl ? item.name : undefined}
                       >
-                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#ecb613]' : 'group-hover:text-[#ecb613] transition-colors'}`} />
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#FFEEC8]' : 'group-hover:text-[#FFEEC8] transition-colors'}`} />
 
                         {!isColl && (
                           <div className="flex items-center justify-between w-full min-w-0">
                             <span className="truncate">{item.name}</span>
                             <span
                               className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ml-1.5 shrink-0 ${isActive
-                                ? 'bg-[#ecb613]/20 border-[#ecb613]/40 text-[#ecb613]'
+                                ? 'bg-[#FFEEC8]/20 border-[#FFEEC8]/40 text-[#FFEEC8]'
                                 : 'bg-zinc-900 border-zinc-800 text-zinc-500 group-hover:text-zinc-300'
                                 }`}
                             >
@@ -396,7 +396,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
           </nav>
 
           {/* Footer del Sidebar Catmín (Perfil Edwin Agudelo) */}
-          <div className="p-3 border-t border-[#1a1a24] bg-[#030305]">
+          <div className="p-3 border-t border-[#1a1a24] bg-[#080807]">
             {(!collapsed || mobileOpen) ? (
               <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-950/80 border border-zinc-900">
                 <div className="flex items-center gap-2 min-w-0">
@@ -423,7 +423,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
         </aside>
 
         {/* ÁREA DE CONTENIDO PRINCIPAL */}
-        <main className="flex-1 min-w-0 bg-[#030305] p-4 sm:p-6 lg:p-8 relative overflow-y-auto">
+        <main className="flex-1 min-w-0 bg-[#080807] p-4 sm:p-6 lg:p-8 relative overflow-y-auto">
           {/* Puente de sesión: mantiene __session/ear_role sincronizadas con Firebase */}
           <AdminSessionBridge />
 
@@ -433,7 +433,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
             <button
               type="button"
               onClick={() => setShowDecisionHelp(!showDecisionHelp)}
-              className="min-h-[44px] self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[#ecb613] text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="min-h-[44px] self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
               title="Explicación en lenguaje natural y decisión recomendada en 1 clic"
             >
               <HelpCircle className="w-4 h-4" />
@@ -442,9 +442,9 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
           </div>
 
           {showDecisionHelp && (
-            <div className="mb-6 p-5 rounded-2xl bg-[#090910] border border-[#ecb613]/40 space-y-3 shadow-2xl">
+            <div className="mb-6 p-5 rounded-2xl bg-[#090910] border border-[#FFEEC8]/40 space-y-3 shadow-2xl">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
+                <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
                   <Sparkles className="w-4 h-4" />
                   <span>Asistente de Decisión Ejecutiva · {pageTitle}</span>
                 </div>
@@ -463,7 +463,7 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                 <Link
                   href="/admin/compiler"
                   onClick={() => setShowDecisionHelp(false)}
-                  className="px-3.5 py-2 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-bold flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Ir al Estudio de Prompts (Editable Palabra por Palabra)</span>

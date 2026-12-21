@@ -47,7 +47,7 @@ const EMPTY: SpaceShape = {
     headline: '',
     bio: '',
     avatarUrl: '',
-    primaryColor: '#ecb613',
+    primaryColor: '#FFEEC8',
     category: '',
     province: '',
     city: '',
@@ -85,7 +85,7 @@ function TagField({ label, values, onChange, placeholder }: TagFieldProps) {
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 block">{label}</span>
             <div className="flex flex-wrap gap-2 mb-2">
                 {values.map((v) => (
-                    <span key={v} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono">
+                    <span key={v} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono">
                         {v}
                         <button type="button" onClick={() => onChange(values.filter((x) => x !== v))} className="hover:text-white transition-colors">
                             <X size={11} />
@@ -104,9 +104,9 @@ function TagField({ label, values, onChange, placeholder }: TagFieldProps) {
                         }
                     }}
                     placeholder={placeholder}
-                    className="flex-1 px-3 py-2 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30"
+                    className="flex-1 px-3 py-2 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30"
                 />
-                <button type="button" onClick={add} className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-all">
+                <button type="button" onClick={add} className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-all">
                     <Plus size={15} />
                 </button>
             </div>
@@ -124,15 +124,15 @@ function Field({ label, icon, children }: FieldProps) {
     return (
         <label className="block">
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 flex items-center gap-1.5">
-                <span className="text-[#ecb613]">{icon}</span> {label}
+                <span className="text-[#FFEEC8]">{icon}</span> {label}
             </span>
             {children}
         </label>
     );
 }
 
-const inputBase = 'w-full px-3 py-2.5 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30 transition-colors';
-const textareaBase = 'w-full px-3 py-2.5 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30 transition-colors resize-none';
+const inputBase = 'w-full px-3 py-2.5 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30 transition-colors';
+const textareaBase = 'w-full px-3 py-2.5 rounded-xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30 transition-colors resize-none';
 
 export default function EspacioEditorSClass() {
     const router = useRouter();
@@ -155,7 +155,7 @@ export default function EspacioEditorSClass() {
                     headline: s.headline ?? '',
                     bio: s.bio ?? '',
                     avatarUrl: s.avatarUrl ?? '',
-                    primaryColor: s.primaryColor ?? '#ecb613',
+                    primaryColor: s.primaryColor ?? '#FFEEC8',
                     category: s.category ?? '',
                     province: s.province ?? '',
                     city: s.city ?? '',
@@ -226,7 +226,7 @@ export default function EspacioEditorSClass() {
     if (loading) {
         return (
             <div className="min-h-[60vh] grid place-items-center">
-                <div className="flex flex-col items-center gap-3 text-[#ecb613]">
+                <div className="flex flex-col items-center gap-3 text-[#FFEEC8]">
                     <Loader2 size={28} className="animate-spin" />
                     <span className="text-xs font-mono">Cargando tu Espacio S-Class…</span>
                 </div>
@@ -237,14 +237,14 @@ export default function EspacioEditorSClass() {
     if (unauthorized) {
         return (
             <div className="rounded-3xl bg-[#0a080b] border border-white/10 p-10 text-center space-y-5">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 grid place-items-center text-[#D94F4F]">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/30 grid place-items-center text-[#E5412D]">
                     <AlertCircle size={26} />
                 </div>
                 <h3 className="font-syne font-black text-xl uppercase">Acceso requerido</h3>
                 <p className="text-white/50 text-sm max-w-md mx-auto">Inicia sesión con doble verificación para editar tu espacio individual.</p>
                 <button
                     onClick={() => router.push('/espacio/login?from=/espacio')}
-                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest transition-all hover:scale-[1.02]"
+                    className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest transition-all hover:scale-[1.02]"
                 >
                     Ir al Login
                 </button>
@@ -257,7 +257,7 @@ export default function EspacioEditorSClass() {
             {/* ─── Formulario de edición ─── */}
             <div className="space-y-6">
                 {error && (
-                    <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#ff8a99] text-xs">
+                    <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#ff8a99] text-xs">
                         <AlertCircle size={15} className="shrink-0" /> {error}
                     </div>
                 )}
@@ -348,10 +348,10 @@ export default function EspacioEditorSClass() {
                     <div>
                         <div className="flex items-center justify-between text-xs mb-2">
                             <span className="font-mono text-white/40 uppercase tracking-widest">Completitud</span>
-                            <span className="font-mono text-[#ecb613] font-bold">{completion}%</span>
+                            <span className="font-mono text-[#FFEEC8] font-bold">{completion}%</span>
                         </div>
                         <div className="h-2 rounded-full bg-white/5 overflow-hidden">
-                            <div className="h-full bg-gradient-to-r from-[#ecb613] to-[#f5d77f] transition-all duration-500" style={{ width: `${completion}%` }} />
+                            <div className="h-full bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] transition-all duration-500" style={{ width: `${completion}%` }} />
                         </div>
                     </div>
 
@@ -360,7 +360,7 @@ export default function EspacioEditorSClass() {
                         <button
                             type="button"
                             onClick={() => patch({ published: !form.published })}
-                            className={`w-12 h-6 rounded-full transition-all relative ${form.published ? 'bg-[#ecb613]' : 'bg-white/10'}`}
+                            className={`w-12 h-6 rounded-full transition-all relative ${form.published ? 'bg-[#FFEEC8]' : 'bg-white/10'}`}
                         >
                             <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all ${form.published ? 'left-6' : 'left-0.5'}`} />
                         </button>
@@ -405,7 +405,7 @@ export default function EspacioEditorSClass() {
                         type="button"
                         onClick={handleSave}
                         disabled={saving}
-                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50"
+                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50"
                     >
                         {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                         {saving ? 'Guardando…' : 'Guardar espacio'}
@@ -414,7 +414,7 @@ export default function EspacioEditorSClass() {
                     <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full py-2.5 rounded-2xl bg-transparent border border-white/10 text-white/50 hover:text-[#D94F4F] hover:border-[#D94F4F]/40 text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-2.5 rounded-2xl bg-transparent border border-white/10 text-white/50 hover:text-[#E5412D] hover:border-[#E5412D]/40 text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
                     >
                         <LogOut size={14} /> Cerrar sesión
                     </button>
@@ -426,7 +426,7 @@ export default function EspacioEditorSClass() {
 
 function SectionTitle({ icon, title }: { icon: React.ReactNode; title: string }) {
     return (
-        <h3 className="flex items-center gap-2 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <h3 className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
             {icon} {title}
         </h3>
     );

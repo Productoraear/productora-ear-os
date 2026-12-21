@@ -111,23 +111,23 @@ export default function VampireViewPublicPage() {
   }, [data?.recent_leads, searchTerm, selectedCategory, onlyWithPhone]);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 font-sans selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 font-sans selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* TOP BANNER */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#09090d] border border-[#ecb613]/25 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#09090d] border border-[#FFEEC8]/25 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-2xl">
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-3 py-1 bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 rounded-full text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
+              <span className="px-3 py-1 bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 rounded-full text-xs font-mono font-semibold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
                 VAMPIRE ENGINE · REAL-TIME TELEMETRY
               </span>
-              <span className="px-3 py-1 bg-[#258DCD]/10 text-[#AAD6CD] border border-[#258DCD]/30 rounded-full text-xs font-mono">
+              <span className="px-3 py-1 bg-[#BDBAB3]/10 text-[#FFEEC8] border border-[#BDBAB3]/30 rounded-full text-xs font-mono">
                 {data?.metrics.waf_status || 'TLS_IMPERSONATION'}
               </span>
             </div>
             <h1 className="text-3xl md:text-5xl font-bold font-serif tracking-tight text-white">
-              Centro de Mando <span className="text-[#ecb613]">Vampiro</span>
+              Centro de Mando <span className="text-[#FFEEC8]">Vampiro</span>
             </h1>
             <p className="text-white/60 text-sm mt-2 max-w-2xl">
               Monitorización en vivo de absorción de Bóveda Local y Scraping Nocturno Anti-WAF. Asimetría de información en tiempo real para dominancia territorial.
@@ -139,16 +139,16 @@ export default function VampireViewPublicPage() {
               onClick={() => setIsAutoRefresh(!isAutoRefresh)}
               className={`px-4 py-2.5 rounded-xl text-xs font-mono font-bold flex items-center gap-2 transition-all border ${
                 isAutoRefresh 
-                  ? 'bg-[#AAD6CD]/10 border-[#AAD6CD]/40 text-[#AAD6CD]' 
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8]' 
                   : 'bg-white/5 border-white/20 text-white/60'
               }`}
             >
-              {isAutoRefresh ? <PlayCircle className="w-4 h-4 text-[#AAD6CD]" /> : <PauseCircle className="w-4 h-4" />}
+              {isAutoRefresh ? <PlayCircle className="w-4 h-4 text-[#FFEEC8]" /> : <PauseCircle className="w-4 h-4" />}
               {isAutoRefresh ? 'AUTO-REFRESH (5s)' : 'PAUSADO'}
             </button>
             <button
               onClick={fetchTelemetry}
-              className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/40 text-white/80 transition-all hover:bg-white/10"
+              className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFEEC8]/40 text-white/80 transition-all hover:bg-white/10"
               title="Actualizar ahora"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -158,51 +158,51 @@ export default function VampireViewPublicPage() {
 
         {/* METRICS GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#ecb613]/40 transition-colors">
+          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#FFEEC8]/40 transition-colors">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-xs font-mono uppercase text-white/50 tracking-wider">Online Capturados</p>
-                <h3 className="text-3xl font-bold font-mono text-[#ecb613] mt-1">
+                <h3 className="text-3xl font-bold font-mono text-[#FFEEC8] mt-1">
                   {data?.metrics.total_online_captured.toLocaleString() || '0'}
                 </h3>
               </div>
-              <div className="p-3 bg-[#ecb613]/10 rounded-xl border border-[#ecb613]/20">
-                <Zap className="w-5 h-5 text-[#ecb613]" />
+              <div className="p-3 bg-[#FFEEC8]/10 rounded-xl border border-[#FFEEC8]/20">
+                <Zap className="w-5 h-5 text-[#FFEEC8]" />
               </div>
             </div>
-            <p className="text-xs text-[#AAD6CD] mt-3 flex items-center gap-1">
+            <p className="text-xs text-[#FFEEC8] mt-3 flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Enriquecidos en vivo por el daemon
             </p>
           </div>
 
-          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#AAD6CD]/40 transition-colors">
+          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#FFEEC8]/40 transition-colors">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-xs font-mono uppercase text-white/50 tracking-wider">Absorbidos Bóveda</p>
-                <h3 className="text-3xl font-bold font-mono text-[#AAD6CD] mt-1">
+                <h3 className="text-3xl font-bold font-mono text-[#FFEEC8] mt-1">
                   {data?.metrics.total_vault_absorbed.toLocaleString() || '3.252'}
                 </h3>
               </div>
-              <div className="p-3 bg-[#AAD6CD]/10 rounded-xl border border-[#AAD6CD]/20">
-                <Database className="w-5 h-5 text-[#AAD6CD]" />
+              <div className="p-3 bg-[#FFEEC8]/10 rounded-xl border border-[#FFEEC8]/20">
+                <Database className="w-5 h-5 text-[#FFEEC8]" />
               </div>
             </div>
             <p className="text-xs text-white/40 mt-3">10.764 HTMLs procesados en local</p>
           </div>
 
-          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#258DCD]/40 transition-colors">
+          <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-[#BDBAB3]/40 transition-colors">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-xs font-mono uppercase text-white/50 tracking-wider">Teléfonos Verificados</p>
-                <h3 className="text-3xl font-bold font-mono text-[#258DCD] mt-1">
+                <h3 className="text-3xl font-bold font-mono text-[#BDBAB3] mt-1">
                   {data?.metrics.total_phones_recovered.toLocaleString() || '4.976'}
                 </h3>
               </div>
-              <div className="p-3 bg-[#258DCD]/10 rounded-xl border border-[#258DCD]/20">
-                <Phone className="w-5 h-5 text-[#258DCD]" />
+              <div className="p-3 bg-[#BDBAB3]/10 rounded-xl border border-[#BDBAB3]/20">
+                <Phone className="w-5 h-5 text-[#BDBAB3]" />
               </div>
             </div>
-            <p className="text-xs text-[#258DCD] mt-3">Disparables vía WhatsApp API</p>
+            <p className="text-xs text-[#BDBAB3] mt-3">Disparables vía WhatsApp API</p>
           </div>
 
           <div className="bg-[#09090d] border border-white/10 rounded-2xl p-5 relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
@@ -225,7 +225,7 @@ export default function VampireViewPublicPage() {
         <div className="bg-[#09090d] border border-white/10 rounded-3xl p-6 relative overflow-hidden">
           <div className="flex items-center justify-between pb-4 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-[#ecb613]" />
+              <Terminal className="w-4 h-4 text-[#FFEEC8]" />
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
                 Live Crawl Stream (Daemon Logs)
               </h2>
@@ -242,7 +242,7 @@ export default function VampireViewPublicPage() {
                   <span className="text-white/30 select-none">&gt;</span>
                   <span className={
                     line.includes('[CRAWL OK]') ? 'text-emerald-400' :
-                    line.includes('[FLUSH]') ? 'text-[#ecb613]' :
+                    line.includes('[FLUSH]') ? 'text-[#FFEEC8]' :
                     line.includes('[WARN') ? 'text-amber-400' : 'text-white/70'
                   }>
                     {line}
@@ -265,7 +265,7 @@ export default function VampireViewPublicPage() {
                 placeholder="Buscar por nombre, provincia o servicio (ej. Catering Asturias, Fotógrafo Madrid)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-[#050505] border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613] transition-colors font-sans"
+                className="w-full bg-[#050505] border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8] transition-colors font-sans"
               />
             </div>
 
@@ -276,7 +276,7 @@ export default function VampireViewPublicPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-2 rounded-xl text-xs font-mono font-medium transition-all ${
                     selectedCategory === cat
-                      ? 'bg-[#ecb613] text-black font-bold shadow-lg shadow-[#ecb613]/20'
+                      ? 'bg-[#FFEEC8] text-black font-bold shadow-lg shadow-[#FFEEC8]/20'
                       : 'bg-white/5 border border-white/10 text-white/70 hover:bg-white/10'
                   }`}
                 >
@@ -288,7 +288,7 @@ export default function VampireViewPublicPage() {
                 onClick={() => setOnlyWithPhone(!onlyWithPhone)}
                 className={`px-3 py-2 rounded-xl text-xs font-mono font-medium border transition-all ${
                   onlyWithPhone
-                    ? 'bg-[#258DCD]/20 border-[#258DCD] text-[#258DCD]'
+                    ? 'bg-[#BDBAB3]/20 border-[#BDBAB3] text-[#BDBAB3]'
                     : 'bg-white/5 border-white/10 text-white/50 hover:text-white'
                 }`}
               >
@@ -315,7 +315,7 @@ export default function VampireViewPublicPage() {
                   filteredLeads.map((lead, idx) => (
                     <tr key={idx} className="hover:bg-white/[0.02] transition-colors group">
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-white group-hover:text-[#ecb613] transition-colors">
+                        <div className="font-semibold text-white group-hover:text-[#FFEEC8] transition-colors">
                           {lead.name}
                         </div>
                         <div className="text-xs text-white/40 font-mono mt-0.5">
@@ -323,7 +323,7 @@ export default function VampireViewPublicPage() {
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-[#AAD6CD]">
+                        <span className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs font-mono text-[#FFEEC8]">
                           {lead.category || 'Servicio'}
                         </span>
                       </td>
@@ -346,14 +346,14 @@ export default function VampireViewPublicPage() {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-1 text-xs">
-                          <span className="text-[#ecb613] font-bold">★ {lead.rating || '4.8'}</span>
+                          <span className="text-[#FFEEC8] font-bold">★ {lead.rating || '4.8'}</span>
                           <span className="text-white/40">({lead.reviews_count || 12} reviews)</span>
                         </div>
                       </td>
                       <td className="px-6 py-4 text-right">
                         <a
                           href={`/reclamar-perfil?nombre=${encodeURIComponent(lead.name)}&provincia=${encodeURIComponent(lead.provincia || '')}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 hover:bg-[#ecb613] hover:text-black text-[#ecb613] text-xs font-mono font-semibold transition-all"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 hover:bg-[#FFEEC8] hover:text-black text-[#FFEEC8] text-xs font-mono font-semibold transition-all"
                         >
                           Reclamar
                           <ExternalLink className="w-3 h-3" />

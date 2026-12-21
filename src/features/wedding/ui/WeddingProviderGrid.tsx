@@ -137,14 +137,14 @@ export function WeddingProviderGrid({
   if (cards.length === 0) {
     return (
       <div className="p-12 rounded-3xl bg-white/[0.02] border border-white/10 text-center space-y-4">
-        <Sparkles size={32} className="mx-auto text-[#ecb613]" />
+        <Sparkles size={32} className="mx-auto text-[#FFEEC8]" />
         <h3 className="text-lg font-bold font-syne uppercase">Cobertura Oficial Activa en {provinceName}</h3>
         <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto">
           Despachamos unidades móviles y agrupaciones artísticas directas desde nuestro Hub Central con el SLA de sonido calibrado y precio garantizado 100€.
         </p>
         <Link
           href={cotizadorHref}
-          className="inline-block px-6 py-3 bg-[#ecb613] text-black font-mono text-xs font-bold uppercase rounded-xl transition-all hover:scale-105"
+          className="inline-block px-6 py-3 bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase rounded-xl transition-all hover:scale-105"
         >
           Solicitar Reserva Directa
         </Link>
@@ -160,7 +160,7 @@ export function WeddingProviderGrid({
       <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.02] border border-white/10 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-mono text-zinc-400">
-            <span className="text-[#ecb613] font-bold">{filtered.length}</span> de {cards.length} opciones
+            <span className="text-[#FFEEC8] font-bold">{filtered.length}</span> de {cards.length} opciones
             {hasActiveFacets && ' · filtros activos'}
           </span>
 
@@ -168,7 +168,7 @@ export function WeddingProviderGrid({
             <button
               type="button"
               onClick={resetFacets}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-[#ecb613] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-[#FFEEC8] transition-colors cursor-pointer"
             >
               <RotateCcw size={13} />
               Restablecer
@@ -182,7 +182,7 @@ export function WeddingProviderGrid({
               <button
                 type="button"
                 onClick={() => clearOne('precio')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#ecb613]/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#FFEEC8]/20 transition-colors"
               >
                 {getPriceTierById(facet.precio).glyph} {getPriceTierById(facet.precio).name}
                 <X size={12} />
@@ -192,7 +192,7 @@ export function WeddingProviderGrid({
               <button
                 type="button"
                 onClick={() => clearOne('momento')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#ecb613]/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#FFEEC8]/20 transition-colors"
               >
                 {getMomentById(facet.momento as WeddingMomentId)?.name ?? facet.momento}
                 <X size={12} />
@@ -202,7 +202,7 @@ export function WeddingProviderGrid({
               <button
                 type="button"
                 onClick={() => clearOne('fecha')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#ecb613]/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#FFEEC8]/20 transition-colors"
               >
                 {new Date(facet.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
                 <X size={12} />
@@ -212,7 +212,7 @@ export function WeddingProviderGrid({
               <button
                 type="button"
                 onClick={() => clearOne('radioKm')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#ecb613]/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono font-bold uppercase tracking-wide cursor-pointer hover:bg-[#FFEEC8]/20 transition-colors"
               >
                 {facet.radioKm} km
                 <X size={12} />
@@ -245,7 +245,7 @@ export function WeddingProviderGrid({
             return (
               <div
                 key={card.id}
-                className="rounded-3xl bg-[#09090d] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between group overflow-hidden shadow-lg shadow-black/40 hover:-translate-y-1 duration-300"
+                className="rounded-3xl bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between group overflow-hidden shadow-lg shadow-black/40 hover:-translate-y-1 duration-300"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050505]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -257,19 +257,19 @@ export function WeddingProviderGrid({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-black/40 pointer-events-none" />
                   <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 bg-black/80 backdrop-blur-md border border-[#ecb613]/40 text-[#ecb613] rounded-full text-[10px] font-mono uppercase font-bold tracking-wider">
+                    <span className="px-2.5 py-1 bg-black/80 backdrop-blur-md border border-[#FFEEC8]/40 text-[#FFEEC8] rounded-full text-[10px] font-mono uppercase font-bold tracking-wider">
                       {catLabel}
                     </span>
                   </div>
                   <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-black/80 backdrop-blur-md rounded-full text-white text-[10px] font-mono font-bold">
-                    <Star size={10} className="fill-[#ecb613] text-[#ecb613]" />
+                    <Star size={10} className="fill-[#FFEEC8] text-[#FFEEC8]" />
                     <span>{card.rating || 4.9}</span>
                   </div>
                 </div>
 
                 <div className="p-6 space-y-4 flex-grow flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                    <h3 className="text-lg font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                       {card.name}
                     </h3>
                     <p className="text-zinc-400 text-xs line-clamp-2 leading-relaxed font-light">
@@ -280,19 +280,19 @@ export function WeddingProviderGrid({
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <div className="flex flex-col gap-0.5 min-w-0">
                       <div className="flex items-center gap-1 text-xs font-mono text-zinc-400">
-                        <MapPin size={12} className="text-[#ecb613] shrink-0" />
+                        <MapPin size={12} className="text-[#FFEEC8] shrink-0" />
                         <span className="truncate">{card.province || provinceName}</span>
                       </div>
                       <span className="text-[10px] font-mono font-bold text-white/50">
                         {tier ? `${tier.glyph} ${tier.name}` : 'Precio bajo demanda'}
                         {card.priceEur !== null && (
-                          <span className="text-[#ecb613]"> · Desde {card.priceEur.toLocaleString('es-ES')} €</span>
+                          <span className="text-[#FFEEC8]"> · Desde {card.priceEur.toLocaleString('es-ES')} €</span>
                         )}
                       </span>
                     </div>
                     <Link
                       href={`/proveedores/${card.slug}`}
-                      className="px-3 py-1.5 bg-white/5 hover:bg-[#ecb613] text-white hover:text-black font-mono text-[11px] font-bold uppercase rounded-lg transition-all flex items-center gap-1 shrink-0"
+                      className="px-3 py-1.5 bg-white/5 hover:bg-[#FFEEC8] text-white hover:text-black font-mono text-[11px] font-bold uppercase rounded-lg transition-all flex items-center gap-1 shrink-0"
                     >
                       <span>Ver Ficha</span>
                       <ArrowRight size={12} />
@@ -305,7 +305,7 @@ export function WeddingProviderGrid({
         </div>
       ) : (
         <div className="p-10 rounded-3xl bg-white/[0.02] border border-white/10 text-center space-y-4">
-          <Sparkles size={28} className="mx-auto text-[#ecb613]" />
+          <Sparkles size={28} className="mx-auto text-[#FFEEC8]" />
           <h3 className="text-lg font-bold font-syne uppercase">Sin resultados con estos filtros</h3>
           <p className="text-zinc-400 text-xs sm:text-sm max-w-md mx-auto">
             Ajusta el rango de precio o el momento del evento, o restablece los filtros para ver
@@ -321,7 +321,7 @@ export function WeddingProviderGrid({
             </button>
             <Link
               href={cotizadorHref}
-              className="px-6 py-3 bg-[#ecb613] hover:bg-[#ecb613]/90 text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all"
+              className="px-6 py-3 bg-[#FFEEC8] hover:bg-[#FFEEC8]/90 text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all"
             >
               Desde {basePrice} € · Solicitar Presupuesto
             </Link>

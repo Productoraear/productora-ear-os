@@ -151,16 +151,16 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
   };
 
   return (
-    <div className="rounded-3xl border border-[#ecb613]/30 bg-[#09090d]/90 p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
+    <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#09090d]/90 p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#ecb613]/10 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#FFEEC8]/10 blur-3xl"
       />
 
       {/* Cabecera del generador */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613] mb-2">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8] mb-2">
             <Lock size={12} />
             <span>Cierre Express WhatsApp · Stripe Price-Lock</span>
           </div>
@@ -178,7 +178,7 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
           disabled={sendingToN8n}
           className="flex items-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-mono font-semibold text-zinc-200 transition-all cursor-pointer"
         >
-          <Send size={13} className={sendingToN8n ? 'animate-spin text-[#ecb613]' : 'text-[#ecb613]'} />
+          <Send size={13} className={sendingToN8n ? 'animate-spin text-[#FFEEC8]' : 'text-[#FFEEC8]'} />
           <span>{dispatchLabel()}</span>
         </button>
       </div>
@@ -202,7 +202,7 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div>
           <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 flex items-center gap-1.5">
-            <User size={13} className="text-[#ecb613]" />
+            <User size={13} className="text-[#FFEEC8]" />
             Nombre del Cliente
           </label>
           <input
@@ -210,13 +210,13 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
             placeholder="Ej: Laura & Carlos (Boda)"
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none font-sans"
+            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none font-sans"
           />
         </div>
 
         <div>
           <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 flex items-center gap-1.5">
-            <MessageCircle size={13} className="text-[#ecb613]" />
+            <MessageCircle size={13} className="text-[#FFEEC8]" />
             WhatsApp Destino
           </label>
           <input
@@ -224,26 +224,26 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
             placeholder="600 000 000"
             value={clientPhone}
             onChange={(e) => setClientPhone(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none font-sans"
+            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none font-sans"
           />
         </div>
 
         <div>
           <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 flex items-center gap-1.5">
-            <Calendar size={13} className="text-[#ecb613]" />
+            <Calendar size={13} className="text-[#FFEEC8]" />
             Fecha del Evento
           </label>
           <input
             type="date"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none font-sans"
+            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none font-sans"
           />
         </div>
 
         <div>
           <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 flex items-center gap-1.5">
-            <MapPin size={13} className="text-[#ecb613]" />
+            <MapPin size={13} className="text-[#FFEEC8]" />
             Municipio / Espacio
           </label>
           <input
@@ -251,7 +251,7 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
             placeholder="Ej: Finca Las Tinajas"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none font-sans"
+            className="w-full rounded-xl border border-white/10 bg-black/50 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none font-sans"
           />
         </div>
       </div>
@@ -259,7 +259,7 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
       {/* Selector de formato artístico · catálogo canónico (MARIACHI_FORMATS) */}
       <div className="mb-6">
         <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-          <Music size={13} className="text-[#ecb613]" />
+          <Music size={13} className="text-[#FFEEC8]" />
           Selecciona el Formato Musical
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
@@ -272,12 +272,12 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
                 onClick={() => setSelectedFormatId(f.id)}
                 className={`rounded-2xl border p-3 text-left transition-all cursor-pointer ${
                   selectedFormatId === f.id
-                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
                     : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-white'
                 }`}
               >
                 <div className="text-xs font-bold font-sans line-clamp-1">{f.name}</div>
-                <div className="text-sm font-mono font-bold text-[#ecb613] mt-1">
+                <div className="text-sm font-mono font-bold text-[#FFEEC8] mt-1">
                   {total.toFixed(2)} €
                 </div>
               </button>
@@ -291,7 +291,7 @@ Quedo a tu disposición si necesitas resolver cualquier detalle antes del bloque
         <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-2">
           Vista previa del mensaje a enviar por WhatsApp:
         </span>
-        <pre className="text-xs text-zinc-200 whitespace-pre-wrap font-sans leading-relaxed bg-[#030305] p-3.5 rounded-xl border border-white/5 max-h-48 overflow-y-auto">
+        <pre className="text-xs text-zinc-200 whitespace-pre-wrap font-sans leading-relaxed bg-[#080807] p-3.5 rounded-xl border border-white/5 max-h-48 overflow-y-auto">
           {rawMessage}
         </pre>
       </div>

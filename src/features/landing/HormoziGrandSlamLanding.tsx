@@ -11,7 +11,7 @@ import LocalProofGallery from './components/LocalProofGallery';
 import HormoziOfferStack from './components/HormoziOfferStack';
 import SchemaOrgMarkup from './components/SchemaOrgMarkup';
 
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 
 interface HormoziGrandSlamLandingProps {
   profile: SearchIntentProfile;
@@ -21,7 +21,7 @@ export default function HormoziGrandSlamLanding({ profile }: HormoziGrandSlamLan
   const ctaHref = `/checkout/presupuesto?servicio=${encodeURIComponent(profile.gremio)}&provincia=${encodeURIComponent(profile.provincia)}`;
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white">
       <SchemaOrgMarkup profile={profile} />
 
       {/* HERO / HOOK */}
@@ -116,7 +116,7 @@ export default function HormoziGrandSlamLanding({ profile }: HormoziGrandSlamLan
       </section>
 
       {/* STICKY CTA */}
-      <div className="sticky bottom-0 z-20 border-t border-white/10 bg-[#030305]/95 backdrop-blur">
+      <div className="sticky bottom-0 z-20 border-t border-white/10 bg-[#080807]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
           <div className="min-w-0">
             <p className="truncate font-mono text-xs text-white/50">

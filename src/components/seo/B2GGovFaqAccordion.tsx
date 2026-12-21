@@ -65,11 +65,11 @@ export const B2GGovFaqAccordion: React.FC = React.memo(function B2GGovFaqAccordi
       />
 
       <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-        <div className="p-2.5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+        <div className="p-2.5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
           <HelpCircle size={24} />
         </div>
         <div>
-          <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block font-bold">
+          <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block font-bold">
             Marco Normativo &amp; Preguntas Frecuentes LCSP
           </span>
           <h3 className="text-xl font-fraunces font-black text-white uppercase">
@@ -92,7 +92,7 @@ export const B2GGovFaqAccordion: React.FC = React.memo(function B2GGovFaqAccordi
               >
                 <div className="flex items-center gap-3">
                   {faq.badge && (
-                    <span className="text-[10px] font-mono font-bold bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] px-2.5 py-1 rounded-full uppercase shrink-0">
+                    <span className="text-[10px] font-mono font-bold bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] px-2.5 py-1 rounded-full uppercase shrink-0">
                       {faq.badge}
                     </span>
                   )}
@@ -102,7 +102,7 @@ export const B2GGovFaqAccordion: React.FC = React.memo(function B2GGovFaqAccordi
                 </div>
                 <ChevronDown
                   size={18}
-                  className={`text-white/50 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#ecb613]' : ''}`}
+                  className={`text-white/50 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#FFEEC8]' : ''}`}
                 />
               </button>
 

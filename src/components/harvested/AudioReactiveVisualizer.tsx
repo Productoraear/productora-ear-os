@@ -52,7 +52,7 @@ export function AudioReactiveVisualizer({
 
   const barColor =
     theme === 'gold'
-      ? 'from-[#ecb613] via-amber-300 to-amber-500'
+      ? 'from-[#FFEEC8] via-amber-300 to-amber-500'
       : theme === 'cyan'
       ? 'from-cyan-400 via-sky-300 to-blue-500'
       : 'from-emerald-400 via-green-300 to-emerald-600';
@@ -66,7 +66,7 @@ export function AudioReactiveVisualizer({
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
           Telemetría Acústica Ley 37/2003
         </span>
-        <span className="font-bold text-[#ecb613]">{peakDba.toFixed(1)} dBA SPL</span>
+        <span className="font-bold text-[#FFEEC8]">{peakDba.toFixed(1)} dBA SPL</span>
       </div>
 
       <div className="mt-3 flex h-14 items-end justify-between gap-1">

@@ -188,7 +188,7 @@ export const MASTER_TAXONOMY: TaxonomyNode = {
   role: 'root',
   type: 'root',
   color: '#ffffff',
-  glowColor: '#ecb613',
+  glowColor: '#FFEEC8',
   description: 'Nodo Central y Núcleo de Gobernanza Operativa EAR OS V2.',
   tag: 'CORE SSOT',
   children: [

@@ -294,7 +294,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
         {/* Badge de Categoría / Homologación Superior Izquierda */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
           <span className={`px-2.5 py-1 rounded-md text-[9px] font-mono font-bold uppercase tracking-wider backdrop-blur-md border ${provider.isPreferred
-              ? 'bg-[#258DCD]/20 text-[#AAD6CD] border-[#258DCD]/50'
+              ? 'bg-[#BDBAB3]/20 text-[#FFEEC8] border-[#BDBAB3]/50'
               : 'bg-black/80 text-neutral-300 border-white/10'
             }`}>
             {provider.badge || categoryDisplay}
@@ -312,13 +312,13 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
 
         {/* Ubicación Inferior Izquierda */}
         <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 text-[10px] font-mono text-neutral-300 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded border border-white/5">
-          <MapPin className="w-2.5 h-2.5 text-[#258DCD]" />
+          <MapPin className="w-2.5 h-2.5 text-[#BDBAB3]" />
           <span>{provinceDisplay}</span>
         </div>
 
         {/* Indicador de Vídeo si dispone */}
         {provider.videos && provider.videos.length > 0 && (
-          <div className="absolute bottom-2.5 right-2.5 bg-[#258DCD] text-black px-1.5 py-0.5 rounded text-[9px] font-mono font-bold flex items-center gap-1">
+          <div className="absolute bottom-2.5 right-2.5 bg-[#BDBAB3] text-black px-1.5 py-0.5 rounded text-[9px] font-mono font-bold flex items-center gap-1">
             <Video className="w-2.5 h-2.5" />
             <span>4K</span>
           </div>
@@ -330,10 +330,10 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
-          <h3 className="text-sm font-bold text-white group-hover:text-[#258DCD] transition-colors leading-snug line-clamp-1 font-syne flex items-center gap-1.5">
+          <h3 className="text-sm font-bold text-white group-hover:text-[#BDBAB3] transition-colors leading-snug line-clamp-1 font-syne flex items-center gap-1.5">
             <span>{safeName}</span>
             {provider.isPreferred && (
-              <Sparkles className="w-3 h-3 text-[#258DCD] shrink-0" />
+              <Sparkles className="w-3 h-3 text-[#BDBAB3] shrink-0" />
             )}
           </h3>
 
@@ -350,7 +350,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
           </div>
           <div>
             <span className="text-neutral-500 uppercase block text-[9px]">Garantía EAR</span>
-            <span className="font-bold text-[#AAD6CD] truncate block">
+            <span className="font-bold text-[#FFEEC8] truncate block">
               {provider.sla || 'RC 1M€ • sonido profesional calibrado'}
             </span>
           </div>
@@ -368,10 +368,10 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
             writeClientFunnelTemperature('TIBIO');
             onSelect(provider);
           }}
-          className="flex-1 py-2 px-3 rounded-lg bg-[#111115] hover:bg-[#1a1a24] text-white border border-[#22222a] hover:border-[#258DCD]/40 text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+          className="flex-1 py-2 px-3 rounded-lg bg-[#111115] hover:bg-[#1a1a24] text-white border border-[#22222a] hover:border-[#BDBAB3]/40 text-[11px] font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
         >
           <span>{tempCta.temperature === 'FRIO' ? 'Ver Ficha' : tempCta.primaryLabel}</span>
-          <ArrowUpRight className="w-3 h-3 text-[#258DCD]" />
+          <ArrowUpRight className="w-3 h-3 text-[#BDBAB3]" />
         </button>
 
         <Link
@@ -380,7 +380,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
             e.stopPropagation();
             writeClientFunnelTemperature('LISTO');
           }}
-          className="py-2 px-3 rounded-lg bg-[#258DCD] hover:bg-[#1f74a8] text-black text-[11px] font-mono font-black uppercase tracking-wider flex items-center gap-1 transition-colors"
+          className="py-2 px-3 rounded-lg bg-[#BDBAB3] hover:bg-[#1f74a8] text-black text-[11px] font-mono font-black uppercase tracking-wider flex items-center gap-1 transition-colors"
           title={tempCta.primaryLabel}
         >
           <Lock className="w-2.5 h-2.5" />
@@ -393,7 +393,7 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
             e.stopPropagation();
             onClaim(provider);
           }}
-          className="p-2 rounded-lg bg-[#111115] hover:bg-[#258DCD]/10 text-neutral-400 hover:text-[#258DCD] border border-[#22222a] transition-colors"
+          className="p-2 rounded-lg bg-[#111115] hover:bg-[#BDBAB3]/10 text-neutral-400 hover:text-[#BDBAB3] border border-[#22222a] transition-colors"
           title="Reclamar Ficha de Proveedor (2FA)"
         >
           <ShieldCheck className="w-3.5 h-3.5" />

@@ -52,7 +52,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://js.stripe.com" />
       </head>
-      <body className="antialiased bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans">
+      <body className="antialiased bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans">
         <Script
           src="https://js.stripe.com/v3/"
           strategy="lazyOnload"

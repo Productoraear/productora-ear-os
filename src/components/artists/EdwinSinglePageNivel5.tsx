@@ -76,7 +76,7 @@ export function EdwinSinglePageNivel5({
   };
 
   return (
-    <div id="top" className="bg-[#030305] text-[#F4F1EA]">
+    <div id="top" className="bg-[#080807] text-[#F4F1EA]">
       <ScrollTelemetryRuler
         sectionIds={['interprete', 'escenario', 'formatos', 'archivo', 'contratacion']}
       />
@@ -93,10 +93,10 @@ export function EdwinSinglePageNivel5({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/45 to-[#030305]/65"
+          className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/45 to-[#080807]/65"
         />
         <div className="relative z-10 mx-auto flex min-h-[76svh] max-w-6xl flex-col justify-end px-6 py-12 sm:px-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FFEEC8]">
             Roster Oficial · Productora EAR
           </p>
           <h1 className="mt-2 font-serif text-5xl sm:text-7xl leading-[0.95] text-[#F4F1EA]">
@@ -119,7 +119,7 @@ export function EdwinSinglePageNivel5({
             <a href="#escenario" className="hover:text-[#FFEEC8] transition-colors">02 Escenario</a>
             <a href="#formatos" className="hover:text-[#FFEEC8] transition-colors">03 Formatos</a>
             <a href="#archivo" className="hover:text-[#FFEEC8] transition-colors">04 Archivo</a>
-            <a href="#contratacion" className="text-[#ecb613] hover:text-[#FFEEC8] transition-colors">05 Contratación</a>
+            <a href="#contratacion" className="text-[#FFEEC8] hover:text-[#FFEEC8] transition-colors">05 Contratación</a>
           </div>
           <a href="#top" className="hover:text-[#FFEEC8] transition-colors">↑ Arriba</a>
         </div>
@@ -129,7 +129,7 @@ export function EdwinSinglePageNivel5({
         {/* CAPÍTULO 01 · EL INTÉRPRETE ([STORY] foto 10 a la derecha + [CRAFTING] foto 14 a la izquierda) */}
         <section id="interprete" aria-label="01 El Intérprete" className="space-y-12">
           <div className="border-b border-white/10 pb-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               01 · {chapter01?.title ?? 'El Intérprete'}
             </p>
             <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-[#F4F1EA]">
@@ -140,7 +140,7 @@ export function EdwinSinglePageNivel5({
           {/* [STORY] · Foto 10 a la derecha */}
           <div className="grid gap-8 md:grid-cols-2 items-center">
             <div className="space-y-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 [STORY] · Identidad y trayectoria
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">
@@ -189,7 +189,7 @@ export function EdwinSinglePageNivel5({
               />
             </FocusPullFrame>
             <div className="space-y-4 md:order-2 order-1">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 [CRAFTING] · Emoción y paquete solista
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">
@@ -205,11 +205,11 @@ export function EdwinSinglePageNivel5({
         </section>
 
         {canEdit && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 p-3 text-sm">
             <button
               type="button"
               onClick={() => setEdit(!edit)}
-              className="rounded-lg bg-[#ecb613] px-3 py-1.5 font-bold text-black"
+              className="rounded-lg bg-[#FFEEC8] px-3 py-1.5 font-bold text-black"
             >
               {edit ? 'Cerrar Editor Admin' : 'Editor Visual Admin (Drag & Drop + Metadatos)'}
             </button>
@@ -256,7 +256,7 @@ export function EdwinSinglePageNivel5({
                 className={`relative rounded-xl border overflow-hidden transition ${
                   g.span === 2 ? 'col-span-2' : ''
                 } ${g.hidden ? 'opacity-40' : ''} cursor-grab active:cursor-grabbing ${
-                  overIdx === i ? 'border-[#ecb613] ring-2 ring-[#ecb613]' : 'border-white/10'
+                  overIdx === i ? 'border-[#FFEEC8] ring-2 ring-[#FFEEC8]' : 'border-white/10'
                 }`}
               >
                 <img

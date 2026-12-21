@@ -16,14 +16,14 @@ export default function SovereignUrgentFloatBar() {
     <div className="hidden lg:flex fixed bottom-[10.25rem] left-6 z-[45] flex-col items-start">
       {/* Modal Desplegable al Hacer Clic */}
       {isOpen && (
-        <div className="mb-3 w-80 p-5 rounded-3xl bg-black/95 text-white border border-[#ecb613]/50 shadow-[0_10px_40px_rgba(236,182,19,0.3)] backdrop-blur-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div className="mb-3 w-80 p-5 rounded-3xl bg-black/95 text-white border border-[#FFEEC8]/50 shadow-[0_10px_40px_rgba(236,182,19,0.3)] backdrop-blur-2xl animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="flex h-2.5 w-2.5 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613]">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8]">
                 Canal Urgencias &lt; 7 Días
               </span>
             </div>
@@ -66,13 +66,13 @@ export default function SovereignUrgentFloatBar() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Atención urgente 24 horas"
-        className="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-black via-zinc-900 to-black text-white border border-[#ecb613]/70 shadow-[0_4px_25px_rgba(236,182,19,0.35)] hover:border-[#ecb613] hover:scale-105 transition-all duration-300 backdrop-blur-xl cursor-pointer"
+        className="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-black via-zinc-900 to-black text-white border border-[#FFEEC8]/70 shadow-[0_4px_25px_rgba(236,182,19,0.35)] hover:border-[#FFEEC8] hover:scale-105 transition-all duration-300 backdrop-blur-xl cursor-pointer"
       >
         <span className="flex h-2 w-2 relative">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ecb613] opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ecb613]"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFEEC8] opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFEEC8]"></span>
         </span>
-        <Phone size={14} className="text-[#ecb613] group-hover:rotate-12 transition-transform" />
+        <Phone size={14} className="text-[#FFEEC8] group-hover:rotate-12 transition-transform" />
         <span className="font-mono text-xs font-bold tracking-tight text-zinc-200">
           Urgencias 24h
         </span>

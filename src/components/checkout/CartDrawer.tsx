@@ -152,9 +152,9 @@ export interface CartDrawerProps {
 }
 
 function AddonIcon({ id }: { readonly id: CartDrawerAddon['id'] }) {
-  if (id === 'bose-f1') return <Volume2 size={16} aria-hidden="true" className="text-[#ecb613]" />;
-  if (id === 'led-lighting') return <Sparkles size={16} aria-hidden="true" className="text-[#ecb613]" />;
-  return <Mic size={16} aria-hidden="true" className="text-[#ecb613]" />;
+  if (id === 'bose-f1') return <Volume2 size={16} aria-hidden="true" className="text-[#FFEEC8]" />;
+  if (id === 'led-lighting') return <Sparkles size={16} aria-hidden="true" className="text-[#FFEEC8]" />;
+  return <Mic size={16} aria-hidden="true" className="text-[#FFEEC8]" />;
 }
 
 const CENTRALITA_DIGITS = CENTRALITA_EAR_OS.replace(/\D/g, '');
@@ -314,7 +314,7 @@ export function CartDrawer({
         {/* Cabecera */}
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               Cart-Drawer S-Class · Reserva Garantizada
             </p>
             <h2 className="truncate text-base font-bold text-white">{serviceName}</h2>
@@ -326,7 +326,7 @@ export function CartDrawer({
             type="button"
             onClick={onClose}
             aria-label="Cerrar panel de reserva"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-[#ecb613]/50 hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-[#FFEEC8]/50 hover:text-white"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -345,7 +345,7 @@ export function CartDrawer({
                 <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
                   Servicios seleccionados ({extraItems.length})
                 </h3>
-                <span className="font-mono text-[10px] text-[#ecb613] tabular-nums">
+                <span className="font-mono text-[10px] text-[#FFEEC8] tabular-nums">
                   {formatCents(totals.extraItemsCents)}
                 </span>
               </div>
@@ -357,12 +357,12 @@ export function CartDrawer({
                     className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-black/40 px-3 py-2 text-xs"
                   >
                     <span className="min-w-0 truncate text-zinc-200">
-                      <span className="mr-1.5 font-mono text-[10px] text-[#ecb613]">
+                      <span className="mr-1.5 font-mono text-[10px] text-[#FFEEC8]">
                         #{String(idx + 1).padStart(2, '0')}
                       </span>
                       {item.label}
                     </span>
-                    <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-[#ecb613]">
+                    <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-[#FFEEC8]">
                       {formatCents(item.priceCents)}
                     </span>
                   </div>
@@ -377,7 +377,7 @@ export function CartDrawer({
               <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
                 Complementos en 1 clic
               </h3>
-              <span className="font-mono text-[10px] text-[#ecb613]">
+              <span className="font-mono text-[10px] text-[#FFEEC8]">
                 {selectedAddonObjects.length}/{CART_DRAWER_ADDONS.length} activos
               </span>
             </div>
@@ -394,7 +394,7 @@ export function CartDrawer({
                     onClick={() => toggleAddon(addon.id)}
                     className={`flex w-full items-start justify-between gap-3 rounded-2xl border p-3.5 text-left transition-colors ${
                       active
-                        ? 'border-[#ecb613] bg-[#ecb613]/10'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
                         : 'border-white/10 bg-[#0d0d14] hover:border-white/25'
                     }`}
                   >
@@ -408,13 +408,13 @@ export function CartDrawer({
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="font-mono text-xs font-bold tabular-nums text-[#ecb613]">
+                      <span className="font-mono text-xs font-bold tabular-nums text-[#FFEEC8]">
                         +{formatCents(addon.priceCents)}
                       </span>
                       <span
                         className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${
                           active
-                            ? 'border-[#ecb613] bg-[#ecb613] text-black'
+                            ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black'
                             : 'border-white/20 text-zinc-400'
                         }`}
                       >
@@ -439,12 +439,12 @@ export function CartDrawer({
             {extraItems.length > 0 && (
               <div className="flex items-center justify-between text-zinc-300">
                 <span>Partidas modulares ({extraItems.length})</span>
-                <span className="tabular-nums text-[#ecb613]">+{formatCents(totals.extraItemsCents)}</span>
+                <span className="tabular-nums text-[#FFEEC8]">+{formatCents(totals.extraItemsCents)}</span>
               </div>
             )}
             <div className="flex items-center justify-between text-zinc-300">
               <span>Complementos seleccionados</span>
-              <span className="tabular-nums text-[#ecb613]">+{formatCents(totals.addonsCents)}</span>
+              <span className="tabular-nums text-[#FFEEC8]">+{formatCents(totals.addonsCents)}</span>
             </div>
             <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-sm font-black text-white">
               <span>TOTAL COTIZADO</span>
@@ -452,8 +452,8 @@ export function CartDrawer({
                 {formatCents(totals.totalCents)}
               </span>
             </div>
-            <div className="space-y-1.5 rounded-xl border border-[#ecb613]/25 bg-[#ecb613]/[0.06] p-3 text-[11px]">
-              <div className="flex items-center justify-between font-bold text-[#ecb613]">
+            <div className="space-y-1.5 rounded-xl border border-[#FFEEC8]/25 bg-[#FFEEC8]/[0.06] p-3 text-[11px]">
+              <div className="flex items-center justify-between font-bold text-[#FFEEC8]">
                 <span>
                   {isEdwinAgudelo ? 'Reserva 50% Edwin Agudelo (hoy)' : 'Fianza Reserva Garantizada Terceros (hoy)'}
                 </span>
@@ -475,7 +475,7 @@ export function CartDrawer({
             data-checkout-status={checkoutStatus ?? ''}
           >
             {checkoutFeedback ? (
-              <p className="rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-2 text-xs text-amber-100">
+              <p className="rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-2 text-xs text-amber-100">
                 {checkoutFeedback}
               </p>
             ) : null}
@@ -489,7 +489,7 @@ export function CartDrawer({
             data-testid="cart-drawer-stripe-cta"
             onClick={() => void handleStripeCheckout()}
             disabled={isSubmitting}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 text-xs font-black uppercase tracking-wider text-black transition-colors hover:bg-[#f7cb45] disabled:opacity-60"
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 text-xs font-black uppercase tracking-wider text-black transition-colors hover:bg-[#f7cb45] disabled:opacity-60"
           >
             {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
             <span>
@@ -512,7 +512,7 @@ export function CartDrawer({
 
           <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-zinc-500">
             <span className="inline-flex items-center gap-1">
-              <Lock size={11} className="text-[#ecb613]" aria-hidden="true" />
+              <Lock size={11} className="text-[#FFEEC8]" aria-hidden="true" />
               reserva garantizada
             </span>
             <span className="inline-flex items-center gap-1">

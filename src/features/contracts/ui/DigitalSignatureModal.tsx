@@ -94,7 +94,7 @@ export function DigitalSignatureModal({
     const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
 
     ctx.lineTo(clientX - rect.left, clientY - rect.top);
-    ctx.strokeStyle = '#ecb613';
+    ctx.strokeStyle = '#FFEEC8';
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -159,26 +159,26 @@ export function DigitalSignatureModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 font-sans">
-      <div className="bg-[#0c0c0c] border border-[#ecb613]/50 w-full max-w-2xl max-h-[92vh] rounded-3xl overflow-y-auto p-6 sm:p-8 relative shadow-2xl space-y-6 text-white">
+      <div className="bg-[#0c0c0c] border border-[#FFEEC8]/50 w-full max-w-2xl max-h-[92vh] rounded-3xl overflow-y-auto p-6 sm:p-8 relative shadow-2xl space-y-6 text-white">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 bg-neutral-900 hover:bg-[#ecb613] text-neutral-400 hover:text-black w-9 h-9 rounded-full font-bold flex items-center justify-center transition-all border border-white/10"
+          className="absolute top-4 right-4 bg-neutral-900 hover:bg-[#FFEEC8] text-neutral-400 hover:text-black w-9 h-9 rounded-full font-bold flex items-center justify-center transition-all border border-white/10"
         >
           <X size={18} />
         </button>
 
         {/* Header */}
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
             <ShieldCheck size={14} /> Sello de Confianza eIDAS & Art. 118 LCSP
           </div>
           <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
             {signedResult ? 'Contrato Formalizado con Éxito' : 'Firma Electrónica Avanzada'}
           </h2>
           <p className="text-xs text-neutral-400 font-mono">
-            Expediente: <strong className="text-white">{serviceName}</strong> · Importe: <strong className="text-[#ecb613]">{totalAmount.toFixed(2)} €</strong>
+            Expediente: <strong className="text-white">{serviceName}</strong> · Importe: <strong className="text-[#FFEEC8]">{totalAmount.toFixed(2)} €</strong>
           </p>
         </div>
 
@@ -202,7 +202,7 @@ export function DigitalSignatureModal({
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-500">Sello Criptográfico:</span>
-                <span className="text-[#ecb613] font-bold truncate max-w-[240px]">{signedResult.signature.verificationHash}</span>
+                <span className="text-[#FFEEC8] font-bold truncate max-w-[240px]">{signedResult.signature.verificationHash}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-500">Certificado:</span>
@@ -219,7 +219,7 @@ export function DigitalSignatureModal({
                 href={signedResult.signedPdfUrl || '#'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-gradient-to-r from-amber-300 via-[#ecb613] to-amber-500 hover:brightness-110 text-black font-black text-xs py-3.5 px-6 rounded-2xl uppercase transition-all flex items-center justify-center gap-2 font-mono shadow-lg shadow-[#ecb613]/20"
+                className="flex-1 bg-gradient-to-r from-amber-300 via-[#FFEEC8] to-amber-500 hover:brightness-110 text-black font-black text-xs py-3.5 px-6 rounded-2xl uppercase transition-all flex items-center justify-center gap-2 font-mono shadow-lg shadow-[#FFEEC8]/20"
               >
                 <Download size={16} />
                 <span>Descargar Contrato Sellado (PDF)</span>
@@ -248,7 +248,7 @@ export function DigitalSignatureModal({
                     placeholder="Ej. Juan Pérez García"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
                   />
                 </div>
               </div>
@@ -263,7 +263,7 @@ export function DigitalSignatureModal({
                     placeholder="Ej. 12345678Z o B87910311"
                     value={nifCif}
                     onChange={(e) => setNifCif(e.target.value.toUpperCase())}
-                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export function DigitalSignatureModal({
                   placeholder="ejemplo@entidad.es"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-black border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                  className="w-full bg-black border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
                 />
               </div>
 
@@ -289,7 +289,7 @@ export function DigitalSignatureModal({
                     placeholder="Ej. Ayuntamiento de Toledo"
                     value={entityName}
                     onChange={(e) => setEntityName(e.target.value)}
-                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                    className="w-full bg-black border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
                   />
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function DigitalSignatureModal({
             <div className="space-y-2 pt-2 border-t border-white/10">
               <div className="flex justify-between items-center text-xs font-mono">
                 <span className="text-neutral-300 flex items-center gap-1.5">
-                  <PenTool size={14} className="text-[#ecb613]" /> Trazo de Firma Manuscrita Digital (Ratón o Táctil):
+                  <PenTool size={14} className="text-[#FFEEC8]" /> Trazo de Firma Manuscrita Digital (Ratón o Táctil):
                 </span>
                 <button
                   type="button"
@@ -340,7 +340,7 @@ export function DigitalSignatureModal({
                   required
                   checked={acceptedTerms}
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-1 accent-[#ecb613] h-4 w-4 rounded cursor-pointer"
+                  className="mt-1 accent-[#FFEEC8] h-4 w-4 rounded cursor-pointer"
                 />
                 <span className="text-[11px] text-neutral-300 leading-relaxed font-light">
                   Acepto la formalización y emisión del contrato bajo el estándar de Firma Electrónica Avanzada conforme al <strong>Reglamento (UE) Nº 910/2014 (eIDAS)</strong> y el <strong>Art. 118 de la Ley 9/2017 LCSP</strong>. Entiendo que este sello criptográfico vincula la reserva del servicio con SLA Cero Fallos y seguro de RC de 1M€.
@@ -352,7 +352,7 @@ export function DigitalSignatureModal({
             <button
               type="submit"
               disabled={isSigning || !acceptedTerms}
-              className="w-full bg-gradient-to-r from-amber-300 via-[#ecb613] to-amber-500 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs py-4 rounded-2xl uppercase transition-all flex items-center justify-center gap-2 font-mono shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+              className="w-full bg-gradient-to-r from-amber-300 via-[#FFEEC8] to-amber-500 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs py-4 rounded-2xl uppercase transition-all flex items-center justify-center gap-2 font-mono shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
             >
               {isSigning ? (
                 <>

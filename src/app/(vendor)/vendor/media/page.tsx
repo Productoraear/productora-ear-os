@@ -129,7 +129,7 @@ export default function VendorMediaPage() {
     <div className="space-y-8">
       <header className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#ecb613]">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#FFEEC8]">
             <Crown size={12} />
             <span>Escaparate S-Class · Plan {tier}</span>
           </div>
@@ -144,7 +144,7 @@ export default function VendorMediaPage() {
         <div className="w-full rounded-2xl border border-white/10 bg-[#09090d] p-4 sm:w-72">
           <div className="flex items-center justify-between font-mono text-xs">
             <span className="text-zinc-400">Cuota usada</span>
-            <span className="font-bold text-[#ecb613]">
+            <span className="font-bold text-[#FFEEC8]">
               {quota.quotaUsedMb} / {quota.quotaMaxMb} MB
             </span>
           </div>
@@ -155,7 +155,7 @@ export default function VendorMediaPage() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-label="Cuota de almacenamiento consumida"
-              className="h-full rounded-full bg-[#ecb613] transition-all duration-500"
+              className="h-full rounded-full bg-[#FFEEC8] transition-all duration-500"
               style={{ width: `${usagePct}%` }}
             />
           </div>

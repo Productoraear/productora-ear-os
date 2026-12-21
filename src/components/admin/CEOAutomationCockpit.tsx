@@ -144,7 +144,7 @@ export function CEOAutomationCockpit() {
   const activeCount = Object.values(tasks).filter(Boolean).length;
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-8 p-6 bg-[#030305] text-zinc-100 rounded-2xl border border-zinc-800 shadow-2xl">
+    <div className="w-full max-w-7xl mx-auto space-y-8 p-6 bg-[#080807] text-zinc-100 rounded-2xl border border-zinc-800 shadow-2xl">
       {/* HEADER SUPREMO */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div>

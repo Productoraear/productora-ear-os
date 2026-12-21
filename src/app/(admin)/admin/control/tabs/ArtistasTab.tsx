@@ -286,7 +286,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-lg font-semibold text-white">Artistas</h2>
-                    <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]">
+                    <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]">
                         {loadError !== null ? '—' : total}
                     </span>
                     {status === 'success' && visible.length !== total ? (
@@ -303,7 +303,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Refrescar
@@ -317,7 +317,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                         }}
                         aria-haspopup="dialog"
                         aria-expanded={open}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <UserPlus className="h-4 w-4" aria-hidden="true" />
                         Nuevo artista
@@ -328,7 +328,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -336,7 +336,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     </p>
                     <Link
                         href="/login?from=/admin/control"
-                        className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Volver a iniciar sesión
                     </Link>
@@ -348,8 +348,8 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <div
                         className={`mb-4 rounded-2xl border p-4 text-sm ${
                             notice.kind === 'ok'
-                                ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
-                                : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
+                                ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
+                                : 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -377,7 +377,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <span className="sr-only">Cargando artistas…</span>
                 </div>
             ) : loadError !== null ? (
-                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
+                <div className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]">
                     <p className="font-semibold">
                         Error {loadError.status !== 0 ? `HTTP ${loadError.status}` : 'de red'} ·{' '}
                         {loadError.code}
@@ -386,7 +386,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="mt-3 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="mt-3 rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Reintentar
                     </button>
@@ -442,11 +442,11 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                                     href={`/artistas/${encodeURIComponent(row.slug)}`}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1 text-white/70 hover:text-[#ecb613] transition-colors underline decoration-white/20 hover:decoration-[#ecb613]"
+                                                    className="inline-flex items-center gap-1 text-white/70 hover:text-[#FFEEC8] transition-colors underline decoration-white/20 hover:decoration-[#FFEEC8]"
                                                     title={`Ver Panel 360 de ${name}`}
                                                 >
                                                     <span>{row.slug}</span>
-                                                    <ExternalLink className="w-3 h-3 text-[#ecb613]" />
+                                                    <ExternalLink className="w-3 h-3 text-[#FFEEC8]" />
                                                 </Link>
                                             ) : (
                                                 '—'
@@ -469,7 +469,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                                     )
                                                 }
                                                 aria-label={`${published ? 'Pausar' : 'Publicar'} a ${name}`}
-                                                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                                                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                                             >
                                                 {published ? 'Pausar' : 'Publicar'}
                                             </button>
@@ -511,7 +511,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                 type="button"
                                 onClick={closeForm}
                                 aria-label="Cerrar formulario"
-                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                             >
                                 <X className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -523,7 +523,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     htmlFor="artista-email"
                                     className="text-xs font-medium text-white/70"
                                 >
-                                    Email <span className="text-[#ecb613]">*</span>
+                                    Email <span className="text-[#FFEEC8]">*</span>
                                 </label>
                                 <input
                                     ref={firstFieldRef}
@@ -535,7 +535,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     value={email}
                                     onChange={(event) => setEmail(event.target.value)}
                                     placeholder="artista@dominio.com"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                             </div>
 
@@ -544,7 +544,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     htmlFor="artista-stage"
                                     className="text-xs font-medium text-white/70"
                                 >
-                                    Nombre artístico <span className="text-[#ecb613]">*</span>
+                                    Nombre artístico <span className="text-[#FFEEC8]">*</span>
                                 </label>
                                 <input
                                     id="artista-stage"
@@ -555,7 +555,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     value={stageName}
                                     onChange={(event) => setStageName(event.target.value)}
                                     placeholder="Ej. Edwin Agudelo"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                             </div>
 
@@ -574,7 +574,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     value={displayName}
                                     onChange={(event) => setDisplayName(event.target.value)}
                                     placeholder="Opcional · por defecto el nombre artístico"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                             </div>
 
@@ -593,7 +593,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                     onChange={(event) => setGenres(event.target.value)}
                                     aria-describedby="artista-genres-help"
                                     placeholder="Flamenco, Bolero, Jazz"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                                 <p id="artista-genres-help" className="text-[11px] text-white/40">
                                     Separados por comas · máximo {MAX_GENRES}, {MAX_GENRE_LEN}{' '}
@@ -604,7 +604,7 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                             {formError !== null ? (
                                 <p
                                     role="alert"
-                                    className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
+                                    className="rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/10 px-3 py-2 text-xs text-[#E5412D]"
                                 >
                                     {formError}
                                 </p>
@@ -614,14 +614,14 @@ export function ArtistasTab({ query = '' }: { query?: string }): ReactElement {
                                 <button
                                     type="button"
                                     onClick={closeForm}
-                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                                 >
                                     Cancelar
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={busy}
-                                    className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/20 px-4 py-2 text-xs font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/20 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     {busy ? (
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -644,9 +644,9 @@ function StatusPill({ value }: { value?: string | null }): ReactElement {
     const label = typeof value === 'string' && value.trim().length > 0 ? value.trim() : 'SIN ESTADO';
     const tone =
         label === 'PUBLISHED'
-            ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+            ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
             : label === 'PAUSED'
-              ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+              ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
               : 'border-white/15 bg-white/5 text-white/60';
 
     return (

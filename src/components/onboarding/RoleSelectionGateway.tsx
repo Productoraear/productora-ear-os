@@ -12,7 +12,7 @@ const profiles = [
     title: 'Proveedor / Partner',
     subtitle: 'Espacios, Fincas, Catering, Decoración y Reclamación de Ficha',
     icon: Shield,
-    color: 'border-[#ecb613]/40 hover:border-[#ecb613]',
+    color: 'border-[#FFEEC8]/40 hover:border-[#FFEEC8]',
     targetRoute: '/login?role=proveedor&from=/servicios',
     badge: 'Verificación S-Class',
   },
@@ -21,7 +21,7 @@ const profiles = [
     title: 'Artista / Producción',
     subtitle: 'Roster Exclusivo, Mariachis, Edwin Agudelo y Gestión de Riders',
     icon: Music,
-    color: 'border-[#ecb613]/40 hover:border-[#ecb613]',
+    color: 'border-[#FFEEC8]/40 hover:border-[#FFEEC8]',
     targetRoute: '/login?role=artista&from=/artistas',
     badge: 'Matching Activo',
   },
@@ -30,7 +30,7 @@ const profiles = [
     title: 'Institución / B2G',
     subtitle: 'Ayuntamientos, Fondos UE, Protocolo Oficial y Licitaciones',
     icon: Building2,
-    color: 'border-[#ecb613]/40 hover:border-[#ecb613]',
+    color: 'border-[#FFEEC8]/40 hover:border-[#FFEEC8]',
     targetRoute: '/login?role=institucion&from=/blog/b2g',
     badge: 'Protocolo Oficial',
   },
@@ -39,7 +39,7 @@ const profiles = [
     title: 'Cliente de Eventos',
     subtitle: 'Wedding Planners, Bodas, Empresas y Experiencias Bespoke',
     icon: HeartHandshake,
-    color: 'border-[#ecb613]/40 hover:border-[#ecb613]',
+    color: 'border-[#FFEEC8]/40 hover:border-[#FFEEC8]',
     targetRoute: '/login?role=cliente&from=/servicios',
     badge: 'Acceso Inmediato',
   },
@@ -60,10 +60,10 @@ export default function RoleSelectionGateway() {
   return (
     <div className="max-w-6xl w-full px-6 py-12 z-10 overflow-x-hidden">
       <div className="text-center mb-12">
-        <span className="text-[#ecb613] text-xs font-mono tracking-widest uppercase border border-[#ecb613]/30 px-3 py-1 rounded-full bg-[#ecb613]/5">
+        <span className="text-[#FFEEC8] text-xs font-mono tracking-widest uppercase border border-[#FFEEC8]/30 px-3 py-1 rounded-full bg-[#FFEEC8]/5">
           Ecosistema Soberano EAR OS V2
         </span>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mt-4 bg-gradient-to-r from-white via-slate-200 to-[#ecb613] bg-clip-text text-transparent">
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mt-4 bg-gradient-to-r from-white via-slate-200 to-[#FFEEC8] bg-clip-text text-transparent">
           Seleccione su Perfil Operativo
         </h1>
         <p className="text-slate-400 text-sm md:text-base mt-2 max-w-2xl mx-auto">
@@ -86,14 +86,14 @@ export default function RoleSelectionGateway() {
             >
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 group-hover:border-[#ecb613]/50 transition-colors">
-                    <Icon className="w-6 h-6 text-[#ecb613]" />
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 group-hover:border-[#FFEEC8]/50 transition-colors">
+                    <Icon className="w-6 h-6 text-[#FFEEC8]" />
                   </div>
                   <span className="text-[10px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">
                     {profile.badge}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-white group-hover:text-[#ecb613] transition-colors">
+                <h3 className="text-xl font-bold text-white group-hover:text-[#FFEEC8] transition-colors">
                   {profile.title}
                 </h3>
                 <p className="text-slate-400 text-xs mt-2 leading-relaxed">
@@ -101,7 +101,7 @@ export default function RoleSelectionGateway() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/5 flex items-center text-xs text-[#ecb613] font-semibold group-hover:translate-x-1 transition-transform">
+              <div className="mt-8 pt-4 border-t border-white/5 flex items-center text-xs text-[#FFEEC8] font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Ingresar al Ecosistema</span>
                 <span className="ml-2">→</span>
               </div>

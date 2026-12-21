@@ -250,10 +250,10 @@ function StatusPill({ value }: { value?: string | null }): ReactElement {
     const tone = !isTherapistStatus(value)
         ? 'border-white/15 bg-white/5 text-white/60'
         : value === 'ACTIVE'
-          ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+          ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
           : value === 'SUSPENDED'
-            ? 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
-            : 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]';
+            ? 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
+            : 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]';
 
     return (
         <span
@@ -271,7 +271,7 @@ function ActivePill({ active }: { active: boolean }): ReactElement {
         <span
             className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                 active
-                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+                    ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
                     : 'border-white/15 bg-white/5 text-white/45'
             }`}
         >
@@ -307,7 +307,7 @@ function SpecialtyControl({
                 value={value}
                 disabled={disabled}
                 onChange={(event) => onCommit(event.target.value)}
-                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
             >
                 {value.length === 0 ? <option value="">— sin especialidad homologada</option> : null}
                 {THERAPIST_SPECIALTIES.map((specialty) => (
@@ -521,7 +521,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-lg font-semibold text-white">Terapeutas VIMUME</h2>
-                    <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]">
+                    <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]">
                         {loadError !== null ? '—' : total}
                     </span>
                     {status === 'success' && visible.length !== rows.length ? (
@@ -543,7 +543,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Refrescar
@@ -558,7 +558,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                         }}
                         aria-haspopup="dialog"
                         aria-expanded={open}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <HeartPulse className="h-4 w-4" aria-hidden="true" />
                         Nuevo terapeuta
@@ -567,7 +567,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
             </div>
 
             <p className="mb-5 flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/50">
-                <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                 El alta y el estado los decide el servidor: el panel no envía `status` ni `isActive` al
                 crear; nacen ACTIVE y activos. Para retirar a un profesional del servicio se escribe el par
                 `isActive=false` + `status=SUSPENDED` en un único PATCH, de modo que ambos campos no puedan
@@ -577,7 +577,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -585,7 +585,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     </p>
                     <Link
                         href="/login?from=/admin/control"
-                        className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Volver a iniciar sesión
                     </Link>
@@ -597,8 +597,8 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <div
                         className={`mb-4 rounded-2xl border p-4 text-sm ${
                             notice.kind === 'ok'
-                                ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
-                                : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
+                                ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
+                                : 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -626,7 +626,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <span className="sr-only">Cargando terapeutas…</span>
                 </div>
             ) : loadError !== null ? (
-                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
+                <div className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]">
                     <p className="font-semibold">
                         Error {loadError.status !== 0 ? `HTTP ${loadError.status}` : 'de red'} ·{' '}
                         {loadError.code}
@@ -635,7 +635,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="mt-3 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="mt-3 rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Reintentar
                     </button>
@@ -734,8 +734,8 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                                 onClick={() => void toggleActive(row, !isActive)}
                                                 className={`rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
                                                     isActive
-                                                        ? 'border-[#D94F4F]/40 bg-[#D94F4F]/15 text-[#D94F4F] hover:bg-[#D94F4F]/25 focus-visible:outline-[#D94F4F]'
-                                                        : 'border-[#ecb613]/40 bg-[#ecb613]/15 text-[#ecb613] hover:bg-[#ecb613]/25 focus-visible:outline-[#ecb613]'
+                                                        ? 'border-[#E5412D]/40 bg-[#E5412D]/15 text-[#E5412D] hover:bg-[#E5412D]/25 focus-visible:outline-[#E5412D]'
+                                                        : 'border-[#FFEEC8]/40 bg-[#FFEEC8]/15 text-[#FFEEC8] hover:bg-[#FFEEC8]/25 focus-visible:outline-[#FFEEC8]'
                                                 }`}
                                             >
                                                 {isActive ? 'Suspender' : 'Activar'}
@@ -772,7 +772,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                 type="button"
                                 onClick={closeForm}
                                 aria-label="Cerrar el diálogo de alta"
-                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                             >
                                 <X className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -782,7 +782,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div className="flex flex-col gap-1.5">
                                     <label htmlFor="terapeuta-email" className="text-xs font-medium text-white/70">
-                                        Email <span className="text-[#ecb613]">*</span>
+                                        Email <span className="text-[#FFEEC8]">*</span>
                                     </label>
                                     <input
                                         ref={firstFieldRef}
@@ -796,7 +796,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                         onChange={(event) => setField('email', event.target.value)}
                                         aria-describedby="terapeuta-email-help"
                                         placeholder="terapeuta@dominio.com"
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                     <p id="terapeuta-email-help" className="text-[11px] text-white/40">
                                         Identifica al usuario. Si ya existe se promociona a THERAPIST; si ya
@@ -816,14 +816,14 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                         value={form.name}
                                         onChange={(event) => setField('name', event.target.value)}
                                         placeholder="Ej. Nombre y apellidos"
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                 </div>
                             </div>
 
                             <div className="flex flex-col gap-1.5">
                                 <label htmlFor="terapeuta-specialty" className="text-xs font-medium text-white/70">
-                                    Especialidad <span className="text-[#ecb613]">*</span>
+                                    Especialidad <span className="text-[#FFEEC8]">*</span>
                                 </label>
                                 <select
                                     id="terapeuta-specialty"
@@ -832,7 +832,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                     value={form.specialty}
                                     onChange={(event) => setField('specialty', event.target.value)}
                                     aria-describedby="terapeuta-specialty-help"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#FFEEC8]/60 focus:outline-none"
                                 >
                                     <option value="">Selecciona una especialidad…</option>
                                     {THERAPIST_SPECIALTIES.map((specialty) => (
@@ -862,7 +862,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                     onChange={(event) => setField('credentials', event.target.value)}
                                     aria-describedby="terapeuta-credentials-help"
                                     placeholder="Titulación, colegiación, años de práctica…"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                                 <p id="terapeuta-credentials-help" className="text-[11px] text-white/40">
                                     {form.credentials.trim().length} / {MAX_TEXT} caracteres.
@@ -882,7 +882,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                     onChange={(event) => setField('bio', event.target.value)}
                                     aria-describedby="terapeuta-bio-help"
                                     placeholder="Enfoque terapéutico, protocolos (p. ej. 40 Hz), colectivos atendidos…"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                                 <p id="terapeuta-bio-help" className="text-[11px] text-white/40">
                                     {form.bio.trim().length} / {MAX_TEXT} caracteres.
@@ -892,7 +892,7 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                             {formError !== null ? (
                                 <p
                                     role="alert"
-                                    className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
+                                    className="rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/10 px-3 py-2 text-xs text-[#E5412D]"
                                 >
                                     {formError}
                                 </p>
@@ -902,14 +902,14 @@ export function TerapeutasTab({ query = '' }: { query?: string }): ReactElement 
                                 <button
                                     type="button"
                                     onClick={closeForm}
-                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                                 >
                                     Cancelar
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={busy}
-                                    className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/20 px-4 py-2 text-xs font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/20 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     {busy ? (
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

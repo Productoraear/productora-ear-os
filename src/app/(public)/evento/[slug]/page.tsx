@@ -32,23 +32,23 @@ export default async function EventoSlugMicrositePage({
       <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-10">
         <header className="border-b border-white/10 pb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               Web del Evento · Invitados y Álbum QR
             </p>
             <h1 className="font-serif text-3xl text-[#FFFBF2] md:text-5xl">{state.title}</h1>
             <div className="flex flex-wrap gap-4 font-mono text-xs text-[#BDBAB3]">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar size={14} className="text-[#ecb613]" /> {state.eventDate}
+                <Calendar size={14} className="text-[#FFEEC8]" /> {state.eventDate}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin size={14} className="text-[#ecb613]" /> {state.province}
+                <MapPin size={14} className="text-[#FFEEC8]" /> {state.province}
               </span>
             </div>
           </div>
 
           <Link
             href="/mi-evento"
-            className="rounded-[2px] border border-white/20 px-4 py-2 font-mono text-xs text-[#FFFBF2] hover:border-[#ecb613]"
+            className="rounded-[2px] border border-white/20 px-4 py-2 font-mono text-xs text-[#FFFBF2] hover:border-[#FFEEC8]"
           >
             Panel de anfitriones (/mi-evento)
           </Link>

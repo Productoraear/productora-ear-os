@@ -131,7 +131,7 @@ https://productoraear.com/checkout?amount=100`;
 
   return (
     <MeshGradientBackground intensity="stage">
-      <main className="min-h-screen pt-28 sm:pt-32 pb-36 px-4 md:px-8 text-white font-sans selection:bg-[#ecb613] selection:text-black w-full overflow-x-hidden">
+      <main className="min-h-screen pt-28 sm:pt-32 pb-36 px-4 md:px-8 text-white font-sans selection:bg-[#FFEEC8] selection:text-black w-full overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -159,14 +159,14 @@ https://productoraear.com/checkout?amount=100`;
 
           {/* ── CABECERA PRINCIPAL S-CLASS ── */}
           <div className="text-center space-y-4 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_35px_rgba(236,182,19,0.2)]">
-              <Crown size={14} className="animate-pulse text-[#ecb613]" />
+            <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_35px_rgba(236,182,19,0.2)]">
+              <Crown size={14} className="animate-pulse text-[#FFEEC8]" />
               ESTRATEGIA MAESTRA S-CLASS // WAR ROOM
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight font-syne leading-[0.95]">
               MANIFIESTO DE DOMINANCIA: <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white italic">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white italic">
                 JUBILANDO A BODAS.NET
               </span>
             </h1>
@@ -180,7 +180,7 @@ https://productoraear.com/checkout?amount=100`;
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-4 text-[11px] font-mono">
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Split Canónico</span>
-                <span className="text-[#ecb613] font-bold text-sm">80 / 10 / 10</span>
+                <span className="text-[#FFEEC8] font-bold text-sm">80 / 10 / 10</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Solista Flagship</span>
@@ -188,7 +188,7 @@ https://productoraear.com/checkout?amount=100`;
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Acústica S-Class</span>
-                <span className="text-[#ecb613] font-bold text-sm">12 W / pax</span>
+                <span className="text-[#FFEEC8] font-bold text-sm">12 W / pax</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Fianza Stripe</span>
@@ -200,7 +200,7 @@ https://productoraear.com/checkout?amount=100`;
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
                 <span className="text-zinc-500 block text-[9px] uppercase">Techo B2G LCSP</span>
-                <span className="text-[#D94F4F] font-bold text-sm">&lt; 14.250 €</span>
+                <span className="text-[#E5412D] font-bold text-sm">&lt; 14.250 €</span>
               </div>
             </div>
           </div>
@@ -225,7 +225,7 @@ https://productoraear.com/checkout?amount=100`;
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-syne font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                     isActive 
-                      ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25 scale-105' 
+                      ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25 scale-105' 
                       : 'bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-zinc-800'
                   }`}
                 >
@@ -251,7 +251,7 @@ https://productoraear.com/checkout?amount=100`;
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/60 pb-6">
                     <div>
-                      <div className="text-[11px] font-mono text-[#D94F4F] uppercase tracking-widest flex items-center gap-1.5">
+                      <div className="text-[11px] font-mono text-[#E5412D] uppercase tracking-widest flex items-center gap-1.5">
                         <Flame size={14} /> AUDITORÍA FORENSE DE LA CUENTA PRODUCTORA EAR EN BODAS.NET
                       </div>
                       <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -283,7 +283,7 @@ https://productoraear.com/checkout?amount=100`;
 
                     <div className="p-5 rounded-2xl bg-amber-950/20 border border-amber-900/40 space-y-2">
                       <span className="text-xs font-mono text-amber-400 uppercase">3. Activo Social Inmovilizado</span>
-                      <div className="text-3xl font-black text-[#ecb613] font-syne">5.0 / 5.0 <span className="text-xs text-amber-300 font-normal">Valoración</span></div>
+                      <div className="text-3xl font-black text-[#FFEEC8] font-syne">5.0 / 5.0 <span className="text-xs text-amber-300 font-normal">Valoración</span></div>
                       <p className="text-xs text-zinc-400 leading-relaxed">
                         Reseñas de oro (Sergio & Adriana, Yanet Cecilia, etc.) trabajan para el SEO de Bodas.net y no para tu dominio. La solución es absorberlas en tu Bóveda Soberana.
                       </p>
@@ -297,7 +297,7 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <th className="p-4">Dimensión Operativa</th>
                           <th className="p-4 text-red-400">Modelo Legacy (Bodas.net / The Knot)</th>
-                          <th className="p-4 text-[#ecb613]">Modelo Soberano (EAR OS V2)</th>
+                          <th className="p-4 text-[#FFEEC8]">Modelo Soberano (EAR OS V2)</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-zinc-800/60 bg-[#060608]">
@@ -314,12 +314,12 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <td className="p-4 font-bold text-white">Filtro de Calidad Acústica</td>
                           <td className="p-4 text-zinc-400">Cero. Cualquiera con altavoz doméstico y tarjeta paga visibilidad.</td>
-                          <td className="p-4 text-[#ecb613] font-bold">sonido profesional calibrado obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
+                          <td className="p-4 text-[#FFEEC8] font-bold">sonido profesional calibrado obligatorio. Bose F1 / Shure Beta 87A certificado.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Cierre Transaccional</td>
                           <td className="p-4 text-zinc-400">"Pide presupuesto". Correos infinitos y llamadas tardías.</td>
-                          <td className="p-4 text-[#ecb613] font-bold">Depósito 100 € Stripe con reserva garantizada SHA-256 en 3 clics.</td>
+                          <td className="p-4 text-[#FFEEC8] font-bold">Depósito 100 € Stripe con reserva garantizada SHA-256 en 3 clics.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Propiedad del Lead</td>
@@ -358,7 +358,7 @@ https://productoraear.com/checkout?amount=100`;
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <div className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-1.5">
                       <span className="text-[10px] font-mono text-zinc-500 uppercase">Resiliencia Presupuestaria</span>
-                      <div className="text-3xl font-black font-syne text-[#ecb613]">86%</div>
+                      <div className="text-3xl font-black font-syne text-[#FFEEC8]">86%</div>
                       <p className="text-xs text-zinc-400 font-light leading-relaxed">
                         De las parejas mantiene o <strong className="text-white">aumenta su presupuesto</strong> durante la planificación. El dinero está disponible; lo que falta es confianza técnica.
                       </p>
@@ -374,7 +374,7 @@ https://productoraear.com/checkout?amount=100`;
 
                     <div className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 space-y-1.5">
                       <span className="text-[10px] font-mono text-zinc-500 uppercase">Prioridad de Sonido & Fiesta</span>
-                      <div className="text-3xl font-black font-syne text-[#ecb613]">72,9%</div>
+                      <div className="text-3xl font-black font-syne text-[#FFEEC8]">72,9%</div>
                       <p className="text-xs text-zinc-400 font-light leading-relaxed">
                         De los novios considera la música y el sonido el recuerdo más emotivo y duradero, por encima de flores o papelería.
                       </p>
@@ -409,7 +409,7 @@ https://productoraear.com/checkout?amount=100`;
                       </div>
 
                       <div className="p-4 rounded-xl bg-[#0b0b10] border border-zinc-800 space-y-2">
-                        <span className="px-2 py-0.5 bg-[#ecb613]/20 text-[#ecb613] rounded text-[9px] uppercase font-bold">
+                        <span className="px-2 py-0.5 bg-[#FFEEC8]/20 text-[#FFEEC8] rounded text-[9px] uppercase font-bold">
                           Fase 3: Contratación (Meses 4-2)
                         </span>
                         <p className="text-zinc-400 text-[11px] leading-relaxed">
@@ -433,7 +433,7 @@ https://productoraear.com/checkout?amount=100`;
                   {/* Las 7 Etapas del Customer Journey */}
                   <div className="p-6 rounded-2xl bg-[#06060a] border border-zinc-800 space-y-4">
                     <h3 className="text-base font-bold font-syne uppercase text-white tracking-wider flex items-center gap-2">
-                      <Crown size={16} className="text-[#ecb613]" />
+                      <Crown size={16} className="text-[#FFEEC8]" />
                       El Recorrido Integral de 7 Etapas (Cronograma 12 Meses)
                     </h3>
                     
@@ -448,7 +448,7 @@ https://productoraear.com/checkout?amount=100`;
                         { num: '07', title: 'Mes +1', desc: 'Captura de reseña 5.0 y recomendación a futuras parejas.' },
                       ].map((step, idx) => (
                         <div key={idx} className="p-3 bg-zinc-900/60 border border-zinc-800/80 rounded-xl space-y-1">
-                          <span className="text-[#ecb613] font-bold text-[10px] block">{step.num} // {step.title}</span>
+                          <span className="text-[#FFEEC8] font-bold text-[10px] block">{step.num} // {step.title}</span>
                           <p className="text-[11px] text-zinc-400 font-light leading-tight">{step.desc}</p>
                         </div>
                       ))}
@@ -467,7 +467,7 @@ https://productoraear.com/checkout?amount=100`;
                   className="space-y-8"
                 >
                   <div className="border-b border-zinc-800/60 pb-6">
-                    <div className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest">
+                    <div className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest">
                       TARIFAS INMUTABLES & ARQUITECTURA DE REPARTO
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -481,9 +481,9 @@ https://productoraear.com/checkout?amount=100`;
 
                   {/* Tarjetas de Desglose del Split */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#ecb613]/30 relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#ecb613]/10 rounded-full blur-2xl pointer-events-none" />
-                      <span className="px-3 py-1 bg-[#ecb613]/20 text-[#ecb613] text-[10px] font-mono font-bold rounded-full uppercase">
+                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#FFEEC8]/30 relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFEEC8]/10 rounded-full blur-2xl pointer-events-none" />
+                      <span className="px-3 py-1 bg-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-mono font-bold rounded-full uppercase">
                         80% Artista Titular
                       </span>
                       <div className="text-3xl font-black font-syne text-white mt-4">280,00 € <span className="text-xs text-zinc-400 font-normal">por bolo de 350€</span></div>
@@ -493,9 +493,9 @@ https://productoraear.com/checkout?amount=100`;
                       </p>
                     </div>
 
-                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#ecb613]/30 relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#ecb613]/10 rounded-full blur-2xl pointer-events-none" />
-                      <span className="px-3 py-1 bg-[#ecb613]/20 text-[#ecb613] text-[10px] font-mono font-bold rounded-full uppercase">
+                    <div className="p-6 rounded-2xl bg-zinc-900/60 border border-[#FFEEC8]/30 relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFEEC8]/10 rounded-full blur-2xl pointer-events-none" />
+                      <span className="px-3 py-1 bg-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-mono font-bold rounded-full uppercase">
                         10% Productora EAR OS
                       </span>
                       <div className="text-3xl font-black font-syne text-white mt-4">35,00 € <span className="text-xs text-zinc-400 font-normal">por bolo de 350€</span></div>
@@ -525,7 +525,7 @@ https://productoraear.com/checkout?amount=100`;
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#ecb613] font-bold block">Edwin Agudelo (Solista)</span>
+                        <span className="text-[#FFEEC8] font-bold block">Edwin Agudelo (Solista)</span>
                         <span className="text-xl font-black text-white font-syne">350,00 €</span>
                         <p className="text-zinc-500 text-[11px]">1h directo (2 pases de 30 min) + Bose F1 + Shure Beta 87A.</p>
                       </div>
@@ -540,7 +540,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">4 músicos (Violín, Trompeta, Guitarrón, Voz). Sonido de gala.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#ecb613] font-bold block">Sonorización 150 pax (sonido profesional calibrado)</span>
+                        <span className="text-[#FFEEC8] font-bold block">Sonorización 150 pax (sonido profesional calibrado)</span>
                         <span className="text-xl font-black text-white font-syne">450,00 €</span>
                         <p className="text-zinc-500 text-[11px]">Bose F1 812 + Subwoofer 1.000W + Iluminación LED ambiental.</p>
                       </div>
@@ -550,7 +550,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">Primeros 100 km sin cargo. +80 € hotel si fin &ge; 1:00 AM o &gt; 200 km.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#D94F4F] font-bold block">Licitación B2G Art. 118 LCSP</span>
+                        <span className="text-[#E5412D] font-bold block">Licitación B2G Art. 118 LCSP</span>
                         <span className="text-xl font-black text-white font-syne">&lt; 14.250 €</span>
                         <p className="text-zinc-500 text-[11px]">Memoria técnica municipal con limitador acústico &lt;75 dB SPL.</p>
                       </div>
@@ -636,8 +636,8 @@ https://productoraear.com/checkout?amount=100`;
                   </div>
 
                   {/* El Script de Presentación a Fincas */}
-                  <div className="p-6 rounded-2xl bg-zinc-900/50 border border-[#ecb613]/20 space-y-3">
-                    <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+                  <div className="p-6 rounded-2xl bg-zinc-900/50 border border-[#FFEEC8]/20 space-y-3">
+                    <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                       EL GUION MAESTRO PARA EL DIRECTOR DE FINCA
                     </span>
                     <p className="text-xs text-zinc-300 italic font-mono leading-relaxed bg-[#050508] p-4 rounded-xl border border-zinc-800">
@@ -662,7 +662,7 @@ https://productoraear.com/checkout?amount=100`;
                   className="space-y-8"
                 >
                   <div className="border-b border-zinc-800/60 pb-6">
-                    <div className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest">
+                    <div className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest">
                       EL PACTO DE LA SOBERANÍA
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -676,7 +676,7 @@ https://productoraear.com/checkout?amount=100`;
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-3">
-                      <div className="text-[#ecb613] font-bold text-sm font-syne flex items-center gap-2">
+                      <div className="text-[#FFEEC8] font-bold text-sm font-syne flex items-center gap-2">
                         <DollarSign size={16} /> 0 € Cuotas Mensuales
                       </div>
                       <p className="text-xs text-zinc-400 leading-relaxed">
@@ -696,7 +696,7 @@ https://productoraear.com/checkout?amount=100`;
                     </div>
 
                     <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-3">
-                      <div className="text-[#ecb613] font-bold text-sm font-syne flex items-center gap-2">
+                      <div className="text-[#FFEEC8] font-bold text-sm font-syne flex items-center gap-2">
                         <Compass size={16} /> Logística Méntrida Transparente
                       </div>
                       <p className="text-xs text-zinc-400 leading-relaxed">
@@ -713,7 +713,7 @@ https://productoraear.com/checkout?amount=100`;
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
                       <div className="p-3.5 bg-black/50 border border-zinc-800/80 rounded-xl space-y-1">
-                        <span className="text-[#ecb613] font-bold">1. Pregunta de Coste Real:</span>
+                        <span className="text-[#FFEEC8] font-bold">1. Pregunta de Coste Real:</span>
                         <p className="text-zinc-400">"¿Cuánto dinero pagaste en cuotas fijas a Bodas.net durante los últimos 12 meses?" (Suelen ser 1.800 € - 3.600 €).</p>
                       </div>
                       <div className="p-3.5 bg-black/50 border border-zinc-800/80 rounded-xl space-y-1">
@@ -760,12 +760,12 @@ https://productoraear.com/checkout?amount=100`;
                           onClick={() => setActiveObjection(idx)}
                           className={`w-full p-4 rounded-xl text-left text-xs transition-all border flex items-center justify-between gap-3 cursor-pointer ${
                             activeObjection === idx
-                              ? 'bg-[#ecb613]/10 border-[#ecb613] text-white shadow-md'
+                              ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white shadow-md'
                               : 'bg-zinc-900/40 border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800/50'
                           }`}
                         >
                           <span className="font-syne font-bold leading-tight">{obj.q}</span>
-                          <ChevronRight size={16} className={`shrink-0 ${activeObjection === idx ? 'text-[#ecb613]' : 'text-zinc-600'}`} />
+                          <ChevronRight size={16} className={`shrink-0 ${activeObjection === idx ? 'text-[#FFEEC8]' : 'text-zinc-600'}`} />
                         </button>
                       ))}
                     </div>
@@ -853,7 +853,7 @@ https://productoraear.com/checkout?amount=100`;
                     ].map((phase, i) => (
                       <div key={i} className="p-5 rounded-2xl bg-[#0a0a0f] border border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="space-y-1">
-                          <span className="text-[10px] font-mono text-[#ecb613] uppercase font-bold tracking-widest">
+                          <span className="text-[10px] font-mono text-[#FFEEC8] uppercase font-bold tracking-widest">
                             {phase.step} // {phase.status}
                           </span>
                           <h4 className="text-base font-bold font-syne text-white">{phase.title}</h4>
@@ -878,7 +878,7 @@ https://productoraear.com/checkout?amount=100`;
                   className="space-y-8"
                 >
                   <div className="border-b border-zinc-800/60 pb-6">
-                    <div className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest">
+                    <div className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest">
                       SIMULADOR TÁCTICO & GENERADOR DE CIERRE
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-black font-syne uppercase mt-1">
@@ -900,7 +900,7 @@ https://productoraear.com/checkout?amount=100`;
                         <select
                           value={simService}
                           onChange={(e) => setSimService(e.target.value as any)}
-                          className="w-full bg-zinc-900 border border-zinc-700 text-white text-xs font-mono rounded-xl p-3.5 focus:border-[#ecb613] outline-none"
+                          className="w-full bg-zinc-900 border border-zinc-700 text-white text-xs font-mono rounded-xl p-3.5 focus:border-[#FFEEC8] outline-none"
                         >
                           <option value="edwin">Edwin Agudelo Solista (350,00 €)</option>
                           <option value="mariachi_trio">Mariachi Trío Acústico (490,00 €)</option>
@@ -913,7 +913,7 @@ https://productoraear.com/checkout?amount=100`;
                       <div>
                         <div className="flex justify-between text-xs font-mono text-zinc-400 mb-1">
                           <span>2. Distancia desde Méntrida</span>
-                          <span className="text-[#ecb613] font-bold">{simKm} km</span>
+                          <span className="text-[#FFEEC8] font-bold">{simKm} km</span>
                         </div>
                         <input
                           type="range"
@@ -921,7 +921,7 @@ https://productoraear.com/checkout?amount=100`;
                           max="350"
                           value={simKm}
                           onChange={(e) => setSimKm(Number(e.target.value))}
-                          className="w-full accent-[#ecb613] cursor-pointer"
+                          className="w-full accent-[#FFEEC8] cursor-pointer"
                         />
                         <div className="flex justify-between text-[10px] font-mono text-zinc-600 mt-1">
                           <span>0 km (Méntrida)</span>
@@ -936,7 +936,7 @@ https://productoraear.com/checkout?amount=100`;
                           id="lateNight"
                           checked={simLateNight}
                           onChange={(e) => setSimLateNight(e.target.checked)}
-                          className="w-4 h-4 rounded bg-zinc-900 border-zinc-700 accent-[#ecb613] cursor-pointer"
+                          className="w-4 h-4 rounded bg-zinc-900 border-zinc-700 accent-[#FFEEC8] cursor-pointer"
                         />
                         <label htmlFor="lateNight" className="text-xs font-mono text-zinc-300 cursor-pointer">
                           Evento finaliza &ge; 1:00 AM (+80 € Hotel)
@@ -963,7 +963,7 @@ https://productoraear.com/checkout?amount=100`;
                           <span>IVA (21%):</span>
                           <span className="text-white">{simCalculations.iva.toFixed(2)} €</span>
                         </div>
-                        <div className="flex justify-between text-base font-bold text-[#ecb613] pt-2 border-t border-zinc-800">
+                        <div className="flex justify-between text-base font-bold text-[#FFEEC8] pt-2 border-t border-zinc-800">
                           <span>TOTAL OFICIAL:</span>
                           <span>{simCalculations.total.toFixed(2)} €</span>
                         </div>
@@ -991,12 +991,12 @@ https://productoraear.com/checkout?amount=100`;
                     <div className="lg:col-span-7 space-y-4 flex flex-col justify-between">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-mono text-[#ecb613] uppercase font-bold tracking-wider">
+                          <span className="text-xs font-mono text-[#FFEEC8] uppercase font-bold tracking-wider">
                             Guion de Cierre Automático para WhatsApp / Email:
                           </span>
                           <button
                             onClick={handleCopyScript}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#ecb613] text-black font-syne text-xs font-bold flex items-center gap-1.5 hover:bg-amber-300 transition-all cursor-pointer shadow-md"
+                            className="px-3.5 py-1.5 rounded-lg bg-[#FFEEC8] text-black font-syne text-xs font-bold flex items-center gap-1.5 hover:bg-amber-300 transition-all cursor-pointer shadow-md"
                           >
                             {copiedScript ? <Check size={14} /> : <Copy size={14} />}
                             <span>{copiedScript ? 'Copiado al Portapapeles!' : 'Copiar Guion'}</span>
@@ -1009,7 +1009,7 @@ https://productoraear.com/checkout?amount=100`;
                       </div>
 
                       <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center gap-3">
-                        <Sparkles size={18} className="shrink-0 text-[#ecb613]" />
+                        <Sparkles size={18} className="shrink-0 text-[#FFEEC8]" />
                         <span>Este guion elimina dudas, fija el estándar de calidad acústica y exige la fianza de 100€ de Stripe para bloquear fecha inmediatamente.</span>
                       </div>
                     </div>

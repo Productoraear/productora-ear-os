@@ -4,14 +4,14 @@ import { Star, ShieldCheck, MapPin, Globe } from 'lucide-react';
 export const ArtistBio: React.FC = () => {
   return (
     <div className="bg-[#0b0b0b] border border-white/5 rounded-[3.5rem] p-8 md:p-12 space-y-8 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/5 blur-[90px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/5 blur-[90px] rounded-full pointer-events-none" />
 
       <div className="flex justify-between items-start">
         <div>
-          <span className="text-[#ecb613] text-xs font-black uppercase tracking-[0.25em] mb-2 block">Referente y Productor Principal</span>
+          <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block">Referente y Productor Principal</span>
           <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">Edwin Agudelo</h2>
         </div>
-        <div className="px-4 py-1.5 rounded-full border border-[#ecb613]/20 bg-[#ecb613]/10 text-[9px] font-black uppercase text-[#ecb613] tracking-widest flex items-center gap-2">
+        <div className="px-4 py-1.5 rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 text-[9px] font-black uppercase text-[#FFEEC8] tracking-widest flex items-center gap-2">
           <ShieldCheck size={12} /> Marca Consolidada
         </div>
       </div>

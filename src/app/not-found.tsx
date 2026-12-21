@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-[#030305] text-[#F4F1EA] flex items-center justify-center px-6 py-20 selection:bg-[#ecb613] selection:text-[#080807]">
+    <main className="min-h-screen bg-[#080807] text-[#F4F1EA] flex items-center justify-center px-6 py-20 selection:bg-[#FFEEC8] selection:text-[#080807]">
       <div className="max-w-xl w-full space-y-8 border border-white/10 bg-[#08080C] p-8 sm:p-10 rounded-[2px]">
         <div className="space-y-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             Productora EAR · Guía de acceso
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl leading-[1.05] text-[#F4F1EA]">
@@ -34,11 +34,11 @@ export default function NotFound() {
             type="text"
             name="q"
             placeholder="Buscar finca, catering, mariachi, sonido..."
-            className="flex-1 rounded-[2px] border border-white/15 bg-[#030305] px-4 py-3 text-xs text-[#F4F1EA] placeholder:text-[#8E8A80] focus:border-[#ecb613] focus:outline-none"
+            className="flex-1 rounded-[2px] border border-white/15 bg-[#080807] px-4 py-3 text-xs text-[#F4F1EA] placeholder:text-[#8E8A80] focus:border-[#FFEEC8] focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613] bg-[#ecb613] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5c83b]"
+            className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#f5c83b]"
           >
             <Search strokeWidth={1.5} className="h-3.5 w-3.5" />
             Buscar
@@ -48,21 +48,21 @@ export default function NotFound() {
         <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-white/10">
           <Link
             href="/"
-            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
           >
             <span>Inicio</span>
             <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
           </Link>
           <Link
             href="/proveedores"
-            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#ecb613] hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
           >
             <span>Proveedores</span>
             <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
           </Link>
           <Link
             href="/presupuesto"
-            className="inline-flex items-center justify-between rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#ecb613] hover:bg-[#ecb613] hover:text-[#080807] transition-colors"
+            className="inline-flex items-center justify-between rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors"
           >
             <span>Presupuesto</span>
             <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />

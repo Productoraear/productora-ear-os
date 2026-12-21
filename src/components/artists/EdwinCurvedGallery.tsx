@@ -142,7 +142,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
       ref={sectionRef}
       aria-label="Galería curva interactiva de Edwin Agudelo"
       onKeyDown={onKeyDown}
-      className="relative overflow-hidden rounded-3xl border border-[#ecb613]/25 bg-[#030305]"
+      className="relative overflow-hidden rounded-3xl border border-[#FFEEC8]/25 bg-[#080807]"
     >
       {/* Galería táctil nativa con scroll-snap en móvil */}
       <div className="md:hidden flex gap-3 overflow-x-auto snap-x snap-mandatory p-4 scroll-smooth">
@@ -178,7 +178,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
         </FocusPullFrame>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#030305]/90 via-[#030305]/45 to-[#030305]/20"
+          className="absolute inset-0 bg-gradient-to-r from-[#080807]/90 via-[#080807]/45 to-[#080807]/20"
         />
 
         {/* Selector curvo izquierdo */}
@@ -214,7 +214,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
                       ? 'none'
                       : 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease',
                   }}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 text-left font-serif text-xl sm:text-2xl tracking-tight text-[#F4F1EA] hover:text-[#ecb613] focus:outline-none focus-visible:text-[#ecb613]"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-left font-serif text-xl sm:text-2xl tracking-tight text-[#F4F1EA] hover:text-[#FFEEC8] focus:outline-none focus-visible:text-[#FFEEC8]"
                 >
                   {item.title}
                 </button>
@@ -233,7 +233,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
               type="button"
               onClick={() => stepBy(-1)}
               aria-label="Foto anterior"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#F4F1EA] hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#F4F1EA] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
             >
               <ChevronUp className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -241,7 +241,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
               type="button"
               onClick={() => stepBy(1)}
               aria-label="Foto siguiente"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#F4F1EA] hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#F4F1EA] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
             >
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -249,7 +249,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label="Abrir fotografía a pantalla completa"
-              className="flex h-9 items-center gap-1.5 rounded-full border border-[#ecb613]/40 bg-black/70 px-3 text-xs text-[#ecb613] hover:bg-[#ecb613] hover:text-[#030305]"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-[#FFEEC8]/40 bg-black/70 px-3 text-xs text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ampliar</span>
@@ -258,7 +258,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
               type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Reanudar galería' : 'Pausar galería'}
-              className="flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-3 text-xs text-[#F4F1EA] hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-3 text-xs text-[#F4F1EA] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
             >
               {isPaused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
               <span>{isPaused ? 'Reanudar' : 'Pausar'}</span>
@@ -278,22 +278,22 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full border border-[#ecb613]/40 bg-[#050507] p-3 sm:p-5 rounded-[2px]"
+            className="relative max-w-5xl w-full border border-[#FFEEC8]/40 bg-[#050507] p-3 sm:p-5 rounded-[2px]"
           >
-            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-4 w-4 border-l border-t border-[#ecb613]" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-4 w-4 border-r border-t border-[#ecb613]" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b border-l border-[#ecb613]" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b border-r border-[#ecb613]" />
+            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-4 w-4 border-l border-t border-[#FFEEC8]" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-4 w-4 border-r border-t border-[#FFEEC8]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b border-l border-[#FFEEC8]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b border-r border-[#FFEEC8]" />
 
             <div className="mb-3 flex items-center justify-between gap-4">
-              <span className="font-mono text-xs text-[#ecb613]">
+              <span className="font-mono text-xs text-[#FFEEC8]">
                 {activeIdx + 1} / {count} · {activeItem.title}
               </span>
               <button
                 type="button"
                 aria-label="Cerrar lightbox"
                 onClick={() => setLightboxOpen(false)}
-                className="rounded-[2px] p-1 text-[#F4F1EA]/80 hover:text-[#ecb613]"
+                className="rounded-[2px] p-1 text-[#F4F1EA]/80 hover:text-[#FFEEC8]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -311,7 +311,7 @@ export function EdwinCurvedGallery({ items }: EdwinCurvedGalleryProps): React.JS
                 href="https://drive.google.com/drive/u/1/folders/1rPxwYyY-evLP-ayAhTBDaZ7Ws03rgFPJ"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[11px] text-[#ecb613] hover:underline"
+                className="font-mono text-[11px] text-[#FFEEC8] hover:underline"
               >
                 Ver las 24 fotos oficiales en EPK →
               </a>

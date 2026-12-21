@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function EspacioPage() {
     return (
-        <main className="min-h-screen bg-[#060507] text-white pt-24 pb-20 px-4 md:px-8 font-sans selection:bg-[#ecb613]/30 overflow-x-hidden">
+        <main className="min-h-screen bg-[#060507] text-white pt-24 pb-20 px-4 md:px-8 font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden">
             {/* Iluminación ambiental dorada */}
             <div className="pointer-events-none fixed inset-0 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-radial from-[#ecb613]/12 via-transparent to-transparent blur-[160px]" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-radial from-[#FFEEC8]/12 via-transparent to-transparent blur-[160px]" />
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto space-y-10">
@@ -22,14 +22,14 @@ export default function EspacioPage() {
                 <header className="space-y-5">
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 text-xs font-mono font-black uppercase tracking-widest text-white/50 hover:text-[#ecb613] transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-mono font-black uppercase tracking-widest text-white/50 hover:text-[#FFEEC8] transition-colors"
                     >
                         <ArrowLeft size={14} /> Inicio
                     </Link>
 
                     <div className="flex items-center gap-4">
-                        <span className="h-px w-12 bg-gradient-to-r from-[#ecb613] to-transparent" />
-                        <span className="text-[11px] font-mono font-black uppercase tracking-[0.35em] text-[#ecb613]">
+                        <span className="h-px w-12 bg-gradient-to-r from-[#FFEEC8] to-transparent" />
+                        <span className="text-[11px] font-mono font-black uppercase tracking-[0.35em] text-[#FFEEC8]">
                             Espacio Individual · Panel de Edición
                         </span>
                     </div>
@@ -38,7 +38,7 @@ export default function EspacioPage() {
                         <div className="space-y-3">
                             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.92]">
                                 Tu{' '}
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#f5d77f] to-[#ecb613]">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#f5d77f] to-[#FFEEC8]">
                                     Espacio
                                 </span>{' '}
                                 Pro
@@ -49,7 +49,7 @@ export default function EspacioPage() {
                             </p>
                         </div>
 
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-black uppercase tracking-widest">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
                             <Sparkles size={13} /> Motor S-Class
                         </div>
                     </div>

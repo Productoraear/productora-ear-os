@@ -111,7 +111,7 @@ export function AdminGlobalRibbon() {
                 href={pillar.mainPath}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-mono text-xs transition-all cursor-pointer whitespace-nowrap ${
                   isPillarActive
-                    ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]'
+                    ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]'
                     : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-white/5'
                 }`}
               >
@@ -139,7 +139,7 @@ export function AdminGlobalRibbon() {
 
       {/* 2. FILA DE SUBPESTAÑAS DEL PILAR ACTIVO */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-white/5">
-        <span className="text-[10px] font-mono text-[#ecb613] uppercase font-bold tracking-wider shrink-0 flex items-center gap-1">
+        <span className="text-[10px] font-mono text-[#FFEEC8] uppercase font-bold tracking-wider shrink-0 flex items-center gap-1">
           <span>{activePillar.name}</span>
           <ChevronRight size={11} className="text-zinc-500" />
         </span>

@@ -57,7 +57,7 @@ export default async function DossierPage({ params, searchParams }: Props) {
         {/* HEADER */}
         <header className="mb-20 border-b border-white/5 pb-20">
           <div className="flex items-center gap-4 mb-8">
-            <span className="px-4 py-1 bg-[#d4a855]/10 text-[#d4a855] text-[10px] font-black uppercase tracking-widest rounded-full border border-[#d4a855]/20">
+            <span className="px-4 py-1 bg-[#BDBAB3]/10 text-[#BDBAB3] text-[10px] font-black uppercase tracking-widest rounded-full border border-[#BDBAB3]/20">
               {dossier.channel} SECTOR
             </span>
             <span className="text-white/20 text-[10px] font-bold uppercase tracking-widest">
@@ -73,7 +73,7 @@ export default async function DossierPage({ params, searchParams }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="flex items-center gap-6">
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center">
-                <Calendar className="text-[#d4a855]" size={20} />
+                <Calendar className="text-[#BDBAB3]" size={20} />
               </div>
               <div>
                 <span className="text-[10px] font-black uppercase text-white/30 block">Ocasión</span>
@@ -82,7 +82,7 @@ export default async function DossierPage({ params, searchParams }: Props) {
             </div>
             <div className="flex items-center gap-6">
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center">
-                <MapPin className="text-[#d4a855]" size={20} />
+                <MapPin className="text-[#BDBAB3]" size={20} />
               </div>
               <div>
                 <span className="text-[10px] font-black uppercase text-white/30 block">Territorio</span>
@@ -95,7 +95,7 @@ export default async function DossierPage({ params, searchParams }: Props) {
         {/* ASSET LIST */}
         <section className="mb-24">
           <h2 className="text-2xl font-black uppercase italic tracking-widest mb-12 flex items-center gap-4">
-            <Zap className="text-[#d4a855]" /> Configuración <span className="text-white/20">Seleccionada</span>
+            <Zap className="text-[#BDBAB3]" /> Configuración <span className="text-white/20">Seleccionada</span>
           </h2>
           <div className="space-y-6">
             {dossier.selected_assets.map((assetId: string, i: number) => (
@@ -104,14 +104,14 @@ export default async function DossierPage({ params, searchParams }: Props) {
                   <span className="text-2xl font-black text-white/10 italic">0{i+1}</span>
                   <span className="text-lg font-bold uppercase tracking-tight">{assetId.replace(/-/g, ' ')}</span>
                 </div>
-                <CheckCircle className="text-[#d4a855]/40 group-hover:text-[#d4a855] transition-colors" />
+                <CheckCircle className="text-[#BDBAB3]/40 group-hover:text-[#BDBAB3] transition-colors" />
               </div>
             ))}
           </div>
         </section>
 
         {/* ACTIONS */}
-        <footer className="p-12 bg-[#d4a855] rounded-[3rem] text-black">
+        <footer className="p-12 bg-[#BDBAB3] rounded-[3rem] text-black">
           <div className="flex flex-col md:flex-row items-center justify-between gap-10">
             <div className="max-w-md">
               <h3 className="text-3xl font-black uppercase italic tracking-tighter mb-4 leading-none">Aprobar Propuesta Preliminar</h3>

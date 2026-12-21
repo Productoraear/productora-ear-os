@@ -68,7 +68,7 @@ export function VimumeBovedaEvidencia() {
             <span>NEUROCIENCIA APLICADA // PROTOCOLO DE INTERVENCIÓN CLÍNICA</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne tracking-tight">
-            Bóveda de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#AAD6CD] to-[#ecb613]">Evidencia Clínica</span>
+            Bóveda de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#FFEEC8] to-[#FFEEC8]">Evidencia Clínica</span>
           </h2>
           <p className="text-sm text-zinc-400 max-w-2xl font-light">
             VIMUME no es animación geriátrica pasiva. Es una intervención acústica de precisión con evidencia cuantitativa (N = 45, <strong className="text-white">p &lt; 0.05</strong>) y control de presión neurosensorial estricto (<strong className="text-white">&lt; 75 dB SPL</strong>).
@@ -112,7 +112,7 @@ export function VimumeBovedaEvidencia() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#AAD6CD] font-bold block">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold block">
               SINCRONIZACIÓN NEURAL COHERENTE
             </span>
             <h3 className="text-2xl font-black text-white font-syne uppercase">
@@ -134,24 +134,24 @@ export function VimumeBovedaEvidencia() {
             </div>
             <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
               <span className="text-zinc-500 block">Tau Hiperfosf.</span>
-              <span className="text-[#AAD6CD] font-bold">-34% Carga</span>
+              <span className="text-[#FFEEC8] font-bold">-34% Carga</span>
             </div>
           </div>
         </div>
 
         {/* PANEL 2: TECHO ACÚSTICO BOSE & ANTI-RECLUTAMIENTO (< 75 DB SPL) (6 COLS) */}
-        <div className="md:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#120f08] via-[#0a0805] to-black border border-[#ecb613]/40 p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-[0_0_50px_rgba(236,182,19,0.08)]">
+        <div className="md:col-span-6 rounded-[2rem] bg-gradient-to-br from-[#120f08] via-[#0a0805] to-black border border-[#FFEEC8]/40 p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-[0_0_50px_rgba(236,182,19,0.08)]">
           <div className="flex justify-between items-start">
-            <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/20 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
               <Ear size={24} />
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[10px] font-mono text-[#D94F4F] uppercase font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#E5412D]/10 border border-[#E5412D]/30 text-[10px] font-mono text-[#E5412D] uppercase font-bold">
               Barrera Anti-Reclutamiento Coclear
             </span>
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold block">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold block">
               SEGURIDAD AUDIOLÓGICA GERIÁTRICA
             </span>
             <h3 className="text-2xl font-black text-white font-syne uppercase">
@@ -163,7 +163,7 @@ export function VimumeBovedaEvidencia() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-3">
-            <ShieldCheck size={20} className="text-[#ecb613] shrink-0" />
+            <ShieldCheck size={20} className="text-[#FFEEC8] shrink-0" />
             <span className="text-[11px] text-zinc-300 leading-snug">
               Despliegue distribuido de fuentes acústicas para evitar &quot;puntos calientes&quot;: presión sonora homogénea de ±1.5 dB en todo el salón residencial.
             </span>
@@ -203,12 +203,12 @@ export function VimumeBovedaEvidencia() {
               <p className="text-[11px] text-zinc-400 leading-tight">Anclaje de raíz cultural, orgullo e historia compartida.</p>
             </div>
             <div className="bg-black/50 border border-white/10 p-4 rounded-2xl space-y-1">
-              <span className="text-[10px] font-mono text-[#ecb613] font-bold block uppercase">Mariachi Terapéutico</span>
+              <span className="text-[10px] font-mono text-[#FFEEC8] font-bold block uppercase">Mariachi Terapéutico</span>
               <h4 className="text-xs font-bold text-white font-syne">Amor Eterno, El Rey</h4>
               <p className="text-[11px] text-zinc-400 leading-tight">Guitarrón marcando la cadencia rítmica subyacente.</p>
             </div>
             <div className="bg-black/50 border border-white/10 p-4 rounded-2xl space-y-1">
-              <span className="text-[10px] font-mono text-[#AAD6CD] font-bold block uppercase">Bolero Íntimo</span>
+              <span className="text-[10px] font-mono text-[#FFEEC8] font-bold block uppercase">Bolero Íntimo</span>
               <h4 className="text-xs font-bold text-white font-syne">Bésame Mucho, Dos Gardenias</h4>
               <p className="text-[11px] text-zinc-400 leading-tight">Reconexión afectiva con cónyuges y familiares.</p>
             </div>

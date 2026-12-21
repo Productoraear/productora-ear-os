@@ -20,7 +20,7 @@ import { INITIAL_ARENA_LEADERBOARD, type ArenaVariant } from '../../../../lib/ar
 import { BANANA_MASTER_GALLERY } from '@/lib/media/banana-prompts-gallery';
 
 /* ============================================================
- * ERROR BOUNDARY — S-Class OLED (#030305)
+ * ERROR BOUNDARY — S-Class OLED (#080807)
  * ============================================================ */
 
 interface ArenaErrorBoundaryProps {
@@ -61,8 +61,8 @@ class ArenaErrorBoundary extends Component<ArenaErrorBoundaryProps, ArenaErrorBo
     if (this.state.hasError) {
       return (
         <div className="p-6 md:p-8 max-w-3xl mx-auto">
-          <div className="rounded-2xl border border-[#D94F4F]/40 bg-[#0a0508] p-6 space-y-4">
-            <div className="flex items-center gap-2 text-[#D94F4F] text-xs font-mono font-bold tracking-widest uppercase">
+          <div className="rounded-2xl border border-[#E5412D]/40 bg-[#0a0508] p-6 space-y-4">
+            <div className="flex items-center gap-2 text-[#E5412D] text-xs font-mono font-bold tracking-widest uppercase">
               <AlertTriangle className="w-4 h-4" /> Arena Runtime Fault
             </div>
             <h2 className="text-xl font-extrabold text-white font-syne">
@@ -73,7 +73,7 @@ class ArenaErrorBoundary extends Component<ArenaErrorBoundaryProps, ArenaErrorBo
             </p>
             <button
               onClick={this.handleReset}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#ecb613] hover:bg-[#d4a311] text-black font-bold font-mono rounded-xl text-xs uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FFEEC8] hover:bg-[#d4a311] text-black font-bold font-mono rounded-xl text-xs uppercase tracking-wider transition-all"
             >
               <RefreshCw className="w-4 h-4" /> Reintentar
             </button>
@@ -188,7 +188,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
       {/* CABECERA */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase mb-1">
+          <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase mb-1">
             <Swords className="w-4 h-4" /> EAR OS ARENA (ARENA.AI PROTOCOL)
           </div>
           <h1 className="text-2xl md:text-4xl font-extrabold text-white tracking-tight font-syne">
@@ -201,7 +201,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
 
         <div className="flex items-center gap-3">
           <div className="px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl text-xs font-mono text-neutral-300">
-            <span className="text-[#ecb613] font-bold">K-Factor: 32</span> · Algoritmo Elo Ciego
+            <span className="text-[#FFEEC8] font-bold">K-Factor: 32</span> · Algoritmo Elo Ciego
           </div>
         </div>
       </div>
@@ -209,8 +209,8 @@ function AdminArenaDashboardContent(): React.ReactElement {
       {/* ⚔️ ARENA BATTLE PLAYGROUND (SIDE-BY-SIDE) */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-mono font-bold text-[#ecb613] flex items-center gap-2 uppercase tracking-wider">
-            <Flame className="w-4 h-4 text-[#D94F4F]" /> Batalla Activa de Conversión (Side-by-Side)
+          <h2 className="text-sm font-mono font-bold text-[#FFEEC8] flex items-center gap-2 uppercase tracking-wider">
+            <Flame className="w-4 h-4 text-[#E5412D]" /> Batalla Activa de Conversión (Side-by-Side)
           </h2>
           <span className="text-xs font-mono text-neutral-500">
             Vota por la variante con mayor poder persuasivo para elevar su ranking Elo
@@ -223,7 +223,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
             className={`p-6 rounded-2xl border-2 transition-all flex flex-col justify-between ${
               lastWinner === battleA.id
                 ? 'border-emerald-500 bg-emerald-950/20 shadow-lg shadow-emerald-500/10'
-                : 'border-neutral-800 bg-[#08080c] hover:border-[#ecb613]/50'
+                : 'border-neutral-800 bg-[#08080c] hover:border-[#FFEEC8]/50'
             }`}
           >
             <div>
@@ -231,7 +231,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
                 <span className="px-2.5 py-1 bg-neutral-800 text-white rounded-lg text-xs font-mono font-bold">
                   VARIANTE A · {battleA.type}
                 </span>
-                <span className="text-xs font-mono text-[#ecb613] font-extrabold">
+                <span className="text-xs font-mono text-[#FFEEC8] font-extrabold">
                   Elo: {battleA.eloRating}
                 </span>
               </div>
@@ -243,7 +243,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
             <button
               onClick={() => void handleVote(battleA.id)}
               disabled={voting}
-              className="w-full py-3 bg-[#ecb613] hover:bg-[#d4a311] text-black font-bold font-mono rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
+              className="w-full py-3 bg-[#FFEEC8] hover:bg-[#d4a311] text-black font-bold font-mono rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-60"
             >
               <ThumbsUp className="w-4 h-4" /> Votar Variante A (Mejor Conversión)
             </button>
@@ -286,7 +286,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
       <div className="p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-4">
         <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
           <h2 className="text-sm font-mono font-bold text-white flex items-center gap-2 uppercase">
-            <Trophy className="w-4 h-4 text-[#ecb613]" /> Leaderboard Elo Oficial de Copys & Bloques
+            <Trophy className="w-4 h-4 text-[#FFEEC8]" /> Leaderboard Elo Oficial de Copys & Bloques
           </h2>
           <span className="text-xs font-mono text-neutral-500">
             Las variantes en Top 1 se inyectan automáticamente en el sitemap
@@ -309,10 +309,10 @@ function AdminArenaDashboardContent(): React.ReactElement {
             <tbody className="divide-y divide-neutral-900">
               {leaderboard.map((v, i) => (
                 <tr key={v.id} className="hover:bg-neutral-900/40 transition-colors">
-                  <td className="py-3 px-3 font-bold text-[#ecb613]">#{i + 1}</td>
+                  <td className="py-3 px-3 font-bold text-[#FFEEC8]">#{i + 1}</td>
                   <td className="py-3 px-3 font-bold text-white max-w-xs truncate">{v.name}</td>
                   <td className="py-3 px-3 text-neutral-400">{v.type}</td>
-                  <td className="py-3 px-3 font-black text-[#ecb613]">{v.eloRating}</td>
+                  <td className="py-3 px-3 font-black text-[#FFEEC8]">{v.eloRating}</td>
                   <td className="py-3 px-3 text-neutral-400">{v.matchesPlayed}</td>
                   <td className="py-3 px-3 text-emerald-400 font-bold">{v.wins}</td>
                   <td className="py-3 px-3 font-bold text-white">
@@ -330,7 +330,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
         <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
           <div>
             <h2 className="text-sm font-mono font-bold text-white flex items-center gap-2 uppercase">
-              <ImageIcon className="w-4 h-4 text-[#ecb613]" /> Galería Banana Prompts XYZ (3 a 5 Activos por URL)
+              <ImageIcon className="w-4 h-4 text-[#FFEEC8]" /> Galería Banana Prompts XYZ (3 a 5 Activos por URL)
             </h2>
             <p className="text-neutral-400 text-xs mt-0.5">
               Fotografía ultra-realista Hasselblad / Leica (35mm f/1.4, golden hour, contraste OLED) para educar y acompañar al cliente.
@@ -351,7 +351,7 @@ function AdminArenaDashboardContent(): React.ReactElement {
                   alt={item.alt}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/80 text-[#ecb613] text-[9px] font-mono font-bold rounded">
+                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/80 text-[#FFEEC8] text-[9px] font-mono font-bold rounded">
                   {item.role.toUpperCase()}
                 </span>
               </div>

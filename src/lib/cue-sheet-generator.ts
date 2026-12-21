@@ -103,7 +103,7 @@ export class CueSheetGenerator {
       <tr style="border-bottom: 1px solid #222; font-family: monospace; font-size: 11px;">
         <td style="padding: 6px 8px; color: #888;">${idx + 1}</td>
         <td style="padding: 6px 8px; font-weight: bold; color: #fff;">${t.title}</td>
-        <td style="padding: 6px 8px; color: #d4a855;">${t.artist}</td>
+        <td style="padding: 6px 8px; color: #BDBAB3;">${t.artist}</td>
         <td style="padding: 6px 8px; color: #aaa;">${t.durationFormatted || '3:00'}</td>
         <td style="padding: 6px 8px; color: #666;">${t.sourceFormat}</td>
       </tr>
@@ -117,14 +117,14 @@ export class CueSheetGenerator {
         <title>${cert.certificateId} · Declaración de Ejecución Pública EAR OS</title>
         <style>
           body { background: #050505; color: #eee; font-family: 'Helvetica Neue', Arial, sans-serif; padding: 40px; margin: 0; }
-          .header { border-bottom: 2px solid #ecb613; padding-bottom: 20px; margin-bottom: 25px; }
-          .gold { color: #ecb613; }
+          .header { border-bottom: 2px solid #FFEEC8; padding-bottom: 20px; margin-bottom: 25px; }
+          .gold { color: #FFEEC8; }
           .badge { display: inline-block; padding: 4px 10px; background: rgba(236,182,19,0.1); border: 1px solid rgba(236,182,19,0.3); border-radius: 6px; font-family: monospace; font-size: 10px; }
           .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; background: #111; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 12px; }
           table { width: 100%; border-collapse: collapse; margin-top: 15px; }
           th { background: #181818; padding: 8px; text-align: left; font-size: 10px; text-transform: uppercase; color: #888; font-family: monospace; }
           .footer { margin-top: 30px; border-top: 1px solid #333; padding-top: 15px; font-size: 10px; color: #777; font-family: monospace; }
-          .hash-box { background: #000; border: 1px solid #333; padding: 8px; font-family: monospace; font-size: 11px; word-break: break-all; color: #ecb613; border-radius: 6px; }
+          .hash-box { background: #000; border: 1px solid #333; padding: 8px; font-family: monospace; font-size: 11px; word-break: break-all; color: #FFEEC8; border-radius: 6px; }
         </style>
       </head>
       <body>
@@ -143,7 +143,7 @@ export class CueSheetGenerator {
           </div>
           <div>
             <strong style="color: #888; display: block; font-size: 10px; text-transform: uppercase;">Sesión Auditada</strong>
-            <span style="font-size: 14px; font-weight: bold; color: #ecb613;">${cert.session.totalTracks} Fonogramas</span>
+            <span style="font-size: 14px; font-weight: bold; color: #FFEEC8;">${cert.session.totalTracks} Fonogramas</span>
             <span style="display: block; color: #aaa;">Duración: ${cert.session.totalDurationFormatted}</span>
             <span style="display: block; color: #777;">Motor: ${cert.session.softwareDetected}</span>
           </div>

@@ -78,7 +78,7 @@ export const CONTRACT_KIND_LABELS: Readonly<Record<CareerContractKind, string>> 
 
 /** Tonos (tailwind) por clase. Cero emojis (INV-21). */
 export const CONTRACT_KIND_TONE: Readonly<Record<CareerContractKind, string>> = {
-  RECORD: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
+  RECORD: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
   PUBLISHING: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
   PERFORMANCE: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
   OTHER: 'border-white/10 bg-white/5 text-white/50',
@@ -125,7 +125,7 @@ export const CONTRACT_STATUS_TONE: Readonly<Record<CareerContractStatus, string>
   DRAFT: 'border-white/10 bg-white/5 text-white/50',
   SENT: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
   SIGNED: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
-  ACTIVE: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
+  ACTIVE: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
   CLOSED: 'border-white/10 bg-white/5 text-white/50',
   CANCELLED: 'border-red-500/30 bg-red-500/10 text-red-400',
 };

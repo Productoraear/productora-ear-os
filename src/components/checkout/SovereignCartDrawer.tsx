@@ -61,12 +61,12 @@ export function SovereignCartDrawer() {
           El ancho se resuelve con `w-full max-w-full` (nunca ancho de viewport
           fijo) para no desbordar 40 px en viewport 390 px. */}
       <div className="fixed inset-y-0 right-0 flex w-full max-w-md pl-10 overflow-x-hidden">
-        <div className="flex w-full max-w-full flex-col justify-between border-l border-white/10 bg-[#030305]/95 backdrop-blur-2xl p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-[0_0_25px_rgba(236,182,19,0.12)] relative lg:pb-6 [contain:layout_paint_style]">
+        <div className="flex w-full max-w-full flex-col justify-between border-l border-white/10 bg-[#080807]/95 backdrop-blur-2xl p-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-[0_0_25px_rgba(236,182,19,0.12)] relative lg:pb-6 [contain:layout_paint_style]">
           {/* Header */}
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#ecb613]" />
+                <Sparkles className="w-4 h-4 text-[#FFEEC8]" />
                 <h2 id="cart-title" className="text-base font-bold font-mono tracking-wider text-white uppercase">
                   Bolsa de Contratación ({items.length})
                 </h2>
@@ -208,7 +208,7 @@ export function SovereignCartDrawer() {
             <Link
               href="/checkout"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-bold text-xs tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] hover:scale-[1.02] active:scale-[0.98]"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>Proceder al Pago ({fianzaStripeEur.toFixed(2)} €)</span>

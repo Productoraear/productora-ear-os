@@ -49,14 +49,14 @@ export function FinancialSimulatorPanel() {
   };
 
   return (
-    <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl text-white font-sans space-y-8">
+    <div className="bg-[#11110F] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl text-white font-sans space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl text-[#ecb613]">
+          <div className="p-3 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl text-[#FFEEC8]">
             <Calculator size={24} />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#ecb613] uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest">
               <Sparkles size={12} /> Motor de Simulación S-Class
             </div>
             <h3 className="text-xl sm:text-2xl font-black uppercase text-white font-syne">
@@ -79,7 +79,7 @@ export function FinancialSimulatorPanel() {
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-mono">
               <span className="text-neutral-400">Presupuesto Global Disponible</span>
-              <span className="font-bold text-[#ecb613] text-sm">{formatCurrency(budget)}</span>
+              <span className="font-bold text-[#FFEEC8] text-sm">{formatCurrency(budget)}</span>
             </div>
             <input 
               type="range"
@@ -88,7 +88,7 @@ export function FinancialSimulatorPanel() {
               step={500}
               value={budget}
               onChange={(e) => setBudget(Number(e.target.value))}
-              className="w-full h-2 bg-neutral-900 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+              className="w-full h-2 bg-neutral-900 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
             />
           </div>
 
@@ -103,7 +103,7 @@ export function FinancialSimulatorPanel() {
               <input 
                 type="range" min={10} max={70} value={productionPct}
                 onChange={(e) => setProductionPct(Number(e.target.value))}
-                className="w-full h-1.5 bg-neutral-900 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                className="w-full h-1.5 bg-neutral-900 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
               />
             </div>
 
@@ -135,8 +135,8 @@ export function FinancialSimulatorPanel() {
 
         {/* Resumen y contratación directa */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-2xl bg-black/80 border border-[#ecb613]/30 space-y-4 shadow-xl">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-2">
+          <div className="p-6 rounded-2xl bg-black/80 border border-[#FFEEC8]/30 space-y-4 shadow-xl">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] flex items-center gap-2">
               <ShieldCheck size={14} /> Contratación directa transparente en Talento
             </h4>
 
@@ -151,7 +151,7 @@ export function FinancialSimulatorPanel() {
               </div>
               <div className="flex justify-between">
                 <span className="text-neutral-400">10% Fondo VIMUME:</span>
-                <span className="text-[#ecb613] font-bold">{formatCurrency(vimume10)}</span>
+                <span className="text-[#FFEEC8] font-bold">{formatCurrency(vimume10)}</span>
               </div>
             </div>
 

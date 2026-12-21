@@ -184,11 +184,11 @@ export default function EventCartConsole() {
       <header className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest border border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]">
               <Sparkles size={12} /> Plano de evento completo · 122 servicios
             </span>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
-              Un evento, <span className="text-[#ecb613]">todos los proveedores</span>
+              Un evento, <span className="text-[#FFEEC8]">todos los proveedores</span>
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
               Barrido completo del catálogo: cada servicio busca proveedor real con afinidad
@@ -259,7 +259,7 @@ export default function EventCartConsole() {
           type="button"
           onClick={() => void generateBlueprint()}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#ecb613] text-black font-bold font-mono text-sm hover:bg-[#f5d273] transition-all disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#FFEEC8] text-black font-bold font-mono text-sm hover:bg-[#f5d273] transition-all disabled:opacity-60"
         >
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
           {loading ? 'Barriendo el ecosistema…' : 'Generar carrito del evento'}
@@ -284,7 +284,7 @@ export default function EventCartConsole() {
               <div key={card.label} className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-4">
                 <div className="text-[9px] font-mono uppercase tracking-widest text-zinc-500">{card.label}</div>
                 <div className="text-2xl font-black text-white mt-1">{card.value}</div>
-                <div className="text-[10px] font-mono text-[#ecb613] mt-0.5">{card.hint}</div>
+                <div className="text-[10px] font-mono text-[#FFEEC8] mt-0.5">{card.hint}</div>
               </div>
             ))}
           </div>
@@ -305,7 +305,7 @@ export default function EventCartConsole() {
               type="button"
               onClick={() => void chargeGuarantees()}
               disabled={charging || providers.length === 0}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#D94F4F] text-white font-bold font-mono text-xs hover:bg-[#ff4560] transition-all disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E5412D] text-white font-bold font-mono text-xs hover:bg-[#ff4560] transition-all disabled:opacity-60"
             >
               {charging ? <Loader2 size={15} className="animate-spin" /> : <Coins size={15} />}
               {charging
@@ -348,7 +348,7 @@ export default function EventCartConsole() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono px-2 py-1 rounded-lg bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">
+                  <span className="text-[10px] font-mono px-2 py-1 rounded-lg bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">
                     {provider.bestScore} % afinidad
                   </span>
                   <Link
@@ -386,7 +386,7 @@ export default function EventCartConsole() {
                 <span className="text-zinc-600">#{receipt.priceLockHash.slice(0, 12)}</span>
                 <Link
                   href={receipt.calendarHref}
-                  className="inline-flex items-center gap-1 text-[#ecb613] hover:text-white"
+                  className="inline-flex items-center gap-1 text-[#FFEEC8] hover:text-white"
                 >
                   ver agenda <ArrowRight size={10} />
                 </Link>

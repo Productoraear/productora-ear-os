@@ -78,7 +78,7 @@ const getGlassClasses = (
       classes += 'bg-white/[0.08] border-white/[0.15] blur-[30px] saturate-[200%] ';
       break;
     case 'gold':
-      classes += 'bg-[#ecb613]/[0.08] border-[#ecb613]/[0.2] hover:bg-[#ecb613]/[0.12] ';
+      classes += 'bg-[#FFEEC8]/[0.08] border-[#FFEEC8]/[0.2] hover:bg-[#FFEEC8]/[0.12] ';
       break;
     case 'neon-blue':
       classes += 'bg-cyan-500/[0.04] border-cyan-500/[0.2] hover:bg-cyan-500/[0.08] ';
@@ -94,7 +94,7 @@ const getGlassClasses = (
 
   // Hover transitions
   classes += 'hover:translate-y-[-4px] hover:shadow-[0_12px_40px_rgba(0,0,0,0.2)] ';
-  if (variant === 'gold') classes += 'hover:border-[#ecb613]/[0.4] ';
+  if (variant === 'gold') classes += 'hover:border-[#FFEEC8]/[0.4] ';
   else if (variant === 'neon-blue') classes += 'hover:border-cyan-400/[0.4] ';
   else if (variant === 'neon-purple') classes += 'hover:border-purple-400/[0.4] ';
   else classes += 'hover:border-white/[0.2] ';

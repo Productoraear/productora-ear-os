@@ -156,16 +156,16 @@ export const EdwinArtistRoyalties: React.FC = () => {
   return (
     <div className="w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8 bg-[#050505] text-zinc-100 font-sans">
       {/* HEADER S-CLASS */}
-      <div className="bg-gradient-to-r from-zinc-900/90 via-black to-zinc-950 p-6 sm:p-8 rounded-3xl border border-[#ecb613]/20 shadow-2xl relative overflow-hidden backdrop-blur-xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-zinc-900/90 via-black to-zinc-950 p-6 sm:p-8 rounded-3xl border border-[#FFEEC8]/20 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase mb-3">
               <ShieldCheckIcon className="w-4 h-4" />
               Contratación directa transparente & Proof of Play SHA-256
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-syne">
-              Portal Financiero & <span className="text-[#ecb613]">Royalties de Autor</span>
+              Portal Financiero & <span className="text-[#FFEEC8]">Royalties de Autor</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl leading-relaxed">
               Liquidación soberana de directos, derechos conexos y streaming para <span className="text-zinc-200 font-semibold">Edwin Agudelo</span>. Facturación blindada con SHA-256 precio garantizado.
@@ -176,7 +176,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
             <button 
               onClick={handlePayoutRequest}
               disabled={isRequestingPayout}
-              className="px-6 py-3.5 bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-bold text-sm rounded-xl shadow-lg shadow-[#ecb613]/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-3.5 bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-bold text-sm rounded-xl shadow-lg shadow-[#FFEEC8]/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <SparklesIcon className="w-4 h-4" />
               {isRequestingPayout ? "Conectando con Stripe Express..." : "Solicitar Transferencia Stripe"}
@@ -208,9 +208,9 @@ export const EdwinArtistRoyalties: React.FC = () => {
         <div className="bg-zinc-900/60 border border-white/5 p-6 rounded-2xl backdrop-blur-md">
           <div className="flex justify-between items-center text-zinc-400 mb-2">
             <span className="text-xs font-mono font-semibold uppercase tracking-wider">Custodia en Depósito</span>
-            <ClockIcon className="w-5 h-5 text-[#ecb613]" />
+            <ClockIcon className="w-5 h-5 text-[#FFEEC8]" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-[#ecb613] font-mono">{totalPending.toFixed(2)} €</div>
+          <div className="text-2xl sm:text-3xl font-black text-[#FFEEC8] font-mono">{totalPending.toFixed(2)} €</div>
           <div className="text-[11px] text-zinc-400 mt-2 font-mono">Liberación 48h pre-evento</div>
         </div>
 
@@ -239,7 +239,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
           onClick={() => setActiveTab('ROYALTIES')}
           className={`px-5 py-2.5 rounded-xl text-xs font-mono uppercase font-bold tracking-wider transition-all cursor-pointer ${
             activeTab === 'ROYALTIES' 
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20' 
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20' 
               : 'text-zinc-400 hover:text-white bg-white/5'
           }`}
         >
@@ -270,19 +270,19 @@ export const EdwinArtistRoyalties: React.FC = () => {
             <div className="flex items-center gap-2 bg-black/60 p-1 rounded-xl border border-white/10 text-xs font-mono">
               <button
                 onClick={() => setFilter('ALL')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'ALL' ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'ALL' ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 Todos ({INITIAL_ROYALTIES.length})
               </button>
               <button
                 onClick={() => setFilter('LIQUIDADO')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'LIQUIDADO' ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'LIQUIDADO' ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 Liquidados
               </button>
               <button
                 onClick={() => setFilter('PENDIENTE_EVENTO')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'PENDIENTE_EVENTO' ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
+                className={`px-3 py-1.5 rounded-lg transition-all ${filter === 'PENDIENTE_EVENTO' ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white'}`}
               >
                 En Custodia
               </button>
@@ -296,7 +296,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
                   <th className="p-4 sm:px-6">Evento / Contrato</th>
                   <th className="p-4">Fecha</th>
                   <th className="p-4">Bruto Facturado</th>
-                  <th className="p-4 text-[#ecb613]">Split Artista (80%)</th>
+                  <th className="p-4 text-[#FFEEC8]">Split Artista (80%)</th>
                   <th className="p-4">Estado</th>
                   <th className="p-4 sm:pr-6 text-right">Firma SHA-256</th>
                 </tr>
@@ -310,7 +310,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
                     </td>
                     <td className="p-4 text-zinc-400">{item.date}</td>
                     <td className="p-4 font-semibold text-zinc-200">{item.totalGross.toFixed(2)} €</td>
-                    <td className="p-4 font-bold text-[#ecb613] text-sm">{item.artistNet.toFixed(2)} €</td>
+                    <td className="p-4 font-bold text-[#FFEEC8] text-sm">{item.artistNet.toFixed(2)} €</td>
                     <td className="p-4">
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase inline-flex items-center gap-1 ${
                         item.status === 'LIQUIDADO' 
@@ -380,7 +380,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-zinc-500 uppercase block text-[10px]">Duración Total</span>
-                  <span className="text-[#ecb613] font-bold text-sm">{cueReport.totalDurationFormatted}</span>
+                  <span className="text-[#FFEEC8] font-bold text-sm">{cueReport.totalDurationFormatted}</span>
                 </div>
               </div>
 
@@ -392,7 +392,7 @@ export const EdwinArtistRoyalties: React.FC = () => {
                       <span>Acta Generada: {certificate.certificateId}</span>
                     </div>
                     <p className="text-xs text-zinc-300 font-mono">
-                      Firma Digital: <code className="text-[#ecb613]">{certificate.sha256Proof.substring(0, 24)}...</code>
+                      Firma Digital: <code className="text-[#FFEEC8]">{certificate.sha256Proof.substring(0, 24)}...</code>
                     </p>
                   </div>
 

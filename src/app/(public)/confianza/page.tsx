@@ -53,26 +53,26 @@ interface StateStyle {
 const STATE_STYLES: Record<EvidenceState, StateStyle> = {
   FACHADA: {
     label: 'Fachada',
-    badge: 'border-[#D94F4F]/50 bg-[#D94F4F]/12 text-[#ff8d99]',
-    dot: 'bg-[#D94F4F]',
+    badge: 'border-[#E5412D]/50 bg-[#E5412D]/12 text-[#ff8d99]',
+    dot: 'bg-[#E5412D]',
     description: 'La interfaz responde, pero el motor o la escritura no existe. Se trata como defecto, no como pendiente.',
   },
   SOSPECHOSO: {
     label: 'Sospechoso',
-    badge: 'border-[#ecb613]/50 bg-[#ecb613]/12 text-[#f5cf5b]',
-    dot: 'bg-[#ecb613]',
+    badge: 'border-[#FFEEC8]/50 bg-[#FFEEC8]/12 text-[#FFEEC8]',
+    dot: 'bg-[#FFEEC8]',
     description: 'Evidencia parcial o contradictoria: existe prueba, pero no cubre toda la promesa.',
   },
   SIN_EVIDENCIA: {
     label: 'Sin evidencia',
-    badge: 'border-white/15 bg-white/5 text-[#a1a1aa]',
-    dot: 'bg-[#71717a]',
+    badge: 'border-[#2B2A26] bg-white/5 text-[#BDBAB3]',
+    dot: 'bg-[#BDBAB3]',
     description: 'Todavía no existe un comando que lo pruebe. Vale cero puntos, no "casi".',
   },
   VERIFICADO: {
     label: 'Verificado',
-    badge: 'border-white/20 bg-white/[0.07] text-[#f5f5f7]',
-    dot: 'bg-[#f5f5f7]',
+    badge: 'border-[#2B2A26] bg-white/[0.07] text-[#FFFBF2]',
+    dot: 'bg-[#FFFBF2]',
     description: 'Medido en producción con su comando, su código de salida y su hash.',
   },
 };
@@ -102,6 +102,9 @@ function sanitizePublicClaimText(value: string): string {
       .replace(/S-?Class/gi, 'estándar profesional')
       .replace(/W\/pax/gi, 'potencia por invitado')
       .replace(/PENDING_ACK/gi, 'pendiente de confirmación')
+      .replace(/Contrataci[oó]n\s+Menor/gi, 'contratación verificada')
+      .replace(/Art\.?\s*118(\s+LCSP)?/gi, 'normativa vigente')
+      .replace(/LCSP/gi, 'normativa vigente')
       .replace(/ssot/gi, 'tarifa oficial'),
   );
 }
@@ -150,7 +153,7 @@ function ClaimRow({ claim }: { claim: EvidenceClaim }) {
             href={toPublicProofUrl(claim.url) ?? '/'}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-[12px] text-[#ecb613] underline decoration-[#ecb613]/30 underline-offset-2 transition-colors duration-300 hover:decoration-[#ecb613]"
+            className="break-all text-[12px] text-[#FFEEC8] underline decoration-[#FFEEC8]/30 underline-offset-2 transition-colors duration-300 hover:decoration-[#FFEEC8]"
           >
             {toPublicProofUrl(claim.url)}
           </a>
@@ -177,7 +180,7 @@ export default function ConfianzaPage() {
   const totalActive = ledger.activeClaims.length;
 
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-[#f5f5f7] px-6 py-12">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-[#FFFBF2] px-6 py-12">
       <section className="mx-auto w-full max-w-6xl">
         <header className="mb-10">
           <p className="text-xs uppercase tracking-[0.3em] text-[#a1a1aa] mb-3">
@@ -212,7 +215,7 @@ export default function ConfianzaPage() {
         </div>
 
         {ledger.deployBlocked && (
-          <div className="mb-6 rounded-3xl border border-[#D94F4F]/40 bg-[#D94F4F]/[0.06] p-6">
+          <div className="mb-6 rounded-3xl border border-[#E5412D]/40 bg-[#E5412D]/[0.06] p-6">
             <h2 className="m-0 text-lg font-semibold tracking-tight text-[#ff8d99]">
               Deploy bloqueado por el ledger
             </h2>
@@ -298,8 +301,8 @@ export default function ConfianzaPage() {
           )}
 
           {ledger.anomalies.length > 0 && (
-            <div className="mt-6 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.05] p-4">
-              <h3 className="m-0 text-[13px] font-semibold tracking-tight text-[#f5cf5b]">
+            <div className="mt-6 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.05] p-4">
+              <h3 className="m-0 text-[13px] font-semibold tracking-tight text-[#FFEEC8]">
                 {ledger.anomalies.length} anomalía(s) de formato (no publicadas)
               </h3>
               <ul className="m-0 mt-2 space-y-1 pl-5 font-mono text-[11px] leading-relaxed text-[#a1a1aa]">
@@ -338,7 +341,7 @@ export default function ConfianzaPage() {
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-2xl bg-white text-[#030305] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-2xl bg-[#FFEEC8] text-[#080807] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#FFFBF2] hover:scale-[1.02]"
             >
               Reservar con depósito deducible
             </Link>

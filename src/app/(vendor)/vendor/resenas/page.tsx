@@ -76,13 +76,13 @@ export default function VendorReviewsPage() {
       </header>
 
       {/* Rating Master Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/30 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center sm:text-left">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">Valoración Media Verificada</div>
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">Valoración Media Verificada</div>
           <div className="flex items-center justify-center sm:justify-start gap-3">
             <span className="text-5xl font-black font-mono text-white tracking-tight">{avgRating.toFixed(1)}</span>
             <div className="flex flex-col items-start">
-              <div className="flex text-[#ecb613]">
+              <div className="flex text-[#FFEEC8]">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} size={18} fill="currentColor" />
                 ))}
@@ -126,7 +126,7 @@ export default function VendorReviewsPage() {
           />
           <button
             type="submit"
-            className="px-6 py-3 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-bold hover:bg-amber-400 transition-colors flex items-center justify-center gap-2"
+            className="px-6 py-3 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold hover:bg-amber-400 transition-colors flex items-center justify-center gap-2"
           >
             <Share2 size={14} />
             <span>Generar Enlace WhatsApp</span>
@@ -171,7 +171,7 @@ export default function VendorReviewsPage() {
                   <div className="text-[11px] text-zinc-500 font-mono mt-0.5">{r.eventType} · {r.eventDate}</div>
                 </div>
 
-                <div className="flex text-[#ecb613]">
+                <div className="flex text-[#FFEEC8]">
                   {Array.from({ length: r.rating }).map((_, i) => (
                     <Star key={i} size={14} fill="currentColor" />
                   ))}

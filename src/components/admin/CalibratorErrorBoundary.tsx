@@ -55,7 +55,7 @@ class CalibratorErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundar
                     <button
                         type="button"
                         onClick={this.handleReset}
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[11px] font-mono text-[#ecb613] font-bold uppercase hover:bg-[#ecb613]/20 transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[11px] font-mono text-[#FFEEC8] font-bold uppercase hover:bg-[#FFEEC8]/20 transition-colors"
                     >
                         Reintentar
                     </button>

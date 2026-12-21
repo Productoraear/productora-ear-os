@@ -42,7 +42,7 @@ export default function EventosMunicipalesPage() {
   const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent('Hola Productora EAR, deseo cotizar producción y festejos municipales (B2G - Art. 118 LCSP).')}`;
 
   return (
-    <main className="bg-[#030305] text-white min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto font-sans selection:bg-[#ecb613] selection:text-black">
+    <main className="bg-[#080807] text-white min-h-screen pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto font-sans selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(B2G_MUNICIPAL_SCHEMA) }}
@@ -50,7 +50,7 @@ export default function EventosMunicipalesPage() {
 
       {/* Header Badge */}
       <div className="mb-6 text-center sm:text-left">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20">
           <Building2 size={13} /> GESTIÓN INSTITUCIONAL &bull; B2G COMPLIANCE
         </span>
         <h1 className="text-3xl sm:text-5xl font-black font-syne uppercase tracking-tight text-white mt-4 leading-tight">
@@ -63,23 +63,23 @@ export default function EventosMunicipalesPage() {
       
       {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/40">
-          <div className="w-10 h-10 rounded-2xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center">
             <Shield size={20} />
           </div>
           <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Pliegos y Normativa B2G (LCSP)</h2>
           <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-            Presupuestos ajustados al marco <span className="text-[#ecb613] font-mono font-bold">Art. 118 LCSP</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#ecb613] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
+            Presupuestos ajustados al marco <span className="text-[#FFEEC8] font-mono font-bold">Art. 118 LCSP</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#FFEEC8] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/40">
-          <div className="w-10 h-10 rounded-2xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center">
             <Volume2 size={20} />
           </div>
           <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Rider Acústico y Confort Ciudadano</h2>
           <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-            Calibración acústica de precisión a <span className="text-[#ecb613] font-mono font-bold">sonido profesional calibrado</span> conforme a la Ley 37/2003 del Ruido. Sistemas Bose F1 Model 812 y S1 Pro con dispersión controlada para recintos feriales y plazas mayores, protegiendo el descanso vecinal.
+            Calibración acústica de precisión a <span className="text-[#FFEEC8] font-mono font-bold">sonido profesional calibrado</span> conforme a la Ley 37/2003 del Ruido. Sistemas Bose F1 Model 812 y S1 Pro con dispersión controlada para recintos feriales y plazas mayores, protegiendo el descanso vecinal.
           </p>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function EventosMunicipalesPage() {
       {/* Conversion Banner */}
       <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
         <div className="space-y-2 text-center lg:text-left">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613]">Contratación Artística Directa</span>
+          <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8]">Contratación Artística Directa</span>
           <h3 className="text-2xl font-black font-syne uppercase text-white">Show Solista Premium &bull; Desde {TARIFA_BASE_SOLISTA_EUR} €</h3>
           <p className="text-xs text-zinc-400 max-w-xl">
             Disponible para semanas culturales, homenajes a mayores y recepciones oficiales con dossier técnico completo.
@@ -97,7 +97,7 @@ export default function EventosMunicipalesPage() {
         <div className="flex flex-wrap gap-3 items-center justify-center shrink-0">
           <Link
             href="/b2g"
-            className="px-5 py-3 rounded-2xl bg-[#ecb613] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#66efff] transition-all duration-300 ease-out flex items-center gap-1.5"
+            className="px-5 py-3 rounded-2xl bg-[#FFEEC8] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#66efff] transition-all duration-300 ease-out flex items-center gap-1.5"
           >
             <FileText size={14} />
             <span>Portal Licitaciones B2G</span>
@@ -105,7 +105,7 @@ export default function EventosMunicipalesPage() {
 
           <Link
             href="/reservar/solista"
-            className="px-5 py-3 rounded-2xl bg-[#ecb613] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#ffe066] transition-all duration-300 ease-out flex items-center gap-1.5"
+            className="px-5 py-3 rounded-2xl bg-[#FFEEC8] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#ffe066] transition-all duration-300 ease-out flex items-center gap-1.5"
           >
             <Sparkles size={14} />
             <span>Reservar Artista ({TARIFA_BASE_SOLISTA_EUR} €)</span>

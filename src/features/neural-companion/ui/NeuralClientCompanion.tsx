@@ -54,7 +54,7 @@ export default function NeuralClientCompanion() {
     WARM: {
       label: 'Templado (Comparación & Transparencia)',
       badge: 'MATRIZ TRANSPARENTE S-CLASS',
-      color: '#ecb613',
+      color: '#FFEEC8',
       icon: <Sun className="w-4 h-4 text-amber-400" />,
       description: 'Compara nuestras tarifas sin comisiones infladas vs portales tradicionales. Sin trampa ni cartón.',
       ctaLabel: 'Abrir Matriz Comparativa',
@@ -72,7 +72,7 @@ export default function NeuralClientCompanion() {
     FIRE: {
       label: 'Fuego (Cierre & Bloqueo Atómico)',
       badge: 'STRIPE 100€ PRICE-LOCK',
-      color: '#D94F4F',
+      color: '#E5412D',
       icon: <Zap className="w-4 h-4 text-rose-500" />,
       description: 'Tu fecha está disponible. Garantiza la exclusividad con un depósito seguro de 100,00 € en Stripe.',
       ctaLabel: 'Bloquear Exclusividad',
@@ -84,7 +84,7 @@ export default function NeuralClientCompanion() {
 
   return (
     <aside className="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100vw-3rem)]">
-      <div className="bg-[#030305]/95 border border-white/10 backdrop-blur-2xl rounded-2xl p-3 shadow-[0_10px_40px_rgba(0,0,0,0.8)] font-sans text-white">
+      <div className="bg-[#080807]/95 border border-white/10 backdrop-blur-2xl rounded-2xl p-3 shadow-[0_10px_40px_rgba(0,0,0,0.8)] font-sans text-white">
         
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/5">
@@ -135,7 +135,7 @@ export default function NeuralClientCompanion() {
 
           <Link
             href={currentConfig.ctaHref}
-            className="px-3 py-1.5 rounded-xl text-[11px] font-bold font-syne uppercase tracking-wider bg-[#ecb613] text-black hover:bg-amber-300 transition-all flex items-center gap-1 shrink-0 shadow-lg shadow-[#ecb613]/20"
+            className="px-3 py-1.5 rounded-xl text-[11px] font-bold font-syne uppercase tracking-wider bg-[#FFEEC8] text-black hover:bg-amber-300 transition-all flex items-center gap-1 shrink-0 shadow-lg shadow-[#FFEEC8]/20"
           >
             <span>{currentConfig.ctaLabel.split(' ')[0]}</span>
             <ArrowRight size={12} />
@@ -179,7 +179,7 @@ export default function NeuralClientCompanion() {
 
               <div className="flex items-center justify-between text-[9px] font-mono text-zinc-400 pt-1">
                 <span>Páginas exploradas: <strong>{visitedPages.length}</strong></span>
-                {hasCompared && <span className="text-[#ecb613]">✓ Matriz Consultada</span>}
+                {hasCompared && <span className="text-[#FFEEC8]">✓ Matriz Consultada</span>}
               </div>
             </motion.div>
           )}

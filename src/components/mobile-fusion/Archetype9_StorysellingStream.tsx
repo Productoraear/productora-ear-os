@@ -46,12 +46,12 @@ export default function Archetype9_StorysellingStream() {
       {/* 🔝 TOP STORY BAR */}
       <div className="relative z-10 p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full border border-[#ecb613] overflow-hidden">
+          <div className="w-8 h-8 rounded-full border border-[#FFEEC8] overflow-hidden">
             <img src={SOVEREIGN_ARTIST.avatar} alt="Avatar" className="w-full h-full object-cover" />
           </div>
           <div>
             <h4 className="text-xs font-black text-white">{SOVEREIGN_ARTIST.name}</h4>
-            <span className="text-[9px] text-[#ecb613] font-mono font-bold">PACIENTE CERO · EN VIVO</span>
+            <span className="text-[9px] text-[#FFEEC8] font-mono font-bold">PACIENTE CERO · EN VIVO</span>
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function Archetype9_StorysellingStream() {
           className="flex flex-col items-center gap-1 text-white"
         >
           <div className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-black/50 border border-white/20 flex items-center justify-center backdrop-blur-md">
-            {isPlaying ? <Volume2 size={20} className="text-[#ecb613]" /> : <Pause size={20} />}
+            {isPlaying ? <Volume2 size={20} className="text-[#FFEEC8]" /> : <Pause size={20} />}
           </div>
         </button>
       </div>
@@ -99,7 +99,7 @@ export default function Archetype9_StorysellingStream() {
       <div className="relative z-10 p-4 mt-auto space-y-3 bg-gradient-to-t from-black via-black/80 to-transparent">
         <div className="space-y-1 pr-12">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono">
+            <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono">
               HISTORIA DE IMPACTO
             </span>
             <span className="text-[10px] font-mono text-white/70">350€ Tarifa Base</span>
@@ -116,7 +116,7 @@ export default function Archetype9_StorysellingStream() {
         {/* Direct CTA */}
         <button
           onClick={handleContact}
-          className="w-full py-3.5 min-h-[48px] touch-manipulation rounded-2xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 active:scale-95 transition-all"
+          className="w-full py-3.5 min-h-[48px] touch-manipulation rounded-2xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 active:scale-95 transition-all"
         >
           <span>Cotizar Directo con Edwin</span>
           <ArrowRight size={16} />

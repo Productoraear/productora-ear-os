@@ -104,7 +104,7 @@ export default async function OccasionHubPage(props: Props) {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/reservar/solista"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#d4a855] text-black font-black text-xs uppercase tracking-wider min-h-[44px] shadow-lg shadow-[#d4a855]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#BDBAB3] text-black font-black text-xs uppercase tracking-wider min-h-[44px] shadow-lg shadow-[#BDBAB3]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
             >
               Reservar Solista · {TARIFA_BASE_SOLISTA_EUR} €
             </a>
@@ -123,16 +123,16 @@ export default async function OccasionHubPage(props: Props) {
         <section className="mb-24 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
             <div>
-              <span className="text-[10px] font-mono text-[#d4a855] uppercase tracking-widest block">
+              <span className="text-[10px] font-mono text-[#BDBAB3] uppercase tracking-widest block">
                 Roster Verificado
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight italic text-white">
-                Artistas e Infraestructura <span className="text-[#d4a855]">S-Class</span>
+                Artistas e Infraestructura <span className="text-[#BDBAB3]">S-Class</span>
               </h2>
             </div>
             <a
               href={`/checkout?occasion=${occasion.slug}`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#d4a855] text-black font-black text-xs uppercase tracking-wider min-h-[44px] shadow-lg shadow-[#d4a855]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#BDBAB3] text-black font-black text-xs uppercase tracking-wider min-h-[44px] shadow-lg shadow-[#BDBAB3]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
             >
               <span>Reservar {occasion.title} en Vivo</span>
             </a>
@@ -140,15 +140,15 @@ export default async function OccasionHubPage(props: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Edwin Agudelo Insignia Card */}
-            <div className="bg-[#09090d]/80 border border-[#d4a855]/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden group hover:border-[#d4a855] hover:-translate-y-1 transition-all duration-300">
-              <div className="absolute top-4 right-4 bg-[#d4a855]/10 border border-[#d4a855]/30 px-3 py-1 rounded-full text-[8px] font-black uppercase text-[#d4a855] tracking-widest">
+            <div className="bg-[#09090d]/80 border border-[#BDBAB3]/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden group hover:border-[#BDBAB3] hover:-translate-y-1 transition-all duration-300">
+              <div className="absolute top-4 right-4 bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 px-3 py-1 rounded-full text-[8px] font-black uppercase text-[#BDBAB3] tracking-widest">
                 Artista Insignia
               </div>
               <div className="space-y-3">
                 <span className="text-[9px] font-mono uppercase tracking-widest text-zinc-400">
                   Tenor Lírico & Mariachi
                 </span>
-                <h3 className="text-2xl font-black uppercase italic tracking-tight text-white group-hover:text-[#d4a855] transition-colors">
+                <h3 className="text-2xl font-black uppercase italic tracking-tight text-white group-hover:text-[#BDBAB3] transition-colors">
                   Edwin Agudelo
                 </h3>
                 <p className="text-zinc-400 text-xs leading-relaxed">
@@ -156,7 +156,7 @@ export default async function OccasionHubPage(props: Props) {
                 </p>
                 <div className="text-sm font-mono text-white pt-2">
                   Tarifa Solista desde{' '}
-                  <strong className="text-2xl font-black text-[#d4a855]">
+                  <strong className="text-2xl font-black text-[#BDBAB3]">
                     {TARIFA_BASE_SOLISTA_EUR} €
                   </strong>
                 </div>
@@ -170,7 +170,7 @@ export default async function OccasionHubPage(props: Props) {
                 </a>
                 <a
                   href="/reservar/solista"
-                  className="w-full py-3 rounded-xl bg-[#d4a855] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 min-h-[44px] shadow-lg shadow-[#d4a855]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
+                  className="w-full py-3 rounded-xl bg-[#BDBAB3] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 min-h-[44px] shadow-lg shadow-[#BDBAB3]/20 hover:bg-[#e6bd6a] active:scale-95 transition-all"
                 >
                   Reservar Solista · {TARIFA_BASE_SOLISTA_EUR} €
                 </a>
@@ -241,7 +241,7 @@ export default async function OccasionHubPage(props: Props) {
               <a
                 key={occ.slug}
                 href={occ.canonicalPath}
-                className="text-xs font-bold uppercase tracking-wider hover:text-[#d4a855] transition-colors py-2 min-h-[44px] flex items-center"
+                className="text-xs font-bold uppercase tracking-wider hover:text-[#BDBAB3] transition-colors py-2 min-h-[44px] flex items-center"
               >
                 {occ.title}
               </a>

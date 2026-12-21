@@ -55,7 +55,7 @@ export default function SplitJustificationModal({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono font-bold text-xs uppercase tracking-wider transition-colors ${className}`}
+        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono font-bold text-xs uppercase tracking-wider transition-colors ${className}`}
       >
         <Scale className="w-4 h-4" aria-hidden="true" />
         {triggerLabel}
@@ -71,16 +71,16 @@ export default function SplitJustificationModal({
               role="dialog"
               aria-modal="true"
               aria-labelledby="split-justification-title"
-              className="relative w-full max-w-3xl bg-[#030305] border border-[#ecb613]/30 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto text-white shadow-[0_0_80px_rgba(236,182,19,0.18)]"
+              className="relative w-full max-w-3xl bg-[#080807] border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto text-white shadow-[0_0_80px_rgba(236,182,19,0.18)]"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30">
-                    <ShieldCheck className="w-6 h-6 text-[#ecb613]" aria-hidden="true" />
+                  <div className="p-3 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
+                    <ShieldCheck className="w-6 h-6 text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
                       Gobernanza · Ley 49/2002 · Modelo 182 AEAT
                     </p>
                     <h3 id="split-justification-title" className="text-xl font-black font-syne tracking-tight">
@@ -116,7 +116,7 @@ export default function SplitJustificationModal({
                     onChange={(e) =>
                       setBudget(Math.max(0, Number(e.target.value) || 0))
                     }
-                    className="w-full bg-black/60 border border-[#ecb613]/30 rounded-xl px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-[#FFEEC8]/30 rounded-xl px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
                 <div>
@@ -136,7 +136,7 @@ export default function SplitJustificationModal({
                     onChange={(e) => setManagerPct(Number(e.target.value))}
                     aria-label="Comisión de mánager tradicional"
                     aria-valuetext={`${managerPct}%`}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -155,23 +155,23 @@ export default function SplitJustificationModal({
                   <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">
                     EAR OS · 10%
                   </span>
-                  <div className="mt-2 text-2xl font-black font-mono text-[#ecb613]">
+                  <div className="mt-2 text-2xl font-black font-mono text-[#FFEEC8]">
                     {eur(report.split.earOs)}
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/30 p-4">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+                <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/30 p-4">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                     VIMUME · 10%
                   </span>
-                  <div className="mt-2 text-2xl font-black font-mono text-[#ecb613]">
+                  <div className="mt-2 text-2xl font-black font-mono text-[#FFEEC8]">
                     {eur(report.split.vimume)}
                   </div>
                 </div>
               </div>
 
               {/* Comparativa parasitaria */}
-              <div className="rounded-2xl bg-black/50 border border-[#ecb613]/20 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613]">
+              <div className="rounded-2xl bg-black/50 border border-[#FFEEC8]/20 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8]">
                   <TrendingUp className="w-4 h-4" aria-hidden="true" />
                   Ventaja soberana frente al mánager tradicional
                 </div>
@@ -182,39 +182,39 @@ export default function SplitJustificationModal({
                   </div>
                   <div className="text-xs font-mono">
                     <span className="block text-zinc-500">Artista (pago directo transparente)</span>
-                    <strong className="text-[#ecb613]">{eur(report.comparativa.artistaNetSovereign)}</strong>
+                    <strong className="text-[#FFEEC8]">{eur(report.comparativa.artistaNetSovereign)}</strong>
                   </div>
                 </div>
                 <p className="text-[11px] text-zinc-300">{report.comparativa.veredicto}</p>
               </div>
 
               {/* Retorno fiscal */}
-              <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/25 p-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613]">
+              <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/25 p-4 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8]">
                   <Calculator className="w-4 h-4" aria-hidden="true" />
                   Deducción fiscal del 10% VIMUME
                 </div>
                 <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                   <div>
                     <span className="block text-zinc-500">IRPF (80% · tope 250 €)</span>
-                    <strong className="text-[#ecb613]">{eur(report.fiscal.deduccionIrpf)}</strong>
+                    <strong className="text-[#FFEEC8]">{eur(report.fiscal.deduccionIrpf)}</strong>
                   </div>
                   <div>
                     <span className="block text-zinc-500">Sociedades (45%)</span>
-                    <strong className="text-[#ecb613]">{eur(report.fiscal.deduccionSociedades)}</strong>
+                    <strong className="text-[#FFEEC8]">{eur(report.fiscal.deduccionSociedades)}</strong>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-mono">
-                  <Sparkles className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+                  <Sparkles className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
                   <span className="text-zinc-300">SROI generado:</span>
-                  <strong className="text-[#ecb613]">{eur(report.fiscal.sroiGenerado)}</strong>
+                  <strong className="text-[#FFEEC8]">{eur(report.fiscal.sroiGenerado)}</strong>
                 </div>
               </div>
 
               {/* Impacto clínico */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-white">
-                  <HeartPulse className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+                  <HeartPulse className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
                   Impacto social contrastado
                 </div>
                 {report.impactoSocial.map((metric) => (
@@ -226,7 +226,7 @@ export default function SplitJustificationModal({
                       <span className="block text-xs text-white">{metric.label}</span>
                       <span className="block text-[10px] text-zinc-500">{metric.source}</span>
                     </div>
-                    <strong className="font-mono text-[#ecb613]">{metric.value}</strong>
+                    <strong className="font-mono text-[#FFEEC8]">{metric.value}</strong>
                   </div>
                 ))}
               </div>
@@ -234,7 +234,7 @@ export default function SplitJustificationModal({
               {/* Argumentos jurídicos */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-white">
-                  <FileBadge className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+                  <FileBadge className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
                   Blindaje jurídico europeo
                 </div>
                 <ul className="space-y-1.5">
@@ -243,7 +243,7 @@ export default function SplitJustificationModal({
                       key={arg}
                       className="flex gap-2 text-[11px] text-zinc-400 leading-relaxed"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ecb613]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFEEC8]" />
                       {arg}
                     </li>
                   ))}
@@ -259,7 +259,7 @@ export default function SplitJustificationModal({
                 >
                   Cerrar
                 </button>
-                <div className="px-4 py-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono text-center">
+                <div className="px-4 py-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono text-center">
                   {report.sello}
                 </div>
               </div>

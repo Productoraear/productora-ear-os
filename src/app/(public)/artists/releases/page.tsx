@@ -29,7 +29,7 @@ interface StatCardProps {
 
 function StatCard({ label, value, hint }: StatCardProps): React.JSX.Element {
   return (
-    <div className="group border border-white/5 rounded-2xl p-4 bg-[#0b0b0b] transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#0d0d0d] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.15)]">
+    <div className="group border border-white/5 rounded-2xl p-4 bg-[#0b0b0b] transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#0d0d0d] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.15)]">
       <dt className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono transition-colors duration-300 group-hover:text-white/50">
         {label}
       </dt>
@@ -37,7 +37,7 @@ function StatCard({ label, value, hint }: StatCardProps): React.JSX.Element {
         {value}
       </dd>
       {hint ? (
-        <dd className="text-[10px] text-[#ecb613] font-mono mt-0.5 truncate transition-opacity duration-300 group-hover:opacity-100 opacity-80">
+        <dd className="text-[10px] text-[#FFEEC8] font-mono mt-0.5 truncate transition-opacity duration-300 group-hover:opacity-100 opacity-80">
           {hint}
         </dd>
       ) : null}
@@ -150,12 +150,12 @@ export default function PublicReleasesListPage(): React.JSX.Element {
   const hasRange: boolean = Boolean(latestRelease && earliestRelease);
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans">
       <div className="max-w-7xl mx-auto px-6 space-y-16">
         {/* Header */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 transition-all duration-300 hover:bg-[#ecb613]/20 hover:border-[#ecb613]/40 hover:shadow-[0_0_20px_-4px_rgba(236,182,19,0.4)]">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 transition-all duration-300 hover:bg-[#FFEEC8]/20 hover:border-[#FFEEC8]/40 hover:shadow-[0_0_20px_-4px_rgba(236,182,19,0.4)]">
               Releases
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -220,9 +220,9 @@ export default function PublicReleasesListPage(): React.JSX.Element {
                   {yearCountList.map((yc: YearCount) => (
                     <li
                       key={yc.year}
-                      className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest font-mono border border-white/5 bg-black/40 text-white/60 transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#ecb613]/5 hover:text-white hover:-translate-y-0.5 cursor-default"
+                      className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest font-mono border border-white/5 bg-black/40 text-white/60 transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#FFEEC8]/5 hover:text-white hover:-translate-y-0.5 cursor-default"
                     >
-                      <span className="text-[#ecb613]">{yc.year}</span>
+                      <span className="text-[#FFEEC8]">{yc.year}</span>
                       <span className="text-white/30 mx-1.5">·</span>
                       <span>{yc.count}</span>
                     </li>
@@ -237,26 +237,26 @@ export default function PublicReleasesListPage(): React.JSX.Element {
                 {sortedReleases.map((release: ReleaseWithArtist) => (
                   <article
                     key={release.id}
-                    className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 flex flex-col justify-between transition-all duration-500 group hover:border-[#ecb613]/20 hover:bg-[#0d0d0d] hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.15)]"
+                    className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 flex flex-col justify-between transition-all duration-500 group hover:border-[#FFEEC8]/20 hover:bg-[#0d0d0d] hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.15)]"
                   >
                     <div className="space-y-6">
-                      <div className="aspect-square bg-gradient-to-br from-[#121212] to-[#222222] border border-white/5 rounded-2xl flex items-center justify-center text-white/5 group-hover:text-[#ecb613] transition-colors duration-500 relative overflow-hidden">
+                      <div className="aspect-square bg-gradient-to-br from-[#121212] to-[#222222] border border-white/5 rounded-2xl flex items-center justify-center text-white/5 group-hover:text-[#FFEEC8] transition-colors duration-500 relative overflow-hidden">
                         <Disc
                           size={120}
                           className="transition-transform duration-700 group-hover:animate-spin"
                         />
                         <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-black/60 text-white border border-white/10 transition-all duration-300 group-hover:border-[#ecb613]/40 group-hover:text-[#ecb613]">
+                          <span className="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-black/60 text-white border border-white/10 transition-all duration-300 group-hover:border-[#FFEEC8]/40 group-hover:text-[#FFEEC8]">
                             {release.format}
                           </span>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <h3 className="text-xl font-black uppercase tracking-tight text-white font-syne transition-colors duration-300 group-hover:text-[#ecb613]">
+                        <h3 className="text-xl font-black uppercase tracking-tight text-white font-syne transition-colors duration-300 group-hover:text-[#FFEEC8]">
                           {release.title}
                         </h3>
-                        <span className="text-[10px] font-bold text-[#ecb613] uppercase tracking-widest block transition-opacity duration-300 group-hover:opacity-100 opacity-80">
+                        <span className="text-[10px] font-bold text-[#FFEEC8] uppercase tracking-widest block transition-opacity duration-300 group-hover:opacity-100 opacity-80">
                           {release.artistName}
                         </span>
                       </div>
@@ -269,7 +269,7 @@ export default function PublicReleasesListPage(): React.JSX.Element {
                       <button
                         type="button"
                         aria-label={`Reproducir ${release.title} de ${release.artistName}`}
-                        className="p-3 bg-white/5 hover:bg-[#ecb613] text-white hover:text-black rounded-xl transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b] hover:shadow-[0_0_24px_-4px_rgba(236,182,19,0.6)]"
+                        className="p-3 bg-white/5 hover:bg-[#FFEEC8] text-white hover:text-black rounded-xl transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0b] hover:shadow-[0_0_24px_-4px_rgba(236,182,19,0.6)]"
                       >
                         <Play size={12} fill="currentColor" />
                       </button>

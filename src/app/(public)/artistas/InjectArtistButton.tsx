@@ -104,7 +104,7 @@ export function InjectHeroButton({
       aria-label={`Agregar ${artistName} al cotizador por $${priceLabel} MXN`}
       aria-busy={status === 'loading'}
       aria-live="polite"
-      className="group relative w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-white/10 hover:bg-white/15 disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 ease-out min-h-[48px] overflow-hidden ring-1 ring-white/10 hover:ring-[#ecb613]/40 hover:shadow-[0_0_24px_-4px_rgba(236,182,19,0.35)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:active:scale-100"
+      className="group relative w-full sm:w-auto py-3.5 px-7 rounded-2xl bg-white/10 hover:bg-white/15 disabled:opacity-70 disabled:cursor-not-allowed text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 ease-out min-h-[48px] overflow-hidden ring-1 ring-white/10 hover:ring-[#FFEEC8]/40 hover:shadow-[0_0_24px_-4px_rgba(236,182,19,0.35)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:active:scale-100"
     >
       <span
         aria-hidden="true"
@@ -112,12 +112,12 @@ export function InjectHeroButton({
       />
       {status === 'loading' ? (
         <>
-          <Loader2 size={16} className="animate-spin text-[#ecb613]" aria-hidden="true" />
+          <Loader2 size={16} className="animate-spin text-[#FFEEC8]" aria-hidden="true" />
           <span>Agregando…</span>
         </>
       ) : status === 'success' ? (
         <>
-          <Check size={16} className="text-[#ecb613]" aria-hidden="true" />
+          <Check size={16} className="text-[#FFEEC8]" aria-hidden="true" />
           <span>Agregado</span>
         </>
       ) : status === 'error' ? (
@@ -135,7 +135,7 @@ export function InjectHeroButton({
           </span>
           <ArrowRight
             size={16}
-            className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
             aria-hidden="true"
           />
         </>
@@ -194,7 +194,7 @@ export function InjectCatalogButton({
       aria-label={`Agregar ${artistName} (${category}) al cotizador por $${priceLabel} MXN`}
       aria-busy={status === 'loading'}
       aria-live="polite"
-      className="group relative flex-1 py-3 rounded-xl bg-[#ecb613] hover:bg-[#f5c62b] disabled:opacity-70 disabled:cursor-not-allowed text-black font-black text-xs uppercase tracking-wider text-center shadow-lg shadow-[#ecb613]/10 hover:shadow-[0_0_28px_-4px_rgba(236,182,19,0.55)] active:scale-95 transition-all duration-300 ease-out flex items-center justify-center gap-1.5 min-h-[44px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:active:scale-100"
+      className="group relative flex-1 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#f5c62b] disabled:opacity-70 disabled:cursor-not-allowed text-black font-black text-xs uppercase tracking-wider text-center shadow-lg shadow-[#FFEEC8]/10 hover:shadow-[0_0_28px_-4px_rgba(236,182,19,0.55)] active:scale-95 transition-all duration-300 ease-out flex items-center justify-center gap-1.5 min-h-[44px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:active:scale-100"
     >
       <span
         aria-hidden="true"

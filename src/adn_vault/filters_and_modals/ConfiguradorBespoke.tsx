@@ -68,10 +68,10 @@ export function ConfiguradorBespoke() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-700 bg-black/40 p-8 rounded-3xl border border-white/5 font-inter">
-      <div className="flex justify-between items-center border-b border-[#d4a855]/20 pb-6">
+      <div className="flex justify-between items-center border-b border-[#BDBAB3]/20 pb-6">
         <div>
           <h2 className="text-2xl font-black uppercase text-white tracking-tighter flex items-center gap-3">
-            <Settings className="text-[#d4a855]" size={28} /> INGENIERÍA <span className="text-[#d4a855]">BESPOKE</span>
+            <Settings className="text-[#BDBAB3]" size={28} /> INGENIERÍA <span className="text-[#BDBAB3]">BESPOKE</span>
           </h2>
           <p className="text-[10px] text-white/40 uppercase tracking-[0.4em] font-bold">Configurador de Experiencias de Alto Ticket</p>
         </div>
@@ -85,7 +85,7 @@ export function ConfiguradorBespoke() {
             placeholder="NOMBRE DEL SOBERANO / CLIENTE"
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
-            className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-4 text-xs font-bold text-white focus:border-[#d4a855]/50 focus:outline-none placeholder:text-white/20"
+            className="w-full bg-black/60 border border-white/10 rounded-xl px-4 py-4 text-xs font-bold text-white focus:border-[#BDBAB3]/50 focus:outline-none placeholder:text-white/20"
           />
           
           <div className="space-y-2">
@@ -95,21 +95,21 @@ export function ConfiguradorBespoke() {
                 onClick={() => toggleItem(item)}
                 className={`p-5 rounded-xl border transition-all cursor-pointer flex justify-between items-center ${
                   selectedItems.find(i => i.id === item.id) 
-                  ? 'border-[#d4a855] bg-[#d4a855]/10 shadow-[0_0_20px_rgba(212,168,85,0.1)]' 
+                  ? 'border-[#BDBAB3] bg-[#BDBAB3]/10 shadow-[0_0_20px_rgba(212,168,85,0.1)]' 
                   : 'border-white/5 bg-white/5 hover:border-white/20'
                 }`}
               >
                 <span className="text-xs font-bold text-white/80">{item.name}</span>
-                <span className="text-xs font-black text-[#d4a855]">€{item.price.toLocaleString()}</span>
+                <span className="text-xs font-black text-[#BDBAB3]">€{item.price.toLocaleString()}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* PANEL DE CIERRE */}
-        <div className="glass-pane p-10 border-[#d4a855]/20 bg-black flex flex-col justify-between rounded-[2.5rem] relative overflow-hidden group">
+        <div className="glass-pane p-10 border-[#BDBAB3]/20 bg-black flex flex-col justify-between rounded-[2.5rem] relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform duration-1000">
-            <Euro size={150} className="text-[#d4a855]" />
+            <Euro size={150} className="text-[#BDBAB3]" />
           </div>
           
           <div>
@@ -126,7 +126,7 @@ export function ConfiguradorBespoke() {
             <button 
               onClick={handleCerrarAcuerdo}
               disabled={!clientName || total === 0}
-              className="w-full py-5 rounded-2xl bg-[#d4a855] text-black font-black text-xs uppercase tracking-[0.3em] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_10px_40px_rgba(212,168,85,0.3)] disabled:opacity-20 disabled:grayscale flex items-center justify-center gap-3"
+              className="w-full py-5 rounded-2xl bg-[#BDBAB3] text-black font-black text-xs uppercase tracking-[0.3em] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_10px_40px_rgba(212,168,85,0.3)] disabled:opacity-20 disabled:grayscale flex items-center justify-center gap-3"
             >
               <CreditCard size={16} /> CERRAR ACUERDO TÁCTICO
             </button>

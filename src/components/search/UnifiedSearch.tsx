@@ -150,7 +150,7 @@ function renderCategoryIcon(category: string): React.ReactNode {
     case 'servicios':
       return <Briefcase className="h-4 w-4 text-emerald-400" aria-hidden="true" />;
     case 'flota':
-      return <Car className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />;
+      return <Car className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />;
     case 'arsenal':
       return <Zap className="h-4 w-4 text-amber-400" aria-hidden="true" />;
     case 'artistas':
@@ -160,7 +160,7 @@ function renderCategoryIcon(category: string): React.ReactNode {
     case 'vimume':
       return <Activity className="h-4 w-4 text-rose-400" aria-hidden="true" />;
     default:
-      return <Sparkles className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />;
+      return <Sparkles className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />;
   }
 }
 
@@ -481,7 +481,7 @@ export const UnifiedSearch: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -15 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#ecb613]/40 bg-[#09090d]/95 shadow-[0_0_60px_rgba(236,182,19,0.15)] backdrop-blur-md"
+            className="relative z-10 flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#FFEEC8]/40 bg-[#09090d]/95 shadow-[0_0_60px_rgba(236,182,19,0.15)] backdrop-blur-md"
           >
             <h2 id={dialogTitleId} className="sr-only">
               Buscador global EAR OS: catálogo, intención comercial, comandos de
@@ -490,7 +490,7 @@ export const UnifiedSearch: React.FC = () => {
 
             {/* 1. BARRA DE ENTRADA */}
             <div className="flex items-center gap-3 border-b border-white/10 bg-black/50 px-5 py-4">
-              <Search className="h-5 w-5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+              <Search className="h-5 w-5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
               <label htmlFor={`${baseId}-input`} className="sr-only">
                 Buscar en EAR OS
               </label>
@@ -545,7 +545,7 @@ export const UnifiedSearch: React.FC = () => {
                     aria-pressed={isSelected}
                     className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-300 ease-out ${
                       isSelected
-                        ? 'bg-[#ecb613] font-bold text-black shadow-md shadow-[#ecb613]/20'
+                        ? 'bg-[#FFEEC8] font-bold text-black shadow-md shadow-[#FFEEC8]/20'
                         : 'border border-white/5 bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-white'
                     }`}
                   >
@@ -559,8 +559,8 @@ export const UnifiedSearch: React.FC = () => {
             {/* 3. RESULTADOS */}
             <div className="flex-1 space-y-3 overflow-y-auto p-4">
               {oracle.showAnswer && oracle.answer && (
-                <div className="rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 p-4">
-                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">
+                <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 p-4">
+                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
                     <Bot className="h-4 w-4" aria-hidden="true" />
                     Oráculo EAR RAG · respuesta trazada
                   </div>
@@ -577,7 +577,7 @@ export const UnifiedSearch: React.FC = () => {
                       <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                       Evidencia neuronal ({oracle.hits.length})
                     </span>
-                    {oracle.degraded && <span className="text-[#D94F4F]">degradado</span>}
+                    {oracle.degraded && <span className="text-[#E5412D]">degradado</span>}
                   </div>
                   <ul className="space-y-1.5">
                     {oracle.hits.map((hit) => (
@@ -601,7 +601,7 @@ export const UnifiedSearch: React.FC = () => {
               )}
 
               {oracle.loading && (
-                <div className="flex items-center justify-center gap-2 p-3 font-mono text-xs text-[#ecb613]">
+                <div className="flex items-center justify-center gap-2 p-3 font-mono text-xs text-[#FFEEC8]">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   Consultando el índice neuronal…
                 </div>
@@ -627,30 +627,30 @@ export const UnifiedSearch: React.FC = () => {
                         onClick={() => navigate(intentRow.row.href)}
                         className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 ease-out ${
                           selectedIndex === intentRow.index
-                            ? 'border-[#ecb613] bg-gradient-to-r from-[#ecb613]/20 via-[#ecb613]/10 to-transparent shadow-[0_0_30px_rgba(236,182,19,0.2)]'
-                            : 'border-[#ecb613]/30 bg-[#ecb613]/5 hover:border-[#ecb613]/60'
+                            ? 'border-[#FFEEC8] bg-gradient-to-r from-[#FFEEC8]/20 via-[#FFEEC8]/10 to-transparent shadow-[0_0_30px_rgba(236,182,19,0.2)]'
+                            : 'border-[#FFEEC8]/30 bg-[#FFEEC8]/5 hover:border-[#FFEEC8]/60'
                         }`}
                       >
                         <div className="mb-2 flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ecb613] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-black">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEEC8] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-black">
                               <Sparkles className="h-3 w-3" aria-hidden="true" />
                               Intención directa
                             </span>
-                            <span className="font-mono text-xs text-[#ecb613]/80">
+                            <span className="font-mono text-xs text-[#FFEEC8]/80">
                               {intentMatch.category}
                             </span>
                           </div>
-                          <span className="shrink-0 rounded-xl border border-[#ecb613]/40 bg-black px-3 py-1 font-mono text-xs font-black text-[#ecb613]">
+                          <span className="shrink-0 rounded-xl border border-[#FFEEC8]/40 bg-black px-3 py-1 font-mono text-xs font-black text-[#FFEEC8]">
                             {intentMatch.priceFormatted}
                           </span>
                         </div>
-                        <h3 className="flex items-center justify-between font-syne text-base font-black text-white transition-colors group-hover:text-[#ecb613]">
+                        <h3 className="flex items-center justify-between font-syne text-base font-black text-white transition-colors group-hover:text-[#FFEEC8]">
                           <span>
                             {intentMatch.recommendedProvider} — {intentMatch.recommendedService}
                           </span>
                           <ArrowRight
-                            className="h-4 w-4 shrink-0 text-[#ecb613] transition-transform group-hover:translate-x-1"
+                            className="h-4 w-4 shrink-0 text-[#FFEEC8] transition-transform group-hover:translate-x-1"
                             aria-hidden="true"
                           />
                         </h3>
@@ -660,7 +660,7 @@ export const UnifiedSearch: React.FC = () => {
                         <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-white/10 pt-2 font-mono text-[11px] text-zinc-400">
                           <span>📞 {intentMatch.canonicalPhone}</span>
                           <span>🔒 Depósito Stripe 100 €</span>
-                          <span className="text-[#ecb613]">Recomendación canónica</span>
+                          <span className="text-[#FFEEC8]">Recomendación canónica</span>
                         </div>
                       </button>
                     </div>
@@ -677,16 +677,16 @@ export const UnifiedSearch: React.FC = () => {
                         onClick={() => navigate(taxonomyRow.row.href)}
                         className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all duration-300 ease-out ${
                           selectedIndex === taxonomyRow.index
-                            ? 'border-[#ecb613]/70 bg-[#ecb613]/10'
-                            : 'border-[#ecb613]/25 bg-[#ecb613]/[0.03] hover:border-[#ecb613]/50'
+                            ? 'border-[#FFEEC8]/70 bg-[#FFEEC8]/10'
+                            : 'border-[#FFEEC8]/25 bg-[#FFEEC8]/[0.03] hover:border-[#FFEEC8]/50'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ecb613]/30 bg-black/60">
-                            <Music className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FFEEC8]/30 bg-black/60">
+                            <Music className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                           </span>
                           <span className="min-w-0">
-                            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                               {taxonomyMatch.family?.label ?? 'Género'} · formato resuelto
                             </span>
                             <span className="block truncate text-sm font-bold text-white">
@@ -697,7 +697,7 @@ export const UnifiedSearch: React.FC = () => {
                             </span>
                           </span>
                         </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                       </button>
                     </div>
                   )}
@@ -710,9 +710,9 @@ export const UnifiedSearch: React.FC = () => {
                         className="flex items-center justify-between px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/40"
                       >
                         <span>Proveedores en base de datos ({providerRows.length})</span>
-                        {liveProviders.loading && <span className="text-[#ecb613]">consultando…</span>}
+                        {liveProviders.loading && <span className="text-[#FFEEC8]">consultando…</span>}
                         {liveProviders.degraded && !liveProviders.loading && (
-                          <span className="text-[#D94F4F]">BD no alcanzable</span>
+                          <span className="text-[#E5412D]">BD no alcanzable</span>
                         )}
                       </div>
                       {providerRows.map(({ row, index }) =>
@@ -772,7 +772,7 @@ export const UnifiedSearch: React.FC = () => {
                             onClick={() => navigate(row.href)}
                             className={`mb-1.5 flex w-full items-center justify-between gap-4 rounded-2xl border p-3.5 text-left transition-all duration-300 ease-out ${
                               selectedIndex === index
-                                ? 'border-[#ecb613]/60 bg-gradient-to-r from-white/[0.08] to-white/[0.03] shadow-lg'
+                                ? 'border-[#FFEEC8]/60 bg-gradient-to-r from-white/[0.08] to-white/[0.03] shadow-lg'
                                 : 'border-white/5 bg-white/[0.02] hover:border-white/20'
                             }`}
                           >
@@ -792,7 +792,7 @@ export const UnifiedSearch: React.FC = () => {
                               </div>
                               <div className="min-w-0">
                                 <div className="mb-0.5 flex items-center gap-2">
-                                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                                     {row.hit.item.categoryLabel}
                                   </span>
                                   {row.hit.item.badge && (
@@ -811,14 +811,14 @@ export const UnifiedSearch: React.FC = () => {
                             </div>
                             <div className="flex shrink-0 items-center gap-3">
                               {row.hit.item.price && (
-                                <span className="rounded-lg border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-xs font-bold text-[#ecb613]">
+                                <span className="rounded-lg border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-xs font-bold text-[#FFEEC8]">
                                   {row.hit.item.price}
                                 </span>
                               )}
                               <div
                                 className={`rounded-lg p-1.5 transition-colors ${
                                   selectedIndex === index
-                                    ? 'bg-[#ecb613] text-black'
+                                    ? 'bg-[#FFEEC8] text-black'
                                     : 'text-neutral-500'
                                 }`}
                               >
@@ -838,15 +838,15 @@ export const UnifiedSearch: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate(`/proveedores?q=${encodeURIComponent(query.trim())}`)}
-                      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#258DCD]/30 bg-[#258DCD]/5 p-3 text-left transition-all duration-300 ease-out hover:border-[#258DCD]/70 hover:bg-[#258DCD]/10"
+                      className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 p-3 text-left transition-all duration-300 ease-out hover:border-[#BDBAB3]/70 hover:bg-[#BDBAB3]/10"
                     >
                       <span className="flex min-w-0 items-center gap-2 text-xs font-semibold text-white">
-                        <Building2 className="h-4 w-4 shrink-0 text-[#258DCD]" aria-hidden="true" />
+                        <Building2 className="h-4 w-4 shrink-0 text-[#BDBAB3]" aria-hidden="true" />
                         <span className="truncate">
                           Ver «{query.trim()}» en el directorio de proveedores
                         </span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#258DCD]" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#BDBAB3]" aria-hidden="true" />
                     </button>
                   )}
 
@@ -872,14 +872,14 @@ export const UnifiedSearch: React.FC = () => {
                             onClick={() => navigate(row.href)}
                             className={`mb-1.5 flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ease-out ${
                               selectedIndex === index
-                                ? 'border-[#ecb613]/40 bg-[#ecb613]/10'
-                                : 'border-white/5 bg-white/5 hover:border-[#ecb613]/40'
+                                ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10'
+                                : 'border-white/5 bg-white/5 hover:border-[#FFEEC8]/40'
                             }`}
                           >
                             <div className="flex min-w-0 items-center gap-3">
                               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/60">
                                 <ArrowRight
-                                  className="h-3.5 w-3.5 text-[#ecb613]"
+                                  className="h-3.5 w-3.5 text-[#FFEEC8]"
                                   aria-hidden="true"
                                 />
                               </div>
@@ -893,7 +893,7 @@ export const UnifiedSearch: React.FC = () => {
                               </div>
                             </div>
                             {row.command.badge && (
-                              <span className="shrink-0 rounded-full border border-[#ecb613]/20 bg-[#ecb613]/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#ecb613]">
+                              <span className="shrink-0 rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]">
                                 {row.command.badge}
                               </span>
                             )}
@@ -915,7 +915,7 @@ export const UnifiedSearch: React.FC = () => {
                       <button
                         type="button"
                         onClick={revealOracleAnswer}
-                        className="flex items-center gap-2 rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-bold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:brightness-110"
+                        className="flex items-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-bold text-black shadow-lg shadow-[#FFEEC8]/20 transition-all hover:brightness-110"
                       >
                         <Bot className="h-4 w-4" aria-hidden="true" />
                         Ver respuesta del Oráculo
@@ -929,7 +929,7 @@ export const UnifiedSearch: React.FC = () => {
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-white/15"
                     >
-                      <PhoneCall className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+                      <PhoneCall className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
                       Concierge {CENTRALITA.display}
                     </a>
                   </div>
@@ -965,7 +965,7 @@ export const UnifiedSearch: React.FC = () => {
                   type="button"
                   onClick={revealOracleAnswer}
                   disabled={oracle.loading || !oracle.answer}
-                  className="flex items-center gap-1 font-semibold text-[#ecb613] transition-colors hover:underline disabled:opacity-40"
+                  className="flex items-center gap-1 font-semibold text-[#FFEEC8] transition-colors hover:underline disabled:opacity-40"
                 >
                   {oracle.loading ? (
                     <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />

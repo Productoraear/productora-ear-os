@@ -8,12 +8,12 @@ export function TrustStats() {
     <section className="bg-zinc-950 border-y border-white/10 py-16 px-6 text-white font-sans">
       <div className="max-w-7xl mx-auto text-center space-y-4">
         
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold tracking-widest uppercase">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold tracking-widest uppercase">
           <ShieldCheck size={12} /> TRANSPARENCIA & RIGOR OPERATIVO S-CLASS
         </div>
 
         <h3 className="text-2xl sm:text-4xl font-black uppercase italic tracking-tight font-syne text-white">
-          Sin Cifras de Vanidad. <span className="text-[#ecb613]">Solo Ingeniería y Solvencia Real.</span>
+          Sin Cifras de Vanidad. <span className="text-[#FFEEC8]">Solo Ingeniería y Solvencia Real.</span>
         </h3>
 
         <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed">
@@ -24,8 +24,8 @@ export function TrustStats() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-8">
           
-          <div className="p-6 bg-zinc-900/50 hover:bg-zinc-900/80 rounded-3xl border border-white/5 hover:border-[#ecb613]/30 transition-all space-y-2 text-left">
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block font-bold">Catálogo Soberano</span>
+          <div className="p-6 bg-zinc-900/50 hover:bg-zinc-900/80 rounded-3xl border border-white/5 hover:border-[#FFEEC8]/30 transition-all space-y-2 text-left">
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block font-bold">Catálogo Soberano</span>
             <p className="text-3xl sm:text-4xl font-mono font-black text-white">24.869</p>
             <p className="text-xs text-zinc-400 font-light">Proveedores B2B Indexados</p>
           </div>

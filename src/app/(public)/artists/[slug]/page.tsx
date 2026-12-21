@@ -24,7 +24,7 @@ import ArtistProfilePage, {
  *
  * PUBLIC-POLISH (W18-048): CTA buttons, hover states y micro-animations
  * se aplican en el componente canónico. Esta ruta alias mantiene el
- * contrato de tokens OLED (#030305) y expone constantes de polish para
+ * contrato de tokens OLED (#080807) y expone constantes de polish para
  * que el perfil canónico consuma los mismos valores sin duplicar lógica.
  *
  * TESTING: smoke tests mínimos (curl + status 200/201/400) cubren esta ruta
@@ -96,7 +96,7 @@ const ARTIST_ROUTE_SMOKE_EXPECTATIONS: ArtistRouteSmokeExpectations = {
 } as const;
 
 const ARTIST_ROUTE_POLISH_TOKENS: ArtistRoutePolishTokens = {
-  background: '#030305',
+  background: '#080807',
   foreground: '#F5F5F7',
   accent: '#7C5CFF',
   ctaTransitionMs: 220,

@@ -105,7 +105,7 @@ const FICHA_TECNICA: readonly FichaTecnicaItem[] = [
 
 export default function RepresentacionPage(): React.JSX.Element {
   return (
-    <main className="bg-[#030305] text-white min-h-screen w-full overflow-x-hidden p-8 max-w-5xl mx-auto">
+    <main className="bg-[#080807] text-white min-h-screen w-full overflow-x-hidden p-8 max-w-5xl mx-auto">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -158,7 +158,7 @@ export default function RepresentacionPage(): React.JSX.Element {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Contactar por WhatsApp al ${CENTRALITA_EAR_OS}`}
-            className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-3xl overflow-hidden transition-all duration-300 ease-out hover:bg-cyan-300 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.6)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transform-none motion-reduce:transition-none"
+            className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-3xl overflow-hidden transition-all duration-300 ease-out hover:bg-cyan-300 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.6)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
@@ -171,7 +171,7 @@ export default function RepresentacionPage(): React.JSX.Element {
           <a
             href="/reservar/solista"
             aria-label={`Reservar Solista por ${TARIFA_FORMATEADA} euros`}
-            className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/10 text-white font-semibold rounded-3xl overflow-hidden transition-all duration-300 ease-out hover:bg-[#09090d]/80 hover:border-cyan-400/40 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transform-none motion-reduce:transition-none"
+            className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 border border-white/10 text-white font-semibold rounded-3xl overflow-hidden transition-all duration-300 ease-out hover:bg-[#09090d]/80 hover:border-cyan-400/40 hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.4)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"

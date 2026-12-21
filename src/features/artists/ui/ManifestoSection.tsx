@@ -9,7 +9,7 @@ export const ManifestoSection: React.FC = () => {
     <section className="py-48 px-8 bg-[#050505] relative overflow-hidden">
       {/* Background Artifacts */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ecb613]/10 blur-[150px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#FFEEC8]/10 blur-[150px] rounded-full" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -21,8 +21,8 @@ export const ManifestoSection: React.FC = () => {
             className="flex flex-col gap-8"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-[1px] bg-[#ecb613]" />
-              <span className="text-[10px] font-black tracking-[0.5em] uppercase text-[#ecb613]">El Propósito S-Class</span>
+              <div className="w-12 h-[1px] bg-[#FFEEC8]" />
+              <span className="text-[10px] font-black tracking-[0.5em] uppercase text-[#FFEEC8]">El Propósito S-Class</span>
             </div>
             
             <h2 className="text-5xl md:text-[6rem] font-black uppercase leading-[0.85] tracking-tighter italic font-syne">
@@ -53,11 +53,11 @@ export const ManifestoSection: React.FC = () => {
               <div className="flex gap-8 pt-8">
                 <div className="flex flex-col gap-2">
                   <span className="text-5xl font-black text-white italic font-syne">350€</span>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-[#ecb613]">Tarifa Base Inmutable</span>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]">Tarifa Base Inmutable</span>
                 </div>
                 <div className="flex flex-col gap-2">
                   <span className="text-5xl font-black text-white italic font-syne">10%</span>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-[#ecb613]">Destinado a VIMUME</span>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]">Destinado a VIMUME</span>
                 </div>
               </div>
             </motion.div>
@@ -90,8 +90,8 @@ export const ManifestoSection: React.FC = () => {
                   icon: <Anchor size={20} />
                 }
               ].map((item, i) => (
-                <div key={i} className="bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-[#ecb613]/40 transition-all group">
-                  <div className="p-3 bg-[#ecb613]/10 rounded-xl text-[#ecb613] w-fit mb-6 group-hover:scale-110 transition-transform">
+                <div key={i} className="bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-[#FFEEC8]/40 transition-all group">
+                  <div className="p-3 bg-[#FFEEC8]/10 rounded-xl text-[#FFEEC8] w-fit mb-6 group-hover:scale-110 transition-transform">
                     {item.icon}
                   </div>
                   <h4 className="text-sm font-black uppercase tracking-widest mb-3 text-white">{item.title}</h4>

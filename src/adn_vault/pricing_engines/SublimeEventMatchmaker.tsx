@@ -193,16 +193,16 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
   };
 
   return (
-    <div className="w-full bg-[#070709] border border-[#ecb613]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_60px_rgba(236,182,19,0.12)] space-y-10 text-white font-sans">
+    <div className="w-full bg-[#070709] border border-[#FFEEC8]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_60px_rgba(236,182,19,0.12)] space-y-10 text-white font-sans">
       
       {/* HEADER DEL TÚNEL NEURAL */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-8">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase">
             <Sparkles className="w-3.5 h-3.5" /> TÚNEL NEURAL DE 10 PANTALLAS • WEDDING PLANNERS & B2B
           </div>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight uppercase">
-            Matchmaking <span className="text-[#ecb613] italic">Sublime & Presupuesto</span>
+            Matchmaking <span className="text-[#FFEEC8] italic">Sublime & Presupuesto</span>
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-2xl">
             Acompañamiento guiado paso a paso. Configura tu evento, bloquea partidas con el cotizador y obtén en segundos los proveedores exactos con stock garantizado.
@@ -211,13 +211,13 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
 
         {/* PROGRESS STEPPER */}
         <div className="flex items-center gap-2 bg-black/60 border border-white/10 px-5 py-3 rounded-2xl">
-          <span className="text-xs font-mono text-[#ecb613] font-bold">Pantalla {currentStep} / 10</span>
+          <span className="text-xs font-mono text-[#FFEEC8] font-bold">Pantalla {currentStep} / 10</span>
           <div className="flex gap-1">
             {Array.from({ length: 10 }).map((_, i) => (
               <div 
                 key={i} 
                 className={`w-2 h-2 rounded-full transition-all ${
-                  i + 1 === currentStep ? 'bg-[#ecb613] w-5' : (i + 1 < currentStep ? 'bg-emerald-400' : 'bg-white/10')
+                  i + 1 === currentStep ? 'bg-[#FFEEC8] w-5' : (i + 1 < currentStep ? 'bg-emerald-400' : 'bg-white/10')
                 }`} 
               />
             ))}
@@ -232,7 +232,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 1 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 1</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 1</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">¿Cuál es tu rol en la organización?</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -247,11 +247,11 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setOrganizerType(p.id)}
                   className={`p-6 rounded-3xl border text-left space-y-3 transition-all cursor-pointer ${
                     organizerType === p.id 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
-                  <p.icon className={`w-8 h-8 ${organizerType === p.id ? 'text-[#ecb613]' : 'text-slate-400'}`} />
+                  <p.icon className={`w-8 h-8 ${organizerType === p.id ? 'text-[#FFEEC8]' : 'text-slate-400'}`} />
                   <h4 className="font-bold text-base text-white">{p.label}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed font-light">{p.desc}</p>
                 </button>
@@ -264,7 +264,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 2 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 2</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 2</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">¿Qué formato de evento vas a desplegar?</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -278,11 +278,11 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setEventType(item.id)}
                   className={`p-8 rounded-3xl border text-left space-y-4 transition-all cursor-pointer ${
                     eventType === item.id 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
-                  <Sparkles className={`w-6 h-6 ${eventType === item.id ? 'text-[#ecb613]' : 'text-slate-400'}`} />
+                  <Sparkles className={`w-6 h-6 ${eventType === item.id ? 'text-[#FFEEC8]' : 'text-slate-400'}`} />
                   <h4 className="font-bold text-lg text-white">{item.label}</h4>
                   <p className="text-xs text-slate-400 leading-relaxed font-light">{item.desc}</p>
                 </button>
@@ -295,7 +295,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 3 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 3</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 3</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Selecciona la provincia del evento</h3>
               <p className="text-xs text-slate-400">El sistema carga automáticamente las fincas asociadas y la normativa de ruido aplicable.</p>
             </div>
@@ -306,7 +306,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setLocation(p)}
                   className={`py-3 px-4 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
                     location === p 
-                      ? 'bg-[#ecb613] text-black shadow-lg font-black' 
+                      ? 'bg-[#FFEEC8] text-black shadow-lg font-black' 
                       : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
                   }`}
                 >
@@ -315,7 +315,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
               ))}
             </div>
             <div className="p-4 rounded-2xl bg-black/40 border border-white/5 text-xs text-slate-400 flex items-center gap-3">
-              <MapPin className="w-5 h-5 text-[#ecb613] shrink-0" />
+              <MapPin className="w-5 h-5 text-[#FFEEC8] shrink-0" />
               <span>Fincas registradas en {location.toUpperCase()}: <strong>{geo.venues.join(' • ')}</strong></span>
             </div>
           </motion.div>
@@ -325,16 +325,16 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 4 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 max-w-lg mx-auto text-center">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 4</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 4</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Fecha Prevista del Evento</h3>
             </div>
             <div className="bg-black/60 border border-white/10 p-8 rounded-3xl space-y-4">
-              <Calendar className="w-12 h-12 text-[#ecb613] mx-auto" />
+              <Calendar className="w-12 h-12 text-[#FFEEC8] mx-auto" />
               <input 
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 text-white font-mono text-lg text-center py-4 rounded-2xl focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-white/5 border border-white/10 text-white font-mono text-lg text-center py-4 rounded-2xl focus:outline-none focus:border-[#FFEEC8]"
               />
               <p className="text-xs text-emerald-400 font-mono">
                 ✓ Inventario con 10 unidades base disponible para {eventDate}
@@ -347,28 +347,28 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 5 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 5</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 5</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Dimensiones y Aforo</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-black/40 border border-white/5 p-8 rounded-3xl">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-mono uppercase text-slate-300 flex items-center gap-2">
-                    <Maximize2 className="w-4 h-4 text-[#ecb613]" /> Superficie del Espacio
+                    <Maximize2 className="w-4 h-4 text-[#FFEEC8]" /> Superficie del Espacio
                   </label>
-                  <span className="text-2xl font-black text-[#ecb613] font-mono">{m2} m²</span>
+                  <span className="text-2xl font-black text-[#FFEEC8] font-mono">{m2} m²</span>
                 </div>
                 <input 
                   type="range" min="20" max="800" step="10" value={m2}
                   onChange={(e) => setM2(parseInt(e.target.value, 10))}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                 />
               </div>
 
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <label className="text-xs font-mono uppercase text-slate-300 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-[#ecb613]" /> Aforo Estimado (PAX)
+                    <Users className="w-4 h-4 text-[#FFEEC8]" /> Aforo Estimado (PAX)
                   </label>
                   <span className="text-2xl font-black text-white font-mono">{pax} PAX</span>
                 </div>
@@ -389,7 +389,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 6 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 6</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 6</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Configuración de Audio Recomendada</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -402,13 +402,13 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setSoundTier(s.id)}
                   className={`p-8 rounded-3xl border text-left space-y-3 transition-all cursor-pointer ${
                     soundTier === s.id 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
-                  <Speaker className="w-8 h-8 text-[#ecb613]" />
+                  <Speaker className="w-8 h-8 text-[#FFEEC8]" />
                   <h4 className="font-bold text-lg text-white">{s.name}</h4>
-                  <span className="text-xs font-mono text-[#ecb613] block font-bold">{s.watts}</span>
+                  <span className="text-xs font-mono text-[#FFEEC8] block font-bold">{s.watts}</span>
                   <p className="text-xs text-slate-400 font-light">{s.desc}</p>
                 </button>
               ))}
@@ -420,7 +420,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 7 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 7</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 7</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Diseño Lumínico</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -433,11 +433,11 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setLightingTier(l.id)}
                   className={`p-8 rounded-3xl border text-left space-y-3 transition-all cursor-pointer ${
                     lightingTier === l.id 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
-                  <Flame className="w-8 h-8 text-[#ecb613]" />
+                  <Flame className="w-8 h-8 text-[#FFEEC8]" />
                   <h4 className="font-bold text-lg text-white">{l.name}</h4>
                   <p className="text-xs text-slate-400 font-light">{l.desc}</p>
                 </button>
@@ -450,7 +450,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 8 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 8</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 8</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Formato Artístico Principal</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -463,11 +463,11 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                   onClick={() => setMusicTier(m.id)}
                   className={`p-8 rounded-3xl border text-left space-y-3 transition-all cursor-pointer ${
                     musicTier === m.id 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
-                  <Mic2 className="w-8 h-8 text-[#ecb613]" />
+                  <Mic2 className="w-8 h-8 text-[#FFEEC8]" />
                   <h4 className="font-bold text-lg text-white">{m.name}</h4>
                   <p className="text-xs text-slate-400 font-light">{m.desc}</p>
                 </button>
@@ -480,7 +480,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep === 9 && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="space-y-1">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Paso 9</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Paso 9</span>
               <h3 className="text-2xl md:text-3xl font-black uppercase">Servicios Técnicos Añadidos</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -500,13 +500,13 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     }}
                     className={`p-6 rounded-2xl border text-left space-y-2 transition-all cursor-pointer ${
                       isSelected 
-                        ? 'bg-[#ecb613]/15 border-[#ecb613] text-white' 
+                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white' 
                         : 'bg-white/5 border-white/5 text-slate-400'
                     }`}
                   >
                     <div className="flex justify-between items-center">
                       <h4 className="font-bold text-sm text-white">{extra.label}</h4>
-                      {isSelected && <CheckCircle2 className="w-4 h-4 text-[#ecb613]" />}
+                      {isSelected && <CheckCircle2 className="w-4 h-4 text-[#FFEEC8]" />}
                     </div>
                     <p className="text-xs font-light">{extra.desc}</p>
                   </button>
@@ -521,14 +521,14 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
               <div>
-                <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest font-bold">Pantalla 10 • Resultado Definitivo</span>
+                <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">Pantalla 10 • Resultado Definitivo</span>
                 <h3 className="text-3xl font-black uppercase text-white">Roster de Proveedores & Cotizador S-Class</h3>
                 <p className="text-xs text-slate-400">Bloquea las partidas que deseas congelar y ajusta el resto con los deslizadores.</p>
               </div>
 
               <div className="bg-black/60 border border-white/10 p-4 rounded-2xl text-right">
                 <span className="text-[10px] uppercase font-mono text-slate-400 block">Presupuesto Total Pack</span>
-                <span className="text-3xl font-black text-[#ecb613] font-display">
+                <span className="text-3xl font-black text-[#FFEEC8] font-display">
                   {soundBudget + lightingBudget + musicBudget + avBudget} €
                 </span>
                 <span className="text-[9px] text-slate-500 block font-mono">IVA no incl. • Depósito: 0.50 €</span>
@@ -560,9 +560,9 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     disabled={lockedSliders.sound}
                     value={soundBudget}
                     onChange={(e) => setSoundBudget(parseInt(e.target.value, 10))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                   />
-                  <span className="text-sm font-mono font-bold text-[#ecb613] w-20 text-right">{soundBudget} €</span>
+                  <span className="text-sm font-mono font-bold text-[#FFEEC8] w-20 text-right">{soundBudget} €</span>
                 </div>
               </div>
 
@@ -588,9 +588,9 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     disabled={lockedSliders.lighting}
                     value={lightingBudget}
                     onChange={(e) => setLightingBudget(parseInt(e.target.value, 10))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                   />
-                  <span className="text-sm font-mono font-bold text-[#ecb613] w-20 text-right">{lightingBudget} €</span>
+                  <span className="text-sm font-mono font-bold text-[#FFEEC8] w-20 text-right">{lightingBudget} €</span>
                 </div>
               </div>
 
@@ -616,9 +616,9 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     disabled={lockedSliders.music}
                     value={musicBudget}
                     onChange={(e) => setMusicBudget(parseInt(e.target.value, 10))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                   />
-                  <span className="text-sm font-mono font-bold text-[#ecb613] w-20 text-right">{musicBudget} €</span>
+                  <span className="text-sm font-mono font-bold text-[#FFEEC8] w-20 text-right">{musicBudget} €</span>
                 </div>
               </div>
 
@@ -644,9 +644,9 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     disabled={lockedSliders.audiovisual}
                     value={avBudget}
                     onChange={(e) => setAvBudget(parseInt(e.target.value, 10))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                   />
-                  <span className="text-sm font-mono font-bold text-[#ecb613] w-20 text-right">{avBudget} €</span>
+                  <span className="text-sm font-mono font-bold text-[#FFEEC8] w-20 text-right">{avBudget} €</span>
                 </div>
               </div>
 
@@ -657,11 +657,11 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
               {matchedProviders.map((provider) => (
                 <div 
                   key={provider.id}
-                  className="bg-black/60 border border-white/10 hover:border-[#ecb613]/50 p-6 rounded-3xl space-y-4 flex flex-col justify-between"
+                  className="bg-black/60 border border-white/10 hover:border-[#FFEEC8]/50 p-6 rounded-3xl space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="text-[10px] font-mono font-bold uppercase text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded">
                         {provider.category}
                       </span>
                       <span className="text-xs font-mono text-emerald-400 font-bold">
@@ -673,7 +673,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
                     <ul className="text-[11px] text-slate-400 font-mono space-y-1 pt-2">
                       {provider.specs.map((sp, idx) => (
                         <li key={idx} className="flex items-center gap-2">
-                          <Check className="w-3 h-3 text-[#ecb613]" /> {sp}
+                          <Check className="w-3 h-3 text-[#FFEEC8]" /> {sp}
                         </li>
                       ))}
                     </ul>
@@ -688,7 +688,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
             </div>
 
             {/* CTA CONGELACIÓN DE TARIFA */}
-            <div className="bg-gradient-to-r from-zinc-950 via-[#0f0f13] to-black border border-[#ecb613]/30 p-8 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="bg-gradient-to-r from-zinc-950 via-[#0f0f13] to-black border border-[#FFEEC8]/30 p-8 rounded-3xl flex flex-col md:flex-row justify-between items-center gap-6">
               <div>
                 <h4 className="text-xl font-black text-white uppercase">Bloqueo de Roster & Tarifa 72h</h4>
                 <p className="text-xs text-slate-400 max-w-xl mt-1">
@@ -699,7 +699,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
               <button
                 onClick={handleCheckout}
                 disabled={isReserving}
-                className="px-10 py-5 bg-[#ecb613] hover:bg-[#d4a210] text-black font-black uppercase text-xs tracking-[0.3em] rounded-2xl transition-all shadow-2xl shadow-[#ecb613]/20 flex items-center gap-3 cursor-pointer shrink-0"
+                className="px-10 py-5 bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-black uppercase text-xs tracking-[0.3em] rounded-2xl transition-all shadow-2xl shadow-[#FFEEC8]/20 flex items-center gap-3 cursor-pointer shrink-0"
               >
                 <Lock size={16} /> 
                 {isReserving ? 'Conectando Stripe...' : 'Bloquear Roster (0.50 €)'}
@@ -729,7 +729,7 @@ export const SublimeEventMatchmaker: React.FC<{ initialLocation?: string }> = ({
         {currentStep < 10 ? (
           <button
             onClick={() => setCurrentStep(prev => Math.min(10, prev + 1))}
-            className="flex items-center gap-2 px-8 py-3.5 bg-[#ecb613] hover:bg-[#d4a210] text-black rounded-xl font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-[#ecb613]/10"
+            className="flex items-center gap-2 px-8 py-3.5 bg-[#FFEEC8] hover:bg-[#d4a210] text-black rounded-xl font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-[#FFEEC8]/10"
           >
             Siguiente Pantalla <ArrowRight className="w-4 h-4" />
           </button>

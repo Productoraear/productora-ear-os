@@ -19,10 +19,10 @@ import {
 import { ShaderGradient, ShaderGradientCanvas } from "shadergradient";
 import type { DemoSlug } from "./demo-registry";
 
-const ACCENT_GOLD = "#ecb613";
-const ACCENT_RUBY = "#D94F4F";
-const ACCENT_CYAN = "#ecb613";
-const DEEP_BG = "#030305";
+const ACCENT_GOLD = "#FFEEC8";
+const ACCENT_RUBY = "#E5412D";
+const ACCENT_CYAN = "#FFEEC8";
+const DEEP_BG = "#080807";
 
 /* ──────────────────────────── ShaderGradient ──────────────────────────── */
 
@@ -277,7 +277,7 @@ function DemoCanvas({ slug }: { slug: DemoSlug }) {
 
 export default function VisualDemo({ slug }: { slug: DemoSlug }) {
     return (
-        <div className="relative h-[70vh] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#030305]">
+        <div className="relative h-[70vh] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#080807]">
             <DemoCanvas slug={slug} />
         </div>
     );

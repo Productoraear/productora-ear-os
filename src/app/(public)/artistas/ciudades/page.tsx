@@ -123,7 +123,7 @@ const jsonLd = {
 
 export default function ArtistasCiudadesPage() {
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -133,7 +133,7 @@ export default function ArtistasCiudadesPage() {
         {/* Header */}
         <div className="space-y-4 animate-[fadeIn_0.6s_ease-out_both]">
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 transition-colors duration-300 hover:bg-[#ecb613]/20">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 transition-colors duration-300 hover:bg-[#FFEEC8]/20">
               Cobertura
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -151,35 +151,35 @@ export default function ArtistasCiudadesPage() {
 
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#0e0e0e] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
+          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#11110F] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Sedes
             </span>
-            <span className="text-3xl font-black text-[#ecb613] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
               {CITIES.length}
             </span>
           </div>
-          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#0e0e0e] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
+          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#11110F] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Artistas
             </span>
-            <span className="text-3xl font-black text-[#ecb613] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
               {TOTAL_ARTISTS}
             </span>
           </div>
-          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#0e0e0e] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
+          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#11110F] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Salas
             </span>
-            <span className="text-3xl font-black text-[#ecb613] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
               {TOTAL_VENUES}
             </span>
           </div>
-          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-[#0e0e0e] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
+          <div className="group bg-[#0b0b0b] border border-white/5 rounded-2xl p-5 transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-[#11110F] hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.25)]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Respuesta
             </span>
-            <span className="text-3xl font-black text-[#ecb613] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
               {FASTEST_RESPONSE}h
             </span>
           </div>
@@ -192,16 +192,16 @@ export default function ArtistasCiudadesPage() {
               key={city.name}
               href={`/artistas/ciudades/${city.slug}`}
               aria-label={`Ver artistas y salas en ${city.name}`}
-              className="group relative bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 flex flex-col gap-6 overflow-hidden transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:bg-[#0e0e0e] hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group relative bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 flex flex-col gap-6 overflow-hidden transition-all duration-500 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#11110F] hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               {/* Glow accent */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#ecb613]/0 blur-3xl transition-all duration-700 group-hover:bg-[#ecb613]/10"
+                className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-[#FFEEC8]/0 blur-3xl transition-all duration-700 group-hover:bg-[#FFEEC8]/10"
               />
               <div className="relative flex justify-between items-start">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black uppercase text-white font-syne transition-colors duration-300 group-hover:text-[#ecb613]">
+                  <h3 className="text-xl font-black uppercase text-white font-syne transition-colors duration-300 group-hover:text-[#FFEEC8]">
                     {city.name}
                   </h3>
                   <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest block font-mono transition-colors duration-300 group-hover:text-white/50">
@@ -210,7 +210,7 @@ export default function ArtistasCiudadesPage() {
                 </div>
                 <MapPin
                   size={18}
-                  className="text-[#ecb613] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6"
+                  className="text-[#FFEEC8] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-6"
                   aria-hidden="true"
                 />
               </div>
@@ -244,7 +244,7 @@ export default function ArtistasCiudadesPage() {
                 <span className="text-white/30 transition-colors duration-300 group-hover:text-white/50">
                   Desplazamiento bonificado
                 </span>
-                <span className="flex items-center gap-2 text-[#ecb613] font-black">
+                <span className="flex items-center gap-2 text-[#FFEEC8] font-black">
                   {city.travelBonusKm === 0
                     ? 'Incluido'
                     : `+${city.travelBonusKm} km`}
@@ -263,7 +263,7 @@ export default function ArtistasCiudadesPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             href="/contacto"
-            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#ecb613] text-[#030305] text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:translate-y-0"
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#FFEEC8] text-[#080807] text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:translate-y-0"
           >
             Solicitar cobertura
             <ArrowRight
@@ -274,7 +274,7 @@ export default function ArtistasCiudadesPage() {
           </Link>
           <Link
             href="/artistas"
-            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] hover:-translate-y-0.5 hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:translate-y-0"
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.25em] transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] hover:-translate-y-0.5 hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:translate-y-0"
           >
             Ver catálogo
             <ArrowRight
@@ -289,7 +289,7 @@ export default function ArtistasCiudadesPage() {
         <div className="flex items-center gap-3 text-white/30 text-xs font-mono uppercase tracking-widest">
           <Globe
             size={14}
-            className="text-[#ecb613] transition-transform duration-500 hover:rotate-12"
+            className="text-[#FFEEC8] transition-transform duration-500 hover:rotate-12"
             aria-hidden="true"
           />
           <span>
@@ -298,7 +298,7 @@ export default function ArtistasCiudadesPage() {
           </span>
           <Sparkles
             size={14}
-            className="text-[#ecb613] transition-transform duration-500 hover:scale-125"
+            className="text-[#FFEEC8] transition-transform duration-500 hover:scale-125"
             aria-hidden="true"
           />
         </div>

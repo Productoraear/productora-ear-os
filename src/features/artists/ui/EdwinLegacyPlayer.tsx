@@ -254,22 +254,22 @@ export const EdwinLegacyPlayer: React.FC = () => {
       )}
 
       {/* Fondos atmosféricos OLED */}
-      <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#ecb613]/10 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#FFEEC8]/10 blur-[130px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#a855f7]/10 blur-[110px] rounded-full pointer-events-none" />
 
       {/* CABECERA CON CONMUTADOR DUAL EXPERIENCIA */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-6 mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#ecb613]/20 to-purple-500/20 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#FFEEC8]/20 to-purple-500/20 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
             {playbackMode === 'video' ? (
               <Clapperboard size={22} className="text-purple-400 animate-pulse" />
             ) : (
-              <Disc3 size={22} className={isPlaying ? "animate-spin text-[#ecb613]" : "text-[#ecb613]/70"} style={{ animationDuration: '4s' }} />
+              <Disc3 size={22} className={isPlaying ? "animate-spin text-[#FFEEC8]" : "text-[#FFEEC8]/70"} style={{ animationDuration: '4s' }} />
             )}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[#ecb613] block font-mono">
+              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[#FFEEC8] block font-mono">
                 Bóveda Multimedia Soberana
               </span>
               <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-white/60 border border-white/10">
@@ -300,7 +300,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
             onClick={() => setPlaybackMode('audio')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
               playbackMode === 'audio'
-                ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
+                ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
                 : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -333,7 +333,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-4 bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-0.5 rounded-md font-bold uppercase">
+                <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-0.5 rounded-md font-bold uppercase">
                   {currentTrack.genre}
                 </span>
                 {currentTrack.cinematography && (
@@ -366,7 +366,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
               )}
               <Link
                 href="/cotizador"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-400 text-black text-xs font-black uppercase tracking-wider hover:opacity-90 transition-all shadow-lg flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-400 text-black text-xs font-black uppercase tracking-wider hover:opacity-90 transition-all shadow-lg flex items-center gap-2"
               >
                 <span>Cotizar Actuación</span>
                 <ArrowRight size={14} />
@@ -392,7 +392,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
                 <div className="absolute inset-14 rounded-full border border-white/5" />
                 
                 {/* Galleta central Oro Imperial */}
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#ecb613] to-[#b38600] p-1 shadow-inner flex flex-col items-center justify-center text-center text-black">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#FFEEC8] to-[#b38600] p-1 shadow-inner flex flex-col items-center justify-center text-center text-black">
                   <Disc3 size={22} className="text-black mb-0.5" />
                   <span className="text-[7px] font-black uppercase tracking-tighter leading-none">Edwin Agudelo</span>
                   <span className="text-[6px] font-bold tracking-widest uppercase text-black/70">Master S-Class</span>
@@ -403,13 +403,13 @@ export const EdwinLegacyPlayer: React.FC = () => {
 
               {/* Ecualizador animado */}
               {isPlaying && (
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-end gap-1 bg-black/80 px-3 py-1.5 rounded-full border border-[#ecb613]/30 backdrop-blur-md">
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-end gap-1 bg-black/80 px-3 py-1.5 rounded-full border border-[#FFEEC8]/30 backdrop-blur-md">
                   {[40, 75, 55, 90, 60, 80, 45].map((height, i) => (
                     <motion.div
                       key={i}
                       animate={{ height: [4, height * 0.2, 4] }}
                       transition={{ duration: 0.6 + i * 0.1, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-1 bg-[#ecb613] rounded-full"
+                      className="w-1 bg-[#FFEEC8] rounded-full"
                     />
                   ))}
                 </div>
@@ -430,7 +430,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
           <div className="lg:col-span-8 space-y-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[9px] font-mono font-black uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 px-2.5 py-0.5 rounded-lg">
+                <span className="text-[9px] font-mono font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-2.5 py-0.5 rounded-lg">
                   Track {currentTrackIndex + 1} de {TRACKS.length}
                 </span>
                 <span className="text-[9px] font-mono uppercase tracking-widest text-white/40">
@@ -441,7 +441,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
               <h4 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-syne">
                 {currentTrack.title}
               </h4>
-              <p className="text-[#ecb613] text-xs font-bold uppercase tracking-wider">
+              <p className="text-[#FFEEC8] text-xs font-bold uppercase tracking-wider">
                 {currentTrack.subtitle}
               </p>
             </div>
@@ -451,7 +451,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
             </p>
 
             <div className="text-[10px] font-mono text-white/40 bg-white/5 border border-white/5 p-3 rounded-xl flex items-center gap-2">
-              <Clock size={12} className="text-[#ecb613]" />
+              <Clock size={12} className="text-[#FFEEC8]" />
               <span>Escenario / Referencia: <strong>{currentTrack.venue}</strong></span>
             </div>
 
@@ -463,7 +463,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
                   className="h-2.5 w-full bg-white/10 rounded-full cursor-pointer relative overflow-hidden group"
                 >
                   <div 
-                    className="h-full bg-gradient-to-r from-[#ecb613] to-amber-300 rounded-full transition-all duration-150 relative"
+                    className="h-full bg-gradient-to-r from-[#FFEEC8] to-amber-300 rounded-full transition-all duration-150 relative"
                     style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
                   >
                     <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -490,7 +490,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
 
                 <button
                   onClick={togglePlay}
-                  className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#ecb613] to-amber-400 text-black flex items-center justify-center transition-all shadow-[0_0_30px_rgba(236,182,19,0.4)] hover:scale-105 active:scale-95 font-bold"
+                  className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FFEEC8] to-amber-400 text-black flex items-center justify-center transition-all shadow-[0_0_30px_rgba(236,182,19,0.4)] hover:scale-105 active:scale-95 font-bold"
                   aria-label={isPlaying ? "Pausar" : "Reproducir"}
                 >
                   {isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" className="ml-1" />}
@@ -511,8 +511,8 @@ export const EdwinLegacyPlayer: React.FC = () => {
                   onClick={() => setShowLyrics(!showLyrics)}
                   className={`px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 border ${
                     showLyrics 
-                      ? 'bg-[#ecb613] text-black border-[#ecb613]' 
-                      : 'bg-white/5 text-white/70 border-white/10 hover:border-[#ecb613]/40 hover:text-white'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]' 
+                      : 'bg-white/5 text-white/70 border-white/10 hover:border-[#FFEEC8]/40 hover:text-white'
                   }`}
                 >
                   <FileText size={14} />
@@ -538,7 +538,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
                         setVolume(parseFloat(e.target.value));
                         setIsMuted(false);
                       }}
-                      className="w-16 accent-[#ecb613] cursor-pointer h-1.5 bg-white/10 rounded-lg"
+                      className="w-16 accent-[#FFEEC8] cursor-pointer h-1.5 bg-white/10 rounded-lg"
                     />
                   </div>
                 )}
@@ -558,10 +558,10 @@ export const EdwinLegacyPlayer: React.FC = () => {
             transition={{ duration: 0.3 }}
             className="mt-8 pt-6 border-t border-white/10 bg-black/40 rounded-2xl p-6 relative overflow-hidden"
           >
-            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#ecb613] mb-3">
+            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] mb-3">
               <Sparkles size={14} /> Fragmento Oficial de Letra
             </div>
-            <p className="text-white/90 text-sm italic font-serif leading-relaxed pl-4 border-l-2 border-[#ecb613]">
+            <p className="text-white/90 text-sm italic font-serif leading-relaxed pl-4 border-l-2 border-[#FFEEC8]">
               {currentTrack.lyricsExcerpt}
             </p>
             <span className="text-[8px] font-mono uppercase text-white/30 block mt-3">
@@ -584,13 +584,13 @@ export const EdwinLegacyPlayer: React.FC = () => {
               }}
               className={`p-3.5 rounded-2xl text-left transition-all border flex items-center justify-between gap-3 ${
                 isSelected 
-                  ? 'bg-[#ecb613]/10 border-[#ecb613]/50 text-white shadow-lg' 
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/50 text-white shadow-lg' 
                   : 'bg-white/5 border-white/5 text-white/60 hover:bg-white/10 hover:text-white'
               }`}
             >
               <div className="truncate pr-2">
                 <div className="flex items-center gap-1.5 mb-0.5">
-                  <span className="text-[8px] font-mono font-bold uppercase text-[#ecb613]">
+                  <span className="text-[8px] font-mono font-bold uppercase text-[#FFEEC8]">
                     0{idx + 1}
                   </span>
                   <span className="text-[8px] font-mono text-white/40 uppercase">

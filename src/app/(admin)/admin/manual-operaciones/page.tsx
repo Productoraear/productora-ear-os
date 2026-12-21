@@ -17,7 +17,7 @@ export default function ManualOperacionesPage(): ReactElement {
         <span>/</span>
         <span>Gobernanza</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Manual de Operaciones 360</span>
+        <span className="text-[#FFEEC8]">Manual de Operaciones 360</span>
       </div>
 
       <ManualOperationsBoundary />

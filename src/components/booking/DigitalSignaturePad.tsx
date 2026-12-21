@@ -200,7 +200,7 @@ export function DigitalSignaturePad({
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
-        ctx.strokeStyle = '#ecb613'; // Dorado S-Class
+        ctx.strokeStyle = '#FFEEC8'; // Dorado S-Class
         ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -277,7 +277,7 @@ export function DigitalSignaturePad({
             {/* Cabecera del Pad */}
             <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                    <PenTool className="w-4 h-4 text-[#ecb613]" />
+                    <PenTool className="w-4 h-4 text-[#FFEEC8]" />
                     <span className="text-xs font-semibold uppercase tracking-wider text-white">
                         Firma Digital Biométrica: {signerName}
                     </span>
@@ -345,7 +345,7 @@ export function DigitalSignaturePad({
                                 type="button"
                                 onClick={handleSealSignature}
                                 disabled={!hasDrawn || pointsCount < 10 || disabled || isSealing}
-                                className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#ecb613] hover:bg-[#d8a40f] text-black disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-lg shadow-[#ecb613]/20"
+                                className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#FFEEC8] hover:bg-[#d8a40f] text-black disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 shadow-lg shadow-[#FFEEC8]/20"
                             >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 {isSealing ? 'Sellando...' : 'Sellar Rúbrica'}

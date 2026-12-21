@@ -187,16 +187,16 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
     <div className="w-full space-y-10 text-white font-sans">
       
       {/* 🎛️ PANEL DE CONTROL MULTI-FILTRO DINÁMICO */}
-      <div className="bg-[#08080c] border border-[#ecb613]/40 rounded-[2.5rem] p-6 md:p-10 shadow-[0_0_60px_rgba(236,182,19,0.12)] space-y-6">
+      <div className="bg-[#08080c] border border-[#FFEEC8]/40 rounded-[2.5rem] p-6 md:p-10 shadow-[0_0_60px_rgba(236,182,19,0.12)] space-y-6">
         
         {/* ENCABEZADO Y BUSCADOR PREDICTIVO */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" /> MOTOR DE MATCHMAKING S-CLASS
             </div>
             <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tight font-syne">
-              Directorio de <span className="text-[#ecb613] italic">Proveedores Homologados</span>
+              Directorio de <span className="text-[#FFEEC8] italic">Proveedores Homologados</span>
             </h2>
             <p className="text-xs md:text-sm text-slate-400 max-w-2xl font-light">
               Explora en tiempo real la red de <strong>{totalCount.toLocaleString()}</strong> profesionales verificados con SLA garantizado y sin intermediarios.
@@ -211,7 +211,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
               placeholder="Buscar por nombre, finca, servicio..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 text-white pl-11 pr-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-white/5 border border-white/10 text-white pl-11 pr-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#FFEEC8]"
             />
             {searchQuery && (
               <button 
@@ -238,7 +238,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
                     selectedCategory === cat.id 
-                      ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-black' 
+                      ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-black' 
                       : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
                   }`}
                 >
@@ -263,12 +263,12 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
           {/* SELECTOR DE PROVINCIA */}
           <div className="space-y-2">
             <label className="text-xs font-mono uppercase text-slate-400 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#ecb613]" /> Provincia / Territorio
+              <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" /> Provincia / Territorio
             </label>
             <select
               value={selectedProvince}
               onChange={(e) => setSelectedProvince(e.target.value)}
-              className="w-full bg-[#121216] border border-white/10 rounded-2xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-[#121216] border border-white/10 rounded-2xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
             >
               <option value="ALL">Toda España (Nacional)</option>
               {PROVINCIAS.map((prov) => (
@@ -283,7 +283,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
           <div className="space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-slate-400 uppercase flex items-center gap-1">
-                <DollarSign className="w-3.5 h-3.5 text-[#ecb613]" /> Presupuesto Máximo
+                <DollarSign className="w-3.5 h-3.5 text-[#FFEEC8]" /> Presupuesto Máximo
               </span>
               <strong className="text-white text-sm font-black">{maxBudget.toLocaleString()} €</strong>
             </div>
@@ -294,7 +294,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
               step="250"
               value={maxBudget}
               onChange={(e) => setMaxBudget(parseInt(e.target.value, 10))}
-              className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+              className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
             />
           </div>
 
@@ -302,12 +302,12 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
           <div className="space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <label className="text-slate-400 uppercase flex items-center gap-1.5">
-                <Sliders className="w-3.5 h-3.5 text-[#ecb613]" /> Ordenar Por
+                <Sliders className="w-3.5 h-3.5 text-[#FFEEC8]" /> Ordenar Por
               </label>
               {(searchQuery || selectedCategory !== 'ALL' || selectedProvince !== 'ALL' || maxBudget !== 10000) && (
                 <button
                   onClick={handleResetFilters}
-                  className="text-[10px] font-mono text-[#ecb613] hover:underline"
+                  className="text-[10px] font-mono text-[#FFEEC8] hover:underline"
                 >
                   Restablecer Filtros
                 </button>
@@ -316,7 +316,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full bg-[#121216] border border-white/10 rounded-2xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-[#121216] border border-white/10 rounded-2xl px-4 py-3 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
             >
               <option value="MATCH">Mejor Relación Calidad / Precio</option>
               <option value="PRICE_ASC">Precio: Más Económico Primero</option>
@@ -332,7 +332,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
       {/* 📦 GRID DE PROVEEDORES HOMOLOGADOS */}
       {isLoading && providers.length === 0 ? (
         <div className="py-24 text-center space-y-4">
-          <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#ecb613]" />
+          <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#FFEEC8]" />
           <p className="text-xs font-mono text-slate-400">Filtrando {totalCount.toLocaleString()} proveedores en tiempo real...</p>
         </div>
       ) : providers.length === 0 ? (
@@ -344,7 +344,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-6 py-3 bg-[#ecb613] text-black font-mono text-xs font-bold uppercase rounded-xl"
+            className="px-6 py-3 bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase rounded-xl"
           >
             Ver Todos los Proveedores
           </button>
@@ -362,7 +362,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                   key={p.id}
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-[#0a0a0e] border border-white/10 hover:border-[#ecb613]/50 rounded-3xl overflow-hidden flex flex-col justify-between group transition-all shadow-xl"
+                  className="bg-[#0a0a0e] border border-white/10 hover:border-[#FFEEC8]/50 rounded-3xl overflow-hidden flex flex-col justify-between group transition-all shadow-xl"
                 >
                   <div>
                     {/* IMAGEN DE CABECERA CON BADGES */}
@@ -384,7 +384,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                       
                       <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span className="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[9px] font-mono text-[#ecb613] font-bold uppercase">
+                        <span className="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[9px] font-mono text-[#FFEEC8] font-bold uppercase">
                           {p.category.replace(/_/g, ' ')}
                         </span>
                       </div>
@@ -398,7 +398,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                       <div className="absolute bottom-3 left-4 right-4 flex justify-between items-end">
                         <div>
                           <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1">
-                            <MapPin size={10} className="text-[#ecb613]" /> {p.location?.city || p.location?.province || 'España'}
+                            <MapPin size={10} className="text-[#FFEEC8]" /> {p.location?.city || p.location?.province || 'España'}
                           </span>
                           <h3 className="text-lg font-black uppercase text-white truncate max-w-[220px] font-syne">
                             {p.name}
@@ -421,7 +421,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                         {p.category === 'FINCAS_Y_ESPACIOS' || p.category === 'CATERING' ? (
                           <div className="text-right">
                             <span className="text-[9px] uppercase text-slate-400 block">Precio / Pax</span>
-                            <strong className="text-[#ecb613] font-bold">{paxPrice} € / persona</strong>
+                            <strong className="text-[#FFEEC8] font-bold">{paxPrice} € / persona</strong>
                           </div>
                         ) : (
                           <div className="text-right">
@@ -438,7 +438,7 @@ export const ProveedorDirectory: React.FC<{ initialCategory?: string }> = ({ ini
                     <button
                       onClick={() => handleReserve(p)}
                       disabled={reservingId === p.id}
-                      className="w-full py-3 bg-[#ecb613] hover:bg-[#d4a210] text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+                      className="w-full py-3 bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
                     >
                       {reservingId === p.id ? (
                         <>

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function ExpedientePage(): React.JSX.Element {
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#030305] text-white py-16 px-4">
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#080807] text-white py-16 px-4">
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -33,7 +33,7 @@ export default function ExpedientePage(): React.JSX.Element {
             <ArrowLeft size={14} />
             Volver a Licitaciones B2G
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] font-bold text-[#ecb613]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] font-bold text-[#FFEEC8]">
             <ShieldCheck size={13} />
             Techo Fail-Closed {AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € &lt; {LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} € Art. 118 LCSP
           </span>
@@ -47,7 +47,7 @@ export default function ExpedientePage(): React.JSX.Element {
         >
           <div className="space-y-3">
             <h2 className="flex items-center gap-2 text-base font-semibold text-white">
-              <Scale size={18} className="text-[#ecb613]" aria-hidden="true" />
+              <Scale size={18} className="text-[#FFEEC8]" aria-hidden="true" />
               Códigos CPV Oficiales del Expediente
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -56,7 +56,7 @@ export default function ExpedientePage(): React.JSX.Element {
                   key={entry.code}
                   className="rounded-2xl border border-white/10 bg-black/40 p-3.5 text-xs space-y-1"
                 >
-                  <div className="font-mono font-bold text-[#ecb613]">{entry.code}</div>
+                  <div className="font-mono font-bold text-[#FFEEC8]">{entry.code}</div>
                   <div className="font-semibold text-white">{entry.title}</div>
                   <p className="text-zinc-400">{entry.scope}</p>
                 </div>
@@ -66,7 +66,7 @@ export default function ExpedientePage(): React.JSX.Element {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-white/10">
             <div className="rounded-2xl border border-white/10 bg-black/30 p-4 space-y-1.5">
-              <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+              <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
                 <Volume2 size={15} aria-hidden="true" />
                 Memoria Técnica Acústica (Ley 37/2003)
               </h3>

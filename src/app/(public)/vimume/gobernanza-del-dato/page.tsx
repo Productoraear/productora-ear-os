@@ -16,16 +16,16 @@ import Link from 'next/link';
 
 export default function VimumeGobernanzaPage() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🛡️ GOVERNANCE HERO */}
       <section className="relative pt-40 pb-20 overflow-hidden border-b border-white/5">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ecb613]/5 blur-[150px] rounded-full" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFEEC8]/5 blur-[150px] rounded-full" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="space-y-8 max-w-4xl">
             <motion.div 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em]"
+              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em]"
             >
               <ShieldCheck size={14} /> PRIVACIDAD & ÉTICA S-CLASS
             </motion.div>
@@ -60,9 +60,9 @@ export default function VimumeGobernanzaPage() {
               desc: "El uso de los datos está restringido exclusivamente a la mejora asistencial, la investigación científica y el reporte institucional autorizado." 
             }
           ].map((pillar, i) => (
-            <div key={i} className="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 hover:border-[#ecb613]/30 transition-all">
+            <div key={i} className="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 hover:border-[#FFEEC8]/30 transition-all">
               <div className="p-4 bg-white/5 rounded-2xl w-fit">
-                <pillar.icon size={24} className="text-[#ecb613]" />
+                <pillar.icon size={24} className="text-[#FFEEC8]" />
               </div>
               <h3 className="text-2xl font-black uppercase italic tracking-tighter">{pillar.title}</h3>
               <p className="text-white/40 text-sm italic leading-relaxed">"{pillar.desc}"</p>
@@ -72,7 +72,7 @@ export default function VimumeGobernanzaPage() {
 
         {/* 📑 MARCO ÉTICO */}
         <div className="p-20 bg-white/[0.01] border border-white/5 rounded-[5rem] space-y-12">
-          <div className="flex items-center gap-4 text-[#ecb613]">
+          <div className="flex items-center gap-4 text-[#FFEEC8]">
             <Info size={24} />
             <span className="text-[10px] font-black uppercase tracking-[0.5em]">Compromiso VIMUME</span>
           </div>
@@ -82,11 +82,11 @@ export default function VimumeGobernanzaPage() {
           </p>
           <div className="grid md:grid-cols-2 gap-8 pt-12">
             <div className="space-y-4">
-              <h4 className="text-xs font-black uppercase tracking-widest text-[#ecb613]">Acceso Restringido</h4>
+              <h4 className="text-xs font-black uppercase tracking-widest text-[#FFEEC8]">Acceso Restringido</h4>
               <p className="text-white/30 text-xs italic">Solo terapeutas con ID profesional validado pueden acceder a las fichas de sesión.</p>
             </div>
             <div className="space-y-4">
-              <h4 className="text-xs font-black uppercase tracking-widest text-[#ecb613]">Auditoría Continua</h4>
+              <h4 className="text-xs font-black uppercase tracking-widest text-[#FFEEC8]">Auditoría Continua</h4>
               <p className="text-white/30 text-xs italic">Cada acceso e impresión de informe genera un log de auditoría inmutable (Audit Log).</p>
             </div>
           </div>

@@ -81,9 +81,9 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
       role="region"
     >
       {/* Cabecera Estratégica */}
-      <header className="p-6 rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#161626] to-[#0d0d14] border border-[#ecb613]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xl">
+      <header className="p-6 rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#161626] to-[#0d0d14] border border-[#FFEEC8]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xl">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono mb-2">
             <Lightbulb size={14} aria-hidden="true" focusable="false" />
             <span>RADAR PRIVADO B2G · CPV 31522000 (ALUMBRADO NAVIDEÑO)</span>
           </div>
@@ -106,17 +106,17 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
         >
           <a
             href="/arsenal/luces-navidad"
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs font-mono flex items-center gap-2 border border-white/20 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs font-mono flex items-center gap-2 border border-white/20 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             aria-label="Abrir catálogo 2026 EAR con 530 referencias"
           >
-            <Sparkles size={14} className="text-[#ecb613]" aria-hidden="true" focusable="false" />
+            <Sparkles size={14} className="text-[#FFEEC8]" aria-hidden="true" focusable="false" />
             <span>Catálogo 2026 EAR (530 Refs)</span>
           </a>
           <a
             href="/dossiers/dossier-embajadores-culturales-fitur-2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ecb613]/90 text-black font-bold text-xs font-mono flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#FFEEC8]/90 text-black font-bold text-xs font-mono flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             aria-label="Descargar dossier PDF oficial (se abre en nueva pestaña)"
           >
             <Download size={14} aria-hidden="true" focusable="false" />
@@ -145,7 +145,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
             aria-describedby={resultsSummaryId}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#09090f] border border-white/10 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-[#ecb613]/50 focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 font-mono"
+            className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#09090f] border border-white/10 text-white text-xs placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8]/50 focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 font-mono"
           />
         </div>
 
@@ -163,9 +163,9 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                 onClick={() => setSelectedType(type)}
                 aria-pressed={isActive}
                 aria-label={`Filtrar por tipo: ${FILTER_LABELS[type]}`}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
                   isActive
-                    ? 'bg-[#ecb613] text-black shadow-md'
+                    ? 'bg-[#FFEEC8] text-black shadow-md'
                     : 'bg-[#09090f] border border-white/10 text-zinc-400 hover:text-white'
                 }`}
               >
@@ -214,7 +214,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                 <article
                   aria-labelledby={cardTitleId}
                   aria-describedby={cardDescId}
-                  className="p-5 rounded-2xl bg-[#09090f] border border-white/10 hover:border-[#ecb613]/40 transition-all flex flex-col justify-between group shadow-xl space-y-4 h-full"
+                  className="p-5 rounded-2xl bg-[#09090f] border border-white/10 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between group shadow-xl space-y-4 h-full"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
@@ -235,7 +235,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                     <div>
                       <h3
                         id={cardTitleId}
-                        className="text-base font-black text-white group-hover:text-[#ecb613] transition-colors line-clamp-1"
+                        className="text-base font-black text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1"
                       >
                         {item.empresa}
                       </h3>
@@ -245,7 +245,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                       >
                         <Building2
                           size={12}
-                          className="text-[#ecb613]"
+                          className="text-[#FFEEC8]"
                           aria-hidden="true"
                           focusable="false"
                         />
@@ -320,7 +320,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                           href={item.catalogo_pdf}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2 rounded-lg bg-white/5 hover:bg-[#ecb613]/20 text-zinc-300 hover:text-[#ecb613] transition-colors border border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                          className="p-2 rounded-lg bg-white/5 hover:bg-[#FFEEC8]/20 text-zinc-300 hover:text-[#FFEEC8] transition-colors border border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
                           title="Ver Catálogo PDF Oficial"
                           aria-label={`Ver catálogo PDF de ${item.empresa} (se abre en nueva pestaña)`}
                         >
@@ -331,7 +331,7 @@ export function ChristmasLightingB2GPanel({ initialData = [] }: LightingPanelPro
                         href={item.web}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors border border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors border border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
                         title="Visitar Web Oficial"
                         aria-label={`Visitar web oficial de ${item.empresa} (se abre en nueva pestaña)`}
                       >

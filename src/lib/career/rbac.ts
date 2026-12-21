@@ -52,7 +52,7 @@ export const CAREER_TEAM_ROLE_LABELS: Readonly<Record<CareerTeamRole, string>> =
 };
 
 export const CAREER_TEAM_ROLE_TONE: Readonly<Record<CareerTeamRole, string>> = {
-  ARTIST: 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]',
+  ARTIST: 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]',
   MANAGER: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
   LABEL: 'border-sky-400/30 bg-sky-400/10 text-sky-300',
   BOOKER: 'border-violet-400/30 bg-violet-400/10 text-violet-300',

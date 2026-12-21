@@ -60,7 +60,7 @@ function RecorderErrorFallback(): React.ReactElement {
 
 export default function NuevaPropuestaPage(): React.ReactElement {
   return (
-    <div className="w-full min-h-screen bg-[#030305] text-white p-6 sm:p-10">
+    <div className="w-full min-h-screen bg-[#080807] text-white p-6 sm:p-10">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6 flex items-center justify-between">
           <Link
@@ -70,7 +70,7 @@ export default function NuevaPropuestaPage(): React.ReactElement {
             <ArrowLeft className="w-4 h-4" />
             Volver a Propuestas
           </Link>
-          <div className="flex items-center gap-1.5 text-xs text-[#ecb613] font-mono">
+          <div className="flex items-center gap-1.5 text-xs text-[#FFEEC8] font-mono">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Motor La Máquina v2.0</span>
           </div>

@@ -20,17 +20,17 @@ export default function AffinityEngine() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-1 bg-gradient-to-b from-[#ecb613]/20 to-transparent rounded-3xl">
+    <div className="w-full max-w-4xl mx-auto p-1 bg-gradient-to-b from-[#FFEEC8]/20 to-transparent rounded-3xl">
       <div className="bg-[#050505] rounded-[22px] border border-white/10 p-6 md:p-10 relative overflow-hidden">
         
         {/* Background Glow (Aura-Gamma) */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#ecb613]/10 to-[#ff00a0]/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#FFEEC8]/10 to-[#ff00a0]/5 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-8">
-            <BrainCircuit className="text-[#ecb613] w-8 h-8" />
+            <BrainCircuit className="text-[#FFEEC8] w-8 h-8" />
             <h2 className="text-2xl md:text-3xl font-syne font-bold text-white">
-              Motor de Afinidad <span className="text-[#ecb613]">Neuronal</span>
+              Motor de Afinidad <span className="text-[#FFEEC8]">Neuronal</span>
             </h2>
           </div>
 
@@ -52,7 +52,7 @@ export default function AffinityEngine() {
                     placeholder="Ej. 1945"
                     value={formData.year}
                     onChange={(e) => setFormData({...formData, year: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-lg focus:border-[#ecb613]/50 focus:outline-none focus:ring-1 focus:ring-[#ecb613]/50 transition-all"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-lg focus:border-[#FFEEC8]/50 focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]/50 transition-all"
                   />
                 </div>
                 <div className="space-y-2">
@@ -64,13 +64,13 @@ export default function AffinityEngine() {
                     placeholder="Ej. Madrid, Andalucía..."
                     value={formData.region}
                     onChange={(e) => setFormData({...formData, region: e.target.value})}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-lg focus:border-[#ecb613]/50 focus:outline-none focus:ring-1 focus:ring-[#ecb613]/50 transition-all"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white text-lg focus:border-[#FFEEC8]/50 focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]/50 transition-all"
                   />
                 </div>
                 <div className="md:col-span-2 pt-4">
                   <button 
                     onClick={handleAnalyze}
-                    className="w-full bg-[#ecb613] text-black font-bold text-lg py-4 rounded-xl hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                    className="w-full bg-[#FFEEC8] text-black font-bold text-lg py-4 rounded-xl hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
                   >
                     <Activity size={20} />
                     INICIAR ESCANEO DE IMPACTO (ASTRA)
@@ -90,12 +90,12 @@ export default function AffinityEngine() {
                 <motion.div 
                   animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
-                  className="w-24 h-24 rounded-full border-t-2 border-r-2 border-[#ecb613] flex items-center justify-center animate-spin"
+                  className="w-24 h-24 rounded-full border-t-2 border-r-2 border-[#FFEEC8] flex items-center justify-center animate-spin"
                 >
-                  <BrainCircuit className="text-[#ecb613] animate-none w-10 h-10" />
+                  <BrainCircuit className="text-[#FFEEC8] animate-none w-10 h-10" />
                 </motion.div>
                 <div className="text-center space-y-2">
-                  <p className="text-[#ecb613] font-mono text-sm uppercase tracking-widest">Sincronizando Genoma Musical...</p>
+                  <p className="text-[#FFEEC8] font-mono text-sm uppercase tracking-widest">Sincronizando Genoma Musical...</p>
                   <p className="text-white/40 text-xs">Cruzando data de {formData.year} en {formData.region}</p>
                 </div>
               </motion.div>
@@ -108,18 +108,18 @@ export default function AffinityEngine() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="space-y-6"
               >
-                <div className="bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
+                <div className="bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
                   <div className="flex-1 space-y-4">
-                    <div className="inline-flex items-center gap-2 bg-[#ecb613]/20 text-[#ecb613] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-2 bg-[#FFEEC8]/20 text-[#FFEEC8] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                       <CheckCircle2 size={14} /> Protocolo Encontrado
                     </div>
                     <h3 className="text-2xl font-bold text-white">Vector: {formData.region} {formData.year}</h3>
                     <p className="text-white/70 text-sm leading-relaxed">
-                      Astra ha identificado una ventana de plasticidad neuronal óptima. La estimulación a 40Hz combinada con el paisaje sonoro de su juventud proyecta una <strong className="text-[#ecb613]">recuperación de respuesta emocional del 42%</strong> en las primeras sesiones.
+                      Astra ha identificado una ventana de plasticidad neuronal óptima. La estimulación a 40Hz combinada con el paisaje sonoro de su juventud proyecta una <strong className="text-[#FFEEC8]">recuperación de respuesta emocional del 42%</strong> en las primeras sesiones.
                     </p>
                   </div>
                   <div className="w-full md:w-auto">
-                    <button className="w-full whitespace-nowrap bg-white text-black font-bold py-3 px-8 rounded-xl hover:bg-[#ecb613] transition-colors flex items-center justify-center gap-2">
+                    <button className="w-full whitespace-nowrap bg-white text-black font-bold py-3 px-8 rounded-xl hover:bg-[#FFEEC8] transition-colors flex items-center justify-center gap-2">
                       <PlayCircle size={18} />
                       DESCARGAR DOSSIER B2G
                     </button>

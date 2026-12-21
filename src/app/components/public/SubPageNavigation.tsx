@@ -31,11 +31,11 @@ export function SubPageNavigation({ relatedLinks, nextStep }: SubPageNavigationP
             <Link 
               key={i} 
               href={link.href}
-              className="group p-10 bg-white/5 border border-white/5 rounded-3xl hover:border-[#ecb613]/30 transition-all space-y-4"
+              className="group p-10 bg-white/5 border border-white/5 rounded-3xl hover:border-[#FFEEC8]/30 transition-all space-y-4"
             >
-              <span className="text-[11px] font-black uppercase tracking-[0.4em] text-[#ecb613]/60">{link.label}</span>
+              <span className="text-[11px] font-black uppercase tracking-[0.4em] text-[#FFEEC8]/60">{link.label}</span>
               <h4 className="text-xl font-black uppercase tracking-tighter italic group-hover:text-white transition-colors">{link.title}</h4>
-              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-white/20 group-hover:text-[#ecb613] transition-all">
+              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-white/20 group-hover:text-[#FFEEC8] transition-all">
                 Leer más <ArrowRight size={12} />
               </div>
             </Link>
@@ -43,10 +43,10 @@ export function SubPageNavigation({ relatedLinks, nextStep }: SubPageNavigationP
         </div>
 
         {/* 🚀 SIGUIENTE PASO & RETORNO */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 p-16 bg-[#ecb613]/5 border border-[#ecb613]/10 rounded-[4rem]">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 p-16 bg-[#FFEEC8]/5 border border-[#FFEEC8]/10 rounded-[4rem]">
           <div className="space-y-4 text-center lg:text-left">
             <h3 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none">
-              Siguiente <span className="text-[#ecb613]">Paso</span>
+              Siguiente <span className="text-[#FFEEC8]">Paso</span>
             </h3>
             <p className="text-white/40 text-lg italic max-w-xl">"{nextStep.title}"</p>
           </div>
@@ -54,7 +54,7 @@ export function SubPageNavigation({ relatedLinks, nextStep }: SubPageNavigationP
           <div className="flex flex-col sm:flex-row gap-6 items-center">
             <Link 
               href={nextStep.href}
-              className="px-10 py-5 bg-[#ecb613] text-black font-black uppercase tracking-widest text-[11px] rounded-full hover:scale-105 transition-all shadow-[0_15px_40px_rgba(236,182,19,0.2)] flex items-center gap-3"
+              className="px-10 py-5 bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-[11px] rounded-full hover:scale-105 transition-all shadow-[0_15px_40px_rgba(236,182,19,0.2)] flex items-center gap-3"
             >
               {nextStep.label} <ArrowRight size={14} />
             </Link>
@@ -71,7 +71,7 @@ export function SubPageNavigation({ relatedLinks, nextStep }: SubPageNavigationP
         <div className="flex justify-center pt-8">
           <Link 
             href="/"
-            className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.5em] text-white/20 hover:text-[#ecb613] transition-all"
+            className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.5em] text-white/20 hover:text-[#FFEEC8] transition-all"
           >
             <ArrowLeft size={14} /> Retornar al Ecosistema EAR
           </Link>

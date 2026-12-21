@@ -39,9 +39,9 @@ export default function NeuralFilter({ onFilterChange }: { onFilterChange?: (act
               Afinidad Cuántica
               {isScanning && (
                 <span className="ml-3 flex space-x-1">
-                  <span className="w-1.5 h-1.5 bg-[#d4a855] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 bg-[#d4a855] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 bg-[#d4a855] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <span className="w-1.5 h-1.5 bg-[#BDBAB3] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <span className="w-1.5 h-1.5 bg-[#BDBAB3] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-1.5 bg-[#BDBAB3] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                 </span>
               )}
             </h4>
@@ -49,7 +49,7 @@ export default function NeuralFilter({ onFilterChange }: { onFilterChange?: (act
           </div>
           
           <div className="text-right">
-            <div className="text-3xl font-black text-[#d4a855] font-syne">
+            <div className="text-3xl font-black text-[#BDBAB3] font-syne">
               {activeNodes.length === 0 ? '∞' : `+${(activeNodes.length * 12.4).toFixed(1)}%`}
             </div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">Variación de Sinergia</div>
@@ -72,7 +72,7 @@ export default function NeuralFilter({ onFilterChange }: { onFilterChange?: (act
               >
                 {/* Indicador de Aura Cuántica */}
                 {isActive && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#d4a855]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#BDBAB3]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
                 )}
                 
                 <span className="mr-2 text-lg z-10">{node.icon}</span>
@@ -90,7 +90,7 @@ export default function NeuralFilter({ onFilterChange }: { onFilterChange?: (act
 
         {/* Neural Scan Line (Efecto visual) */}
         <div className="h-[1px] w-full bg-white/10 relative overflow-hidden mt-4">
-          <div className={`absolute top-0 left-0 h-full w-1/3 bg-gradient-to-r from-transparent via-[#d4a855] to-transparent ${isScanning ? 'animate-[scan_1s_ease-in-out_infinite]' : 'opacity-0'}`} />
+          <div className={`absolute top-0 left-0 h-full w-1/3 bg-gradient-to-r from-transparent via-[#BDBAB3] to-transparent ${isScanning ? 'animate-[scan_1s_ease-in-out_infinite]' : 'opacity-0'}`} />
         </div>
         
       </div>

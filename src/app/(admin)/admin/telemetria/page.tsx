@@ -246,7 +246,7 @@ function TelemetriaCatminContent(): ReactNode {
         <span>/</span>
         <span>SRE &amp; Operaciones</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Telemetría Bare-Metal</span>
+        <span className="text-[#FFEEC8]">Telemetría Bare-Metal</span>
       </div>
 
       {/* Header */}
@@ -281,10 +281,10 @@ function TelemetriaCatminContent(): ReactNode {
 
           <button
             onClick={() => load()}
-            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50 transition-colors"
+            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#FFEEC8]/50 transition-colors"
             title="Refrescar telemetría"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#ecb613]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#FFEEC8]' : ''}`} />
           </button>
 
           <div className="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-bold flex items-center gap-2">
@@ -296,7 +296,7 @@ function TelemetriaCatminContent(): ReactNode {
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-zinc-400 uppercase tracking-wider">Ollama Local</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -311,22 +311,22 @@ function TelemetriaCatminContent(): ReactNode {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-zinc-400 uppercase tracking-wider">Memoria RAM</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
               <HardDrive className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold text-[#ecb613] mt-3">
+          <div className="text-2xl sm:text-3xl font-bold text-[#FFEEC8] mt-3">
             {data ? fmtMB(data.memory.usedMB) : 'N/D'}
           </div>
           <div className="text-[10px] text-zinc-500 mt-1 flex items-center gap-1">
-            <span className="text-[#ecb613]">{data?.memory.usedPct ?? 0}%</span> en uso del total
+            <span className="text-[#FFEEC8]">{data?.memory.usedPct ?? 0}%</span> en uso del total
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-zinc-400 uppercase tracking-wider">Bóveda Proveedores</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -341,7 +341,7 @@ function TelemetriaCatminContent(): ReactNode {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-zinc-400 uppercase tracking-wider">Stripe Price-Lock</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
@@ -382,11 +382,11 @@ function TelemetriaCatminContent(): ReactNode {
           <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-3">
             <div className="flex items-center justify-between border-b border-[#1a1a24] pb-3">
               <span className="text-xs text-zinc-400 uppercase">GPU VRAM</span>
-              <span className="text-xs text-[#ecb613] font-bold">24GB VRAM</span>
+              <span className="text-xs text-[#FFEEC8] font-bold">24GB VRAM</span>
             </div>
             <div className="text-xs text-white">AMD Radeon RX 7900 XTX</div>
             <div className="text-[11px] text-zinc-500">
-              Aceleración: <span className="text-[#ecb613]">DirectX 12 / ROCm Bare-Metal</span>
+              Aceleración: <span className="text-[#FFEEC8]">DirectX 12 / ROCm Bare-Metal</span>
             </div>
           </div>
 
@@ -408,7 +408,7 @@ function TelemetriaCatminContent(): ReactNode {
         <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-3 font-mono">
           <div className="flex items-center justify-between border-b border-[#1a1a24] pb-3">
             <span className="text-xs text-zinc-400 uppercase flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[#ecb613]" />
+              <Cpu className="w-4 h-4 text-[#FFEEC8]" />
               Modelos Ollama Locales Cargados en Memoria
             </span>
             <span className="text-xs text-emerald-400 font-bold">{data.ollama.models.length} Modelos</span>
@@ -423,7 +423,7 @@ function TelemetriaCatminContent(): ReactNode {
                   key={m}
                   className="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-200 flex items-center gap-2"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#ecb613]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFEEC8]" />
                   {m}
                 </span>
               ))}
@@ -460,7 +460,7 @@ function TelemetriaCatminContent(): ReactNode {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -483,7 +483,7 @@ function TelemetriaCatminContent(): ReactNode {
                 <a
                   href={activeResult.downloadUrl}
                   download={activeResult.filename}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Descargar</span>

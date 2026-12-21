@@ -61,7 +61,7 @@ function SessionBanner() {
     return (
         <div
             role="alert"
-            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F] backdrop-blur-md"
+            className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D] backdrop-blur-md"
         >
             <p className="flex items-center gap-2 font-semibold">
                 <AlertTriangle className="h-4 w-4" />
@@ -69,7 +69,7 @@ function SessionBanner() {
             </p>
             <Link
                 href={LOGIN_HREF}
-                className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25"
+                className="rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25"
             >
                 Volver a iniciar sesión
             </Link>
@@ -91,11 +91,11 @@ function KpiCard({
     const value = failed ? '—' : loading ? '···' : String(total ?? '—');
 
     return (
-        <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-4 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/30">
+        <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-4 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/30">
             <p className="text-xs uppercase tracking-wide text-white/40">{label}</p>
             <p
                 className={`mt-2 text-2xl font-semibold tabular-nums ${
-                    failed ? 'text-[#D94F4F]' : 'text-white'
+                    failed ? 'text-[#E5412D]' : 'text-white'
                 }`}
             >
                 {value}
@@ -185,7 +185,7 @@ export default function ControlDashboard() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Buscar por nombre, email, código o estado…"
-                    className="w-full rounded-full border border-white/10 bg-[#09090d]/80 py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 backdrop-blur-md transition-all duration-300 ease-out focus:border-[#ecb613]/50 focus:outline-none"
+                    className="w-full rounded-full border border-white/10 bg-[#09090d]/80 py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 backdrop-blur-md transition-all duration-300 ease-out focus:border-[#FFEEC8]/50 focus:outline-none"
                 />
             </div>
 
@@ -201,7 +201,7 @@ export default function ControlDashboard() {
                             aria-pressed={active}
                             className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-all duration-300 ease-out ${
                                 active
-                                    ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-[#ecb613]'
+                                    ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 text-[#FFEEC8]'
                                     : 'border-white/10 bg-white/5 text-white/60 hover:border-white/25 hover:text-white'
                             }`}
                         >

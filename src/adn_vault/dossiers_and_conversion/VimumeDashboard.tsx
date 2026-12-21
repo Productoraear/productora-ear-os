@@ -63,7 +63,7 @@ export default function VimumeDashboard() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 
                 <div className="flex items-center gap-6 relative z-10">
-                    <div className="w-20 h-20 bg-black rounded-3xl flex items-center justify-center text-[#d4a855] border border-[#d4a855]/30 shadow-[0_0_40px_rgba(212,168,85,0.1)]">
+                    <div className="w-20 h-20 bg-black rounded-3xl flex items-center justify-center text-[#BDBAB3] border border-[#BDBAB3]/30 shadow-[0_0_40px_rgba(212,168,85,0.1)]">
                         <Waves size={40} className="text-blue-400 animate-pulse" />
                     </div>
                     <div>
@@ -79,7 +79,7 @@ export default function VimumeDashboard() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
                     {[
                         { label: 'Pacientes', val: '128', icon: User, color: 'text-blue-400' },
-                        { label: 'Sesiones', val: '2,450', icon: Activity, color: 'text-[#d4a855]' },
+                        { label: 'Sesiones', val: '2,450', icon: Activity, color: 'text-[#BDBAB3]' },
                         { label: 'Sincronía', val: '99.8%', icon: ShieldCheck, color: 'text-emerald-500' },
                         { label: 'ROI Social', val: '€50K+', icon: TrendingUp, color: 'text-zinc-500' }
                     ].map((st, i) => (
@@ -196,7 +196,7 @@ export default function VimumeDashboard() {
                                     <p className="text-sm text-zinc-300 font-bold leading-relaxed italic uppercase">
                                         "Estabilidad observada en el lóbulo temporal tras 4 semanas de estimulación auditiva controlada. El paciente responde positivamente a frecuencias de 40Hz Gamma."
                                     </p>
-                                    <div className="pt-4 flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-[#d4a855]">
+                                    <div className="pt-4 flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-[#BDBAB3]">
                                         <Zap size={14} /> Recomendación: Incrementar Doppler Sónico
                                     </div>
                                 </div>
@@ -251,7 +251,7 @@ export default function VimumeDashboard() {
                             </button>
                             <button 
                                 onClick={() => router.push('/vimume/hermes/dashboard')}
-                                className="px-8 py-3 bg-[#d4a855] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#d4a855]/10"
+                                className="px-8 py-3 bg-[#BDBAB3] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#BDBAB3]/10"
                             >
                                 Generar Reporte Médico
                             </button>

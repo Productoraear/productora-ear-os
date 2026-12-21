@@ -45,9 +45,9 @@ const RagFaqFallback: React.FC = () => (
 
 const TAG_COLORS: Record<VimumeSovereignFAQ['authorityTag'], { bg: string; text: string; border: string }> = {
   NEUROCIENCIA: { bg: 'bg-[#8b5cf6]/10', text: 'text-[#8b5cf6]', border: 'border-[#8b5cf6]/30' },
-  AUDIOLOGIA: { bg: 'bg-[#D94F4F]/10', text: 'text-[#D94F4F]', border: 'border-[#D94F4F]/30' },
-  ESTADISTICA: { bg: 'bg-[#AAD6CD]/10', text: 'text-[#AAD6CD]', border: 'border-[#AAD6CD]/30' },
-  FISCAL_LEGAL: { bg: 'bg-[#ecb613]/10', text: 'text-[#ecb613]', border: 'border-[#ecb613]/30' },
+  AUDIOLOGIA: { bg: 'bg-[#E5412D]/10', text: 'text-[#E5412D]', border: 'border-[#E5412D]/30' },
+  ESTADISTICA: { bg: 'bg-[#FFEEC8]/10', text: 'text-[#FFEEC8]', border: 'border-[#FFEEC8]/30' },
+  FISCAL_LEGAL: { bg: 'bg-[#FFEEC8]/10', text: 'text-[#FFEEC8]', border: 'border-[#FFEEC8]/30' },
   CONCERTACION_B2G: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30' },
   IDENTIDAD: { bg: 'bg-pink-500/10', text: 'text-pink-400', border: 'border-pink-500/30' }
 };
@@ -84,7 +84,7 @@ export function VimumeRagFaqSection() {
 
         {/* CONTADOR */}
         <div className="text-xs font-mono text-zinc-400 bg-black/60 px-4 py-2 rounded-2xl border border-white/10 flex items-center gap-2 w-fit">
-          <Sparkles size={14} className="text-[#ecb613]" />
+          <Sparkles size={14} className="text-[#FFEEC8]" />
           <span>3.997 Docs RAG Indexados</span>
         </div>
       </div>

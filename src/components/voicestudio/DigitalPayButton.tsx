@@ -64,7 +64,7 @@ const TIERS: {
   price: string;
   badge: string;
   icon: React.ReactNode;
-  accent: "#ecb613" | "#ecb613";
+  accent: "#FFEEC8" | "#FFEEC8";
   features: string[];
 }[] = [
   {
@@ -73,7 +73,7 @@ const TIERS: {
     price: "49 €",
     badge: "CANCIÓN PERSONALIZADA",
     icon: <Sparkles className="w-5 h-5" />,
-    accent: "#ecb613",
+    accent: "#FFEEC8",
     features: ["Voz clonada de Edwin Agudelo", "Letra de 5 historias", "Master FLAC 24-bit"],
   },
   {
@@ -82,7 +82,7 @@ const TIERS: {
     price: "99 €",
     badge: "CANCIÓN + VIDEOCLIP IA",
     icon: <Film className="w-5 h-5" />,
-    accent: "#ecb613",
+    accent: "#FFEEC8",
     features: ["Todo lo del plan Estándar", "Videoclip cinemático Higgsfield", "Entrega MP4 H.265 masterizada"],
   },
 ];
@@ -188,7 +188,7 @@ function DigitalPayButtonContent({ details, onCheckoutComplete }: DigitalPayButt
       </div>
 
       {error && (
-        <p className="mt-4 text-sm text-[#D94F4F] flex items-center gap-2">
+        <p className="mt-4 text-sm text-[#E5412D] flex items-center gap-2">
           <ShieldCheck className="w-4 h-4" />
           {error}
         </p>

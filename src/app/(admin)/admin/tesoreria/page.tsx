@@ -124,9 +124,9 @@ class TreasuryErrorBoundary extends Component<
           </p>
           <button
             onClick={this.handleRetry}
-            className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-white hover:border-[#ecb613]/50 transition-all text-xs font-mono"
+            className="mt-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-white hover:border-[#FFEEC8]/50 transition-all text-xs font-mono"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#ecb613]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#FFEEC8]" />
             Reintentar
           </button>
         </div>
@@ -237,7 +237,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
             <span>/</span>
             <span>Finanzas</span>
             <span>/</span>
-            <span className="text-[#ecb613] font-bold">Tesorería &amp; Stripe</span>
+            <span className="text-[#FFEEC8] font-bold">Tesorería &amp; Stripe</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-syne uppercase mt-1">
             Tesorería &amp; Depósitos Price-Lock {DEPOSITO_STRIPE_EUR.toFixed(0)}€
@@ -249,16 +249,16 @@ function TesoreriaAdminCatminContent(): ReactNode {
             onClick={() => {
               void fetchTreasury();
             }}
-            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#ecb613]/50 transition-all"
+            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-all"
             title="Sincronizar con Stripe"
           >
-            <RefreshCw className={`w-4 h-4 text-[#ecb613] ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 text-[#FFEEC8] ${loading ? 'animate-spin' : ''}`} />
           </button>
 
           <button
             type="button"
             onClick={handleStripeCheckout}
-            className="px-3 py-1.5 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-extrabold text-xs font-mono flex items-center gap-1.5 transition-all shadow-md shadow-[#ecb613]/20"
+            className="px-3 py-1.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-extrabold text-xs font-mono flex items-center gap-1.5 transition-all shadow-md shadow-[#FFEEC8]/20"
           >
             <CreditCard className="w-3.5 h-3.5" />
             <span>+ Stripe Checkout {DEPOSITO_STRIPE_EUR.toFixed(0)}€</span>
@@ -273,7 +273,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
             <span>Webhook n8n</span>
           </button>
 
-          <div className="flex items-center gap-2 bg-[#ecb613]/10 border border-[#ecb613]/30 px-3 py-1.5 rounded-xl text-xs font-mono text-[#ecb613]">
+          <div className="flex items-center gap-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1.5 rounded-xl text-xs font-mono text-[#FFEEC8]">
             <Lock className="w-3.5 h-3.5" />
             <span>Split {artistPct}/{earOsPct}/{vimumePct} Inmutable</span>
           </div>
@@ -285,7 +285,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
       {/* ===================================================================== */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* Card 1: Total Señales */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Total Señales Custodia</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
@@ -323,18 +323,18 @@ function TesoreriaAdminCatminContent(): ReactNode {
         </div>
 
         {/* Card 3: Plataforma EAR OS */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Infraestructura EAR OS ({earOsPct}%)</span>
-            <div className="w-8 h-8 rounded-lg bg-[#ecb613]/10 flex items-center justify-center">
-              <DollarSign className="w-4 h-4 text-[#ecb613]" />
+            <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 flex items-center justify-center">
+              <DollarSign className="w-4 h-4 text-[#FFEEC8]" />
             </div>
           </div>
-          <div className="text-2xl font-bold font-mono text-[#ecb613]">
+          <div className="text-2xl font-bold font-mono text-[#FFEEC8]">
             {data ? `${data.metrics.earOsSplit} €` : '0,00 €'}
           </div>
           <p className="text-[11px] text-zinc-400 mt-1">Pasarela, telemetría y hosting</p>
-          <div className="mt-2 flex items-center text-xs font-mono text-[#ecb613] font-medium">
+          <div className="mt-2 flex items-center text-xs font-mono text-[#FFEEC8] font-medium">
             <TrendingUp className="mr-1 h-3.5 w-3.5" />
             Cero Cuotas Fijas
           </div>
@@ -403,7 +403,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-zinc-500 text-[10px]">{tx.id}</span>
-                    <span className="font-mono text-[#ecb613] text-[10px] bg-[#ecb613]/10 px-1.5 py-0.2 rounded border border-[#ecb613]/20">
+                    <span className="font-mono text-[#FFEEC8] text-[10px] bg-[#FFEEC8]/10 px-1.5 py-0.2 rounded border border-[#FFEEC8]/20">
                       {tx.hash}
                     </span>
                   </div>
@@ -466,7 +466,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -490,7 +490,7 @@ function TesoreriaAdminCatminContent(): ReactNode {
                   href={activeResult.downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Abrir / Descargar</span>

@@ -13,7 +13,7 @@
  *   3. TIMEOUT 8 s en la llamada externa (INV-17). Sin motor configurado o
  *      ante error se declara `mode:"SIMULADO"` con los datos reales.
  *   4. ESTADO HONESTO (AF-1): `probed` / `source` / `mode` / `checkedAt`.
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -39,7 +39,7 @@ async function AssistantSection({ meta }: { meta: AssistantMeta }) {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Asistente</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista no
@@ -78,11 +78,11 @@ async function AssistantSection({ meta }: { meta: AssistantMeta }) {
             maxLength={500}
             defaultValue={meta.question ?? ''}
             placeholder="Ej: ¿cuántas reproducciones hubo los últimos 30 días?"
-            className="w-full flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#ecb613]/50"
+            className="w-full flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#FFEEC8]/50"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#ecb613] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
           >
             <Send size={12} aria-hidden="true" />
             Consultar

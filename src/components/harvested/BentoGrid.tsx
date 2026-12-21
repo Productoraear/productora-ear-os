@@ -33,11 +33,11 @@ export function BentoGridItem({
 }: BentoItem) {
   return (
     <div
-      className={`row-span-1 rounded-3xl group/bento hover:shadow-2xl transition duration-300 shadow-input p-5 bg-[#09090d]/80 border border-white/10 justify-between flex flex-col space-y-4 hover:border-[#ecb613]/50 ${className || ''}`}
+      className={`row-span-1 rounded-3xl group/bento hover:shadow-2xl transition duration-300 shadow-input p-5 bg-[#09090d]/80 border border-white/10 justify-between flex flex-col space-y-4 hover:border-[#FFEEC8]/50 ${className || ''}`}
     >
       {header}
       <div className="group-hover/bento:translate-x-2 transition duration-200">
-        <div className="flex items-center gap-2 mb-2 text-[#ecb613]">
+        <div className="flex items-center gap-2 mb-2 text-[#FFEEC8]">
           {icon}
           <div className="font-syne font-bold text-white text-base">
             {title}

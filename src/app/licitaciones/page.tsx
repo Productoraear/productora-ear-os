@@ -80,7 +80,7 @@ const licitacionesSchema = {
 
 export default function LicitacionesPage(): React.JSX.Element {
   return (
-    <main className="w-full max-w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-16">
+    <main className="w-full max-w-full overflow-x-hidden bg-[#080807] text-white pt-24 pb-16">
       <B2GFaqJsonLd />
       <script
         type="application/ld+json"
@@ -91,7 +91,7 @@ export default function LicitacionesPage(): React.JSX.Element {
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mb-8">
         <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 sm:p-8 backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
               <Landmark size={14} />
               Marco Legal LCSP Art. 118 · Techo Preventivo {AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € (&lt; {LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €)
             </div>
@@ -106,7 +106,7 @@ export default function LicitacionesPage(): React.JSX.Element {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/licitaciones/expediente"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#ecb613] text-black font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#ffe066] transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] hover:scale-105"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FFEEC8] text-black font-mono font-bold text-xs uppercase tracking-wider hover:bg-[#ffe066] transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] hover:scale-105"
             >
               <FileText size={15} />
               <span>Ver Expediente Tipo</span>
@@ -116,7 +116,7 @@ export default function LicitacionesPage(): React.JSX.Element {
               href="/b2g"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all"
             >
-              <Scale size={15} className="text-[#ecb613]" />
+              <Scale size={15} className="text-[#FFEEC8]" />
               <span>Portal Institucional B2G</span>
             </Link>
           </div>
@@ -129,7 +129,7 @@ export default function LicitacionesPage(): React.JSX.Element {
       {/* CÓDIGOS CPV OFICIALES, MEMORIA ACÚSTICA Y RETORNO SOCIAL VIMUME */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 space-y-6">
         <div className="rounded-3xl bg-[#09090d]/85 border border-white/10 p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#ecb613] font-mono font-bold mb-4">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#FFEEC8] font-mono font-bold mb-4">
             <Scale size={15} />
             Clasificación CPV Oficial Vinculada al Expediente
           </div>
@@ -139,7 +139,7 @@ export default function LicitacionesPage(): React.JSX.Element {
                 key={entry.code}
                 className="rounded-2xl bg-black/40 border border-white/10 p-4 space-y-1.5"
               >
-                <div className="font-mono text-sm font-bold text-[#ecb613]">{entry.code}</div>
+                <div className="font-mono text-sm font-bold text-[#FFEEC8]">{entry.code}</div>
                 <div className="text-sm font-semibold text-white">{entry.title}</div>
                 <p className="text-xs text-zinc-400 leading-relaxed">{entry.scope}</p>
               </div>
@@ -149,7 +149,7 @@ export default function LicitacionesPage(): React.JSX.Element {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-3xl bg-[#09090d]/85 border border-white/10 p-6 sm:p-8 space-y-3">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#ecb613] font-mono font-bold">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#FFEEC8] font-mono font-bold">
               <Volume2 size={16} />
               Memoria Técnica Acústica · Ley 37/2003
             </div>
@@ -179,7 +179,7 @@ export default function LicitacionesPage(): React.JSX.Element {
       {/* BLINDAJE JURÍDICO & TARIFA SSOT */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-10">
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 sm:p-12 transition-all duration-500 hover:border-white/20">
-          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-[#ecb613] font-mono font-bold">
+          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-mono font-bold">
             <ShieldCheck size={16} />
             Garantía Jurídica &amp; Control Fail-Closed FACe
           </div>

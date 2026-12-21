@@ -77,9 +77,9 @@ export default function MariachiEscaparateEdwin() {
   };
 
   return (
-    <section id="artista-destacado" className="relative rounded-[2.5rem] bg-gradient-to-b from-[#09090f] via-[#050508] to-[#030305] border border-[#ecb613]/30 p-6 md:p-12 overflow-hidden shadow-2xl">
+    <section id="artista-destacado" className="relative rounded-[2.5rem] bg-gradient-to-b from-[#09090f] via-[#050508] to-[#080807] border border-[#FFEEC8]/30 p-6 md:p-12 overflow-hidden shadow-2xl">
       {/* Resplandor decorativo */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-600/5 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative z-10 space-y-8">
@@ -91,13 +91,13 @@ export default function MariachiEscaparateEdwin() {
         )}
         {/* Encabezado y Badges */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
             <Award size={14} />
             ARTISTA DESTACADO // ARTISTAS EUROPA · GÉNERO MARIACHI
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-[11px] font-mono">
-            <HeartHandshake size={13} className="text-[#ecb613]" />
+            <HeartHandshake size={13} className="text-[#FFEEC8]" />
             Trabajo en Positivo · Calidad & Distinción
           </div>
         </div>
@@ -107,12 +107,12 @@ export default function MariachiEscaparateEdwin() {
           {/* Columna Izquierda: Información Artística */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613]">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8]">
                 Voz Tenor Solista de Gala & Dirección Orquestal
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight mt-1">
                 Edwin Agudelo <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-amber-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-500">
                   Mariachi de Gala Edwin Agudelo
                 </span>
               </h2>
@@ -126,11 +126,11 @@ export default function MariachiEscaparateEdwin() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-white/70 pt-2">
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <CheckCircle2 size={16} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={16} className="text-[#FFEEC8] shrink-0" />
                 <span>Disponible como <strong>Solista Premium</strong></span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <CheckCircle2 size={16} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={16} className="text-[#FFEEC8] shrink-0" />
                 <span>Ensamble Monumental: <strong>mínimo 6 integrantes</strong></span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
@@ -138,7 +138,7 @@ export default function MariachiEscaparateEdwin() {
                 <span>Formación adaptada al límite de ruido de la finca</span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/[0.03] border border-white/5">
-                <Sparkles size={16} className="text-[#ecb613] shrink-0" />
+                <Sparkles size={16} className="text-[#FFEEC8] shrink-0" />
                 <span>Bloqueo exclusivo de fecha en agenda</span>
               </div>
             </div>
@@ -147,7 +147,7 @@ export default function MariachiEscaparateEdwin() {
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <a
                 href="#cotizador-uber"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all shadow-lg shadow-[#ecb613]/20"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20"
               >
                 <Calendar size={15} />
                 Cotizar y Asegurar Fecha (100 €)
@@ -163,15 +163,15 @@ export default function MariachiEscaparateEdwin() {
             </div>
 
             {/* ARCHIVO HISTÓRICO: REPERTORIO CANÓNICO */}
-            <div className="rounded-3xl bg-black/30 border border-[#ecb613]/15 p-5 space-y-3">
+            <div className="rounded-3xl bg-black/30 border border-[#FFEEC8]/15 p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8]">
                   <Music size={12} />
                   Repertorio del archivo
                 </span>
                 <a
                   href="#mundo-del-mariachi"
-                  className="text-[10px] font-mono text-white/50 hover:text-[#ecb613] transition-colors duration-300 ease-out"
+                  className="text-[10px] font-mono text-white/50 hover:text-[#FFEEC8] transition-colors duration-300 ease-out"
                 >
                   Ver los {MUNDO_DEL_MARIACHI_REPERTOIRE.length} temas →
                 </a>
@@ -180,7 +180,7 @@ export default function MariachiEscaparateEdwin() {
                 {MUNDO_DEL_MARIACHI_REPERTOIRE.slice(0, 8).map((song) => (
                   <span
                     key={song.id}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/70 transition-colors duration-300 ease-out hover:border-[#ecb613]/30"
+                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/70 transition-colors duration-300 ease-out hover:border-[#FFEEC8]/30"
                   >
                     {song.title}
                   </span>
@@ -198,13 +198,13 @@ export default function MariachiEscaparateEdwin() {
           {/* Columna Derecha: Tarjetas de Servicios y Productos de Autor */}
           <div className="lg:col-span-5 space-y-4">
             {AUTHOR_PRODUCTS.map((product) => (
-              <div key={product.id} className="p-5 rounded-3xl bg-black/40 border border-[#ecb613]/20 space-y-3">
+              <div key={product.id} className="p-5 rounded-3xl bg-black/40 border border-[#FFEEC8]/20 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1.5">
                     {product.icon === 'disc' ? <Disc size={13} /> : <Video size={13} />}
                     {product.icon === 'disc' ? 'PRODUCTO EXCLUSIVO DE ESTUDIO' : 'VÍDEO DEDICATORIA CINEMATOGRÁFICA'}
                   </span>
-                  <span className="text-xs font-mono font-bold text-white px-2.5 py-0.5 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/30">
+                  <span className="text-xs font-mono font-bold text-white px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/30">
                     {product.amount} €
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export default function MariachiEscaparateEdwin() {
                   <button
                     onClick={() => handleAuthorProduct(product.id)}
                     disabled={processingId === product.id}
-                    className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
                   >
                     <CreditCard size={12} />
                     {processingId === product.id ? 'Conectando...' : `Contratar en Stripe (${product.amount} €) →`}

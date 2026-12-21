@@ -35,7 +35,7 @@ export const SOVEREIGN_PROFILES = [
       { label: 'Cumpleaños VIP', href: '/artistas/cumpleanos' },
       { label: 'Serenatas', href: '/artistas/edwin-agudelo' }
     ],
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     icon: Heart,
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop'
   },
@@ -250,21 +250,21 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
   const acousticWatts = pax * 12;
 
   return (
-    <div className="bg-[#050505] text-white min-h-screen selection:bg-[#ecb613] selection:text-black font-sans pb-24 relative overflow-hidden">
+    <div className="bg-[#050505] text-white min-h-screen selection:bg-[#FFEEC8] selection:text-black font-sans pb-24 relative overflow-hidden">
       {/* Dynamic Ambient Luminescence */}
-      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-[#ecb613]/10 via-[#258DCD]/5 to-transparent blur-[160px] pointer-events-none rounded-full" />
+      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-[#FFEEC8]/10 via-[#BDBAB3]/5 to-transparent blur-[160px] pointer-events-none rounded-full" />
 
       {/* 1. HERO SECTION S-CLASS */}
       <section className="pt-24 sm:pt-28 pb-10 px-4 sm:px-6 max-w-7xl mx-auto text-center relative z-20">
-        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12]/90 border border-[#ecb613]/30 shadow-[0_0_35px_rgba(236,182,19,0.15)] backdrop-blur-xl mb-6">
-          <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-pulse shadow-[0_0_10px_#ecb613]" />
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12]/90 border border-[#FFEEC8]/30 shadow-[0_0_35px_rgba(236,182,19,0.15)] backdrop-blur-xl mb-6">
+          <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-pulse shadow-[0_0_10px_#FFEEC8]" />
           <span className="text-[10px] font-mono font-bold tracking-[0.3em] uppercase text-zinc-200">
             PRODUCTORA EAR // ECOSISTEMA 360°
           </span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white font-syne max-w-5xl mx-auto leading-[1.05]">
-          Arquitectura de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white italic">Eventos, Fuego & Música</span> de Gala
+          Arquitectura de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white italic">Eventos, Fuego & Música</span> de Gala
         </h1>
 
         <p className="text-sm sm:text-base text-zinc-400 font-light max-w-3xl mx-auto mt-4 leading-relaxed">
@@ -274,7 +274,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
         <div className="mt-8 flex justify-center">
           <button
             onClick={openTunnel}
-            className="px-9 py-4 bg-gradient-to-r from-[#ecb613] to-[#d4a00e] text-black font-mono font-bold text-xs uppercase tracking-widest rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(236,182,19,0.35)] flex items-center gap-2.5 border border-amber-300/40 cursor-pointer"
+            className="px-9 py-4 bg-gradient-to-r from-[#FFEEC8] to-[#d4a00e] text-black font-mono font-bold text-xs uppercase tracking-widest rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(236,182,19,0.35)] flex items-center gap-2.5 border border-amber-300/40 cursor-pointer"
           >
             <Zap size={16} className="fill-black" />
             <span>{isOpen ? 'Configurador Desplegado' : 'Abrir Configurador de Evento'}</span>
@@ -288,7 +288,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
             return (
               <div
                 key={prof.id}
-                className="p-6 rounded-[2rem] bg-gradient-to-b from-[#111118] via-[#0b0b10] to-[#07070a] border border-white/10 hover:border-[#ecb613]/50 hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9),0_0_30px_-5px_rgba(236,182,19,0.15)] transition-all duration-400 group flex flex-col justify-between shadow-2xl relative overflow-hidden"
+                className="p-6 rounded-[2rem] bg-gradient-to-b from-[#111118] via-[#0b0b10] to-[#07070a] border border-white/10 hover:border-[#FFEEC8]/50 hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9),0_0_30px_-5px_rgba(236,182,19,0.15)] transition-all duration-400 group flex flex-col justify-between shadow-2xl relative overflow-hidden"
               >
                 <div
                   className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity bg-cover bg-center pointer-events-none mix-blend-luminosity duration-700"
@@ -348,7 +348,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
 
                   <Link
                     href={prof.href}
-                    className="w-full py-3 px-4 rounded-xl bg-white/10 group-hover:bg-[#ecb613] group-hover:text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-between transition-all mt-3 border border-white/10 group-hover:border-[#ecb613]"
+                    className="w-full py-3 px-4 rounded-xl bg-white/10 group-hover:bg-[#FFEEC8] group-hover:text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-between transition-all mt-3 border border-white/10 group-hover:border-[#FFEEC8]"
                   >
                     <span>Entrar al Portal</span>
                     <ArrowRight size={14} />
@@ -365,7 +365,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono font-bold text-[9px] uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono font-bold text-[9px] uppercase tracking-wider">
                 CATÁLOGO DE ALTA COSTURA
               </span>
               <span className="text-xs font-mono text-emerald-400">● Garantía 0 Fallos</span>
@@ -390,7 +390,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                     key={cat.id}
                     onClick={() => setActiveCategory(cat.id as any)}
                     className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer ${isSelected
-                        ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.3)] font-black'
+                        ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.3)] font-black'
                         : 'text-zinc-400 hover:text-white hover:bg-white/5'
                       }`}
                   >
@@ -404,14 +404,14 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scrollSlider('left')}
-                className="w-10 h-10 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#ecb613]/50 flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#FFEEC8]/50 flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
                 title="Deslizar a la izquierda"
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 onClick={() => scrollSlider('right')}
-                className="w-10 h-10 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#ecb613]/50 flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#FFEEC8]/50 flex items-center justify-center text-white active:scale-95 transition-all cursor-pointer"
                 title="Deslizar a la derecha"
               >
                 <ChevronRight size={18} />
@@ -431,13 +431,13 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                 key={item.id}
                 onClick={() => setSelectedItem(item)}
                 className={`min-w-[300px] sm:min-w-[350px] max-w-[350px] rounded-[2rem] p-5 transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between border relative overflow-hidden group shadow-xl ${isSelected
-                    ? 'bg-gradient-to-b from-[#181822] via-[#0f0f15] to-[#0a0a0e] border-[#ecb613] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9),0_0_30px_rgba(236,182,19,0.2)] scale-[1.02]'
+                    ? 'bg-gradient-to-b from-[#181822] via-[#0f0f15] to-[#0a0a0e] border-[#FFEEC8] shadow-[0_20px_60px_-10px_rgba(0,0,0,0.9),0_0_30px_rgba(236,182,19,0.2)] scale-[1.02]'
                     : 'bg-[#0b0b10] border-white/10 hover:border-white/20'
                   }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="px-3 py-1 rounded-full bg-[#ecb613] text-black text-[9px] font-mono font-black uppercase shadow-sm">
+                    <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[9px] font-mono font-black uppercase shadow-sm">
                       {item.badge}
                     </span>
                     <div className="flex items-center gap-1.5 text-xs font-mono text-amber-400">
@@ -465,10 +465,10 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                     </div>
                   </div>
 
-                  <h3 className="text-base font-black uppercase text-white font-syne line-clamp-1 group-hover:text-[#ecb613] transition-colors">
+                  <h3 className="text-base font-black uppercase text-white font-syne line-clamp-1 group-hover:text-[#FFEEC8] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs font-mono text-[#ecb613] truncate mt-0.5">
+                  <p className="text-xs font-mono text-[#FFEEC8] truncate mt-0.5">
                     {item.subtitle}
                   </p>
                   <p className="text-xs text-zinc-400 font-light mt-2.5 line-clamp-2 leading-relaxed">
@@ -486,12 +486,12 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-base font-black text-[#ecb613] font-mono">
+                  <span className="text-base font-black text-[#FFEEC8] font-mono">
                     {item.price} € <span className="text-[10px] font-light text-zinc-400">{item.unit}</span>
                   </span>
 
                   <button className={`px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase transition-all ${isSelected
-                      ? 'bg-[#ecb613] text-black shadow-md font-black'
+                      ? 'bg-[#FFEEC8] text-black shadow-md font-black'
                       : 'bg-white/5 text-white/80 hover:bg-white/15 border border-white/10'
                     }`}>
                     {isSelected ? '✓ Seleccionado' : 'Cotizar'}
@@ -508,7 +508,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
         <div className="bg-gradient-to-b from-[#111118] via-[#0c0c12] to-[#07070a] p-7 sm:p-10 rounded-[2.5rem] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.95)] space-y-7">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/10 pb-5">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#ecb613] block">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FFEEC8] block">
                 COTIZACIÓN INSTANTÁNEA EN VIVO
               </span>
               <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne mt-1">
@@ -528,7 +528,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
               <div className="space-y-2.5">
                 <div className="flex justify-between text-xs font-mono text-white">
                   <span>Número de Invitados / Comensales</span>
-                  <span className="text-[#ecb613] font-black text-sm">{pax} PAX</span>
+                  <span className="text-[#FFEEC8] font-black text-sm">{pax} PAX</span>
                 </div>
                 <input
                   type="range"
@@ -536,7 +536,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                   max={400}
                   value={pax}
                   onChange={e => setPax(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] h-2 bg-[#1a1a24] rounded-lg cursor-pointer border border-white/10"
+                  className="w-full accent-[#FFEEC8] h-2 bg-[#1a1a24] rounded-lg cursor-pointer border border-white/10"
                 />
                 <span className="text-[10px] font-mono text-zinc-400 block">
                   Potencia Acústica Calibrada: {acousticWatts}W RMS (sonido profesional calibrado)
@@ -547,7 +547,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
             <div className="space-y-2.5">
               <div className="flex justify-between text-xs font-mono text-white">
                 <span>Distancia Desplazamiento desde Madrid</span>
-                <span className="text-[#ecb613] font-black text-sm">{distanceKm} KM</span>
+                <span className="text-[#FFEEC8] font-black text-sm">{distanceKm} KM</span>
               </div>
               <input
                 type="range"
@@ -555,7 +555,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
                 max={300}
                 value={distanceKm}
                 onChange={e => setDistanceKm(Number(e.target.value))}
-                className="w-full accent-[#ecb613] h-2 bg-[#1a1a24] rounded-lg cursor-pointer border border-white/10"
+                className="w-full accent-[#FFEEC8] h-2 bg-[#1a1a24] rounded-lg cursor-pointer border border-white/10"
               />
               <span className="text-[10px] font-mono text-zinc-400 block">
                 Radio Provincial: {distanceKm <= 30 ? 'Desplazamiento Incluido' : `+${Math.round((distanceKm - 30) * 0.95)}€ Km`}
@@ -566,7 +566,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 bg-black/60 p-5 rounded-2xl border border-white/10">
             <div>
               <span className="text-[9px] font-mono text-zinc-400 uppercase block">Presupuesto Total</span>
-              <span className="text-xl font-black text-[#ecb613] font-mono">{totalQuote} €</span>
+              <span className="text-xl font-black text-[#FFEEC8] font-mono">{totalQuote} €</span>
             </div>
             <div>
               <span className="text-[9px] font-mono text-zinc-400 uppercase block">Depósito Stripe</span>
@@ -587,7 +587,7 @@ export const SovereignMasterEcosystemExperience: React.FC = React.memo(function 
               onClick={() => setLocked(!locked)}
               className={`w-full py-4.5 px-6 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-between cursor-pointer transition-all ${locked
                   ? 'bg-emerald-500 text-black shadow-2xl shadow-emerald-500/30'
-                  : 'bg-gradient-to-r from-[#ecb613] via-amber-400 to-[#d4a00e] text-black shadow-[0_0_40px_rgba(236,182,19,0.35)] hover:brightness-110 active:scale-98'
+                  : 'bg-gradient-to-r from-[#FFEEC8] via-amber-400 to-[#d4a00e] text-black shadow-[0_0_40px_rgba(236,182,19,0.35)] hover:brightness-110 active:scale-98'
                 }`}
             >
               <div className="flex items-center gap-2.5">

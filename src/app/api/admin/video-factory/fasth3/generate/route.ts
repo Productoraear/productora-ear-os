@@ -36,7 +36,7 @@ const DEFAULT_MUSIC =
   "Subtle acoustic classical guitar and piano chords with warm low-end resonance.";
 
 // ----------------------------------------------------------------------------
-// Security Headers (OLED #030305 / S-Class)
+// Security Headers (OLED #080807 / S-Class)
 // ----------------------------------------------------------------------------
 const SECURITY_HEADERS: Record<string, string> = {
   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",

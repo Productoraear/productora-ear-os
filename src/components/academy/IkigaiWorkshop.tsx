@@ -10,7 +10,7 @@
  *    `generateIkigaiResponse()` de su `geminiService`. Aquí el propósito se
  *    compone en local con `composeIkigaiPurpose()` (determinista, sin red).
  *  · CERO `framer-motion`, CERO iconos ajenos: solo `lucide-react` con
- *    `strokeWidth` 1.5 y estética OLED `#030305`.
+ *    `strokeWidth` 1.5 y estética OLED `#080807`.
  *  · Guardar el ejercicio NO completa el módulo: emite una `MeritEvidence`
  *    `kind:'exercise'` SIN verificador, que el motor de mérito rechaza como
  *    `SIN_VERIFICADOR` hasta que un mentor la firme (`evaluateUnlock`).
@@ -56,7 +56,7 @@ const STATUS_LABEL: Readonly<Record<EvidenceStatus, { text: string; tone: string
   NO_ENTREGADO: { text: 'Sin entregar', tone: 'border-white/10 bg-white/[0.02] text-[#a1a1aa]' },
   PENDIENTE_VERIFICADOR: {
     text: 'Entregado · pendiente de verificador',
-    tone: 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]',
+    tone: 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]',
   },
   VERIFICADO: {
     text: 'Verificado por mentor',
@@ -64,7 +64,7 @@ const STATUS_LABEL: Readonly<Record<EvidenceStatus, { text: string; tone: string
   },
   RECHAZADO: {
     text: 'Rechazado por el motor de mérito',
-    tone: 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F]',
+    tone: 'border-[#E5412D]/40 bg-[#E5412D]/10 text-[#E5412D]',
   },
 };
 
@@ -98,7 +98,7 @@ function FieldBlock({ field, value, onChange }: FieldBlockProps): React.ReactEle
         onChange={(event) => onChange(field.id, event.target.value)}
         placeholder={field.placeholder}
         aria-describedby={`ikigai-${field.id}-help ikigai-${field.id}-count`}
-        className="mt-3 w-full resize-none rounded-xl border border-white/10 bg-[#030305] p-3 text-sm text-[#f5f5f7] placeholder:text-[#52525b] focus:border-[#ecb613]/60 focus:outline-none focus:ring-1 focus:ring-[#ecb613]/40"
+        className="mt-3 w-full resize-none rounded-xl border border-white/10 bg-[#080807] p-3 text-sm text-[#f5f5f7] placeholder:text-[#52525b] focus:border-[#FFEEC8]/60 focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]/40"
       />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
         <details id={`ikigai-${field.id}-help`}>
@@ -180,7 +180,7 @@ export function IkigaiWorkshop({
         </div>
         <div className="text-right">
           <span className="font-mono text-xs text-[#a1a1aa]">Avance</span>
-          <p className="m-0 font-mono text-2xl text-[#ecb613]">{composition.completionPct}%</p>
+          <p className="m-0 font-mono text-2xl text-[#FFEEC8]">{composition.completionPct}%</p>
         </div>
       </header>
 
@@ -253,7 +253,7 @@ export function IkigaiWorkshop({
           type="button"
           onClick={handleSave}
           disabled={!canSubmit}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-3 text-sm font-semibold text-[#030305] transition-all duration-200 hover:bg-[#f5c53d] disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-[#52525b]"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-3 text-sm font-semibold text-[#080807] transition-all duration-200 hover:bg-[#f5c53d] disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-[#52525b]"
         >
           Guardar ejercicio y enviar a verificación
         </button>
@@ -265,7 +265,7 @@ export function IkigaiWorkshop({
       </div>
 
       <div aria-live="polite" className="mt-3 min-h-[1.25rem]">
-        {saveError.length > 0 && <p className="m-0 text-sm text-[#D94F4F]">{saveError}</p>}
+        {saveError.length > 0 && <p className="m-0 text-sm text-[#E5412D]">{saveError}</p>}
         {record !== null && record.accepted && (
           <p className="m-0 text-sm text-[#10b981]">
             Entrega registrada. Ningún módulo se desbloquea hasta la revisión de un mentor.

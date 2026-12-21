@@ -45,17 +45,17 @@ const COLUMNS: ColumnConfig[] = [
     key: 'PENDING',
     title: 'Entrantes',
     subtitle: 'Solicitudes por responder',
-    dot: 'bg-[#ecb613]',
+    dot: 'bg-[#FFEEC8]',
     badge: 'SLA 24h',
-    badgeClass: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]',
+    badgeClass: 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-[#FFEEC8]',
   },
   {
     key: 'ACCEPTED',
     title: 'Aceptadas',
     subtitle: 'Listas para formalizar',
-    dot: 'bg-[#ecb613]',
+    dot: 'bg-[#FFEEC8]',
     badge: 'Formalizar',
-    badgeClass: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]',
+    badgeClass: 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-[#FFEEC8]',
   },
   {
     key: 'INSTA_BOOKED',
@@ -224,7 +224,7 @@ function LeadCard({
             {badge}
           </span>
         </div>
-        <span className="text-lg font-mono font-bold text-[#ecb613] shrink-0">
+        <span className="text-lg font-mono font-bold text-[#FFEEC8] shrink-0">
           {eurFormatter.format(lead.budgetEur)}
         </span>
       </div>
@@ -260,7 +260,7 @@ function LeadCard({
               type="button"
               disabled={busy}
               onClick={() => onRespond(lead.id, 'ACCEPTED')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[11px] font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[11px] font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Check size={12} />
               Aceptar (24h)

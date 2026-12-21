@@ -46,13 +46,13 @@ const NeuralInterlinkNexus: React.FC<NeuralInterlinkNexusProps> = ({ currentCate
   return (
     <NexusErrorBoundary fallback={<NexusFallback />}>
       <Suspense fallback={<NexusFallback />}>
-        <nav className="rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/20 p-4 backdrop-blur-md">
+        <nav className="rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/20 p-4 backdrop-blur-md">
           <ul className="space-y-2">
             {links.map((link) => (
               <li key={`${link.href}-${link.title}`}>
                 <a
                   href={link.href}
-                  className="block text-white/90 hover:text-[#ecb613] transition-all duration-300 ease-out"
+                  className="block text-white/90 hover:text-[#FFEEC8] transition-all duration-300 ease-out"
                 >
                   {link.title}
                 </a>

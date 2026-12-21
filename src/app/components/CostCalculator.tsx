@@ -28,7 +28,7 @@ const AtmosphereButton = <T extends string>({ id, icon: Icon, label, active, onC
     onClick={() => onClick(id)}
     className={`flex flex-col items-center gap-4 p-8 rounded-[2.5rem] border transition-all duration-700 ${
       active 
-        ? 'bg-[#d4a855] text-black border-[#d4a855] shadow-[0_20px_60px_rgba(212,168,85,0.3)]' 
+        ? 'bg-[#BDBAB3] text-black border-[#BDBAB3] shadow-[0_20px_60px_rgba(212,168,85,0.3)]' 
         : 'bg-white/5 border-white/5 text-white/40 hover:border-white/10'
     }`}
   >
@@ -90,9 +90,9 @@ const CostCalculator: React.FC = () => {
             <motion.div 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="text-[11px] font-black uppercase tracking-[0.6em] text-[#d4a855] mb-8 flex items-center gap-4"
+              className="text-[11px] font-black uppercase tracking-[0.6em] text-[#BDBAB3] mb-8 flex items-center gap-4"
             >
-              <div className="w-12 h-[1px] bg-[#d4a855]" /> Engine Predictor v3.0
+              <div className="w-12 h-[1px] bg-[#BDBAB3]" /> Engine Predictor v3.0
             </motion.div>
             <h1 className="text-7xl md:text-9xl font-black text-white uppercase tracking-tighter leading-none mb-10 italic">
               Omni <span className="text-white/10">Stitch</span>
@@ -125,7 +125,7 @@ const CostCalculator: React.FC = () => {
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-6">
                   <div className="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center border border-white/5">
-                    <Wallet size={24} strokeWidth={1} className="text-[#d4a855]" />
+                    <Wallet size={24} strokeWidth={1} className="text-[#BDBAB3]" />
                   </div>
                   <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.4em] text-white/20 mb-1">Presupuesto Maestro</p>
@@ -140,7 +140,7 @@ const CostCalculator: React.FC = () => {
                 step="5000"
                 value={budget}
                 onChange={(e) => setBudget(parseInt(e.target.value))}
-                className="w-full h-1.5 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#d4a855]"
+                className="w-full h-1.5 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#BDBAB3]"
               />
             </div>
 
@@ -149,7 +149,7 @@ const CostCalculator: React.FC = () => {
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-6">
                   <div className="w-16 h-16 bg-white/5 rounded-3xl flex items-center justify-center border border-white/5">
-                    <Users size={24} strokeWidth={1} className="text-[#d4a855]" />
+                    <Users size={24} strokeWidth={1} className="text-[#BDBAB3]" />
                   </div>
                   <div>
                     <p className="text-[11px] font-black uppercase tracking-[0.4em] text-white/20 mb-1">Capacidad (PAX)</p>
@@ -164,7 +164,7 @@ const CostCalculator: React.FC = () => {
                 step="50"
                 value={attendees}
                 onChange={(e) => setAttendees(parseInt(e.target.value))}
-                className="w-full h-1.5 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#d4a855]"
+                className="w-full h-1.5 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#BDBAB3]"
               />
             </div>
 
@@ -177,17 +177,17 @@ const CostCalculator: React.FC = () => {
                 className="p-16 border border-white/5 rounded-[4rem] bg-gradient-to-br from-white/[0.03] to-transparent relative overflow-hidden"
               >
                 <div className="absolute top-0 right-0 p-12 opacity-10">
-                  <Activity size={100} strokeWidth={0.5} className="text-[#d4a855]" />
+                  <Activity size={100} strokeWidth={0.5} className="text-[#BDBAB3]" />
                 </div>
                 <div className="flex items-center gap-4 mb-10">
-                  <Sparkles size={18} strokeWidth={1} className="text-[#d4a855]" />
-                  <span className="text-[11px] font-black uppercase tracking-[0.5em] text-[#d4a855]">Astra Neural Recommendation</span>
+                  <Sparkles size={18} strokeWidth={1} className="text-[#BDBAB3]" />
+                  <span className="text-[11px] font-black uppercase tracking-[0.5em] text-[#BDBAB3]">Astra Neural Recommendation</span>
                 </div>
                 <h3 className="text-5xl font-black text-white uppercase tracking-tighter mb-8 italic">{selectedPackage?.name || "Bespoke System"}</h3>
                 <div className="grid grid-cols-2 gap-6">
                    {selectedPackage?.items.map((item: string, i: number) => (
                      <div key={i} className="flex items-center gap-4 text-[11px] font-black uppercase tracking-widest text-white/30">
-                       <div className="w-1.5 h-1.5 bg-[#d4a855] rounded-full" /> {item}
+                       <div className="w-1.5 h-1.5 bg-[#BDBAB3] rounded-full" /> {item}
                      </div>
                    ))}
                 </div>
@@ -220,7 +220,7 @@ const CostCalculator: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setShowPayment(true)}
-                className="w-full py-10 bg-black text-white rounded-3xl font-black uppercase tracking-[0.5em] text-[12px] flex items-center justify-center gap-5 group hover:bg-[#d4a855] transition-all shadow-2xl"
+                className="w-full py-10 bg-black text-white rounded-3xl font-black uppercase tracking-[0.5em] text-[12px] flex items-center justify-center gap-5 group hover:bg-[#BDBAB3] transition-all shadow-2xl"
               >
                 Activar Protocolo <ArrowRight size={20} strokeWidth={1} className="group-hover:translate-x-3 transition-transform" />
               </motion.button>

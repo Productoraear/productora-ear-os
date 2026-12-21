@@ -55,7 +55,7 @@ export default function MariachiCentralita() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* LADO CLIENTE */}
         <div className="rounded-3xl bg-[#060609] border border-white/10 p-6 md:p-8 space-y-5">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">Para clientes</span>
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">Para clientes</span>
           <h3 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white">
             Una sola centralita de mariachis para toda España
           </h3>
@@ -65,10 +65,10 @@ export default function MariachiCentralita() {
             ciudad por ciudad y hora por hora — nunca vendemos falsas garantías de flota que no existen.
           </p>
           <ul className="space-y-2.5 text-xs text-white/70">
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />Un número para toda España: +34 693 693 048</li>
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />Precio cerrado antes de confirmar, sin subastas</li>
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />Fecha bloqueada con 100 € descontables del total</li>
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />Solo grupos con audio/vídeo y documentación auditados</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />Un número para toda España: +34 693 693 048</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />Precio cerrado antes de confirmar, sin subastas</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />Fecha bloqueada con 100 € descontables del total</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />Solo grupos con audio/vídeo y documentación auditados</li>
           </ul>
           <a
             href="https://wa.me/34693693048?text=Hola,%20necesito%20un%20mariachi.%20Ciudad,%20fecha%20y%20hora:%20"
@@ -89,15 +89,15 @@ export default function MariachiCentralita() {
         </div>
 
         {/* LADO PROVEEDOR / MÚSICO */}
-        <div className="rounded-3xl bg-gradient-to-b from-[#13121d] to-[#07070b] border border-[#ecb613]/30 p-6 md:p-8 space-y-5">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">Para directores de grupo y músicos</span>
+        <div className="rounded-3xl bg-gradient-to-b from-[#13121d] to-[#07070b] border border-[#FFEEC8]/30 p-6 md:p-8 space-y-5">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">Para directores de grupo y músicos</span>
           <h3 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white">
             Recibe bolos ya pagados sin perseguir clientes
           </h3>
           <div className="space-y-3">
             {VALUE_STACK.map((s) => (
               <div key={s.title} className="flex gap-3 p-3 rounded-2xl bg-black/30 border border-white/5">
-                <span className="text-[#ecb613] shrink-0">{s.icon}</span>
+                <span className="text-[#FFEEC8] shrink-0">{s.icon}</span>
                 <div>
                   <h4 className="text-sm font-bold text-white">{s.title}</h4>
                   <p className="text-xs text-white/60">{s.text}</p>
@@ -107,11 +107,11 @@ export default function MariachiCentralita() {
           </div>
           <p className="text-xs text-white/50">
             Alta gratuita. Revisamos audio/vídeo y documentación antes de activar tu grupo en la red. La expansión
-            arranca en España y se replica por país o región con landings de captación hacia <code className="text-[#ecb613]">/mariachis/unirse</code>.
+            arranca en España y se replica por país o región con landings de captación hacia <code className="text-[#FFEEC8]">/mariachis/unirse</code>.
           </p>
           <Link
             href="/mariachis/unirse"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
           >
             <Users size={14} /> Dar de alta mi grupo
           </Link>
@@ -122,7 +122,7 @@ export default function MariachiCentralita() {
       <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
         {REALITY_GAPS.map((g) => (
           <div key={g.title} className="space-y-2">
-            <span className="text-[#ecb613]">{g.icon}</span>
+            <span className="text-[#FFEEC8]">{g.icon}</span>
             <h4 className="text-sm font-bold font-syne text-white">{g.title}</h4>
             <p className="text-xs text-white/60 leading-relaxed">{g.text}</p>
           </div>

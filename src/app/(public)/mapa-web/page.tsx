@@ -9,12 +9,12 @@ export default async function MapaWebPage() {
   const entries = await sitemap();
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-6 sm:p-12 font-sans">
+    <div className="min-h-screen bg-[#080807] text-white p-6 sm:p-12 font-sans">
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="inline-block px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/40 text-[#ecb613] font-mono text-xs font-bold uppercase tracking-wider">
+        <div className="inline-block px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] font-mono text-xs font-bold uppercase tracking-wider">
           Navegación S-Class Interactiva Directa
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold font-syne text-[#ecb613]">
+        <h1 className="text-3xl sm:text-4xl font-bold font-syne text-[#FFEEC8]">
           Índice Maestro de Productora EAR
         </h1>
         <p className="text-sm text-zinc-400 font-mono">
@@ -27,12 +27,12 @@ export default async function MapaWebPage() {
             return (
               <div
                 key={entry.url}
-                className="p-3.5 rounded-2xl bg-[#09090d] border border-white/10 hover:border-[#ecb613]/50 transition-all flex items-center justify-between group"
+                className="p-3.5 rounded-2xl bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex items-center justify-between group"
               >
                 <Link
                   href={path}
                   target="_blank"
-                  className="text-xs font-mono text-cyan-400 group-hover:text-[#ecb613] hover:underline truncate mr-2"
+                  className="text-xs font-mono text-cyan-400 group-hover:text-[#FFEEC8] hover:underline truncate mr-2"
                 >
                   🔗 {path}
                 </Link>

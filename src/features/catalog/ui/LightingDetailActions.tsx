@@ -37,7 +37,7 @@ export default function LightingDetailActions({ product }: { product: ChristmasL
         <button
           onClick={handleSmartLock}
           disabled={isPending}
-          className="w-full sm:w-auto flex-1 px-6 py-4 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 disabled:opacity-50 font-mono uppercase tracking-wider"
+          className="w-full sm:w-auto flex-1 px-6 py-4 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 disabled:opacity-50 font-mono uppercase tracking-wider"
         >
           {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
           Smart-Lock 72h (10 € Depósito)
@@ -53,7 +53,7 @@ export default function LightingDetailActions({ product }: { product: ChristmasL
           rel="noopener noreferrer"
           className="w-full sm:w-auto px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 border border-white/15"
         >
-          <PhoneCall className="w-4 h-4 text-[#ecb613]" /> Expediente LCSP WhatsApp
+          <PhoneCall className="w-4 h-4 text-[#FFEEC8]" /> Expediente LCSP WhatsApp
         </a>
       </div>
 

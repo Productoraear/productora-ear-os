@@ -172,22 +172,22 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black">
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           1. HERO S-CLASS: ALUMBRADO NAVIDEÑO & MOTIVOS MONUMENTALES
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative pt-28 pb-14 px-4 sm:px-6 lg:px-8 border-b border-white/10 overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#ecb613]/10 blur-[140px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#FFEEC8]/10 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-semibold uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-semibold uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             Infraestructura Lumínica S-Class · División Alumbrado Monumental Productora EAR
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
             Alumbrado Navideño & <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffd471] to-[#ecb613]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffd471] to-[#FFEEC8]">
               Motivos Monumentales 3D
             </span>
           </h1>
@@ -198,16 +198,16 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
 
           <div className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm text-neutral-300 mb-8">
             <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-              <ShieldCheck className="w-4 h-4 text-[#ecb613]" /> Pliegos LCSP / Contrato Menor (&lt;14.250€)
+              <ShieldCheck className="w-4 h-4 text-[#FFEEC8]" /> Pliegos LCSP / Contrato Menor (&lt;14.250€)
             </span>
             <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-              <Zap className="w-4 h-4 text-[#ecb613]" /> Seguridad Eléctrica Certificada 24V / 230V · IP65/IP67
+              <Zap className="w-4 h-4 text-[#FFEEC8]" /> Seguridad Eléctrica Certificada 24V / 230V · IP65/IP67
             </span>
             <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-              <Truck className="w-4 h-4 text-[#ecb613]" /> Logística Propia, Grúa Pluma y Montaje Visado
+              <Truck className="w-4 h-4 text-[#FFEEC8]" /> Logística Propia, Grúa Pluma y Montaje Visado
             </span>
             <span className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-              <Award className="w-4 h-4 text-[#ecb613]" /> Póliza de Responsabilidad Civil 1.000.000 €
+              <Award className="w-4 h-4 text-[#FFEEC8]" /> Póliza de Responsabilidad Civil 1.000.000 €
             </span>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-b border-white/10">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#ecb613]" />
+            <Layers className="w-5 h-5 text-[#FFEEC8]" />
             Líneas de Producto ({categories.length} Categorías)
           </h2>
           <span className="text-xs text-neutral-400 font-mono">
@@ -242,8 +242,8 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className={`group relative rounded-2xl overflow-hidden text-left p-4 h-36 flex flex-col justify-between border transition-all ${isSelected
-                    ? 'border-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.3)] ring-2 ring-[#ecb613]'
-                    : 'border-white/10 hover:border-[#ecb613]/50 bg-neutral-900'
+                    ? 'border-[#FFEEC8] shadow-[0_0_25px_rgba(236,182,19,0.3)] ring-2 ring-[#FFEEC8]'
+                    : 'border-white/10 hover:border-[#FFEEC8]/50 bg-neutral-900'
                   }`}
               >
                 {/* Background Image */}
@@ -256,18 +256,18 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
                 <div className="relative z-10 flex justify-between items-start">
-                  <span className="px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-[#ecb613]/40 text-[10px] font-mono text-[#ecb613] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-[#FFEEC8]/40 text-[10px] font-mono text-[#FFEEC8] font-bold">
                     {count} Refs
                   </span>
                   {isSelected && (
-                    <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-black uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-black uppercase tracking-wider">
                       Activa
                     </span>
                   )}
                 </div>
 
                 <div className="relative z-10">
-                  <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors leading-tight line-clamp-2">
+                  <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors leading-tight line-clamp-2">
                     {cat}
                   </h3>
                 </div>
@@ -290,7 +290,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
               placeholder="Buscar por referencia (CR BEAR...), nombre o medidas..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#ecb613]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
 
@@ -321,7 +321,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
             return (
               <div
                 key={prod.id}
-                className="group bg-[#0d0d0d] border border-white/10 rounded-2xl overflow-hidden hover:border-[#ecb613]/60 transition-all flex flex-col justify-between"
+                className="group bg-[#0d0d0d] border border-white/10 rounded-2xl overflow-hidden hover:border-[#FFEEC8]/60 transition-all flex flex-col justify-between"
               >
                 <div
                   className="cursor-pointer"
@@ -347,7 +347,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-80" />
 
                     <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                      <span className="px-2.5 py-1 rounded-md bg-black/90 backdrop-blur-md border border-[#ecb613]/40 font-mono text-[10px] text-[#ecb613] font-bold">
+                      <span className="px-2.5 py-1 rounded-md bg-black/90 backdrop-blur-md border border-[#FFEEC8]/40 font-mono text-[10px] text-[#FFEEC8] font-bold">
                         Ref: {prod.sku}
                       </span>
                     </div>
@@ -360,11 +360,11 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                   </div>
 
                   <div className="p-4">
-                    <span className="text-[10px] text-[#ecb613] font-mono uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] text-[#FFEEC8] font-mono uppercase tracking-wider block mb-1">
                       {prod.category}
                     </span>
 
-                    <h3 className="text-sm font-bold text-white mb-2 group-hover:text-[#ecb613] transition-colors line-clamp-2">
+                    <h3 className="text-sm font-bold text-white mb-2 group-hover:text-[#FFEEC8] transition-colors line-clamp-2">
                       {prod.name}
                     </h3>
 
@@ -393,7 +393,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
 
                 <div className="p-4 pt-0 space-y-2 border-t border-white/5 mt-2">
                   <div className="flex items-center justify-between">
-                    <div className="text-xs font-bold text-[#ecb613] font-mono">
+                    <div className="text-xs font-bold text-[#FFEEC8] font-mono">
                       {prod.priceDisplay || 'Cotización a Medida'}
                     </div>
 
@@ -404,9 +404,9 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                           setModalTab('product');
                           setActiveModalProduct(prod);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#ecb613] transition-colors bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#FFEEC8] transition-colors bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#ecb613]" /> Ficha
+                        <Eye className="w-3.5 h-3.5 text-[#FFEEC8]" /> Ficha
                       </button>
                     </div>
                   </div>
@@ -415,7 +415,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                   <button
                     onClick={() => handleSmartLock(prod)}
                     disabled={isPending}
-                    className="w-full py-2 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613] text-[#ecb613] hover:text-black border border-[#ecb613]/30 font-mono text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    className="w-full py-2 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black border border-[#FFEEC8]/30 font-mono text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                   >
                     {isLockingThis ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Lock className="w-3.5 h-3.5" />}
                     Smart-Lock 72h (100 €)
@@ -468,7 +468,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
         )}
 
         {/* Banner de Licitaciones */}
-        <div className="mt-16 text-center p-10 bg-gradient-to-br from-[#111] to-[#080808] border border-[#ecb613]/30 rounded-3xl">
+        <div className="mt-16 text-center p-10 bg-gradient-to-br from-[#111] to-[#080808] border border-[#FFEEC8]/30 rounded-3xl">
           <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
             Expediente Técnico Completo & Licitaciones Municipales LCSP · Productora EAR
           </h3>
@@ -484,7 +484,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
               })}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#ecb613] text-black font-bold text-sm hover:brightness-110 transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#FFEEC8] text-black font-bold text-sm hover:brightness-110 transition-all shadow-lg"
             >
               <PhoneCall className="w-4 h-4" /> Hablar con Asesor Técnico de Licitaciones
             </a>
@@ -497,12 +497,12 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {activeModalProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl bg-[#0c0c0c] border border-[#ecb613]/50 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)] max-h-[90vh] flex flex-col">
+          <div className="relative w-full max-w-4xl bg-[#0c0c0c] border border-[#FFEEC8]/50 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)] max-h-[90vh] flex flex-col">
 
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 border-b border-white/10 bg-black/40">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs font-bold">
                   Ref: {activeModalProduct.sku}
                 </span>
                 <span className="text-xs text-neutral-400 font-mono hidden sm:inline">
@@ -535,7 +535,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                     className="w-full h-full object-contain max-h-[420px] rounded-xl transition-all duration-300"
                   />
                   {modalTab === 'page' && (
-                    <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-[#ecb613]/40 text-[10px] font-mono text-[#ecb613]">
+                    <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-[#FFEEC8]/40 text-[10px] font-mono text-[#FFEEC8]">
                       Lámina Oficial Catálogo 2026 · Pág. {activeModalProduct.cataloguePage || '1'}
                     </div>
                   )}
@@ -546,7 +546,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                   <button
                     type="button"
                     onClick={() => setModalTab('product')}
-                    className={`flex-1 min-w-[110px] py-1.5 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${modalTab === 'product' ? 'bg-[#ecb613] text-black shadow-md' : 'bg-white/5 text-neutral-400 hover:text-white border border-white/10'
+                    className={`flex-1 min-w-[110px] py-1.5 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${modalTab === 'product' ? 'bg-[#FFEEC8] text-black shadow-md' : 'bg-white/5 text-neutral-400 hover:text-white border border-white/10'
                       }`}
                   >
                     Foto Individual
@@ -555,7 +555,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                     <button
                       type="button"
                       onClick={() => setModalTab('page')}
-                      className={`flex-1 min-w-[110px] py-1.5 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${modalTab === 'page' ? 'bg-[#ecb613] text-black shadow-md' : 'bg-white/5 text-neutral-400 hover:text-white border border-white/10'
+                      className={`flex-1 min-w-[110px] py-1.5 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${modalTab === 'page' ? 'bg-[#FFEEC8] text-black shadow-md' : 'bg-white/5 text-neutral-400 hover:text-white border border-white/10'
                         }`}
                     >
                       Lámina (Pág. {activeModalProduct.cataloguePage || '1'})
@@ -605,7 +605,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                 <div className="space-y-3 pt-2 border-t border-white/10">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] text-neutral-400 uppercase font-mono">Tarifa Oficial</span>
-                    <span className="text-xl font-black text-[#ecb613] font-mono">
+                    <span className="text-xl font-black text-[#FFEEC8] font-mono">
                       {activeModalProduct.priceDisplay || 'Bajo Presupuesto'}
                     </span>
                   </div>
@@ -613,7 +613,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                   <button
                     onClick={() => handleSmartLock(activeModalProduct)}
                     disabled={isPending}
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 disabled:opacity-50 font-mono uppercase tracking-wider cursor-pointer"
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 disabled:opacity-50 font-mono uppercase tracking-wider cursor-pointer"
                   >
                     {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
                     Smart-Lock 72h ({formatEurCopy(DEPOSITO_STRIPE_EUR)} Depósito SHA-256)
@@ -630,7 +630,7 @@ export default function ChristmasLightingCatalogView({ products, categories, ini
                       rel="noopener noreferrer"
                       className="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 border border-white/15"
                     >
-                      <PhoneCall className="w-3.5 h-3.5 text-[#ecb613]" /> Solicitar Pliego
+                      <PhoneCall className="w-3.5 h-3.5 text-[#FFEEC8]" /> Solicitar Pliego
                     </a>
 
                     <Link

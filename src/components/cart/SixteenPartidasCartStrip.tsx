@@ -69,7 +69,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
       className="space-y-3 rounded-card border border-[#1E1E26] bg-[#08080C] p-4 shadow-inset-hairline"
     >
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#C9C4B8]">
-        <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
           Carrito resiliente · {target.count} partidas
         </span>
         <span className="flex items-center gap-1.5 tabular-nums">
@@ -110,7 +110,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
           type="button"
           onClick={loadAllPartidas}
           data-testid="sixteen-partidas-load"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#ecb613]/50 px-4 text-xs font-semibold text-[#ecb613] transition-colors duration-150 ease-out hover:border-[#ecb613] hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#FFEEC8]/50 px-4 text-xs font-semibold text-[#FFEEC8] transition-colors duration-150 ease-out hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           {loadedOnce ? <Check size={13} aria-hidden="true" /> : null}
           Cargar las {target.count} partidas
@@ -118,7 +118,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
         <button
           type="button"
           onClick={clearCart}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/[0.14] px-4 text-xs font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/[0.14] px-4 text-xs font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <RotateCcw size={13} strokeWidth={1.75} aria-hidden="true" /> Vaciar
         </button>
@@ -126,7 +126,7 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
         <span
           data-testid="cart-stack-invariant"
           className={`ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider ${
-            stackOk ? 'text-[#57d99a]' : 'text-[#D94F4F]'
+            stackOk ? 'text-[#57d99a]' : 'text-[#E5412D]'
           }`}
         >
           {stackOk ? <Check size={12} aria-hidden="true" /> : <AlertTriangle size={12} aria-hidden="true" />}
@@ -135,12 +135,12 @@ export function SixteenPartidasCartStrip({ measuredWidthPx = 375 }: SixteenParti
       </div>
 
       {lastRemovedItem !== null ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/[0.06] p-2.5 text-xs text-[#ecb613]">
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] p-2.5 text-xs text-[#FFEEC8]">
           <span className="truncate font-mono">«{lastRemovedItem.name}» eliminado</span>
           <button
             type="button"
             onClick={undoRemove}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#ecb613]/50 px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors hover:bg-[#ecb613]/10"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#FFEEC8]/50 px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors hover:bg-[#FFEEC8]/10"
           >
             <Undo2 size={11} aria-hidden="true" /> Deshacer
           </button>

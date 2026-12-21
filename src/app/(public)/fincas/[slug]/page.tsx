@@ -267,18 +267,18 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
         data-ear-asin={asin}
         data-ear-entity-name={publicName}
         data-ear-category="Fincas"
-        className="min-h-screen bg-[#030305] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8 font-sans"
+        className="min-h-screen bg-[#080807] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8 font-sans"
       >
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/fincas"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-[#ecb613] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-[#FFEEC8] transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Catálogo de Fincas</span>
             </Link>
-            <span className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[10px] uppercase tracking-widest">
+            <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] uppercase tracking-widest">
               {asin}
             </span>
           </div>
@@ -287,14 +287,14 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
             <div className="lg:col-span-7 space-y-6">
               <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden border border-white/10 bg-[#09090d]">
                 <img src={coverImg} alt={publicName} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[10px] uppercase">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] uppercase">
                   <ShieldCheck size={12} /> Finca Homologada S-Class
                 </span>
               </div>
 
               <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-white/10 space-y-4">
-                <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613] flex items-center gap-1.5">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] flex items-center gap-1.5">
                   <MapPin size={13} /> {catalogFinca.location} ({catalogFinca.provincia})
                 </p>
                 <h1 className="text-2xl sm:text-4xl font-black font-syne text-white leading-tight">
@@ -307,25 +307,25 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono text-xs">
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
                     <span className="text-[10px] text-zinc-400 flex items-center gap-1">
-                      <Users size={12} className="text-[#ecb613]" /> Aforo
+                      <Users size={12} className="text-[#FFEEC8]" /> Aforo
                     </span>
                     <span className="text-white font-bold mt-1 block">{catalogFinca.capacidadMaxPax} pax</span>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
                     <span className="text-[10px] text-zinc-400 flex items-center gap-1">
-                      <Zap size={12} className="text-[#ecb613]" /> Potencia
+                      <Zap size={12} className="text-[#FFEEC8]" /> Potencia
                     </span>
                     <span className="text-white font-bold mt-1 block">{catalogFinca.potenciaKw} kW</span>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
                     <span className="text-[10px] text-zinc-400 flex items-center gap-1">
-                      <Volume2 size={12} className="text-[#ecb613]" /> Acústica
+                      <Volume2 size={12} className="text-[#FFEEC8]" /> Acústica
                     </span>
                     <span className="text-white font-bold mt-1 block">{catalogFinca.limiteAcustico.exteriorDBA} dBA</span>
                   </div>
                   <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
                     <span className="text-[10px] text-zinc-400 flex items-center gap-1">
-                      <Building2 size={12} className="text-[#ecb613]" /> Póliza RC
+                      <Building2 size={12} className="text-[#FFEEC8]" /> Póliza RC
                     </span>
                     <span className="text-white font-bold mt-1 block">
                       {catalogFinca.polizaRC.coberturaEuros.toLocaleString('es-ES')} €
@@ -351,9 +351,9 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
               </div>
             </div>
 
-            <aside className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-[#ecb613]/30 space-y-6 lg:sticky lg:top-28">
+            <aside className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 space-y-6 lg:sticky lg:top-28">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                   Bloqueo de Visita Técnica & Reserva
                 </span>
                 <div className="text-3xl font-black font-syne text-white">
@@ -364,20 +364,20 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
               <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between text-zinc-400">
                   <span className="flex items-center gap-1.5">
-                    <Lock size={12} className="text-[#ecb613]" /> Contacto del recinto:
+                    <Lock size={12} className="text-[#FFEEC8]" /> Contacto del recinto:
                   </span>
                   <span>{maskedPhone}</span>
                 </div>
                 <div className="flex items-center justify-between text-zinc-300">
                   <span>Atención oficial EAR OS:</span>
-                  <span className="text-[#ecb613] font-bold">{CENTRALITA.display}</span>
+                  <span className="text-[#FFEEC8] font-bold">{CENTRALITA.display}</span>
                 </div>
               </div>
 
               <div className="space-y-3">
                 <Link
                   href={calendarHref}
-                  className="w-full py-3.5 px-5 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-syne font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3.5 px-5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-syne font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                 >
                   <Calendar size={15} />
                   <span>Ver agenda y bloquear ({DEPOSITO_STRIPE_EUR} €)</span>
@@ -397,7 +397,7 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
                   href={contractHref}
                   className="w-full py-3.5 px-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                 >
-                  <ShieldCheck size={15} className="text-[#ecb613]" />
+                  <ShieldCheck size={15} className="text-[#FFEEC8]" />
                   <span>Expediente contractual B2B</span>
                 </Link>
 
@@ -405,7 +405,7 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
                   href={CENTRALITA.tel}
                   className="w-full py-3 px-5 rounded-2xl bg-white/[0.03] hover:bg-white/10 border border-white/10 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Phone size={13} className="text-[#ecb613]" />
+                  <Phone size={13} className="text-[#FFEEC8]" />
                   <span>{CENTRALITA.display}</span>
                 </a>
               </div>
@@ -474,18 +474,18 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
       data-ear-asin={asin}
       data-ear-entity-name={displayName}
       data-ear-category="Fincas"
-      className="min-h-screen bg-[#030305] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8 font-sans"
+      className="min-h-screen bg-[#080807] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8 font-sans"
     >
       <div className="max-w-6xl mx-auto space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/fincas"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-[#FFEEC8] transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Catálogo de Fincas</span>
           </Link>
-          <span className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[10px] uppercase tracking-widest">
+          <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] uppercase tracking-widest">
             {asin}
           </span>
         </div>
@@ -494,11 +494,11 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
           <div className="lg:col-span-7 space-y-6">
             <div className="relative h-72 sm:h-96 rounded-3xl overflow-hidden border border-white/10 bg-[#09090d]">
               <img src={coverImg} alt={displayName} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent" />
             </div>
 
             <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-white/10 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613] flex items-center gap-1.5">
+              <p className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] flex items-center gap-1.5">
                 <MapPin size={13} /> {locationLabel}
               </p>
               <h1 className="text-2xl sm:text-4xl font-black font-syne text-white leading-tight">
@@ -512,9 +512,9 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
             </div>
           </div>
 
-          <aside className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-[#ecb613]/30 space-y-6 lg:sticky lg:top-28">
+          <aside className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 space-y-6 lg:sticky lg:top-28">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                 Disponibilidad y Bloqueo
               </span>
               <div className="text-3xl font-black font-syne text-white">
@@ -525,20 +525,20 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
             <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2 text-xs font-mono">
               <div className="flex items-center justify-between text-zinc-400">
                 <span className="flex items-center gap-1.5">
-                  <Lock size={12} className="text-[#ecb613]" /> Teléfono del recinto:
+                  <Lock size={12} className="text-[#FFEEC8]" /> Teléfono del recinto:
                 </span>
                 <span>{maskedPhone}</span>
               </div>
               <div className="flex items-center justify-between text-zinc-300">
                 <span>Atención oficial EAR OS:</span>
-                <span className="text-[#ecb613] font-bold">{CENTRALITA.display}</span>
+                <span className="text-[#FFEEC8] font-bold">{CENTRALITA.display}</span>
               </div>
             </div>
 
             <div className="space-y-3">
               <Link
                 href={calendarHref}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-syne font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3.5 px-5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-syne font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
                 <Calendar size={15} />
                 <span>Ver agenda y bloquear ({DEPOSITO_STRIPE_EUR} €)</span>
@@ -558,7 +558,7 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
                 href={contractHref}
                 className="w-full py-3.5 px-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
-                <ShieldCheck size={15} className="text-[#ecb613]" />
+                <ShieldCheck size={15} className="text-[#FFEEC8]" />
                 <span>Expediente contractual</span>
               </Link>
             </div>

@@ -120,7 +120,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
       <div className="lg:col-span-7 space-y-5">
         <div className="rounded-2xl bg-[#050507] border border-white/10 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Calendar size={15} className="text-[#ecb613]" aria-hidden="true" />
+            <Calendar size={15} className="text-[#FFEEC8]" aria-hidden="true" />
             <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Disponibilidad real · reserva en 1 clic</span>
           </div>
           <label
@@ -136,7 +136,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             onChange={(e) => handleDateChange(e.target.value)}
             aria-label="Fecha del evento"
             aria-required="true"
-            className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#FFEEC8]"
           />
 
           <div className="mt-5">
@@ -144,15 +144,15 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             <div
               role="img"
               aria-label={`Vista del escenario de ${fincaName} en ${fincaProvincia}, capacidad ${fincaCapacidad} personas`}
-              className="rounded-2xl border border-[#ecb613]/20 bg-gradient-to-br from-[#0a141a] to-[#030305] p-8 flex items-center justify-center"
+              className="rounded-2xl border border-[#FFEEC8]/20 bg-gradient-to-br from-[#0a141a] to-[#080807] p-8 flex items-center justify-center"
             >
               <div className="text-center space-y-2">
-                <div className="w-20 h-20 mx-auto rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center">
-                  <ShieldCheck size={32} className="text-[#ecb613]" aria-hidden="true" />
+                <div className="w-20 h-20 mx-auto rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center">
+                  <ShieldCheck size={32} className="text-[#FFEEC8]" aria-hidden="true" />
                 </div>
                 <p className="font-syne text-lg font-black text-white">{fincaName}</p>
                 <p className="font-mono text-xs text-white/50">{fincaProvincia} · Capacidad {fincaCapacidad} pax</p>
-                <p className="font-mono text-[10px] text-[#ecb613] uppercase tracking-widest">{'Escenario optimizado <75 dB SPL · B2G ready'}</p>
+                <p className="font-mono text-[10px] text-[#FFEEC8] uppercase tracking-widest">{'Escenario optimizado <75 dB SPL · B2G ready'}</p>
               </div>
             </div>
           </div>
@@ -164,10 +164,10 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
         <div
           role="region"
           aria-label="Panel de custodia fiduciaria y cierre de reserva"
-          className="rounded-2xl bg-[#050507] border border-[#ecb613]/30 p-6 space-y-4"
+          className="rounded-2xl bg-[#050507] border border-[#FFEEC8]/30 p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <Lock size={15} className="text-[#ecb613]" aria-hidden="true" />
+            <Lock size={15} className="text-[#FFEEC8]" aria-hidden="true" />
             <span className="font-mono text-[10px] text-white/40 uppercase tracking-widest">Custodia fiduciaria · pago directo transparente</span>
           </div>
 
@@ -184,7 +184,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             <div className="mt-1 flex justify-between items-baseline">
               <span className="font-mono text-xs text-white/50">Depósito Reserva Garantizada</span>
               <span
-                className="font-mono text-lg text-[#ecb613] font-black"
+                className="font-mono text-lg text-[#FFEEC8] font-black"
                 aria-label={`Depósito Reserva Garantizada: ${formatEur(quote.deposit)} euros`}
               >
                 {formatEur(quote.deposit)} €
@@ -215,7 +215,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             >
               <span className="text-white/50">10% EAR OS</span>
               <span
-                className="text-[#ecb613] font-bold"
+                className="text-[#FFEEC8] font-bold"
                 aria-label={`EAR OS: ${formatEur(quote.split.earOs)} euros`}
               >
                 {formatEur(quote.split.earOs)} €
@@ -248,7 +248,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
               aria-label="Nombre de la persona de contacto"
               aria-required="true"
               autoComplete="name"
-              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
             />
             <label htmlFor="acg-client-phone" className="sr-only">
               Teléfono o WhatsApp
@@ -263,7 +263,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
               aria-required="true"
               autoComplete="tel"
               inputMode="tel"
-              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
 
@@ -272,10 +272,10 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
               role="status"
               aria-live="polite"
               aria-label="Firma Reserva Garantizada emitida"
-              className="p-3 rounded-xl bg-black/50 border border-[#ecb613]/30 break-all"
+              className="p-3 rounded-xl bg-black/50 border border-[#FFEEC8]/30 break-all"
             >
               <span className="block font-mono text-[9px] text-white/40 uppercase tracking-widest mb-1">Firma Reserva Garantizada emitida</span>
-              <span className="font-mono text-[10px] text-[#ecb613]">{state.space.priceLockHash}</span>
+              <span className="font-mono text-[10px] text-[#FFEEC8]">{state.space.priceLockHash}</span>
             </div>
           )}
 
@@ -283,7 +283,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             <p
               role="alert"
               aria-live="assertive"
-              className="font-mono text-xs text-[#D94F4F]"
+              className="font-mono text-xs text-[#E5412D]"
             >
               {lockError}
             </p>
@@ -300,7 +300,7 @@ export default function AirbnbPriceLockEscrow({ state, dispatch }: AirbnbPriceLo
             }
             aria-busy={isProcessing}
             aria-disabled={isProcessing}
-            className="w-full py-4 rounded-xl bg-[#ecb613] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_35px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-4 rounded-xl bg-[#FFEEC8] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_35px_rgba(0,229,255,0.5)] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isProcessing ? (
               <Loader2 size={18} className="animate-spin" aria-hidden="true" />

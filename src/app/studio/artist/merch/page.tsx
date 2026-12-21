@@ -14,7 +14,7 @@
  *      entero; el ajuste de stock y el alta pasan por Zod fail-closed y por
  *      server actions (SEC-1 default-deny + owner check en servidor).
  *   4. CERO INVENTIVA: sin productos → source=demo; no se fabrican artículos.
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -124,7 +124,7 @@ async function MerchSection({ meta }: { meta: PageMeta }) {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Merch</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista no
@@ -166,7 +166,7 @@ async function MerchSection({ meta }: { meta: PageMeta }) {
       )}
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin productos declarados en el ledger: el control de stock no fabrica
           artículos (source=demo). Alta el primer producto abajo.
         </div>
@@ -269,7 +269,7 @@ async function MerchSection({ meta }: { meta: PageMeta }) {
           />
           <button
             type="submit"
-            className="col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933] md:col-span-4"
+            className="col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933] md:col-span-4"
           >
             <Plus size={12} aria-hidden="true" />
             Crear producto
@@ -318,11 +318,11 @@ async function MerchSection({ meta }: { meta: PageMeta }) {
                       Coste <span className="text-white/70">{formatCents(product.unitCostCents)}</span>
                     </p>
                     <p className="text-white/40">
-                      Precio <span className="text-[#ecb613]">{formatCents(product.unitPriceCents)}</span>
+                      Precio <span className="text-[#FFEEC8]">{formatCents(product.unitPriceCents)}</span>
                     </p>
                     <p className="mt-1 font-black text-white/80">
                       Margen {formatCents(unitMarginCents(product))}{' '}
-                      <span className="text-[#ecb613]">({formatBpPercent(marginBp(product))})</span>
+                      <span className="text-[#FFEEC8]">({formatBpPercent(marginBp(product))})</span>
                     </p>
                   </div>
                 </div>
@@ -368,7 +368,7 @@ async function MerchSection({ meta }: { meta: PageMeta }) {
                               max={1000000}
                               defaultValue={variant.stock}
                               aria-label={`Stock de talla ${variant.size}`}
-                              className="w-20 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-white/80 outline-none focus:border-[#ecb613]/50"
+                              className="w-20 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-white/80 outline-none focus:border-[#FFEEC8]/50"
                             />
                             <button
                               type="submit"

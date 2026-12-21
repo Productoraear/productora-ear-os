@@ -360,7 +360,7 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
             <span>/</span>
             <span>Experiencia</span>
             <span>/</span>
-            <span className="text-[#ecb613]">Home Cockpit Visual</span>
+            <span className="text-[#FFEEC8]">Home Cockpit Visual</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white uppercase mt-2">
             🏠 Cockpit de Experiencia Visual
@@ -388,14 +388,14 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
           </span>
           <button
             onClick={props.onRefresh}
-            className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#ecb613]/50 transition-colors"
+            className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-colors"
             title="Refrescar datos"
           >
-            <RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin text-[#ecb613]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin text-[#FFEEC8]' : ''}`} />
           </button>
           <button
             onClick={props.onOpenCreate}
-            className="px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 transition-colors"
+            className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 transition-colors"
           >
             <Plus className="w-4 h-4" /> Añadir Acto
           </button>
@@ -549,8 +549,8 @@ function ActCard({
     <div
       className={`p-4 rounded-3xl border transition-all ${
         editing
-          ? 'bg-[#0d0d12] border-[#ecb613]/60 shadow-[0_0_24px_rgba(236,182,19,0.12)]'
-          : 'bg-[#09090d] border-white/10 hover:border-[#ecb613]/40'
+          ? 'bg-[#0d0d12] border-[#FFEEC8]/60 shadow-[0_0_24px_rgba(236,182,19,0.12)]'
+          : 'bg-[#09090d] border-white/10 hover:border-[#FFEEC8]/40'
       } ${act.isActive ? '' : 'opacity-55'}`}
     >
       {/* Previsualización de la tarjeta del Acto + Dropzone directa */}
@@ -567,7 +567,7 @@ function ActCard({
           if (file) onDirectDropImage(file);
         }}
         className={`relative w-full h-40 rounded-2xl overflow-hidden bg-zinc-900 border transition-colors ${
-          dragOver ? 'border-[#ecb613] ring-2 ring-[#ecb613]/50' : 'border-white/5'
+          dragOver ? 'border-[#FFEEC8] ring-2 ring-[#FFEEC8]/50' : 'border-white/5'
         }`}
       >
         <Image
@@ -580,7 +580,7 @@ function ActCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
         {uploadingImage ? (
-          <div className="absolute inset-0 bg-black/75 flex items-center justify-center gap-2 text-xs font-mono text-[#ecb613]">
+          <div className="absolute inset-0 bg-black/75 flex items-center justify-center gap-2 text-xs font-mono text-[#FFEEC8]">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>Subiendo WebP…</span>
           </div>
@@ -588,12 +588,12 @@ function ActCard({
         <button
           type="button"
           onClick={onOpenMediaPicker}
-          className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-lg border border-[#ecb613]/50 bg-black/85 px-2.5 py-1.5 text-[10px] font-mono font-bold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
+          className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-lg border border-[#FFEEC8]/50 bg-black/85 px-2.5 py-1.5 text-[10px] font-mono font-bold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors"
         >
           <ImageIcon className="w-3 h-3" />
           <span>Reemplazar imagen</span>
         </button>
-        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 border border-[#ecb613]/40 text-[9px] font-mono text-[#ecb613] uppercase tracking-wider">
+        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 border border-[#FFEEC8]/40 text-[9px] font-mono text-[#FFEEC8] uppercase tracking-wider">
           ACTO {roman} · {act.verticalKey}
         </span>
         <span
@@ -607,7 +607,7 @@ function ActCard({
           {act.isActive ? 'ACTIVO' : 'OCULTO'}
         </span>
         <div className="absolute bottom-2 left-2 right-2">
-          <div className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider truncate">
+          <div className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider truncate">
             {act.badgeText ?? '—'}
           </div>
           <div className="text-xs font-bold text-white leading-tight line-clamp-2 mt-0.5">
@@ -634,7 +634,7 @@ function ActCard({
       <Link
         href={act.destinationUrl}
         target="_blank"
-        className="mt-2.5 inline-flex items-center gap-1 text-[10px] font-mono text-zinc-500 hover:text-[#ecb613] transition-colors"
+        className="mt-2.5 inline-flex items-center gap-1 text-[10px] font-mono text-zinc-500 hover:text-[#FFEEC8] transition-colors"
       >
         <ExternalLink className="w-3 h-3" />
         {act.destinationUrl}
@@ -684,7 +684,7 @@ function ActCard({
           </button>
           <button
             onClick={onEdit}
-            className="px-2.5 py-1.5 rounded-lg bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-bold hover:bg-[#ecb613]/25 flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-bold hover:bg-[#FFEEC8]/25 flex items-center gap-1 transition-colors"
           >
             <Pencil className="w-3 h-3" /> Editar
           </button>
@@ -718,14 +718,14 @@ function ActEditor({
   readonly onOpenMediaPicker: () => void;
 }) {
   const inputClass =
-    'w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#ecb613] placeholder-zinc-600';
+    'w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#FFEEC8] placeholder-zinc-600';
   const labelClass = 'text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1';
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto">
       <form
         onSubmit={onSave}
-        className="bg-[#09090d] border border-[#ecb613]/40 rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl my-8"
+        className="bg-[#09090d] border border-[#FFEEC8]/40 rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl my-8"
       >
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold font-mono text-white uppercase tracking-wider">
@@ -763,7 +763,7 @@ function ActEditor({
                 type="checkbox"
                 checked={form.isActive}
                 onChange={(e) => onUpdateForm('isActive', e.target.checked)}
-                className="accent-[#ecb613]"
+                className="accent-[#FFEEC8]"
               />
               <span className="text-xs text-zinc-300">
                 {form.isActive ? 'Activo (visible en la Home)' : 'Inactivo (oculto en la Home)'}
@@ -811,7 +811,7 @@ function ActEditor({
             <button
               type="button"
               onClick={onOpenMediaPicker}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-2.5 py-1 text-[10px] font-mono font-bold text-[#ecb613] hover:bg-[#ecb613]/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2.5 py-1 text-[10px] font-mono font-bold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
             >
               <ImageIcon className="w-3 h-3" />
               <span>Reemplazar imagen</span>
@@ -849,7 +849,7 @@ function ActEditor({
           <Link
             href={form.destinationUrl}
             target="_blank"
-            className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#ecb613] hover:underline"
+            className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8] hover:underline"
           >
             <ExternalLink className="w-3 h-3" /> Comprobar portal
           </Link>
@@ -862,7 +862,7 @@ function ActEditor({
             <button
               type="button"
               onClick={addKpiRow}
-              className="text-[10px] font-mono text-[#ecb613] hover:text-white flex items-center gap-1"
+              className="text-[10px] font-mono text-[#FFEEC8] hover:text-white flex items-center gap-1"
             >
               <Plus className="w-3 h-3" /> Añadir métrica
             </button>
@@ -907,7 +907,7 @@ function ActEditor({
           <button
             type="submit"
             disabled={busy}
-            className="px-5 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 disabled:opacity-60 transition-colors"
+            className="px-5 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 disabled:opacity-60 transition-colors"
           >
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Guardar y refrescar Home

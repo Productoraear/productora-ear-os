@@ -444,15 +444,15 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
   };
 
   return (
-    <section className="w-full max-w-5xl mx-auto my-12 p-6 sm:p-10 rounded-3xl bg-gradient-to-b from-[#0c0c0c] to-[#050505] border border-[#ecb613]/50 shadow-[0_0_50px_rgba(236,182,19,0.15)] relative overflow-hidden">
+    <section className="w-full max-w-5xl mx-auto my-12 p-6 sm:p-10 rounded-3xl bg-gradient-to-b from-[#0c0c0c] to-[#050505] border border-[#FFEEC8]/50 shadow-[0_0_50px_rgba(236,182,19,0.15)] relative overflow-hidden">
       {/* Background Subtle Radial Glow */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ecb613]/10 blur-[130px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FFEEC8]/10 blur-[130px] rounded-full pointer-events-none" />
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           1. HEADER TÚNEL LÁSER: ENFOQUE 100% EN CIERRE
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest mb-3">
           <Zap className="w-3.5 h-3.5 animate-pulse" />
           Túnel de Reserva Rápida S-Class (&lt; 180 Segundos)
         </div>
@@ -476,26 +476,26 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 relative z-10">
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
           <label className="text-xs font-mono text-neutral-300 font-bold uppercase flex items-center gap-1.5 mb-2">
-            <Calendar className="w-4 h-4 text-[#ecb613]" /> Fecha del Evento
+            <Calendar className="w-4 h-4 text-[#FFEEC8]" /> Fecha del Evento
           </label>
           <input
             type="date"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
 
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
           <label className="text-xs font-mono text-neutral-300 font-bold uppercase flex items-center gap-1.5 mb-2">
-            <MapPin className="w-4 h-4 text-[#ecb613]" /> Ciudad / Ubicación
+            <MapPin className="w-4 h-4 text-[#FFEEC8]" /> Ciudad / Ubicación
           </label>
           <input
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Ej. Madrid, Toledo, Barcelona, Finca..."
-            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
       </div>
@@ -512,20 +512,20 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
               onClick={() => setSelectedTier(pack.id)}
               className={`rounded-3xl p-6 transition-all cursor-pointer flex flex-col justify-between relative border ${
                 isSelected
-                  ? 'bg-gradient-to-b from-[#18150c] to-[#0d0d0d] border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.25)] ring-2 ring-[#ecb613]'
+                  ? 'bg-gradient-to-b from-[#18150c] to-[#0d0d0d] border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.25)] ring-2 ring-[#FFEEC8]'
                   : 'bg-white/[0.02] border-white/10 hover:border-white/20'
               }`}
             >
               {pack.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="px-3 py-1 rounded-full bg-[#ecb613] text-black text-[10px] font-black uppercase tracking-wider shadow-md">
+                  <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] font-black uppercase tracking-wider shadow-md">
                     {pack.badge}
                   </span>
                 </div>
               )}
 
               <div>
-                <div className="text-xs font-mono uppercase tracking-widest text-[#ecb613] mb-1 font-bold">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] mb-1 font-bold">
                   {pack.id.toUpperCase()}
                 </div>
                 <h3 className="text-lg font-bold text-white mb-1">{pack.name}</h3>
@@ -539,7 +539,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
                 <div className="space-y-2.5 text-xs text-neutral-300 mb-6">
                   {pack.features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -551,7 +551,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
                   type="button"
                   className={`w-full py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 ${
                     isSelected
-                      ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                      ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                       : 'bg-white/5 text-neutral-300 hover:bg-white/10'
                   }`}
                 >
@@ -566,9 +566,9 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           4. INLINE STRIPE PAYMENT WIDGET (1 CLIC EN LA MISMA PANTALLA)
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-black/70 border border-[#ecb613]/40 flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+      <div className="p-6 sm:p-8 rounded-3xl bg-black/70 border border-[#FFEEC8]/40 flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ecb613] mb-1 font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#FFEEC8] mb-1 font-bold">
             <CreditCard className="w-4 h-4" />
             <span>Pasarela Transaccional Directa Stripe</span>
           </div>
@@ -576,7 +576,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
             {activePack.name} · {city} {eventDate && `(${eventDate})`}
           </h4>
           <p className="text-xs text-neutral-400 mt-1">
-            Total Servicio: <strong className="text-white">{activePack.price} €</strong> · Fianza 30%: <strong className="text-[#ecb613]">{activePack.deposit30} €</strong> · Reserva Garantizada: <strong className="text-[#ecb613]">10 €</strong>
+            Total Servicio: <strong className="text-white">{activePack.price} €</strong> · Fianza 30%: <strong className="text-[#FFEEC8]">{activePack.deposit30} €</strong> · Reserva Garantizada: <strong className="text-[#FFEEC8]">10 €</strong>
           </p>
         </div>
 
@@ -585,7 +585,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           <button
             disabled={isPending}
             onClick={() => handleCheckout('LOCK_10EUR')}
-            className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/25 disabled:opacity-50 font-mono uppercase tracking-wider cursor-pointer"
+            className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/25 disabled:opacity-50 font-mono uppercase tracking-wider cursor-pointer"
           >
             {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
             Bloquear Fecha (10 € / 72h)
@@ -609,7 +609,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
           <ShieldCheck className="w-4 h-4 text-emerald-400" /> Fianza Protegida Stripe (reserva segura)
         </span>
         <span className="flex items-center gap-1.5">
-          <Award className="w-4 h-4 text-[#ecb613]" /> Garantía Mercantil NIF: B87910311
+          <Award className="w-4 h-4 text-[#FFEEC8]" /> Garantía Mercantil NIF: B87910311
         </span>
         <span className="flex items-center gap-1.5">
           <Clock className="w-4 h-4 text-blue-400" /> Emisión Inmediata de Certificado WOW

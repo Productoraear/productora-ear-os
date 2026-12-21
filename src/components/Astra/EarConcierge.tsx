@@ -149,14 +149,14 @@ function StripeCheckoutForm({ onSuccess }: StripeCheckoutFormProps): React.JSX.E
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-4 bg-black/50 rounded-lg border border-[#258DCD]/30 mt-4"
+      className="p-4 bg-black/50 rounded-lg border border-[#BDBAB3]/30 mt-4"
       aria-label="Formulario de reserva y bloqueo de fecha"
       role="form"
       noValidate
     >
       <h3
         id="stripe-checkout-heading"
-        className="text-[#AAD6CD] mb-4 text-sm uppercase tracking-widest font-bold"
+        className="text-[#FFEEC8] mb-4 text-sm uppercase tracking-widest font-bold"
       >
         Reserva &amp; Bloqueo ({DEPOSITO_STRIPE_EUR} €)
       </h3>
@@ -184,7 +184,7 @@ function StripeCheckoutForm({ onSuccess }: StripeCheckoutFormProps): React.JSX.E
         aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva por 100 euros'}
         aria-busy={isProcessing}
         aria-disabled={isProcessing || !stripe || !elements}
-        className="w-full bg-[#258DCD] text-white py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-[#258DCD]/80 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        className="w-full bg-[#BDBAB3] text-white py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-[#BDBAB3]/80 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         {isProcessing ? 'Procesando...' : 'Confirmar Reserva'}
       </button>
@@ -415,7 +415,7 @@ export function EarConcierge(): React.JSX.Element {
         aria-label="Abrir el Concierge de EAR OS"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="hidden lg:flex fixed right-6 bottom-[10.5rem] z-[45] h-14 w-14 items-center justify-center rounded-full border border-[#ecb613]/40 bg-[#09090d]/90 text-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.25)] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#ecb613] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+        className="hidden lg:flex fixed right-6 bottom-[10.5rem] z-[45] h-14 w-14 items-center justify-center rounded-full border border-[#FFEEC8]/40 bg-[#09090d]/90 text-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.25)] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#FFEEC8] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
       >
         <MessageSquare className="h-6 w-6" aria-hidden="true" />
       </button>
@@ -430,7 +430,7 @@ export function EarConcierge(): React.JSX.Element {
         role="dialog"
       >
         <div
-          className="fixed inset-0 bg-[#030305]/80 backdrop-blur-xl"
+          className="fixed inset-0 bg-[#080807]/80 backdrop-blur-xl"
           aria-hidden="true"
           role="presentation"
         />
@@ -439,21 +439,21 @@ export function EarConcierge(): React.JSX.Element {
         </span>
 
         <div
-          className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden border border-[#258DCD]/20 bg-[#09090d]/95 text-[#FFFFFF] shadow-2xl backdrop-blur-md sm:h-auto sm:max-h-[85dvh] sm:max-w-xl sm:rounded-2xl"
+          className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden border border-[#BDBAB3]/20 bg-[#09090d]/95 text-[#FFFFFF] shadow-2xl backdrop-blur-md sm:h-auto sm:max-h-[85dvh] sm:max-w-xl sm:rounded-2xl"
           role="document"
           aria-label="Panel del conserje EAR"
         >
           {/* Cabecera fija */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#258DCD]/20 px-4 py-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#BDBAB3]/20 px-4 py-3">
             <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
-              <Bot className="h-4 w-4 text-[#ecb613]" aria-hidden="true" />
+              <Bot className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
               Concierge EAR OS
             </span>
             <button
               type="button"
               onClick={(): void => setOpen(false)}
               aria-label="Cerrar el Concierge"
-              className="rounded-lg p-2 text-zinc-400 transition-colors duration-300 ease-out hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              className="rounded-lg p-2 text-zinc-400 transition-colors duration-300 ease-out hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -474,7 +474,7 @@ export function EarConcierge(): React.JSX.Element {
               <button
                 type="button"
                 onClick={resetThread}
-                className="flex items-center gap-1 font-mono text-[10px] text-zinc-500 transition-colors duration-300 ease-out hover:text-[#D94F4F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F]"
+                className="flex items-center gap-1 font-mono text-[10px] text-zinc-500 transition-colors duration-300 ease-out hover:text-[#E5412D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
                 aria-label="Reiniciar la conversación y borrar el historial guardado en este navegador"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" /> Nueva consulta
@@ -489,12 +489,12 @@ export function EarConcierge(): React.JSX.Element {
                 <div
                   className={
                     turn.role === 'user'
-                      ? 'max-w-[85%] rounded-3xl rounded-br-md border border-[#ecb613]/30 bg-[#ecb613]/15 px-3.5 py-2 text-xs leading-relaxed text-zinc-100 whitespace-pre-wrap'
+                      ? 'max-w-[85%] rounded-3xl rounded-br-md border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-3.5 py-2 text-xs leading-relaxed text-zinc-100 whitespace-pre-wrap'
                       : 'max-w-[90%] rounded-3xl rounded-bl-md border border-white/10 bg-[#09090d]/80 px-3.5 py-2 text-xs leading-relaxed text-zinc-200 backdrop-blur-md whitespace-pre-wrap'
                   }
                 >
                   {turn.role === 'assistant' && (
-                    <span className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">
+                    <span className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
                       <Bot className="w-3 h-3" aria-hidden="true" />
                       {aiModelUsed?.toUpperCase() || 'CONCIERGE EAR'}
                     </span>
@@ -513,7 +513,7 @@ export function EarConcierge(): React.JSX.Element {
                           rel="noopener noreferrer nofollow"
                           title={url}
                           aria-label={`Abrir fuente verificada: ${sourceLabel(url)}`}
-                          className="max-w-[10rem] truncate rounded-lg border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300 transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:text-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                          className="max-w-[10rem] truncate rounded-lg border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-zinc-300 transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:text-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                         >
                           {sourceLabel(url)}
                         </a>
@@ -526,7 +526,7 @@ export function EarConcierge(): React.JSX.Element {
 
             {isAskingAi && (
               <div className="flex items-center gap-2 px-1 font-mono text-xs text-zinc-400" role="status">
-                <Loader2 className="w-4 h-4 animate-spin text-[#ecb613]" aria-hidden="true" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#FFEEC8]" aria-hidden="true" />
                 <span>El Concierge está recordando tu evento...</span>
               </div>
             )}
@@ -536,7 +536,7 @@ export function EarConcierge(): React.JSX.Element {
                 <button
                   type="button"
                   onClick={() => setQuery('reservar')}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#ecb613] px-3 py-1.5 font-mono text-[11px] font-bold text-black transition-all duration-300 ease-out hover:bg-[#d4a310] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#FFEEC8] px-3 py-1.5 font-mono text-[11px] font-bold text-black transition-all duration-300 ease-out hover:bg-[#d4a310] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 >
                   <Zap className="w-3.5 h-3.5 fill-black" aria-hidden="true" />
                   Bloquear fecha ({DEPOSITO_STRIPE_EUR} €)
@@ -573,16 +573,16 @@ export function EarConcierge(): React.JSX.Element {
           {!clientSecret && query.length > 0 && !query.toLowerCase().includes('reservar') && (
             <Command.Group
               heading="Acciones Sugeridas"
-              className="text-[#AAD6CD] text-xs px-2 py-3 uppercase tracking-widest"
+              className="text-[#FFEEC8] text-xs px-2 py-3 uppercase tracking-widest"
               aria-label="Acciones sugeridas por el conserje"
             >
               <Command.Item
                 onSelect={() => { void askConciergeAi(query); }}
-                className="px-4 py-3 cursor-pointer text-white hover:bg-amber-500/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD] flex items-center justify-between"
+                className="px-4 py-3 cursor-pointer text-white hover:bg-amber-500/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] flex items-center justify-between"
                 role="option"
                 aria-label={`Preguntar a Astra IA DeepSeek: ${query}`}
               >
-                <span className="flex items-center gap-2 text-[#ecb613] font-mono text-xs">
+                <span className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Consultar al Asistente: &ldquo;{query}&rdquo;</span>
                 </span>
@@ -590,14 +590,14 @@ export function EarConcierge(): React.JSX.Element {
               </Command.Item>
               <Command.Item
                 onSelect={() => setQuery('reservar fecha')}
-                className="px-4 py-3 cursor-pointer text-white hover:bg-[#258DCD]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD]"
+                className="px-4 py-3 cursor-pointer text-white hover:bg-[#BDBAB3]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 role="option"
                 aria-label="Solicitar bloqueo de fecha por 100 euros"
               >
                 Bloquear Fecha ({DEPOSITO_STRIPE_EUR} €)
               </Command.Item>
               <Command.Item
-                className="px-4 py-3 cursor-pointer text-white hover:bg-[#258DCD]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#AAD6CD]"
+                className="px-4 py-3 cursor-pointer text-white hover:bg-[#BDBAB3]/20 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 role="option"
                 aria-label="Auditar acústica de sala según equipamiento"
               >
@@ -631,7 +631,7 @@ export function EarConcierge(): React.JSX.Element {
 
           {/* Composer inferior: pegado al teclado, con safe-area y 16px de fuente
               (por debajo de 16px iOS hace zoom automático y rompe el layout). */}
-          <div className="shrink-0 border-t border-[#258DCD]/20 bg-[#050507]/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+          <div className="shrink-0 border-t border-[#BDBAB3]/20 bg-[#050507]/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
             <div className="flex items-end gap-2">
               <Command.Input
                 autoFocus
@@ -653,14 +653,14 @@ export function EarConcierge(): React.JSX.Element {
                     void askConciergeAi(query);
                   }
                 }}
-                className="min-h-11 w-full flex-1 rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-base leading-snug text-white placeholder-gray-500 outline-none transition-colors duration-300 ease-out focus:border-[#ecb613]/60 focus:ring-1 focus:ring-[#ecb613]/40 sm:text-lg"
+                className="min-h-11 w-full flex-1 rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-base leading-snug text-white placeholder-gray-500 outline-none transition-colors duration-300 ease-out focus:border-[#FFEEC8]/60 focus:ring-1 focus:ring-[#FFEEC8]/40 sm:text-lg"
               />
               <button
                 type="button"
                 onClick={(): void => { void askConciergeAi(query); }}
                 disabled={query.trim().length === 0 || isAskingAi}
                 aria-label="Enviar mensaje al Concierge"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] disabled:opacity-30"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8] hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] disabled:opacity-30"
               >
                 {isAskingAi
                   ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />

@@ -159,7 +159,7 @@ function AudioDragAndDropContent({
 
   return (
     <div className="rounded-3xl border border-white/10 bg-[#050507] p-6">
-      <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613] mb-1">
+      <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8] mb-1">
         <FileAudio size={12} />
         Ingesta de Audio
       </div>
@@ -176,7 +176,7 @@ function AudioDragAndDropContent({
         tabIndex={0}
         className={`mt-6 rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-colors ${
           isDragging
-            ? "border-[#ecb613] bg-[#ecb613]/5"
+            ? "border-[#FFEEC8] bg-[#FFEEC8]/5"
             : "border-white/15 bg-[#0D0D15] hover:border-white/30"
         }`}
       >
@@ -188,7 +188,7 @@ function AudioDragAndDropContent({
           onChange={handleInputChange}
           className="hidden"
         />
-        <UploadCloud className="mx-auto text-[#ecb613]" size={32} />
+        <UploadCloud className="mx-auto text-[#FFEEC8]" size={32} />
         <p className="mt-3 text-sm font-semibold text-white">
           Suelta archivos WAV · FLAC · MP3
         </p>
@@ -219,8 +219,8 @@ function AudioDragAndDropContent({
                         item.status === "done"
                           ? "bg-[#10B981]/15 text-[#10B981]"
                           : item.status === "error"
-                          ? "bg-[#D94F4F]/15 text-[#D94F4F]"
-                          : "bg-white/5 text-[#ecb613]"
+                          ? "bg-[#E5412D]/15 text-[#E5412D]"
+                          : "bg-white/5 text-[#FFEEC8]"
                       }`}
                     >
                       {item.status === "done" ? (
@@ -240,7 +240,7 @@ function AudioDragAndDropContent({
                   </div>
 
                   {item.status === "uploading" && (
-                    <span className="text-xs font-mono text-[#ecb613] shrink-0">
+                    <span className="text-xs font-mono text-[#FFEEC8] shrink-0">
                       {item.progress}%
                     </span>
                   )}
@@ -273,7 +273,7 @@ function AudioDragAndDropContent({
                 )}
 
                 {item.error && (
-                  <p className="mt-2 text-xs font-mono text-[#D94F4F]">{item.error}</p>
+                  <p className="mt-2 text-xs font-mono text-[#E5412D]">{item.error}</p>
                 )}
               </motion.li>
             ))}

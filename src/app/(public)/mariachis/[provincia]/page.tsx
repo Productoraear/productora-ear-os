@@ -160,7 +160,7 @@ export default async function MariachiOccasionOrProvincePage({
         />
         <div className="mx-auto max-w-5xl space-y-14">
           <header className="space-y-5 border-b border-white/10 pb-10">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-[#ecb613]">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{landing.navLabel} · Productora EAR</span>
             </div>
@@ -173,7 +173,7 @@ export default async function MariachiOccasionOrProvincePage({
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={prefillHref}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#FFEEC8]"
               >
                 <CreditCard className="h-4 w-4" aria-hidden="true" />
                 {landing.finalCta}
@@ -218,15 +218,15 @@ export default async function MariachiOccasionOrProvincePage({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#ecb613]/25 bg-[#0d0d10] p-6 space-y-4">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#ecb613]">
+            <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#0d0d10] p-6 space-y-4">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#FFEEC8]">
                 Formación recomendada
               </span>
               <h2 className="font-serif text-2xl text-[#FFFBF2]">
                 {format.name}
               </h2>
               <p className="text-sm text-[#C9C4B8]">{format.description}</p>
-              <p className="font-mono text-2xl font-bold text-[#ecb613] tabular-nums">
+              <p className="font-mono text-2xl font-bold text-[#FFEEC8] tabular-nums">
                 Desde {format.basePrice} € · Reserva con {DEPOSITO_STRIPE_EUR} € deducibles
               </p>
               <div className="pt-2">
@@ -239,7 +239,7 @@ export default async function MariachiOccasionOrProvincePage({
                       key={song}
                       className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-[#F4F1EA]"
                     >
-                      <Music className="h-3 w-3 text-[#ecb613]" aria-hidden="true" />
+                      <Music className="h-3 w-3 text-[#FFEEC8]" aria-hidden="true" />
                       {song}
                     </span>
                   ))}
@@ -258,7 +258,7 @@ export default async function MariachiOccasionOrProvincePage({
                   key={step.title}
                   className="rounded-2xl border border-white/10 bg-[#0d0d10] p-5 space-y-2"
                 >
-                  <span className="font-mono text-xs text-[#ecb613]">
+                  <span className="font-mono text-xs text-[#FFEEC8]">
                     0{idx + 1}
                   </span>
                   <h3 className="font-semibold text-base text-white">
@@ -300,7 +300,7 @@ export default async function MariachiOccasionOrProvincePage({
             className="border-t border-white/10 pt-8 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
+              <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
                 Explorar todas las ocasiones y enlaces directos
               </h2>
               <div className="flex flex-wrap gap-3 text-xs font-mono">
@@ -320,7 +320,7 @@ export default async function MariachiOccasionOrProvincePage({
                 <Link
                   key={item.slug}
                   href={`/mariachis/${item.slug}`}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#ecb613] hover:text-white"
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
                 >
                   {item.navLabel}
                 </Link>
@@ -384,7 +384,7 @@ export default async function MariachiOccasionOrProvincePage({
       />
       <div className="mx-auto max-w-5xl space-y-10">
         <header className="space-y-4 border-b border-white/10 pb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#ecb613]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Cobertura Nacional · {provinceName}</span>
           </div>
@@ -398,7 +398,7 @@ export default async function MariachiOccasionOrProvincePage({
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/presupuesto?artista=edwin-agudelo"
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807]"
             >
               Calcular presupuesto en {provinceName}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -431,7 +431,7 @@ export default async function MariachiOccasionOrProvincePage({
               <Link
                 key={item.slug}
                 href={`/mariachis/${item.slug}`}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#ecb613] hover:text-white"
+                className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
               >
                 {item.navLabel}
               </Link>

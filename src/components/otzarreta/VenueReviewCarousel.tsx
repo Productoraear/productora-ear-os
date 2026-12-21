@@ -108,7 +108,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                 onScroll={handleScroll}
                 onKeyDown={handleKeyDown}
                 aria-live={playing && !interacting ? 'off' : 'polite'}
-                className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 rounded-3xl"
+                className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 rounded-3xl"
             >
                 {reviews.map((review, index) => (
                     <article
@@ -118,7 +118,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                     >
                         <div className="flex items-center justify-between gap-3">
                             <span
-                                className="inline-flex items-center gap-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 px-2.5 py-1 font-mono text-xs text-[#ecb613]"
+                                className="inline-flex items-center gap-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-2.5 py-1 font-mono text-xs text-[#FFEEC8]"
                                 role="img"
                                 aria-label={`Valoración ${formatRating(review.rating)} de 5`}
                             >
@@ -140,7 +140,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                         type="button"
                         onClick={() => goTo(activeIndex - 1)}
                         aria-label="Opinión anterior"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
                     >
                         <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                     </button>
@@ -149,7 +149,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                         onClick={() => setPlaying((value) => !value)}
                         aria-label={playing ? 'Pausar carrusel' : 'Reproducir carrusel'}
                         aria-pressed={playing}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
                     >
                         {playing ? (
                             <Pause className="w-4 h-4" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                         type="button"
                         onClick={() => goTo(activeIndex + 1)}
                         aria-label="Opinión siguiente"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
                     >
                         <ChevronRight className="w-5 h-5" aria-hidden="true" />
                     </button>
@@ -182,7 +182,7 @@ export function VenueReviewCarousel({ reviews }: VenueReviewCarouselProps): Reac
                         aria-label={`Ir a la opinión ${index + 1}`}
                         onClick={() => goTo(index)}
                         className={`h-1.5 rounded-full transition-all duration-300 ease-out ${
-                            index === activeIndex ? 'w-8 bg-[#ecb613]' : 'w-3 bg-white/20 hover:bg-white/40'
+                            index === activeIndex ? 'w-8 bg-[#FFEEC8]' : 'w-3 bg-white/20 hover:bg-white/40'
                         }`}
                     />
                 ))}

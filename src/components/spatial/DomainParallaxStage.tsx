@@ -79,7 +79,7 @@ export default function DomainParallaxStage({ domain }: DomainParallaxStageProps
 
       {domain === 'gastronomia' && (
         <div data-depth="0.12" className="absolute right-[6%] top-[18%] w-[min(42vw,320px)]">
-          <svg viewBox="0 0 200 160" className="h-auto w-full" fill="none" stroke="#ecb613" strokeOpacity="0.35" strokeWidth="1.2">
+          <svg viewBox="0 0 200 160" className="h-auto w-full" fill="none" stroke="#FFEEC8" strokeOpacity="0.35" strokeWidth="1.2">
             <path d="M20 150 V80 L100 20 L180 80 V150 Z" />
             <path d="M84 150 V110 H116 V150" />
             <rect x="34" y="96" width="30" height="24" />
@@ -91,7 +91,7 @@ export default function DomainParallaxStage({ domain }: DomainParallaxStageProps
       {domain === 'musica' && (
         <div data-depth="0.25" className="absolute left-[8%] top-[20%] h-[60%] w-[min(40vw,280px)]">
           <div className="ear-string-vibrate h-full w-full">
-            <svg viewBox="0 0 120 240" preserveAspectRatio="none" className="h-full w-full" fill="none" stroke="#ecb613" strokeOpacity="0.4" strokeWidth="0.8">
+            <svg viewBox="0 0 120 240" preserveAspectRatio="none" className="h-full w-full" fill="none" stroke="#FFEEC8" strokeOpacity="0.4" strokeWidth="0.8">
               <line x1="20" y1="0" x2="20" y2="240" />
               <line x1="40" y1="0" x2="40" y2="240" />
               <line x1="60" y1="0" x2="60" y2="240" />
@@ -104,7 +104,7 @@ export default function DomainParallaxStage({ domain }: DomainParallaxStageProps
 
       {domain === 'b2g' && (
         <div data-depth="0.4" className="absolute right-[8%] top-[12%] h-[70%] w-[min(22vw,160px)]">
-          <svg viewBox="0 0 120 240" className="h-full w-full" fill="none" stroke="#ecb613" strokeOpacity="0.45" strokeWidth="1">
+          <svg viewBox="0 0 120 240" className="h-full w-full" fill="none" stroke="#FFEEC8" strokeOpacity="0.45" strokeWidth="1">
             <rect x="20" y="10" width="80" height="30" />
             <rect x="20" y="50" width="80" height="30" />
             <rect x="20" y="90" width="80" height="30" />

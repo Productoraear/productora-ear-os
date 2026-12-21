@@ -24,10 +24,10 @@ export function getTemplateForProvince(province: string): VIMUMETemplate {
 export function getTemplateConfig(template: VIMUMETemplate, location: string) {
   const configs = {
     AURA_ONYX: {
-      accentColor: '#ecb613',
+      accentColor: '#FFEEC8',
       copy: `Excelencia y Autoridad Institucional en ${location}. Protocolos de alta producción bajo el estándar VIMUME OS.`,
       tagline: 'VIMUME Authority',
-      gradient: 'from-[#ecb613]/20',
+      gradient: 'from-[#FFEEC8]/20',
       faqs: [
         { q: `¿Qué cobertura tiene VIMUME OS en ${location}?`, a: `Operamos con protocolos logísticos propios en toda la zona de ${location}, garantizando tiempos de respuesta inmediatos.` },
         { q: "¿Qué es el estándar institucional?", a: "Es nuestra certificación de calidad técnica que asegura equipos de última generación y protocolos de impacto certificados." }

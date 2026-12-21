@@ -45,10 +45,10 @@ export default function OperationalTrainingManual() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* HEADER BANNER CON CONTEO CANÓNICO SSOT */}
-      <div className="p-6 md:p-8 rounded-[2rem] bg-[#050508] border border-[#ecb613]/30 relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-[2rem] bg-[#050508] border border-[#FFEEC8]/30 relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em] mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em] mb-3">
               <ShieldCheck size={12} aria-hidden="true" />
               DOCTRINA OPERATIVA 2030-2050 // SSOT MILITAR
             </div>
@@ -60,11 +60,11 @@ export default function OperationalTrainingManual() {
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#030305] border border-white/10 text-right space-y-1">
+          <div className="p-5 rounded-2xl bg-[#080807] border border-white/10 text-right space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 block">
               Bóveda Canónica Auditada
             </span>
-            <div className="text-3xl font-bold font-mono text-[#ecb613]">
+            <div className="text-3xl font-bold font-mono text-[#FFEEC8]">
               {SSOT_PROVIDER_METRICS.TOTAL_PROVIDERS_FORMATTED}
             </div>
             <span className="text-[10px] font-mono text-emerald-400 block">
@@ -77,8 +77,8 @@ export default function OperationalTrainingManual() {
       {/* TABS DE SELECCIÓN DE ROL */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-syne">
         {[
-          { id: 'call_center' as OperationalRole, label: 'Agentes Centralita', icon: PhoneCall, color: '#ecb613' },
-          { id: 'marketing' as OperationalRole, label: 'Marketing & Growth', icon: TrendingUp, color: '#ecb613' },
+          { id: 'call_center' as OperationalRole, label: 'Agentes Centralita', icon: PhoneCall, color: '#FFEEC8' },
+          { id: 'marketing' as OperationalRole, label: 'Marketing & Growth', icon: TrendingUp, color: '#FFEEC8' },
           { id: 'video_prod' as OperationalRole, label: 'Grabación 4K & VIMUME', icon: Video, color: '#a855f7' },
           { id: 'ceo_governance' as OperationalRole, label: 'Dirección & CEO', icon: Award, color: '#10B981' }
         ].map((tab) => {
@@ -125,7 +125,7 @@ export default function OperationalTrainingManual() {
             <div className="lg:col-span-7 rounded-[2rem] bg-[#050508] border border-white/10 p-6 md:p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-white/5 pb-4">
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
                     SCRIPT DE CIERRE TELEFÓNICO
                   </div>
                   <h3 className="text-lg font-bold font-syne text-white mt-1">
@@ -139,7 +139,7 @@ export default function OperationalTrainingManual() {
                       'call-script'
                     )
                   }
-                  className="px-3 py-1.5 rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613] text-xs font-mono uppercase cursor-pointer hover:bg-[#ecb613]/20"
+                  className="px-3 py-1.5 rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8] text-xs font-mono uppercase cursor-pointer hover:bg-[#FFEEC8]/20"
                 >
                   {copiedScript === 'call-script' ? '¡Copiado!' : 'Copiar Guion'}
                 </button>
@@ -147,7 +147,7 @@ export default function OperationalTrainingManual() {
 
               <div className="space-y-4 text-xs font-sans text-white/70 leading-relaxed">
                 <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-                  <span className="font-mono font-bold text-[#ecb613] text-[11px] uppercase block">
+                  <span className="font-mono font-bold text-[#FFEEC8] text-[11px] uppercase block">
                     Minuto 0:00 - 0:45 // Validación de Fecha y Finca
                   </span>
                   <p>
@@ -156,7 +156,7 @@ export default function OperationalTrainingManual() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-                  <span className="font-mono font-bold text-[#ecb613] text-[11px] uppercase block">
+                  <span className="font-mono font-bold text-[#FFEEC8] text-[11px] uppercase block">
                     Minuto 0:45 - 1:45 // Desglose sin Letra Pequeña
                   </span>
                   <p>
@@ -165,7 +165,7 @@ export default function OperationalTrainingManual() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-                  <span className="font-mono font-bold text-[#ecb613] text-[11px] uppercase block">
+                  <span className="font-mono font-bold text-[#FFEEC8] text-[11px] uppercase block">
                     Minuto 1:45 - 3:00 // Cierre Price-Lock de 100 €
                   </span>
                   <p>
@@ -176,10 +176,10 @@ export default function OperationalTrainingManual() {
             </div>
 
             {/* Simulador de Manejo de Objeciones */}
-            <div className="lg:col-span-5 rounded-[2rem] bg-[#030305] border border-[#ecb613]/30 p-6 md:p-8 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-5 rounded-[2rem] bg-[#080807] border border-[#FFEEC8]/30 p-6 md:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="border-b border-white/10 pb-4">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
                     ENTRENAMIENTO INTERACTIVO
                   </span>
                   <h3 className="text-lg font-bold font-syne text-white mt-1">
@@ -194,7 +194,7 @@ export default function OperationalTrainingManual() {
                       onClick={() => setActiveObjectionIndex(idx)}
                       aria-pressed={activeObjectionIndex === idx}
                       className={`px-3 py-1 rounded-lg text-xs font-mono cursor-pointer transition-all ${activeObjectionIndex === idx
-                          ? 'bg-[#ecb613] text-black font-bold'
+                          ? 'bg-[#FFEEC8] text-black font-bold'
                           : 'bg-white/5 text-white/50 hover:text-white'
                         }`}
                     >
@@ -213,14 +213,14 @@ export default function OperationalTrainingManual() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] block mb-1">
+                  <div className="p-4 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] block mb-1">
                       Respuesta Maestra S-Class:
                     </span>
                     <p className="text-xs text-white/90 leading-relaxed font-sans">
                       {OBJECTIONS_CALL_CENTER[activeObjectionIndex].responseScript}
                     </p>
-                    <div className="mt-3 pt-2 border-t border-[#ecb613]/20 text-[10px] font-mono text-white/50">
+                    <div className="mt-3 pt-2 border-t border-[#FFEEC8]/20 text-[10px] font-mono text-white/50">
                       🎯 Foco psicológico: {OBJECTIONS_CALL_CENTER[activeObjectionIndex].focus}
                     </div>
                   </div>
@@ -247,7 +247,7 @@ export default function OperationalTrainingManual() {
       {activeRole === 'marketing' && (
         <div className="rounded-[2rem] bg-[#050508] border border-white/10 p-6 md:p-8 space-y-6">
           <div className="border-b border-white/5 pb-4">
-            <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <div className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               GROWTH ACCELERATION // pSEO + PAID ACQUISITION
             </div>
             <h3 className="text-xl font-bold font-syne text-white mt-1">
@@ -260,7 +260,7 @@ export default function OperationalTrainingManual() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
+              <div className="text-[#FFEEC8] font-bold uppercase text-[11px]">
                 1. Arquitectura pSEO Provincial
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -272,7 +272,7 @@ export default function OperationalTrainingManual() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
+              <div className="text-[#FFEEC8] font-bold uppercase text-[11px]">
                 2. Meta & TikTok Ads Directo a WA
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -284,7 +284,7 @@ export default function OperationalTrainingManual() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-              <div className="text-[#ecb613] font-bold uppercase text-[11px]">
+              <div className="text-[#FFEEC8] font-bold uppercase text-[11px]">
                 3. Alianzas con Fincas (10% Afiliación)
               </div>
               <p className="text-white/60 font-sans leading-relaxed">
@@ -381,13 +381,13 @@ export default function OperationalTrainingManual() {
 
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
               <span className="text-white/40 uppercase text-[10px] block">Price-Lock Stripe</span>
-              <div className="text-xl font-bold text-[#ecb613]">100,00 €</div>
+              <div className="text-xl font-bold text-[#FFEEC8]">100,00 €</div>
               <p className="text-[11px] text-white/50">Depósito inmutable previo a cualquier servicio</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
               <span className="text-white/40 uppercase text-[10px] block">Límite B2G LCSP</span>
-              <div className="text-xl font-bold text-[#ecb613]">&lt; 14.250 €</div>
+              <div className="text-xl font-bold text-[#FFEEC8]">&lt; 14.250 €</div>
               <p className="text-[11px] text-white/50">Adjudicación directa preventiva Art. 118</p>
             </div>
 

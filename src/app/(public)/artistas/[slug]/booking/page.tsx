@@ -81,7 +81,7 @@ function formatMemberSince(createdAt: Date | null | undefined): string {
 
 function BookingSkeleton(): React.ReactElement {
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24" aria-busy="true" aria-live="polite">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24" aria-busy="true" aria-live="polite">
       <div className="max-w-4xl mx-auto px-6">
         <div className="bg-white/[0.02] border border-white/5 rounded-[3rem] p-12 md:p-20 space-y-12 relative overflow-hidden animate-pulse">
           <div className="space-y-6">
@@ -110,7 +110,7 @@ function BookingSkeleton(): React.ReactElement {
 
 function BookingErrorState({ message }: { message: string }): React.ReactElement {
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24">
       <div className="max-w-3xl mx-auto px-6">
         <div className="bg-white/[0.02] border border-red-500/20 rounded-[3rem] p-12 md:p-20 space-y-8 relative overflow-hidden text-center">
           <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 blur-[100px] rounded-full pointer-events-none" />
@@ -132,7 +132,7 @@ function BookingErrorState({ message }: { message: string }): React.ReactElement
           <div className="pt-4">
             <Link
               href="/artistas"
-              className="inline-flex items-center gap-3 bg-[#ecb613] text-black font-black uppercase tracking-[0.3em] text-[10px] px-8 py-4 rounded-xl hover:bg-white transition-all"
+              className="inline-flex items-center gap-3 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.3em] text-[10px] px-8 py-4 rounded-xl hover:bg-white transition-all"
             >
               Explorar Artistas <ArrowRight size={14} />
             </Link>
@@ -145,17 +145,17 @@ function BookingErrorState({ message }: { message: string }): React.ReactElement
 
 function BookingEmptyState(): React.ReactElement {
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24">
       <div className="max-w-3xl mx-auto px-6">
         <div className="bg-white/[0.02] border border-white/5 rounded-[3rem] p-12 md:p-20 space-y-8 relative overflow-hidden text-center">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/10 blur-[100px] rounded-full pointer-events-none" />
           <div className="flex justify-center">
-            <div className="p-4 bg-[#ecb613]/10 border border-[#ecb613]/20 rounded-2xl text-[#ecb613]">
+            <div className="p-4 bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 rounded-2xl text-[#FFEEC8]">
               <Sparkles size={32} />
             </div>
           </div>
           <div className="space-y-4">
-            <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em] block">
+            <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] block">
               Reserva no disponible
             </span>
             <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none font-syne">
@@ -169,7 +169,7 @@ function BookingEmptyState(): React.ReactElement {
           <div className="pt-4">
             <Link
               href="/artistas"
-              className="inline-flex items-center gap-3 bg-[#ecb613] text-black font-black uppercase tracking-[0.3em] text-[10px] px-8 py-4 rounded-xl hover:bg-white transition-all"
+              className="inline-flex items-center gap-3 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.3em] text-[10px] px-8 py-4 rounded-xl hover:bg-white transition-all"
             >
               Ver otros artistas <ArrowRight size={14} />
             </Link>
@@ -223,18 +223,18 @@ export default async function ArtistBookingPage({ params }: PageProps) {
       : 'Tarifa a consultar';
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24">
       <div className="max-w-4xl mx-auto px-6">
         {/* 🛡️ SECCIÓN DE RESERVA */}
         <div className="bg-white/[0.02] border border-white/5 rounded-[3rem] p-12 md:p-20 space-y-12 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/10 blur-[100px] rounded-full pointer-events-none" />
 
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#ecb613]/10 border border-[#ecb613]/20 rounded-lg text-[#ecb613]">
+              <div className="p-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 rounded-lg text-[#FFEEC8]">
                 <Zap size={20} />
               </div>
-              <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em]">
+              <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em]">
                 Reserva Instantánea
               </span>
             </div>
@@ -296,7 +296,7 @@ export default async function ArtistBookingPage({ params }: PageProps) {
               </div>
               <Link
                 href={`/calendario/artista/${encodeURIComponent(artist.slug)}?intent=bloquear`}
-                className="w-full bg-[#ecb613] text-black font-black uppercase tracking-[0.3em] py-5 rounded-xl flex items-center justify-center gap-4 hover:bg-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+                className="w-full bg-[#FFEEC8] text-black font-black uppercase tracking-[0.3em] py-5 rounded-xl flex items-center justify-center gap-4 hover:bg-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
                 aria-label={`Abrir la agenda de ${artist.displayName} y bloquear la fecha`}
               >
                 Bloquear en su agenda <CreditCard size={18} />

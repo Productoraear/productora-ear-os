@@ -53,14 +53,14 @@ export const CultDirectoryHero: React.FC<CultDirectoryHeroProps> = ({
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse cult-pulse-glow" />
           <span className="font-semibold text-white">{activeSpotsCount} Cupos S-Class Activos</span>
           <span className="text-zinc-600">•</span>
-          <span className="text-[#ecb613]">{totalNodesCount.toLocaleString('es-ES')} Nodos Auditados</span>
+          <span className="text-[#FFEEC8]">{totalNodesCount.toLocaleString('es-ES')} Nodos Auditados</span>
         </div>
       </div>
 
       {/* 2. Bold Display Typography with Subtle Gradient */}
       <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-syne tracking-tight text-white max-w-4xl leading-[1.08] uppercase">
         DIRECTORIO &amp; CATÁLOGO{' '}
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613]">
+        <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-[#FFEEC8]">
           S-CLASS
         </span>
       </h1>
@@ -72,7 +72,7 @@ export const CultDirectoryHero: React.FC<CultDirectoryHeroProps> = ({
       {/* 3. Search Bar & Fast CTA Controls (Cult UI Pill Glow Search) */}
       <div className="w-full max-w-3xl mt-8 flex flex-col sm:flex-row items-center gap-3">
         {/* Glow Input Container */}
-        <div className="cult-input-shadow-glow flex-1 w-full rounded-full bg-zinc-900/90 border border-zinc-800 shadow-xl flex items-center px-4 py-1.5 focus-within:border-[#ecb613]/60 transition-all">
+        <div className="cult-input-shadow-glow flex-1 w-full rounded-full bg-zinc-900/90 border border-zinc-800 shadow-xl flex items-center px-4 py-1.5 focus-within:border-[#FFEEC8]/60 transition-all">
           <Search className="w-5 h-5 text-zinc-400 shrink-0 mr-3" />
           <input
             ref={searchInputRef}
@@ -103,7 +103,7 @@ export const CultDirectoryHero: React.FC<CultDirectoryHeroProps> = ({
           <select
             value={selectedProvince}
             onChange={(e) => onProvinceChange(e.target.value)}
-            className="w-full sm:w-44 appearance-none px-4 py-3 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#ecb613]/50 cursor-pointer text-center"
+            className="w-full sm:w-44 appearance-none px-4 py-3 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#FFEEC8]/50 cursor-pointer text-center"
           >
             <option value="ALL">📍 Toda España</option>
             {provincesList.map((prov) => (
@@ -119,7 +119,7 @@ export const CultDirectoryHero: React.FC<CultDirectoryHeroProps> = ({
           <button
             type="button"
             onClick={onOpenSubmitModal}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#ecb613] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(236,182,19,0.3)] whitespace-nowrap"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all active:scale-95 shadow-[0_0_15px_rgba(236,182,19,0.3)] whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>Proponer Nodo</span>
@@ -130,14 +130,14 @@ export const CultDirectoryHero: React.FC<CultDirectoryHeroProps> = ({
             onClick={onOpenBookmarksDrawer}
             className={`relative p-3 rounded-full border transition-all active:scale-95 ${
               bookmarkedCount > 0
-                ? 'bg-zinc-800 border-[#ecb613]/50 text-[#ecb613]'
+                ? 'bg-zinc-800 border-[#FFEEC8]/50 text-[#FFEEC8]'
                 : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
             }`}
             title="Ver Mi Selección Guardada"
           >
-            <Bookmark className={`w-4 h-4 ${bookmarkedCount > 0 ? 'fill-[#ecb613]' : ''}`} />
+            <Bookmark className={`w-4 h-4 ${bookmarkedCount > 0 ? 'fill-[#FFEEC8]' : ''}`} />
             {bookmarkedCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#ecb613] text-black text-[10px] font-mono font-black flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FFEEC8] text-black text-[10px] font-mono font-black flex items-center justify-center">
                 {bookmarkedCount}
               </span>
             )}

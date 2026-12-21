@@ -37,20 +37,20 @@ export function TacticalArsenalPanel() {
         <Sword size={300} />
       </div>
       <header className="space-y-4">
-        <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Tactical <span className="text-[#d4af37]">Arsenal</span></h1>
+        <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Tactical <span className="text-[#FFEEC8]">Arsenal</span></h1>
         <p className="text-[10px] tracking-[0.4em] font-black uppercase text-zinc-500">Recursos de Dominancia Operacional</p>
       </header>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
         {assets.map((asset, i) => (
-          <div key={i} className="bg-zinc-900 border border-white/5 p-10 rounded-[3rem] hover:border-[#d4af37]/30 transition-all group">
-            <div className="w-12 h-12 bg-black rounded-2xl mb-6 flex items-center justify-center text-[#d4af37]">
+          <div key={i} className="bg-zinc-900 border border-white/5 p-10 rounded-[3rem] hover:border-[#FFEEC8]/30 transition-all group">
+            <div className="w-12 h-12 bg-black rounded-2xl mb-6 flex items-center justify-center text-[#FFEEC8]">
                {i === 0 ? <Target size={24} /> : i === 1 ? <Radio size={24} /> : i === 2 ? <LayoutGrid size={24} /> : <ShieldAlert size={24} />}
             </div>
-            <h3 className="text-xl font-bold uppercase tracking-tight group-hover:text-[#d4af37] transition-colors">{asset.name}</h3>
+            <h3 className="text-xl font-bold uppercase tracking-tight group-hover:text-[#FFEEC8] transition-colors">{asset.name}</h3>
             <p className="text-[10px] font-mono text-zinc-500 mt-1">{asset.type}</p>
             <div className="mt-6 flex justify-between items-end">
                <div className="text-3xl font-black italic">{asset.power}</div>
-               <button className="text-[8px] font-black uppercase tracking-widest text-[#d4af37]">Ajustar</button>
+               <button className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]">Ajustar</button>
             </div>
           </div>
         ))}
@@ -64,18 +64,18 @@ export function ToolkitPanel() {
   const tools = ['Conversor de Divisas', 'Calculadora de ROI', 'Generador de Dossier', 'Mapper de Activos', 'Sync de Calendario', 'Vampire Data Scraper'];
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white p-8 md:p-16 rounded-[4rem] border border-white/5 space-y-12">
+    <div className="bg-[#11110F] min-h-screen text-white p-8 md:p-16 rounded-[4rem] border border-white/5 space-y-12">
       <header className="flex justify-between items-end">
         <div className="space-y-4">
           <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Ops <span className="text-zinc-600">Toolkit</span></h1>
-          <p className="text-[10px] tracking-[0.4em] font-black uppercase text-[#d4af37]">Herramientas de Alta Productividad</p>
+          <p className="text-[10px] tracking-[0.4em] font-black uppercase text-[#FFEEC8]">Herramientas de Alta Productividad</p>
         </div>
         <Wrench size={48} className="text-zinc-800" />
       </header>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
         {tools.map((tool, i) => (
           <button key={i} className="h-40 bg-zinc-900 border border-white/5 rounded-[2.5rem] flex flex-col items-center justify-center space-y-4 hover:bg-zinc-800 hover:border-white/10 transition-all group shadow-xl">
-            <Cpu size={32} className="text-zinc-700 group-hover:text-[#d4af37] transition-colors" />
+            <Cpu size={32} className="text-zinc-700 group-hover:text-[#FFEEC8] transition-colors" />
             <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 group-hover:text-white transition-colors">{tool}</span>
           </button>
         ))}
@@ -122,7 +122,7 @@ export function BriefingPanel() {
   return (
     <div className="bg-[#050505] min-h-screen text-white p-8 md:p-16 rounded-[4rem] border border-white/5 space-y-12">
       <header className="space-y-4">
-        <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Ops <span className="text-[#d4af37]">Briefing</span></h1>
+        <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Ops <span className="text-[#FFEEC8]">Briefing</span></h1>
         <p className="text-[10px] tracking-[0.4em] font-black uppercase text-zinc-500">Estado de Misión: Reconstrucción en Curso</p>
       </header>
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
@@ -131,16 +131,16 @@ export function BriefingPanel() {
           <div className="space-y-6">
             {['Inyección de Flota TSX', 'Sincronización Bodega H:', 'Auditoría Forense F:', 'Validación de 52 Sesiones'].map((item, i) => (
               <div key={i} className="flex items-center gap-6 group">
-                <div className="w-10 h-10 bg-black rounded-xl border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37] group-hover:bg-[#d4af37] group-hover:text-black transition-all">
+                <div className="w-10 h-10 bg-black rounded-xl border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] group-hover:bg-[#FFEEC8] group-hover:text-black transition-all">
                    <Target size={18} />
                 </div>
-                <span className="text-lg font-bold tracking-tight uppercase group-hover:text-[#d4af37] transition-colors">{item}</span>
+                <span className="text-lg font-bold tracking-tight uppercase group-hover:text-[#FFEEC8] transition-colors">{item}</span>
               </div>
             ))}
           </div>
         </div>
         <div className="bg-zinc-900 rounded-[3rem] p-12 space-y-8 border border-white/5 flex flex-col justify-center items-center text-center">
-           <FileText size={80} className="text-[#d4af37] opacity-20 mb-4" />
+           <FileText size={80} className="text-[#FFEEC8] opacity-20 mb-4" />
            <h2 className="text-2xl font-black uppercase tracking-tighter italic">Documentación S-Class</h2>
            <p className="text-xs text-zinc-500 max-w-xs uppercase leading-relaxed">Todos los protocolos de alta gama están siendo migrados al nuevo núcleo de EAR OS V2.</p>
            <button className="mt-8 px-12 h-16 bg-white text-black rounded-full font-black uppercase tracking-widest text-[10px] hover:scale-105 transition-all shadow-xl">

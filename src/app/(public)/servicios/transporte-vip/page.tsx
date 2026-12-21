@@ -19,7 +19,7 @@ export default function TransporteVipPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/presupuesto?vertical=SERVICIOS_COMPLEMENTARIOS&subsector=transporte&provincia=Madrid"
-              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#ecb613]"
+              className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-semibold uppercase text-[#080807] hover:bg-[#FFEEC8]"
             >
               Presupuesto gratis
             </Link>

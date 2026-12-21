@@ -82,7 +82,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-[0.25em] text-[#d4a855]">
+          <h3 className="text-sm font-black uppercase tracking-[0.25em] text-[#BDBAB3]">
             Monitoreo Logístico Activo
           </h3>
           <p className="text-[10px] text-white/40 uppercase font-black tracking-widest mt-1">
@@ -92,7 +92,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
         <button 
           onClick={onRefresh}
           disabled={loading}
-          className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest text-white hover:bg-[#d4a855] hover:text-black transition-all disabled:opacity-50"
+          className="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-[9px] font-black uppercase tracking-widest text-white hover:bg-[#BDBAB3] hover:text-black transition-all disabled:opacity-50"
         >
           {loading ? "Sincronizando..." : "Sincronizar"}
         </button>
@@ -100,7 +100,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
 
       {loading && waybills.length === 0 ? (
         <div className="p-16 text-center border border-white/5 rounded-[2.5rem] bg-black/40 space-y-4">
-          <div className="w-8 h-8 border-2 border-[#d4a855] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-2 border-[#BDBAB3] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-[10px] text-white/30 font-black uppercase tracking-widest">
             Accediendo a la red logística S-Class...
           </p>
@@ -124,16 +124,16 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                 key={w.id}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-6 bg-white/[0.01] border border-white/5 rounded-[2rem] hover:border-[#d4a855]/20 transition-all group relative overflow-hidden"
+                className="p-6 bg-white/[0.01] border border-white/5 rounded-[2rem] hover:border-[#BDBAB3]/20 transition-all group relative overflow-hidden"
               >
                 {/* Glow effect on hover */}
-                <div className="absolute inset-0 bg-[#d4a855]/[0.01] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                <div className="absolute inset-0 bg-[#BDBAB3]/[0.01] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
                 {/* Header details */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center group-hover:border-[#d4a855]/30 transition-colors">
-                      <Truck className="text-[#d4a855] group-hover:scale-110 transition-transform" size={18} />
+                    <div className="w-10 h-10 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center group-hover:border-[#BDBAB3]/30 transition-colors">
+                      <Truck className="text-[#BDBAB3] group-hover:scale-110 transition-transform" size={18} />
                     </div>
                     <div>
                       <h4 className="text-xs font-black uppercase tracking-widest text-white">
@@ -154,13 +154,13 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 p-4 bg-black/40 border border-white/5 rounded-2xl relative z-10">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-white/40 text-[9px] font-black uppercase tracking-widest">
-                      <MapPin size={12} className="text-[#d4a855]" /> Origen
+                      <MapPin size={12} className="text-[#BDBAB3]" /> Origen
                     </div>
                     <p className="text-xs font-bold text-white pl-4 truncate">{w.originLabel}</p>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2 text-white/40 text-[9px] font-black uppercase tracking-widest">
-                      <MapPin size={12} className="text-[#d4a855]" /> Destino
+                      <MapPin size={12} className="text-[#BDBAB3]" /> Destino
                     </div>
                     <p className="text-xs font-bold text-white pl-4 truncate">{w.destinationLabel}</p>
                   </div>
@@ -172,7 +172,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                     <span className="block text-[8px] text-white/35 font-black uppercase tracking-widest mb-1">
                       Artista Asignado
                     </span>
-                    <span className="text-[10px] font-black uppercase text-[#d4a855] truncate block">
+                    <span className="text-[10px] font-black uppercase text-[#BDBAB3] truncate block">
                       {w.artistName || "No Asignado"}
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                       Distancia Física
                     </span>
                     <span className="text-[10px] font-black uppercase text-white flex items-center gap-1">
-                      <Milestone size={10} className="text-[#d4a855]" /> {formatDistance(w.distanceMeters)}
+                      <Milestone size={10} className="text-[#BDBAB3]" /> {formatDistance(w.distanceMeters)}
                     </span>
                   </div>
 
@@ -212,7 +212,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                       {/* Connection Line */}
                       <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-white/5 -translate-y-1/2 z-0" />
                       <div 
-                        className="absolute top-1/2 left-0 h-0.5 bg-[#d4a855] -translate-y-1/2 z-0 transition-all duration-500" 
+                        className="absolute top-1/2 left-0 h-0.5 bg-[#BDBAB3] -translate-y-1/2 z-0 transition-all duration-500" 
                         style={{ width: `${(statusInfo.step / (steps.length - 1)) * 100}%` }}
                       />
 
@@ -224,9 +224,9 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
                             <div 
                               className={`w-6 h-6 rounded-full flex items-center justify-center border text-[9px] font-bold transition-all duration-300 ${
                                 isCompleted 
-                                  ? "bg-[#d4a855] border-[#d4a855] text-black shadow-[0_0_15px_rgba(212,168,85,0.4)]" 
+                                  ? "bg-[#BDBAB3] border-[#BDBAB3] text-black shadow-[0_0_15px_rgba(212,168,85,0.4)]" 
                                   : "bg-black border-white/10 text-white/40"
-                              } ${isActive ? "scale-110 ring-4 ring-[#d4a855]/20" : ""}`}
+                              } ${isActive ? "scale-110 ring-4 ring-[#BDBAB3]/20" : ""}`}
                             >
                               {isCompleted ? <CheckCircle2 size={12} /> : idx + 1}
                             </div>
@@ -242,7 +242,7 @@ export default function WaybillTimeline({ waybills, loading, onRefresh }: Waybil
 
                 {w.notes && (
                   <div className="mt-4 pt-3 border-t border-white/5 flex items-start gap-2 relative z-10">
-                    <AlertCircle size={12} className="text-[#d4a855] mt-0.5 flex-shrink-0" />
+                    <AlertCircle size={12} className="text-[#BDBAB3] mt-0.5 flex-shrink-0" />
                     <p className="text-[10px] text-white/50 font-bold italic leading-relaxed">{w.notes}</p>
                   </div>
                 )}

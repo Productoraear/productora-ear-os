@@ -23,7 +23,7 @@ export default function ArtistStudioPage() {
   );
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black min-h-screen py-24 px-6">
+    <main className="w-full overflow-x-hidden bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black min-h-screen py-24 px-6">
       <div className="max-w-7xl mx-auto space-y-8">
         <Link
           href="/voice-studio"
@@ -35,7 +35,7 @@ export default function ArtistStudioPage() {
 
         {/* Cabecera del portal */}
         <section className="py-6">
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <Users size={12} />
             Portal Multi-Artista
           </div>
@@ -57,7 +57,7 @@ export default function ArtistStudioPage() {
             <select
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
             >
               {artists.map((artist) => (
                 <option key={artist.id} value={artist.id} className="bg-[#0D0D15]">
@@ -69,11 +69,11 @@ export default function ArtistStudioPage() {
             {selectedArtist && (
               <div className="mt-4 space-y-2">
                 <div className="flex items-center gap-2">
-                  <UserRound size={14} className="text-[#ecb613]" />
+                  <UserRound size={14} className="text-[#FFEEC8]" />
                   <span className="text-sm font-semibold text-white">{selectedArtist.role}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mic2 size={14} className="text-[#ecb613]" />
+                  <Mic2 size={14} className="text-[#FFEEC8]" />
                   <span className="text-xs font-mono text-zinc-400">
                     {selectedArtist.voiceProfiles.length} timbres vocales
                   </span>
@@ -86,7 +86,7 @@ export default function ArtistStudioPage() {
                 </div>
                 {selectedArtist.isrcRegistrant && (
                   <div className="flex items-center gap-2">
-                    <Music2 size={14} className="text-[#ecb613]" />
+                    <Music2 size={14} className="text-[#FFEEC8]" />
                     <span className="text-xs font-mono text-zinc-400">
                       Registrante ISRC: {selectedArtist.isrcRegistrant}
                     </span>
@@ -111,7 +111,7 @@ export default function ArtistStudioPage() {
             </div>
             <div className="rounded-2xl border border-white/10 bg-[#050507] p-5">
               <p className="text-[10px] font-mono text-zinc-500">Split</p>
-              <p className="text-sm font-bold text-[#ecb613] font-mono mt-2">
+              <p className="text-sm font-bold text-[#FFEEC8] font-mono mt-2">
                 {summary.splitSovereign.artista}/{summary.splitSovereign.earOs}/{summary.splitSovereign.vimume}
               </p>
             </div>

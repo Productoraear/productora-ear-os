@@ -158,15 +158,15 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(true)}
           aria-label="Abrir Oráculo de Inteligencia Táctica Astra"
-          className="p-3.5 sm:px-5 sm:py-3 bg-[#0c0c14]/90 backdrop-blur-xl border border-[#ecb613]/50 hover:border-[#ecb613] rounded-full shadow-[0_10px_35px_rgba(236,182,19,0.25)] flex items-center gap-3 text-white cursor-pointer group"
+          className="p-3.5 sm:px-5 sm:py-3 bg-[#0c0c14]/90 backdrop-blur-xl border border-[#FFEEC8]/50 hover:border-[#FFEEC8] rounded-full shadow-[0_10px_35px_rgba(236,182,19,0.25)] flex items-center gap-3 text-white cursor-pointer group"
         >
           <div className="relative flex items-center justify-center" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-ping absolute" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] relative z-10" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-ping absolute" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] relative z-10" />
           </div>
 
           <div className="hidden sm:flex flex-col text-left">
-            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613] font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8] font-bold">
               Oráculo Astra
             </span>
             <span className="text-[11px] text-white/80 font-medium">
@@ -175,7 +175,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
           </div>
 
           <span className="sr-only">Abrir Oráculo Astra de Inteligencia Táctica</span>
-          <Sparkles size={16} aria-hidden="true" className="text-[#ecb613] group-hover:rotate-12 transition-transform" />
+          <Sparkles size={16} aria-hidden="true" className="text-[#FFEEC8] group-hover:rotate-12 transition-transform" />
         </motion.button>
       )}
 
@@ -189,19 +189,19 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
             role="dialog"
             aria-modal="true"
             aria-label="Oráculo Astra Panel Táctico"
-            className="w-[92vw] sm:w-[460px] bg-[#07070c]/95 backdrop-blur-2xl border border-[#ecb613]/40 rounded-[2.5rem] p-6 shadow-[0_25px_80px_rgba(0,0,0,0.9)] space-y-5 text-white overflow-hidden relative"
+            className="w-[92vw] sm:w-[460px] bg-[#07070c]/95 backdrop-blur-2xl border border-[#FFEEC8]/40 rounded-[2.5rem] p-6 shadow-[0_25px_80px_rgba(0,0,0,0.9)] space-y-5 text-white overflow-hidden relative"
           >
             {/* Ambient Background Aura */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/10 rounded-full blur-[100px] pointer-events-none" />
 
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4 relative z-10">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                <div className="p-2 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                   <Brain size={20} className="animate-pulse" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#ecb613]">
+                  <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
                     Oráculo Astra // S-Class
                   </h3>
                   <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
@@ -224,14 +224,14 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 space-y-1 relative z-10">
               <div className="flex items-center justify-between text-[10px] font-mono text-white/50">
                 <span>Ruta detectada: <strong className="text-white">{pathname}</strong></span>
-                <span className="text-[#ecb613] font-bold">{activePlaybook.category}</span>
+                <span className="text-[#FFEEC8] font-bold">{activePlaybook.category}</span>
               </div>
             </div>
 
             {/* Active Tactical Playbook */}
             <div className="space-y-3 relative z-10">
               <div className="space-y-1">
-                <span className="text-[9px] font-mono text-[#ecb613] uppercase tracking-wider block font-bold">
+                <span className="text-[9px] font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">
                   {activePlaybook.source}
                 </span>
                 <h4 className="text-sm font-black uppercase text-white font-syne">
@@ -242,7 +242,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
               <div className="space-y-2 p-4 rounded-2xl bg-black/50 border border-white/10 text-xs text-white/80 font-light">
                 {activePlaybook.checklist.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={13} className="text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 size={13} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                     <span className="leading-snug">{item}</span>
                   </div>
                 ))}
@@ -257,20 +257,20 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
                   placeholder="Consultar Bóveda RAG (Ads, Bodas, B2G, Whisper)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-black/60 border border-white/10 p-3 pr-10 rounded-xl text-xs text-white placeholder-white/30 outline-none focus:border-[#ecb613] font-mono"
+                  className="w-full bg-black/60 border border-white/10 p-3 pr-10 rounded-xl text-xs text-white placeholder-white/30 outline-none focus:border-[#FFEEC8] font-mono"
                 />
                 <button
                   type="submit"
                   disabled={searching || !searchQuery.trim()}
                   aria-label="Consultar Bóveda RAG"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-[#ecb613] hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-[#FFEEC8] hover:text-white transition-colors cursor-pointer disabled:opacity-30"
                 >
                   <Search size={14} />
                 </button>
               </div>
 
               {searching && (
-                <div className="text-[10px] font-mono text-[#ecb613] flex items-center gap-2 animate-pulse">
+                <div className="text-[10px] font-mono text-[#FFEEC8] flex items-center gap-2 animate-pulse">
                   <Sparkles size={11} />
                   <span>Sintetizando respuesta táctica en los 9.569 nodos...</span>
                 </div>
@@ -280,7 +280,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-xl text-xs text-white/90 font-mono leading-relaxed"
+                  className="p-3 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-xl text-xs text-white/90 font-mono leading-relaxed"
                 >
                   {customAnswer}
                 </motion.div>
@@ -294,7 +294,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
                 aria-label="Copiar protocolo táctico"
                 className="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono font-bold uppercase flex items-center justify-center gap-2 transition-all cursor-pointer text-white"
               >
-                {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-[#ecb613]" />}
+                {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-[#FFEEC8]" />}
                 <span>{copied ? '¡Copiado!' : 'Copiar Protocolo'}</span>
               </button>
 
@@ -303,7 +303,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contactar centralita de WhatsApp con el protocolo activo"
-                className="py-3 px-4 rounded-xl bg-[#ecb613] hover:bg-white text-black text-xs font-mono font-black uppercase flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
+                className="py-3 px-4 rounded-xl bg-[#FFEEC8] hover:bg-white text-black text-xs font-mono font-black uppercase flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
               >
                 <Phone size={13} />
                 <span>Centralita</span>

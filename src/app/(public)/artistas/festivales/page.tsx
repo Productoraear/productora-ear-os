@@ -38,7 +38,7 @@ export default function ArtistasFestivalesPage() {
   };
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-40 pb-24 font-sans selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-40 pb-24 font-sans selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -69,7 +69,7 @@ export default function ArtistasFestivalesPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
               href="/reservar/solista"
-              className="group relative inline-flex items-center gap-2 rounded-3xl bg-[#ecb613] text-black px-8 py-4 text-xs font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_60px_-5px_rgba(236,182,19,0.85)] active:scale-[0.97] active:translate-y-0 shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] overflow-hidden will-change-transform"
+              className="group relative inline-flex items-center gap-2 rounded-3xl bg-[#FFEEC8] text-black px-8 py-4 text-xs font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_60px_-5px_rgba(236,182,19,0.85)] active:scale-[0.97] active:translate-y-0 shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] overflow-hidden will-change-transform"
             >
               <span
                 className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
@@ -85,11 +85,11 @@ export default function ArtistasFestivalesPage() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-3xl bg-[#09090d]/80 border border-white/10 px-8 py-4 text-xs font-black uppercase tracking-widest text-white transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:bg-[#09090d] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_40px_-12px_rgba(236,182,19,0.5)] active:scale-[0.97] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] will-change-transform"
+              className="group inline-flex items-center gap-2 rounded-3xl bg-[#09090d]/80 border border-white/10 px-8 py-4 text-xs font-black uppercase tracking-widest text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-[#09090d] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_40px_-12px_rgba(236,182,19,0.5)] active:scale-[0.97] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] will-change-transform"
             >
               <MessageCircle
                 size={16}
-                className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6"
+                className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-6"
               />
               WhatsApp {CENTRALITA_EAR_OS}
             </a>
@@ -106,7 +106,7 @@ export default function ArtistasFestivalesPage() {
               Sección de metales (trompeta, trompeta, vihuela, guitarrón) más arreglos propios de Edwin Agudelo, adaptados a sistemas PA de gran formato. Set configurable de 45 a 90 minutos.
             </p>
             <div className="flex items-baseline gap-3 pt-2">
-              <span className="text-4xl font-black text-[#ecb613] font-syne transition-all duration-500 ease-out hover:drop-shadow-[0_0_20px_rgba(236,182,19,0.7)]">
+              <span className="text-4xl font-black text-[#FFEEC8] font-syne transition-all duration-500 ease-out hover:drop-shadow-[0_0_20px_rgba(236,182,19,0.7)]">
                 {TARIFA_BASE_SOLISTA_EUR} €
               </span>
               <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">
@@ -114,9 +114,9 @@ export default function ArtistasFestivalesPage() {
               </span>
             </div>
           </div>
-          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 space-y-4 transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:bg-[#09090d] hover:-translate-y-1.5 hover:shadow-[0_25px_70px_-25px_rgba(236,182,19,0.4)] will-change-transform">
+          <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 space-y-4 transition-all duration-500 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#09090d] hover:-translate-y-1.5 hover:shadow-[0_25px_70px_-25px_rgba(236,182,19,0.4)] will-change-transform">
             <ShieldCheck
-              className="text-[#ecb613] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3"
+              className="text-[#FFEEC8] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3"
               size={36}
             />
             <h3 className="text-lg font-black uppercase">Rider de Nivel 1</h3>
@@ -130,7 +130,7 @@ export default function ArtistasFestivalesPage() {
         <ArtistTestimonials />
 
         {/* CTA Final */}
-        <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-10 md:p-16 text-center space-y-6 transition-all duration-500 ease-out hover:border-[#ecb613]/40 hover:bg-[#09090d] hover:shadow-[0_30px_80px_-40px_rgba(236,182,19,0.3)]">
+        <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-10 md:p-16 text-center space-y-6 transition-all duration-500 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#09090d] hover:shadow-[0_30px_80px_-40px_rgba(236,182,19,0.3)]">
           <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-syne">
             Asegura tu fecha en cartel
           </h2>
@@ -140,7 +140,7 @@ export default function ArtistasFestivalesPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/reservar/solista"
-              className="group relative inline-flex items-center gap-2 rounded-3xl bg-[#ecb613] text-black px-8 py-4 text-xs font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_60px_-5px_rgba(236,182,19,0.85)] active:scale-[0.97] active:translate-y-0 shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] overflow-hidden will-change-transform"
+              className="group relative inline-flex items-center gap-2 rounded-3xl bg-[#FFEEC8] text-black px-8 py-4 text-xs font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_60px_-5px_rgba(236,182,19,0.85)] active:scale-[0.97] active:translate-y-0 shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] overflow-hidden will-change-transform"
             >
               <span
                 className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
@@ -154,12 +154,12 @@ export default function ArtistasFestivalesPage() {
             </Link>
             <Link
               href="/alquiler"
-              className="group inline-flex items-center gap-2 rounded-3xl bg-[#09090d]/80 border border-white/10 px-8 py-4 text-xs font-black uppercase tracking-widest text-white transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:bg-[#09090d] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_40px_-12px_rgba(236,182,19,0.5)] active:scale-[0.97] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] will-change-transform"
+              className="group inline-flex items-center gap-2 rounded-3xl bg-[#09090d]/80 border border-white/10 px-8 py-4 text-xs font-black uppercase tracking-widest text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-[#09090d] hover:scale-[1.04] hover:-translate-y-0.5 hover:shadow-[0_0_40px_-12px_rgba(236,182,19,0.5)] active:scale-[0.97] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] will-change-transform"
             >
               Ver packs de alquiler
               <ArrowRight
                 size={16}
-                className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:translate-x-1.5"
               />
             </Link>
           </div>

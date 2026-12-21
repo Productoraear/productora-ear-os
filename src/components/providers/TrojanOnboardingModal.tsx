@@ -185,12 +185,12 @@ export function TrojanOnboardingModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#09090d] border border-[#ecb613]/30 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-[#09090d] border border-[#FFEEC8]/30 rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[90vh]">
         
         {/* Cabecera del Onboarding */}
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-widest font-bold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest font-bold mb-2">
               <Sparkles size={12} />
               Traslado Soberano · Migración Asistida 1-Clic
             </div>
@@ -214,15 +214,15 @@ export function TrojanOnboardingModal({
         {step === 1 && (
           <div className="space-y-5">
             {/* INGESTA 1-CLIC DESDE ESCAPARATE EXTERNO */}
-            <div className="p-4 rounded-2xl bg-[#0e0e14] border border-[#ecb613]/30 space-y-3 shadow-inner">
+            <div className="p-4 rounded-2xl bg-[#0e0e14] border border-[#FFEEC8]/30 space-y-3 shadow-inner">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Link2 size={13} className="text-[#ecb613]" />
+                  <Link2 size={13} className="text-[#FFEEC8]" />
                   <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
                     Traslado Soberano de Escaparate (1-Clic)
                   </span>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] font-bold">
                   BODAS.NET / DIRECTO
                 </span>
               </div>
@@ -241,13 +241,13 @@ export function TrojanOnboardingModal({
                       handleAbsorbUrl(importUrl);
                     }
                   }}
-                  className="flex-1 bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none"
+                  className="flex-1 bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleAbsorbUrl(importUrl)}
                   disabled={isImporting}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-50"
                 >
                   {isImporting ? 'Absorbiendo...' : 'Absorber'}
                 </button>
@@ -263,7 +263,7 @@ export function TrojanOnboardingModal({
                     setImportUrl(url);
                     handleAbsorbUrl(url);
                   }}
-                  className="text-[10px] font-mono text-[#ecb613] hover:underline bg-[#ecb613]/10 px-2 py-0.5 rounded border border-[#ecb613]/30 transition-colors"
+                  className="text-[10px] font-mono text-[#FFEEC8] hover:underline bg-[#FFEEC8]/10 px-2 py-0.5 rounded border border-[#FFEEC8]/30 transition-colors"
                 >
                   Productora EAR / Solista (e78903)
                 </button>
@@ -311,7 +311,7 @@ export function TrojanOnboardingModal({
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value as ProviderProfileCategory })
                 }
-                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white font-mono focus:border-[#ecb613] outline-none"
+                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white font-mono focus:border-[#FFEEC8] outline-none"
               >
                 {(Object.keys(CATEGORY_NAMES) as ProviderProfileCategory[]).map((cat) => (
                   <option key={cat} value={cat}>
@@ -339,9 +339,9 @@ export function TrojanOnboardingModal({
                     .replace(/(^-|-$)+/g, '');
                   setFormData({ ...formData, businessName: val, providerSlug: autoSlug });
                 }}
-                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
               />
-              {errors.businessName && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.businessName}</p>}
+              {errors.businessName && <p className="text-[11px] text-[#E5412D] mt-1">{errors.businessName}</p>}
             </div>
 
             <div>
@@ -357,7 +357,7 @@ export function TrojanOnboardingModal({
                   className="bg-transparent text-white focus:outline-none flex-1 ml-1"
                 />
               </div>
-              {errors.providerSlug && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.providerSlug}</p>}
+              {errors.providerSlug && <p className="text-[11px] text-[#E5412D] mt-1">{errors.providerSlug}</p>}
             </div>
 
             <div className="pt-4 flex justify-between items-center">
@@ -372,7 +372,7 @@ export function TrojanOnboardingModal({
               <button
                 type="button"
                 onClick={handleNextStep1}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
               >
                 <span>Siguiente: Datos Fiscales</span>
                 <ArrowRight size={14} />
@@ -401,9 +401,9 @@ export function TrojanOnboardingModal({
                   placeholder="Ej. B45168002 o 03876543P"
                   value={formData.cifNif || ''}
                   onChange={(e) => setFormData({ ...formData, cifNif: e.target.value.toUpperCase() })}
-                  className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono uppercase"
+                  className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono uppercase"
                 />
-                {errors.cifNif && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.cifNif}</p>}
+                {errors.cifNif && <p className="text-[11px] text-[#E5412D] mt-1">{errors.cifNif}</p>}
               </div>
 
               <div>
@@ -415,9 +415,9 @@ export function TrojanOnboardingModal({
                   placeholder="+34600112233"
                   value={formData.contactPhone || ''}
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                  className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                  className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
                 />
-                {errors.contactPhone && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.contactPhone}</p>}
+                {errors.contactPhone && <p className="text-[11px] text-[#E5412D] mt-1">{errors.contactPhone}</p>}
               </div>
             </div>
 
@@ -430,9 +430,9 @@ export function TrojanOnboardingModal({
                 placeholder="ES00 0000 0000 0000 0000 0000"
                 value={formData.billingIban || ''}
                 onChange={(e) => setFormData({ ...formData, billingIban: e.target.value.toUpperCase() })}
-                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono uppercase"
+                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono uppercase"
               />
-              {errors.billingIban && <p className="text-[11px] text-[#D94F4F] mt-1">{errors.billingIban}</p>}
+              {errors.billingIban && <p className="text-[11px] text-[#E5412D] mt-1">{errors.billingIban}</p>}
             </div>
 
             <div className="pt-4 flex justify-between items-center">
@@ -446,7 +446,7 @@ export function TrojanOnboardingModal({
               <button
                 type="button"
                 onClick={handleNextStep2}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
               >
                 <span>Siguiente: Modelo Comercial</span>
                 <ArrowRight size={14} />
@@ -469,12 +469,12 @@ export function TrojanOnboardingModal({
                 onClick={() => setFormData({ ...formData, membershipTier: 'CLAIMED_PRO' })}
                 className={`cursor-pointer rounded-2xl p-5 border transition-all ${
                   formData.membershipTier === 'CLAIMED_PRO'
-                    ? 'border-[#ecb613] bg-[#ecb613]/10 ring-1 ring-[#ecb613]/40'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 ring-1 ring-[#FFEEC8]/40'
                     : 'border-white/10 bg-black/40 hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase font-bold text-[#ecb613]">Modalidad Abierta</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#FFEEC8]">Modalidad Abierta</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white">0 € Cuota</span>
                 </div>
                 <h4 className="text-base font-bold text-white mb-2">pago directo transparente</h4>
@@ -488,13 +488,13 @@ export function TrojanOnboardingModal({
                 onClick={() => setFormData({ ...formData, membershipTier: 'SOVEREIGN_FOUNDER' })}
                 className={`cursor-pointer rounded-2xl p-5 border transition-all ${
                   formData.membershipTier === 'SOVEREIGN_FOUNDER'
-                    ? 'border-[#ecb613] bg-[#ecb613]/10 ring-1 ring-[#ecb613]/40'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 ring-1 ring-[#FFEEC8]/40'
                     : 'border-white/10 bg-black/40 hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase font-bold text-[#ecb613]">Socio Fundador VIP</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613]">100% Neto</span>
+                  <span className="text-xs font-mono uppercase font-bold text-[#FFEEC8]">Socio Fundador VIP</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8]">100% Neto</span>
                 </div>
                 <h4 className="text-base font-bold text-white mb-2">0% Comisión de Intermediación</h4>
                 <p className="text-xs text-zinc-400 leading-relaxed">
@@ -510,7 +510,7 @@ export function TrojanOnboardingModal({
                 id="anti-fraud-check"
                 checked={!!formData.acceptsAntiFraudPolicy}
                 onChange={(e) => setFormData({ ...formData, acceptsAntiFraudPolicy: e.target.checked as true })}
-                className="mt-1 rounded border-zinc-700 text-[#ecb613] focus:ring-0"
+                className="mt-1 rounded border-zinc-700 text-[#FFEEC8] focus:ring-0"
               />
               <label htmlFor="anti-fraud-check" className="text-xs text-zinc-300 leading-relaxed cursor-pointer">
                 Declaro bajo mi responsabilidad que los datos introducidos corresponden al titular legítimo de la actividad y acepto el protocolo de depósito vinculante de 100 € regulado por el Art. 1255 del Código Civil.
@@ -529,7 +529,7 @@ export function TrojanOnboardingModal({
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={isSubmitting || !formData.acceptsAntiFraudPolicy}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-extrabold text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(236,182,19,0.35)] disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-extrabold text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_25px_rgba(236,182,19,0.35)] disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>{isSubmitting ? 'Verificando con Hacienda...' : 'Activar Centro de Mando'}</span>
                 <CheckCircle2 size={15} />

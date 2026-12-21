@@ -255,7 +255,7 @@ export default function MariachiDispatchConsole() {
             </h2>
             <p className="text-xs text-white/50">Todos los formatos incluyen fianza inmutable de 100 €</p>
           </div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-3 py-1 rounded-full border border-[#ecb613]/20">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-3 py-1 rounded-full border border-[#FFEEC8]/20">
             pago directo transparente 80% al Músico
           </span>
         </div>
@@ -277,13 +277,13 @@ export default function MariachiDispatchConsole() {
                     setSelectedFormatId(fmt.id);
                   }
                 }}
-                className={`p-6 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${isSelected
-                  ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-xl shadow-[#ecb613]/10'
+                className={`p-6 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${isSelected
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-xl shadow-[#FFEEC8]/10'
                   : 'bg-[#050508] border-white/10 hover:border-white/20'
                   }`}
               >
                 {isSelected && (
-                  <div className="absolute top-3 right-3 text-[#ecb613]">
+                  <div className="absolute top-3 right-3 text-[#FFEEC8]">
                     <Sparkles size={16} />
                   </div>
                 )}
@@ -300,7 +300,7 @@ export default function MariachiDispatchConsole() {
 
                 <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px]">
                   <span className="text-white/40">{fmt.recommendedFor}</span>
-                  <span className="font-mono text-[#ecb613] font-bold">Fianza 100€</span>
+                  <span className="font-mono text-[#FFEEC8] font-bold">Fianza 100€</span>
                 </div>
               </div>
             );
@@ -312,7 +312,7 @@ export default function MariachiDispatchConsole() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 rounded-[2rem] border border-white/10 bg-[#050508] p-6 md:p-8 space-y-6">
           <div className="border-b border-white/5 pb-4">
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Navigation size={14} />
               Motor Geodésico Multisede
             </div>
@@ -340,11 +340,11 @@ export default function MariachiDispatchConsole() {
                   }}
                   aria-pressed={selectedDestinationIndex === i && !customDestinationName}
                   className={`p-2.5 min-h-[44px] rounded-xl text-left text-xs transition-all border cursor-pointer truncate ${selectedDestinationIndex === i && !customDestinationName
-                    ? 'bg-[#ecb613]/10 border-[#ecb613] text-white font-bold'
+                    ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white font-bold'
                     : 'bg-white/5 border-white/5 text-white/60 hover:text-white hover:bg-white/10'
                     }`}
                 >
-                  <MapPin size={12} className="inline mr-1 text-[#ecb613]" />
+                  <MapPin size={12} className="inline mr-1 text-[#FFEEC8]" />
                   {dest.name}
                 </button>
               ))}
@@ -358,7 +358,7 @@ export default function MariachiDispatchConsole() {
                 O escribe tu finca / dirección exacta
               </label>
               {customCoords && (
-                <span className="text-[10px] font-mono text-[#ecb613] flex items-center gap-1">
+                <span className="text-[10px] font-mono text-[#FFEEC8] flex items-center gap-1">
                   <CheckCircle2 size={11} /> Coordenadas fijadas ({customCoords.lat.toFixed(4)}, {customCoords.lng.toFixed(4)})
                 </span>
               )}
@@ -376,13 +376,13 @@ export default function MariachiDispatchConsole() {
                   setCustomDestinationName(e.target.value);
                   setSelectedDestinationIndex(null);
                 }}
-                className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-10 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none transition-all"
+                className="w-full rounded-xl border border-white/10 bg-white/5 pl-10 pr-10 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none transition-all"
               />
               <div className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none">
                 <Search size={14} />
               </div>
               {isLoadingSuggestions && (
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#ecb613] animate-spin">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[#FFEEC8] animate-spin">
                   <Loader2 size={14} />
                 </div>
               )}
@@ -390,10 +390,10 @@ export default function MariachiDispatchConsole() {
 
             {/* Dropdown de Sugerencias en Vivo (OLED S-Class) */}
             {isDropdownOpen && suggestions.length > 0 && (
-              <div className="absolute z-50 left-0 right-0 mt-1 rounded-2xl bg-[#09090e]/95 backdrop-blur-xl border border-[#ecb613]/30 shadow-2xl overflow-hidden divide-y divide-white/5 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="absolute z-50 left-0 right-0 mt-1 rounded-2xl bg-[#09090e]/95 backdrop-blur-xl border border-[#FFEEC8]/30 shadow-2xl overflow-hidden divide-y divide-white/5 animate-in fade-in slide-in-from-top-1 duration-150">
                 <div className="px-3 py-1.5 bg-white/5 text-[10px] font-mono uppercase tracking-widest text-white/40 flex items-center justify-between">
                   <span>Sugerencias de localización en tiempo real</span>
-                  <span className="text-[#ecb613]">España</span>
+                  <span className="text-[#FFEEC8]">España</span>
                 </div>
                 {suggestions.map((item) => (
                   <button
@@ -405,19 +405,19 @@ export default function MariachiDispatchConsole() {
                       setIsDropdownOpen(false);
                       setSelectedDestinationIndex(null);
                     }}
-                    className="w-full px-4 py-3 text-left hover:bg-[#ecb613]/10 transition-colors flex items-start gap-3 group cursor-pointer"
+                    className="w-full px-4 py-3 text-left hover:bg-[#FFEEC8]/10 transition-colors flex items-start gap-3 group cursor-pointer"
                   >
-                    <div className="mt-0.5 p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#ecb613] group-hover:border-[#ecb613]/40">
+                    <div className="mt-0.5 p-1.5 rounded-lg bg-white/5 border border-white/10 text-[#FFEEC8] group-hover:border-[#FFEEC8]/40">
                       {item.type === 'finca' ? (
-                        <Building2 size={13} className="text-[#ecb613]" />
+                        <Building2 size={13} className="text-[#FFEEC8]" />
                       ) : item.type === 'calle' ? (
-                        <MapPin size={13} className="text-[#ecb613]" />
+                        <MapPin size={13} className="text-[#FFEEC8]" />
                       ) : (
                         <Compass size={13} className="text-white/60" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold text-white group-hover:text-[#ecb613] transition-colors truncate">
+                      <div className="text-xs font-semibold text-white group-hover:text-[#FFEEC8] transition-colors truncate">
                         {item.label}
                       </div>
                       {item.sublabel && (
@@ -441,12 +441,12 @@ export default function MariachiDispatchConsole() {
               <span className="text-white/60 font-mono uppercase tracking-wider">
                 Despacho Logístico Inteligente
               </span>
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#ecb613]">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#FFEEC8]">
                 <input
                   type="checkbox"
                   checked={autoNearestHub}
                   onChange={(e) => setAutoNearestHub(e.target.checked)}
-                  className="rounded accent-[#ecb613]"
+                  className="rounded accent-[#FFEEC8]"
                 />
                 Auto-seleccionar Sede Más Cercana
               </label>
@@ -456,7 +456,7 @@ export default function MariachiDispatchConsole() {
               <select
                 value={selectedHubId}
                 onChange={(e) => setSelectedHubId(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
               >
                 {MARIACHI_DISPATCH_HUBS.map((hub) => (
                   <option key={hub.id} value={hub.id}>
@@ -483,13 +483,13 @@ export default function MariachiDispatchConsole() {
                     onClick={() => handleToggleExtra(opt.id)}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-1 ${
                       checked
-                        ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white'
                         : 'bg-white/[0.03] border-white/10 text-white/70 hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
                       <span className="truncate">{opt.label}</span>
-                      <span className="text-[#ecb613] font-mono shrink-0">
+                      <span className="text-[#FFEEC8] font-mono shrink-0">
                         +{Math.round(opt.priceCents / 100)} €
                       </span>
                     </div>
@@ -504,7 +504,7 @@ export default function MariachiDispatchConsole() {
           <div className="space-y-2 pt-2 border-t border-white/5">
             <label
               htmlFor="mariachi-arrival-notes"
-              className="text-xs font-mono uppercase tracking-wider text-[#ecb613] block"
+              className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] block"
             >
               Señas e Instrucciones de Llegada (Para el Radar Uber)
             </label>
@@ -514,7 +514,7 @@ export default function MariachiDispatchConsole() {
               value={arrivalNotes}
               onChange={(e) => setArrivalNotes(e.target.value)}
               placeholder="Ej: Entrada trasera de servicio para mantener la sorpresa. Preguntar por recepción."
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none transition-all"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none transition-all"
             />
           </div>
 
@@ -524,7 +524,7 @@ export default function MariachiDispatchConsole() {
               <span className="text-white/60 font-mono uppercase tracking-wider">
                 Hora Estimada de Finalización
               </span>
-              <span className="font-mono text-[#ecb613] font-bold">
+              <span className="font-mono text-[#FFEEC8] font-bold">
                 {endHour.toString().padStart(2, '0')}:00 {endHour >= 3 ? '(+80 € Hotel Nocturno)' : '(Sin recargo hotel)'}
               </span>
             </div>
@@ -537,7 +537,7 @@ export default function MariachiDispatchConsole() {
               onChange={(e) => setEndHour(Number(e.target.value))}
               aria-label="Hora estimada de finalización"
               aria-valuetext={`${endHour.toString().padStart(2, '0')}:00`}
-              className="w-full accent-[#ecb613]"
+              className="w-full accent-[#FFEEC8]"
             />
             <div className="flex justify-between text-[10px] text-white/30 font-mono">
               <span>00:00 (Estándar)</span>
@@ -549,16 +549,16 @@ export default function MariachiDispatchConsole() {
         </div>
 
         {/* TICKET DE COTIZACIÓN Y Reserva Garantizada */}
-        <div className="lg:col-span-5 rounded-[2rem] border border-[#ecb613]/30 bg-[#030305] p-6 md:p-8 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 rounded-[2rem] border border-[#FFEEC8]/30 bg-[#080807] p-6 md:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+                <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
                   EAR OS TICKET OFICIAL
                 </span>
                 <h3 className="text-lg font-bold text-white font-syne">Desglose Transparente</h3>
               </div>
-              <ShieldCheck size={24} className="text-[#ecb613]" />
+              <ShieldCheck size={24} className="text-[#FFEEC8]" />
             </div>
 
             <div className="space-y-2 text-xs font-mono">
@@ -572,7 +572,7 @@ export default function MariachiDispatchConsole() {
               </div>
               <div className="flex justify-between text-white/70">
                 <span>Sede Origen Asignada:</span>
-                <span className="text-[#ecb613] font-bold">{quote.hub.city}</span>
+                <span className="text-[#FFEEC8] font-bold">{quote.hub.city}</span>
               </div>
               <div className="flex justify-between text-white/70">
                 <span>Distancia Calculada:</span>
@@ -593,7 +593,7 @@ export default function MariachiDispatchConsole() {
                 <span className="text-white font-bold">{quote.subtotal.toLocaleString('es-ES')} €</span>
               </div>
               {extrasEur > 0 && (
-                <div className="flex justify-between text-[#ecb613] font-bold">
+                <div className="flex justify-between text-[#FFEEC8] font-bold">
                   <span>Extras Seleccionados ({selectedExtras.length}):</span>
                   <span>+{extrasEur.toLocaleString('es-ES')} €</span>
                 </div>
@@ -608,7 +608,7 @@ export default function MariachiDispatchConsole() {
               <div className="text-[10px] text-white/40 uppercase font-mono tracking-widest">
                 Precio Total Cerrado (Sin Sorpresas)
               </div>
-              <div className="text-3xl font-black text-[#ecb613] font-mono">
+              <div className="text-3xl font-black text-[#FFEEC8] font-mono">
                 {totalWithExtrasEur.toLocaleString('es-ES')} €
               </div>
               <div className="text-[11px] text-emerald-400 font-mono pt-1 flex items-center gap-1.5">
@@ -618,12 +618,12 @@ export default function MariachiDispatchConsole() {
             </div>
 
             {/* PILA DE VALOR HORMOZI (GRAND SLAM OFFER) */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-black/40 to-transparent border border-[#ecb613]/30 space-y-2.5 text-xs font-mono">
-              <div className="text-[#ecb613] font-bold text-[10px] uppercase tracking-widest flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-black/40 to-transparent border border-[#FFEEC8]/30 space-y-2.5 text-xs font-mono">
+              <div className="text-[#FFEEC8] font-bold text-[10px] uppercase tracking-widest flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Sparkles size={13} className="text-[#ecb613]" /> Servicios de Gala Incluidos (0 € Extra)
+                  <Sparkles size={13} className="text-[#FFEEC8]" /> Servicios de Gala Incluidos (0 € Extra)
                 </span>
-                <span className="px-2 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] text-[9px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] text-[9px] font-bold">
                   VALOR REAL +245 €
                 </span>
               </div>
@@ -644,7 +644,7 @@ export default function MariachiDispatchConsole() {
                   <span className="flex items-center gap-1.5 text-emerald-400">
                     <CheckCircle2 size={13} /> Llegada 30 min antes para pruebas
                   </span>
-                  <span className="text-[#ecb613] font-bold">GRATIS</span>
+                  <span className="text-[#FFEEC8] font-bold">GRATIS</span>
                 </div>
               </div>
               <div className="pt-2 border-t border-white/10 text-[10px] text-zinc-400 leading-tight">
@@ -658,7 +658,7 @@ export default function MariachiDispatchConsole() {
               type="button"
               onClick={handleStripeDeposit}
               disabled={isProcessingStripe}
-              className="w-full min-h-[48px] py-4 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#ecb613]/20 cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[48px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#FFEEC8]/20 cursor-pointer disabled:opacity-50"
             >
               <CreditCard size={18} aria-hidden="true" />
               <span>{isProcessingStripe ? 'Conectando Stripe...' : 'Pagar Fianza 100 € en 1 Clic (Stripe)'}</span>

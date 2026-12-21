@@ -18,7 +18,7 @@ import type { SkillArtifactKind, SkillRole } from '@/lib/skills/skill-contract';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * RACK DE CARTUCHOS EJECUTIVOS DEL CEO (OLED #030305 · 0 TOKENS)
+ * RACK DE CARTUCHOS EJECUTIVOS DEL CEO (OLED #080807 · 0 TOKENS)
  * ════════════════════════════════════════════════════════════════════════════
  * Cada cartucho ejecuta una habilidad local del Skill Dispatcher y devuelve un
  * artefacto real (.xlsx / .pdf / .md) descargable, con su SHA-256 a la vista.
@@ -35,7 +35,7 @@ import type { SkillArtifactKind, SkillRole } from '@/lib/skills/skill-contract';
 
 const SURFACE = 'bg-[#09090d]';
 const BORDER = 'border-[#1E1E26]';
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 
 interface SkillManifestDto {
   readonly id: string;
@@ -306,7 +306,7 @@ function SkillCartridge({ skill, todayIso }: { skill: SkillManifestDto; todayIso
             <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-500">{skill.summary}</p>
           </div>
         </div>
-        <span className="shrink-0 rounded border border-[#ecb613]/30 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#ecb613]">
+        <span className="shrink-0 rounded border border-[#FFEEC8]/30 px-1.5 py-0.5 font-mono text-[9px] uppercase text-[#FFEEC8]">
           {skill.artifactKind}
         </span>
       </header>
@@ -334,7 +334,7 @@ function SkillCartridge({ skill, todayIso }: { skill: SkillManifestDto; todayIso
                 value={values[field.key] ?? ''}
                 onChange={(event) => setValue(field.key, event.target.value)}
                 disabled={running}
-                className="w-full rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 text-xs text-zinc-200 focus:border-[#ecb613]/60 focus:outline-none disabled:opacity-40"
+                className="w-full rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 text-xs text-zinc-200 focus:border-[#FFEEC8]/60 focus:outline-none disabled:opacity-40"
               >
                 {(field.options ?? []).map((option) => (
                   <option key={option} value={option}>
@@ -354,7 +354,7 @@ function SkillCartridge({ skill, todayIso }: { skill: SkillManifestDto; todayIso
                     ? 'Menu 120 pax | 7200\nMaridaje | 1200'
                     : 'Menu de temporada\nLogistica coordinada'
                 }
-                className="w-full resize-y rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 font-mono text-[11px] text-zinc-200 placeholder:text-zinc-700 focus:border-[#ecb613]/60 focus:outline-none disabled:opacity-40"
+                className="w-full resize-y rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 font-mono text-[11px] text-zinc-200 placeholder:text-zinc-700 focus:border-[#FFEEC8]/60 focus:outline-none disabled:opacity-40"
               />
             ) : (
               <input
@@ -364,7 +364,7 @@ function SkillCartridge({ skill, todayIso }: { skill: SkillManifestDto; todayIso
                 onChange={(event) => setValue(field.key, event.target.value)}
                 disabled={running}
                 placeholder={field.placeholder}
-                className="w-full rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-700 focus:border-[#ecb613]/60 focus:outline-none disabled:opacity-40"
+                className="w-full rounded-lg border border-white/10 bg-black/50 px-2 py-1.5 text-xs text-zinc-200 placeholder:text-zinc-700 focus:border-[#FFEEC8]/60 focus:outline-none disabled:opacity-40"
               />
             )}
             {field.hint === undefined ? null : (
@@ -378,7 +378,7 @@ function SkillCartridge({ skill, todayIso }: { skill: SkillManifestDto; todayIso
         type="button"
         onClick={() => void execute()}
         disabled={running}
-        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#ecb613] px-3 py-2 text-[11px] font-bold text-black transition hover:bg-[#f5c63a] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#FFEEC8] px-3 py-2 text-[11px] font-bold text-black transition hover:bg-[#f5c63a] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
         {running ? 'Ejecutando…' : 'Ejecutar cartucho'}
@@ -518,7 +518,7 @@ export function CeoSkillsRack() {
 
   return (
     <section aria-labelledby="ceo-skills-rack-title" className="space-y-3">
-      <header className="flex flex-wrap items-end justify-between gap-2 rounded-2xl border border-[#ecb613]/25 bg-[#0b0b10] p-4">
+      <header className="flex flex-wrap items-end justify-between gap-2 rounded-2xl border border-[#FFEEC8]/25 bg-[#0b0b10] p-4">
         <div className="flex items-start gap-2.5">
           <Crown className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ACCENT }} />
           <div>

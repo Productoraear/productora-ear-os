@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function EventPlannerPage() {
   return (
-    <main className="min-h-screen bg-[#030305] text-white w-full overflow-x-hidden selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-white w-full overflow-x-hidden selection:bg-[#FFEEC8] selection:text-black">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 pt-28 pb-20 space-y-8">
         <nav className="flex flex-wrap items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-widest text-zinc-500">
           <Link href="/" className="inline-flex items-center gap-2 hover:text-white transition-colors">

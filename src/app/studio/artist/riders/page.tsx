@@ -19,16 +19,16 @@ export default function ArtistRidersPage() {
           <h1 className="text-5xl font-black uppercase italic tracking-tighter mb-4">Technical <span className="text-white/20">Riders</span></h1>
           <p className="text-white/40 text-sm font-medium italic">Gestión de requisitos técnicos y hospitalidad para cada ejecución.</p>
         </div>
-        <button className="bg-white text-black px-10 py-5 rounded-2xl flex items-center gap-4 group hover:bg-[#ecb613] transition-all">
+        <button className="bg-white text-black px-10 py-5 rounded-2xl flex items-center gap-4 group hover:bg-[#FFEEC8] transition-all">
           <Plus size={20} />
           <span className="text-[10px] font-black uppercase tracking-[0.3em]">Nueva Versión</span>
         </button>
       </div>
 
-      <div className="bg-white/[0.02] border-2 border-dashed border-white/10 rounded-[3.5rem] p-20 text-center space-y-8 hover:border-[#ecb613]/40 transition-all cursor-pointer group relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#ecb613]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div className="bg-white/[0.02] border-2 border-dashed border-white/10 rounded-[3.5rem] p-20 text-center space-y-8 hover:border-[#FFEEC8]/40 transition-all cursor-pointer group relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#FFEEC8]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         <div className="relative z-10 space-y-6">
-          <div className="w-24 h-24 bg-white/5 rounded-[2rem] flex items-center justify-center mx-auto text-white/20 group-hover:bg-[#ecb613] group-hover:text-black transition-all">
+          <div className="w-24 h-24 bg-white/5 rounded-[2rem] flex items-center justify-center mx-auto text-white/20 group-hover:bg-[#FFEEC8] group-hover:text-black transition-all">
             <Upload size={40} />
           </div>
           <div>
@@ -36,7 +36,7 @@ export default function ArtistRidersPage() {
             <p className="text-white/30 text-[10px] font-bold uppercase tracking-widest mt-2">Tamaño máximo: 25MB · Versión 2.2 sugerida</p>
           </div>
           <div className="pt-4">
-            <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#ecb613] border-b border-[#ecb613]/20 pb-1">o busca en tu búnker local</span>
+            <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] border-b border-[#FFEEC8]/20 pb-1">o busca en tu búnker local</span>
           </div>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function ArtistRidersPage() {
               <Zap size={160} />
             </div>
             <div className="relative z-10 space-y-6">
-              <div className="flex items-center gap-3 text-[#ecb613]">
+              <div className="flex items-center gap-3 text-[#FFEEC8]">
                 <ShieldCheck size={20} />
                 <span className="text-[10px] font-black uppercase tracking-[0.4em]">Estándar de Calidad</span>
               </div>
@@ -71,7 +71,7 @@ export default function ArtistRidersPage() {
               <div className="pt-6 border-t border-white/5">
                 <Link href="/studio/artist/riders" className="flex items-center justify-between group/link">
                   <span className="text-[9px] font-black uppercase tracking-widest text-white/40 group-hover/link:text-white transition-colors">Descargar Plantilla EAR</span>
-                  <ArrowRight size={14} className="text-[#ecb613] group-hover/link:translate-x-1 transition-transform" />
+                  <ArrowRight size={14} className="text-[#FFEEC8] group-hover/link:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -85,15 +85,15 @@ export default function ArtistRidersPage() {
 function RiderRow({ version, date, name, status, isCurrent = false }: { version: string, date: string, name: string, status: string, isCurrent?: boolean }) {
   return (
     <div className={`p-8 rounded-3xl border flex items-center justify-between transition-all group ${
-      isCurrent ? 'bg-[#ecb613]/5 border-[#ecb613]/20' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'
+      isCurrent ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/20' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'
     }`}>
       <div className="flex items-center gap-10">
-        <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-[#ecb613]">
+        <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-[#FFEEC8]">
           <FileText size={28} />
         </div>
         <div>
           <div className="flex items-center gap-3 mb-1">
-            <span className="text-[9px] font-black text-[#ecb613] uppercase tracking-widest">Versión {version}</span>
+            <span className="text-[9px] font-black text-[#FFEEC8] uppercase tracking-widest">Versión {version}</span>
             <span className="text-white/20 text-[9px] font-bold uppercase tracking-widest italic">{date}</span>
           </div>
           <h4 className="font-black uppercase italic tracking-tighter text-xl">{name}</h4>
@@ -114,7 +114,7 @@ function RiderRow({ version, date, name, status, isCurrent = false }: { version:
 function ProtocolItem({ text }: { text: string }) {
   return (
     <li className="flex items-start gap-4">
-      <div className="mt-1 w-1.5 h-1.5 bg-[#ecb613] rounded-full shrink-0" />
+      <div className="mt-1 w-1.5 h-1.5 bg-[#FFEEC8] rounded-full shrink-0" />
       <span className="text-[11px] text-white/50 font-medium leading-relaxed">{text}</span>
     </li>
   );

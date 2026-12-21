@@ -140,7 +140,7 @@ export default function SkillsPanel({
               disabled={!canOperate || busyId !== null}
               className={`mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg text-[11px] font-bold ${
                 canOperate && busyId === null
-                  ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f]'
+                  ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f]'
                   : 'cursor-not-allowed bg-white/[0.06] text-zinc-500'
               }`}
             >

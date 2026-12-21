@@ -13,9 +13,9 @@ export interface BudgetPartition {
 }
 
 const PARTITIONS: BudgetPartition[] = [
-  { name: 'Catering & Banquete', minPct: 22, maxPct: 30, recommendedPct: 25, color: '#ecb613', description: 'Menú por pax, cóctel, barra libre y servicio de camareros.' },
+  { name: 'Catering & Banquete', minPct: 22, maxPct: 30, recommendedPct: 25, color: '#FFEEC8', description: 'Menú por pax, cóctel, barra libre y servicio de camareros.' },
   { name: 'Espacio, Finca & Alquiler', minPct: 18, maxPct: 25, recommendedPct: 20, color: '#10B981', description: 'Canon de espacio, exclusiva y habitaciones in situ.' },
-  { name: 'Producción & Sonido Bose/PA', minPct: 10, maxPct: 16, recommendedPct: 12, color: '#ecb613', description: 'Microfonía Shure, PAs Bose F1/S1 Pro, Line Array y técnicos.' },
+  { name: 'Producción & Sonido Bose/PA', minPct: 10, maxPct: 16, recommendedPct: 12, color: '#FFEEC8', description: 'Microfonía Shure, PAs Bose F1/S1 Pro, Line Array y técnicos.' },
   { name: 'Audiovisual, Foto & Vídeo 4K', minPct: 8, maxPct: 12, recommendedPct: 10, color: '#8b5cf6', description: 'Cobertura completa, brutos, teaser 48h y galería cloud.' },
   { name: 'Decoración, Carpas & Flores', minPct: 10, maxPct: 14, recommendedPct: 12, color: '#ec4899', description: 'Estructuras M2, tarima fenólica, iluminación micro-LED.' },
   { name: 'Contingencia & Imprevistos', minPct: 15, maxPct: 22, recommendedPct: 21, color: '#64748b', description: 'Fianza de daños, generador de rescate y margen de seguridad.' },
@@ -71,7 +71,7 @@ class BudgetMatrixErrorBoundary extends Component<BudgetMatrixErrorBoundaryProps
             onClick={this.handleReset}
             className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 flex items-center gap-2 transition-all"
           >
-            <RefreshCw size={14} className="text-[#ecb613]" />
+            <RefreshCw size={14} className="text-[#FFEEC8]" />
             Reintentar
           </button>
         </div>
@@ -140,7 +140,7 @@ const BudgetMatrixInner: React.FC = () => {
     <div className="p-6 rounded-3xl bg-[#08080d] border border-white/10 space-y-6 shadow-2xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-1">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1">
             <Sparkles size={12} /> Matriz Predictiva de Presupuestos (B0.06)
           </span>
           <h3 className="text-xl font-bold font-syne text-white mt-1">
@@ -152,7 +152,7 @@ const BudgetMatrixInner: React.FC = () => {
           onClick={exportCSV}
           className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 flex items-center gap-2 transition-all"
         >
-          <Download size={14} className="text-[#ecb613]" />
+          <Download size={14} className="text-[#FFEEC8]" />
           Exportar CSV
         </button>
       </div>
@@ -162,7 +162,7 @@ const BudgetMatrixInner: React.FC = () => {
         <div className="space-y-2">
           <div className="flex justify-between text-xs">
             <span className="text-zinc-400">Presupuesto Global del Evento</span>
-            <span className="text-[#ecb613] font-bold text-sm">
+            <span className="text-[#FFEEC8] font-bold text-sm">
               {totalBudgetEur.toLocaleString('es-ES')} €
             </span>
           </div>
@@ -173,7 +173,7 @@ const BudgetMatrixInner: React.FC = () => {
             step={2500}
             value={totalBudgetEur}
             onChange={(e) => setTotalBudgetEur(Number(e.target.value))}
-            className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+            className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
           />
         </div>
 
@@ -189,7 +189,7 @@ const BudgetMatrixInner: React.FC = () => {
             step={10}
             value={paxCount}
             onChange={(e) => setPaxCount(Number(e.target.value))}
-            className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+            className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
           />
         </div>
       </div>
@@ -205,7 +205,7 @@ const BudgetMatrixInner: React.FC = () => {
               </span>
               <div className="space-x-3 text-right">
                 <span className="text-zinc-400">{b.perPax} €/pax</span>
-                <strong className="text-[#ecb613] font-bold">{b.amount.toLocaleString('es-ES')} €</strong>
+                <strong className="text-[#FFEEC8] font-bold">{b.amount.toLocaleString('es-ES')} €</strong>
               </div>
             </div>
 
@@ -229,7 +229,7 @@ const BudgetMatrixInner: React.FC = () => {
         </span>
         <span className="text-zinc-300">
           Coste Medio Real por Asistente:{' '}
-          <strong className="text-[#ecb613] font-bold text-sm">
+          <strong className="text-[#FFEEC8] font-bold text-sm">
             {paxCount > 0 ? Math.round(totalBudgetEur / paxCount) : 0} €/pax
           </strong>
         </span>

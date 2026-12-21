@@ -32,14 +32,14 @@ export const ArtistReleaseList: React.FC<ArtistReleaseListProps> = ({ releases }
               {releases.map((release) => (
                 <tr key={release.id} className="hover:bg-white/[0.01] transition-colors group">
                   <td className="py-6 px-8 flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
                       <Disc size={16} className="group-hover:animate-spin" />
                     </div>
                     <div>
                       <span className="font-black uppercase text-white tracking-wide block">
                         {release.title}
                       </span>
-                      <span className="text-[8px] font-black uppercase tracking-widest text-[#ecb613]/80 mt-1 block">
+                      <span className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]/80 mt-1 block">
                         {release.format}
                       </span>
                     </div>

@@ -23,7 +23,7 @@ function VimumeEventosContent() {
   const experiences = [
     { title: "Celebraciones con Sentido", desc: "Cumpleaños, aniversarios y reuniones familiares donde la música recupera los momentos más felices.", icon: Gift, color: "#3b82f6" },
     { title: "Acompañamiento en Domicilio", desc: "Sesiones privadas diseñadas para el bienestar emocional y la estimulación cognitiva en el hogar.", icon: Home, color: "#2dd4bf" },
-    { title: "Homenajes Autobiográficos", desc: "Creación de un legado sonoro personalizado que celebra la vida y la identidad.", icon: Star, color: "#ecb613" }
+    { title: "Homenajes Autobiográficos", desc: "Creación de un legado sonoro personalizado que celebra la vida y la identidad.", icon: Star, color: "#FFEEC8" }
   ];
 
   return (

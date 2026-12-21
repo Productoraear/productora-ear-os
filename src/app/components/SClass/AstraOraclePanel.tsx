@@ -68,8 +68,8 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
     <div className="space-y-8">
       {/* Panel Header */}
       <div>
-        <h3 className="text-sm font-black uppercase tracking-[0.25em] text-[#d4a855] flex items-center gap-2">
-          <BrainCircuit className="animate-pulse text-[#d4a855]" size={16} aria-hidden="true" /> ORÁCULO NEURAL ASTRA
+        <h3 className="text-sm font-black uppercase tracking-[0.25em] text-[#BDBAB3] flex items-center gap-2">
+          <BrainCircuit className="animate-pulse text-[#BDBAB3]" size={16} aria-hidden="true" /> ORÁCULO NEURAL ASTRA
         </h3>
         <p className="text-[10px] text-white/40 uppercase font-black tracking-widest mt-1">
           Simulador RAG de tarifas logísticas y riesgo de transporte en España
@@ -79,7 +79,7 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Left: Input Simulation Form */}
         <div className="p-6 bg-white/[0.01] border border-white/5 rounded-3xl space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#d4a855]/3 blur-3xl pointer-events-none rounded-full" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#BDBAB3]/3 blur-3xl pointer-events-none rounded-full" />
 
           <form onSubmit={handlePredict} className="space-y-4">
             <div className="space-y-2">
@@ -92,7 +92,7 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
                 onChange={(e) => setOrigin(e.target.value)}
                 required
                 aria-label="Punto de origen de la flota"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#d4a855] transition-colors"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#BDBAB3] transition-colors"
                 placeholder="Ej: Madrid, España"
               />
             </div>
@@ -107,7 +107,7 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
                 onChange={(e) => setDestination(e.target.value)}
                 required
                 aria-label="Punto de destino del evento"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#d4a855] transition-colors"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#BDBAB3] transition-colors"
                 placeholder="Ej: Ibiza, Islas Baleares"
               />
             </div>
@@ -122,14 +122,14 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
                 onChange={(e) => setEventDate(e.target.value)}
                 required
                 aria-label="Fecha del evento"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#d4a855] transition-colors"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:outline-none focus:border-[#BDBAB3] transition-colors"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#d4a855] to-[#ffd471] text-black font-black py-4 rounded-xl shadow-[0_10px_30px_rgba(212,168,85,0.15)] text-[10px] uppercase tracking-widest hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-[#BDBAB3] to-[#ffd471] text-black font-black py-4 rounded-xl shadow-[0_10px_30px_rgba(212,168,85,0.15)] text-[10px] uppercase tracking-widest hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -163,9 +163,9 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
                 className="p-8 text-center border border-white/5 bg-black/40 rounded-[2.5rem] space-y-6"
               >
                 <div className="relative w-16 h-16 mx-auto">
-                  <div className="absolute inset-0 border-2 border-[#d4a855]/20 rounded-full" />
-                  <div className="absolute inset-0 border-2 border-t-[#d4a855] rounded-full animate-spin" />
-                  <div className="absolute inset-0 flex items-center justify-center text-[#d4a855]">
+                  <div className="absolute inset-0 border-2 border-[#BDBAB3]/20 rounded-full" />
+                  <div className="absolute inset-0 border-2 border-t-[#BDBAB3] rounded-full animate-spin" />
+                  <div className="absolute inset-0 flex items-center justify-center text-[#BDBAB3]">
                     <Cpu size={24} className="animate-pulse" aria-hidden="true" />
                   </div>
                 </div>
@@ -196,11 +196,11 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
 
                 {/* Main recommended price */}
                 <div className="p-6 bg-gradient-to-br from-[#121212] via-[#080808] to-[#1a150b] border border-white/10 rounded-[2.5rem] shadow-[0_15px_40px_rgba(212,168,85,0.08)] relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#d4a855]/5 blur-3xl pointer-events-none rounded-full" />
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#BDBAB3]/5 blur-3xl pointer-events-none rounded-full" />
 
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <span className="text-[8px] text-[#d4a855] font-black uppercase tracking-[0.2em]">Sovereign Pricing Suggestion</span>
+                      <span className="text-[8px] text-[#BDBAB3] font-black uppercase tracking-[0.2em]">Sovereign Pricing Suggestion</span>
                       <h4 className="text-xs font-black text-white/50 uppercase tracking-widest">TARIFA RECOMENDADA</h4>
                     </div>
                     <span className="text-[8px] font-black border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded text-emerald-400 uppercase tracking-widest flex items-center gap-1">
@@ -225,7 +225,7 @@ export default function AstraOraclePanel({ userEmail, isAdmin }: AstraOraclePane
                   </div>
                   <div className="p-4 bg-white/[0.01] border border-white/5 rounded-2xl text-center space-y-1">
                     <span className="text-[7px] text-white/40 uppercase font-black tracking-widest">Geotarifas</span>
-                    <div className="text-sm font-black text-[#d4a855] font-mono">{prediction.geoPriceMultiplier}x</div>
+                    <div className="text-sm font-black text-[#BDBAB3] font-mono">{prediction.geoPriceMultiplier}x</div>
                   </div>
                   <div className="p-4 bg-white/[0.01] border border-white/5 rounded-2xl text-center space-y-1">
                     <span className="text-[7px] text-white/40 uppercase font-black tracking-widest">Riesgo</span>

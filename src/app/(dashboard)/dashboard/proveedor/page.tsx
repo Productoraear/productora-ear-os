@@ -38,9 +38,9 @@ export default function VendorDashboardPage() {
       value: '14.820',
       change: '+18.4% este mes',
       icon: Eye,
-      color: 'text-[#ecb613]',
-      bg: 'bg-[#ecb613]/10',
-      border: 'border-[#ecb613]/30'
+      color: 'text-[#FFEEC8]',
+      bg: 'bg-[#FFEEC8]/10',
+      border: 'border-[#FFEEC8]/30'
     },
     {
       label: 'Clics Directos a WhatsApp',
@@ -108,14 +108,14 @@ export default function VendorDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white pt-24 pb-20 px-4 sm:px-8 font-sans selection:bg-[#ecb613]/30">
+    <div className="min-h-screen bg-[#050505] text-white pt-24 pb-20 px-4 sm:px-8 font-sans selection:bg-[#FFEEC8]/30">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* HEADER S-CLASS OLED */}
         <div className="bg-[#09090d] border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase tracking-widest">
                 <Crown size={12} /> S-CLASS VERIFIED B2B
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono">
@@ -127,7 +127,7 @@ export default function VendorDashboardPage() {
               {vendorName}
             </h1>
             <p className="text-xs text-zinc-400 font-mono flex items-center gap-2">
-              <MapPin size={13} className="text-[#ecb613]" /> {location} • <Phone size={13} className="text-[#ecb613]" /> {phone}
+              <MapPin size={13} className="text-[#FFEEC8]" /> {location} • <Phone size={13} className="text-[#FFEEC8]" /> {phone}
             </p>
           </div>
 
@@ -140,7 +140,7 @@ export default function VendorDashboardPage() {
             </Link>
             <button
               onClick={() => window.open('https://billing.stripe.com/p/login/test_portal', '_blank')}
-              className="px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#d4a210] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-[#ecb613]/20"
+              className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-mono font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/20"
             >
               <Settings size={13} /> Gestionar Facturación Stripe
             </button>
@@ -194,7 +194,7 @@ export default function VendorDashboardPage() {
                   Eventos pre-cualificados en ruta hacia tu WhatsApp o con depósito retenido.
                 </p>
               </div>
-              <span className="text-xs font-mono text-[#ecb613] px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30">
+              <span className="text-xs font-mono text-[#FFEEC8] px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
                 0% Comisión EAR
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function VendorDashboardPage() {
                       ld.status === 'CONFIRMED'
                         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                         : ld.status === 'HOT_LEAD'
-                        ? 'bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30'
+                        ? 'bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30'
                         : 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
                     }`}>
                       {ld.status}
@@ -235,7 +235,7 @@ export default function VendorDashboardPage() {
           {/* EDITOR DE CONFIGURACIÓN TÉCNICA (12 W/PAX) */}
           <div className="bg-[#09090d] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
             <div className="space-y-1 border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase">
+              <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                 <Sliders size={14} /> RIDER ACÚSTICO SOBERANO
               </div>
               <h3 className="text-lg font-black uppercase font-syne text-white">
@@ -250,7 +250,7 @@ export default function VendorDashboardPage() {
                   type="text"
                   value={vendorName}
                   onChange={(e) => setVendorName(e.target.value)}
-                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export default function VendorDashboardPage() {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function VendorDashboardPage() {
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -281,7 +281,7 @@ export default function VendorDashboardPage() {
                     type="number"
                     value={powerPerPax}
                     onChange={(e) => setPowerPerPax(Number(e.target.value))}
-                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-[#ecb613] font-bold focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-[#FFEEC8] font-bold focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -290,7 +290,7 @@ export default function VendorDashboardPage() {
                     type="number"
                     value={maxPax}
                     onChange={(e) => setMaxPax(Number(e.target.value))}
-                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-white font-bold focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function VendorDashboardPage() {
               <div className="pt-3">
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#ecb613] hover:bg-[#d4a210] text-black font-bold uppercase rounded-xl transition-all cursor-pointer shadow-lg shadow-[#ecb613]/20"
+                  className="w-full py-3 bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-bold uppercase rounded-xl transition-all cursor-pointer shadow-lg shadow-[#FFEEC8]/20"
                 >
                   {isSaved ? '✓ Configuración Actualizada' : 'Guardar Cambios Técnicos'}
                 </button>

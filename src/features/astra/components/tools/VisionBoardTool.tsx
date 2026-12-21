@@ -30,7 +30,7 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
       {
         id: 'v-1',
         title: 'Estética North Star / Apex de Marca',
-        prompt: 'Tipografía editorial de alto contraste, modo oscuro OLED (#050505) y acentos en Oro Imperial (#ecb613).'
+        prompt: 'Tipografía editorial de alto contraste, modo oscuro OLED (#050505) y acentos en Oro Imperial (#FFEEC8).'
       },
       {
         id: 'v-2',
@@ -69,7 +69,7 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
       {/* Banner */}
       <div className="bg-gradient-to-r from-amber-950/30 via-zinc-900/60 to-purple-950/30 p-6 rounded-2xl border border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <div className="flex items-center gap-2 text-[#ecb613] text-sm font-semibold tracking-wide uppercase font-mono">
+          <div className="flex items-center gap-2 text-[#FFEEC8] text-sm font-semibold tracking-wide uppercase font-mono">
             <PhotoIcon className="w-5 h-5" />
             {t('tools.visionBoard_title', 'Tablero de Visión Estratégica')}
           </div>
@@ -80,7 +80,7 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
         </div>
         <button
           onClick={() => onComplete(cards)}
-          className="px-5 py-2.5 bg-[#ecb613] hover:bg-white text-black font-black rounded-xl text-sm transition-all shadow-lg flex items-center gap-2 shrink-0 cursor-pointer font-mono"
+          className="px-5 py-2.5 bg-[#FFEEC8] hover:bg-white text-black font-black rounded-xl text-sm transition-all shadow-lg flex items-center gap-2 shrink-0 cursor-pointer font-mono"
         >
           <CheckCircleIcon className="w-4 h-4" />
           Guardar Tablero
@@ -96,7 +96,7 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
             value={newTitle}
             onChange={e => setNewTitle(e.target.value)}
             placeholder="Ej: Calibración Acústica de Gala"
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
         <div className="md:col-span-1">
@@ -106,14 +106,14 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
             value={newPrompt}
             onChange={e => setNewPrompt(e.target.value)}
             placeholder="Ej: Elegancia sin estridencias y protocolo impecable."
-            className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
         <div>
           <button
             onClick={handleAddCard}
             disabled={!newTitle.trim()}
-            className="w-full py-2.5 bg-white/10 hover:bg-[#ecb613] hover:text-black border border-white/10 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer font-mono disabled:opacity-50"
+            className="w-full py-2.5 bg-white/10 hover:bg-[#FFEEC8] hover:text-black border border-white/10 text-white font-bold rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer font-mono disabled:opacity-50"
           >
             <PlusIcon className="w-4 h-4" />
             Añadir Tarjeta
@@ -126,11 +126,11 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
         {cards.map(card => (
           <div
             key={card.id}
-            className="bg-zinc-900/80 border border-white/10 hover:border-[#ecb613]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xl transition-all group"
+            className="bg-zinc-900/80 border border-white/10 hover:border-[#FFEEC8]/50 rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xl transition-all group"
           >
             <div className="space-y-2">
               <div className="flex justify-between items-start">
-                <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded border border-[#ecb613]/20 uppercase">
+                <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded border border-[#FFEEC8]/20 uppercase">
                   Pilar Estratégico
                 </span>
                 <button
@@ -141,7 +141,7 @@ export const VisionBoardTool: React.FC<VisionBoardToolProps> = ({
                   <TrashIcon className="w-4 h-4" />
                 </button>
               </div>
-              <h3 className="text-base font-bold text-white group-hover:text-[#ecb613] transition-colors font-syne">
+              <h3 className="text-base font-bold text-white group-hover:text-[#FFEEC8] transition-colors font-syne">
                 {card.title}
               </h3>
               <p className="text-xs text-zinc-300 leading-relaxed italic">

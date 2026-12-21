@@ -39,10 +39,10 @@ export default function MariachiRepertoireSelector({
   };
 
   return (
-    <div className="rounded-[2rem] border border-[#ecb613]/20 bg-[#030305] p-6 md:p-8 space-y-6 overflow-x-hidden">
+    <div className="rounded-[2rem] border border-[#FFEEC8]/20 bg-[#080807] p-6 md:p-8 space-y-6 overflow-x-hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <Music size={14} />
             Repertorio Interactivo Personalizado
           </div>
@@ -50,7 +50,7 @@ export default function MariachiRepertoireSelector({
             Selecciona las Canciones de tu Evento
           </h3>
           <p className="text-xs text-white/50 mt-0.5">
-            Seleccionadas: <strong className="text-[#ecb613]">{selectedSongIds.length}</strong> / {maxSelectable} recomendadas
+            Seleccionadas: <strong className="text-[#FFEEC8]">{selectedSongIds.length}</strong> / {maxSelectable} recomendadas
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function MariachiRepertoireSelector({
             aria-label="Buscar tema o compositor"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full sm:w-64 rounded-xl border border-white/10 bg-white/5 pl-9 pr-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none"
+            className="w-full sm:w-64 rounded-xl border border-white/10 bg-white/5 pl-9 pr-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none"
           />
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function MariachiRepertoireSelector({
             onClick={() => setFilterCategory(cat)}
             aria-pressed={filterCategory === cat}
             className={`px-3 py-2.5 min-h-[44px] rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${filterCategory === cat
-                ? 'bg-[#ecb613] text-black font-bold shadow-lg shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black font-bold shadow-lg shadow-[#FFEEC8]/20'
                 : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/5'
               }`}
           >
@@ -104,7 +104,7 @@ export default function MariachiRepertoireSelector({
                 }
               }}
               className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${isSelected
-                  ? 'bg-[#ecb613]/10 border-[#ecb613]/50 text-white'
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/50 text-white'
                   : 'bg-white/[0.02] border-white/5 text-white/70 hover:border-white/20 hover:bg-white/[0.04]'
                 }`}
             >
@@ -112,7 +112,7 @@ export default function MariachiRepertoireSelector({
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold truncate text-white">{song.title}</span>
                   {song.isFavorite && (
-                    <Sparkles size={11} className="text-[#ecb613] shrink-0" />
+                    <Sparkles size={11} className="text-[#FFEEC8] shrink-0" />
                   )}
                 </div>
                 <p className="text-[10px] text-white/40 truncate mt-0.5">{song.originalArtist}</p>
@@ -139,7 +139,7 @@ export default function MariachiRepertoireSelector({
 
                 <div
                   className={`w-6 h-6 rounded-lg flex items-center justify-center border transition-all ${isSelected
-                      ? 'bg-[#ecb613] border-[#ecb613] text-black'
+                      ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black'
                       : 'border-white/20 bg-transparent text-transparent'
                     }`}
                 >

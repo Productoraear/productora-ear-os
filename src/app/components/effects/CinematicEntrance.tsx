@@ -33,7 +33,7 @@ export const CinematicTitle = ({ text, className = "" }: { text: string, classNa
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#fff] to-[#8a6b0d] font-syne font-bold tracking-tighter ${className}`}
+      className={`text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#fff] to-[#8a6b0d] font-syne font-bold tracking-tighter ${className}`}
     >
       {text}
     </motion.h1>

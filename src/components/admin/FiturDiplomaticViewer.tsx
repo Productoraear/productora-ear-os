@@ -223,7 +223,7 @@ export function FiturDiplomaticViewer() {
             <button
               onClick={() => setViewMode('TABLE')}
               className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all ${viewMode === 'TABLE'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-zinc-400 hover:text-white'
                 }`}
             >
@@ -233,7 +233,7 @@ export function FiturDiplomaticViewer() {
             <button
               onClick={() => setViewMode('CARDS')}
               className={`flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all ${viewMode === 'CARDS'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-zinc-400 hover:text-white'
                 }`}
             >
@@ -253,7 +253,7 @@ export function FiturDiplomaticViewer() {
               aria-label="Buscar entidad B2G"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#06060a] border border-white/10 text-white placeholder-zinc-500 text-xs font-mono focus:outline-none focus:border-[#ecb613]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#06060a] border border-white/10 text-white placeholder-zinc-500 text-xs font-mono focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
 
@@ -262,7 +262,7 @@ export function FiturDiplomaticViewer() {
               value={selectedPavilion}
               onChange={(e) => setSelectedPavilion(e.target.value)}
               aria-label="Filtrar por pabellón IFEMA"
-              className="w-full px-4 py-2.5 rounded-xl bg-[#06060a] border border-white/10 text-zinc-300 text-xs font-mono focus:outline-none focus:border-[#ecb613]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#06060a] border border-white/10 text-zinc-300 text-xs font-mono focus:outline-none focus:border-[#FFEEC8]"
             >
               <option value="ALL">Todos los Pabellones ({dispatches.length})</option>
               {pavilions.map((p, idx) => (
@@ -296,7 +296,7 @@ export function FiturDiplomaticViewer() {
                   return (
                     <tr key={d.lead_id} className="hover:bg-white/[0.02] transition-colors group">
                       <td className="py-3 px-3">
-                        <div className="font-bold text-white group-hover:text-[#ecb613] transition-colors line-clamp-1">
+                        <div className="font-bold text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
                           {d.entity_name}
                         </div>
                         <div className="text-[10px] text-zinc-500 font-mono">
@@ -306,7 +306,7 @@ export function FiturDiplomaticViewer() {
 
                       <td className="py-3 px-3">
                         <div className="text-zinc-200 font-semibold">{d.country_region}</div>
-                        <div className="text-[11px] text-[#ecb613]">{d.ifema_stand}</div>
+                        <div className="text-[11px] text-[#FFEEC8]">{d.ifema_stand}</div>
                       </td>
 
                       <td className="py-3 px-3">
@@ -391,7 +391,7 @@ export function FiturDiplomaticViewer() {
 
                           <button
                             onClick={() => setActiveDispatch(d)}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#ecb613]/15 hover:bg-[#ecb613]/30 border border-[#ecb613]/40 text-[#ecb613] font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/30 border border-[#FFEEC8]/40 text-[#FFEEC8] font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
                           >
                             <FileText size={12} aria-hidden="true" />
                             <span>Oficio</span>
@@ -417,7 +417,7 @@ export function FiturDiplomaticViewer() {
             return (
               <div
                 key={d.lead_id}
-                className="p-5 rounded-2xl bg-[#09090f] border border-white/10 hover:border-[#ecb613]/40 transition-all flex flex-col justify-between space-y-4 group"
+                className="p-5 rounded-2xl bg-[#09090f] border border-white/10 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] font-mono">
@@ -438,11 +438,11 @@ export function FiturDiplomaticViewer() {
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors line-clamp-1">
+                    <h3 className="text-base font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
                       {d.entity_name}
                     </h3>
                     <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono mt-0.5">
-                      <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" />
+                      <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                       <span>{d.country_region} — {d.ifema_stand}</span>
                     </div>
                   </div>
@@ -488,7 +488,7 @@ export function FiturDiplomaticViewer() {
 
                     <button
                       onClick={() => setActiveDispatch(d)}
-                      className="py-2 px-3 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      className="py-2 px-3 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                     >
                       <FileText size={13} aria-hidden="true" />
                       <span>Ver Carta</span>
@@ -569,7 +569,7 @@ export function FiturDiplomaticViewer() {
               <div className="flex gap-2">
                 <button
                   onClick={() => handleCopyText(activeDispatch)}
-                  className="flex-1 sm:flex-none px-4 py-2 bg-[#ecb613] text-black font-mono text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 sm:flex-none px-4 py-2 bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Copy size={14} aria-hidden="true" />
                   <span>Copiar al Portapapeles</span>

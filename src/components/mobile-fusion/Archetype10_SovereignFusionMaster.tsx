@@ -37,12 +37,12 @@ export default function Archetype10_SovereignFusionMaster() {
       {/* 👑 MASTER FUSION S-CLASS PILL & HEADER */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-[#ecb613] text-black flex items-center justify-center font-black text-xs">
+          <div className="w-8 h-8 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center font-black text-xs">
             Ω
           </div>
           <div>
             <h3 className="text-xs font-black uppercase tracking-wider text-white">EAR OS MASTER FUSION</h3>
-            <span className="text-[9px] text-[#ecb613] font-mono">AIRBNB + UBER + TINDER + BODAS</span>
+            <span className="text-[9px] text-[#FFEEC8] font-mono">AIRBNB + UBER + TINDER + BODAS</span>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export default function Archetype10_SovereignFusionMaster() {
             onClick={() => setActiveTab(tab.id as any)}
             aria-pressed={activeTab === tab.id}
             className={`py-2 min-h-[44px] rounded-xl text-center font-bold transition-all ${activeTab === tab.id
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-white/60 hover:text-white'
               }`}
           >
@@ -83,12 +83,12 @@ export default function Archetype10_SovereignFusionMaster() {
             className="space-y-3"
           >
             <div
-              className="h-56 rounded-3xl bg-cover bg-center relative overflow-hidden border border-[#ecb613]/40 p-4 flex flex-col justify-between"
+              className="h-56 rounded-3xl bg-cover bg-center relative overflow-hidden border border-[#FFEEC8]/40 p-4 flex flex-col justify-between"
               style={{ backgroundImage: `url(${selectedFormat.image})` }}
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
               <div className="relative z-10 flex justify-between">
-                <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-mono font-bold">
                   {selectedFormat.matchScore}% MATCH
                 </span>
                 <span className="text-xs font-mono font-black text-white bg-black/60 px-2.5 py-0.5 rounded-lg border border-white/10">
@@ -98,7 +98,7 @@ export default function Archetype10_SovereignFusionMaster() {
 
               <div className="relative z-10">
                 <h4 className="text-lg font-black uppercase text-white font-syne">{selectedFormat.name}</h4>
-                <p className="text-xs text-[#ecb613] line-clamp-1">{selectedFormat.subtitle}</p>
+                <p className="text-xs text-[#FFEEC8] line-clamp-1">{selectedFormat.subtitle}</p>
               </div>
             </div>
 
@@ -110,12 +110,12 @@ export default function Archetype10_SovereignFusionMaster() {
                   onClick={() => setSelectedFormat(fmt)}
                   aria-pressed={selectedFormat.id === fmt.id}
                   className={`p-2.5 min-h-[44px] rounded-xl border text-left text-xs transition-all ${selectedFormat.id === fmt.id
-                      ? 'bg-[#15151c] border-[#ecb613] text-white font-bold'
+                      ? 'bg-[#15151c] border-[#FFEEC8] text-white font-bold'
                       : 'bg-white/5 border-white/10 text-white/60'
                     }`}
                 >
                   <div className="truncate">{fmt.name}</div>
-                  <div className="text-[10px] text-[#ecb613] font-mono">{fmt.basePrice}€</div>
+                  <div className="text-[10px] text-[#FFEEC8] font-mono">{fmt.basePrice}€</div>
                 </button>
               ))}
             </div>
@@ -132,7 +132,7 @@ export default function Archetype10_SovereignFusionMaster() {
             <div className="p-4 rounded-3xl bg-[#111116] border border-white/10 space-y-3">
               <div className="flex justify-between items-center text-xs font-mono">
                 <span className="text-white/60">Distancia logística</span>
-                <span className="font-bold text-[#ecb613]">{distanceKm} km</span>
+                <span className="font-bold text-[#FFEEC8]">{distanceKm} km</span>
               </div>
               <input
                 type="range"
@@ -142,7 +142,7 @@ export default function Archetype10_SovereignFusionMaster() {
                 onChange={(e) => setDistanceKm(Number(e.target.value))}
                 aria-label="Distancia logística"
                 aria-valuetext={`${distanceKm} kilómetros`}
-                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
               />
 
               <div className="p-3 bg-white/5 rounded-2xl border border-white/5 space-y-1 text-xs font-mono">
@@ -172,7 +172,7 @@ export default function Archetype10_SovereignFusionMaster() {
                   <h5 className="text-xs font-bold text-white uppercase">{m.name}</h5>
                   <span className="text-[10px] text-white/50 font-mono">{m.timeSlot}</span>
                 </div>
-                <span className="text-[10px] font-mono text-[#ecb613] font-bold bg-white/5 px-2 py-1 rounded-lg">
+                <span className="text-[10px] font-mono text-[#FFEEC8] font-bold bg-white/5 px-2 py-1 rounded-lg">
                   {selectedFormat.name}
                 </span>
               </div>
@@ -202,7 +202,7 @@ export default function Archetype10_SovereignFusionMaster() {
             </div>
             <div className="pt-2 border-t border-white/10 flex justify-between font-bold text-sm">
               <span className="text-white">Total con Sonorización</span>
-              <span className="text-[#ecb613]">{quote.total} €</span>
+              <span className="text-[#FFEEC8]">{quote.total} €</span>
             </div>
           </motion.div>
         )}
@@ -215,12 +215,12 @@ export default function Archetype10_SovereignFusionMaster() {
             <span className="text-xl font-black text-white">{quote.total}€</span>
             <span className="text-[10px] text-white/50 font-mono">cerrado</span>
           </div>
-          <span className="text-[9px] text-[#ecb613] font-mono block">100€ Depósito Stripe</span>
+          <span className="text-[9px] text-[#FFEEC8] font-mono block">100€ Depósito Stripe</span>
         </div>
 
         <button
           onClick={handleMasterCheckout}
-          className="py-3 min-h-[48px] px-5 rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all"
+          className="py-3 min-h-[48px] px-5 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all"
         >
           <span>Bloquear Fecha</span>
           <ArrowRight size={16} aria-hidden="true" />

@@ -12,15 +12,15 @@ export default function StyleguidePage() {
   const [justifiedText, setJustifiedText] = useState<boolean>(true);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f4f4f5] selection:bg-[#ecb613] selection:text-black font-montserrat antialiased">
+    <div className="min-h-screen bg-[#050505] text-[#f4f4f5] selection:bg-[#FFEEC8] selection:text-black font-montserrat antialiased">
       
       {/* 🧭 MINIMALIST LUXURY FLOATING NAVIGATOR */}
       <header className="fixed top-6 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
         <div className="pointer-events-auto bg-[#0a0a0d]/90 backdrop-blur-2xl border border-white/[0.08] rounded-full px-6 py-2.5 flex items-center gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] shadow-[0_0_10px_#ecb613]" />
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] shadow-[0_0_10px_#FFEEC8]" />
             <span className="font-francia font-black text-sm uppercase tracking-wider text-white">
-              EAR OS <span className="text-[#ecb613]">Maison</span>
+              EAR OS <span className="text-[#FFEEC8]">Maison</span>
             </span>
           </div>
 
@@ -43,7 +43,7 @@ export default function StyleguidePage() {
               onClick={() => setJustifiedText(!justifiedText)}
               className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase transition-all ${
                 justifiedText
-                  ? 'bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30'
+                  ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] border border-[#FFEEC8]/30'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -55,7 +55,7 @@ export default function StyleguidePage() {
 
           <Link
             href="/"
-            className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#ecb613] hover:text-[#f5c538] transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#FFEEC8] hover:text-[#f5c538] transition-colors"
           >
             <span>Home</span>
             <ExternalLink size={11} />
@@ -66,13 +66,13 @@ export default function StyleguidePage() {
       {/* 🏛️ 1. HERO MONUMENTAL: EL PODER DEL ESPACIO EN BLANCO */}
       <section className="pt-44 pb-32 sm:pt-52 sm:pb-40 px-6 sm:px-12 max-w-5xl mx-auto text-center space-y-10">
         
-        <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.4em] text-[#ecb613]">
+        <p className="text-[11px] sm:text-xs font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
           Alta Relojería & Acústica Determinista
         </p>
 
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-francia font-black uppercase tracking-tight text-white leading-[1.05]">
           El Silencio <br className="hidden sm:block" />
-          <span className="italic text-[#ecb613] font-normal">Entre las Notas.</span>
+          <span className="italic text-[#FFEEC8] font-normal">Entre las Notas.</span>
         </h1>
 
         <p className="text-zinc-400 font-light text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -151,17 +151,17 @@ export default function StyleguidePage() {
 
           {/* 10% */}
           <div className="space-y-6 group">
-            <div className="h-64 rounded-[2rem] bg-gradient-to-b from-[#1c1809] to-[#0c0a03] border border-[#ecb613]/30 p-8 flex flex-col justify-between transition-all duration-500 group-hover:border-[#ecb613]/60 group-hover:shadow-[0_20px_50px_rgba(236,182,19,0.15)]">
-              <span className="text-4xl font-francia font-black text-[#ecb613]/40 group-hover:text-[#ecb613] transition-colors">
+            <div className="h-64 rounded-[2rem] bg-gradient-to-b from-[#1c1809] to-[#0c0a03] border border-[#FFEEC8]/30 p-8 flex flex-col justify-between transition-all duration-500 group-hover:border-[#FFEEC8]/60 group-hover:shadow-[0_20px_50px_rgba(236,182,19,0.15)]">
+              <span className="text-4xl font-francia font-black text-[#FFEEC8]/40 group-hover:text-[#FFEEC8] transition-colors">
                 10%
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#ecb613]">Oro Imperial</p>
-                <p className="text-[11px] text-[#ecb613]/70 font-mono mt-0.5">#ecb613 // Conversión</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#FFEEC8]">Oro Imperial</p>
+                <p className="text-[11px] text-[#FFEEC8]/70 font-mono mt-0.5">#FFEEC8 // Conversión</p>
               </div>
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-francia font-bold uppercase text-[#ecb613]">Puntos Focales</h3>
+              <h3 className="text-lg font-francia font-bold uppercase text-[#FFEEC8]">Puntos Focales</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
                 Reservado con sobriedad para el reserva garantizada SHA-256, el contratación directa transparente y las llamadas a la acción maestras.
               </p>
@@ -175,7 +175,7 @@ export default function StyleguidePage() {
       <section id="manifiesto" className="py-28 sm:py-36 px-6 sm:px-12 max-w-4xl mx-auto space-y-16 border-t border-white/[0.06]">
         
         <div className="text-center space-y-4">
-          <p className="text-[11px] font-black uppercase tracking-[0.4em] text-[#ecb613]">
+          <p className="text-[11px] font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
             Manifiesto de Criterio
           </p>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-francia font-black uppercase text-white tracking-tight leading-tight">
@@ -187,7 +187,7 @@ export default function StyleguidePage() {
         <div className="space-y-8 text-zinc-300">
           
           <p className={`text-base sm:text-lg text-zinc-300 font-light ${justifiedText ? 'text-story-justified' : 'text-left leading-relaxed'}`}>
-            En las más altas esferas del espectáculo y los eventos corporativos de gran escala, el error acústico no se perdona. Cada minuto de retraso o acople de frecuencias devalúa la reputación del anfitrión. Por esta razón, la arquitectura operativa de <strong className="text-white font-medium whitespace-nowrap">EAR OS</strong> sustituye la improvisación por una disciplina matemática: <strong className="text-[#ecb613] font-medium whitespace-nowrap">12 vatios por asistente</strong>, microfonía <strong className="text-white font-medium whitespace-nowrap">Shure Axient Digital</strong> de sincronización espectral y redundancia de sistema in situ.
+            En las más altas esferas del espectáculo y los eventos corporativos de gran escala, el error acústico no se perdona. Cada minuto de retraso o acople de frecuencias devalúa la reputación del anfitrión. Por esta razón, la arquitectura operativa de <strong className="text-white font-medium whitespace-nowrap">EAR OS</strong> sustituye la improvisación por una disciplina matemática: <strong className="text-[#FFEEC8] font-medium whitespace-nowrap">12 vatios por asistente</strong>, microfonía <strong className="text-white font-medium whitespace-nowrap">Shure Axient Digital</strong> de sincronización espectral y redundancia de sistema in situ.
           </p>
 
           {/* CITA DE HONOR DE ALTA COSTURA */}
@@ -195,13 +195,13 @@ export default function StyleguidePage() {
             <p className="font-francia text-2xl sm:text-3xl lg:text-4xl italic text-white font-normal leading-snug">
               "No vendemos música; garantizamos la memoria intacta de un momento irrepetible."
             </p>
-            <cite className="block text-[11px] font-montserrat font-bold uppercase tracking-[0.3em] text-[#ecb613] not-italic">
+            <cite className="block text-[11px] font-montserrat font-bold uppercase tracking-[0.3em] text-[#FFEEC8] not-italic">
               — Edwin Agudelo, Tenor Lírico Insignia
             </cite>
           </blockquote>
 
           <p className={`text-base sm:text-lg text-zinc-300 font-light ${justifiedText ? 'text-story-justified' : 'text-left leading-relaxed'}`}>
-            Bajo el liderazgo artístico de <strong className="text-white font-medium whitespace-nowrap">Edwin Agudelo</strong>, la plataforma consolida una trayectoria internacional de más de <span className="whitespace-nowrap text-white">37 conciertos solemnes</span>, galas presidenciales y bodas de alta nobleza en España. Cada cotización generada sella un compromiso inamovible con <strong className="text-[#ecb613] font-medium whitespace-nowrap">Price&#8209;Lock SHA&#8209;256</strong> durante <span className="whitespace-nowrap">72 horas</span> y un modelo de liquidación transparente <strong className="text-white font-medium whitespace-nowrap">contratación directa transparente</strong>.
+            Bajo el liderazgo artístico de <strong className="text-white font-medium whitespace-nowrap">Edwin Agudelo</strong>, la plataforma consolida una trayectoria internacional de más de <span className="whitespace-nowrap text-white">37 conciertos solemnes</span>, galas presidenciales y bodas de alta nobleza en España. Cada cotización generada sella un compromiso inamovible con <strong className="text-[#FFEEC8] font-medium whitespace-nowrap">Price&#8209;Lock SHA&#8209;256</strong> durante <span className="whitespace-nowrap">72 horas</span> y un modelo de liquidación transparente <strong className="text-white font-medium whitespace-nowrap">contratación directa transparente</strong>.
           </p>
 
         </div>
@@ -215,7 +215,7 @@ export default function StyleguidePage() {
           
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-6 border-b border-white/[0.06] pb-8">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ecb613]">
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
                 Artista Titular Insignia
               </span>
               <h3 className="text-4xl sm:text-6xl font-francia font-black uppercase text-white tracking-tight mt-2">
@@ -228,7 +228,7 @@ export default function StyleguidePage() {
 
             <div className="text-left sm:text-right">
               <span className="text-xs text-zinc-400 uppercase tracking-widest block font-medium">Tarifa Base Solista</span>
-              <span className="text-3xl sm:text-4xl font-francia font-black text-[#ecb613]">350 €</span>
+              <span className="text-3xl sm:text-4xl font-francia font-black text-[#FFEEC8]">350 €</span>
             </div>
           </div>
 
@@ -240,8 +240,8 @@ export default function StyleguidePage() {
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">Cuarteto Imperial</span>
-              <p className="text-2xl font-francia font-bold text-[#ecb613]">950 €</p>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">Cuarteto Imperial</span>
+              <p className="text-2xl font-francia font-bold text-[#FFEEC8]">950 €</p>
               <p className="text-xs text-zinc-400 font-light">Formato insignia para banquete nupcial.</p>
             </div>
 
@@ -258,7 +258,7 @@ export default function StyleguidePage() {
               <span>•</span>
               <span>Presión Acústica: <strong className="text-white font-medium">sonido profesional calibrado</strong></span>
               <span>•</span>
-              <span>Garantía: <strong className="text-[#ecb613] font-medium">0 Fallos</strong></span>
+              <span>Garantía: <strong className="text-[#FFEEC8] font-medium">0 Fallos</strong></span>
             </div>
 
             <button className="btn-gold-cta text-xs w-full sm:w-auto px-8 py-3.5">
@@ -274,7 +274,7 @@ export default function StyleguidePage() {
       {/* 🧭 5. FOOTER SOBERANO DE CIERRE */}
       <footer className="py-20 text-center space-y-6 border-t border-white/[0.06] text-xs text-zinc-400 font-light">
         <p className="font-francia font-black uppercase text-sm tracking-widest text-white">
-          EAR OS <span className="text-[#ecb613]">Sovereign Suite</span>
+          EAR OS <span className="text-[#FFEEC8]">Sovereign Suite</span>
         </p>
         <p className="max-w-md mx-auto leading-relaxed">
           Diseñado bajo los estándares de las marcas de lujo globales. Sin ruido, sin distracciones, con máxima autoridad de facturación.

@@ -230,7 +230,7 @@ export default function ArtistAvailabilityCalendar({
       {/* CABECERA DEL CALENDARIO + SINCRONIZACIÓN */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3 font-mono">
         <div className="flex items-center gap-2">
-          <CalendarIcon className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+          <CalendarIcon className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
           <span className="text-xs font-black uppercase text-white tracking-wider">
             Disponibilidad & Ruta por Horas
           </span>
@@ -255,7 +255,7 @@ export default function ArtistAvailabilityCalendar({
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
-          <span className="text-xs font-bold text-[#ecb613] min-w-[120px] text-center">
+          <span className="text-xs font-bold text-[#FFEEC8] min-w-[120px] text-center">
             {MONTH_NAMES[currentMonth]} {currentYear}
           </span>
           <button
@@ -307,11 +307,11 @@ export default function ArtistAvailabilityCalendar({
                     : `Disponible: ${dateString}`
               }
               className={`h-8 sm:h-9 rounded-xl font-mono text-xs font-bold transition-all flex flex-col items-center justify-center relative ${isSelected
-                  ? 'bg-[#ecb613] text-black shadow-[0_0_15px_rgba(236,182,19,0.5)] font-black scale-105 z-10'
+                  ? 'bg-[#FFEEC8] text-black shadow-[0_0_15px_rgba(236,182,19,0.5)] font-black scale-105 z-10'
                   : isFullBlocked
                     ? 'bg-slate-950 border border-red-950/40 text-slate-600 cursor-not-allowed'
                     : hasPartialSlots
-                      ? 'bg-slate-900/90 border border-amber-500/40 text-slate-200 hover:border-[#ecb613]'
+                      ? 'bg-slate-900/90 border border-amber-500/40 text-slate-200 hover:border-[#FFEEC8]'
                       : 'bg-slate-900/60 border border-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
                 }`}
               title={
@@ -327,7 +327,7 @@ export default function ArtistAvailabilityCalendar({
                 <Lock className="w-2 h-2 text-red-500/70 absolute top-0.5 right-0.5" aria-hidden="true" />
               )}
               {hasPartialSlots && !isSelected && !isFullBlocked && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] absolute bottom-1" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] absolute bottom-1" />
               )}
               {isSelected && (
                 <CheckCircle2 className="w-2 h-2 text-black absolute top-0.5 right-0.5" aria-hidden="true" />
@@ -350,7 +350,7 @@ export default function ArtistAvailabilityCalendar({
         <div className="pt-3 border-t border-slate-800/80 space-y-2.5 animate-fadeIn">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono">
             <span className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+              <Clock className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>Franja Horaria del Pase ({selectedDate})</span>
             </span>
             <div className="flex items-center gap-2 text-[10px] font-mono">
@@ -376,7 +376,7 @@ export default function ArtistAvailabilityCalendar({
                   aria-pressed={isSlotSelected}
                   aria-label={`${slot.label} (${slot.timeRange})${isSlotBooked ? ', ocupado' : ', disponible'}`}
                   className={`p-2.5 rounded-2xl text-left border transition-all text-xs flex flex-col justify-between gap-1.5 ${isSlotSelected
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold shadow-[0_0_15px_rgba(236,182,19,0.35)] scale-[1.02] z-10'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold shadow-[0_0_15px_rgba(236,182,19,0.35)] scale-[1.02] z-10'
                       : isSlotBooked
                         ? 'bg-slate-950/80 border-red-950/40 text-slate-600 cursor-not-allowed opacity-60'
                         : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-emerald-500/60 hover:text-white'
@@ -423,7 +423,7 @@ export default function ArtistAvailabilityCalendar({
 
       {/* CONFIRMACIÓN DE SELECCIÓN FINAL */}
       {selectedDate && (
-        <div className="p-2.5 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-xl text-[#ecb613] text-xs font-mono flex flex-wrap items-center justify-between gap-2">
+        <div className="p-2.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-xl text-[#FFEEC8] text-xs font-mono flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Pase fijado: <strong>{selectedDate}</strong> {selectedTimeSlot ? `a las ${selectedTimeSlot} hrs` : ''}</span>
@@ -441,7 +441,7 @@ export default function ArtistAvailabilityCalendar({
             <span className="w-2 h-2 rounded-full bg-slate-700" /> Libre
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613]" /> Ruta parcial
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8]" /> Ruta parcial
           </span>
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-red-950 border border-red-500/50" /> 🔒 Bloqueado
@@ -451,7 +451,7 @@ export default function ArtistAvailabilityCalendar({
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={buildEntityCalendarHref(entityKind, slug, { intent: 'bloquear' })}
-            className="text-[10px] text-[#ecb613] hover:text-white transition flex items-center gap-1 font-bold"
+            className="text-[10px] text-[#FFEEC8] hover:text-white transition flex items-center gap-1 font-bold"
             title={`Abrir la agenda completa de ${artistName}`}
           >
             <span>Agenda de {artistName}</span>
@@ -461,7 +461,7 @@ export default function ArtistAvailabilityCalendar({
             href={buildEntityIcalHref(entityKind, slug)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] text-slate-400 hover:text-[#ecb613] transition flex items-center gap-1"
+            className="text-[10px] text-slate-400 hover:text-[#FFEEC8] transition flex items-center gap-1"
             title="Feed iCal propio de esta entidad (Google/Apple Calendar)"
           >
             <span>iCal propio</span>

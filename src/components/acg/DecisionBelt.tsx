@@ -134,7 +134,7 @@ export default function DecisionBelt() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2">
-            <Radio size={15} className="text-[#ecb613] animate-pulse" aria-hidden="true" />
+            <Radio size={15} className="text-[#FFEEC8] animate-pulse" aria-hidden="true" />
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">Autonomous Commerce Grid · Cinta de Decisión</span>
           </div>
           <h1 className="font-syne text-3xl md:text-5xl font-black tracking-tighter text-white mt-2">
@@ -171,7 +171,7 @@ export default function DecisionBelt() {
               key={step.id}
               type="button"
               onClick={() => goToStep(step.index)}
-              className="flex-1 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] rounded-lg"
+              className="flex-1 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] rounded-lg"
               aria-label={`Ir a etapa ${step.label} (${stepStatus})`}
               aria-current={isActive ? 'step' : undefined}
             >
@@ -180,7 +180,7 @@ export default function DecisionBelt() {
                   className="w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-black transition-all"
                   style={{
                     backgroundColor: isActive || isCompleted ? step.accent : 'rgba(255,255,255,0.05)',
-                    color: isActive || isCompleted ? '#030305' : 'rgba(255,255,255,0.45)',
+                    color: isActive || isCompleted ? '#080807' : 'rgba(255,255,255,0.45)',
                   }}
                   aria-hidden="true"
                 >
@@ -235,7 +235,7 @@ export default function DecisionBelt() {
           disabled={isFirstStep}
           aria-label="Ir a la etapa anterior"
           aria-disabled={isFirstStep}
-          className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white/70 hover:bg-white/10 disabled:opacity-30 flex items-center gap-2 font-mono text-xs uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white/70 hover:bg-white/10 disabled:opacity-30 flex items-center gap-2 font-mono text-xs uppercase tracking-widest focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <ArrowLeft size={14} aria-hidden="true" /> Anterior
         </button>
@@ -250,7 +250,7 @@ export default function DecisionBelt() {
           disabled={isLastStep}
           aria-label="Ir a la siguiente etapa"
           aria-disabled={isLastStep}
-          className="px-5 py-3 rounded-xl text-black font-mono text-xs uppercase tracking-widest flex items-center gap-2 disabled:opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="px-5 py-3 rounded-xl text-black font-mono text-xs uppercase tracking-widest flex items-center gap-2 disabled:opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
           style={{ backgroundColor: activeStep.accent }}
         >
           Siguiente <ArrowRight size={14} aria-hidden="true" />

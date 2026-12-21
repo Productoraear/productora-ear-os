@@ -717,21 +717,21 @@ const MultiPricerContent = () => {
       {/* 🏛️ ENCABEZADO DE ENTRADA DIRECTA (FIRST VIEWPORT) */}
       <div className="text-center max-w-3xl mx-auto py-2">
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight font-syne leading-tight text-white">
-          Configura tu evento en vivo y congela tu tarifa con <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">garantía oficial.</span>
+          Configura tu evento en vivo y congela tu tarifa con <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white">garantía oficial.</span>
         </h1>
       </div>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {/* 🌟 PASO 1: SELECTOR DE OCASIÓN & EVENTO TIPO AIRBNB (FIRST VIEWPORT) */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div className="p-6 sm:p-8 rounded-[2.5rem] bg-[#09090d] border border-[#ecb613]/25 shadow-[0_20px_60px_rgba(0,0,0,0.85)] space-y-6">
+      <div className="p-6 sm:p-8 rounded-[2.5rem] bg-[#09090d] border border-[#FFEEC8]/25 shadow-[0_20px_60px_rgba(0,0,0,0.85)] space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/5 pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black font-black text-xs flex items-center justify-center font-mono">
+            <span className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black font-black text-xs flex items-center justify-center font-mono">
               1
             </span>
             <div>
-              <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] tracking-widest block">
+              <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] tracking-widest block">
                 Propósito del Evento
               </span>
               <h2 className="text-lg font-black uppercase text-white font-syne">
@@ -740,7 +740,7 @@ const MultiPricerContent = () => {
             </div>
           </div>
           <div className="text-[11px] font-mono text-white/50 bg-white/5 px-3 py-1 rounded-xl border border-white/10">
-            Seleccionado: <span className="text-[#ecb613] font-bold">{selectedOccasion}</span>
+            Seleccionado: <span className="text-[#FFEEC8] font-bold">{selectedOccasion}</span>
           </div>
         </div>
 
@@ -753,7 +753,7 @@ const MultiPricerContent = () => {
                 key={cat.id}
                 onClick={() => setActiveOccasionCategory(cat.id)}
                 className={`flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${isActive
-                  ? 'bg-gradient-to-r from-[#ecb613] to-amber-400 text-black shadow-lg shadow-[#ecb613]/25 scale-105'
+                  ? 'bg-gradient-to-r from-[#FFEEC8] to-amber-400 text-black shadow-lg shadow-[#FFEEC8]/25 scale-105'
                   : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/5'
                   }`}
               >
@@ -773,17 +773,17 @@ const MultiPricerContent = () => {
                 key={item.id}
                 onClick={() => handleSelectOccasion(item)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 relative overflow-hidden group ${isSelected
-                  ? 'bg-[#ecb613]/15 border-[#ecb613] shadow-md shadow-[#ecb613]/10 scale-[1.02]'
+                  ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] shadow-md shadow-[#FFEEC8]/10 scale-[1.02]'
                   : 'bg-black/40 border-white/5 hover:border-white/20 hover:bg-white/5'
                   }`}
               >
                 {item.badge && (
-                  <span className="absolute top-2.5 right-2.5 text-[8px] font-mono font-black uppercase px-2 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30">
+                  <span className="absolute top-2.5 right-2.5 text-[8px] font-mono font-black uppercase px-2 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30">
                     {item.badge}
                   </span>
                 )}
                 <div>
-                  <h4 className="text-xs font-black uppercase text-white font-syne group-hover:text-[#ecb613] transition-colors">
+                  <h4 className="text-xs font-black uppercase text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
                     {item.name}
                   </h4>
                   <p className="text-[10px] text-white/50 leading-relaxed mt-1">
@@ -792,7 +792,7 @@ const MultiPricerContent = () => {
                 </div>
                 <div className="flex items-center justify-between pt-2 text-[10px] font-mono border-t border-white/5">
                   <span className="text-white/40">Elegir</span>
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${isSelected ? 'bg-[#ecb613] text-black font-bold' : 'border border-white/20 text-transparent'
+                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${isSelected ? 'bg-[#FFEEC8] text-black font-bold' : 'border border-white/20 text-transparent'
                     }`}>
                     ✓
                   </span>
@@ -806,17 +806,17 @@ const MultiPricerContent = () => {
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {/* 🎛️ TÚNEL NEURAL: BOTÓN MODAL ESPECIFICACIONES TÉCNICAS */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <div className="p-5 sm:p-6 rounded-[2rem] bg-gradient-to-r from-black via-[#0d0d14] to-black border border-[#ecb613]/35 shadow-[0_10px_40px_rgba(236,182,19,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-[2rem] bg-gradient-to-r from-black via-[#0d0d14] to-black border border-[#FFEEC8]/35 shadow-[0_10px_40px_rgba(236,182,19,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] shrink-0">
             <SlidersHorizontal size={22} />
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] tracking-widest">
+              <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] tracking-widest">
                 Túnel Neural de Especificaciones
               </span>
-              <span className="text-[8px] font-mono px-2.5 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30 font-black">
+              <span className="text-[8px] font-mono px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30 font-black">
                 {filterMetrics.activeCount} Filtros Activos
               </span>
             </div>
@@ -831,12 +831,12 @@ const MultiPricerContent = () => {
 
         <button
           onClick={() => setShowUltraFiltersModal(true)}
-          className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-[#ecb613] to-amber-400 hover:brightness-110 text-black font-black uppercase text-xs tracking-wider rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-[#ecb613]/25 transition-all active:scale-95 whitespace-nowrap shrink-0"
+          className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-[#FFEEC8] to-amber-400 hover:brightness-110 text-black font-black uppercase text-xs tracking-wider rounded-2xl flex items-center justify-center gap-2.5 shadow-xl shadow-[#FFEEC8]/25 transition-all active:scale-95 whitespace-nowrap shrink-0"
         >
           <SlidersHorizontal size={15} />
           <span>Especificaciones del Recinto y Protocolo</span>
           {filterMetrics.surchargeAmount > 0 && (
-            <span className="bg-black text-[#ecb613] text-[9px] px-2 py-0.5 rounded-full font-mono font-black">
+            <span className="bg-black text-[#FFEEC8] text-[9px] px-2 py-0.5 rounded-full font-mono font-black">
               +{filterMetrics.surchargeAmount}€
             </span>
           )}
@@ -852,7 +852,7 @@ const MultiPricerContent = () => {
         <div className="lg:col-span-8 space-y-6">
 
           <div className="flex items-center gap-2.5 border-b border-white/5 pb-3">
-            <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black font-black text-xs flex items-center justify-center font-mono">
+            <span className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black font-black text-xs flex items-center justify-center font-mono">
               2
             </span>
             <h2 className="text-base sm:text-lg font-black uppercase text-white font-syne">
@@ -867,7 +867,7 @@ const MultiPricerContent = () => {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeCategory === cat
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'bg-white/5 text-white/60 hover:text-white border border-white/5'
                   }`}
               >
@@ -885,16 +885,16 @@ const MultiPricerContent = () => {
                   key={service.id}
                   onClick={() => toggleService(service.id)}
                   className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${isSelected
-                    ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                    ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                     : 'bg-[#09090d] border-white/10 hover:border-white/20'
                     }`}
                 >
                   <div className="space-y-2">
                     <div className="flex justify-between items-start">
-                      <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-[#ecb613] text-black' : 'bg-white/5 text-white/60'}`}>
+                      <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-[#FFEEC8] text-black' : 'bg-white/5 text-white/60'}`}>
                         {service.icon}
                       </div>
-                      <div className={`w-5 h-5 rounded-full border flex items-center justify-center text-[10px] ${isSelected ? 'bg-[#ecb613] border-[#ecb613] text-black font-bold' : 'border-white/20 text-transparent'
+                      <div className={`w-5 h-5 rounded-full border flex items-center justify-center text-[10px] ${isSelected ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black font-bold' : 'border-white/20 text-transparent'
                         }`}>
                         ✓
                       </div>
@@ -915,7 +915,7 @@ const MultiPricerContent = () => {
           {/* Ajustes de Aforo, Ubicación y Plazo */}
           <div className="p-6 rounded-2xl bg-[#09090d] border border-white/10 space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-white/5">
-              <span className="w-5 h-5 rounded-full bg-[#ecb613] text-black font-black text-[10px] flex items-center justify-center font-mono">
+              <span className="w-5 h-5 rounded-full bg-[#FFEEC8] text-black font-black text-[10px] flex items-center justify-center font-mono">
                 3
               </span>
               <h3 className="text-xs font-black uppercase text-white font-syne tracking-wider">
@@ -925,7 +925,7 @@ const MultiPricerContent = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] flex items-center gap-1.5">
+                <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] flex items-center gap-1.5">
                   <Users size={14} /> Asistentes (PAX)
                 </label>
                 <input
@@ -934,18 +934,18 @@ const MultiPricerContent = () => {
                   max="10000"
                   value={pax}
                   onChange={e => setPax(parseInt(e.target.value) || 0)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-sm outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-sm outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] flex items-center gap-1.5">
+                <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] flex items-center gap-1.5">
                   <MapPin size={14} /> Provincia
                 </label>
                 <select
                   value={selectedProvince}
                   onChange={e => setSelectedProvince(e.target.value)}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#FFEEC8]"
                 >
                   {ALL_SPANISH_PROVINCES.map((prov) => (
                     <option key={prov} value={prov} className="bg-black">
@@ -956,13 +956,13 @@ const MultiPricerContent = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] flex items-center gap-1.5">
+                <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] flex items-center gap-1.5">
                   <Clock size={14} /> Plazo de Activación
                 </label>
                 <select
                   value={urgencyLevel}
                   onChange={e => setUrgencyLevel(e.target.value as 'ESTANDAR' | 'PRIORITARIA' | 'EXPRESS')}
-                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/50 border border-white/10 rounded-xl p-2.5 text-white font-bold font-mono text-xs outline-none focus:border-[#FFEEC8]"
                 >
                   <option value="ESTANDAR" className="bg-black">Estándar (&gt; 30 días)</option>
                   <option value="PRIORITARIA" className="bg-black">Prioritaria (&lt; 15 días / +10%)</option>
@@ -980,7 +980,7 @@ const MultiPricerContent = () => {
           <div className="bg-[#09090d] border border-white/10 rounded-[2.5rem] p-6 lg:p-8 space-y-6 shadow-2xl">
             <div className="flex justify-between items-center border-b border-white/5 pb-4">
               <div className="space-y-0.5">
-                <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] block">
+                <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] block">
                   Garantía de Inversión
                 </span>
                 <h3 className="text-lg font-black uppercase text-white font-syne">
@@ -1007,7 +1007,7 @@ const MultiPricerContent = () => {
                 </div>
 
                 {/* 🧾 Desglose en céntimos enteros: Figura Artística · Logística · Reserva 50% */}
-                <div className="p-3.5 rounded-2xl border border-[#ecb613]/25 bg-[#ecb613]/[0.06] space-y-1.5 font-mono text-[11px]">
+                <div className="p-3.5 rounded-2xl border border-[#FFEEC8]/25 bg-[#FFEEC8]/[0.06] space-y-1.5 font-mono text-[11px]">
                   <div className="flex justify-between text-white/70">
                     <span>Figura Artística</span>
                     <span className="text-white font-bold">{formatCents(mobilePrice.conceptCents)}</span>
@@ -1025,8 +1025,8 @@ const MultiPricerContent = () => {
                   {isEdwinBooking ? (
                     <>
                       <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
-                        <span className="text-[#ecb613] font-bold">Reserva 50% (Edwin Agudelo)</span>
-                        <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.reserveCents)}</span>
+                        <span className="text-[#FFEEC8] font-bold">Reserva 50% (Edwin Agudelo)</span>
+                        <span className="text-[#FFEEC8] font-black">{formatCents(mobilePrice.reserveCents)}</span>
                       </div>
                       <div className="flex justify-between text-white/50">
                         <span>Saldo a 72h del evento</span>
@@ -1035,8 +1035,8 @@ const MultiPricerContent = () => {
                     </>
                   ) : (
                     <div className="flex justify-between items-baseline pt-1.5 border-t border-white/10">
-                      <span className="text-[#ecb613] font-bold">Fianza de bloqueo (precio garantizado)</span>
-                      <span className="text-[#ecb613] font-black">{formatCents(mobilePrice.depositCents)}</span>
+                      <span className="text-[#FFEEC8] font-bold">Fianza de bloqueo (precio garantizado)</span>
+                      <span className="text-[#FFEEC8] font-black">{formatCents(mobilePrice.depositCents)}</span>
                     </div>
                   )}
                 </div>
@@ -1044,7 +1044,7 @@ const MultiPricerContent = () => {
                 <div className="space-y-1.5 bg-black/40 p-3.5 rounded-2xl border border-white/5 text-xs font-mono">
                   <div className="flex justify-between text-white/60">
                     <span>Ocasión:</span>
-                    <span className="text-[#ecb613] font-bold truncate max-w-[170px]">{selectedOccasion}</span>
+                    <span className="text-[#FFEEC8] font-bold truncate max-w-[170px]">{selectedOccasion}</span>
                   </div>
                   <div className="flex justify-between text-white/60">
                     <span>Aforo & Ubicación:</span>
@@ -1069,7 +1069,7 @@ const MultiPricerContent = () => {
                   </div>
                   {combinedSpecs.slice(0, 5).map((spec, i) => (
                     <div key={i} className="flex items-start gap-2 text-white/70 text-[11px]">
-                      <span className="text-[#ecb613]">&gt;</span>
+                      <span className="text-[#FFEEC8]">&gt;</span>
                       <span>{spec}</span>
                     </div>
                   ))}
@@ -1092,7 +1092,7 @@ const MultiPricerContent = () => {
               <button
                 onClick={handleInstantStripeDeposit}
                 disabled={loading}
-                className="w-full py-4 bg-[#ecb613] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 active:scale-95 disabled:opacity-60"
+                className="w-full py-4 bg-[#FFEEC8] hover:bg-amber-300 text-black font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/20 active:scale-95 disabled:opacity-60"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
                 <span>
@@ -1132,7 +1132,7 @@ const MultiPricerContent = () => {
                 href={CENTRALITA.tel}
                 className="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white py-3 rounded-2xl font-bold transition-colors uppercase text-xs tracking-wider border border-white/10"
               >
-                <Phone className="w-4 h-4 text-[#ecb613]" />
+                <Phone className="w-4 h-4 text-[#FFEEC8]" />
                 Llamar
               </a>
               <a
@@ -1163,13 +1163,13 @@ const MultiPricerContent = () => {
       <div className="pt-2">
         <button
           onClick={() => setShowGuarantees(!showGuarantees)}
-          className="w-full py-4 px-6 rounded-2xl bg-[#0b0b10] border border-white/10 hover:border-[#ecb613]/40 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white transition-all shadow-lg cursor-pointer group"
+          className="w-full py-4 px-6 rounded-2xl bg-[#0b0b10] border border-white/10 hover:border-[#FFEEC8]/40 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white transition-all shadow-lg cursor-pointer group"
         >
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="w-7 h-7 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <Shield size={15} />
             </div>
-            <span className="font-bold font-syne text-sm text-white group-hover:text-[#ecb613] transition-colors">
+            <span className="font-bold font-syne text-sm text-white group-hover:text-[#FFEEC8] transition-colors">
               Blindaje Técnico S-Class & Protocolo de Cero Fallos (sonido calibrado · RC 1M€ · OPCAT)
             </span>
           </div>
@@ -1177,7 +1177,7 @@ const MultiPricerContent = () => {
             <span className="text-[10px] text-zinc-500 font-bold hidden sm:inline">
               {showGuarantees ? 'Ocultar Auditoría' : 'Desplegar Auditoría'}
             </span>
-            <ChevronDown size={16} className={`transition-transform duration-300 text-[#ecb613] ${showGuarantees ? 'rotate-180' : ''}`} />
+            <ChevronDown size={16} className={`transition-transform duration-300 text-[#FFEEC8] ${showGuarantees ? 'rotate-180' : ''}`} />
           </div>
         </button>
 
@@ -1194,7 +1194,7 @@ const MultiPricerContent = () => {
               <div className="p-6 sm:p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
                   <div>
-                    <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] tracking-widest block">
+                    <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] tracking-widest block">
                       Garantía Técnica Inmutable
                     </span>
                     <h2 className="text-xl font-black uppercase text-white font-syne">
@@ -1218,7 +1218,7 @@ const MultiPricerContent = () => {
                   </div>
 
                   <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                    <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                       <ShieldAlert size={18} />
                     </div>
                     <h3 className="text-xs font-black uppercase text-white">Normativa Local (OPCAT)</h3>
@@ -1338,7 +1338,7 @@ const MultiPricerContent = () => {
             <motion.div
               initial={{ scale: 0.9, y: 40 }}
               animate={{ scale: 1, y: 0 }}
-              className="w-full max-w-xl bg-[#0e0e0e] border border-[#ecb613]/30 rounded-[2.5rem] p-6 sm:p-10 relative overflow-y-auto max-h-[90vh] shadow-2xl space-y-5"
+              className="w-full max-w-xl bg-[#11110F] border border-[#FFEEC8]/30 rounded-[2.5rem] p-6 sm:p-10 relative overflow-y-auto max-h-[90vh] shadow-2xl space-y-5"
             >
               <button
                 onClick={() => setShowLeadForm(false)}
@@ -1348,7 +1348,7 @@ const MultiPricerContent = () => {
               </button>
 
               <div>
-                <span className="text-[9px] font-mono text-[#ecb613] uppercase tracking-widest block">
+                <span className="text-[9px] font-mono text-[#FFEEC8] uppercase tracking-widest block">
                   Propuesta Formal & Dossier RAG
                 </span>
                 <h3 className="text-2xl font-black uppercase italic tracking-tight text-white mt-1 font-syne">
@@ -1360,14 +1360,14 @@ const MultiPricerContent = () => {
                 <div className="space-y-1.5">
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Organización / Nombre Completo</label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FFEEC8]" size={16} />
                     <input
                       required
                       type="text"
                       value={leadData.name}
                       onChange={e => setLeadData({ ...leadData, name: e.target.value })}
                       placeholder="Ej. Carmen & Alejandro / Ayuntamiento"
-                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -1375,14 +1375,14 @@ const MultiPricerContent = () => {
                 <div className="space-y-1.5">
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Email de Contacto</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FFEEC8]" size={16} />
                     <input
                       required
                       type="email"
                       value={leadData.email}
                       onChange={e => setLeadData({ ...leadData, email: e.target.value })}
                       placeholder="contacto@organizacion.es"
-                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -1390,13 +1390,13 @@ const MultiPricerContent = () => {
                 <div className="space-y-1.5">
                   <label className="text-[9px] font-black uppercase tracking-widest text-white/60">Teléfono (WhatsApp)</label>
                   <div className="relative">
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-[#ecb613]" size={16} />
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FFEEC8]" size={16} />
                     <input
                       type="tel"
                       value={leadData.phone}
                       onChange={e => setLeadData({ ...leadData, phone: e.target.value })}
                       placeholder="+34 600 000 000"
-                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -1408,7 +1408,7 @@ const MultiPricerContent = () => {
                       type="text"
                       readOnly
                       value={selectedOccasion}
-                      className="w-full h-12 bg-black/60 border border-white/10 rounded-xl px-3 text-[#ecb613] font-bold outline-none"
+                      className="w-full h-12 bg-black/60 border border-white/10 rounded-xl px-3 text-[#FFEEC8] font-bold outline-none"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -1417,7 +1417,7 @@ const MultiPricerContent = () => {
                       type="date"
                       value={leadData.eventDate}
                       onChange={e => setLeadData({ ...leadData, eventDate: e.target.value })}
-                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl px-3 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full h-12 bg-white/5 border border-white/10 rounded-xl px-3 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -1425,7 +1425,7 @@ const MultiPricerContent = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-xl bg-[#ecb613] text-black font-black uppercase tracking-wider text-xs hover:bg-amber-300 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-xl bg-[#FFEEC8] text-black font-black uppercase tracking-wider text-xs hover:bg-amber-300 transition-all flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 className="animate-spin" size={16} /> : <FileText size={16} />}
                   <span>Generar y Enviar Dossier Oficial</span>
@@ -1444,7 +1444,7 @@ const MultiPricerContent = () => {
         role="region"
         aria-label="Resumen de presupuesto y bloqueo de fecha"
         style={{ bottom: `${keyboardInsetPx}px` }}
-        className="lg:hidden fixed inset-x-0 z-[55] bg-[#121212]/95 backdrop-blur-xl border-t border-[#ecb613]/30 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+        className="lg:hidden fixed inset-x-0 z-[55] bg-[#121212]/95 backdrop-blur-xl border-t border-[#FFEEC8]/30 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
         <div className="flex items-baseline justify-between gap-2 font-mono">
           <div className="min-w-0">
             <span className="text-[8px] uppercase tracking-[0.25em] text-white/40 block truncate">
@@ -1452,7 +1452,7 @@ const MultiPricerContent = () => {
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="text-[20px] leading-6 font-black text-white italic">{formatCents(mobilePrice.totalCents)}</span>
-              <span className="text-[9px] text-[#ecb613] whitespace-nowrap">Reserva 50% · {formatCents(mobilePrice.reserveCents)}</span>
+              <span className="text-[9px] text-[#FFEEC8] whitespace-nowrap">Reserva 50% · {formatCents(mobilePrice.reserveCents)}</span>
             </div>
           </div>
           <span className="text-[9px] text-emerald-400 whitespace-nowrap shrink-0">
@@ -1471,7 +1471,7 @@ const MultiPricerContent = () => {
           <button
             onClick={() => setShowUltraFiltersModal(true)}
             aria-label="Especificaciones técnicas del recinto"
-            className="min-h-[44px] min-w-[44px] px-3 bg-white/10 text-[#ecb613] rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 active:scale-95 transition-all border border-[#ecb613]/30"
+            className="min-h-[44px] min-w-[44px] px-3 bg-white/10 text-[#FFEEC8] rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 active:scale-95 transition-all border border-[#FFEEC8]/30"
           >
             <SlidersHorizontal size={14} />
           </button>
@@ -1488,7 +1488,7 @@ const MultiPricerContent = () => {
             onClick={() => setShowCartDrawer(true)}
             data-testid="cotizador-mobile-block-date"
             disabled={loading}
-            className="min-h-[44px] flex-1 bg-[#ecb613] text-black rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all disabled:opacity-70"
+            className="min-h-[44px] flex-1 bg-[#FFEEC8] text-black rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all disabled:opacity-70"
           >
             {loading ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
             <span>Bloquear fecha</span>

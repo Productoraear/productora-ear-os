@@ -1012,7 +1012,7 @@ export function ProveedoresDirectoryClient({
       className={`min-h-screen w-full overflow-x-hidden ${
         isAirbnb
           ? 'bg-[#FFFFFF] text-[#222222]'
-          : 'bg-[#030305] text-white font-sans selection:bg-[#258DCD] selection:text-black'
+          : 'bg-[#080807] text-white font-sans selection:bg-[#BDBAB3] selection:text-black'
       }`}
     >
       <header className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 pt-24 md:pt-28 pb-4 mb-4 space-y-3">
@@ -1042,7 +1042,7 @@ export function ProveedoresDirectoryClient({
           {selectedSubcategory && selectedSubcategory !== 'all' && (
             <>
               <span>/</span>
-              <span className="text-[#ecb613] uppercase font-bold">
+              <span className="text-[#FFEEC8] uppercase font-bold">
                 {({
                   masia: 'Masías',
                   masias: 'Masías',
@@ -1067,7 +1067,7 @@ export function ProveedoresDirectoryClient({
           {selectedProvince && (
             <>
               <span>/</span>
-              <span className="text-[#D94F4F] uppercase font-bold">{selectedProvince}</span>
+              <span className="text-[#E5412D] uppercase font-bold">{selectedProvince}</span>
             </>
           )}
         </nav>
@@ -1138,7 +1138,7 @@ export function ProveedoresDirectoryClient({
                 </span>
                 <a
                   href={CENTRALITA.tel}
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-[#D94F4F] text-[#D94F4F] flex items-center gap-1.5 transition-colors"
+                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-[#E5412D] text-[#E5412D] flex items-center gap-1.5 transition-colors"
                 >
                   <PhoneCall size={12} /> {CENTRALITA.display}
                 </a>
@@ -1211,7 +1211,7 @@ export function ProveedoresDirectoryClient({
                 onClick={() => setEventType(key)}
                 className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                   eventType === key
-                    ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] font-semibold'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050507] font-semibold'
                     : 'border-white/15 bg-black/40 text-neutral-300 hover:border-white/30'
                 }`}
               >
@@ -1226,7 +1226,7 @@ export function ProveedoresDirectoryClient({
               onClick={() => handleViewModeChange(showMapView ? 'grid' : 'map')}
               className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                 showMapView
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                   : 'border-white/15 text-neutral-300 hover:border-white/30'
               }`}
             >
@@ -1241,7 +1241,7 @@ export function ProveedoresDirectoryClient({
 
         {showMapView ? (
           <div className="rounded-2xl border border-white/10 bg-[#07070B] p-4 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               Cobertura Territorial · 52 Provincias
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -1255,8 +1255,8 @@ export function ProveedoresDirectoryClient({
                   }}
                   className={`rounded-[2px] border px-2.5 py-1 text-[11px] transition-colors ${
                     selectedProvince === prov
-                      ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] font-semibold'
-                      : 'border-white/10 bg-[#050507] text-neutral-300 hover:border-[#ecb613]/50'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050507] font-semibold'
+                      : 'border-white/10 bg-[#050507] text-neutral-300 hover:border-[#FFEEC8]/50'
                   }`}
                 >
                   {prov}
@@ -1275,10 +1275,10 @@ export function ProveedoresDirectoryClient({
         {comparatorItems.length > 0 ? (
           <section
             aria-label="Comparador exclusivo de fichas gratuitas"
-            className="rounded-2xl border border-[#ecb613]/35 bg-[#08080C] p-4 space-y-3"
+            className="rounded-2xl border border-[#FFEEC8]/35 bg-[#08080C] p-4 space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                 Comparador lado a lado (exclusivo fichas gratuitas · máx. 3)
               </p>
               <button
@@ -1315,7 +1315,7 @@ export function ProveedoresDirectoryClient({
                   <p className="text-neutral-400">
                     {item.category} · {item.province || 'España'}
                   </p>
-                  <p className="text-[#ecb613] font-mono">
+                  <p className="text-[#FFEEC8] font-mono">
                     {item.priceLabel || 'Tarifa según ficha'}
                     {isPre2025Listing(item) ? ' · Tarifa sujeta a confirmación' : ''}
                   </p>
@@ -1326,13 +1326,13 @@ export function ProveedoresDirectoryClient({
         ) : null}
 
         {selectedCategory === 'finca' && (
-          <div className="bg-gradient-to-r from-[#08080c] via-[#0c1017] to-[#08080c] border border-[#258DCD]/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+          <div className="bg-gradient-to-r from-[#08080c] via-[#0c1017] to-[#08080c] border border-[#BDBAB3]/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#258DCD]/10 border border-[#258DCD]/30 flex items-center justify-center text-[#258DCD] shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 flex items-center justify-center text-[#BDBAB3] shrink-0">
                 <Building2 size={20} />
               </div>
               <div>
-                <span className="text-[10px] font-mono text-[#258DCD] uppercase tracking-wider font-semibold block">
+                <span className="text-[10px] font-mono text-[#BDBAB3] uppercase tracking-wider font-semibold block">
                   Acceso Exclusivo B2B · Propietarios & Wedding Planners
                 </span>
                 <p className="text-sm font-bold text-white font-syne">
@@ -1345,7 +1345,7 @@ export function ProveedoresDirectoryClient({
             </div>
             <Link
               href="/fincas"
-              className="px-4 py-2.5 rounded-xl bg-[#258DCD] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#258DCD]/90 transition-all shrink-0 flex items-center gap-2 shadow-md shadow-[#258DCD]/20 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-[#BDBAB3] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#BDBAB3]/90 transition-all shrink-0 flex items-center gap-2 shadow-md shadow-[#BDBAB3]/20 cursor-pointer"
             >
               <span>Homologar mi Espacio</span>
               <ArrowRight size={14} />
@@ -1355,19 +1355,19 @@ export function ProveedoresDirectoryClient({
 
         {isLoading ? (
           <div className="py-24 flex flex-col items-center justify-center space-y-4">
-            <Loader2 className="w-8 h-8 text-[#258DCD] animate-spin" />
+            <Loader2 className="w-8 h-8 text-[#BDBAB3] animate-spin" />
             <p className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
               Sincronizando directorio homologado S-Class...
             </p>
           </div>
         ) : filteredProviders.length === 0 ? (
           <div className="bg-[#08080c] border border-neutral-800 rounded-3xl p-8 sm:p-14 text-center max-w-3xl mx-auto my-6 relative overflow-hidden shadow-2xl space-y-6">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-b from-[#258DCD]/10 to-transparent blur-3xl pointer-events-none" />
-            <div className="w-14 h-14 rounded-2xl bg-[#258DCD]/10 border border-[#258DCD]/30 flex items-center justify-center mx-auto text-[#258DCD]">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-b from-[#BDBAB3]/10 to-transparent blur-3xl pointer-events-none" />
+            <div className="w-14 h-14 rounded-2xl bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 flex items-center justify-center mx-auto text-[#BDBAB3]">
               <Lock size={26} />
             </div>
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#258DCD]/30 bg-[#258DCD]/5 text-[#AAD6CD] text-xs font-mono font-bold uppercase tracking-wider mb-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
                 Selección Privada & Homologación S-Class
               </span>
               <h3 className="text-xl sm:text-2xl font-bold uppercase text-white font-syne tracking-tight">
@@ -1380,7 +1380,7 @@ export function ProveedoresDirectoryClient({
             <div className="flex flex-wrap gap-3 justify-center pt-2 font-mono">
               <a
                 href={CENTRALITA.tel}
-                className="px-6 py-3.5 rounded-xl bg-[#258DCD] hover:bg-[#258DCD]/80 text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-transform hover:scale-[1.02] shadow-lg shadow-[#258DCD]/20"
+                className="px-6 py-3.5 rounded-xl bg-[#BDBAB3] hover:bg-[#BDBAB3]/80 text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-transform hover:scale-[1.02] shadow-lg shadow-[#BDBAB3]/20"
               >
                 <PhoneCall size={14} /> Contactar Centralita {CENTRALITA.display}
               </a>
@@ -1435,24 +1435,24 @@ export function ProveedoresDirectoryClient({
               <strong className="text-white">
                 {Math.min(currentPage * pageSize, effectiveTotal).toLocaleString()}
               </strong>{' '}
-              de <strong className="text-[#258DCD]">{effectiveTotal.toLocaleString()}</strong>
+              de <strong className="text-[#BDBAB3]">{effectiveTotal.toLocaleString()}</strong>
             </span>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="px-4 py-2 rounded-xl bg-[#0a0a0f] border border-neutral-800 text-neutral-200 hover:text-white hover:border-[#258DCD] disabled:text-neutral-400 disabled:bg-[#06060a] disabled:border-neutral-900 disabled:hover:text-neutral-400 disabled:hover:border-neutral-900 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#0a0a0f] border border-neutral-800 text-neutral-200 hover:text-white hover:border-[#BDBAB3] disabled:text-neutral-400 disabled:bg-[#06060a] disabled:border-neutral-900 disabled:hover:text-neutral-400 disabled:hover:border-neutral-900 disabled:cursor-not-allowed transition-colors"
               >
                 ← Anterior
               </button>
-              <span className="px-3.5 py-2 rounded-xl bg-[#08080c] border border-[#258DCD]/30 text-white font-bold">
+              <span className="px-3.5 py-2 rounded-xl bg-[#08080c] border border-[#BDBAB3]/30 text-white font-bold">
                 Pág. <strong className="text-[#5FBEF0]">{currentPage}</strong> / {totalPages}
               </span>
               <button
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 rounded-xl bg-[#0a0a0f] border border-neutral-800 text-neutral-200 hover:text-white hover:border-[#258DCD] disabled:text-neutral-400 disabled:bg-[#06060a] disabled:border-neutral-900 disabled:hover:text-neutral-400 disabled:hover:border-neutral-900 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#0a0a0f] border border-neutral-800 text-neutral-200 hover:text-white hover:border-[#BDBAB3] disabled:text-neutral-400 disabled:bg-[#06060a] disabled:border-neutral-900 disabled:hover:text-neutral-400 disabled:hover:border-neutral-900 disabled:cursor-not-allowed transition-colors"
               >
                 Siguiente →
               </button>
@@ -1484,14 +1484,14 @@ export function ProveedoresDirectoryClient({
 
                 <div className="space-y-4 pr-12">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[10px] font-bold text-[#AAD6CD] uppercase tracking-widest font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 shadow-[0_0_15px_rgba(170,214,205,0.1)]">
+                    <span className="text-[10px] font-bold text-[#FFEEC8] uppercase tracking-widest font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 shadow-[0_0_15px_rgba(170,214,205,0.1)]">
                       {activeModalProvider.badge ||
                         (activeModalProvider.category
                           ? activeModalProvider.category.toUpperCase()
                           : 'HOMOLOGADO')}
                     </span>
                     <span className="text-xs font-mono text-neutral-400 flex items-center gap-1.5">
-                      <MapPin size={14} className="text-[#258DCD]" />{' '}
+                      <MapPin size={14} className="text-[#BDBAB3]" />{' '}
                       {activeModalProvider.province?.toUpperCase() || 'ESPAÑA'}
                     </span>
                     {activeModalProvider.rating ? (
@@ -1515,9 +1515,9 @@ export function ProveedoresDirectoryClient({
                   )}
 
                   {activeModalProvider.customUrl && (
-                    <div className="bg-gradient-to-r from-[#ecb613]/20 via-[#ecb613]/10 to-transparent border border-[#ecb613]/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                    <div className="bg-gradient-to-r from-[#FFEEC8]/20 via-[#FFEEC8]/10 to-transparent border border-[#FFEEC8]/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
                       <div>
-                        <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider font-bold block">
+                        <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider font-bold block">
                           ALIANZA ESTRATÉGICA S-CLASS · ACCESO EXCLUSIVO
                         </span>
                         <p className="text-sm font-bold text-white font-syne">
@@ -1536,7 +1536,7 @@ export function ProveedoresDirectoryClient({
                       </div>
                       <a
                         href={activeModalProvider.customUrl}
-                        className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-black uppercase tracking-wider hover:bg-[#ecb613]/90 transition-all shrink-0 flex items-center gap-2 shadow-lg shadow-[#ecb613]/20"
+                        className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-black uppercase tracking-wider hover:bg-[#FFEEC8]/90 transition-all shrink-0 flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/20"
                       >
                         <span>
                           {activeModalProvider.customUrl === '/otzarreta'
@@ -1684,7 +1684,7 @@ export function ProveedoresDirectoryClient({
                                     isEdwinAgudelo: isEdwin,
                                   });
                                 }}
-                                className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-xs font-bold text-[#030305] hover:bg-[#f5c83b] transition-colors"
+                                className="inline-flex items-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-2.5 text-xs font-bold text-[#080807] hover:bg-[#f5c83b] transition-colors"
                               >
                                 Añadir al presupuesto
                               </Link>
@@ -1736,7 +1736,7 @@ export function ProveedoresDirectoryClient({
                                     );
                                   }
                                 }}
-                                className="inline-flex items-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2.5 text-xs font-medium text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
+                                className="inline-flex items-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3.5 py-2.5 text-xs font-medium text-[#FFEEC8] hover:bg-[#FFEEC8]/20 transition-colors"
                               >
                                 Desbloquear contacto directo ({CONTACT_DIRECT_UNLOCK_EUR},00 €)
                               </button>
@@ -1758,7 +1758,7 @@ export function ProveedoresDirectoryClient({
                                       : [...prev, activeModalProvider]
                                   );
                                 }}
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#ecb613]/50 transition-colors"
+                                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#FFEEC8]/50 transition-colors"
                               >
                                 Comparar
                               </button>
@@ -1768,7 +1768,7 @@ export function ProveedoresDirectoryClient({
                                     href={`/portal/proveedor?claim=${encodeURIComponent(
                                       activeModalProvider.slug || String(activeModalProvider.id)
                                     )}`}
-                                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#ecb613] transition-colors"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:border-[#FFEEC8] transition-colors"
                                   >
                                     Reclamar ficha
                                   </Link>
@@ -1783,7 +1783,7 @@ export function ProveedoresDirectoryClient({
                               ) : null}
                             </div>
                             {unlockNotice ? (
-                              <p className="w-full text-[11px] text-[#ecb613]">{unlockNotice}</p>
+                              <p className="w-full text-[11px] text-[#FFEEC8]">{unlockNotice}</p>
                             ) : null}
                             {optOutConfirmOpen ? (
                               <div className="w-full rounded-xl border border-white/15 bg-[#050507] p-3 text-xs text-neutral-300 space-y-2">
@@ -1795,7 +1795,7 @@ export function ProveedoresDirectoryClient({
                                     href={`/portal/proveedor?claim=${encodeURIComponent(
                                       activeModalProvider.slug || String(activeModalProvider.id)
                                     )}`}
-                                    className="rounded-lg bg-[#ecb613] px-3 py-1.5 font-semibold text-[#050507]"
+                                    className="rounded-lg bg-[#FFEEC8] px-3 py-1.5 font-semibold text-[#050507]"
                                   >
                                     Prefiero reclamarla gratis
                                   </Link>
@@ -1816,7 +1816,7 @@ export function ProveedoresDirectoryClient({
                               <span className="text-neutral-500 uppercase block mb-1">
                                 Capacidad Máxima Homologada
                               </span>
-                              <span className="text-[#ecb613] font-bold text-lg font-mono">
+                              <span className="text-[#FFEEC8] font-bold text-lg font-mono">
                                 Hasta {activeModalProvider.capacidadMaxPax} comensales en banquete privado
                               </span>
                             </div>
@@ -1834,7 +1834,7 @@ export function ProveedoresDirectoryClient({
                               className="bg-[#050508] p-5 rounded-2xl border border-white/5 space-y-2 group hover:border-white/20 transition-colors"
                             >
                               <h5 className="text-white font-mono font-bold text-sm flex items-start gap-3">
-                                <span className="text-[#258DCD] shrink-0">Q:</span>{' '}
+                                <span className="text-[#BDBAB3] shrink-0">Q:</span>{' '}
                                 <span className="pt-0.5">{maskContactInfo(sanitizeCommercialIdentity(pregunta))}</span>
                               </h5>
                               <p className="text-neutral-400 text-sm font-light leading-relaxed pl-6 whitespace-pre-line">
@@ -1846,7 +1846,7 @@ export function ProveedoresDirectoryClient({
                           <div className="space-y-3">
                             <div className="bg-[#050508] p-5 rounded-2xl border border-white/5 space-y-2">
                               <h5 className="text-white font-mono font-bold text-sm flex items-start gap-3">
-                                <span className="text-[#258DCD]">Q:</span>¿Qué incluye la contratación?
+                                <span className="text-[#BDBAB3]">Q:</span>¿Qué incluye la contratación?
                               </h5>
                               <p className="text-neutral-400 text-sm font-light pl-6">
                                 Servicio homologado, rider técnico y seguro RC 1.000.000 €.
@@ -1874,28 +1874,28 @@ export function ProveedoresDirectoryClient({
 
                     {modalTab === 'garantia' && (
                       <div className="space-y-4">
-                        <div className="bg-[#050508] p-6 rounded-3xl border border-[#ecb613]/20 shadow-[0_0_30px_rgba(236,182,19,0.05)] relative overflow-hidden">
+                        <div className="bg-[#050508] p-6 rounded-3xl border border-[#FFEEC8]/20 shadow-[0_0_30px_rgba(236,182,19,0.05)] relative overflow-hidden">
                           <div className="absolute top-0 right-0 p-8 opacity-10">
-                            <ShieldCheck size={120} className="text-[#ecb613]" />
+                            <ShieldCheck size={120} className="text-[#FFEEC8]" />
                           </div>
-                          <h4 className="text-sm font-bold text-[#ecb613] uppercase tracking-widest font-mono mb-4 relative z-10">
+                          <h4 className="text-sm font-bold text-[#FFEEC8] uppercase tracking-widest font-mono mb-4 relative z-10">
                             Protocolo Inmutable S-Class
                           </h4>
                           <ul className="space-y-4 text-sm font-light text-neutral-300 relative z-10">
                             <li className="flex items-start gap-3">
-                              <Zap className="text-[#ecb613] shrink-0 mt-0.5" size={18} />{' '}
+                              <Zap className="text-[#FFEEC8] shrink-0 mt-0.5" size={18} />{' '}
                               <span>
                                 <strong>pago directo transparente:</strong> Transparencia total en el flujo de capital. Sin cuotas de directorio.
                               </span>
                             </li>
                             <li className="flex items-start gap-3">
-                              <ShieldCheck className="text-[#ecb613] shrink-0 mt-0.5" size={18} />{' '}
+                              <ShieldCheck className="text-[#FFEEC8] shrink-0 mt-0.5" size={18} />{' '}
                               <span>
                                 <strong>Seguro RC 1.000.000 €:</strong> Protección total ante cualquier contingencia en el evento.
                               </span>
                             </li>
                             <li className="flex items-start gap-3">
-                              <Lock className="text-[#ecb613] shrink-0 mt-0.5" size={18} />{' '}
+                              <Lock className="text-[#FFEEC8] shrink-0 mt-0.5" size={18} />{' '}
                               <span>
                                 <strong>reserva garantizada:</strong> Depósito de 100€ intocable para blindar la fecha.
                               </span>
@@ -1947,7 +1947,7 @@ export function ProveedoresDirectoryClient({
                           )}
                           providerName={activeModalProvider.name}
                           category={activeModalProvider.category || 'Proveedor Homologado'}
-                          className="px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#ecb613] hover:text-white font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-[#ecb613]/40"
+                          className="px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFEEC8] hover:text-white font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-[#FFEEC8]/40"
                         >
                           <PhoneCall size={14} />
                           <span>Centralita EAR VIP</span>
@@ -2006,8 +2006,8 @@ export function ProveedoresDirectoryClient({
         </AnimatePresence>
 
         <section className="mt-12 p-6 rounded-2xl bg-[#08080c] border border-neutral-800/80 text-xs font-mono space-y-3">
-          <div className="flex items-center gap-2 text-[#AAD6CD]">
-            <ShieldCheck size={16} className="text-[#258DCD]" />
+          <div className="flex items-center gap-2 text-[#FFEEC8]">
+            <ShieldCheck size={16} className="text-[#BDBAB3]" />
             <span className="font-bold uppercase tracking-wider">
               Directorio Profesional Homologado • Marco Legal y Transparencia
             </span>
@@ -2020,7 +2020,7 @@ export function ProveedoresDirectoryClient({
           </p>
           <div className="flex flex-wrap items-center gap-4 text-[10px] text-neutral-300 font-medium pt-2 border-t border-neutral-800">
             <span>¿Eres titular de una ficha?</span>
-            <Link href="/reclamar-perfil" className="text-[#258DCD] hover:underline font-bold">
+            <Link href="/reclamar-perfil" className="text-[#BDBAB3] hover:underline font-bold">
               Reclamar Ficha Gratuita (0 €/mes)
             </Link>
             <span>•</span>

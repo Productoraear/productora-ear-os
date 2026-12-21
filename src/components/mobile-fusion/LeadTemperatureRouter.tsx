@@ -41,7 +41,7 @@ export default function LeadTemperatureRouter({
       desc: 'Tengo fecha tentativa y quiero comparar formatos y timeline nupcial',
       badge: 'COMBO 1: TINDER + BODAS',
       targetModule: 'combo-1',
-      color: '#ecb613'
+      color: '#FFEEC8'
     },
     {
       id: 'HOT' as LeadTemperature,
@@ -117,7 +117,7 @@ export default function LeadTemperatureRouter({
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/5 space-y-1">
               <div className="flex justify-between items-center">
                 <span className="font-bold text-white text-[11px]">{currentMeta.label}</span>
-                <span className="text-[8px] px-1.5 py-0.5 rounded bg-black/50 text-[#ecb613] font-bold">
+                <span className="text-[8px] px-1.5 py-0.5 rounded bg-black/50 text-[#FFEEC8] font-bold">
                   {currentMeta.badge}
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function LeadTemperatureRouter({
             {/* Continuous Loop Customer Journey Re-entry Point */}
             <div className="flex items-center justify-between text-[9px] text-white/40 pt-1">
               <span>● Bucle dinámico activo</span>
-              <span className="text-[#ecb613]">Re-entrada disponible en cada hito</span>
+              <span className="text-[#FFEEC8]">Re-entrada disponible en cada hito</span>
             </div>
           </motion.div>
         )}

@@ -133,7 +133,7 @@ export default function B2GMinisterialConsole(): React.JSX.Element {
         <div className="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-3">
           <div className="flex items-center justify-between">
             <label htmlFor="b2g-rider-select" className="text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
-              <Volume2 className="w-4 h-4 text-[#ecb613]" />
+              <Volume2 className="w-4 h-4 text-[#FFEEC8]" />
               <span>Rider Técnico Homologado</span>
             </label>
             <span className="text-[10px] font-mono text-emerald-400">RC 600.000€ Incluida</span>

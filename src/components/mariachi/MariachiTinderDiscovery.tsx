@@ -172,7 +172,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
   return (
     <div className="w-full">
       <div className="flex flex-col items-center gap-3 mb-8 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <Sparkles size={14} />
           Modo Descubrimiento
         </div>
@@ -193,7 +193,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
         onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative mx-auto w-full max-w-3xl touch-pan-y rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 outline-none focus-visible:border-[#ecb613]/60 transition-colors duration-300 ease-out select-none"
+        className="relative mx-auto w-full max-w-3xl touch-pan-y rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 outline-none focus-visible:border-[#FFEEC8]/60 transition-colors duration-300 ease-out select-none"
       >
         <div className="flex items-center justify-between mb-6">
           <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-zinc-400">
@@ -204,7 +204,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
               <span
                 key={card.id}
                 className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ease-out ${
-                  dotIndex === index ? "bg-[#ecb613] scale-150" : "bg-white/20 scale-100"
+                  dotIndex === index ? "bg-[#FFEEC8] scale-150" : "bg-white/20 scale-100"
                 }`}
               />
             ))}
@@ -214,15 +214,15 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">
-              <Users size={12} className="text-[#ecb613]" />
+              <Users size={12} className="text-[#FFEEC8]" />
               {current.members} {current.members === 1 ? "músico" : "músicos"}
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">
-              <Music2 size={12} className="text-[#ecb613]" />
+              <Music2 size={12} className="text-[#FFEEC8]" />
               {current.repertoireCount} temas en repertorio
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-zinc-300">
-              <Lock size={12} className="text-[#D94F4F]" />
+              <Lock size={12} className="text-[#E5412D]" />
               Depósito {EURO.format(current.depositAmount)} deducible
             </span>
           </div>
@@ -247,7 +247,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
               Precio cerrado · IVA incluido
             </p>
-            <p className="text-3xl sm:text-4xl font-black font-syne text-[#ecb613]">
+            <p className="text-3xl sm:text-4xl font-black font-syne text-[#FFEEC8]">
               {EURO.format(current.totalGrossPrice)}
             </p>
           </div>
@@ -257,7 +257,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
               onClick={() => void handleCheckout(current)}
               disabled={isLoading}
               aria-busy={isLoading}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#ecb613] text-[#030305] text-sm font-bold font-syne uppercase tracking-wide hover:bg-[#f5c531] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-300 ease-out"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FFEEC8] text-[#080807] text-sm font-bold font-syne uppercase tracking-wide hover:bg-[#f5c531] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-300 ease-out"
             >
               {isLoading ? (
                 <Loader2 size={16} className="animate-spin" />
@@ -279,7 +279,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
         </div>
 
         {errorMsg ? (
-          <p role="alert" className="mt-4 text-xs font-mono text-[#D94F4F]">
+          <p role="alert" className="mt-4 text-xs font-mono text-[#E5412D]">
             {errorMsg}
           </p>
         ) : null}
@@ -289,7 +289,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
             type="button"
             onClick={goPrev}
             aria-label="Formato anterior"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-[#ecb613]/60 hover:text-[#ecb613] transition-colors duration-300 ease-out"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8] transition-colors duration-300 ease-out"
           >
             <ChevronLeft size={18} />
           </button>
@@ -300,7 +300,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
             type="button"
             onClick={goNext}
             aria-label="Siguiente formato"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-[#ecb613]/60 hover:text-[#ecb613] transition-colors duration-300 ease-out"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8] transition-colors duration-300 ease-out"
           >
             <ChevronRight size={18} />
           </button>

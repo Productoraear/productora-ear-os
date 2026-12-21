@@ -101,15 +101,15 @@ export function TacticalTracker() {
       <div className="flex justify-between items-start">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Layers size={16} className="text-[#d4a855]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[#d4a855] font-black">Imperio Omega</span>
+            <Layers size={16} className="text-[#BDBAB3]" />
+            <span className="text-[10px] uppercase tracking-[0.3em] text-[#BDBAB3] font-black">Imperio Omega</span>
           </div>
           <h3 className="text-lg font-black uppercase tracking-tight">
-            SEGUIMIENTO <span className="text-[#d4a855]">TÁCTICO</span>
+            SEGUIMIENTO <span className="text-[#BDBAB3]">TÁCTICO</span>
           </h3>
         </div>
         <div className="text-right">
-          <p className="text-3xl font-black text-[#d4a855]">{progreso.pct}%</p>
+          <p className="text-3xl font-black text-[#BDBAB3]">{progreso.pct}%</p>
           <p className="text-[9px] text-white/30 uppercase tracking-wider">Dominancia Global</p>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function TacticalTracker() {
             animate={{ width: `${progreso.pct}%` }}
             transition={{ duration: 1.5, ease: 'easeOut' }}
             className="h-full rounded-full relative"
-            style={{ background: 'linear-gradient(90deg, #d4a855, #f0d78c, #d4a855)' }}
+            style={{ background: 'linear-gradient(90deg, #BDBAB3, #f0d78c, #BDBAB3)' }}
           >
             <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)] animate-shimmer" />
           </motion.div>
@@ -156,8 +156,8 @@ export function TacticalTracker() {
           Fuente: IMPERIUM_OMEGA_ROADMAP.md
         </p>
         <div className="flex items-center gap-1.5">
-          <Zap size={10} className="text-[#d4a855]" />
-          <span className="text-[8px] text-[#d4a855] font-bold uppercase tracking-wider">
+          <Zap size={10} className="text-[#BDBAB3]" />
+          <span className="text-[8px] text-[#BDBAB3] font-bold uppercase tracking-wider">
             Sincronización: Tiempo Real
           </span>
         </div>

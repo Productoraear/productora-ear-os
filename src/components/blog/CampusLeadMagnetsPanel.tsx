@@ -91,8 +91,8 @@ export default function CampusLeadMagnetsPanel({
     >
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-10">
         <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[#ecb613]/30 bg-[#ecb613]/10 text-[11px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
-            <Sparkles className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[11px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <Sparkles className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>Campus Productora EAR · {totalCampusCount} Guías Curadas</span>
           </div>
           <h2
@@ -113,7 +113,7 @@ export default function CampusLeadMagnetsPanel({
             onChange={(e) => setContactEmail(e.target.value)}
             placeholder="Tu email (opcional para envío directo)"
             aria-label="Email para envío de guía"
-            className="w-full sm:w-72 rounded-[2px] border border-white/15 bg-[#111114] px-3.5 py-2 text-xs text-[#FFFBF2] placeholder:text-[#7f7c75] focus:border-[#ecb613] focus:outline-none"
+            className="w-full sm:w-72 rounded-[2px] border border-white/15 bg-[#111114] px-3.5 py-2 text-xs text-[#FFFBF2] placeholder:text-[#7f7c75] focus:border-[#FFEEC8] focus:outline-none"
           />
           <div className="inline-flex rounded-[2px] border border-white/15 bg-[#0d0d0b] p-1">
             <button
@@ -121,7 +121,7 @@ export default function CampusLeadMagnetsPanel({
               onClick={() => setAudienceFilter('all')}
               className={`px-3 py-1 text-[11px] font-mono uppercase transition-colors ${
                 audienceFilter === 'all'
-                  ? 'bg-[#ecb613] text-[#080807] font-bold'
+                  ? 'bg-[#FFEEC8] text-[#080807] font-bold'
                   : 'text-[#BDBAB3] hover:text-[#FFFBF2]'
               }`}
             >
@@ -132,7 +132,7 @@ export default function CampusLeadMagnetsPanel({
               onClick={() => setAudienceFilter('parejas')}
               className={`inline-flex items-center gap-1 px-3 py-1 text-[11px] font-mono uppercase transition-colors ${
                 audienceFilter === 'parejas'
-                  ? 'bg-[#ecb613] text-[#080807] font-bold'
+                  ? 'bg-[#FFEEC8] text-[#080807] font-bold'
                   : 'text-[#BDBAB3] hover:text-[#FFFBF2]'
               }`}
             >
@@ -144,7 +144,7 @@ export default function CampusLeadMagnetsPanel({
               onClick={() => setAudienceFilter('proveedores')}
               className={`inline-flex items-center gap-1 px-3 py-1 text-[11px] font-mono uppercase transition-colors ${
                 audienceFilter === 'proveedores'
-                  ? 'bg-[#ecb613] text-[#080807] font-bold'
+                  ? 'bg-[#FFEEC8] text-[#080807] font-bold'
                   : 'text-[#BDBAB3] hover:text-[#FFFBF2]'
               }`}
             >
@@ -168,7 +168,7 @@ export default function CampusLeadMagnetsPanel({
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider">
-                  <span className="text-[#ecb613]">{asset.categoria}</span>
+                  <span className="text-[#FFEEC8]">{asset.categoria}</span>
                   <span className="text-[#BDBAB3]">
                     {asset.targetAudience === 'parejas' ? 'Parejas' : 'Proveedores'} ·{' '}
                     {asset.estimatedMinutes} min
@@ -188,7 +188,7 @@ export default function CampusLeadMagnetsPanel({
                         className="flex items-start gap-2 text-xs text-[#E4DFD3]"
                       >
                         <CheckCircle2
-                          className="h-3.5 w-3.5 shrink-0 text-[#ecb613] mt-0.5"
+                          className="h-3.5 w-3.5 shrink-0 text-[#FFEEC8] mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -200,14 +200,14 @@ export default function CampusLeadMagnetsPanel({
 
               <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#BDBAB3]">
-                  <FileText className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+                  <FileText className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
                   Ref. {asset.id} · {asset.sizeMB} MB
                 </span>
                 <button
                   type="button"
                   onClick={() => void handleRequestGuide(asset)}
                   disabled={isBusy}
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-[#080807] hover:bg-[#FFEEC8] transition-colors disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-[#080807] hover:bg-[#FFEEC8] transition-colors disabled:opacity-60"
                 >
                   {isBusy ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

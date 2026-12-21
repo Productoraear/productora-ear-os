@@ -8,7 +8,7 @@ import type { AdminMetric } from '@/lib/admin/metrics-provenance';
  *   - `mode: 'SIMULADO'` se etiqueta en rojo (anti-fachada AF-2);
  *   - `probed: false` fuerza `SIN DATOS` (el valor ya es 0 por contrato).
  * Estética OLED: fondo `#09090d`, borde `border-white/10`, `rounded-3xl`, oro
- * `#ecb613`. Sin animación de layout (cero CLS).
+ * `#FFEEC8`. Sin animación de layout (cero CLS).
  * ═══════════════════════════════════════════════════════════════════════════════
  */
 
@@ -30,7 +30,7 @@ export default function AdminKpiCard({ metric }: { metric: AdminMetric }) {
         </span>
         <span
           className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] ${
-            probed ? 'border-[#ecb613]/40 text-[#ecb613]' : 'border-zinc-700 text-zinc-500'
+            probed ? 'border-[#FFEEC8]/40 text-[#FFEEC8]' : 'border-zinc-700 text-zinc-500'
           }`}
         >
           {SOURCE_LABEL[metric.source]}
@@ -45,7 +45,7 @@ export default function AdminKpiCard({ metric }: { metric: AdminMetric }) {
         <span className="truncate" title={metric.ref}>
           {metric.ref}
         </span>
-        {isSimulado ? <span className="shrink-0 text-[#D94F4F]">SIMULADO</span> : null}
+        {isSimulado ? <span className="shrink-0 text-[#E5412D]">SIMULADO</span> : null}
       </div>
     </div>
   );

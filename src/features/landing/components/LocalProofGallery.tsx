@@ -8,7 +8,7 @@
 
 import { useState } from 'react';
 
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 
 interface LocalProofGalleryProps {
   provinceName: string;
@@ -41,7 +41,7 @@ export default function LocalProofGallery({ provinceName, photos }: LocalProofGa
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-8 text-center font-mono text-sm text-white/40">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-8 text-center font-mono text-sm text-white/40">
           Galería local en sincronización. Solicita el dossier con fotos verificadas de esta provincia.
         </div>
       ) : (
@@ -49,7 +49,7 @@ export default function LocalProofGallery({ provinceName, photos }: LocalProofGa
           {visible.map((src, i) => (
             <div
               key={`${src}-${i}`}
-              className="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 bg-[#030305]"
+              className="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10 bg-[#080807]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

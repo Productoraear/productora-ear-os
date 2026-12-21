@@ -95,7 +95,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#plano"
-                className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.985] motion-reduce:active:scale-100"
+                className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
               >
                 Abrir el plano táctil
               </a>
@@ -187,7 +187,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           </p>
           <Link
             href="/presupuesto"
-            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.985] motion-reduce:active:scale-100"
+            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
           >
             Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
           </Link>

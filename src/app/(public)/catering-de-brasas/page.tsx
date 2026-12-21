@@ -26,7 +26,7 @@ export default function CateringBrasasPage(): React.JSX.Element {
     )}`;
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black">
+        <main className="min-h-screen bg-[#080807] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black">
             <div className="max-w-5xl mx-auto space-y-12">
                 <div className="space-y-4 text-center">
                     <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono">
@@ -63,7 +63,7 @@ export default function CateringBrasasPage(): React.JSX.Element {
                     </div>
 
                     <div className="bg-[#09090d]/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                        <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                             <Star className="w-5 h-5" />
                         </div>
                         <h2 className="text-lg font-bold text-white">Corte y Maridaje de Gala</h2>

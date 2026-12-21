@@ -231,7 +231,7 @@ export function ProveedoresWave1Bar({
               onClick={() => onViewModeChange(id)}
               className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-[11px] transition-colors ${
                 viewMode === id
-                  ? 'border-[#ecb613] bg-[#ecb613] text-[#050507] font-semibold'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050507] font-semibold'
                   : 'border-white/15 bg-black/40 text-neutral-300 hover:border-white/30'
               }`}
             >
@@ -252,16 +252,16 @@ export function ProveedoresWave1Bar({
             </Link>
           )}
           {unlockedSlugs.length > 0 && (
-            <span className="rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] text-[#ecb613]">
+            <span className="rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] text-[#FFEEC8]">
               Contactos desbloqueados: {unlockedSlugs.length}
             </span>
           )}
           <button
             type="button"
             onClick={() => setTurnkeyOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#ecb613]/20"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#ecb613]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#FFEEC8]" />
             Paquete Llave en Mano con Precio Cerrado
           </button>
         </div>
@@ -270,7 +270,7 @@ export function ProveedoresWave1Bar({
       {/* 2. FILTROS FACETADOS POR VERTICAL */}
       <div className="rounded-2xl border border-white/10 bg-[#07070B] p-4 space-y-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filtros facetados por vertical
           </span>
@@ -314,7 +314,7 @@ export function ProveedoresWave1Bar({
               onClick={() => onFacetsChange({ ...facets, [key]: !facets[key] })}
               className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                 facets[key]
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#FFEEC8]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                   : 'border-white/15 bg-[#050507] text-neutral-300 hover:border-white/30'
               }`}
             >
@@ -331,7 +331,7 @@ export function ProveedoresWave1Bar({
           className="rounded-2xl border border-amber-500/45 bg-amber-950/25 p-4 text-xs text-amber-100 flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-[#ecb613] mt-0.5" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#FFEEC8] mt-0.5" />
             <div>
               <p className="font-semibold text-[#FFEEC8]">{islandProtocol.headline}</p>
               <p className="mt-0.5 text-amber-200/90">{islandProtocol.message}</p>
@@ -341,7 +341,7 @@ export function ProveedoresWave1Bar({
             href={islandProtocol.centralitaWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#ecb613] px-3.5 py-2 font-mono text-[11px] font-bold text-black"
+            className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-3.5 py-2 font-mono text-[11px] font-bold text-black"
           >
             <PhoneCall className="h-3.5 w-3.5" />
             Consultar logística ({CENTRALITA_EAR_OS})
@@ -352,9 +352,9 @@ export function ProveedoresWave1Bar({
       {highTicketProtocol.isHighTicket && (
         <div
           role="status"
-          className="rounded-2xl border border-[#ecb613]/40 bg-[#ecb613]/10 p-4 text-xs text-[#FFEEC8] flex items-start gap-2.5"
+          className="rounded-2xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 p-4 text-xs text-[#FFEEC8] flex items-start gap-2.5"
         >
-          <Lock className="h-4 w-4 shrink-0 text-[#ecb613] mt-0.5" />
+          <Lock className="h-4 w-4 shrink-0 text-[#FFEEC8] mt-0.5" />
           <div>
             <p className="font-semibold">Protocolo High-Ticket (&gt; 15.000 €) activo</p>
             <p className="mt-0.5 text-[#D6D2C7]">{highTicketProtocol.reason}</p>
@@ -366,7 +366,7 @@ export function ProveedoresWave1Bar({
       <div className="rounded-2xl border border-white/10 bg-[#07070B] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               <Compass className="h-3.5 w-3.5" />
               Matchmaker Top 3 por afinidad real
             </p>
@@ -407,7 +407,7 @@ export function ProveedoresWave1Bar({
               type="button"
               onClick={runTop3Matchmaker}
               disabled={matchLoading}
-              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#ecb613] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase text-black hover:bg-[#f5c83b] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase text-black hover:bg-[#f5c83b] disabled:opacity-60"
             >
               {matchLoading ? 'Calculando...' : 'Calcular Top 3'}
             </button>
@@ -421,10 +421,10 @@ export function ProveedoresWave1Bar({
             {top3.map((item, idx) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-[#ecb613]/30 bg-[#050507] p-3.5 text-xs space-y-2"
+                className="rounded-xl border border-[#FFEEC8]/30 bg-[#050507] p-3.5 text-xs space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase text-[#ecb613]">
+                  <span className="font-mono text-[10px] uppercase text-[#FFEEC8]">
                     Top #{idx + 1} · {item.affinityScorePct ?? 85}% afinidad
                   </span>
                   <span className="font-mono text-[10px] text-neutral-400">
@@ -436,7 +436,7 @@ export function ProveedoresWave1Bar({
                   {item.affinityExplanation || `A ${item.distanceKm} km · ${(item.estimatedPriceCents / 100).toFixed(0)} € orientativos`}
                 </p>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="font-mono text-xs font-bold text-[#ecb613] tabular-nums">
+                  <span className="font-mono text-xs font-bold text-[#FFEEC8] tabular-nums">
                     {(item.estimatedPriceCents / 100).toLocaleString('es-ES')} €
                   </span>
                   <button
@@ -455,7 +455,7 @@ export function ProveedoresWave1Bar({
                         img: item.img ?? undefined,
                       })
                     }
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FFEEC8] hover:text-[#ecb613]"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FFEEC8] hover:text-[#FFEEC8]"
                   >
                     Ver ficha <ArrowRight className="h-3 w-3" />
                   </button>
@@ -470,11 +470,11 @@ export function ProveedoresWave1Bar({
       {turnkeyOpen && (
         <form
           onSubmit={handleRequestTurnkey}
-          className="rounded-2xl border border-[#ecb613]/40 bg-[#08080C] p-5 space-y-4 text-xs"
+          className="rounded-2xl border border-[#FFEEC8]/40 bg-[#08080C] p-5 space-y-4 text-xs"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                 Paquete Llave en Mano con Precio Cerrado
               </p>
               <p className="mt-1 text-neutral-300">
@@ -526,7 +526,7 @@ export function ProveedoresWave1Bar({
               </span>
               <Link
                 href={turnkeyResultUrl}
-                className="font-mono text-xs font-bold text-[#ecb613] underline underline-offset-4"
+                className="font-mono text-xs font-bold text-[#FFEEC8] underline underline-offset-4"
               >
                 Abrir {turnkeyResultUrl}
               </Link>
@@ -543,7 +543,7 @@ export function ProveedoresWave1Bar({
             <button
               type="submit"
               disabled={turnkeyLoading}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold uppercase text-black hover:bg-[#f5c83b] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold uppercase text-black hover:bg-[#f5c83b] disabled:opacity-60"
             >
               {turnkeyLoading ? 'Enviando a Centralita...' : 'Solicitar Precio Cerrado'}
             </button>

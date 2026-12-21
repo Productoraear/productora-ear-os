@@ -22,12 +22,12 @@ export default async function VendorLayout({ children }: { children: React.React
   const isImpersonated = session?.isImpersonated || false;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col lg:flex-row selection:bg-[#ecb613] selection:text-black font-sans">
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col lg:flex-row selection:bg-[#FFEEC8] selection:text-black font-sans">
 
       {/* ⚠️ BANNER DE SUPLANTACIÓN ASISTIDA ADMIN */}
       {isImpersonated && (
         <div className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2 text-center text-xs font-mono text-amber-300 font-bold flex items-center justify-center gap-2 fixed top-0 w-full z-[100] backdrop-blur-md">
-          <ShieldAlert size={14} className="text-[#ecb613]" />
+          <ShieldAlert size={14} className="text-[#FFEEC8]" />
           <span>MODO SOPORTE ADMIN ACTIVO — SUPLANTANDO CON AUDITORÍA A: <strong className="text-white uppercase">{session?.vendorSlug}</strong></span>
         </div>
       )}
@@ -36,7 +36,7 @@ export default async function VendorLayout({ children }: { children: React.React
       <header className={`lg:hidden w-full bg-[#09090d]/90 backdrop-blur-2xl border-b border-white/10 p-4 flex items-center justify-between sticky z-50 ${isImpersonated ? 'top-8' : 'top-0'}`}>
         <div className="flex items-center gap-2">
           <span className="text-xl font-black font-syne text-white tracking-tighter">
-            EAR<span className="text-[#ecb613]">.OS</span>
+            EAR<span className="text-[#FFEEC8]">.OS</span>
           </span>
           <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[9px] font-mono text-emerald-400 font-bold">
             VENDOR
@@ -45,7 +45,7 @@ export default async function VendorLayout({ children }: { children: React.React
         <div className="flex items-center gap-3">
           <Link
             href="/vendor/dashboard"
-            className="text-xs font-mono text-[#ecb613] px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-xl"
+            className="text-xs font-mono text-[#FFEEC8] px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-xl"
           >
             Dashboard
           </Link>
@@ -64,7 +64,7 @@ export default async function VendorLayout({ children }: { children: React.React
           {/* Logo & Status */}
           <div className="p-6 border-b border-white/10">
             <Link href="/" className="text-2xl font-black font-syne text-white tracking-tighter block">
-              EAR<span className="text-[#ecb613]">.OS</span>
+              EAR<span className="text-[#FFEEC8]">.OS</span>
             </Link>
             <div className="text-[10px] text-emerald-400 font-mono mt-1.5 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -80,9 +80,9 @@ export default async function VendorLayout({ children }: { children: React.React
 
             <Link
               href="/vendor/dashboard"
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-bold transition-all hover:scale-[1.02]"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-bold transition-all hover:scale-[1.02]"
             >
-              <LayoutDashboard className="w-4 h-4 text-[#ecb613]" />
+              <LayoutDashboard className="w-4 h-4 text-[#FFEEC8]" />
               <span>Dashboard</span>
             </Link>
 
@@ -156,7 +156,7 @@ export default async function VendorLayout({ children }: { children: React.React
         <div className="p-4 border-t border-white/10 space-y-2">
           <div className="p-3 rounded-2xl bg-black/50 border border-white/5 text-[10px] font-mono text-zinc-400 space-y-1">
             <span className="text-zinc-500 uppercase block font-bold">Centralita Técnica</span>
-            <span className="text-[#ecb613] font-bold block">{CENTRALITA.display}</span>
+            <span className="text-[#FFEEC8] font-bold block">{CENTRALITA.display}</span>
           </div>
 
           <Link

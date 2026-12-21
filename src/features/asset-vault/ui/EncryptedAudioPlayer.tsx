@@ -28,10 +28,10 @@ export const EncryptedAudioPlayer: React.FC<EncryptedAudioPlayerProps> = ({ asse
   };
 
   return (
-    <div className="glass-panel p-6 rounded-3xl border border-[#D4AF37]/20 bg-[#D4AF37]/5 relative overflow-hidden group">
+    <div className="glass-panel p-6 rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 relative overflow-hidden group">
       {/* Watermark Dinámica */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] rotate-[-15deg] select-none">
-        <div className="text-4xl font-black text-[#D4AF37] whitespace-nowrap">
+        <div className="text-4xl font-black text-[#FFEEC8] whitespace-nowrap">
           EDWIN AGUDELO OFFICIAL MASTER • PROPRIETARY ASSET • {new Date().getFullYear()}
         </div>
       </div>
@@ -42,7 +42,7 @@ export const EncryptedAudioPlayer: React.FC<EncryptedAudioPlayerProps> = ({ asse
           whileTap={{ scale: 0.9 }}
           onClick={handlePlay}
           className={`w-16 h-16 rounded-full flex items-center justify-center transition-all duration-500 ${
-            isPlaying ? 'bg-white text-black' : 'bg-[#D4AF37] text-black shadow-[0_0_30px_rgba(212,175,55,0.3)]'
+            isPlaying ? 'bg-white text-black' : 'bg-[#FFEEC8] text-black shadow-[0_0_30px_rgba(212,175,55,0.3)]'
           }`}
         >
           {isDecrypting ? (
@@ -56,8 +56,8 @@ export const EncryptedAudioPlayer: React.FC<EncryptedAudioPlayerProps> = ({ asse
 
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4AF37]/60">Secure Stream</span>
-            {isLocked && <Lock size={10} className="text-[#D4AF37]/40" />}
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#FFEEC8]/60">Secure Stream</span>
+            {isLocked && <Lock size={10} className="text-[#FFEEC8]/40" />}
           </div>
           <h4 className="text-lg font-black uppercase tracking-tighter text-white truncate">{name}</h4>
           
@@ -66,7 +66,7 @@ export const EncryptedAudioPlayer: React.FC<EncryptedAudioPlayerProps> = ({ asse
               initial={{ width: 0 }}
               animate={isPlaying ? { width: '100%' } : { width: 0 }}
               transition={{ duration: 180, ease: 'linear' }}
-              className="h-full bg-[#D4AF37]"
+              className="h-full bg-[#FFEEC8]"
             />
           </div>
         </div>

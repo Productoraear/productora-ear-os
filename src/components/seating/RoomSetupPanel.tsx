@@ -98,7 +98,7 @@ function MeterInput({
             onCommit(parsed);
           }
         }}
-        className="w-24 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1.5 font-mono text-[12px] tabular-nums text-white outline-none transition-colors focus:border-[#ecb613]"
+        className="w-24 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1.5 font-mono text-[12px] tabular-nums text-white outline-none transition-colors focus:border-[#FFEEC8]"
       />
       <span className="font-mono text-[10px] text-[#8E8A80]">m</span>
     </label>
@@ -156,7 +156,7 @@ export default function RoomSetupPanel({
       {/* 1 · MEDIDAS DEL RECINTO ------------------------------------------- */}
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
             <Ruler size={12} strokeWidth={1.75} aria-hidden="true" /> Medidas del recinto
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -184,7 +184,7 @@ export default function RoomSetupPanel({
 
         {/* 2 · MOBILIARIO CANÓNICO ------------------------------------------ */}
         <div className="space-y-2">
-          <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+          <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
             Diámetro de redonda · {roundTables.length} mesas redondas
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -195,9 +195,9 @@ export default function RoomSetupPanel({
                 onClick={() => onRoundDiameter(diameterM)}
                 aria-pressed={Math.abs(currentDiameter - diameterM) < 0.01}
                 data-testid={`round-diameter-${diameterM}`}
-                className={`min-h-[40px] rounded-xl border px-3 font-mono text-[11px] tabular-nums transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                className={`min-h-[40px] rounded-xl border px-3 font-mono text-[11px] tabular-nums transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
                   Math.abs(currentDiameter - diameterM) < 0.01
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
                 }`}
               >
@@ -214,7 +214,7 @@ export default function RoomSetupPanel({
       {/* 2B · PAVIMENTO / SUELO DE SALA (7 MATERIALES PARAMÉTRICOS) --------- */}
       <div className="space-y-2 border-t border-white/[0.10] pt-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
             <Layers size={12} strokeWidth={1.75} aria-hidden="true" /> Pavimento / Suelo de sala
           </p>
           <span className="font-mono text-[10px] text-[#8E8A80]">
@@ -237,9 +237,9 @@ export default function RoomSetupPanel({
                 onClick={() => onFloorMaterialChange?.(mat)}
                 aria-pressed={isActive}
                 data-testid={`floor-material-${mat}`}
-                className={`group flex min-h-[44px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                className={`group flex min-h-[44px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
                   isActive
-                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#F4F1EA]'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#F4F1EA]'
                     : 'border-white/[0.12] bg-[#0F0F16] text-[#C9C4B8] hover:border-white/35 hover:text-white'
                 }`}
               >
@@ -273,7 +273,7 @@ export default function RoomSetupPanel({
         className={`flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border p-3 text-xs ${
           aisles.ok
             ? 'border-[#57d99a]/30 bg-[#57d99a]/[0.05] text-[#57d99a]'
-            : 'border-[#D94F4F]/45 bg-[#D94F4F]/[0.06] text-[#D94F4F]'
+            : 'border-[#E5412D]/45 bg-[#E5412D]/[0.06] text-[#E5412D]'
         }`}
       >
         {aisles.ok ? (
@@ -301,7 +301,7 @@ export default function RoomSetupPanel({
 
       {/* 4 · ALÉRGENOS Y DIETAS POR ASIENTO (VINCULADO AL RSVP) ------------- */}
       <div className="space-y-2 border-t border-white/[0.10] pt-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+        <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
           Dietas y alérgenos por asiento · {restrictionRows.length} restricciones declaradas
         </p>
 
@@ -313,7 +313,7 @@ export default function RoomSetupPanel({
             data-testid="diet-filter-all"
             className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
               dietTag === 'all'
-                ? 'border-[#ecb613] text-[#ecb613]'
+                ? 'border-[#FFEEC8] text-[#FFEEC8]'
                 : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
             }`}
           >
@@ -328,7 +328,7 @@ export default function RoomSetupPanel({
               data-testid={`diet-filter-${tag}`}
               className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 dietTag === tag
-                  ? 'border-[#ecb613] text-[#ecb613]'
+                  ? 'border-[#FFEEC8] text-[#FFEEC8]'
                   : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
               }`}
             >
@@ -342,7 +342,7 @@ export default function RoomSetupPanel({
               onChange={(event) => setOnlyConfirmed(event.target.checked)}
               data-testid="diet-only-confirmed"
               aria-label="Mostrar sólo asientos con RSVP confirmado"
-              className="h-3.5 w-3.5 accent-[#ecb613]"
+              className="h-3.5 w-3.5 accent-[#FFEEC8]"
             />
             Sólo RSVP confirmado
           </label>
@@ -367,7 +367,7 @@ export default function RoomSetupPanel({
                   {row.tableLabel} · silla {row.seatIndex + 1}
                 </span>
                 <span className="font-semibold text-[#F4F1EA]">{row.guestName ?? 'Asiento libre'}</span>
-                <span className="font-mono text-[10px] text-[#ecb613]">{row.badges.join(' · ')}</span>
+                <span className="font-mono text-[10px] text-[#FFEEC8]">{row.badges.join(' · ')}</span>
                 {row.guestId !== null ? (
                   <button
                     type="button"
@@ -378,7 +378,7 @@ export default function RoomSetupPanel({
                     className={`rounded-md border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider transition-colors ${
                       row.rsvp === 'confirmed'
                         ? 'border-[#57d99a]/50 text-[#57d99a]'
-                        : 'border-[#ecb613]/50 text-[#ecb613]'
+                        : 'border-[#FFEEC8]/50 text-[#FFEEC8]'
                     }`}
                   >
                     {row.rsvp === 'confirmed' ? 'RSVP confirmado' : 'RSVP pendiente'}

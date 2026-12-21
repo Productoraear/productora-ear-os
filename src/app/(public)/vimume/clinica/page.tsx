@@ -45,7 +45,7 @@ export default function VimumeClinicaPage() {
   const mode = searchParams.get('mode');
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-[#f5f1e8] selection:bg-[#ecb613] selection:text-black font-sans pt-28 pb-32 px-4 md:px-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-[#f5f1e8] selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-32 px-4 md:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PRICE_JSON_LD) }}
@@ -63,7 +63,7 @@ export default function VimumeClinicaPage() {
               <span>Volver al Hub VIMUME</span>
             </Link>
             <h1 className="text-3xl md:text-5xl font-black uppercase text-white font-syne">
-              AUTORIDAD CLÍNICA & <span className="text-[#ecb613]">PLIEGOS B2G</span>
+              AUTORIDAD CLÍNICA & <span className="text-[#FFEEC8]">PLIEGOS B2G</span>
             </h1>
             <p className="text-xs md:text-sm text-white/60">
               Protocolo de estimulación Gamma 40Hz (MIT), generación de memorias técnicas bajo Art. 118 LCSP y fondos NextGenerationEU.
@@ -71,7 +71,7 @@ export default function VimumeClinicaPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono">
               <ShieldCheck size={14} />
               <span>Art. 118 LCSP (&lt;15.000€) Habilitado</span>
             </div>
@@ -87,10 +87,10 @@ export default function VimumeClinicaPage() {
 
         {/* Bloque de Precio Transparente SSOT + CTA de Cierre Real */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 md:p-8 hover:border-[#ecb613]/40 transition-all duration-300">
+          <div className="lg:col-span-2 rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 md:p-8 hover:border-[#FFEEC8]/40 transition-all duration-300">
             <div className="flex items-center gap-2 mb-4">
-              <Sparkles size={16} className="text-[#ecb613]" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#ecb613]">
+              <Sparkles size={16} className="text-[#FFEEC8]" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
                 Tarifa Oficial SSOT
               </span>
             </div>
@@ -103,7 +103,7 @@ export default function VimumeClinicaPage() {
                   <span className="text-5xl md:text-6xl font-black text-white font-syne">
                     {TARIFA_BASE_SOLISTA_EUR}
                   </span>
-                  <span className="text-2xl font-bold text-[#ecb613]">€</span>
+                  <span className="text-2xl font-bold text-[#FFEEC8]">€</span>
                 </div>
                 <p className="text-xs text-white/50 mt-2 font-mono">
                   Reserva garantizada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
@@ -112,7 +112,7 @@ export default function VimumeClinicaPage() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/reservar/solista"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#ecb613] hover:bg-[#f5c93a] text-black text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#f5c93a] text-black text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.02]"
                 >
                   <CalendarCheck size={14} />
                   <span>Reservar Solista</span>

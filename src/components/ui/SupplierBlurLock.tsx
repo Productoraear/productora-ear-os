@@ -100,7 +100,7 @@ export const SupplierBlurLock: React.FC<SupplierBlurLockProps> = ({
   return (
     <SupplierErrorBoundary fallback={<SupplierFallback />}>
       <Suspense fallback={<SupplierFallback />}>
-        <div className="relative w-full overflow-hidden rounded-3xl border border-[#ecb613]/30 bg-[#050505] shadow-2xl p-6 sm:p-8">
+        <div className="relative w-full overflow-hidden rounded-3xl border border-[#FFEEC8]/30 bg-[#050505] shadow-2xl p-6 sm:p-8">
           {/* BACKGROUND OBFUSCATED LAYER */}
           <div className="filter blur-[16px] opacity-25 select-none pointer-events-none space-y-4" aria-hidden="true">
             <div className="h-6 bg-zinc-700 rounded w-3/4"></div>
@@ -125,17 +125,17 @@ export const SupplierBlurLock: React.FC<SupplierBlurLockProps> = ({
 
           {/* FOREGROUND IMMERSIVE DARK SHIELD */}
           <div className="absolute inset-0 bg-[#050505]/85 backdrop-blur-md flex flex-col justify-center items-center text-center p-6 sm:p-8 z-20">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ecb613]/20 to-black border border-[#ecb613]/40 flex items-center justify-center mb-4 shadow-lg shadow-[#ecb613]/10">
-              <Lock className="w-7 h-7 text-[#ecb613]" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFEEC8]/20 to-black border border-[#FFEEC8]/40 flex items-center justify-center mb-4 shadow-lg shadow-[#FFEEC8]/10">
+              <Lock className="w-7 h-7 text-[#FFEEC8]" />
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase mb-3">
               <ShieldCheck className="w-3.5 h-3.5" />
               Ficha Oficial Verificada · Garantía EAR OS
             </div>
 
             <h3 className="text-xl sm:text-2xl font-extrabold text-white font-syne max-w-xl leading-snug">
-              Contacto Directo & <span className="text-[#ecb613]">Disponibilidad en Tiempo Real</span>
+              Contacto Directo & <span className="text-[#FFEEC8]">Disponibilidad en Tiempo Real</span>
             </h3>
 
             <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-lg leading-relaxed">
@@ -148,7 +148,7 @@ export const SupplierBlurLock: React.FC<SupplierBlurLockProps> = ({
                 <span>Proveedor Auditado</span>
               </div>
               <div className="flex items-center gap-1.5 bg-black/60 p-2.5 rounded-xl border border-white/5">
-                <Clock className="w-4 h-4 text-[#ecb613] shrink-0" />
+                <Clock className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                 <span>Respuesta &lt; 15 min</span>
               </div>
               <div className="flex items-center gap-1.5 bg-black/60 p-2.5 rounded-xl border border-white/5">
@@ -169,7 +169,7 @@ export const SupplierBlurLock: React.FC<SupplierBlurLockProps> = ({
               <button
                 onClick={handleUnlock}
                 disabled={loading}
-                className="w-full py-4 px-5 bg-gradient-to-r from-[#ecb613] via-amber-500 to-[#ecb613] hover:brightness-110 text-black font-extrabold text-xs sm:text-sm rounded-2xl shadow-xl shadow-amber-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-mono uppercase tracking-wider cursor-pointer"
+                className="w-full py-4 px-5 bg-gradient-to-r from-[#FFEEC8] via-amber-500 to-[#FFEEC8] hover:brightness-110 text-black font-extrabold text-xs sm:text-sm rounded-2xl shadow-xl shadow-amber-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-mono uppercase tracking-wider cursor-pointer"
               >
                 {loading ? (
                   <>
@@ -195,7 +195,7 @@ export const SupplierBlurLock: React.FC<SupplierBlurLockProps> = ({
                 href="tel:+34693693048"
                 className="py-2.5 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 hover:text-white text-[11px] rounded-xl transition-all flex items-center justify-center gap-1.5 font-mono uppercase"
               >
-                <Phone className="w-3.5 h-3.5 text-[#ecb613]" />
+                <Phone className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 <span>Centralita EAR</span>
               </a>
 

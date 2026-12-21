@@ -32,7 +32,7 @@ export default function OracleSearch() {
   };
 
   return (
-    <div className="rounded-[2rem] border border-[#d4a855]/20 bg-[#0a0a0a] p-6 shadow-2xl">
+    <div className="rounded-[2rem] border border-[#BDBAB3]/20 bg-[#11110F] p-6 shadow-2xl">
       <form onSubmit={handleSearch} role="search" className="relative mb-8">
         <label htmlFor="oracle-query" className="sr-only">
           Interrogar al Oráculo
@@ -44,7 +44,7 @@ export default function OracleSearch() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Interrogar al Oráculo…"
           autoComplete="off"
-          className="w-full rounded-full border border-white/10 bg-black/50 py-4 pl-12 pr-6 text-white outline-none transition-colors focus:border-[#d4a855]"
+          className="w-full rounded-full border border-white/10 bg-black/50 py-4 pl-12 pr-6 text-white outline-none transition-colors focus:border-[#BDBAB3]"
         />
         <Search
           className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30"
@@ -54,20 +54,20 @@ export default function OracleSearch() {
       </form>
 
       {isLoading && (
-        <div className="flex items-center justify-center gap-2 py-6 font-mono text-xs text-[#d4a855]">
+        <div className="flex items-center justify-center gap-2 py-6 font-mono text-xs text-[#BDBAB3]">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           Consultando el índice neuronal…
         </div>
       )}
 
       {!isLoading && response?.degraded && (
-        <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-4 text-xs text-white/70">
+        <div className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/5 p-4 text-xs text-white/70">
           El motor RAG no responde en este instante.{' '}
           <a
             href={CENTRALITA.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-bold text-[#d4a855] hover:underline"
+            className="inline-flex items-center gap-1 font-bold text-[#BDBAB3] hover:underline"
           >
             <PhoneCall className="h-3 w-3" aria-hidden="true" /> Concierge {CENTRALITA.display}
           </a>
@@ -75,8 +75,8 @@ export default function OracleSearch() {
       )}
 
       {!isLoading && response?.answer && (
-        <div className="mb-6 rounded-2xl border border-[#d4a855]/30 bg-[#d4a855]/10 p-4">
-          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#d4a855]">
+        <div className="mb-6 rounded-2xl border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 p-4">
+          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#BDBAB3]">
             <Bot className="h-4 w-4" aria-hidden="true" /> Respuesta trazada
           </div>
           <p className="whitespace-pre-line text-xs leading-relaxed text-neutral-200">
@@ -90,25 +90,25 @@ export default function OracleSearch() {
           {response.hits.map((hit) => (
             <li
               key={hit.id}
-              className="group rounded-2xl border border-white/5 bg-white/5 p-4 transition-all duration-300 ease-out hover:border-[#d4a855]/50"
+              className="group rounded-2xl border border-white/5 bg-white/5 p-4 transition-all duration-300 ease-out hover:border-[#BDBAB3]/50"
             >
               <details>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="rounded-xl bg-[#d4a855]/10 p-2.5 text-[#d4a855]">
+                    <span className="rounded-xl bg-[#BDBAB3]/10 p-2.5 text-[#BDBAB3]">
                       <FileText size={16} aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-bold text-white">
                         {hit.title}
                       </span>
-                      <span className="block font-mono text-[10px] uppercase tracking-widest text-[#d4a855]">
+                      <span className="block font-mono text-[10px] uppercase tracking-widest text-[#BDBAB3]">
                         score {hit.score.toFixed(2)}
                       </span>
                     </span>
                   </span>
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-white/20 transition-transform group-hover:translate-x-0.5 group-hover:text-[#d4a855]"
+                    className="h-4 w-4 shrink-0 text-white/20 transition-transform group-hover:translate-x-0.5 group-hover:text-[#BDBAB3]"
                     aria-hidden="true"
                   />
                 </summary>

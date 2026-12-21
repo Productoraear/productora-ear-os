@@ -58,9 +58,9 @@ export default function MariachiReviews() {
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1 text-[#ecb613]">
+                <div className="flex items-center gap-1 text-[#FFEEC8]">
                   {[...Array(rev.rating)].map((_, s) => (
-                    <Star key={s} size={15} fill="#ecb613" />
+                    <Star key={s} size={15} fill="#FFEEC8" />
                   ))}
                 </div>
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
@@ -78,7 +78,7 @@ export default function MariachiReviews() {
               <div>
                 <strong className="text-white block font-syne font-bold">{rev.author}</strong>
                 <span className="text-white/40 text-[11px] flex items-center gap-1 mt-0.5">
-                  <MapPin size={11} className="text-[#ecb613]" />
+                  <MapPin size={11} className="text-[#FFEEC8]" />
                   {rev.event}
                 </span>
               </div>

@@ -201,20 +201,20 @@ export default function VoiceStudioAdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-[#F3F4F6] font-sans antialiased selection:bg-[#ecb613]/20 selection:text-[#ecb613] pb-24 w-full overflow-x-hidden">
+    <div className="min-h-screen bg-[#080807] text-[#F3F4F6] font-sans antialiased selection:bg-[#FFEEC8]/20 selection:text-[#FFEEC8] pb-24 w-full overflow-x-hidden">
       {/* Top Bar S-Class */}
       <header className="border-b border-[#1A1A24] bg-[#050507]/90 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
               href="/command-center"
-              className="p-2.5 rounded-lg border border-[#262638] bg-[#09090F] hover:border-[#ecb613]/50 text-[#A1A1AA] hover:text-[#F3F4F6] transition-all group"
+              className="p-2.5 rounded-lg border border-[#262638] bg-[#09090F] hover:border-[#FFEEC8]/50 text-[#A1A1AA] hover:text-[#F3F4F6] transition-all group"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
             </Link>
             <div>
               <div className="flex items-center gap-2.5">
-                <span className="text-xs uppercase font-mono tracking-wider px-2 py-0.5 rounded bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-semibold">
+                <span className="text-xs uppercase font-mono tracking-wider px-2 py-0.5 rounded bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-semibold">
                   VOICE STUDIO AI // 646 IDIOMAS
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-mono text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded border border-[#10B981]/20">
@@ -242,7 +242,7 @@ export default function VoiceStudioAdminPage() {
               <button
                 onClick={refreshHealth}
                 disabled={isCheckingServer}
-                className="text-zinc-400 hover:text-[#ecb613] transition-colors p-1"
+                className="text-zinc-400 hover:text-[#FFEEC8] transition-colors p-1"
                 title="Actualizar estado del servidor"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isCheckingServer ? 'animate-spin' : ''}`} />
@@ -253,7 +253,7 @@ export default function VoiceStudioAdminPage() {
               href="http://127.0.0.1:8080"
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-2 rounded-lg bg-[#ecb613] hover:bg-[#d9a40e] text-[#050507] font-semibold text-xs transition-all flex items-center gap-1.5 shadow-lg shadow-[#ecb613]/10"
+              className="px-3.5 py-2 rounded-lg bg-[#FFEEC8] hover:bg-[#d9a40e] text-[#050507] font-semibold text-xs transition-all flex items-center gap-1.5 shadow-lg shadow-[#FFEEC8]/10"
             >
               <Radio className="w-3.5 h-3.5" />
               Abrir VoiceStudio Web
@@ -266,7 +266,7 @@ export default function VoiceStudioAdminPage() {
           <button
             onClick={() => setActiveTab('SONGS')}
             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all flex items-center gap-2 border ${activeTab === 'SONGS'
-                ? 'bg-[#ecb613]/10 border-[#ecb613]/40 text-[#ecb613]'
+                ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8]'
                 : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#12121A]'
               }`}
           >
@@ -276,7 +276,7 @@ export default function VoiceStudioAdminPage() {
           <button
             onClick={() => setActiveTab('DUBBING')}
             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all flex items-center gap-2 border ${activeTab === 'DUBBING'
-                ? 'bg-[#ecb613]/10 border-[#ecb613]/40 text-[#ecb613]'
+                ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8]'
                 : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#12121A]'
               }`}
           >
@@ -286,7 +286,7 @@ export default function VoiceStudioAdminPage() {
           <button
             onClick={() => setActiveTab('SERVER')}
             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all flex items-center gap-2 border ${activeTab === 'SERVER'
-                ? 'bg-[#D94F4F]/10 border-[#D94F4F]/40 text-[#D94F4F]'
+                ? 'bg-[#E5412D]/10 border-[#E5412D]/40 text-[#E5412D]'
                 : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#12121A]'
               }`}
           >
@@ -308,7 +308,7 @@ export default function VoiceStudioAdminPage() {
               <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-5">
                 <div className="flex items-center justify-between border-b border-[#1A1A24] pb-4">
                   <div className="flex items-center gap-2.5">
-                    <Mic2 className="w-5 h-5 text-[#ecb613]" />
+                    <Mic2 className="w-5 h-5 text-[#FFEEC8]" />
                     <h2 className="text-lg font-bold text-white">Configuración del Homenaje Vocal</h2>
                   </div>
                   <span className="text-xs font-mono text-zinc-400 bg-[#12121A] px-2.5 py-1 rounded border border-[#222230]">
@@ -328,7 +328,7 @@ export default function VoiceStudioAdminPage() {
                         type="button"
                         onClick={() => setSelectedSongId(song.id)}
                         className={`p-3.5 rounded-lg border text-left transition-all ${selectedSongId === song.id
-                            ? 'border-[#ecb613] bg-[#ecb613]/5 text-white shadow-sm'
+                            ? 'border-[#FFEEC8] bg-[#FFEEC8]/5 text-white shadow-sm'
                             : 'border-[#1A1A24] bg-[#0D0D15] text-zinc-300 hover:border-zinc-700'
                           }`}
                       >
@@ -355,7 +355,7 @@ export default function VoiceStudioAdminPage() {
                       value={honorees}
                       onChange={e => setHonorees(e.target.value)}
                       placeholder="Ej: Carmen y Manuel"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
                     />
                   </div>
                   <div>
@@ -365,7 +365,7 @@ export default function VoiceStudioAdminPage() {
                     <select
                       value={occasion}
                       onChange={e => setOccasion(e.target.value as any)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="boda">Boda de Gala (Entrada o Baile Nupcial)</option>
                       <option value="aniversario">Bodas de Plata / Oro (Aniversario)</option>
@@ -387,7 +387,7 @@ export default function VoiceStudioAdminPage() {
                         type="button"
                         onClick={() => setVoiceId(profile.id)}
                         className={`p-3.5 rounded-lg border text-left transition-all ${voiceId === profile.id
-                            ? 'border-[#ecb613] bg-[#ecb613]/5 text-white'
+                            ? 'border-[#FFEEC8] bg-[#FFEEC8]/5 text-white'
                             : 'border-[#1A1A24] bg-[#0D0D15] text-zinc-300 hover:border-zinc-700'
                           }`}
                       >
@@ -415,7 +415,7 @@ export default function VoiceStudioAdminPage() {
                       type="button"
                       onClick={handleSuggestLyrics}
                       disabled={isSuggestingLyrics}
-                      className="text-[11px] text-[#ecb613] hover:underline flex items-center gap-1 disabled:opacity-50"
+                      className="text-[11px] text-[#FFEEC8] hover:underline flex items-center gap-1 disabled:opacity-50"
                     >
                       <Sparkles className={`w-3 h-3 ${isSuggestingLyrics ? 'animate-spin' : ''}`} />
                       {isSuggestingLyrics ? 'Componiendo Letra S-Class...' : 'Sugerir Letra Emocional'}
@@ -425,7 +425,7 @@ export default function VoiceStudioAdminPage() {
                     rows={3}
                     value={customVerse}
                     onChange={e => setCustomVerse(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -433,7 +433,7 @@ export default function VoiceStudioAdminPage() {
                 <button
                   onClick={handleGenerateSong}
                   disabled={isGeneratingSong}
-                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ecb613] to-[#d9a40e] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#ecb613]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#FFEEC8] to-[#d9a40e] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#FFEEC8]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isGeneratingSong ? (
                     <>
@@ -483,7 +483,7 @@ export default function VoiceStudioAdminPage() {
                           <div
                             key={i}
                             style={{ height: `${height}%` }}
-                            className={`flex-1 rounded-full transition-all ${isPlayingAudio ? 'bg-[#ecb613]' : 'bg-zinc-700'
+                            className={`flex-1 rounded-full transition-all ${isPlayingAudio ? 'bg-[#FFEEC8]' : 'bg-zinc-700'
                               }`}
                           />
                         ))}
@@ -493,7 +493,7 @@ export default function VoiceStudioAdminPage() {
                       <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#1A1A24]">
                         <button
                           onClick={toggleAudioPlayback}
-                          className="px-4 py-2 rounded-lg bg-[#ecb613] text-[#050507] font-bold text-xs flex items-center gap-2 hover:bg-[#d9a40e] transition-all"
+                          className="px-4 py-2 rounded-lg bg-[#FFEEC8] text-[#050507] font-bold text-xs flex items-center gap-2 hover:bg-[#d9a40e] transition-all"
                         >
                           {isPlayingAudio ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                           {isPlayingAudio ? 'Pausar Canción' : 'Escuchar Directo'}
@@ -514,7 +514,7 @@ export default function VoiceStudioAdminPage() {
                         ref={audioRef}
                         src={generatedSong.audioUrl}
                         controls
-                        className="w-full mt-3 h-8 accent-[#ecb613] opacity-80 hover:opacity-100 transition-opacity"
+                        className="w-full mt-3 h-8 accent-[#FFEEC8] opacity-80 hover:opacity-100 transition-opacity"
                         onEnded={handleAudioEnded}
                       />
                     </div>
@@ -541,7 +541,7 @@ export default function VoiceStudioAdminPage() {
                       </div>
                       <div className="flex justify-between text-zinc-400">
                         <span>Caché Directo de Gala:</span>
-                        <span className="text-[#ecb613] font-bold">{generatedSong.governance.baseRateEur.toFixed(2)} €</span>
+                        <span className="text-[#FFEEC8] font-bold">{generatedSong.governance.baseRateEur.toFixed(2)} €</span>
                       </div>
                       <div className="flex justify-between text-zinc-400">
                         <span>Reserva Price-Lock:</span>
@@ -562,7 +562,7 @@ export default function VoiceStudioAdminPage() {
                       type="button"
                       onClick={handleGenerateSong}
                       disabled={isGeneratingSong}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md hover:scale-[1.02] cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       {isGeneratingSong ? 'Generando Master...' : 'Generar Pista Demo Ahora'}
@@ -583,10 +583,10 @@ export default function VoiceStudioAdminPage() {
               <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-5">
                 <div className="flex items-center justify-between border-b border-[#1A1A24] pb-4">
                   <div className="flex items-center gap-2.5">
-                    <Video className="w-5 h-5 text-[#ecb613]" />
+                    <Video className="w-5 h-5 text-[#FFEEC8]" />
                     <h2 className="text-lg font-bold text-white">Doblaje de Vídeos Multilingüe (646 Idiomas)</h2>
                   </div>
-                  <span className="text-xs font-mono text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-1 rounded border border-[#ecb613]/20">
+                  <span className="text-xs font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-1 rounded border border-[#FFEEC8]/20">
                     Higgsfield Engine Synced
                   </span>
                 </div>
@@ -601,7 +601,7 @@ export default function VoiceStudioAdminPage() {
                       type="text"
                       value={videoTitle}
                       onChange={e => setVideoTitle(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                     />
                   </div>
 
@@ -612,7 +612,7 @@ export default function VoiceStudioAdminPage() {
                     <select
                       value={higgsfieldPrompt}
                       onChange={e => setHiggsfieldPrompt(e.target.value as any)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="cinematic_wedding">Tráiler Nupcial S-Class (Atmósfera Emocional)</option>
                       <option value="FPVDRONE">/FPVDRONE Vuelo Rasante Finca & Exteriores</option>
@@ -630,7 +630,7 @@ export default function VoiceStudioAdminPage() {
                       <select
                         value={sourceLang}
                         onChange={e => setSourceLang(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                       >
                         <option value="es">Español (Castellano)</option>
                         <option value="en">Inglés</option>
@@ -645,7 +645,7 @@ export default function VoiceStudioAdminPage() {
                       <select
                         value={targetLang}
                         onChange={e => setTargetLang(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                       >
                         <option value="en">Inglés (Global Destination Weddings)</option>
                         <option value="fr">Francés (Haute Couture Gala)</option>
@@ -665,7 +665,7 @@ export default function VoiceStudioAdminPage() {
                     <select
                       value={dubVoiceId}
                       onChange={e => setDubVoiceId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                     >
                       {EAR_VOICE_PROFILES.map(p => (
                         <option key={p.id} value={p.id}>
@@ -682,7 +682,7 @@ export default function VoiceStudioAdminPage() {
                         type="checkbox"
                         checked={syncLips}
                         onChange={e => setSyncLips(e.target.checked)}
-                        className="rounded border-[#262638] bg-[#050507] text-[#ecb613] focus:ring-0"
+                        className="rounded border-[#262638] bg-[#050507] text-[#FFEEC8] focus:ring-0"
                       />
                       Sincronización Labial AI (Lip-Sync Neural)
                     </label>
@@ -691,7 +691,7 @@ export default function VoiceStudioAdminPage() {
                         type="checkbox"
                         checked={preserveMusic}
                         onChange={e => setPreserveMusic(e.target.checked)}
-                        className="rounded border-[#262638] bg-[#050507] text-[#ecb613] focus:ring-0"
+                        className="rounded border-[#262638] bg-[#050507] text-[#FFEEC8] focus:ring-0"
                       />
                       Preservar Música y Pistas de Fondo
                     </label>
@@ -701,7 +701,7 @@ export default function VoiceStudioAdminPage() {
                 <button
                   onClick={handleDubVideo}
                   disabled={isDubbingVideo}
-                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ecb613] to-[#0099FF] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#ecb613]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#FFEEC8] to-[#0099FF] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#FFEEC8]/20 hover:opacity-95 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isDubbingVideo ? (
                     <>
@@ -723,10 +723,10 @@ export default function VoiceStudioAdminPage() {
               <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-5">
                 <div className="flex items-center justify-between border-b border-[#1A1A24] pb-4">
                   <div className="flex items-center gap-2">
-                    <Film className="w-5 h-5 text-[#ecb613]" />
+                    <Film className="w-5 h-5 text-[#FFEEC8]" />
                     <h3 className="font-bold text-white text-base">Salida Cinematográfica</h3>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
                     MP4 H.265 / WebM
                   </span>
                 </div>
@@ -748,7 +748,7 @@ export default function VoiceStudioAdminPage() {
                       </div>
                       <div className="flex justify-between text-zinc-400">
                         <span>Traducción:</span>
-                        <span className="text-[#ecb613] uppercase font-bold">{dubbingResult.sourceLanguage} → {dubbingResult.targetLanguage}</span>
+                        <span className="text-[#FFEEC8] uppercase font-bold">{dubbingResult.sourceLanguage} → {dubbingResult.targetLanguage}</span>
                       </div>
                       <div className="flex justify-between text-zinc-400">
                         <span>Tiempo de Procesado:</span>
@@ -764,7 +764,7 @@ export default function VoiceStudioAdminPage() {
                       <a
                         href={dubbingResult.dubbedVideoUrl}
                         download
-                        className="flex-1 py-2.5 rounded-lg bg-[#ecb613] hover:bg-[#00cbe3] text-[#050507] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-2.5 rounded-lg bg-[#FFEEC8] hover:bg-[#00cbe3] text-[#050507] font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Download className="w-4 h-4" />
                         Descargar Vídeo Doblado
@@ -797,7 +797,7 @@ export default function VoiceStudioAdminPage() {
               <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
                   <span>HARDWARE ACCELERATION</span>
-                  <Cpu className="w-4 h-4 text-[#D94F4F]" />
+                  <Cpu className="w-4 h-4 text-[#E5412D]" />
                 </div>
                 <h3 className="text-lg font-bold text-white font-mono">AMD Radeon RX 7900 XTX</h3>
                 <p className="text-xs text-zinc-400">
@@ -805,7 +805,7 @@ export default function VoiceStudioAdminPage() {
                 </p>
                 <div className="pt-2">
                   <div className="w-full h-1.5 rounded-full bg-[#1A1A24] overflow-hidden">
-                    <div className="w-2/3 h-full bg-[#D94F4F] rounded-full" />
+                    <div className="w-2/3 h-full bg-[#E5412D] rounded-full" />
                   </div>
                   <span className="text-[10px] font-mono text-zinc-500 mt-1 block">Headroom VRAM: 8.4 GB</span>
                 </div>
@@ -814,7 +814,7 @@ export default function VoiceStudioAdminPage() {
               <div className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
                   <span>VOICE STUDIO DAEMON</span>
-                  <Radio className="w-4 h-4 text-[#ecb613]" />
+                  <Radio className="w-4 h-4 text-[#FFEEC8]" />
                 </div>
                 <h3 className="text-lg font-bold text-white font-mono">http://127.0.0.1:8080</h3>
                 <p className="text-xs text-zinc-400">
@@ -846,7 +846,7 @@ export default function VoiceStudioAdminPage() {
             <div className="p-6 rounded-xl border border-[#222230] bg-[#09090F] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="space-y-1">
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-[#ecb613]" />
+                  <Zap className="w-4 h-4 text-[#FFEEC8]" />
                   Lanzador Local de VoiceStudio (INICIAR_VOICE_STUDIO.bat)
                 </h3>
                 <p className="text-xs text-zinc-400">
@@ -866,7 +866,7 @@ export default function VoiceStudioAdminPage() {
                   href="https://voicestudio.sh"
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2.5 rounded-lg bg-[#ecb613] hover:bg-[#d9a40e] text-[#050507] font-bold text-xs transition-all flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-lg bg-[#FFEEC8] hover:bg-[#d9a40e] text-[#050507] font-bold text-xs transition-all flex items-center gap-1.5"
                 >
                   Documentación Oficial VoiceStudio
                 </a>
@@ -876,7 +876,7 @@ export default function VoiceStudioAdminPage() {
             {/* Galería de Perfiles Vocales de Productora EAR */}
             <div>
               <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <Mic2 className="w-5 h-5 text-[#ecb613]" />
+                <Mic2 className="w-5 h-5 text-[#FFEEC8]" />
                 Perfiles de Voz Registrados en Productora EAR
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -886,13 +886,13 @@ export default function VoiceStudioAdminPage() {
                     className="p-6 rounded-xl border border-[#1A1A24] bg-[#09090F] space-y-4 relative overflow-hidden"
                   >
                     {profile.isMasterProfile && (
-                      <div className="absolute top-0 right-0 px-3 py-1 bg-[#ecb613] text-[#050507] font-mono text-[9px] font-bold rounded-bl-lg">
+                      <div className="absolute top-0 right-0 px-3 py-1 bg-[#FFEEC8] text-[#050507] font-mono text-[9px] font-bold rounded-bl-lg">
                         MASTER PROFILE
                       </div>
                     )}
                     <div>
                       <h4 className="text-base font-bold text-white">{profile.name}</h4>
-                      <p className="text-xs text-[#ecb613] font-mono mt-0.5">{profile.artist} • {profile.language}</p>
+                      <p className="text-xs text-[#FFEEC8] font-mono mt-0.5">{profile.artist} • {profile.language}</p>
                     </div>
 
                     <p className="text-xs text-zinc-400 leading-relaxed">

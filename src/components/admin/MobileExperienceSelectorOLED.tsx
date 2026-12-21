@@ -59,10 +59,10 @@ const MODES: ModeCardOption[] = [
     name: 'Sovereign HUD v5.0 (One-Screen Experience)',
     tagline: 'Máxima conversión en frío: FITUR B2G, Google Ads & Tráfico Móvil',
     badge: 'MÁS RECOMENDADO',
-    badgeColor: 'bg-[#ecb613]/20 text-[#ecb613] border-[#ecb613]/40',
+    badgeColor: 'bg-[#FFEEC8]/20 text-[#FFEEC8] border-[#FFEEC8]/40',
     description: 'Dock ergonómico inferior con botón central giratorio del Oráculo Astra, barra visual de las 4 etapas del viaje, selector multi-rol y auditoría acústica 12 W/pax.',
     metrics: '+42% Retención · 0 Ruido · Ergonómico',
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   {
     id: 'AI_CONCIERGE_DOCK',
@@ -190,9 +190,9 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
     <div className="space-y-8">
       {/* 🧩 ACCESO RÁPIDO A LAS SUITES DE PERSONALIZACIÓN AVANZADAS */}
       {onNavigateToTab && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-[#ecb613]/5 to-transparent border border-[#ecb613]/30 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-[#FFEEC8]/5 to-transparent border border-[#FFEEC8]/30 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Sparkles size={18} className="text-[#ecb613]" aria-hidden="true" />
+            <Sparkles size={18} className="text-[#FFEEC8]" aria-hidden="true" />
             <span className="text-xs font-mono text-zinc-300">
               <strong className="text-white">Laboratorio Completo S-Class:</strong> ¿Deseas modificar los módulos Lego, los 5 Combos o las Portadas Home?
             </span>
@@ -200,28 +200,28 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onNavigateToTab('presets')}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Smartphone size={13} aria-hidden="true" />
               <span>5 Combos Maestros</span>
             </button>
             <button
               onClick={() => onNavigateToTab('custom')}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Layers size={13} aria-hidden="true" />
               <span>Mezclador Modular Lego</span>
             </button>
             <button
               onClick={() => onNavigateToTab('homepage')}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Eye size={13} aria-hidden="true" />
               <span>7 Portadas Home</span>
             </button>
             <button
               onClick={() => onNavigateToTab('editorial-lego')}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-zinc-200 text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Sliders size={13} aria-hidden="true" />
               <span>Editorial Bento</span>
@@ -231,14 +231,14 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
       )}
 
       {/* 🚀 HEADER DE CONTROL ESTRATÉGICO */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#121220] to-[#0d0d14] border border-[#ecb613]/30 shadow-2xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#121220] to-[#0d0d14] border border-[#FFEEC8]/30 shadow-2xl relative overflow-hidden">
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
             <Cpu size={14} aria-hidden="true" />
             <span>CENTRO DE MANDO TÁCTICO · ENRUTAMIENTO CONTEXTUAL EN EL EDGE</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black uppercase text-white tracking-tight font-syne">
-            Mobile Studio <span className="text-[#ecb613]">Adaptive Engine</span>
+            Mobile Studio <span className="text-[#FFEEC8]">Adaptive Engine</span>
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl font-light">
             Perfilado de leads en tiempo de ejecución (runtime profiling). El sistema detecta la procedencia (pauta fría, QR o búsqueda orgánica) y muta el DOM móvil de forma autónoma.
@@ -264,7 +264,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
           <button
             onClick={handleSave}
             disabled={isSaving}
-            className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-black uppercase text-xs font-mono flex items-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)] active:scale-95 transition-all cursor-pointer"
+            className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-black uppercase text-xs font-mono flex items-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)] active:scale-95 transition-all cursor-pointer"
           >
             {isSaving ? (
               <span className="animate-pulse">Guardando...</span>
@@ -301,7 +301,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
         <div className="p-5 rounded-3xl bg-[#090910] border border-white/10 space-y-2">
           <div className="flex items-center justify-between text-zinc-400 text-xs font-mono">
             <span>1ª Interacción (Dwell)</span>
-            <Activity size={14} className="text-[#ecb613]" />
+            <Activity size={14} className="text-[#FFEEC8]" />
           </div>
           <div className="text-2xl sm:text-3xl font-black font-syne text-white">
             {config.telemetry.avgTimeToInteractSec}s
@@ -339,9 +339,9 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
       </div>
 
       {/* 🧭 SELECTOR DE ESTRATEGIA: AUTÓNOMO VS MANUAL */}
-      <div className="p-6 rounded-3xl bg-[#0a0a14] border border-[#ecb613]/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="p-6 rounded-3xl bg-[#0a0a14] border border-[#FFEEC8]/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613] flex items-center gap-2">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8] flex items-center gap-2">
             <Brain size={15} />
             <span>Estrategia de Enrutamiento en Runtime</span>
           </div>
@@ -357,7 +357,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
             onClick={() => setLocalRoutingStrategy('AUTONOMOUS_ADAPTIVE')}
             aria-pressed={routingStrategy === 'AUTONOMOUS_ADAPTIVE'}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${routingStrategy === 'AUTONOMOUS_ADAPTIVE'
-              ? 'bg-[#ecb613] text-black shadow-lg'
+              ? 'bg-[#FFEEC8] text-black shadow-lg'
               : 'text-zinc-400 hover:text-white'
               }`}
           >
@@ -387,11 +387,11 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
-                <Sliders size={16} className="text-[#ecb613]" />
+                <Sliders size={16} className="text-[#FFEEC8]" />
                 <span>Traje Base (o Asignado en Fallback):</span>
               </h2>
               <span className="text-[11px] font-mono text-zinc-500">
-                Seleccionado: <strong className="text-[#ecb613]">{selectedMode}</strong>
+                Seleccionado: <strong className="text-[#FFEEC8]">{selectedMode}</strong>
               </span>
             </div>
 
@@ -412,7 +412,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                       }
                     }}
                     className={`p-5 rounded-2xl border transition-all cursor-pointer relative group ${isSelected
-                      ? 'bg-gradient-to-r from-[#12121f] to-[#0a0a14] border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.15)]'
+                      ? 'bg-gradient-to-r from-[#12121f] to-[#0a0a14] border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.15)]'
                       : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
                       }`}
                   >
@@ -426,7 +426,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                             {mode.metrics}
                           </span>
                         </div>
-                        <h3 className="text-base font-bold text-white font-syne group-hover:text-[#ecb613] transition-colors">
+                        <h3 className="text-base font-bold text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
                           {mode.name}
                         </h3>
                         <p className="text-xs text-zinc-400 leading-relaxed font-sans">
@@ -434,7 +434,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                         </p>
                       </div>
 
-                      <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'border-[#ecb613] bg-[#ecb613]' : 'border-white/20'
+                      <div className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'border-[#FFEEC8] bg-[#FFEEC8]' : 'border-white/20'
                         }`}>
                         {isSelected && <CheckCircle2 size={16} className="text-black" aria-hidden="true" />}
                       </div>
@@ -492,7 +492,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
           {/* GESTOR DE PERSONALIDAD & KNOWLEDGE BOUNDARIES */}
           <div className="p-6 rounded-3xl bg-[#0a0a12] border border-white/10 space-y-4">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
-              <Brain size={14} className="text-[#ecb613]" />
+              <Brain size={14} className="text-[#FFEEC8]" />
               <span>Personalidad ASTRA & Context Boundaries:</span>
             </h3>
 
@@ -506,7 +506,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                   key={p.id}
                   onClick={() => setPersona(prev => ({ ...prev, activeTone: p.id }))}
                   className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${persona.activeTone === p.id
-                    ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                    ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white'
                     : 'bg-white/[0.02] border-white/5 text-zinc-400 hover:text-white'
                     }`}
                 >
@@ -524,7 +524,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
           <div className="sticky top-28 w-full max-w-[360px] space-y-3">
             <div className="flex items-center justify-between px-2">
               <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5 font-bold">
-                <Eye size={14} className="text-[#ecb613]" /> Simulador Interactivo en Vivo
+                <Eye size={14} className="text-[#FFEEC8]" /> Simulador Interactivo en Vivo
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                 Pantalla: {previewScreen}
@@ -556,7 +556,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                       </button>
                     ) : (
                       <>
-                        <div className="w-5 h-5 rounded-full bg-[#ecb613] flex items-center justify-center text-black font-bold text-[8px]">
+                        <div className="w-5 h-5 rounded-full bg-[#FFEEC8] flex items-center justify-center text-black font-bold text-[8px]">
                           EAR
                         </div>
                         <span className="text-[11px] font-bold text-white font-syne truncate">Productora EAR</span>
@@ -586,7 +586,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                       aria-pressed={previewScreen === tab.id}
                       aria-label={`Ver pantalla ${tab.label}`}
                       className={`px-1.5 py-0.5 rounded cursor-pointer transition-all ${previewScreen === tab.id
-                        ? 'bg-[#ecb613] text-black font-bold shadow'
+                        ? 'bg-[#FFEEC8] text-black font-bold shadow'
                         : 'text-zinc-400 hover:text-white bg-white/5'
                         }`}
                     >
@@ -602,7 +602,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                   {previewScreen === 'HOME' && (
                     <div className="space-y-2.5">
                       <div className="p-3 rounded-2xl bg-[#0c0c16] border border-white/10 space-y-1.5 text-center">
-                        <span className="text-[8px] font-mono text-[#ecb613] font-bold uppercase tracking-widest block">
+                        <span className="text-[8px] font-mono text-[#FFEEC8] font-bold uppercase tracking-widest block">
                           Tarifa Base Solista
                         </span>
                         <div className="text-xl font-black text-white font-syne">350,00 €</div>
@@ -625,9 +625,9 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                       <div className="grid grid-cols-2 gap-1.5 pt-1">
                         <button
                           onClick={() => setPreviewScreen('QUOTE')}
-                          className="p-2 rounded-xl bg-amber-500/10 border border-[#ecb613]/40 text-left hover:bg-[#ecb613]/20 transition-all cursor-pointer"
+                          className="p-2 rounded-xl bg-amber-500/10 border border-[#FFEEC8]/40 text-left hover:bg-[#FFEEC8]/20 transition-all cursor-pointer"
                         >
-                          <span className="text-[8px] font-mono text-[#ecb613] font-bold block">€ Cotizador</span>
+                          <span className="text-[8px] font-mono text-[#FFEEC8] font-bold block">€ Cotizador</span>
                           <span className="text-[9px] text-white font-syne font-bold">Calcular en Vivo</span>
                         </button>
 
@@ -662,7 +662,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                   {previewScreen === 'QUOTE' && (
                     <div className="space-y-2 p-2 rounded-2xl bg-[#090912] border border-white/10">
                       <div className="flex items-center justify-between border-b border-white/10 pb-1">
-                        <span className="text-[9px] font-mono font-bold text-[#ecb613] uppercase">Cotizador S-Class</span>
+                        <span className="text-[9px] font-mono font-bold text-[#FFEEC8] uppercase">Cotizador S-Class</span>
                         <span className="text-[8px] font-mono text-zinc-400">Edwin Agudelo</span>
                       </div>
 
@@ -680,7 +680,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                           onChange={(e) => setSimPax(Number(e.target.value))}
                           aria-label="Aforo del evento"
                           aria-valuetext={`${simPax} personas`}
-                          className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                          className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                         />
                       </div>
 
@@ -698,7 +698,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                           onChange={(e) => setSimKm(Number(e.target.value))}
                           aria-label="Distancia desde Méntrida"
                           aria-valuetext={`${simKm} kilómetros`}
-                          className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                          className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                         />
                       </div>
 
@@ -709,9 +709,9 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                         </div>
                       )}
 
-                      <div className="p-2 rounded-xl bg-black/60 border border-[#ecb613]/30 space-y-1 text-center">
+                      <div className="p-2 rounded-xl bg-black/60 border border-[#FFEEC8]/30 space-y-1 text-center">
                         <span className="text-[8px] font-mono text-zinc-400 uppercase block">Presupuesto Total Estimado</span>
-                        <div className="text-lg font-black text-[#ecb613] font-syne">{totalSimCost},00 €</div>
+                        <div className="text-lg font-black text-[#FFEEC8] font-syne">{totalSimCost},00 €</div>
                         <div className="text-[7px] font-mono text-zinc-400 flex justify-between px-1">
                           <span>Artista (80%): {artistShare}€</span>
                           <span>EAR (10%): {earShare}€</span>
@@ -723,7 +723,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                         onClick={() => setSimLocked(!simLocked)}
                         className={`w-full py-1.5 rounded-xl font-mono text-[9px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer ${simLocked
                           ? 'bg-emerald-500 text-black shadow-[0_0_15px_rgba(16,185,129,0.5)]'
-                          : 'bg-gradient-to-r from-[#ecb613] to-amber-500 text-black hover:brightness-110'
+                          : 'bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black hover:brightness-110'
                           }`}
                       >
                         <Lock size={11} />
@@ -748,7 +748,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                           <div
                             key={idx}
                             className={`p-1.5 rounded-xl ${msg.sender === 'user'
-                              ? 'bg-amber-500/20 text-white ml-3 border border-[#ecb613]/30'
+                              ? 'bg-amber-500/20 text-white ml-3 border border-[#FFEEC8]/30'
                               : 'bg-[#121220] text-zinc-300 mr-2 border border-white/10'
                               }`}
                           >
@@ -770,7 +770,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                           <button
                             key={q}
                             onClick={() => handleSendAstra(q)}
-                            className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 hover:border-[#ecb613] text-[7px] font-mono text-zinc-300 cursor-pointer"
+                            className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 hover:border-[#FFEEC8] text-[7px] font-mono text-zinc-300 cursor-pointer"
                           >
                             {q}
                           </button>
@@ -786,12 +786,12 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                           onKeyDown={(e) => e.key === 'Enter' && handleSendAstra()}
                           placeholder="Pregunta a Astra..."
                           aria-label="Pregunta a Astra"
-                          className="flex-1 bg-black/60 border border-white/20 rounded-lg px-2 py-1 text-[8px] text-white font-mono focus:border-[#ecb613] outline-none"
+                          className="flex-1 bg-black/60 border border-white/20 rounded-lg px-2 py-1 text-[8px] text-white font-mono focus:border-[#FFEEC8] outline-none"
                         />
                         <button
                           onClick={() => handleSendAstra()}
                           aria-label="Enviar mensaje a Astra"
-                          className="p-1 rounded-lg bg-[#ecb613] text-black hover:bg-amber-400 transition-all cursor-pointer"
+                          className="p-1 rounded-lg bg-[#FFEEC8] text-black hover:bg-amber-400 transition-all cursor-pointer"
                         >
                           <Send size={11} aria-hidden="true" />
                         </button>
@@ -870,27 +870,27 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                     <div className="w-full bg-[#06060a]/95 border border-white/20 rounded-2xl p-1.5 flex items-center justify-between shadow-2xl">
                       <button
                         onClick={() => setPreviewScreen('HOME')}
-                        className={`flex flex-col items-center gap-0.5 text-[8px] font-mono transition-all cursor-pointer p-1 rounded-lg ${previewScreen === 'HOME' ? 'text-[#ecb613] bg-white/10 font-bold' : 'text-zinc-400 hover:text-white'
+                        className={`flex flex-col items-center gap-0.5 text-[8px] font-mono transition-all cursor-pointer p-1 rounded-lg ${previewScreen === 'HOME' ? 'text-[#FFEEC8] bg-white/10 font-bold' : 'text-zinc-400 hover:text-white'
                           }`}
                       >
-                        <div className={`w-4 h-4 rounded flex items-center justify-center text-[9px] ${previewScreen === 'HOME' ? 'bg-[#ecb613] text-black font-bold' : 'bg-white/10 text-white'
+                        <div className={`w-4 h-4 rounded flex items-center justify-center text-[9px] ${previewScreen === 'HOME' ? 'bg-[#FFEEC8] text-black font-bold' : 'bg-white/10 text-white'
                           }`}>H</div>
                         <span>Inicio</span>
                       </button>
 
                       <button
                         onClick={() => setPreviewScreen('QUOTE')}
-                        className={`flex flex-col items-center gap-0.5 text-[8px] font-mono transition-all cursor-pointer p-1 rounded-lg ${previewScreen === 'QUOTE' ? 'text-[#ecb613] bg-white/10 font-bold' : 'text-zinc-400 hover:text-white'
+                        className={`flex flex-col items-center gap-0.5 text-[8px] font-mono transition-all cursor-pointer p-1 rounded-lg ${previewScreen === 'QUOTE' ? 'text-[#FFEEC8] bg-white/10 font-bold' : 'text-zinc-400 hover:text-white'
                           }`}
                       >
-                        <div className={`w-4 h-4 rounded flex items-center justify-center text-[9px] ${previewScreen === 'QUOTE' ? 'bg-[#ecb613] text-black font-bold' : 'bg-white/10 text-white'
+                        <div className={`w-4 h-4 rounded flex items-center justify-center text-[9px] ${previewScreen === 'QUOTE' ? 'bg-[#FFEEC8] text-black font-bold' : 'bg-white/10 text-white'
                           }`}>€</div>
                         <span>Cotizar</span>
                       </button>
 
                       <button
                         onClick={() => setPreviewScreen('ASTRA')}
-                        className="relative -top-2 w-9 h-9 rounded-full bg-gradient-to-tr from-[#ecb613] to-amber-300 flex items-center justify-center shadow-[0_0_15px_rgba(236,182,19,0.7)] text-black font-bold hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                        className="relative -top-2 w-9 h-9 rounded-full bg-gradient-to-tr from-[#FFEEC8] to-amber-300 flex items-center justify-center shadow-[0_0_15px_rgba(236,182,19,0.7)] text-black font-bold hover:scale-105 active:scale-95 transition-all cursor-pointer"
                         title="Abrir Oráculo Astra IA"
                       >
                         <Sparkles size={16} />
@@ -921,7 +921,7 @@ export function MobileExperienceSelectorOLED({ onNavigateToTab }: MobileExperien
                     <div className="flex justify-end pb-1">
                       <button
                         onClick={() => setPreviewScreen(s => s === 'ASTRA' ? 'HOME' : 'ASTRA')}
-                        className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#ecb613] to-amber-300 flex items-center justify-center shadow-[0_0_20px_rgba(236,182,19,0.6)] text-black hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                        className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#FFEEC8] to-amber-300 flex items-center justify-center shadow-[0_0_20px_rgba(236,182,19,0.6)] text-black hover:scale-105 active:scale-95 transition-all cursor-pointer"
                         title="Haz clic para abrir el chat del Oráculo Astra"
                       >
                         <MessageSquare size={18} />

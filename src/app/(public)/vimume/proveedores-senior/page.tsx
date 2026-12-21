@@ -65,16 +65,16 @@ export default function VimumeProveedoresSeniorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-20 px-4 max-w-7xl mx-auto selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-20 px-4 max-w-7xl mx-auto selection:bg-[#FFEEC8] selection:text-black">
       {/* Header Editorial */}
       <div className="space-y-4 mb-14 text-center md:text-left">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase">
-          <HeartHandshake size={14} className="text-[#ecb613]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase">
+          <HeartHandshake size={14} className="text-[#FFEEC8]" />
           <span>VIMUME // MARKETPLACE SILVER ECONOMY &amp; CO-BRANDING ESG</span>
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
           Alianzas Silver Economy &amp; <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white">
             Patrocinio de Kits Neuroacústicos
           </span>
         </h1>
@@ -87,13 +87,13 @@ export default function VimumeProveedoresSeniorPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
         
         {/* Columna Izquierda: Calculador de Co-Branding & Patrocinio SROI */}
-        <div className="lg:col-span-7 bg-[#0c0c0e] border border-[#ecb613]/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-[#0c0c0e] border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-900/10 rounded-full blur-[100px] pointer-events-none" />
           
           <div className="relative z-10 space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-[#ecb613]/20 text-[#ecb613]">
+                <div className="p-2.5 rounded-xl bg-[#FFEEC8]/20 text-[#FFEEC8]">
                   <Calculator size={20} />
                 </div>
                 <div>
@@ -101,7 +101,7 @@ export default function VimumeProveedoresSeniorPage() {
                   <p className="text-white/50 text-xs">Simulación en tiempo real de impacto social y beneficio fiscal</p>
                 </div>
               </div>
-              <span className="px-3 py-1 bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold">
+              <span className="px-3 py-1 bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold">
                 Deducción 35%
               </span>
             </div>
@@ -112,7 +112,7 @@ export default function VimumeProveedoresSeniorPage() {
                   <label className="text-[10px] font-mono text-white/50 uppercase tracking-wider">
                     Número de Residencias a Apadrinar
                   </label>
-                  <span className="text-xs font-mono font-bold text-[#ecb613]">{numCentros} Centros</span>
+                  <span className="text-xs font-mono font-bold text-[#FFEEC8]">{numCentros} Centros</span>
                 </div>
                 <input
                   type="range"
@@ -121,7 +121,7 @@ export default function VimumeProveedoresSeniorPage() {
                   step="1"
                   value={numCentros}
                   onChange={(e) => setNumCentros(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] cursor-pointer h-2 bg-white/10 rounded-lg"
+                  className="w-full accent-[#FFEEC8] cursor-pointer h-2 bg-white/10 rounded-lg"
                 />
               </div>
 
@@ -135,7 +135,7 @@ export default function VimumeProveedoresSeniorPage() {
                     onClick={() => setKitTier('basico')}
                     className={`p-2.5 rounded-xl border text-xs font-mono text-center transition ${
                       kitTier === 'basico'
-                        ? 'bg-[#ecb613]/20 border-[#ecb613] text-[#ecb613] font-bold'
+                        ? 'bg-[#FFEEC8]/20 border-[#FFEEC8] text-[#FFEEC8] font-bold'
                         : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
                     }`}
                   >
@@ -146,7 +146,7 @@ export default function VimumeProveedoresSeniorPage() {
                     onClick={() => setKitTier('avanzado')}
                     className={`p-2.5 rounded-xl border text-xs font-mono text-center transition ${
                       kitTier === 'avanzado'
-                        ? 'bg-[#ecb613]/20 border-[#ecb613] text-[#ecb613] font-bold'
+                        ? 'bg-[#FFEEC8]/20 border-[#FFEEC8] text-[#FFEEC8] font-bold'
                         : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
                     }`}
                   >
@@ -157,7 +157,7 @@ export default function VimumeProveedoresSeniorPage() {
                     onClick={() => setKitTier('integral')}
                     className={`p-2.5 rounded-xl border text-xs font-mono text-center transition ${
                       kitTier === 'integral'
-                        ? 'bg-[#ecb613]/20 border-[#ecb613] text-[#ecb613] font-bold'
+                        ? 'bg-[#FFEEC8]/20 border-[#FFEEC8] text-[#FFEEC8] font-bold'
                         : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
                     }`}
                   >
@@ -178,7 +178,7 @@ export default function VimumeProveedoresSeniorPage() {
                 </div>
                 <div>
                   <span className="text-[9px] font-mono uppercase text-white/50 block">Coste Neto Real</span>
-                  <span className="text-sm font-bold text-[#ecb613] font-mono">{costeNetoEmpresa.toLocaleString()} €</span>
+                  <span className="text-sm font-bold text-[#FFEEC8] font-mono">{costeNetoEmpresa.toLocaleString()} €</span>
                 </div>
                 <div>
                   <span className="text-[9px] font-mono uppercase text-white/50 block">Mayores Alcanzados</span>
@@ -193,7 +193,7 @@ export default function VimumeProveedoresSeniorPage() {
                   placeholder="Empresa o Marca Patrocinadora"
                   value={empresaNombre}
                   onChange={(e) => setEmpresaNombre(e.target.value)}
-                  className="px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613] placeholder:text-white/30"
+                  className="px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-white/30"
                 />
                 <input
                   type="email"
@@ -201,13 +201,13 @@ export default function VimumeProveedoresSeniorPage() {
                   placeholder="Email de RSC o Marketing"
                   value={empresaEmail}
                   onChange={(e) => setEmpresaEmail(e.target.value)}
-                  className="px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613] placeholder:text-white/30"
+                  className="px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-white/30"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 bg-[#ecb613] hover:bg-white text-black font-bold rounded-xl text-xs uppercase tracking-widest font-mono flex items-center justify-center gap-2 transition shadow-[0_0_25px_rgba(236,182,19,0.3)]"
+                className="w-full py-3.5 bg-[#FFEEC8] hover:bg-white text-black font-bold rounded-xl text-xs uppercase tracking-widest font-mono flex items-center justify-center gap-2 transition shadow-[0_0_25px_rgba(236,182,19,0.3)]"
               >
                 <Award size={14} />
                 <span>Solicitar Apadrinamiento Corporativo</span>
@@ -311,14 +311,14 @@ export default function VimumeProveedoresSeniorPage() {
       {/* Tiers de Patrocinio Corporativo */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
-          <div className="p-3 bg-[#ecb613]/20 text-[#ecb613] rounded-xl w-fit mb-4">
+          <div className="p-3 bg-[#FFEEC8]/20 text-[#FFEEC8] rounded-xl w-fit mb-4">
             <Headphones size={24} />
           </div>
           <h3 className="text-lg font-bold text-white mb-2">Tier Plata: Adopta 1 Centro</h3>
           <p className="text-white/60 text-xs leading-relaxed mb-4">
             1.200 € / centro. Entrega de 10 auriculares cerrados y 1 tablet con sello "Powered by [Tu Marca]".
           </p>
-          <span className="text-xs font-mono font-bold text-[#ecb613]">Deducción: ~420 € en Sociedades</span>
+          <span className="text-xs font-mono font-bold text-[#FFEEC8]">Deducción: ~420 € en Sociedades</span>
         </div>
 
         <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
@@ -353,7 +353,7 @@ export default function VimumeProveedoresSeniorPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/vimume/inversion"
-            className="px-6 py-3 bg-[#ecb613] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-colors flex items-center gap-2"
+            className="px-6 py-3 bg-[#FFEEC8] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-colors flex items-center gap-2"
           >
             <span>Ver Whitepaper de Inversión</span>
             <ArrowRight size={14} />

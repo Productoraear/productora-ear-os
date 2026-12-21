@@ -126,8 +126,8 @@ export function ProReviewsTab() {
     }
   };
 
-  const badgeCode = `<div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#050507;border:1px solid #ecb613;border-radius:12px;font-family:sans-serif;color:#ffffff;">
-  <span style="color:#ecb613;font-weight:bold;">★ 5.0</span>
+  const badgeCode = `<div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#050507;border:1px solid #FFEEC8;border-radius:12px;font-family:sans-serif;color:#ffffff;">
+  <span style="color:#FFEEC8;font-weight:bold;">★ 5.0</span>
   <span style="font-size:12px;color:#a1a1aa;">Productora EAR • Artista Recomendado S-Class</span>
 </div>`;
 
@@ -143,13 +143,13 @@ export function ProReviewsTab() {
     <div className="space-y-8 animate-in fade-in duration-300 overflow-x-hidden">
       {/* Header Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="p-6 rounded-2xl border border-[#ecb613]/30 bg-gradient-to-br from-[#0c0c12] to-[#040406] space-y-2">
+        <div className="p-6 rounded-2xl border border-[#FFEEC8]/30 bg-gradient-to-br from-[#0c0c12] to-[#040406] space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-zinc-400">Puntuación Media</span>
-            <Award className="w-5 h-5 text-[#ecb613]" />
+            <Award className="w-5 h-5 text-[#FFEEC8]" />
           </div>
           <div className="text-3xl font-bold font-['Syne'] text-white flex items-center gap-2">
-            5.0 <span className="text-[#ecb613] text-2xl">★★★★★</span>
+            5.0 <span className="text-[#FFEEC8] text-2xl">★★★★★</span>
           </div>
           <div className="text-[11px] text-zinc-400 font-mono">100% Calificaciones Máximas</div>
         </div>
@@ -195,8 +195,8 @@ export function ProReviewsTab() {
         <div className="lg:col-span-5 space-y-6">
 
           {/* WhatsApp Review Requester */}
-          <div className="p-6 rounded-2xl border border-[#ecb613]/25 bg-gradient-to-br from-[#0c0c12] to-[#050508] space-y-4 shadow-xl">
-            <div className="flex items-center gap-2 text-[#ecb613] font-bold text-sm font-['Syne'] uppercase tracking-wider">
+          <div className="p-6 rounded-2xl border border-[#FFEEC8]/25 bg-gradient-to-br from-[#0c0c12] to-[#050508] space-y-4 shadow-xl">
+            <div className="flex items-center gap-2 text-[#FFEEC8] font-bold text-sm font-['Syne'] uppercase tracking-wider">
               <Share2 className="w-4 h-4" />
               Generador de Solicitud de Reseña (WhatsApp 1-Click)
             </div>
@@ -213,7 +213,7 @@ export function ProReviewsTab() {
                   value={coupleName}
                   onChange={(e) => setCoupleName(e.target.value)}
                   aria-label="Nombre de la pareja o novios"
-                  className="w-full mt-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                  className="w-full mt-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export function ProReviewsTab() {
                   value={couplePhone}
                   onChange={(e) => setCouplePhone(e.target.value)}
                   aria-label="Teléfono WhatsApp de los novios"
-                  className="w-full mt-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                  className="w-full mt-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -243,7 +243,7 @@ export function ProReviewsTab() {
           <div className="p-6 rounded-2xl border border-zinc-800 bg-[#08080c] space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-white font-bold text-sm font-['Syne']">
-                <Code className="w-4 h-4 text-[#ecb613]" />
+                <Code className="w-4 h-4 text-[#FFEEC8]" />
                 Distintivo Digital Acreditado S-Class
               </div>
             </div>
@@ -253,14 +253,14 @@ export function ProReviewsTab() {
 
             <div className="p-3.5 rounded-xl bg-black border border-zinc-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-[#ecb613] font-bold">★ 5.0</span>
+                <span className="text-[#FFEEC8] font-bold">★ 5.0</span>
                 <span className="text-xs text-zinc-300">Productora EAR • Artista S-Class</span>
               </div>
               <button
                 onClick={handleCopyBadge}
                 className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition flex items-center gap-1.5"
               >
-                <Copy className="w-3 h-3 text-[#ecb613]" />
+                <Copy className="w-3 h-3 text-[#FFEEC8]" />
                 {copiedBadge ? "¡Copiado!" : "Copiar HTML"}
               </button>
             </div>
@@ -272,7 +272,7 @@ export function ProReviewsTab() {
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
             <h3 className="text-sm font-bold font-['Syne'] text-white uppercase tracking-wider flex items-center gap-2">
-              <Star className="w-4 h-4 text-[#ecb613] fill-[#ecb613]" />
+              <Star className="w-4 h-4 text-[#FFEEC8] fill-[#FFEEC8]" />
               Reseñas Públicas Auditadas ({reviews.length})
             </h3>
             <span className="text-xs font-mono text-zinc-400">Verificadas con fecha de actuación</span>
@@ -304,9 +304,9 @@ export function ProReviewsTab() {
                     </div>
                   </div>
 
-                  <div className="flex items-center text-[#ecb613]">
+                  <div className="flex items-center text-[#FFEEC8]">
                     {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#ecb613]" />
+                      <Star key={i} className="w-4 h-4 fill-[#FFEEC8]" />
                     ))}
                   </div>
                 </div>
@@ -321,8 +321,8 @@ export function ProReviewsTab() {
 
                 {/* Reply Section */}
                 {rev.replied && rev.replyText && (
-                  <div className="ml-4 pl-3 border-l-2 border-[#ecb613]/50 space-y-1 bg-zinc-950/60 p-2.5 rounded-r-xl">
-                    <div className="text-[10px] font-mono uppercase text-[#ecb613] font-semibold">
+                  <div className="ml-4 pl-3 border-l-2 border-[#FFEEC8]/50 space-y-1 bg-zinc-950/60 p-2.5 rounded-r-xl">
+                    <div className="text-[10px] font-mono uppercase text-[#FFEEC8] font-semibold">
                       Respuesta de Edwin Agudelo:
                     </div>
                     <p className="text-xs text-zinc-400 leading-relaxed">
@@ -341,7 +341,7 @@ export function ProReviewsTab() {
                           value={replyDraft}
                           onChange={(e) => setReplyDraft(e.target.value)}
                           aria-label="Respuesta de agradecimiento a la reseña"
-                          className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                          className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
                         />
                         <div className="flex justify-end gap-2">
                           <button
@@ -352,7 +352,7 @@ export function ProReviewsTab() {
                           </button>
                           <button
                             onClick={() => handleSendReply(rev.id)}
-                            className="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#ecb613] text-black font-semibold text-xs font-['Syne']"
+                            className="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#FFEEC8] text-black font-semibold text-xs font-['Syne']"
                           >
                             Publicar Respuesta
                           </button>
@@ -361,7 +361,7 @@ export function ProReviewsTab() {
                     ) : (
                       <button
                         onClick={() => setActiveReplyId(rev.id)}
-                        className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1 min-h-[44px]"
+                        className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1 min-h-[44px]"
                       >
                         <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                         Responder a esta reseña

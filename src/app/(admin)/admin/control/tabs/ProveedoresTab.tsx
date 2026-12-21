@@ -270,7 +270,7 @@ function validateForm(values: FormValues): string | null {
 function VerifiedBadge({ verified }: { verified: boolean }): ReactElement {
     if (verified) {
         return (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-2 py-0.5 text-[11px] font-medium text-[#ecb613]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 text-[11px] font-medium text-[#FFEEC8]">
                 <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                 Real
             </span>
@@ -288,9 +288,9 @@ function ClaimBadge({ value }: { value?: string | null }): ReactElement {
     const label = typeof value === 'string' && value.trim().length > 0 ? value.trim() : 'SIN CLAIM';
     const tone =
         label === 'VERIFIED_ACTIVE'
-            ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+            ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
             : label === 'CLAIMED_PENDING_VERIFICATION'
-              ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+              ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
               : 'border-white/15 bg-white/5 text-white/50';
 
     return <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${tone}`}>{label}</span>;
@@ -342,7 +342,7 @@ function RatingControl({
                     event.preventDefault();
                     event.currentTarget.blur();
                 }}
-                className="w-16 rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs tabular-nums text-white focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-16 rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs tabular-nums text-white focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
             />
             <span className="text-[11px] text-white/30" aria-hidden="true">
                 /5
@@ -384,7 +384,7 @@ function StatusControl({
                     if (!isProviderStatus(next)) return;
                     onChange(next);
                 }}
-                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
             >
                 {known === null ? (
                     <option value={current}>{current.length > 0 ? `${current} (legado)` : 'SIN ESTADO'}</option>
@@ -624,7 +624,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-lg font-semibold text-white">Proveedores</h2>
-                    <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]">
+                    <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]">
                         {loadError !== null ? '—' : total}
                     </span>
                     {status === 'success' && visible.length !== rows.length ? (
@@ -646,7 +646,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Refrescar
@@ -661,7 +661,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                         }}
                         aria-haspopup="dialog"
                         aria-expanded={open}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                     >
                         <Store className="h-4 w-4" aria-hidden="true" />
                         Nuevo proveedor
@@ -670,7 +670,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
             </div>
 
             <p className="mb-5 flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/50">
-                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                 La verificación la decide el servidor: el panel nunca envía «isVerified». Sin teléfono real
                 (distinto de la centralita) el proveedor permanece como no verificado y no puede pasar a
                 ACTIVE_VERIFIED.
@@ -679,7 +679,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -687,7 +687,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                     </p>
                     <Link
                         href="/login?from=/admin/control"
-                        className="rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Volver a iniciar sesión
                     </Link>
@@ -699,8 +699,8 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                     <div
                         className={`mb-4 rounded-2xl border p-4 text-sm ${
                             notice.kind === 'ok'
-                                ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
-                                : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
+                                ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
+                                : 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -728,7 +728,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                     <span className="sr-only">Cargando proveedores…</span>
                 </div>
             ) : loadError !== null ? (
-                <div className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]">
+                <div className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]">
                     <p className="font-semibold">
                         Error {loadError.status !== 0 ? `HTTP ${loadError.status}` : 'de red'} ·{' '}
                         {loadError.code}
@@ -737,7 +737,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                     <button
                         type="button"
                         onClick={() => void reload()}
-                        className="mt-3 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#D94F4F]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="mt-3 rounded-full border border-[#E5412D]/40 bg-[#E5412D]/15 px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-out hover:bg-[#E5412D]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Reintentar
                     </button>
@@ -856,7 +856,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                 type="button"
                                 onClick={closeForm}
                                 aria-label="Cerrar el diálogo de alta"
-                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/60 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                             >
                                 <X className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -869,7 +869,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         htmlFor="proveedor-name"
                                         className="text-xs font-medium text-white/70"
                                     >
-                                        Nombre <span className="text-[#ecb613]">*</span>
+                                        Nombre <span className="text-[#FFEEC8]">*</span>
                                     </label>
                                     <input
                                         ref={firstFieldRef}
@@ -881,7 +881,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         value={form.name}
                                         onChange={(event) => setField('name', event.target.value)}
                                         placeholder="Ej. Finca Los Olivos"
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                 </div>
 
@@ -900,7 +900,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         value={form.companyName}
                                         onChange={(event) => setField('companyName', event.target.value)}
                                         placeholder="Ej. Los Olivos Eventos S.L."
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                 </div>
 
@@ -909,7 +909,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         htmlFor="proveedor-category"
                                         className="text-xs font-medium text-white/70"
                                     >
-                                        Categoría <span className="text-[#ecb613]">*</span>
+                                        Categoría <span className="text-[#FFEEC8]">*</span>
                                     </label>
                                     <select
                                         id="proveedor-category"
@@ -917,7 +917,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         required
                                         value={form.category}
                                         onChange={(event) => setField('category', event.target.value)}
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#FFEEC8]/60 focus:outline-none"
                                     >
                                         <option value="">Selecciona una categoría…</option>
                                         {PROVIDER_CATEGORIES.map((category) => (
@@ -937,7 +937,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         htmlFor="proveedor-province"
                                         className="text-xs font-medium text-white/70"
                                     >
-                                        Provincia <span className="text-[#ecb613]">*</span>
+                                        Provincia <span className="text-[#FFEEC8]">*</span>
                                     </label>
                                     <input
                                         id="proveedor-province"
@@ -948,7 +948,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         value={form.province}
                                         onChange={(event) => setField('province', event.target.value)}
                                         placeholder={DEFAULT_PROVINCE}
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                 </div>
 
@@ -967,7 +967,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         value={form.city}
                                         onChange={(event) => setField('city', event.target.value)}
                                         placeholder="Ej. Méntrida"
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                 </div>
 
@@ -988,7 +988,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                         onChange={(event) => setField('phone', event.target.value)}
                                         aria-describedby="proveedor-phone-help"
                                         placeholder="+34 6XX XXX XXX"
-                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                        className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                     />
                                     <p id="proveedor-phone-help" className="text-[11px] text-white/40">
                                         Mínimo {MIN_PHONE_DIGITS} dígitos. Sin teléfono real el servidor
@@ -1013,7 +1013,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                     value={form.email}
                                     onChange={(event) => setField('email', event.target.value)}
                                     placeholder="proveedor@dominio.com"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                             </div>
 
@@ -1033,7 +1033,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                     onChange={(event) => setField('description', event.target.value)}
                                     aria-describedby="proveedor-description-help"
                                     placeholder="Qué cubre, aforo, extras incluidos…"
-                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                                    className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                                 />
                                 <p id="proveedor-description-help" className="text-[11px] text-white/40">
                                     {form.description.trim().length} / {MAX_DESCRIPTION} caracteres.
@@ -1043,7 +1043,7 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                             {formError !== null ? (
                                 <p
                                     role="alert"
-                                    className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
+                                    className="rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/10 px-3 py-2 text-xs text-[#E5412D]"
                                 >
                                     {formError}
                                 </p>
@@ -1053,14 +1053,14 @@ export function ProveedoresTab({ query = '' }: { query?: string }): ReactElement
                                 <button
                                     type="button"
                                     onClick={closeForm}
-                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white/70 transition-all duration-300 ease-out hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                                 >
                                     Cancelar
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={busy}
-                                    className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/20 px-4 py-2 text-xs font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/20 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                                 >
                                     {busy ? (
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

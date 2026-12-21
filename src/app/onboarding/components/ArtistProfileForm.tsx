@@ -91,7 +91,7 @@ export const ArtistProfileForm = () => {
                         type="text"
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
-                        className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#ecb613]/50 border border-white/10 bg-white/5 focus:border-[#ecb613] h-14 placeholder:text-white/10 px-6 text-base italic transition-all" 
+                        className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#FFEEC8]/50 border border-white/10 bg-white/5 focus:border-[#FFEEC8] h-14 placeholder:text-white/10 px-6 text-base italic transition-all" 
                         placeholder="Ej: Chromatic Pulse" 
                         required
                     />
@@ -104,7 +104,7 @@ export const ArtistProfileForm = () => {
                             type="text"
                             value={slug}
                             onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
-                            className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#ecb613]/50 border border-white/10 bg-white/5 focus:border-[#ecb613] h-14 placeholder:text-white/10 pl-48 pr-6 text-base italic transition-all" 
+                            className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#FFEEC8]/50 border border-white/10 bg-white/5 focus:border-[#FFEEC8] h-14 placeholder:text-white/10 pl-48 pr-6 text-base italic transition-all" 
                             placeholder="chromatic-pulse" 
                             required
                         />
@@ -117,7 +117,7 @@ export const ArtistProfileForm = () => {
                 <textarea
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
-                    className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#ecb613]/50 border border-white/10 bg-white/5 focus:border-[#ecb613] h-32 placeholder:text-white/10 p-6 text-base italic transition-all resize-none" 
+                    className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#FFEEC8]/50 border border-white/10 bg-white/5 focus:border-[#FFEEC8] h-32 placeholder:text-white/10 p-6 text-base italic transition-all resize-none" 
                     placeholder="Describe tu proyecto musical en pocas palabras..."
                 />
             </div>
@@ -128,7 +128,7 @@ export const ArtistProfileForm = () => {
                     type="text"
                     value={genres}
                     onChange={(e) => setGenres(e.target.value)}
-                    className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#ecb613]/50 border border-white/10 bg-white/5 focus:border-[#ecb613] h-14 placeholder:text-white/10 px-6 text-base italic transition-all" 
+                    className="w-full rounded-2xl text-white focus:outline-0 focus:ring-1 focus:ring-[#FFEEC8]/50 border border-white/10 bg-white/5 focus:border-[#FFEEC8] h-14 placeholder:text-white/10 px-6 text-base italic transition-all" 
                     placeholder="Techno, Ambient, IDM (separados por coma)"
                 />
             </div>
@@ -141,7 +141,7 @@ export const ArtistProfileForm = () => {
                 whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={loading || success || !user}
-                className="w-full bg-[#ecb613] text-black font-black py-4 md:py-5 rounded-2xl text-[10px] md:text-[11px] uppercase tracking-[0.3em] md:tracking-[0.4em] mt-4 transition-all duration-500 shadow-[0_15px_40px_rgba(236,182,19,0.3)] flex items-center justify-center gap-3 disabled:opacity-50"
+                className="w-full bg-[#FFEEC8] text-black font-black py-4 md:py-5 rounded-2xl text-[10px] md:text-[11px] uppercase tracking-[0.3em] md:tracking-[0.4em] mt-4 transition-all duration-500 shadow-[0_15px_40px_rgba(236,182,19,0.3)] flex items-center justify-center gap-3 disabled:opacity-50"
             >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Finalizar Creación"}
                 {!loading && <Send size={16} />}

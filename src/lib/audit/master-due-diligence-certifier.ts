@@ -33,7 +33,7 @@ const C = {
   reset: '\x1b[0m',
   bold: '\x1b[1m',
   dim: '\x1b[2m',
-  gold: '\x1b[38;2;236;182;19m', // #ecb613 Imperial Gold
+  gold: '\x1b[38;2;236;182;19m', // #FFEEC8 Imperial Gold
   purple: '\x1b[38;2;168;85;247m', // #a855f7 Astra Purple
   green: '\x1b[38;2;0;230;118m', // PASS
   red: '\x1b[38;2;255;60;60m', // FAIL

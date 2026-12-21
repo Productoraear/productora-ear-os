@@ -326,8 +326,8 @@ export default function MediaDragAndDrop({
         onDrop={onDropFiles}
         className={`cursor-pointer rounded-3xl border-2 border-dashed p-8 text-center transition-all duration-300 ease-out ${
           isDraggingFile
-            ? "scale-[1.01] border-[#ecb613] bg-[#ecb613]/10"
-            : "border-white/20 bg-[#09090d]/60 hover:border-[#ecb613]/80"
+            ? "scale-[1.01] border-[#FFEEC8] bg-[#FFEEC8]/10"
+            : "border-white/20 bg-[#09090d]/60 hover:border-[#FFEEC8]/80"
         }`}
       >
         <input
@@ -340,7 +340,7 @@ export default function MediaDragAndDrop({
         />
 
         <div className="flex flex-col items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
             {uploading ? (
               <Loader2 className="animate-spin" size={26} />
             ) : (
@@ -362,20 +362,20 @@ export default function MediaDragAndDrop({
 
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] text-zinc-300">
-              <ImageIcon size={12} className="text-[#ecb613]" />
+              <ImageIcon size={12} className="text-[#FFEEC8]" />
               {counts.IMAGE}/{limits.maxImages} fotos
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] text-zinc-300">
-              <AudioLines size={12} className="text-[#ecb613]" />
+              <AudioLines size={12} className="text-[#FFEEC8]" />
               {counts.AUDIO}/{limits.maxAudio} audio
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] text-zinc-300">
-              <FileText size={12} className="text-[#ecb613]" />
+              <FileText size={12} className="text-[#FFEEC8]" />
               {counts.DOCUMENT}/{limits.maxDocuments} rider
             </span>
           </div>
 
-          <span className="rounded-2xl bg-[#ecb613] px-6 py-3 font-mono text-xs font-black uppercase text-black transition-all hover:scale-105">
+          <span className="rounded-2xl bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-black uppercase text-black transition-all hover:scale-105">
             {uploading ? "Procesando…" : "Examinar archivos"}
           </span>
         </div>
@@ -425,15 +425,15 @@ export default function MediaDragAndDrop({
                 onDragEnd={handleItemDragEnd}
                 className={`group relative flex items-center gap-3 rounded-3xl border bg-[#09090d]/80 p-3 backdrop-blur-md transition-all duration-300 ease-out sm:p-4 ${
                   dragIndex === index
-                    ? "border-[#ecb613]/60 opacity-70"
+                    ? "border-[#FFEEC8]/60 opacity-70"
                     : isTarget
-                      ? "border-[#ecb613]/50 ring-1 ring-[#ecb613]/30"
+                      ? "border-[#FFEEC8]/50 ring-1 ring-[#FFEEC8]/30"
                       : "border-white/10 hover:border-white/20"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="hidden cursor-grab text-zinc-600 transition-colors hover:text-[#ecb613] active:cursor-grabbing sm:block"
+                  className="hidden cursor-grab text-zinc-600 transition-colors hover:text-[#FFEEC8] active:cursor-grabbing sm:block"
                 >
                   <GripVertical size={18} />
                 </span>
@@ -441,7 +441,7 @@ export default function MediaDragAndDrop({
                 <span
                   className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold ${
                     isCover
-                      ? "border-[#ecb613]/60 bg-[#ecb613]/10 text-[#ecb613]"
+                      ? "border-[#FFEEC8]/60 bg-[#FFEEC8]/10 text-[#FFEEC8]"
                       : "border-white/10 text-zinc-400"
                   }`}
                 >
@@ -469,7 +469,7 @@ export default function MediaDragAndDrop({
                           playingId === item.id ? "Pausar demo de audio" : "Reproducir demo de audio"
                         }
                         aria-pressed={playingId === item.id}
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ecb613] text-black transition-all hover:scale-105"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFEEC8] text-black transition-all hover:scale-105"
                       >
                         {playingId === item.id ? <Pause size={18} /> : <Play size={18} />}
                       </button>
@@ -492,7 +492,7 @@ export default function MediaDragAndDrop({
 
                   {kind === "DOCUMENT" && (
                     <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ecb613]/10 text-[#ecb613]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8]">
                         <FileText size={20} />
                       </div>
                       <div className="min-w-0">
@@ -547,7 +547,7 @@ export default function MediaDragAndDrop({
                     onClick={() => moveBy(index, -1)}
                     disabled={index === 0 || reordering}
                     aria-label="Mover elemento arriba"
-                    className="rounded-lg border border-white/10 p-1.5 text-zinc-400 transition-colors hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-lg border border-white/10 p-1.5 text-zinc-400 transition-colors hover:text-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <ArrowUp size={14} />
                   </button>
@@ -556,7 +556,7 @@ export default function MediaDragAndDrop({
                     onClick={() => moveBy(index, 1)}
                     disabled={index === items.length - 1 || reordering}
                     aria-label="Mover elemento abajo"
-                    className="rounded-lg border border-white/10 p-1.5 text-zinc-400 transition-colors hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-lg border border-white/10 p-1.5 text-zinc-400 transition-colors hover:text-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <ArrowDown size={14} />
                   </button>

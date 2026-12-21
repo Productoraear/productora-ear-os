@@ -113,11 +113,11 @@ export default function ArtistFinancePage() {
   return (
     <div className="w-full space-y-8 animate-in fade-in duration-300">
       {/* Header Fintech S-Class */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#161624] to-[#0d0d14] border border-[#ecb613]/30 p-6 md:p-8 relative overflow-hidden shadow-2xl">
+      <div className="rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#161624] to-[#0d0d14] border border-[#FFEEC8]/30 p-6 md:p-8 relative overflow-hidden shadow-2xl">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative z-10">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="px-3 py-1 bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-3 py-1 bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <Wallet className="w-3.5 h-3.5" /> Aura Wallet — Liquidación de Artistas
               </span>
               <span className="px-3 py-1 bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-mono">
@@ -136,7 +136,7 @@ export default function ArtistFinancePage() {
             <button
               onClick={handleInstantPayout}
               disabled={isPayoutPending || availableBalance <= 0}
-              className="py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-bold text-xs tracking-wider uppercase transition-all shadow-[0_10px_30px_rgba(236,182,19,0.3)] flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-400 hover:to-amber-600 text-black font-bold text-xs tracking-wider uppercase transition-all shadow-[0_10px_30px_rgba(236,182,19,0.3)] flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <ArrowUpRight className="w-4 h-4" />
               {isPayoutPending ? 'Abriendo Stripe Connect...' : 'Retirar Saldo Instantáneo'}
@@ -146,12 +146,12 @@ export default function ArtistFinancePage() {
       </div>
 
       {/* 🚀 MÓDULO S-CLASS: MEMBRESÍA DEL PUENTE TECNOLÓGICO EAR OS (SAAS) */}
-      <div className="rounded-3xl bg-[#09090d] border border-[#ecb613]/30 p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-2xl">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-3 py-1 bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-3 py-1 bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" /> Modelo Puente Tecnológico // SaaS Artistas
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
@@ -169,7 +169,7 @@ export default function ArtistFinancePage() {
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center min-w-[170px]">
               <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider block">Plan Activo</span>
-              <span className="text-base font-bold font-mono text-[#ecb613] block mt-0.5">Plan Élite Anual</span>
+              <span className="text-base font-bold font-mono text-[#FFEEC8] block mt-0.5">Plan Élite Anual</span>
               <span className="text-[10px] text-emerald-400 font-mono">290 € / año (Ahorras 58€)</span>
             </div>
             <button
@@ -177,7 +177,7 @@ export default function ArtistFinancePage() {
               disabled={isSubscribing}
               className="py-3 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
-              <CreditCard className="w-4 h-4 text-[#ecb613]" />
+              <CreditCard className="w-4 h-4 text-[#FFEEC8]" />
               <span>{isSubscribing ? 'Abriendo Stripe...' : 'Gestionar Suscripción'}</span>
             </button>
           </div>
@@ -188,7 +188,7 @@ export default function ArtistFinancePage() {
           <button
             onClick={() => handleSubscriptionCheckout('PRO_MONTHLY')}
             disabled={isSubscribing}
-            className="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2 text-left cursor-pointer hover:border-[#ecb613]/40 transition-all disabled:opacity-50"
+            className="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2 text-left cursor-pointer hover:border-[#FFEEC8]/40 transition-all disabled:opacity-50"
           >
             <div className="flex justify-between items-center">
               <span className="text-xs font-mono font-bold text-white uppercase">Plan Pro Mensual (29 € / mes)</span>
@@ -197,17 +197,17 @@ export default function ArtistFinancePage() {
             <p className="text-[11px] text-gray-400 leading-relaxed">
               Pasarela Stripe para clientes (fianzas de 100€ en Escrow), Área Privada con calendario ACID, contratos digitales y despacho por WhatsApp.
             </p>
-            <span className="inline-block text-[10px] font-mono font-bold text-[#ecb613] uppercase tracking-wider pt-1">
+            <span className="inline-block text-[10px] font-mono font-bold text-[#FFEEC8] uppercase tracking-wider pt-1">
               {isSubscribing ? 'Abriendo...' : 'Activar Plan →'}
             </span>
           </button>
 
-          <div className="p-4 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 space-y-2 relative overflow-hidden">
+          <div className="p-4 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 space-y-2 relative overflow-hidden">
             <div className="flex justify-between items-center">
-              <span className="text-xs font-mono font-bold text-[#ecb613] uppercase flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Plan Élite Anual (290 € / año)
+              <span className="text-xs font-mono font-bold text-[#FFEEC8] uppercase flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Plan Élite Anual (290 € / año)
               </span>
-              <span className="text-[9px] font-mono font-bold bg-[#ecb613] text-black px-2 py-0.5 rounded-full uppercase">
+              <span className="text-[9px] font-mono font-bold bg-[#FFEEC8] text-black px-2 py-0.5 rounded-full uppercase">
                 Tu Plan Actual
               </span>
             </div>
@@ -253,12 +253,12 @@ export default function ArtistFinancePage() {
 
         {/* Ganancias Acumuladas */}
         <div className="p-6 rounded-2xl bg-[#09090d] border border-white/10 space-y-2 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#258DCD]/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#BDBAB3]/10 rounded-full blur-2xl pointer-events-none" />
           <span className="text-[11px] font-mono text-gray-400 uppercase tracking-wider block">GANANCIAS ACUMULADAS (AURA 80%)</span>
           <div className="text-3xl md:text-4xl font-black text-white font-mono">
             {lifetimeEarned.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
           </div>
-          <span className="text-[10px] text-[#258DCD] block font-mono">
+          <span className="text-[10px] text-[#BDBAB3] block font-mono">
             100% libre de comisiones ocultas
           </span>
         </div>
@@ -349,9 +349,9 @@ export default function ArtistFinancePage() {
       </div>
 
       {/* Simulador de Ingresos Mensuales */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#0d0d14] via-[#12121c] to-[#0d0d14] border border-[#ecb613]/25 space-y-4">
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#0d0d14] via-[#12121c] to-[#0d0d14] border border-[#FFEEC8]/25 space-y-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#ecb613]" />
+          <Sparkles className="w-4 h-4 text-[#FFEEC8]" />
           <h4 className="text-sm font-bold text-white font-serif">Simulador de Ingresos con Split Soberano (80%)</h4>
         </div>
         <p className="text-xs text-gray-400">
@@ -367,8 +367,8 @@ export default function ArtistFinancePage() {
 
           <div className="p-4 rounded-xl bg-black/50 border border-white/5 text-center">
             <span className="text-[10px] font-mono text-gray-400 uppercase block">8 Bolos Solista / Mes</span>
-            <span className="text-xl font-bold font-mono text-[#ecb613] mt-1 block">2.240,00 € netos</span>
-            <span className="text-[10px] text-[#ecb613] font-mono">Alta temporada / Bodas</span>
+            <span className="text-xl font-bold font-mono text-[#FFEEC8] mt-1 block">2.240,00 € netos</span>
+            <span className="text-[10px] text-[#FFEEC8] font-mono">Alta temporada / Bodas</span>
           </div>
 
           <div className="p-4 rounded-xl bg-black/50 border border-white/5 text-center">

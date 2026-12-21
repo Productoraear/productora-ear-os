@@ -445,8 +445,8 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
 function inputClass(hasError: boolean): string {
   return [
     'w-full px-4 py-3 bg-[#12121a] border rounded-xl text-white text-sm font-sans placeholder:text-white/25',
-    hasError ? 'border-[#D94F4F]' : 'border-white/10 focus:border-[#ecb613]',
-    'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d] transition-colors duration-300',
+    hasError ? 'border-[#E5412D]' : 'border-white/10 focus:border-[#FFEEC8]',
+    'focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d] transition-colors duration-300',
   ].join(' ');
 }
 
@@ -769,7 +769,7 @@ export function RequestToBookModal({
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]"
+              className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]"
             >
               <Calendar size={20} />
             </div>
@@ -787,7 +787,7 @@ export function RequestToBookModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar el diálogo de solicitud de reserva"
-            className="p-2 text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+            className="p-2 text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -801,7 +801,7 @@ export function RequestToBookModal({
 
             <div role="status" aria-live="polite" className="space-y-5">
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="w-16 h-16 rounded-full bg-[#ecb613]/10 border-2 border-[#ecb613] flex items-center justify-center text-[#ecb613] shadow-[0_0_40px_rgba(236,182,19,0.25)]">
+                <div className="w-16 h-16 rounded-full bg-[#FFEEC8]/10 border-2 border-[#FFEEC8] flex items-center justify-center text-[#FFEEC8] shadow-[0_0_40px_rgba(236,182,19,0.25)]">
                   <CheckCircle2 size={32} aria-hidden="true" />
                 </div>
                 <div>
@@ -819,7 +819,7 @@ export function RequestToBookModal({
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-white/40 uppercase tracking-wider">Código</span>
-                  <span className="text-[#ecb613] font-bold break-all">{confirmation.requestId}</span>
+                  <span className="text-[#FFEEC8] font-bold break-all">{confirmation.requestId}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-white/40 uppercase tracking-wider">Estado</span>
@@ -831,8 +831,8 @@ export function RequestToBookModal({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20">
-                <Clock size={18} className="text-[#ecb613] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20">
+                <Clock size={18} className="text-[#FFEEC8] shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-white/70">
                   {isEzkertzaHospitality ? (
                     <>
@@ -854,7 +854,7 @@ export function RequestToBookModal({
                 <AgentIntakeReceipt result={agentReceipt} />
               ) : agentPending ? (
                 <div className="min-h-[220px] w-full rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 flex items-center gap-3">
-                  <Loader2 size={18} className="animate-spin text-[#ecb613]" aria-hidden="true" />
+                  <Loader2 size={18} className="animate-spin text-[#FFEEC8]" aria-hidden="true" />
                   <p className="text-xs text-white/50">
                     Preparando el resumen detallado de tu propuesta…
                   </p>
@@ -877,7 +877,7 @@ export function RequestToBookModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 px-5 py-3.5 bg-[#ecb613] hover:bg-[#f5c538] text-black font-black uppercase text-xs tracking-wider rounded-xl transition-colors shadow-lg shadow-[#ecb613]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+                  className="flex-1 px-5 py-3.5 bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black uppercase text-xs tracking-wider rounded-xl transition-colors shadow-lg shadow-[#FFEEC8]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
                 >
                   Entendido
                 </button>
@@ -896,7 +896,7 @@ export function RequestToBookModal({
               aria-live="polite"
               className={
                 serverError
-                  ? 'min-h-[20px] p-3 rounded-xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-[#FF6B7D] text-xs'
+                  ? 'min-h-[20px] p-3 rounded-xl bg-[#E5412D]/10 border border-[#E5412D]/40 text-[#FF6B7D] text-xs'
                   : 'min-h-[20px] text-xs text-transparent select-none pointer-events-none'
               }
             >
@@ -906,7 +906,7 @@ export function RequestToBookModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="booking-event-date" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Calendar size={13} className="text-[#ecb613]" aria-hidden="true" /> Fecha del Evento
+                  <Calendar size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Fecha del Evento
                 </label>
                 <input
                   id="booking-event-date"
@@ -926,7 +926,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-event-location" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <MapPin size={13} className="text-[#ecb613]" aria-hidden="true" /> Ubicación
+                  <MapPin size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Ubicación
                 </label>
                 <input
                   id="booking-event-location"
@@ -946,7 +946,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-start-time" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Clock size={13} className="text-[#ecb613]" aria-hidden="true" /> Hora de Inicio
+                  <Clock size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Hora de Inicio
                 </label>
                 <input
                   id="booking-start-time"
@@ -965,7 +965,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-duration" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Clock size={13} className="text-[#ecb613]" aria-hidden="true" /> Duración (Horas)
+                  <Clock size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Duración (Horas)
                 </label>
                 <input
                   id="booking-duration"
@@ -989,7 +989,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-event-type" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Calendar size={13} className="text-[#ecb613]" aria-hidden="true" /> Tipo de Evento
+                  <Calendar size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Tipo de Evento
                 </label>
                 <select
                   id="booking-event-type"
@@ -1014,7 +1014,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-venue-city" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <MapPin size={13} className="text-[#ecb613]" aria-hidden="true" /> Municipio
+                  <MapPin size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Municipio
                 </label>
                 <input
                   id="booking-venue-city"
@@ -1034,7 +1034,7 @@ export function RequestToBookModal({
 
               <div className="sm:col-span-2">
                 <label htmlFor="booking-venue-address" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <MapPin size={13} className="text-[#ecb613]" aria-hidden="true" /> Dirección Exacta
+                  <MapPin size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Dirección Exacta
                 </label>
                 <input
                   id="booking-venue-address"
@@ -1055,7 +1055,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-guests" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Users size={13} className="text-[#ecb613]" aria-hidden="true" /> Adultos (Invitados)
+                  <Users size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Adultos (Invitados)
                 </label>
                 <input
                   id="booking-guests"
@@ -1079,7 +1079,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-children" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Users size={13} className="text-[#ecb613]" aria-hidden="true" /> Niños (Opcional)
+                  <Users size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Niños (Opcional)
                 </label>
                 <input
                   id="booking-children"
@@ -1103,7 +1103,7 @@ export function RequestToBookModal({
 
               <div className="sm:col-span-2">
                 <label htmlFor="booking-menu-name" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Utensils size={13} className="text-[#ecb613]" aria-hidden="true" /> Menú Elegido
+                  <Utensils size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Menú Elegido
                 </label>
                 <select
                   id="booking-menu-name"
@@ -1133,9 +1133,9 @@ export function RequestToBookModal({
               <div className="sm:col-span-2">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="flex items-center gap-2 text-xs font-mono uppercase text-white/60">
-                    <Utensils size={13} className="text-[#ecb613]" aria-hidden="true" /> Alergias y Dietas
+                    <Utensils size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Alergias y Dietas
                   </span>
-                  <span className="text-[11px] text-[#ecb613]/90">Adaptación sin suplemento</span>
+                  <span className="text-[11px] text-[#FFEEC8]/90">Adaptación sin suplemento</span>
                 </div>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Preferencias dietéticas y alergias">
                   {DIETARY_OPTIONS.map((option) => {
@@ -1147,9 +1147,9 @@ export function RequestToBookModal({
                         aria-pressed={active}
                         onClick={() => toggleDietaryTag(option.id)}
                         className={[
-                          'px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]',
+                          'px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]',
                           active
-                            ? 'bg-[#ecb613]/20 border-[#ecb613] text-[#ecb613]'
+                            ? 'bg-[#FFEEC8]/20 border-[#FFEEC8] text-[#FFEEC8]'
                             : 'bg-[#12121a] border-white/10 text-white/70 hover:border-white/25 hover:text-white',
                         ].join(' ')}
                       >
@@ -1165,7 +1165,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-budget" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Euro size={13} className="text-[#ecb613]" aria-hidden="true" /> Presupuesto (€)
+                  <Euro size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Presupuesto (€)
                 </label>
                 <input
                   id="booking-budget"
@@ -1188,7 +1188,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-client-name" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <User size={13} className="text-[#ecb613]" aria-hidden="true" /> Tu Nombre
+                  <User size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Tu Nombre
                 </label>
                 <input
                   id="booking-client-name"
@@ -1209,7 +1209,7 @@ export function RequestToBookModal({
 
               <div>
                 <label htmlFor="booking-client-phone" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                  <Phone size={13} className="text-[#ecb613]" aria-hidden="true" /> Tu Teléfono
+                  <Phone size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Tu Teléfono
                 </label>
                 <input
                   id="booking-client-phone"
@@ -1232,7 +1232,7 @@ export function RequestToBookModal({
 
             <div>
               <label htmlFor="booking-notes" className="flex items-center gap-2 text-xs font-mono uppercase text-white/60 mb-1.5">
-                <Send size={13} className="text-[#ecb613]" aria-hidden="true" /> Notas (Opcional)
+                <Send size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Notas (Opcional)
               </label>
               <textarea
                 id="booking-notes"
@@ -1278,10 +1278,10 @@ export function RequestToBookModal({
                             if (detected) setSeatingPlanToken(detected);
                           }
                         }}
-                        className="w-4 h-4 rounded border-white/20 bg-black text-[#ecb613] focus:ring-[#ecb613]"
+                        className="w-4 h-4 rounded border-white/20 bg-black text-[#FFEEC8] focus:ring-[#FFEEC8]"
                       />
                       <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                        <LayoutGrid size={14} className="text-[#ecb613]" aria-hidden="true" />
+                        <LayoutGrid size={14} className="text-[#FFEEC8]" aria-hidden="true" />
                         Adjuntar plano de mesas (Seating Planner)
                       </span>
                     </label>
@@ -1289,7 +1289,7 @@ export function RequestToBookModal({
                       href={seatingPlannerHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[#ecb613] hover:text-[#f5c538] underline-offset-2 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[#FFEEC8] hover:text-[#f5c538] underline-offset-2 hover:underline"
                     >
                       <span>Abrir editor</span>
                       <ExternalLink size={12} aria-hidden="true" />
@@ -1344,7 +1344,7 @@ export function RequestToBookModal({
               </div>
               <div className="flex items-center justify-between text-xs pt-2 border-t border-white/10">
                 <span className="text-white/70 font-medium">Total estimado</span>
-                <span className="text-[#ecb613] font-bold text-sm">
+                <span className="text-[#FFEEC8] font-bold text-sm">
                   {parsedBudget > 0 ? formattedTotalEur : 'Por confirmar'}
                 </span>
               </div>
@@ -1359,14 +1359,14 @@ export function RequestToBookModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-5 py-3 bg-white/5 hover:bg-white/10 text-white/70 text-xs font-mono rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+                className="px-5 py-3 bg-white/5 hover:bg-white/10 text-white/70 text-xs font-mono rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#ecb613] hover:bg-[#f5c538] disabled:opacity-60 disabled:cursor-not-allowed text-black font-black uppercase text-xs tracking-wider rounded-xl transition-colors shadow-lg shadow-[#ecb613]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FFEEC8] hover:bg-[#f5c538] disabled:opacity-60 disabled:cursor-not-allowed text-black font-black uppercase text-xs tracking-wider rounded-xl transition-colors shadow-lg shadow-[#FFEEC8]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090d]"
               >
                 {loading ? (
                   <>

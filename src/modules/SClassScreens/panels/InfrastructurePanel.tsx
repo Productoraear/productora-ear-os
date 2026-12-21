@@ -42,9 +42,9 @@ export function InfrastructurePanel() {
         
         {/* LEFT COLUMN: TITLE & BLUEPRINT */}
         <div className="lg:col-span-12 space-y-8">
-           <div className="space-y-2 border-l-4 border-[#d4af37] pl-8">
+           <div className="space-y-2 border-l-4 border-[#FFEEC8] pl-8">
               <h1 className="text-7xl font-black italic tracking-tighter uppercase leading-none">Engineering <br /> <span className="text-zinc-600">Architecture</span></h1>
-              <p className="text-[10px] tracking-[0.5em] font-black uppercase text-[#d4af37]/60">Protocolo de Despliegue de Infraestructura Masiva</p>
+              <p className="text-[10px] tracking-[0.5em] font-black uppercase text-[#FFEEC8]/60">Protocolo de Despliegue de Infraestructura Masiva</p>
            </div>
         </div>
 
@@ -54,7 +54,7 @@ export function InfrastructurePanel() {
               {[
                 { title: 'Nodos Globales', val: '12,431', icon: Globe, color: '#4d94ff' },
                 { title: 'Tasa S-Class', val: '99.98%', icon: Shield, color: '#4dff88' },
-                { title: 'Compute Power', val: '4.2 PH/s', icon: Cpu, color: '#d4af37' },
+                { title: 'Compute Power', val: '4.2 PH/s', icon: Cpu, color: '#FFEEC8' },
               ].map((stat, i) => (
                 <motion.div 
                   key={i} 
@@ -94,16 +94,16 @@ export function InfrastructurePanel() {
                     <motion.div 
                       animate={{ rotate: 360 }} 
                       transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-                      className="w-[300px] h-[300px] border border-dashed border-[#d4af37]/30 rounded-full flex items-center justify-center"
+                      className="w-[300px] h-[300px] border border-dashed border-[#FFEEC8]/30 rounded-full flex items-center justify-center"
                     >
                        <div className="w-[200px] h-[200px] border border-zinc-800 rounded-full" />
                     </motion.div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                       <HardDrive size={48} className="text-[#d4af37]" />
+                       <HardDrive size={48} className="text-[#FFEEC8]" />
                     </div>
                  </div>
                  <div className="text-center">
-                    <h3 className="text-2xl font-black uppercase tracking-tighter italic">Estructura Base de Datos <span className="text-[#d4af37]">S-Class</span></h3>
+                    <h3 className="text-2xl font-black uppercase tracking-tighter italic">Estructura Base de Datos <span className="text-[#FFEEC8]">S-Class</span></h3>
                     <p className="text-xs text-zinc-500 font-mono mt-2">UUID: 45A-ENGINE-CORE-GOLD</p>
                  </div>
               </div>
@@ -116,7 +116,7 @@ export function InfrastructurePanel() {
                           <div className="text-zinc-500 text-[8px] uppercase font-black">{n.name}</div>
                           <div className="flex justify-between items-end mt-1">
                              <div className="text-xs font-bold">{n.status}</div>
-                             <div className="text-[10px] font-mono text-[#d4af37]">{n.load}</div>
+                             <div className="text-[10px] font-mono text-[#FFEEC8]">{n.load}</div>
                           </div>
                        </div>
                     ))}
@@ -129,7 +129,7 @@ export function InfrastructurePanel() {
         <div className="lg:col-span-4 space-y-12">
            <section className="bg-black p-12 rounded-[4rem] border border-white/5 space-y-10 shadow-2xl">
               <div className="flex items-center gap-4 border-b border-white/5 pb-8">
-                 <Anchor className="text-[#d4af37]" size={24} />
+                 <Anchor className="text-[#FFEEC8]" size={24} />
                  <h2 className="text-xl font-black uppercase tracking-tighter italic">Logistics Hub</h2>
               </div>
 
@@ -141,7 +141,7 @@ export function InfrastructurePanel() {
                  ].map((item, i) => (
                     <div key={i} className="flex items-center justify-between group cursor-pointer hover:bg-zinc-900/50 p-4 rounded-2xl transition-all">
                        <div className="flex items-center gap-4">
-                          <div className="w-10 h-10 bg-zinc-900 flex items-center justify-center rounded-xl border border-white/5 group-hover:border-[#d4af37]/30">
+                          <div className="w-10 h-10 bg-zinc-900 flex items-center justify-center rounded-xl border border-white/5 group-hover:border-[#FFEEC8]/30">
                              <item.icon size={18} className="text-zinc-500 group-hover:text-white" />
                           </div>
                           <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{item.label}</span>
@@ -152,7 +152,7 @@ export function InfrastructurePanel() {
               </div>
 
               <div className="pt-8 border-t border-white/5 space-y-4">
-                 <button className="w-full h-16 bg-[#d4af37] text-black font-black uppercase tracking-widest text-[10px] rounded-[2rem] hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+                 <button className="w-full h-16 bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-[10px] rounded-[2rem] hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_50px_rgba(212,175,55,0.2)]">
                     Desplegar Infraestructura
                  </button>
                  <button className="w-full h-16 bg-zinc-900 text-white font-black uppercase tracking-widest text-[10px] rounded-[2rem] border border-white/5 hover:bg-zinc-800 transition-colors">
@@ -162,7 +162,7 @@ export function InfrastructurePanel() {
            </section>
 
            {/* SMALL SENSOR HUD */}
-           <div className="bg-[#d4af37] p-10 rounded-[4rem] text-black space-y-6 shadow-[0_0_100px_rgba(212,175,55,0.1)]">
+           <div className="bg-[#FFEEC8] p-10 rounded-[4rem] text-black space-y-6 shadow-[0_0_100px_rgba(212,175,55,0.1)]">
               <h4 className="text-xs font-black uppercase tracking-widest italic opacity-60">Seguridad Perimetral</h4>
               <div className="text-4xl font-black tracking-tighter uppercase italic leading-none">Status: <br />Protected</div>
               <div className="pt-4 flex justify-between items-center">

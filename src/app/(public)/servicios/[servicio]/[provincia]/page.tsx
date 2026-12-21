@@ -70,7 +70,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
   const shape: TableShape = shapeParam !== null && isTableShapeValue(shapeParam) ? shapeParam : 'round';
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#030305] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
+    <main className="min-h-screen overflow-x-clip bg-[#080807] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
       <div className="mx-auto max-w-[1520px] space-y-10">
         <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -85,7 +85,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#plano"
-                className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.985] motion-reduce:active:scale-100"
+                className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
               >
                 Abrir el plano táctil
               </a>
@@ -177,7 +177,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           </p>
           <Link
             href="/presupuesto"
-            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.985] motion-reduce:active:scale-100"
+            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
           >
             Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
           </Link>

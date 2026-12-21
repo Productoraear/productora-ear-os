@@ -685,7 +685,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
           onClick={() => setActiveTab('menus')}
           className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all sm:w-auto sm:px-5 ${
             activeTab === 'menus'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-bold'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-bold'
               : 'text-gray-400 hover:text-white hover:bg-white/[0.06]'
           }`}
         >
@@ -698,7 +698,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
           onClick={() => setActiveTab('calculadora')}
           className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all sm:w-auto sm:px-5 ${
             activeTab === 'calculadora'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-bold'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-bold'
               : 'text-gray-400 hover:text-white hover:bg-white/[0.06]'
           }`}
         >
@@ -711,7 +711,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
           onClick={() => setActiveTab('acustica')}
           className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all sm:w-auto sm:px-5 ${
             activeTab === 'acustica'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-bold'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-bold'
               : 'text-gray-400 hover:text-white hover:bg-white/[0.06]'
           }`}
         >
@@ -762,16 +762,16 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                   onClick={() => setSelectedMenuId(menu.id)}
                   className={`flex min-h-[168px] w-[86%] shrink-0 snap-center flex-col justify-between rounded-2xl border p-4 text-left transition-all sm:w-[64%] md:w-auto md:min-h-0 md:shrink ${
                     isSelected
-                      ? 'bg-gradient-to-b from-[#ecb613]/15 to-[#09090d] border-[#ecb613] shadow-xl shadow-[#ecb613]/10 ring-1 ring-[#ecb613]'
+                      ? 'bg-gradient-to-b from-[#FFEEC8]/15 to-[#09090d] border-[#FFEEC8] shadow-xl shadow-[#FFEEC8]/10 ring-1 ring-[#FFEEC8]'
                       : 'bg-[#09090d]/80 border-white/10 hover:border-white/30 hover:bg-white/[0.02]'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="min-w-0 break-words text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#ecb613]">
+                      <span className="min-w-0 break-words text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#FFEEC8]">
                         {menu.tag.split('·')[0]}
                       </span>
-                      <span className="shrink-0 whitespace-nowrap text-lg font-extrabold text-[#ecb613] font-mono">
+                      <span className="shrink-0 whitespace-nowrap text-lg font-extrabold text-[#FFEEC8] font-mono">
                         {menu.pricePerPax} €
                         <span className="text-[10px] text-zinc-400 font-normal"> /pax</span>
                       </span>
@@ -793,7 +793,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
           <div className="min-w-0 space-y-8 rounded-3xl border border-white/10 bg-[#09090d]/90 p-4 backdrop-blur-md sm:p-6 md:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-center">
               <div className="min-w-0">
-                <span className="mb-2 inline-flex items-start gap-2 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                <span className="mb-2 inline-flex items-start gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                   <Flame className="w-4 h-4 shrink-0 text-orange-500" />
                   <span className="min-w-0">Parrilla Tradicional Eduardo Martínez · Capacidad hasta 350 Personas</span>
                 </span>
@@ -810,7 +810,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
               <div className="flex items-center gap-4">
                 <div className="text-left md:text-right">
                   <div className="text-xs text-zinc-300 font-mono">Tarifa Oficial + IVA</div>
-                  <div className="text-2xl font-extrabold text-[#ecb613] font-mono md:text-3xl">{currentMenu.pricePerPax} €</div>
+                  <div className="text-2xl font-extrabold text-[#FFEEC8] font-mono md:text-3xl">{currentMenu.pricePerPax} €</div>
                   <div className="text-[10px] text-zinc-300 font-mono font-medium">Mínimo 80 pax para ofertas de boda</div>
                 </div>
               </div>
@@ -844,7 +844,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                       <div key={idx} className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
                         <div className="text-sm font-bold text-white flex items-center justify-between">
                           <span>{dish.name}</span>
-                          <span className="text-[10px] font-mono text-[#ecb613] px-2 py-0.5 rounded bg-[#ecb613]/10">
+                          <span className="text-[10px] font-mono text-[#FFEEC8] px-2 py-0.5 rounded bg-[#FFEEC8]/10">
                             Pase {idx + 1}
                           </span>
                         </div>
@@ -875,7 +875,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                   <ul className="space-y-2">
                     {currentMenu.cellar.map((wine, idx) => (
                       <li key={idx} className="flex items-center gap-2 text-xs text-zinc-300">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#ecb613]" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8]" />
                         <span>{wine}</span>
                       </li>
                     ))}
@@ -884,7 +884,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
 
                 {currentMenu.bonus && (
                   <div className="p-4 rounded-2xl bg-amber-950/30 border border-amber-600/40 space-y-1.5">
-                    <div className="flex items-center gap-2 text-[#ecb613] text-xs font-bold font-mono uppercase">
+                    <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-bold font-mono uppercase">
                       <Gift className="w-4 h-4" />
                       Regalos Incluidos en este Menú
                     </div>
@@ -921,7 +921,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                 </SovereignWhatsAppButton>
                 <a
                   href={resolveProviderCalendarHref({ slug: EZKERTZA_BERRIA_ENTITY.slug, category: 'catering' }, { intent: 'bloquear' })}
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-extrabold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:bg-[#ffe066] sm:w-auto"
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-extrabold text-black shadow-lg shadow-[#FFEEC8]/20 transition-all hover:bg-[#ffe066] sm:w-auto"
                 >
                   <CreditCard className="w-4 h-4 shrink-0" />
                   Bloquear Fecha ({DEPOSITO_STRIPE_EUR} €)
@@ -936,7 +936,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
       {activeTab === 'calculadora' && (
         <div className="animate-fadeIn space-y-8 rounded-3xl border border-white/10 bg-[#09090d]/90 p-4 backdrop-blur-md sm:p-6 md:p-10">
           <div>
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">
               COTIZADOR TRANSPARENTE EN TIEMPO REAL · TARIFAS OFICIALES 2026
             </span>
             <h3 className="mt-1 text-xl font-bold leading-tight text-white [overflow-wrap:break-word] md:text-3xl">
@@ -954,10 +954,10 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
               <div className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="guest-slider" className="flex min-w-0 items-center gap-2 text-sm font-bold text-white">
-                    <Users className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                    <Users className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                     Número de Comensales
                   </label>
-                  <span className="shrink-0 font-mono text-xl font-extrabold text-[#ecb613] sm:text-2xl">{guestCount} pax</span>
+                  <span className="shrink-0 font-mono text-xl font-extrabold text-[#FFEEC8] sm:text-2xl">{guestCount} pax</span>
                 </div>
                 <input
                   id="guest-slider"
@@ -967,7 +967,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                   step="5"
                   value={guestCount}
                   onChange={(e) => setGuestCount(Number(e.target.value))}
-                  className="h-11 w-full cursor-pointer accent-[#ecb613]"
+                  className="h-11 w-full cursor-pointer accent-[#FFEEC8]"
                 />
                 <div className="flex justify-between gap-2 font-mono text-[10px] text-zinc-500 sm:text-[11px]">
                   <span>20 pax</span>
@@ -979,7 +979,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
               {/* Selector de Menú Activo */}
               <div className="min-w-0 space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
                 <label className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Utensils className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                  <Utensils className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                   Propuesta Gastronómica Seleccionada
                 </label>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
@@ -990,12 +990,12 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                       onClick={() => setSelectedMenuId(m.id)}
                       className={`min-h-[48px] rounded-xl border p-3 text-left transition-all ${
                         m.id === selectedMenuId
-                          ? 'border-[#ecb613] bg-[#ecb613]/10 text-white'
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 text-white'
                           : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:text-white'
                       }`}
                     >
                       <div className="truncate text-xs font-bold">{m.name}</div>
-                      <div className="mt-0.5 font-mono text-xs text-[#ecb613]">{m.pricePerPax} €/pax</div>
+                      <div className="mt-0.5 font-mono text-xs text-[#FFEEC8]">{m.pricePerPax} €/pax</div>
                     </button>
                   ))}
                 </div>
@@ -1004,7 +1004,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
               {/* Extras Oficiales del Dossier */}
               <div className="min-w-0 space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
                 <div className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Sparkles className="w-4 h-4 shrink-0 text-[#ecb613]" />
+                  <Sparkles className="w-4 h-4 shrink-0 text-[#FFEEC8]" />
                   Servicios Adicionales Oficiales del Restaurante
                 </div>
 
@@ -1016,7 +1016,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                         key={extra.id}
                         className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
                           isChecked
-                            ? 'bg-[#ecb613]/10 border-[#ecb613]/50 text-white'
+                            ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/50 text-white'
                             : 'bg-white/[0.02] border-white/5 text-zinc-400 hover:bg-white/[0.04]'
                         }`}
                       >
@@ -1024,11 +1024,11 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => toggleExtra(extra.id)}
-                          className="mt-1 accent-[#ecb613] w-4 h-4 rounded shrink-0"
+                          className="mt-1 accent-[#FFEEC8] w-4 h-4 rounded shrink-0"
                         />
                         <div className="text-xs space-y-0.5">
                           <div className="font-bold text-zinc-200">{extra.name}</div>
-                          <div className="font-mono text-[#ecb613] text-[11px]">
+                          <div className="font-mono text-[#FFEEC8] text-[11px]">
                             {extra.perPax ? `${extra.price} € / comensal` : `${extra.price} €`}
                           </div>
                           <p className="text-[10px] text-zinc-500 line-clamp-2">{extra.desc}</p>
@@ -1071,14 +1071,14 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
 
                   <div className="flex flex-wrap items-end justify-between gap-2 border-t border-zinc-800 pt-4 text-sm font-bold text-white">
                     <span className="min-w-0">TOTAL ESTIMADO (+IVA)</span>
-                    <span className="shrink-0 whitespace-nowrap text-xl font-extrabold text-[#ecb613]">
+                    <span className="shrink-0 whitespace-nowrap text-xl font-extrabold text-[#FFEEC8]">
                       {totalEstimated.toLocaleString('es-ES')} €
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-2">
-                  <div className="font-bold text-[#ecb613] flex items-center gap-1.5 font-mono">
+                  <div className="font-bold text-[#FFEEC8] flex items-center gap-1.5 font-mono">
                     <CalendarCheck className="w-4 h-4" />
                     BLOQUEO EXCLUSIVO CON {DEPOSITO_STRIPE_EUR} €
                   </div>
@@ -1091,7 +1091,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
                 <div className="space-y-2.5">
                   <a
                     href={resolveProviderCalendarHref({ slug: EZKERTZA_BERRIA_ENTITY.slug, category: 'catering' }, { intent: 'bloquear' })}
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 py-3.5 text-center text-xs font-extrabold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:bg-[#ffe066]"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-3.5 text-center text-xs font-extrabold text-black shadow-lg shadow-[#FFEEC8]/20 transition-all hover:bg-[#ffe066]"
                   >
                     <CreditCard className="w-4 h-4 shrink-0" />
                     Bloquear Fecha ({DEPOSITO_STRIPE_EUR} €)
@@ -1117,7 +1117,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
       {activeTab === 'acustica' && (
         <div className="animate-fadeIn space-y-6 rounded-3xl border border-white/10 bg-[#09090d]/90 p-4 backdrop-blur-md sm:p-6 md:p-10">
           <div>
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">
               TELEMETRÍA & LEY 37/2003 DEL RUIDO
             </span>
             <h3 className="mt-1 text-xl font-bold leading-tight text-white [overflow-wrap:break-word] md:text-3xl">
@@ -1132,7 +1132,7 @@ export function OtzarretaExperienceExplorer(): React.JSX.Element {
           <div className="grid grid-cols-1 gap-4 pt-4 md:grid-cols-3 md:gap-6">
             <div className="min-w-0 space-y-3 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="text-xs font-mono uppercase text-[#ecb613]">PRESIÓN SONORA LÍMITE</div>
+                <div className="text-xs font-mono uppercase text-[#FFEEC8]">PRESIÓN SONORA LÍMITE</div>
               </div>
               <div className="text-2xl font-extrabold text-white font-mono sm:text-3xl">85 - 90 dBA</div>
               <p className="text-xs text-zinc-400 leading-relaxed font-sans">

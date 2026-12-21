@@ -74,9 +74,9 @@ export function ProposalRowActions({
           type="button"
           onClick={handleStripe}
           title={`Disparar Enlace Stripe Price-Lock (${DEPOSITO_STRIPE_EUR.toFixed(0)} €)`}
-          className="px-2.5 py-1.5 rounded-lg bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] hover:text-white text-[11px] font-mono flex items-center gap-1 transition-colors"
+          className="px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 text-[#FFEEC8] hover:text-white text-[11px] font-mono flex items-center gap-1 transition-colors"
         >
-          <CreditCard className="w-3.5 h-3.5 text-[#ecb613]" />
+          <CreditCard className="w-3.5 h-3.5 text-[#FFEEC8]" />
           <span>Stripe {DEPOSITO_STRIPE_EUR.toFixed(0)}€</span>
         </button>
       </div>
@@ -108,7 +108,7 @@ export function ProposalRowActions({
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -133,7 +133,7 @@ export function ProposalRowActions({
                   download={activeResult.artifactKind === 'pdf' ? activeResult.filename : undefined}
                   target={activeResult.artifactKind !== 'pdf' ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
                 >
                   {activeResult.artifactKind === 'pdf' ? <Download className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
                   <span>Abrir / Descargar</span>

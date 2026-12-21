@@ -71,7 +71,7 @@ export async function sendBookingConfirmation(payload: BookingConfirmationPayloa
 <body style="background-color:#050505;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:40px 20px;">
   <div style="max-width:600px;margin:0 auto;background:#09090d;border:1px solid rgba(236,182,19,0.3);border-radius:24px;padding:40px;box-shadow:0 20px 50px rgba(0,0,0,0.8);">
     <div style="text-align:center;margin-bottom:30px;">
-      <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#ecb613;text-transform:uppercase;">Productora EAR • Confirmación de Reserva</span>
+      <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#FFEEC8;text-transform:uppercase;">Productora EAR • Confirmación de Reserva</span>
       <h1 style="color:#fff;font-size:24px;margin:10px 0;text-transform:uppercase;letter-spacing:-0.5px;">¡Reserva Confirmada!</h1>
     </div>
     <p style="font-size:14px;color:#ccc;line-height:1.6;">Estimado/a <strong>${payload.clientName}</strong>,</p>
@@ -79,17 +79,17 @@ export async function sendBookingConfirmation(payload: BookingConfirmationPayloa
     
     <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;margin:25px 0;">
       <table style="width:100%;border-collapse:collapse;font-size:13px;">
-        <tr><td style="color:#888;padding:6px 0;">ID de Reserva:</td><td style="color:#ecb613;font-family:monospace;text-align:right;padding:6px 0;">${payload.bookingId}</td></tr>
+        <tr><td style="color:#888;padding:6px 0;">ID de Reserva:</td><td style="color:#FFEEC8;font-family:monospace;text-align:right;padding:6px 0;">${payload.bookingId}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Tipo de Evento:</td><td style="color:#fff;text-align:right;padding:6px 0;">${payload.eventType}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Fecha:</td><td style="color:#fff;font-weight:bold;text-align:right;padding:6px 0;">${payload.eventDate}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Ubicación:</td><td style="color:#fff;text-align:right;padding:6px 0;">${payload.location}</td></tr>
         <tr style="border-top:1px solid rgba(255,255,255,0.08);"><td style="color:#888;padding:10px 0 6px;">Inversión Total:</td><td style="color:#fff;font-weight:bold;font-size:16px;text-align:right;padding:10px 0 6px;">${payload.totalAmount.toLocaleString('es-ES')} €</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Depósito Pagado:</td><td style="color:#22c55e;font-weight:bold;text-align:right;padding:6px 0;">${payload.depositPaid} € ✓</td></tr>
-        <tr><td style="color:#888;padding:6px 0;">Pendiente:</td><td style="color:#ecb613;text-align:right;padding:6px 0;">${(payload.totalAmount - payload.depositPaid).toLocaleString('es-ES')} €</td></tr>
+        <tr><td style="color:#888;padding:6px 0;">Pendiente:</td><td style="color:#FFEEC8;text-align:right;padding:6px 0;">${(payload.totalAmount - payload.depositPaid).toLocaleString('es-ES')} €</td></tr>
       </table>
     </div>
 
-    ${payload.stripeReceiptUrl ? `<div style="text-align:center;margin:20px 0;"><a href="${payload.stripeReceiptUrl}" style="color:#ecb613;font-size:12px;text-decoration:underline;">Ver Recibo de Stripe</a></div>` : ''}
+    ${payload.stripeReceiptUrl ? `<div style="text-align:center;margin:20px 0;"><a href="${payload.stripeReceiptUrl}" style="color:#FFEEC8;font-size:12px;text-decoration:underline;">Ver Recibo de Stripe</a></div>` : ''}
 
     <div style="text-align:center;margin:35px 0;">
       <a href="https://wa.me/34693693048?text=Hola,%20confirmo%20mi%20reserva%20${encodeURIComponent(payload.bookingId)}" style="background-color:#22c55e;color:#000;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;padding:16px 32px;border-radius:12px;display:inline-block;">
@@ -133,14 +133,14 @@ export async function sendArtistBookingNotification(payload: ArtistNotificationP
 <body style="background-color:#050505;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:40px 20px;">
   <div style="max-width:600px;margin:0 auto;background:#09090d;border:1px solid rgba(236,182,19,0.3);border-radius:24px;padding:40px;">
     <div style="text-align:center;margin-bottom:30px;">
-      <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#ecb613;text-transform:uppercase;">EManeger Studio • Nueva Reserva</span>
+      <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#FFEEC8;text-transform:uppercase;">EManeger Studio • Nueva Reserva</span>
       <h1 style="color:#fff;font-size:22px;margin:10px 0;">¡Nuevo Booking Confirmado!</h1>
     </div>
     <p style="font-size:14px;color:#ccc;">Hola <strong>${payload.artistName}</strong>,</p>
     <p style="font-size:14px;color:#ccc;">Tienes una nueva reserva confirmada. El cliente ya ha depositado y tu fecha está bloqueada.</p>
     <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;margin:25px 0;">
       <table style="width:100%;border-collapse:collapse;font-size:13px;">
-        <tr><td style="color:#888;padding:6px 0;">Booking:</td><td style="color:#ecb613;font-family:monospace;text-align:right;">${payload.bookingId}</td></tr>
+        <tr><td style="color:#888;padding:6px 0;">Booking:</td><td style="color:#FFEEC8;font-family:monospace;text-align:right;">${payload.bookingId}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Cliente:</td><td style="color:#fff;text-align:right;">${payload.clientName}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Fecha:</td><td style="color:#fff;font-weight:bold;text-align:right;">${payload.eventDate}</td></tr>
         <tr><td style="color:#888;padding:6px 0;">Evento:</td><td style="color:#fff;text-align:right;">${payload.eventType}</td></tr>
@@ -149,7 +149,7 @@ export async function sendArtistBookingNotification(payload: ArtistNotificationP
       </table>
     </div>
     <div style="text-align:center;margin:25px 0;">
-      <a href="https://productoraear.com/studio/artist/bookings" style="background:#ecb613;color:#000;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;padding:14px 28px;border-radius:12px;display:inline-block;">Ver en EManeger Studio</a>
+      <a href="https://productoraear.com/studio/artist/bookings" style="background:#FFEEC8;color:#000;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;text-decoration:none;padding:14px 28px;border-radius:12px;display:inline-block;">Ver en EManeger Studio</a>
     </div>
     <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;font-size:11px;color:#666;text-align:center;">Split Soberano: 80% Artista / 10% EAR OS / 10% VIMUME</div>
   </div>
@@ -171,10 +171,10 @@ export async function sendOTPEmail(email: string, otpCode: string): Promise<bool
 <head><meta charset="utf-8"><title>Código de Verificación</title></head>
 <body style="background-color:#050505;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:40px 20px;">
   <div style="max-width:480px;margin:0 auto;background:#09090d;border:1px solid rgba(236,182,19,0.3);border-radius:24px;padding:40px;text-align:center;">
-    <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#ecb613;text-transform:uppercase;">EAR OS V2 • Verificación</span>
+    <span style="font-size:10px;font-family:monospace;letter-spacing:3px;color:#FFEEC8;text-transform:uppercase;">EAR OS V2 • Verificación</span>
     <h1 style="color:#fff;font-size:20px;margin:15px 0;">Tu Código de Acceso</h1>
-    <div style="background:rgba(236,182,19,0.1);border:2px solid #ecb613;border-radius:16px;padding:20px;margin:25px 0;">
-      <span style="font-size:36px;font-weight:900;font-family:monospace;letter-spacing:8px;color:#ecb613;">${otpCode}</span>
+    <div style="background:rgba(236,182,19,0.1);border:2px solid #FFEEC8;border-radius:16px;padding:20px;margin:25px 0;">
+      <span style="font-size:36px;font-weight:900;font-family:monospace;letter-spacing:8px;color:#FFEEC8;">${otpCode}</span>
     </div>
     <p style="font-size:12px;color:#888;margin-top:20px;">Este código expira en <strong>5 minutos</strong>. No compartas este código con nadie.</p>
     <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;margin-top:30px;font-size:11px;color:#666;">

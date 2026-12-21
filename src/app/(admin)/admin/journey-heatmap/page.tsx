@@ -92,7 +92,7 @@ class JourneyErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               </p>
               <button
                 onClick={this.handleReset}
-                className="mt-3 px-3 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/40 text-[11px] font-mono text-[#ecb613] hover:bg-[#ecb613]/20 flex items-center gap-2 transition-all font-bold"
+                className="mt-3 px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[11px] font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 flex items-center gap-2 transition-all font-bold"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Reintentar
@@ -142,7 +142,7 @@ function JourneyHeatmapContent(): ReactNode {
         <span>/</span>
         <span>IA &amp; GPU</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Journey Heatmap UX</span>
+        <span className="text-[#FFEEC8]">Journey Heatmap UX</span>
       </div>
 
       {/* Header */}
@@ -152,14 +152,14 @@ function JourneyHeatmapContent(): ReactNode {
             CUSTOMER JOURNEY HEATMAP S-CLASS
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Validación de la regla de oro: Leads HOT capturados en <span className="text-[#ecb613]">≤3 clics y ≤45 segundos</span> con depósito Price-Lock SHA-256
+            Validación de la regla de oro: Leads HOT capturados en <span className="text-[#FFEEC8]">≤3 clics y ≤45 segundos</span> con depósito Price-Lock SHA-256
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <a
             href="/admin/journey-heatmap"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/40 text-xs font-mono text-[#ecb613] hover:bg-[#ecb613]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-xs font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
           >
             <ArrowUpRight className="w-3.5 h-3.5" />
             Reporte Dinámico (58 Tests)
@@ -169,22 +169,22 @@ function JourneyHeatmapContent(): ReactNode {
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Score Eficiencia</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
               <Sparkles className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ecb613] mt-3">
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFEEC8] mt-3">
             100%
           </div>
           <div className="text-[10px] font-mono text-zinc-500 mt-1 flex items-center gap-1">
-            <span className="text-[#ecb613]">Promedio</span> ponderado
+            <span className="text-[#FFEEC8]">Promedio</span> ponderado
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Golden Path Pass</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -199,7 +199,7 @@ function JourneyHeatmapContent(): ReactNode {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Simulaciones Auditadas</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -214,7 +214,7 @@ function JourneyHeatmapContent(): ReactNode {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Neural Journey Pass</span>
             <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
@@ -239,7 +239,7 @@ function JourneyHeatmapContent(): ReactNode {
             placeholder="Buscar por intención o ID..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full bg-[#050508] border border-[#1a1a24] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]/50 font-mono"
+            className="w-full bg-[#050508] border border-[#1a1a24] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]/50 font-mono"
           />
         </div>
 
@@ -249,7 +249,7 @@ function JourneyHeatmapContent(): ReactNode {
               key={t}
               onClick={() => setFilterTemp(t)}
               className={`px-3 py-1.5 rounded-lg border transition-colors ${filterTemp === t
-                ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
+                ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
                 : 'bg-[#050508] text-zinc-400 border-[#1a1a24] hover:text-white'
                 }`}
             >
@@ -295,7 +295,7 @@ function JourneyHeatmapContent(): ReactNode {
                     <span className="text-emerald-400 font-bold text-[11px]">● ACTIVO</span>
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className="text-[#ecb613] font-bold bg-[#ecb613]/10 border border-[#ecb613]/30 px-2 py-0.5 rounded text-[10px]">
+                    <span className="text-[#FFEEC8] font-bold bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-2 py-0.5 rounded text-[10px]">
                       {j.priceLock}
                     </span>
                   </td>

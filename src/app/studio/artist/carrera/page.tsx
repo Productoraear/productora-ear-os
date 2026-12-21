@@ -39,18 +39,18 @@ export default function CarreraPage(): React.ReactElement {
   const sum = Object.values(totals).reduce((a, b) => a + b, 0);
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] min-h-screen p-8 text-white space-y-10">
+    <main className="w-full overflow-x-hidden bg-[#080807] min-h-screen p-8 text-white space-y-10">
       <header>
         <h1 className="text-3xl font-black tracking-tight">Mi Carrera · Centro de Mando</h1>
         <p className="text-xs text-white/40 mt-1">Métricas en vivo (demo hasta conectar OAuth de plataformas)</p>
       </header>
 
       <section aria-label="Métricas en tiempo real">
-        <div className="font-mono text-5xl text-[#ecb613] min-h-[3.5rem]">{sum.toLocaleString('es-ES')}</div>
+        <div className="font-mono text-5xl text-[#FFEEC8] min-h-[3.5rem]">{sum.toLocaleString('es-ES')}</div>
         <p className="text-xs text-white/40">reproducciones totales</p>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-4">
           {(Object.keys(totals).length ? Object.entries(totals) : [['…', 0]]).map(([k, v]) => (
-            <div key={k} className={`rounded-xl border p-4 h-24 ${k === last ? 'border-[#ecb613]' : 'border-white/10'}`}>
+            <div key={k} className={`rounded-xl border p-4 h-24 ${k === last ? 'border-[#FFEEC8]' : 'border-white/10'}`}>
               <div className="text-[10px] uppercase tracking-widest text-white/50">{k}</div>
               <div className="font-mono text-xl mt-2">{Number(v).toLocaleString('es-ES')}</div>
             </div>
@@ -63,10 +63,10 @@ export default function CarreraPage(): React.ReactElement {
         <input ref={input} type="file" multiple accept="audio/*,video/*" className="hidden"
           onChange={(e) => void upload(e.target.files)} />
         <button type="button" disabled={busy} onClick={() => input.current?.click()}
-          className="px-6 py-3 rounded-lg bg-[#ecb613] text-black font-bold disabled:opacity-50">
+          className="px-6 py-3 rounded-lg bg-[#FFEEC8] text-black font-bold disabled:opacity-50">
           {busy ? 'Subiendo…' : 'Seleccionar archivos (≤100 MB)'}
         </button>
-        {err && <p className="text-[#D94F4F] text-sm">{err}</p>}
+        {err && <p className="text-[#E5412D] text-sm">{err}</p>}
         <ul className="space-y-2">
           {items.map((i) => (
             <li key={i.id} className="rounded-lg border border-white/10 p-3 text-sm">

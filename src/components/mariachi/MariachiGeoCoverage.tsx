@@ -38,13 +38,13 @@ export default function MariachiGeoCoverage() {
     <div id="ciudades" className="space-y-12">
       {/* Título */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <Compass size={14} />
           COBERTURA NACIONAL // RED 50 PROVINCIAS
         </div>
         <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
           Mariachis en tu Ciudad con <br />
-          <span className="text-[#ecb613]">Despacho por Kilometraje Real</span>
+          <span className="text-[#FFEEC8]">Despacho por Kilometraje Real</span>
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
           Sin recargos arbitrarios. Calculamos la distancia precisa en kilómetros (0,50 €/km a partir del km 50) desde el centro logístico más próximo a tu ubicación.
@@ -56,11 +56,11 @@ export default function MariachiGeoCoverage() {
         {TOP_HUBS.map((hub, idx) => (
           <div
             key={idx}
-            className="p-5 rounded-2xl bg-[#060609] border border-white/10 hover:border-[#ecb613]/40 transition-all group flex flex-col justify-between"
+            className="p-5 rounded-2xl bg-[#060609] border border-white/10 hover:border-[#FFEEC8]/40 transition-all group flex flex-col justify-between"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-[#ecb613] flex items-center gap-1.5">
+                <span className="text-xs font-mono text-[#FFEEC8] flex items-center gap-1.5">
                   <MapPin size={13} />
                   Hub Activo
                 </span>
@@ -68,7 +68,7 @@ export default function MariachiGeoCoverage() {
                   Nodo verificado
                 </span>
               </div>
-              <h4 className="text-base font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+              <h4 className="text-base font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                 {hub.name}
               </h4>
               <p className="text-xs text-white/50 font-sans">
@@ -91,14 +91,14 @@ export default function MariachiGeoCoverage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
           <div>
             <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2">
-              <Globe size={18} className="text-[#ecb613]" />
+              <Globe size={18} className="text-[#FFEEC8]" />
               Red Provincial Completa de Mariachis en España
             </h3>
             <p className="text-xs text-white/50 font-mono mt-0.5">
               Haz clic en cualquier provincia para abrir el cálculo logístico automático
             </p>
           </div>
-          <span className="text-xs font-mono text-[#ecb613]">
+          <span className="text-xs font-mono text-[#FFEEC8]">
             50 Provincias Disponibles 24/7
           </span>
         </div>
@@ -108,10 +108,10 @@ export default function MariachiGeoCoverage() {
             <button
               key={i}
               onClick={() => handleCitySelect(prov)}
-              className="p-2.5 rounded-xl bg-white/[0.02] hover:bg-[#ecb613]/10 hover:text-[#ecb613] border border-white/5 text-left text-white/70 transition-all flex items-center justify-between group cursor-pointer"
+              className="p-2.5 rounded-xl bg-white/[0.02] hover:bg-[#FFEEC8]/10 hover:text-[#FFEEC8] border border-white/5 text-left text-white/70 transition-all flex items-center justify-between group cursor-pointer"
             >
               <span className="truncate">{prov}</span>
-              <span className="text-[10px] text-white/20 group-hover:text-[#ecb613]">&rarr;</span>
+              <span className="text-[10px] text-white/20 group-hover:text-[#FFEEC8]">&rarr;</span>
             </button>
           ))}
         </div>

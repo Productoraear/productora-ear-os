@@ -15,9 +15,9 @@ export function GlowButton({
   ...props
 }: GlowButtonProps) {
   const colorStyles = {
-    gold: 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613] hover:text-black shadow-[0_0_25px_rgba(236,182,19,0.2)]',
-    cyan: 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613] hover:text-black shadow-[0_0_25px_rgba(0,229,255,0.2)]',
-    ruby: 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F] hover:bg-[#D94F4F] hover:text-white shadow-[0_0_25px_rgba(255,43,68,0.2)]',
+    gold: 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black shadow-[0_0_25px_rgba(236,182,19,0.2)]',
+    cyan: 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black shadow-[0_0_25px_rgba(0,229,255,0.2)]',
+    ruby: 'border-[#E5412D]/40 bg-[#E5412D]/10 text-[#E5412D] hover:bg-[#E5412D] hover:text-white shadow-[0_0_25px_rgba(255,43,68,0.2)]',
   }[variant];
 
   const baseClassName = `relative inline-flex items-center justify-center px-6 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider border backdrop-blur-md transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] ${colorStyles} ${className}`;

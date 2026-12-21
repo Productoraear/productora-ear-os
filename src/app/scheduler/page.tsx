@@ -31,7 +31,7 @@ export default function PublicSchedulerPage() {
   ];
 
   return (
-    <main className="relative min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-[#ecb613] selection:text-black">
+    <main className="relative min-h-screen bg-black text-white font-sans overflow-x-hidden selection:bg-[#FFEEC8] selection:text-black">
       
       {/* ───────────────────────────────────────────────────────────────────── */}
       {/* LÍNEAS DE CONTORNO LATERALES ICÓNICAS DE QRONOS                       */}
@@ -52,11 +52,11 @@ export default function PublicSchedulerPage() {
             
             {/* LOGO */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <span className="size-6 rounded bg-[#ecb613] text-black font-black text-xs flex items-center justify-center font-mono">
+              <span className="size-6 rounded bg-[#FFEEC8] text-black font-black text-xs flex items-center justify-center font-mono">
                 Ω
               </span>
-              <span className="font-display font-black tracking-tight text-base sm:text-lg text-white group-hover:text-[#ecb613] transition-colors">
-                PRODUCTORA EAR <span className="text-[#ecb613] text-xs font-mono font-normal">/ QRONOS</span>
+              <span className="font-display font-black tracking-tight text-base sm:text-lg text-white group-hover:text-[#FFEEC8] transition-colors">
+                PRODUCTORA EAR <span className="text-[#FFEEC8] text-xs font-mono font-normal">/ QRONOS</span>
               </span>
             </Link>
 
@@ -73,7 +73,7 @@ export default function PublicSchedulerPage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/admin/scheduler"
-                className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-white/20 bg-white/10 hover:bg-[#ecb613] hover:text-black hover:border-[#ecb613] text-white text-xs font-mono font-bold transition-all duration-300 shadow-md group"
+                className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-white/20 bg-white/10 hover:bg-[#FFEEC8] hover:text-black hover:border-[#FFEEC8] text-white text-xs font-mono font-bold transition-all duration-300 shadow-md group"
               >
                 <span>ACCESO COCKPIT</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -89,17 +89,17 @@ export default function PublicSchedulerPage() {
       <section className="relative min-h-[90vh] flex flex-col justify-center items-center pt-32 pb-20 px-4 text-center overflow-hidden">
         
         {/* RESPLANDOR AMBIENTAL */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#ecb613]/15 via-[#D94F4F]/10 to-transparent blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-b from-[#FFEEC8]/15 via-[#E5412D]/10 to-transparent blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto space-y-6">
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-[#ecb613]">
-            <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-[#FFEEC8]">
+            <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>ARQUITECTURA OMEGA v7.0 · VAMPIRE RAG ENGINE</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight leading-[1.05] text-balance">
-            El sistema de programación y despacho para <span className="bg-gradient-to-r from-white via-zinc-200 to-[#ecb613] bg-clip-text text-transparent">agentes autónomos</span>
+            El sistema de programación y despacho para <span className="bg-gradient-to-r from-white via-zinc-200 to-[#FFEEC8] bg-clip-text text-transparent">agentes autónomos</span>
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-zinc-400 leading-relaxed font-sans">
@@ -110,7 +110,7 @@ export default function PublicSchedulerPage() {
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/admin/scheduler"
-              className="px-6 py-3 rounded-full bg-[#ecb613] text-black font-bold text-sm font-mono hover:bg-[#ffd147] transition-transform hover:scale-105 shadow-xl flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#FFEEC8] text-black font-bold text-sm font-mono hover:bg-[#ffd147] transition-transform hover:scale-105 shadow-xl flex items-center gap-2"
             >
               <Zap className="w-4 h-4 fill-black" /> ABRIR COCKPIT EN VIVO
             </Link>
@@ -129,7 +129,7 @@ export default function PublicSchedulerPage() {
           <div className="flex gap-8 whitespace-nowrap animate-marquee font-mono text-xs text-white/40 tracking-widest uppercase">
             {[...marqueePartners, ...marqueePartners].map((partner, idx) => (
               <div key={idx} className="flex items-center gap-3">
-                <span className="size-1.5 rounded-full bg-[#ecb613]/60" />
+                <span className="size-1.5 rounded-full bg-[#FFEEC8]/60" />
                 <span>{partner}</span>
               </div>
             ))}
@@ -145,7 +145,7 @@ export default function PublicSchedulerPage() {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <section id="features" className="py-24 px-4 sm:px-8 max-w-[1400px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono text-xs text-[#ecb613] uppercase tracking-wider">01 · CRONOGRAMA REACTIVO</span>
+          <span className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wider">01 · CRONOGRAMA REACTIVO</span>
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Ejecución persistente. Los agentes nunca pierden el ritmo.
           </h2>
@@ -160,7 +160,7 @@ export default function PublicSchedulerPage() {
         {/* 3 COLUMNAS DE CARACTERÍSTICAS QRONOS */}
         <div className="grid gap-8 md:grid-cols-3 pt-6 font-sans">
           <div className="p-6 rounded-xl border border-white/10 bg-zinc-950/60 space-y-2">
-            <div className="flex items-center gap-2 text-[#ecb613] font-bold text-sm">
+            <div className="flex items-center gap-2 text-[#FFEEC8] font-bold text-sm">
               <Clock className="w-4 h-4" /> Disparo por Señal
             </div>
             <p className="text-xs text-zinc-400 leading-relaxed">
@@ -196,7 +196,7 @@ export default function PublicSchedulerPage() {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <section id="how-it-works" className="py-24 px-4 sm:px-8 max-w-[1400px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono text-xs text-[#ecb613] uppercase tracking-wider">02 · BENTO PIPELINES</span>
+          <span className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wider">02 · BENTO PIPELINES</span>
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Flujos autónomos diseñados para producción comercial.
           </h2>
@@ -227,7 +227,7 @@ export default function PublicSchedulerPage() {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <section id="insights" className="py-24 px-4 sm:px-8 max-w-[1400px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono text-xs text-[#ecb613] uppercase tracking-wider">03 · CONTROL TOTAL</span>
+          <span className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wider">03 · CONTROL TOTAL</span>
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Métricas de rendimiento en tiempo real.
           </h2>
@@ -247,7 +247,7 @@ export default function PublicSchedulerPage() {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <section id="pricing" className="py-24 px-4 sm:px-8 max-w-[1400px] mx-auto space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="font-mono text-xs text-[#ecb613] uppercase tracking-wider">04 · TARIFAS Y CONTRATACIÓN</span>
+          <span className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wider">04 · TARIFAS Y CONTRATACIÓN</span>
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Precios sin intermediarios parásitos.
           </h2>
@@ -260,7 +260,7 @@ export default function PublicSchedulerPage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           
           {/* Tarifa 1: Solista Base */}
-          <div className="rounded-xl border border-white/10 bg-zinc-950/80 p-6 flex flex-col justify-between space-y-6 hover:border-[#ecb613]/50 transition-colors">
+          <div className="rounded-xl border border-white/10 bg-zinc-950/80 p-6 flex flex-col justify-between space-y-6 hover:border-[#FFEEC8]/50 transition-colors">
             <div className="space-y-4">
               <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Solista de Gala</span>
               <div className="flex items-baseline gap-1">
@@ -286,12 +286,12 @@ export default function PublicSchedulerPage() {
           </div>
 
           {/* Tarifa 2: Alianza Fincas */}
-          <div className="rounded-xl border border-[#ecb613]/40 bg-zinc-950/80 p-6 flex flex-col justify-between space-y-6 relative overflow-hidden shadow-lg">
-            <span className="absolute top-0 right-0 bg-[#ecb613] text-black text-[9px] font-mono font-black uppercase tracking-wider px-3 py-1 rounded-bl-lg">
+          <div className="rounded-xl border border-[#FFEEC8]/40 bg-zinc-950/80 p-6 flex flex-col justify-between space-y-6 relative overflow-hidden shadow-lg">
+            <span className="absolute top-0 right-0 bg-[#FFEEC8] text-black text-[9px] font-mono font-black uppercase tracking-wider px-3 py-1 rounded-bl-lg">
               POPULAR FINCAS
             </span>
             <div className="space-y-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">Alianza Finca Partner</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">Alianza Finca Partner</span>
               <div className="flex items-baseline gap-1">
                 <span className="text-4xl font-black text-white font-mono">10%</span>
                 <span className="text-xs text-zinc-500 font-mono">comisión neta</span>
@@ -300,15 +300,15 @@ export default function PublicSchedulerPage() {
                 Para fincas y venues de boda. Cero costes fijos, liquidación instantánea por evento cerrado.
               </p>
               <ul className="space-y-2 text-xs text-zinc-300 font-mono pt-2 border-t border-zinc-800">
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#ecb613]" /> Certificado de Impacto RSC</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#ecb613]" /> Exclusividad Acústica &lt;75dB</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#ecb613]" /> Centralita WhatsApp propia</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#ecb613]" /> Panel de Afiliado en vivo</li>
+                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#FFEEC8]" /> Certificado de Impacto RSC</li>
+                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#FFEEC8]" /> Exclusividad Acústica &lt;75dB</li>
+                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#FFEEC8]" /> Centralita WhatsApp propia</li>
+                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-[#FFEEC8]" /> Panel de Afiliado en vivo</li>
               </ul>
             </div>
             <Link
               href="/admin/afiliados"
-              className="w-full py-2.5 rounded-lg bg-[#ecb613] hover:bg-[#ffd147] text-black font-mono text-xs font-black text-center transition-colors block"
+              className="w-full py-2.5 rounded-lg bg-[#FFEEC8] hover:bg-[#ffd147] text-black font-mono text-xs font-black text-center transition-colors block"
             >
               Unirse como Finca
             </Link>
@@ -376,7 +376,7 @@ export default function PublicSchedulerPage() {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <section id="testimonials" className="py-24 px-4 sm:px-8 max-w-[1400px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono text-xs text-[#ecb613] uppercase tracking-wider">05 · VALIDACIÓN COMERCIAL</span>
+          <span className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wider">05 · VALIDACIÓN COMERCIAL</span>
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Resultados contrastados en bodas y administraciones.
           </h2>
@@ -389,7 +389,7 @@ export default function PublicSchedulerPage() {
               "El sistema de Price-Lock con 100€ de señal en Stripe y la orquestación automática de fecha nos ha permitido cerrar 14 bodas en Toledo sin una sola llamada perdida ni disputa de calendario."
             </p>
             <div className="flex items-center gap-3 pt-4 border-t border-zinc-800">
-              <span className="size-10 rounded-full bg-[#ecb613] text-black font-black flex items-center justify-center font-mono">
+              <span className="size-10 rounded-full bg-[#FFEEC8] text-black font-black flex items-center justify-center font-mono">
                 FL
               </span>
               <div>
@@ -424,7 +424,7 @@ export default function PublicSchedulerPage() {
         <div className="max-w-3xl mx-auto space-y-6 relative z-10">
           <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white">
             Deja de vigilar tareas manuales. <br />
-            <span className="bg-gradient-to-r from-white via-zinc-300 to-[#ecb613] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-white via-zinc-300 to-[#FFEEC8] bg-clip-text text-transparent">
               Pon el negocio en piloto automático hoy.
             </span>
           </h2>
@@ -434,7 +434,7 @@ export default function PublicSchedulerPage() {
           <div className="pt-4 flex justify-center">
             <Link
               href="/admin/scheduler"
-              className="px-8 py-4 rounded-full bg-[#ecb613] text-black font-mono font-black text-sm hover:bg-[#ffd147] transition-all hover:scale-105 shadow-2xl flex items-center gap-2"
+              className="px-8 py-4 rounded-full bg-[#FFEEC8] text-black font-mono font-black text-sm hover:bg-[#ffd147] transition-all hover:scale-105 shadow-2xl flex items-center gap-2"
             >
               <Zap className="w-4 h-4 fill-black" /> ENTRAR AL COCKPIT DE SCHEDULING
             </Link>

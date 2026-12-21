@@ -58,7 +58,7 @@ export default function ArtistBookingsPage() {
         <div className="flex gap-4">
           <div className="bg-white/[0.02] border border-white/5 p-4 rounded-2xl text-center min-w-[120px]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 block">Próximos</span>
-            <span className="text-2xl font-black text-[#ecb613]">{upcomingCount}</span>
+            <span className="text-2xl font-black text-[#FFEEC8]">{upcomingCount}</span>
           </div>
           <div className="bg-white/[0.02] border border-white/5 p-4 rounded-2xl text-center min-w-[120px]">
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 block">Facturado</span>
@@ -76,7 +76,7 @@ export default function ArtistBookingsPage() {
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition ${
               filter === f
-                ? 'bg-[#ecb613] text-black'
+                ? 'bg-[#FFEEC8] text-black'
                 : 'bg-white/[0.02] border border-white/5 text-white/40 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -96,7 +96,7 @@ export default function ArtistBookingsPage() {
         {filtered.map(booking => {
           const cfg = statusConfig[booking.status];
           return (
-            <div key={booking.id} className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-6 hover:border-[#ecb613]/20 transition-all group">
+            <div key={booking.id} className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-6 hover:border-[#FFEEC8]/20 transition-all group">
               <div className="flex justify-between items-start">
                 <div className="flex gap-6">
                   {/* DATE BADGE */}
@@ -109,7 +109,7 @@ export default function ArtistBookingsPage() {
 
                   {/* EVENT INFO */}
                   <div>
-                    <h3 className="text-lg font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition">{booking.eventType}</h3>
+                    <h3 className="text-lg font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition">{booking.eventType}</h3>
                     <p className="text-xs text-white/40 font-bold mt-1">{booking.clientName}</p>
                     <div className="flex items-center gap-4 mt-3 text-[10px] text-white/30">
                       <span className="flex items-center gap-1"><MapPin size={10} /> {booking.location}</span>
@@ -123,7 +123,7 @@ export default function ArtistBookingsPage() {
                   {/* FEE */}
                   <div className="text-right">
                     <span className="text-[9px] font-black uppercase tracking-widest text-white/20 block">Caché Neto (80%)</span>
-                    <span className="text-xl font-black text-[#ecb613]">{booking.fee} €</span>
+                    <span className="text-xl font-black text-[#FFEEC8]">{booking.fee} €</span>
                   </div>
 
                   {/* STATUS */}
@@ -138,7 +138,7 @@ export default function ArtistBookingsPage() {
               {/* BOOKING ID */}
               <div className="mt-4 pt-4 border-t border-white/5 flex justify-between items-center">
                 <span className="text-[9px] font-mono text-white/20">{booking.id}</span>
-                <button className="text-[10px] font-black uppercase tracking-widest text-[#ecb613]/60 hover:text-[#ecb613] transition flex items-center gap-1">
+                <button className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]/60 hover:text-[#FFEEC8] transition flex items-center gap-1">
                   Detalles <ArrowUpRight size={10} />
                 </button>
               </div>

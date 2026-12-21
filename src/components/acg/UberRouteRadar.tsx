@@ -108,10 +108,10 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <span
-                className="w-8 h-8 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center"
+                className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center"
                 aria-hidden="true"
               >
-                <Navigation size={15} className="text-[#ecb613]" aria-hidden="true" />
+                <Navigation size={15} className="text-[#FFEEC8]" aria-hidden="true" />
               </span>
               <div>
                 <p
@@ -126,7 +126,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
               </div>
             </div>
             <span
-              className="font-mono text-xs text-[#ecb613] font-bold"
+              className="font-mono text-xs text-[#FFEEC8] font-bold"
               aria-label={`Distancia total ${state.finca.distanceKm} kilómetros`}
             >
               {state.finca.distanceKm} km
@@ -152,7 +152,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
             onChange={(e) => handleSelectFinca(e.target.value)}
             aria-label="Finca de destino homologada"
             aria-describedby="acg-finca-description"
-            className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#FFEEC8]"
           >
             {fincas.map((f) => (
               <option key={f.id} value={f.id}>
@@ -176,7 +176,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           aria-labelledby="acg-acoustic-heading"
         >
           <div className="flex items-center gap-2">
-            <Zap size={15} className="text-[#ecb613]" aria-hidden="true" />
+            <Zap size={15} className="text-[#FFEEC8]" aria-hidden="true" />
             <span
               id="acg-acoustic-heading"
               className="font-mono text-[10px] text-white/40 uppercase tracking-widest"
@@ -197,7 +197,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
             aria-valuemax={500}
             aria-valuenow={state.space.pax}
             aria-valuetext={`${state.space.pax} personas`}
-            className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#ecb613]"
+            className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#FFEEC8]"
           />
           <div className="grid grid-cols-2 gap-3">
             <div
@@ -207,7 +207,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
             >
               <span className="block font-mono text-[10px] text-white/40 uppercase">Potencia RMS</span>
               <span className="font-mono text-xl text-white font-bold">{acoustic.totalWatts} W</span>
-              <span className="font-mono text-[10px] text-[#ecb613]">Sonido profesional calibrado</span>
+              <span className="font-mono text-[10px] text-[#FFEEC8]">Sonido profesional calibrado</span>
             </div>
             <div
               className="p-4 rounded-xl bg-black/40 border border-white/5"
@@ -225,7 +225,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           aria-labelledby="acg-logistics-heading"
         >
           <div className="flex items-center gap-2">
-            <MapPin size={15} className="text-[#ecb613]" aria-hidden="true" />
+            <MapPin size={15} className="text-[#FFEEC8]" aria-hidden="true" />
             <span
               id="acg-logistics-heading"
               className="font-mono text-[10px] text-white/40 uppercase tracking-widest"
@@ -251,7 +251,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
             </div>
             <div className="border-t border-white/10 pt-2 flex justify-between text-sm">
               <dt className="text-white/60">Total logística</dt>
-              <dd className="text-[#ecb613] font-bold">{formatEur(logistics.totalLogistics)} €</dd>
+              <dd className="text-[#FFEEC8] font-bold">{formatEur(logistics.totalLogistics)} €</dd>
             </div>
           </dl>
 
@@ -267,7 +267,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
               value={state.space.venueType}
               onChange={(e) => dispatch({ type: 'SET_SPACE', payload: { venueType: e.target.value as AcgVenueType } })}
               aria-label="Tipo de venue y límite SPL"
-              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-[#0a0a0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-[#FFEEC8]"
             >
               {VENUE_OPTIONS.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -279,7 +279,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
         </section>
 
         <div
-          className={`p-4 rounded-xl border flex items-start gap-3 ${acoustic.isB2GCompliant ? 'border-emerald-500/30 bg-emerald-950/20' : 'border-[#ecb613]/30 bg-[#ecb613]/5'}`}
+          className={`p-4 rounded-xl border flex items-start gap-3 ${acoustic.isB2GCompliant ? 'border-emerald-500/30 bg-emerald-950/20' : 'border-[#FFEEC8]/30 bg-[#FFEEC8]/5'}`}
           role="status"
           aria-live="polite"
           aria-label={
@@ -291,7 +291,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           <ShieldCheck
             size={18}
             aria-hidden="true"
-            className={acoustic.isB2GCompliant ? 'text-emerald-400 shrink-0' : 'text-[#ecb613] shrink-0'}
+            className={acoustic.isB2GCompliant ? 'text-emerald-400 shrink-0' : 'text-[#FFEEC8] shrink-0'}
           />
           <p className="font-mono text-[11px] leading-relaxed text-white/70">
             {acoustic.isB2GCompliant
@@ -304,7 +304,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           type="button"
           onClick={() => dispatch({ type: 'GO_NEXT' })}
           aria-label="Confirmar ruta logística y avanzar al siguiente paso"
-          className="w-full py-4 rounded-xl bg-[#ecb613] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="w-full py-4 rounded-xl bg-[#FFEEC8] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <Home size={16} aria-hidden="true" /> Confirmar ruta · Siguiente
         </button>

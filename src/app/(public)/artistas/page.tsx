@@ -200,7 +200,7 @@ const artistSchema: ArtistSchemaGraph = {
 
 export default function ArtistasCinematicPage(): React.JSX.Element {
   return (
-    <main className="relative w-full max-w-full overflow-x-hidden bg-[#030305] text-white antialiased selection:bg-amber-400/30 selection:text-amber-100">
+    <main className="relative w-full max-w-full overflow-x-hidden bg-[#080807] text-white antialiased selection:bg-amber-400/30 selection:text-amber-100">
       {/* Schema.org estructurado JSON-LD con los formatos oficiales */}
       <script
         type="application/ld+json"
@@ -246,7 +246,7 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
           />
         </div>
         <div className="mb-8 text-center">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D94F4F]">
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E5412D]">
             Océano Azul · Constelación Europeo
           </span>
           <h2 className="mt-2 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">

@@ -440,7 +440,7 @@ export default function TownhallInstitutionalFastTrack() {
         <div className="space-y-4 pt-4 border-t border-white/5">
           <div className="flex flex-wrap items-center justify-between gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
             <div className="flex items-center gap-3">
-              <FileText size={20} className="text-[#ecb613]" />
+              <FileText size={20} className="text-[#FFEEC8]" />
               <div>
                 <span className="text-xs font-bold text-white block">
                   Propuesta formal {proposal.expediente} lista para presentación

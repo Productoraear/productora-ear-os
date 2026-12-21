@@ -67,12 +67,12 @@ function loadReportData(): ReportData {
 
 function RadarSkeleton(): React.ReactElement {
   return (
-    <main className="min-h-screen bg-[#030305] text-[#FFFFFF] p-6 font-sans">
+    <main className="min-h-screen bg-[#080807] text-[#FFFFFF] p-6 font-sans">
       <header className="border-b border-[#1a1a1a] pb-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#258DCD] animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#258DCD]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#BDBAB3] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-[#BDBAB3]">
               EAR_OS // COGNITIVE RADAR HUD
             </span>
           </div>
@@ -113,13 +113,13 @@ function RadarContent(): React.ReactElement {
   const safeRatio = Math.min(Math.max(reportData.coverage_ratio, 0), 100);
 
   return (
-    <main className="min-h-screen bg-[#030305] text-[#FFFFFF] p-6 font-sans">
+    <main className="min-h-screen bg-[#080807] text-[#FFFFFF] p-6 font-sans">
       {/* HUD Header */}
       <header className="border-b border-[#1a1a1a] pb-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#258DCD] animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-[#258DCD]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#BDBAB3] animate-pulse" />
+            <span className="font-mono text-xs uppercase tracking-widest text-[#BDBAB3]">
               EAR_OS // COGNITIVE RADAR HUD
             </span>
           </div>
@@ -136,7 +136,7 @@ function RadarContent(): React.ReactElement {
           </Link>
           <a
             href="tel:+34693693048"
-            className="px-4 py-2 bg-[#258DCD]/10 border border-[#258DCD]/30 text-[#258DCD] hover:bg-[#258DCD]/20 rounded-xl text-xs font-mono transition-colors"
+            className="px-4 py-2 bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 text-[#BDBAB3] hover:bg-[#BDBAB3]/20 rounded-xl text-xs font-mono transition-colors"
           >
             Centralita: +34 693 693 048
           </a>
@@ -148,14 +148,14 @@ function RadarContent(): React.ReactElement {
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5">
           <span className="text-zinc-500 font-mono text-xs uppercase tracking-wider block">Coverage Ratio</span>
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-3xl font-extrabold text-[#258DCD] font-mono">
+            <span className="text-3xl font-extrabold text-[#BDBAB3] font-mono">
               {reportData.coverage_ratio}%
             </span>
             <span className="text-xs text-zinc-500">objetivo 100%</span>
           </div>
           <div className="w-full bg-zinc-900 h-2 rounded-full mt-4 overflow-hidden">
             <div
-              className="bg-[#258DCD] h-full transition-all duration-500"
+              className="bg-[#BDBAB3] h-full transition-all duration-500"
               style={{ width: `${safeRatio}%` }}
             />
           </div>
@@ -171,7 +171,7 @@ function RadarContent(): React.ReactElement {
 
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5">
           <span className="text-zinc-500 font-mono text-xs uppercase tracking-wider block">Implementadas Activas</span>
-          <span className="text-3xl font-extrabold text-[#AAD6CD] font-mono mt-2 block">
+          <span className="text-3xl font-extrabold text-[#FFEEC8] font-mono mt-2 block">
             {reportData.implemented_count}
           </span>
           <span className="text-xs text-emerald-500/80 mt-2 block flex items-center gap-1">
@@ -195,7 +195,7 @@ function RadarContent(): React.ReactElement {
         <div className="border-b border-[#1a1a1a] pb-4 mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#258DCD]" />
+              <Database className="w-4 h-4 text-[#BDBAB3]" />
               Entidades Pendientes de Absorción (Filtro ZTM)
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
@@ -209,7 +209,7 @@ function RadarContent(): React.ReactElement {
 
         {missingItems.length === 0 ? (
           <div className="p-8 text-center border border-dashed border-zinc-800 rounded-xl">
-            <ShieldCheck className="w-8 h-8 text-[#AAD6CD] mx-auto mb-2" />
+            <ShieldCheck className="w-8 h-8 text-[#FFEEC8] mx-auto mb-2" />
             <p className="text-sm text-zinc-300 font-semibold">Soberanía Absoluta Alcanzada</p>
             <p className="text-xs text-zinc-500 mt-1">
               El 100% de los activos históricos están implementados y verificados.

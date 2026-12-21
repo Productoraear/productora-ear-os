@@ -22,9 +22,9 @@ import {
 
 /** Acento cromático por familia estilística (un solo tono dominante por bloque). */
 const CATEGORY_ACCENT: Readonly<Record<MariachiSongCategory, string>> = Object.freeze({
-  bolero: 'text-[#ecb613] border-[#ecb613]/25 bg-[#ecb613]/5',
-  ranchera: 'text-[#D94F4F] border-[#D94F4F]/20 bg-[#D94F4F]/5',
-  huapango: 'text-[#ecb613] border-[#ecb613]/20 bg-[#ecb613]/5',
+  bolero: 'text-[#FFEEC8] border-[#FFEEC8]/25 bg-[#FFEEC8]/5',
+  ranchera: 'text-[#E5412D] border-[#E5412D]/20 bg-[#E5412D]/5',
+  huapango: 'text-[#FFEEC8] border-[#FFEEC8]/20 bg-[#FFEEC8]/5',
   popular: 'text-[#f5c531] border-[#f5c531]/20 bg-[#f5c531]/5',
   clasico: 'text-zinc-200 border-white/20 bg-white/5',
 });
@@ -48,9 +48,9 @@ export default function MundoDelMariachiArchive() {
     >
       {/* CABECERA DEL ARCHIVO */}
       <header className="relative rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 overflow-hidden">
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#ecb613]/10 blur-[120px] pointer-events-none" />
+        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FFEEC8]/10 blur-[120px] pointer-events-none" />
         <div className="relative z-10 space-y-4">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em]">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em]">
             <BookOpen size={13} />
             Archivo histórico · {meta.canonicalThemes} temas canónicos
           </span>
@@ -68,23 +68,23 @@ export default function MundoDelMariachiArchive() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-[11px] font-mono">
             <div className="rounded-2xl bg-white/[0.03] border border-white/5 p-3">
-              <span className="block text-[#ecb613] text-lg font-bold">{meta.canonicalThemes}</span>
+              <span className="block text-[#FFEEC8] text-lg font-bold">{meta.canonicalThemes}</span>
               <span className="text-white/50 uppercase tracking-wider">Temas de boda</span>
             </div>
             <div className="rounded-2xl bg-white/[0.03] border border-white/5 p-3">
-              <span className="block text-[#ecb613] text-lg font-bold">
+              <span className="block text-[#FFEEC8] text-lg font-bold">
                 {MUNDO_DEL_MARIACHI_CHAPTERS.length}
               </span>
               <span className="text-white/50 uppercase tracking-wider">Capítulos</span>
             </div>
             <div className="rounded-2xl bg-white/[0.03] border border-white/5 p-3">
-              <span className="block text-[#ecb613] text-lg font-bold">
+              <span className="block text-[#FFEEC8] text-lg font-bold">
                 {MUNDO_DEL_MARIACHI_INSTRUMENTS.length}
               </span>
               <span className="text-white/50 uppercase tracking-wider">Instrumentos</span>
             </div>
             <div className="rounded-2xl bg-white/[0.03] border border-white/5 p-3">
-              <span className="block text-[#ecb613] text-lg font-bold">100 %</span>
+              <span className="block text-[#FFEEC8] text-lg font-bold">100 %</span>
               <span className="text-white/50 uppercase tracking-wider">Copy original</span>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function MundoDelMariachiArchive() {
       <div className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               Repertorio canónico
             </span>
             <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
@@ -112,7 +112,7 @@ export default function MundoDelMariachiArchive() {
           {groups.map((group) => (
             <div
               key={group.category}
-              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 sm:p-6 space-y-4 transition-all duration-300 ease-out hover:border-[#ecb613]/30"
+              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 sm:p-6 space-y-4 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30"
             >
               <div className="flex items-center justify-between gap-3">
                 <h4 className="font-syne text-lg font-bold uppercase text-white">{group.label}</h4>
@@ -149,7 +149,7 @@ export default function MundoDelMariachiArchive() {
 
         {/* CATÁLOGO A LA CARTA */}
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-4">
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <Disc size={13} />
             A la carta
           </div>
@@ -161,7 +161,7 @@ export default function MundoDelMariachiArchive() {
             {MUNDO_DEL_MARIACHI_REQUESTABLE_EXTRAS.map((song) => (
               <li
                 key={song.id}
-                className="rounded-2xl bg-white/[0.02] border border-white/5 p-3 transition-all duration-300 ease-out hover:border-[#ecb613]/30"
+                className="rounded-2xl bg-white/[0.02] border border-white/5 p-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30"
               >
                 <p className="text-sm font-semibold text-white">{song.title}</p>
                 <p className="text-[11px] font-mono text-white/45">{song.composer}</p>
@@ -174,7 +174,7 @@ export default function MundoDelMariachiArchive() {
       {/* CAPÍTULOS DE CONOCIMIENTO */}
       <div className="space-y-8">
         <div className="space-y-2">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <Landmark size={13} />
             Conocimiento verificado
           </span>
@@ -191,17 +191,17 @@ export default function MundoDelMariachiArchive() {
           {MUNDO_DEL_MARIACHI_CHAPTERS.map((chapter) => (
             <article
               key={chapter.id}
-              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-4 transition-all duration-300 ease-out hover:border-[#ecb613]/30"
+              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-4 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30"
             >
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/25 text-[#ecb613]">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
                   <Music size={18} />
                 </span>
                 <div className="space-y-1">
                   <h4 className="font-syne text-xl font-bold uppercase text-white leading-tight">
                     {chapter.title}
                   </h4>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#ecb613]">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#FFEEC8]">
                     {chapter.tagline}
                   </p>
                 </div>
@@ -234,7 +234,7 @@ export default function MundoDelMariachiArchive() {
       <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Sparkles size={13} />
               Ficha técnica
             </span>
@@ -251,11 +251,11 @@ export default function MundoDelMariachiArchive() {
           {MUNDO_DEL_MARIACHI_INSTRUMENTS.map((instrument) => (
             <div
               key={instrument.id}
-              className="rounded-2xl bg-white/[0.02] border border-white/5 p-4 space-y-2 transition-all duration-300 ease-out hover:bg-white/[0.05] hover:border-[#ecb613]/25"
+              className="rounded-2xl bg-white/[0.02] border border-white/5 p-4 space-y-2 transition-all duration-300 ease-out hover:bg-white/[0.05] hover:border-[#FFEEC8]/25"
             >
               <div className="flex items-center justify-between gap-2">
                 <h4 className="text-sm font-bold text-white">{instrument.name}</h4>
-                <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/25 text-[#ecb613]">
+                <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
                   {instrument.family}
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default function MundoDelMariachiArchive() {
       <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <ShieldCheck size={13} />
               Procedencia y contacto oficial
             </span>
@@ -290,7 +290,7 @@ export default function MundoDelMariachiArchive() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/mariachis#cotizador-uber"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#ecb613] hover:bg-[#f5c531] text-black font-mono text-xs uppercase font-bold tracking-wider transition-all duration-300 ease-out shadow-lg shadow-[#ecb613]/20"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c531] text-black font-mono text-xs uppercase font-bold tracking-wider transition-all duration-300 ease-out shadow-lg shadow-[#FFEEC8]/20"
             >
               <BookOpen size={14} />
               Diseñar mi repertorio
@@ -301,7 +301,7 @@ export default function MundoDelMariachiArchive() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs uppercase tracking-wider transition-all duration-300 ease-out"
             >
-              <MessageCircle size={14} className="text-[#ecb613]" />
+              <MessageCircle size={14} className="text-[#FFEEC8]" />
               Hablar con la Centralita
             </a>
           </div>
@@ -310,10 +310,10 @@ export default function MundoDelMariachiArchive() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] font-mono">
           <a
             href={`tel:${meta.officialLineRaw}`}
-            className="rounded-2xl bg-white/[0.02] border border-white/5 p-4 space-y-1 transition-all duration-300 ease-out hover:border-[#ecb613]/30"
+            className="rounded-2xl bg-white/[0.02] border border-white/5 p-4 space-y-1 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30"
           >
             <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-wider text-white/40">
-              <PhoneCall size={11} className="text-[#ecb613]" />
+              <PhoneCall size={11} className="text-[#FFEEC8]" />
               Línea oficial
             </span>
             <span className="block text-sm text-white">{meta.officialLine}</span>
@@ -330,11 +330,11 @@ export default function MundoDelMariachiArchive() {
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-white/55">
           <li className="flex items-start gap-2">
-            <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#ecb613]" />
+            <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#FFEEC8]" />
             <span>Originales pesados fuera de Git en {meta.imagePolicy.heavyArchivePath}.</span>
           </li>
           <li className="flex items-start gap-2">
-            <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#ecb613]" />
+            <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#FFEEC8]" />
             <span>
               Solo se publican derivados {meta.imagePolicy.format.toUpperCase()} menores de{' '}
               {meta.imagePolicy.maxKilobytes} KB en {meta.imagePolicy.publishedPath}.

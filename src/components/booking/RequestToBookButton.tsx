@@ -36,7 +36,7 @@ export function RequestToBookButton({
         onClick={() => setIsOpen(true)}
         aria-haspopup="dialog"
         aria-label={`Solicitar reserva de ${providerName}`}
-        className={`inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#ecb613] hover:bg-[#f5c538] text-black font-black uppercase text-xs tracking-wider rounded-xl transition-all shadow-lg shadow-[#ecb613]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${className}`}
+        className={`inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black uppercase text-xs tracking-wider rounded-xl transition-all shadow-lg shadow-[#FFEEC8]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${className}`}
       >
         <CalendarCheck size={16} aria-hidden="true" />
         <span>{label}</span>

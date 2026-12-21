@@ -35,7 +35,7 @@ export default function Archetype7_WeddingMoodboardConcierge() {
 
       {/* 🎨 TOP MOODBOARD HEADER */}
       <div className="space-y-1">
-        <span className="px-3 py-1 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-[9px] font-black uppercase font-mono tracking-widest">
+        <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[9px] font-black uppercase font-mono tracking-widest">
           AESTHETIC & MOODBOARD CONCIERGE
         </span>
         <h2 className="text-xl font-black uppercase tracking-tight text-white font-syne">
@@ -55,7 +55,7 @@ export default function Archetype7_WeddingMoodboardConcierge() {
               key={item.id}
               onClick={() => setSelectedAestheticId(item.id)}
               className={`h-36 min-h-[48px] touch-manipulation rounded-2xl overflow-hidden relative border cursor-pointer transition-all ${isSelected
-                  ? 'border-[#ecb613] shadow-lg shadow-[#ecb613]/20 scale-[1.02]'
+                  ? 'border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/20 scale-[1.02]'
                   : 'border-white/10 opacity-70 hover:opacity-90'
                 }`}
             >
@@ -66,13 +66,13 @@ export default function Archetype7_WeddingMoodboardConcierge() {
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
               {isSelected && (
-                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#ecb613] text-black flex items-center justify-center shadow-md">
+                <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center shadow-md">
                   <Check size={12} className="stroke-[3]" />
                 </div>
               )}
 
               <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[8px] font-mono font-bold uppercase text-[#ecb613] block">
+                <span className="text-[8px] font-mono font-bold uppercase text-[#FFEEC8] block">
                   {item.badge}
                 </span>
                 <h4 className="text-xs font-black uppercase text-white truncate leading-tight">
@@ -91,7 +91,7 @@ export default function Archetype7_WeddingMoodboardConcierge() {
             <span className="text-[9px] font-mono text-white/40 uppercase block">FORMATO EMPAREJADO</span>
             <h4 className="text-sm font-black text-white">{matchedFormat.name}</h4>
           </div>
-          <span className="text-base font-black text-[#ecb613] font-mono">{matchedFormat.basePrice}€</span>
+          <span className="text-base font-black text-[#FFEEC8] font-mono">{matchedFormat.basePrice}€</span>
         </div>
 
         <div className="space-y-1.5 text-xs text-white/70">
@@ -100,7 +100,7 @@ export default function Archetype7_WeddingMoodboardConcierge() {
             <span className="font-mono text-[11px]">{currentAesthetic.acousticTarget}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Music size={14} className="text-[#ecb613] shrink-0" />
+            <Music size={14} className="text-[#FFEEC8] shrink-0" />
             <span className="font-mono text-[11px]">Repertorio Curado: {matchedFormat.repertoire.slice(0, 3).join(', ')}</span>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function Archetype7_WeddingMoodboardConcierge() {
       {/* 🏷️ STICKY ACTION BUTTON */}
       <button
         onClick={handleBookMoodboard}
-        className="w-full py-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/25 active:scale-95 transition-all"
+        className="w-full py-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/25 active:scale-95 transition-all"
       >
         <span>Bloquear Atmósfera ({quote.total}€)</span>
         <ArrowRight size={16} />

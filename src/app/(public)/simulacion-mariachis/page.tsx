@@ -22,18 +22,18 @@ export default function SimulacionMariachisPage() {
 
   return (
     <MeshGradientBackground intensity="stage">
-      <main className="min-h-screen pt-28 sm:pt-32 pb-40 px-4 md:px-8 text-white font-sans selection:bg-[#ecb613] selection:text-black">
+      <main className="min-h-screen pt-28 sm:pt-32 pb-40 px-4 md:px-8 text-white font-sans selection:bg-[#FFEEC8] selection:text-black">
         <div className="max-w-7xl mx-auto space-y-8">
 
           {/* Header Hero */}
           <div className="text-center space-y-4 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(236,182,19,0.15)]">
+            <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(236,182,19,0.15)]">
               <Zap size={14} className="animate-pulse" />
               HIGH-TRAFFIC DISPATCH ENGINE // UBER DE LOS MARIACHIS
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight font-syne leading-[0.95]">
-              TELEMETRÍA GLOBAL <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white italic">UBER MARIACHIS</span>
+              TELEMETRÍA GLOBAL <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white italic">UBER MARIACHIS</span>
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto leading-relaxed">
@@ -45,7 +45,7 @@ export default function SimulacionMariachisPage() {
               <button
                 onClick={handleStartSimulation}
                 disabled={isRunning}
-                className="px-6 py-3.5 rounded-2xl bg-[#ecb613] text-black font-black uppercase tracking-wider hover:bg-amber-300 transition-all flex items-center gap-2 shadow-xl shadow-[#ecb613]/20 disabled:opacity-50 cursor-pointer"
+                className="px-6 py-3.5 rounded-2xl bg-[#FFEEC8] text-black font-black uppercase tracking-wider hover:bg-amber-300 transition-all flex items-center gap-2 shadow-xl shadow-[#FFEEC8]/20 disabled:opacity-50 cursor-pointer"
               >
                 {isRunning ? <RefreshCw size={16} className="animate-spin" /> : <Play size={16} />}
                 <span>{isRunning ? 'Flota en Tránsito...' : '▶ Desplegar Flota 32 Bolos'}</span>
@@ -66,25 +66,25 @@ export default function SimulacionMariachisPage() {
 
           {/* 📊 HIGH LEVEL METRICS DASHBOARD (4 METRIC CARDS) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
-            <div className="bg-[#030305]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
+            <div className="bg-[#080807]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
               <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Base Oficial Salida</span>
-              <strong className="text-sm text-[#ecb613] font-bold block truncate">Plaza Elíptica (Madrid)</strong>
+              <strong className="text-sm text-[#FFEEC8] font-bold block truncate">Plaza Elíptica (Madrid)</strong>
               <span className="text-[9px] text-zinc-400 block pt-1">40.3847, -3.7183</span>
             </div>
 
-            <div className="bg-[#030305]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
+            <div className="bg-[#080807]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
               <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Facturación Bruta (Con IVA)</span>
-              <strong className="text-xl text-[#ecb613] font-bold block">{simulation.totalGrossRevenue.toLocaleString('es-ES')} €</strong>
+              <strong className="text-xl text-[#FFEEC8] font-bold block">{simulation.totalGrossRevenue.toLocaleString('es-ES')} €</strong>
               <span className="text-[9px] text-amber-400/80 block pt-1">IVA 21%: {simulation.totalVatAmount.toLocaleString('es-ES')} €</span>
             </div>
 
-            <div className="bg-[#030305]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
+            <div className="bg-[#080807]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
               <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Cancelaciones / SLA</span>
               <strong className="text-xl text-emerald-400 font-bold block">0% / 100% SLA</strong>
               <span className="text-[9px] text-emerald-400/80 block pt-1">32 / 32 Actuaciones Garantizadas</span>
             </div>
 
-            <div className="bg-[#030305]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
+            <div className="bg-[#080807]/90 border border-white/10 p-5 rounded-3xl backdrop-blur-2xl space-y-1">
               <span className="text-[10px] text-zinc-400 uppercase tracking-widest block">Relevos Uber Cascada</span>
               <strong className="text-xl text-rose-400 font-bold block">{simulation.successfulReassignments} Reasignaciones</strong>
               <span className="text-[9px] text-zinc-400 block pt-1">Respuesta &lt; 50 ms</span>
@@ -103,10 +103,10 @@ export default function SimulacionMariachisPage() {
           </div>
 
           {/* 📋 32 MARIACHI SQUAD SCHEDULE DISPATCH GRID */}
-          <div className="bg-[#030305]/90 border border-white/10 rounded-3xl p-6 backdrop-blur-2xl space-y-6">
+          <div className="bg-[#080807]/90 border border-white/10 rounded-3xl p-6 backdrop-blur-2xl space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <Music size={20} className="text-[#ecb613]" />
+                <Music size={20} className="text-[#FFEEC8]" />
                 <h2 className="text-lg font-bold font-syne uppercase text-white">
                   Rejilla de Despacho de 32 Actuaciones con Señas y Contacto Directo
                 </h2>
@@ -140,7 +140,7 @@ export default function SimulacionMariachisPage() {
 
                   <div className="space-y-1">
                     <h3 className="font-bold text-white font-syne text-sm leading-tight flex items-center gap-1.5">
-                      <Building size={14} className="text-[#ecb613] shrink-0" />
+                      <Building size={14} className="text-[#FFEEC8] shrink-0" />
                       <span>{b.venueName}</span>
                     </h3>
                     <p className="text-[11px] text-zinc-400 truncate">
@@ -179,7 +179,7 @@ export default function SimulacionMariachisPage() {
 
                   {/* Señas de acceso */}
                   <div className="p-2.5 rounded-xl bg-black/60 border border-white/5 space-y-1 text-[10px] text-zinc-400">
-                    <span className="text-[#ecb613] font-bold text-[9px] flex items-center gap-1">
+                    <span className="text-[#FFEEC8] font-bold text-[9px] flex items-center gap-1">
                       <Key size={11} /> Señas de Acceso del Cliente:
                     </span>
                     <p className="text-zinc-300 italic text-[9.5px] leading-snug">
@@ -192,7 +192,7 @@ export default function SimulacionMariachisPage() {
 
                   <div className="flex justify-between items-center pt-1 border-t border-white/10 text-[10px]">
                     <span className="text-zinc-400">TOTAL BRUTO:</span>
-                    <span className="text-[#ecb613] font-bold font-syne text-xs">{b.totalGrossPrice} €</span>
+                    <span className="text-[#FFEEC8] font-bold font-syne text-xs">{b.totalGrossPrice} €</span>
                   </div>
                 </motion.div>
               ))}

@@ -140,7 +140,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
       {/* HEADER DE CONTROL */}
       <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5 bg-[#09090c]">
         <div className="flex items-center gap-2.5">
-          <Calendar className="w-4 h-4 text-[#ecb613]" />
+          <Calendar className="w-4 h-4 text-[#FFEEC8]" />
           <span className="font-display font-semibold text-sm sm:text-base text-white">
             Cronograma Autónomo S-Class (Gantt Multi-Agente)
           </span>
@@ -194,7 +194,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
                 <div className="flex items-center justify-between mb-1.5 px-1">
                   <div className="flex items-center gap-2">
                     <span className={`size-2 rounded-sm ${track.dotColor}`} />
-                    <span className="text-xs sm:text-sm font-medium text-white/85 group-hover:text-[#ecb613] transition-colors">
+                    <span className="text-xs sm:text-sm font-medium text-white/85 group-hover:text-[#FFEEC8] transition-colors">
                       {track.name}
                     </span>
                   </div>
@@ -221,7 +221,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
                             m.status === 'done' 
                               ? 'bg-white border-white shadow-sm' 
                               : m.status === 'active'
-                              ? 'bg-[#ecb613] border-[#ecb613] animate-pulse shadow-[0_0_6px_#ecb613]'
+                              ? 'bg-[#FFEEC8] border-[#FFEEC8] animate-pulse shadow-[0_0_6px_#FFEEC8]'
                               : 'bg-zinc-800 border-zinc-500'
                           }`}
                         />
@@ -243,7 +243,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
                 <span className="size-1.5 rotate-45 bg-white" /> Ejecutado
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="size-1.5 rotate-45 bg-[#ecb613]" /> En Proceso
+                <span className="size-1.5 rotate-45 bg-[#FFEEC8]" /> En Proceso
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="size-1.5 rotate-45 bg-zinc-700" /> Planificado
@@ -285,7 +285,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
               </div>
               <div className="flex justify-between">
                 <span className="text-zinc-400">Servicio Ejecutor:</span>
-                <span className="text-[#ecb613] font-semibold">{selectedTrack.targetService}</span>
+                <span className="text-[#FFEEC8] font-semibold">{selectedTrack.targetService}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-zinc-400">Frecuencia:</span>
@@ -309,7 +309,7 @@ export function QronosGanttScheduler({ className = '' }: { className?: string })
                   alert(`Disparando forzado inmediato de: ${selectedTrack.name}`);
                   setSelectedTrack(null);
                 }}
-                className="px-4 py-2 rounded-lg bg-[#ecb613] text-black text-sm font-bold hover:bg-[#ffc629] flex items-center gap-1.5"
+                className="px-4 py-2 rounded-lg bg-[#FFEEC8] text-black text-sm font-bold hover:bg-[#ffc629] flex items-center gap-1.5"
               >
                 <Play className="w-3.5 h-3.5 fill-black" /> Ejecutar Ahora
               </button>

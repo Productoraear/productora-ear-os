@@ -25,24 +25,24 @@ export default function BudgetOverview({ budget }: Props) {
       title: 'Presupuesto Total',
       value: budget.totalBudget,
       icon: DollarSign,
-      color: 'from-[#ecb613]/20 to-[#ecb613]/5',
-      textColor: 'text-[#ecb613]',
-      borderColor: 'border-[#ecb613]/30',
+      color: 'from-[#FFEEC8]/20 to-[#FFEEC8]/5',
+      textColor: 'text-[#FFEEC8]',
+      borderColor: 'border-[#FFEEC8]/30',
       badge: budget.totalBudget > 0 ? 'Objetivo Fijado' : 'Sin Definir',
-      badgeStyle: 'bg-[#ecb613]/10 text-[#ecb613] border-[#ecb613]/20',
+      badgeStyle: 'bg-[#FFEEC8]/10 text-[#FFEEC8] border-[#FFEEC8]/20',
     },
     {
       title: 'Comprometido / Gastado',
       value: totalSpent,
       icon: CreditCard,
       color: isOverBudget
-        ? 'from-[#D94F4F]/20 to-[#D94F4F]/5'
+        ? 'from-[#E5412D]/20 to-[#E5412D]/5'
         : 'from-emerald-500/20 to-emerald-500/5',
-      textColor: isOverBudget ? 'text-[#D94F4F]' : 'text-emerald-400',
-      borderColor: isOverBudget ? 'border-[#D94F4F]/30' : 'border-emerald-500/30',
+      textColor: isOverBudget ? 'text-[#E5412D]' : 'text-emerald-400',
+      borderColor: isOverBudget ? 'border-[#E5412D]/30' : 'border-emerald-500/30',
       badge: `${percentageUsed.toFixed(1)}% Usado`,
       badgeStyle: isOverBudget
-        ? 'bg-[#D94F4F]/10 text-[#D94F4F] border-[#D94F4F]/20'
+        ? 'bg-[#E5412D]/10 text-[#E5412D] border-[#E5412D]/20'
         : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
     },
     {
@@ -52,9 +52,9 @@ export default function BudgetOverview({ budget }: Props) {
       color:
         remaining >= 0
           ? 'from-purple-500/20 to-purple-500/5'
-          : 'from-[#D94F4F]/20 to-[#D94F4F]/5',
-      textColor: remaining >= 0 ? 'text-purple-300' : 'text-[#D94F4F] font-bold',
-      borderColor: remaining >= 0 ? 'border-purple-500/30' : 'border-[#D94F4F]/50',
+          : 'from-[#E5412D]/20 to-[#E5412D]/5',
+      textColor: remaining >= 0 ? 'text-purple-300' : 'text-[#E5412D] font-bold',
+      borderColor: remaining >= 0 ? 'border-purple-500/30' : 'border-[#E5412D]/50',
       badge:
         remaining >= 0
           ? `${(budget.totalBudget > 0 ? (remaining / budget.totalBudget) * 100 : 0).toFixed(1)}% Libre`
@@ -62,7 +62,7 @@ export default function BudgetOverview({ budget }: Props) {
       badgeStyle:
         remaining >= 0
           ? 'bg-purple-500/10 text-purple-300 border-purple-500/20'
-          : 'bg-[#D94F4F]/20 text-[#D94F4F] border-[#D94F4F]/40 animate-pulse',
+          : 'bg-[#E5412D]/20 text-[#E5412D] border-[#E5412D]/40 animate-pulse',
     },
     {
       title: 'Liquidado / Pagado',

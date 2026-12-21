@@ -39,17 +39,17 @@ export function HermesTrackerPanel() {
             <div className="lg:col-span-8 space-y-8 flex flex-col h-full">
                 <div className="p-10 bg-black/40 border border-white/5 rounded-[3rem] backdrop-blur-xl shadow-2xl relative overflow-hidden flex-1 flex flex-col">
                     <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
-                        <Globe size={180} className="text-[#d4af37]" />
+                        <Globe size={180} className="text-[#FFEEC8]" />
                     </div>
 
                     <div className="flex items-center justify-between mb-12 relative z-10">
                         <div className="flex items-center gap-6">
-                            <div className="p-4 bg-[#d4af37]/10 rounded-2xl border border-[#d4af37]/20">
-                                <Users size={28} className="text-[#d4af37]" />
+                            <div className="p-4 bg-[#FFEEC8]/10 rounded-2xl border border-[#FFEEC8]/20">
+                                <Users size={28} className="text-[#FFEEC8]" />
                             </div>
                             <div>
                                 <h3 className="text-xl font-black text-white uppercase tracking-tighter italic">
-                                    PROTOCOLO <span className="text-[#d4af37]">HERMES</span>
+                                    PROTOCOLO <span className="text-[#FFEEC8]">HERMES</span>
                                 </h3>
                                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.3em]">
                                     Talent Fleet Tracking & Logistics
@@ -64,7 +64,7 @@ export function HermesTrackerPanel() {
                                 placeholder="LOCALIZAR ACTIVO..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                className="bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-6 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#d4af37]/40 w-64 transition-all"
+                                className="bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-6 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]/40 w-64 transition-all"
                             />
                         </div>
                     </div>
@@ -73,11 +73,11 @@ export function HermesTrackerPanel() {
                         <table className="w-full text-left">
                             <thead>
                                 <tr className="border-b border-white/5">
-                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#d4af37]">Activo</th>
-                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#d4af37]">Estado</th>
-                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#d4af37]">Ubicación</th>
-                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#d4af37]">Tráfico</th>
-                                    <th className="pb-6 text-right text-[10px] font-black uppercase tracking-widest text-[#d4af37]">Acción</th>
+                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Activo</th>
+                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Estado</th>
+                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Ubicación</th>
+                                    <th className="pb-6 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Tráfico</th>
+                                    <th className="pb-6 text-right text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">Acción</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-white/5">
@@ -86,7 +86,7 @@ export function HermesTrackerPanel() {
                                         key={artist.id}
                                         initial={{ opacity: 0 }}
                                         whileInView={{ opacity: 1 }}
-                                        className={`group hover:bg-white/[0.02] transition-colors cursor-pointer ${selectedId === artist.id ? 'bg-[#d4af37]/5' : ''}`}
+                                        className={`group hover:bg-white/[0.02] transition-colors cursor-pointer ${selectedId === artist.id ? 'bg-[#FFEEC8]/5' : ''}`}
                                         onClick={() => setSelectedId(artist.id)}
                                     >
                                         <td className="py-6">
@@ -94,7 +94,7 @@ export function HermesTrackerPanel() {
                                                 <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-xs font-black text-zinc-400">
                                                     {artist.id < 10 ? `0${artist.id}` : artist.id}
                                                 </div>
-                                                <div className="text-sm font-bold text-white group-hover:text-[#d4af37] transition-colors uppercase">
+                                                <div className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors uppercase">
                                                     {artist.name}
                                                 </div>
                                             </div>
@@ -117,7 +117,7 @@ export function HermesTrackerPanel() {
                                             </div>
                                         </td>
                                         <td className="py-6 text-right">
-                                            <button className="text-[9px] font-black uppercase tracking-widest px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-[#d4af37] hover:text-black transition-all">
+                                            <button className="text-[9px] font-black uppercase tracking-widest px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-[#FFEEC8] hover:text-black transition-all">
                                                 Ver Telemetría
                                             </button>
                                         </td>
@@ -132,9 +132,9 @@ export function HermesTrackerPanel() {
                 <div className="grid grid-cols-4 gap-6">
                     {[
                         { label: 'Unidades Activas', val: '24', icon: Activity, color: 'text-emerald-500' },
-                        { label: 'Conflictos Red', val: '0', icon: CheckCircle2, color: 'text-[#d4af37]' },
+                        { label: 'Conflictos Red', val: '0', icon: CheckCircle2, color: 'text-[#FFEEC8]' },
                         { label: 'Alerta M-30', val: '2', icon: AlertTriangle, color: 'text-red-500' },
-                        { label: 'Trending', val: '+12%', icon: TrendingUp, color: 'text-[#d4af37]' }
+                        { label: 'Trending', val: '+12%', icon: TrendingUp, color: 'text-[#FFEEC8]' }
                     ].map((st, i) => (
                         <div key={i} className="p-6 bg-zinc-900/60 border border-white/5 rounded-3xl flex flex-col items-center justify-center text-center shadow-xl">
                             <st.icon size={20} className={`${st.color} mb-3`} />
@@ -154,7 +154,7 @@ export function HermesTrackerPanel() {
                         <Lock size={14} className="text-zinc-700" />
                     </div>
                     <h4 className="text-sm font-black text-white uppercase tracking-[0.2em] mb-8 italic flex items-center gap-3">
-                         <span className="w-2 h-2 bg-[#d4af37] rounded-full" />
+                         <span className="w-2 h-2 bg-[#FFEEC8] rounded-full" />
                          Resolución de Tráfico M-30
                     </h4>
                     
@@ -176,10 +176,10 @@ export function HermesTrackerPanel() {
                             ].map((opt, i) => (
                                 <button 
                                     key={i}
-                                    className="w-full text-left p-5 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black text-zinc-400 hover:border-[#d4af37]/50 hover:text-white transition-all group flex items-center justify-between"
+                                    className="w-full text-left p-5 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black text-zinc-400 hover:border-[#FFEEC8]/50 hover:text-white transition-all group flex items-center justify-between"
                                 >
                                     {opt.toUpperCase()}
-                                    <div className="w-2 h-2 rounded-full bg-zinc-800 group-hover:bg-[#d4af37] transition-all" />
+                                    <div className="w-2 h-2 rounded-full bg-zinc-800 group-hover:bg-[#FFEEC8] transition-all" />
                                 </button>
                             ))}
                         </div>
@@ -188,10 +188,10 @@ export function HermesTrackerPanel() {
                     <div className="mt-12 pt-8 border-t border-white/5">
                         <div className="flex items-center justify-between mb-4">
                             <span className="text-[10px] font-black text-zinc-600 uppercase tracking-widest">Confianza del Sistema</span>
-                            <span className="text-[10px] font-black text-[#d4af37]">98.2%</span>
+                            <span className="text-[10px] font-black text-[#FFEEC8]">98.2%</span>
                         </div>
                         <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
-                            <div className="h-full bg-[#d4af37] w-[98%] shadow-[0_0_10px_rgba(212,175,55,0.5)]" />
+                            <div className="h-full bg-[#FFEEC8] w-[98%] shadow-[0_0_10px_rgba(212,175,55,0.5)]" />
                         </div>
                     </div>
                 </div>

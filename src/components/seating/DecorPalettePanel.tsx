@@ -14,7 +14,7 @@
  *
  * Total: 66 FixtureKind + 4 presets de mesa = 70 elementos vectoriales insertables.
  *
- * Estética OLED `#07070a` + `#ecb613` + `border-white/10`. Cero emojis (INV-21).
+ * Estética OLED `#07070a` + `#FFEEC8` + `border-white/10`. Cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -54,12 +54,12 @@ export interface DecorPalettePanelProps {
 }
 
 const LAYER_BADGE_CLASS: Readonly<Record<CanvasLayer, string>> = Object.freeze({
-  floor: 'border-[#ecb613]/30 text-[#ecb613]',
+  floor: 'border-[#FFEEC8]/30 text-[#FFEEC8]',
   structure: 'border-[#a1a1aa]/35 text-[#d4d4d8]',
   furniture: 'border-[#d6c7a9]/35 text-[#d6c7a9]',
   seating: 'border-[#57d99a]/35 text-[#57d99a]',
   decor: 'border-[#f4a1c0]/35 text-[#f4a1c0]',
-  overhead: 'border-[#ecb613]/40 text-[#ecb613]',
+  overhead: 'border-[#FFEEC8]/40 text-[#FFEEC8]',
 });
 
 function CategoryIcon({ category }: { readonly category: DecorCategory }) {
@@ -84,7 +84,7 @@ function TablePresetPreviewSvg({ preset }: { readonly preset: TablePresetSpec })
     });
     return (
       <svg viewBox="0 0 48 36" className="h-9 w-12" aria-hidden="true">
-        <circle cx={24} cy={18} r={r} fill="rgba(236,182,19,0.16)" stroke="#ecb613" strokeWidth={1.3} />
+        <circle cx={24} cy={18} r={r} fill="rgba(236,182,19,0.16)" stroke="#FFEEC8" strokeWidth={1.3} />
         {seatDots.map((pt, idx) => (
           <circle key={idx} cx={pt.cx} cy={pt.cy} r={1.5} fill="#57d99a" />
         ))}
@@ -93,7 +93,7 @@ function TablePresetPreviewSvg({ preset }: { readonly preset: TablePresetSpec })
   }
   return (
     <svg viewBox="0 0 48 36" className="h-9 w-12" aria-hidden="true">
-      <rect x={8} y={11} width={32} height={14} rx={2} fill="rgba(236,182,19,0.16)" stroke="#ecb613" strokeWidth={1.3} />
+      <rect x={8} y={11} width={32} height={14} rx={2} fill="rgba(236,182,19,0.16)" stroke="#FFEEC8" strokeWidth={1.3} />
       {[14, 24, 34].map((x) => (
         <g key={x}>
           <circle cx={x} cy={7.5} r={1.6} fill="#57d99a" />
@@ -125,7 +125,7 @@ export default function DecorPalettePanel({
     >
       <header className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <Layers size={14} strokeWidth={1.75} className="text-[#ecb613]" aria-hidden="true" />
+          <Layers size={14} strokeWidth={1.75} className="text-[#FFEEC8]" aria-hidden="true" />
           <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#F4F1EA]">
             7 Bibliotecas vectoriales CAD · 6 Capas
           </h2>
@@ -154,9 +154,9 @@ export default function DecorPalettePanel({
               aria-controls={`decor-panel-${category.id}`}
               data-testid={`decor-tab-${category.id}`}
               onClick={() => setActiveTab(category.id)}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a] ${
+              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a] ${
                 isActive
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                   : 'border-white/10 bg-white/[0.02] text-[#C9C4B8] hover:border-white/25 hover:text-[#F4F1EA]'
               }`}
             >
@@ -183,7 +183,7 @@ export default function DecorPalettePanel({
               data-testid={`chair-style-${style}`}
               className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 activeChairStyle === style
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                   : 'border-white/10 text-[#C9C4B8] hover:border-white/30 hover:text-white'
               }`}
             >
@@ -206,13 +206,13 @@ export default function DecorPalettePanel({
                 type="button"
                 data-testid={`table-preset-${preset.id}`}
                 onClick={() => onInsertTablePreset(preset.id)}
-                className="group flex flex-col items-center gap-2 rounded-xl border border-[#ecb613]/25 bg-[#0D0D12] p-3 text-center transition-colors duration-150 hover:border-[#ecb613] hover:bg-[#ecb613]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a]"
+                className="group flex flex-col items-center gap-2 rounded-xl border border-[#FFEEC8]/25 bg-[#0D0D12] p-3 text-center transition-colors duration-150 hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a]"
               >
                 <div className="flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.06] bg-[#07070a] px-2">
                   <TablePresetPreviewSvg preset={preset} />
                 </div>
                 <div className="w-full space-y-1">
-                  <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-[#F4F1EA] group-hover:text-[#ecb613]">
+                  <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-[#F4F1EA] group-hover:text-[#FFEEC8]">
                     {preset.label}
                   </p>
                   <p className="font-mono text-[9px] tabular-nums text-[#8E8A80]">
@@ -223,7 +223,7 @@ export default function DecorPalettePanel({
                   <span className={`rounded border px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wider ${LAYER_BADGE_CLASS.seating}`}>
                     {LAYER_LABEL.seating}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ecb613]">
+                  <span className="inline-flex items-center gap-0.5 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]">
                     <Plus size={10} strokeWidth={2.2} aria-hidden="true" /> Mesa
                   </span>
                 </div>
@@ -239,14 +239,14 @@ export default function DecorPalettePanel({
               type="button"
               data-testid={`decor-item-${kind}`}
               onClick={() => onInsertFixture(kind)}
-              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-[#0D0D12] p-3 text-center transition-colors duration-150 hover:border-[#ecb613]/60 hover:bg-[#ecb613]/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a]"
+              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-[#0D0D12] p-3 text-center transition-colors duration-150 hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070a]"
             >
               <div className="flex h-11 w-full items-center justify-center rounded-lg border border-white/[0.06] bg-[#07070a] px-2">
                 <FixturePreviewSvg kind={kind} className="h-9 w-12" />
               </div>
 
               <div className="w-full space-y-1">
-                <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-[#F4F1EA] group-hover:text-[#ecb613]">
+                <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-[#F4F1EA] group-hover:text-[#FFEEC8]">
                   {spec.label}
                 </p>
                 <div className="flex items-center justify-center gap-1.5 font-mono text-[9px] tabular-nums text-[#8E8A80]">
@@ -262,7 +262,7 @@ export default function DecorPalettePanel({
                 >
                   {LAYER_LABEL[spec.defaultLayer]}
                 </span>
-                <span className="inline-flex items-center gap-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ecb613]">
+                <span className="inline-flex items-center gap-0.5 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]">
                   <Plus size={10} strokeWidth={2.2} aria-hidden="true" /> Añadir
                 </span>
               </div>

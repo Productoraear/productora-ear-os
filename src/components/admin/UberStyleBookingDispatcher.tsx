@@ -244,7 +244,7 @@ export default function UberStyleBookingDispatcher() {
           <div className="p-5 rounded-2xl bg-zinc-950/80 border border-zinc-800 space-y-4 flex flex-col justify-between">
             <div className="space-y-4">
               <div>
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase font-bold">
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase font-bold">
                   Inspección Operativa S-Class
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">{selectedItem.eventName}</h3>
@@ -283,7 +283,7 @@ export default function UberStyleBookingDispatcher() {
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Comisión EAR OS (10%):</span>
-                  <span className="text-[#ecb613]">{(selectedItem.totalEur * SPLIT_SOBERANO.earOs).toFixed(2)} €</span>
+                  <span className="text-[#FFEEC8]">{(selectedItem.totalEur * SPLIT_SOBERANO.earOs).toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>VIMUME Social (10%):</span>
@@ -312,7 +312,7 @@ export default function UberStyleBookingDispatcher() {
                   className={`w-full py-2.5 rounded-xl text-black font-extrabold text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all ${
                     lockingId === selectedItem.id
                       ? 'bg-zinc-700 text-zinc-300 cursor-wait'
-                      : 'bg-[#ecb613] hover:bg-amber-400 shadow-[#ecb613]/20'
+                      : 'bg-[#FFEEC8] hover:bg-amber-400 shadow-[#FFEEC8]/20'
                   }`}
                 >
                   <Zap className="w-4 h-4" />

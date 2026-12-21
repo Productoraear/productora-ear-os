@@ -8,7 +8,7 @@ export const TruthNuggets = () => {
       id: 'trayectoria',
       value: '+20 Años',
       label: 'Trayectoria Élite',
-      icon: <History size={16} className="text-[#d4a855]" />,
+      icon: <History size={16} className="text-[#BDBAB3]" />,
       detail: 'Trayectoria ininterrumpida hasta el circuito VIP europeo.',
     },
     {
@@ -42,7 +42,7 @@ export const TruthNuggets = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.1 }}
-          className="glass-panel p-6 border border-white/5 rounded-2xl flex flex-col items-center text-center group hover:border-[#d4a855]/30 transition-all duration-500 bg-white/[0.01]"
+          className="glass-panel p-6 border border-white/5 rounded-2xl flex flex-col items-center text-center group hover:border-[#BDBAB3]/30 transition-all duration-500 bg-white/[0.01]"
         >
           <div className="p-3 bg-white/5 rounded-full mb-4 group-hover:scale-110 transition-transform">
             {nugget.icon}

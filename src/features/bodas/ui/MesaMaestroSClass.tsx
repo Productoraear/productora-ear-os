@@ -166,8 +166,8 @@ function loadJSON<T>(key: string, fallback: T): T {
 }
 
 function mesaColor(ocupados: number, sillas: number): string {
-    if (ocupados > sillas) return 'border-[#D94F4F] shadow-[0_0_30px_rgba(255,43,68,0.35)]';
-    if (ocupados === sillas) return 'border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.35)]';
+    if (ocupados > sillas) return 'border-[#E5412D] shadow-[0_0_30px_rgba(255,43,68,0.35)]';
+    if (ocupados === sillas) return 'border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.35)]';
     return 'border-white/15';
 }
 
@@ -439,9 +439,9 @@ export default function MesaMaestroSClass() {
                 key={i.id}
                 draggable={droppable}
                 onDragStart={droppable ? (e) => onDragStart(e, i.id) : undefined}
-                className={`group flex items-center gap-2 px-3 py-2 rounded-xl border bg-[#0c0a0e] ${CONFIRM_COLOR[i.confirmacion]} ${droppable ? 'cursor-grab active:cursor-grabbing' : ''} transition-all hover:border-[#ecb613]/50`}
+                className={`group flex items-center gap-2 px-3 py-2 rounded-xl border bg-[#0c0a0e] ${CONFIRM_COLOR[i.confirmacion]} ${droppable ? 'cursor-grab active:cursor-grabbing' : ''} transition-all hover:border-[#FFEEC8]/50`}
             >
-                <div className="w-2 h-2 rounded-full bg-[#ecb613] group-hover:animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-[#FFEEC8] group-hover:animate-pulse" />
                 <div className="flex-1 min-w-0">
                     <p className="text-xs font-bold text-white truncate">
                         {i.nombre} {i.apellidos}
@@ -456,7 +456,7 @@ export default function MesaMaestroSClass() {
                 {i.mesaId && (
                     <button
                         onClick={() => unassign(i.id)}
-                        className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-[#D94F4F] transition-all"
+                        className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-[#E5412D] transition-all"
                         title="Quitar de la mesa"
                     >
                         <X size={13} />
@@ -471,7 +471,7 @@ export default function MesaMaestroSClass() {
             {/* ─── Toolbar ─── */}
             <div className="flex flex-wrap items-center gap-3 mb-6 print:hidden">
                 <div className="flex items-center gap-2 flex-1 min-w-[220px] bg-[#0c0a0e] border border-white/10 rounded-2xl px-4 py-3">
-                    <Search size={16} className="text-[#ecb613]" />
+                    <Search size={16} className="text-[#FFEEC8]" />
                     <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -482,7 +482,7 @@ export default function MesaMaestroSClass() {
 
                 <button
                     onClick={() => openMesa(null)}
-                    className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.3)]"
+                    className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.3)]"
                 >
                     <Plus size={15} /> Mesa
                 </button>
@@ -494,7 +494,7 @@ export default function MesaMaestroSClass() {
                 </button>
                 <button
                     onClick={autoAsignar}
-                    className="px-5 py-3 rounded-2xl bg-white/5 hover:bg-[#ecb613] hover:text-black border border-white/15 text-white font-black text-xs uppercase tracking-widest flex items-center gap-2 transition-all"
+                    className="px-5 py-3 rounded-2xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black border border-white/15 text-white font-black text-xs uppercase tracking-widest flex items-center gap-2 transition-all"
                     title="Reparte invitados automáticamente manteniendo grupos juntos"
                 >
                     <Wand2 size={15} /> Auto-sentar
@@ -508,13 +508,13 @@ export default function MesaMaestroSClass() {
                 <div className="inline-flex bg-[#0c0a0e] border border-white/10 rounded-2xl p-1">
                     <button
                         onClick={() => setView('plano')}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all ${view === 'plano' ? 'bg-[#ecb613] text-black' : 'text-white/50 hover:text-white'}`}
+                        className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all ${view === 'plano' ? 'bg-[#FFEEC8] text-black' : 'text-white/50 hover:text-white'}`}
                     >
                         <LayoutGrid size={13} /> Plano
                     </button>
                     <button
                         onClick={() => setView('lista')}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all ${view === 'lista' ? 'bg-[#ecb613] text-black' : 'text-white/50 hover:text-white'}`}
+                        className={`px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all ${view === 'lista' ? 'bg-[#FFEEC8] text-black' : 'text-white/50 hover:text-white'}`}
                     >
                         <List size={13} /> Lista
                     </button>
@@ -523,15 +523,15 @@ export default function MesaMaestroSClass() {
 
             {/* ─── Métricas ─── */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
-                <Metrica icon={<Users size={16} />} label="Invitados" value={metrics.total} accent="text-[#ecb613]" />
+                <Metrica icon={<Users size={16} />} label="Invitados" value={metrics.total} accent="text-[#FFEEC8]" />
                 <Metrica icon={<CheckCircle2 size={16} />} label="Confirmados" value={metrics.confirmados} accent="text-emerald-300" />
                 <Metrica icon={<Armchair size={16} />} label="Capacidad" value={metrics.capacidad} accent="text-cyan-300" />
-                <Metrica icon={<Circle size={16} />} label="Ocupación" value={`${metrics.ocupacionPct}%`} accent="text-[#ecb613]" />
+                <Metrica icon={<Circle size={16} />} label="Ocupación" value={`${metrics.ocupacionPct}%`} accent="text-[#FFEEC8]" />
                 <Metrica
                     icon={<AlertTriangle size={16} />}
                     label="Sin sentar"
                     value={metrics.sinSentar}
-                    accent={metrics.sinSentar === 0 ? 'text-emerald-300' : 'text-[#D94F4F]'}
+                    accent={metrics.sinSentar === 0 ? 'text-emerald-300' : 'text-[#E5412D]'}
                 />
             </div>
 
@@ -539,7 +539,7 @@ export default function MesaMaestroSClass() {
             {(metrics.sobreMesas > 0 || metrics.gruposSeparados.length > 0) && (
                 <div className="mb-6 space-y-2 print:hidden">
                     {metrics.sobreMesas > 0 && (
-                        <div className="flex items-center gap-2 text-xs font-bold text-[#D94F4F] bg-[#D94F4F]/10 border border-[#D94F4F]/30 rounded-xl px-4 py-3">
+                        <div className="flex items-center gap-2 text-xs font-bold text-[#E5412D] bg-[#E5412D]/10 border border-[#E5412D]/30 rounded-xl px-4 py-3">
                             <AlertTriangle size={15} /> {metrics.sobreMesas} mesa(s) con sobrecapacidad
                         </div>
                     )}
@@ -557,7 +557,7 @@ export default function MesaMaestroSClass() {
                 <div className="rounded-3xl bg-[#0a080b] border border-white/10 p-5 space-y-3 print:hidden">
                     <div className="flex items-center justify-between">
                         <h3 className="font-syne font-black text-sm uppercase tracking-wider text-white flex items-center gap-2">
-                            <GripVertical size={14} className="text-[#ecb613]" /> Sin sentar
+                            <GripVertical size={14} className="text-[#FFEEC8]" /> Sin sentar
                         </h3>
                         <span className="text-[10px] font-mono text-white/40">{sinSentar.length}</span>
                     </div>
@@ -600,28 +600,28 @@ export default function MesaMaestroSClass() {
                                     }}
                                     onDragLeave={() => setDragOverId((cur) => (cur === m.id ? null : cur))}
                                     onDrop={(e) => onDropOnMesa(e, m.id)}
-                                    className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 ${color} ${isRound ? 'rounded-full' : 'rounded-2xl'} bg-[#0e0c10]/90 backdrop-blur-md flex flex-col items-center justify-center transition-all duration-300 cursor-move select-none ${dragOverId === m.id ? 'ring-2 ring-[#ecb613] scale-105' : ''
+                                    className={`absolute -translate-x-1/2 -translate-y-1/2 border-2 ${color} ${isRound ? 'rounded-full' : 'rounded-2xl'} bg-[#0e0c10]/90 backdrop-blur-md flex flex-col items-center justify-center transition-all duration-300 cursor-move select-none ${dragOverId === m.id ? 'ring-2 ring-[#FFEEC8] scale-105' : ''
                                         }`}
                                     style={{ left: `${m.x}%`, top: `${m.y}%`, width: size, height: isRound ? size : size * 0.7 }}
                                 >
-                                    <p className="font-syne font-black text-xs text-[#ecb613] uppercase tracking-wider truncate max-w-[90%]">{m.nombre}</p>
+                                    <p className="font-syne font-black text-xs text-[#FFEEC8] uppercase tracking-wider truncate max-w-[90%]">{m.nombre}</p>
                                     <p className="font-mono text-[10px] text-white/50">
                                         {ocupados}/{m.sillas}
                                     </p>
                                     {isRound && names.length > 0 && (
                                         <div className="flex -space-x-1.5 mt-0.5">
                                             {names.slice(0, 4).map((n, idx) => (
-                                                <span key={idx} className="w-4 h-4 rounded-full bg-[#ecb613]/25 border border-[#ecb613]/50 text-[7px] grid place-items-center text-[#ecb613]">
+                                                <span key={idx} className="w-4 h-4 rounded-full bg-[#FFEEC8]/25 border border-[#FFEEC8]/50 text-[7px] grid place-items-center text-[#FFEEC8]">
                                                     {n.charAt(0).toUpperCase()}
                                                 </span>
                                             ))}
                                         </div>
                                     )}
                                     <div className="absolute -bottom-2 -right-2 flex gap-1 print:hidden">
-                                        <button onClick={() => openMesa(m.id)} className="w-6 h-6 rounded-full bg-[#ecb613] text-black grid place-items-center transition-all hover:scale-110">
+                                        <button onClick={() => openMesa(m.id)} className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black grid place-items-center transition-all hover:scale-110">
                                             <Pencil size={11} />
                                         </button>
-                                        <button onClick={() => deleteMesa(m.id)} className="w-6 h-6 rounded-full bg-[#D94F4F] text-white grid place-items-center transition-all hover:scale-110">
+                                        <button onClick={() => deleteMesa(m.id)} className="w-6 h-6 rounded-full bg-[#E5412D] text-white grid place-items-center transition-all hover:scale-110">
                                             <Trash2 size={11} />
                                         </button>
                                     </div>
@@ -637,11 +637,11 @@ export default function MesaMaestroSClass() {
                                 <div key={m.id}>
                                     <div className="flex items-center justify-between mb-2">
                                         <h3 className="font-syne font-black text-sm uppercase text-white">
-                                            {m.nombre} <span className="font-mono text-[#ecb613]">({lista.length}/{m.sillas})</span>
+                                            {m.nombre} <span className="font-mono text-[#FFEEC8]">({lista.length}/{m.sillas})</span>
                                         </h3>
                                         <div className="flex gap-1 print:hidden">
-                                            <button onClick={() => openMesa(m.id)} className="text-white/40 hover:text-[#ecb613]"><Pencil size={14} /></button>
-                                            <button onClick={() => deleteMesa(m.id)} className="text-white/40 hover:text-[#D94F4F]"><Trash2 size={14} /></button>
+                                            <button onClick={() => openMesa(m.id)} className="text-white/40 hover:text-[#FFEEC8]"><Pencil size={14} /></button>
+                                            <button onClick={() => deleteMesa(m.id)} className="text-white/40 hover:text-[#E5412D]"><Trash2 size={14} /></button>
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -668,8 +668,8 @@ export default function MesaMaestroSClass() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
                     {filtrados.map((i) => (
-                        <div key={i.id} className="group flex items-center gap-3 px-3 py-2 rounded-xl border border-white/5 bg-[#0c0a0e] hover:border-[#ecb613]/40 transition-all">
-                            <div className="w-9 h-9 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 grid place-items-center text-[#ecb613] font-bold text-xs uppercase">
+                        <div key={i.id} className="group flex items-center gap-3 px-3 py-2 rounded-xl border border-white/5 bg-[#0c0a0e] hover:border-[#FFEEC8]/40 transition-all">
+                            <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 grid place-items-center text-[#FFEEC8] font-bold text-xs uppercase">
                                 {(i.nombre.charAt(0) + (i.apellidos?.charAt(0) ?? '')).toUpperCase()}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -682,8 +682,8 @@ export default function MesaMaestroSClass() {
                                 </p>
                             </div>
                             {i.alergias && <span className="text-[10px] text-amber-300" title={i.alergias}>⚠</span>}
-                            <button onClick={() => openInv(i.id)} className="text-white/40 hover:text-[#ecb613] transition-all"><Pencil size={14} /></button>
-                            <button onClick={() => deleteInv(i.id)} className="text-white/40 hover:text-[#D94F4F] transition-all"><Trash2 size={14} /></button>
+                            <button onClick={() => openInv(i.id)} className="text-white/40 hover:text-[#FFEEC8] transition-all"><Pencil size={14} /></button>
+                            <button onClick={() => deleteInv(i.id)} className="text-white/40 hover:text-[#E5412D] transition-all"><Trash2 size={14} /></button>
                         </div>
                     ))}
                 </div>
@@ -814,7 +814,7 @@ export default function MesaMaestroSClass() {
         }
         .btn-gold {
           flex: 1;
-          background: linear-gradient(90deg, #ecb613, #f5d77f);
+          background: linear-gradient(90deg, #FFEEC8, #f5d77f);
           color: #000;
           border: none;
           border-radius: 0.75rem;
@@ -856,7 +856,7 @@ export default function MesaMaestroSClass() {
 
 function Metrica({ icon, label, value, accent }: { icon: React.ReactNode; label: string; value: string | number; accent: string }) {
     return (
-        <div className="rounded-3xl bg-[#0a080b]/90 border border-white/10 backdrop-blur-md p-4 transition-all hover:border-[#ecb613]/40 hover:-translate-y-0.5">
+        <div className="rounded-3xl bg-[#0a080b]/90 border border-white/10 backdrop-blur-md p-4 transition-all hover:border-[#FFEEC8]/40 hover:-translate-y-0.5">
             <div className={`flex items-center gap-2 ${accent}`}>
                 <span className="p-1.5 rounded-lg bg-white/5">{icon}</span>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">{label}</span>

@@ -52,7 +52,7 @@ export default function OmnibusVertical() {
                             onClick={() => setActivePanel(key)}
                             className={`flex items-center gap-3 px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                                 isActive 
-                                ? 'bg-[#d4a855] text-black shadow-[0_0_30px_rgba(212,168,85,0.3)] scale-105' 
+                                ? 'bg-[#BDBAB3] text-black shadow-[0_0_30px_rgba(212,168,85,0.3)] scale-105' 
                                 : 'text-zinc-500 hover:text-white hover:bg-white/5'
                             }`}
                         >

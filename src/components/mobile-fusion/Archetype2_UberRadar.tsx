@@ -202,7 +202,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(unit.x, unit.y, 3.4, 0, Math.PI * 2);
-      ctx.fillStyle = '#ecb613';
+      ctx.fillStyle = '#FFEEC8';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(unit.x, unit.y, 5.4, 0, Math.PI * 2);
@@ -213,11 +213,11 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
       // Pines origen (Hub Méntrida) y destino (Madrid).
       ctx.beginPath();
       ctx.arc(origin.x, origin.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#ecb613';
+      ctx.fillStyle = '#FFEEC8';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(dest.x, dest.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#D94F4F';
+      ctx.fillStyle = '#E5412D';
       ctx.fill();
 
       rafRef.current = requestAnimationFrame(render);
@@ -253,7 +253,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
       <div className="grid grid-cols-3 gap-1.5 bg-black/60 border border-white/10 p-2 rounded-2xl backdrop-blur-xl">
         <div className="flex flex-col items-center justify-center py-1.5 rounded-xl bg-white/5 border border-white/5">
           <span className="text-[8px] font-mono uppercase tracking-widest text-white/40">ETA</span>
-          <span className="text-sm font-black font-mono text-[#ecb613] tabular-nums">{etaMinutes} MIN</span>
+          <span className="text-sm font-black font-mono text-[#FFEEC8] tabular-nums">{etaMinutes} MIN</span>
         </div>
         <div className="flex flex-col items-center justify-center py-1.5 rounded-xl bg-white/5 border border-white/5">
           <span className="text-[8px] font-mono uppercase tracking-widest text-white/40 flex items-center gap-1">
@@ -265,7 +265,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
         </div>
         <div className="flex flex-col items-center justify-center py-1.5 rounded-xl bg-white/5 border border-white/5">
           <span className="text-[8px] font-mono uppercase tracking-widest text-white/40 flex items-center gap-1">
-            <ShieldCheck size={9} className="text-[#ecb613]" /> PRESIÓN SONORA
+            <ShieldCheck size={9} className="text-[#FFEEC8]" /> PRESIÓN SONORA
           </span>
           <span className="text-[9px] font-black font-mono text-white text-center leading-tight">
             Homologada Ley 37/2003
@@ -281,13 +281,13 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
             : { scaleY: 1, scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: '50% 100%' }}
-          className="relative w-full h-56 rounded-3xl overflow-hidden border border-[#ecb613]/30 bg-[#09090d] shadow-2xl aura-glow-oled"
+          className="relative w-full h-56 rounded-3xl overflow-hidden border border-[#FFEEC8]/30 bg-[#09090d] shadow-2xl aura-glow-oled"
         >
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
           {/* Unidad Móvil (pin central) */}
           <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-            <div className="w-12 h-12 rounded-2xl bg-[#ecb613] text-black flex items-center justify-center shadow-lg shadow-[#ecb613]/40 border-2 border-white">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8] text-black flex items-center justify-center shadow-lg shadow-[#FFEEC8]/40 border-2 border-white">
               <Truck size={22} className="text-black stroke-[2.5]" />
             </div>
           </div>
@@ -303,8 +303,8 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
             <span className="font-black text-emerald-400">{wattsNeeded}W @ sonido profesional calibrado</span>
           </div>
 
-          <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-[#ecb613]/40 text-[9px] font-mono text-right z-10">
-            <span className="text-[#ecb613] block">GEODÉSICA HAVERSINE</span>
+          <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-xl border border-[#FFEEC8]/40 text-[9px] font-mono text-right z-10">
+            <span className="text-[#FFEEC8] block">GEODÉSICA HAVERSINE</span>
             <span className="font-black text-emerald-400">{GEODESIC_KM.toFixed(1)} KM</span>
           </div>
         </motion.div>
@@ -316,7 +316,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
             animate={{ opacity: 1, height: 176 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             style={{ x: '-50%' }}
-            className="pointer-events-none absolute left-1/2 top-56 w-[3px] rounded-full bg-gradient-to-b from-[#ecb613] via-[#f5c538] to-transparent shadow-[0_0_30px_6px_rgba(236,182,19,0.75)] z-40"
+            className="pointer-events-none absolute left-1/2 top-56 w-[3px] rounded-full bg-gradient-to-b from-[#FFEEC8] via-[#f5c538] to-transparent shadow-[0_0_30px_6px_rgba(236,182,19,0.75)] z-40"
           />
         )}
       </div>
@@ -334,14 +334,14 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
                 key={fmt.id}
                 onClick={() => setSelectedFormatId(fmt.id)}
                 className={`p-3 min-h-[48px] touch-manipulation rounded-2xl border text-left transition-all relative overflow-hidden ${isSelected
-                    ? 'bg-gradient-to-b from-[#ecb613]/15 to-[#15151c] border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                    ? 'bg-gradient-to-b from-[#FFEEC8]/15 to-[#15151c] border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                     : 'bg-[#101014] border-white/10 hover:border-white/20 text-white/70'
                   }`}
               >
                 {isSelected && (
-                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#ecb613] shadow-[0_0_8px_#ecb613]" />
+                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FFEEC8] shadow-[0_0_8px_#FFEEC8]" />
                 )}
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wide text-[#ecb613] block">
+                <span className="text-[9px] font-mono font-bold uppercase tracking-wide text-[#FFEEC8] block">
                   {fmt.musiciansCount === 1 ? 'Solista' : `${fmt.musiciansCount} Músicos`}
                 </span>
                 <h4 className="text-xs font-black text-white truncate">{fmt.name}</h4>
@@ -361,9 +361,9 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
         <div className="space-y-1.5">
           <div className="flex justify-between text-xs font-mono">
             <span className="text-white/60 flex items-center gap-1">
-              <MapPin size={12} className="text-[#ecb613]" /> Distancia desde Madrid
+              <MapPin size={12} className="text-[#FFEEC8]" /> Distancia desde Madrid
             </span>
-            <span className="font-black text-[#ecb613]">{distanceKm} km</span>
+            <span className="font-black text-[#FFEEC8]">{distanceKm} km</span>
           </div>
           <input
             type="range"
@@ -371,7 +371,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
             max="350"
             value={distanceKm}
             onChange={(e) => setDistanceKm(Number(e.target.value))}
-            className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+            className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
           />
           <div className="flex justify-between text-[9px] font-mono text-white/40">
             <span>0 km (Radio Urbano)</span>
@@ -384,7 +384,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
         <div className="space-y-1.5">
           <div className="flex justify-between text-xs font-mono">
             <span className="text-white/60 flex items-center gap-1">
-              <Users size={12} className="text-[#ecb613]" /> Asistentes (Pax)
+              <Users size={12} className="text-[#FFEEC8]" /> Asistentes (Pax)
             </span>
             <span className="font-black text-emerald-400">{paxCount} Invitados</span>
           </div>
@@ -407,7 +407,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
         {/* Live Acoustic Guarantee Badge */}
         <div className="bg-white/5 border border-white/10 p-2.5 rounded-2xl flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <Volume2 size={16} className="text-[#ecb613]" />
+            <Volume2 size={16} className="text-[#FFEEC8]" />
             <div>
               <span className="font-bold text-white block text-[11px]">Sonorización Bose F1 Incluida</span>
               <span className="text-[9px] text-white/50 font-mono">sonido profesional calibrado Homologados con Técnico in situ</span>
@@ -420,15 +420,15 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
       </div>
 
       {/* 💳 PRICING BREAKDOWN & INSTANT SLIDE-TO-DISPATCH */}
-      <div className="bg-gradient-to-b from-[#181820] to-[#0c0c10] border border-[#ecb613]/40 p-4 rounded-3xl space-y-3 aura-glow-oled">
+      <div className="bg-gradient-to-b from-[#181820] to-[#0c0c10] border border-[#FFEEC8]/40 p-4 rounded-3xl space-y-3 aura-glow-oled">
         <div className="flex justify-between items-end border-b border-white/10 pb-2.5">
           <div>
             <span className="text-[9px] font-mono text-white/50 block">PRESUPUESTO TOTAL CERRADO</span>
             <span className="text-2xl font-black text-white">{quote.total} €</span>
           </div>
           <div className="text-right">
-            <span className="text-[9px] font-mono text-[#ecb613] block">DEPÓSITO STRIPE</span>
-            <span className="text-base font-black text-[#ecb613]">100 €</span>
+            <span className="text-[9px] font-mono text-[#FFEEC8] block">DEPÓSITO STRIPE</span>
+            <span className="text-base font-black text-[#FFEEC8]">100 €</span>
           </div>
         </div>
 
@@ -443,7 +443,7 @@ export default function Archetype2_UberRadar({ onDispatch, initialFormatId, init
                 handleSlideComplete();
               }
             }}
-            className="w-12 h-12 rounded-xl bg-[#ecb613] text-black flex items-center justify-center cursor-grab active:cursor-grabbing shadow-lg z-20"
+            className="w-12 h-12 rounded-xl bg-[#FFEEC8] text-black flex items-center justify-center cursor-grab active:cursor-grabbing shadow-lg z-20"
           >
             <ArrowRight size={20} className="stroke-[3]" />
           </motion.div>

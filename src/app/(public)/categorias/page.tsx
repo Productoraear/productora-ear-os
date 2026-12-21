@@ -20,7 +20,7 @@ export default function CategoriasPage() {
   const { signal } = useSovereignContext();
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#d4a855] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#BDBAB3] selection:text-black">
       {/* Navigation Layer */}
       <PredatorNav />
 
@@ -34,8 +34,8 @@ export default function CategoriasPage() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-4 mb-4"
           >
-            <div className="h-[1px] w-12 bg-[#d4a855]/40" />
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#d4a855]">
+            <div className="h-[1px] w-12 bg-[#BDBAB3]/40" />
+            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#BDBAB3]">
               {signal.isB2G ? 'CENTRO DE CONTRATACIÓN PÚBLICA' : 'S-CLASS MARKETPLACE'}
             </span>
           </motion.div>

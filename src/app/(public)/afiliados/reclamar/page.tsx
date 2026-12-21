@@ -45,10 +45,10 @@ export default function AffiliateClaimPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#030305] text-white py-20 px-4 sm:px-6 lg:px-8 font-sans">
+        <div className="min-h-screen bg-[#080807] text-white py-20 px-4 sm:px-6 lg:px-8 font-sans">
             <div className="max-w-2xl mx-auto space-y-12">
                 <div className="text-center space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-bold font-syne uppercase tracking-tight text-[#ecb613]">
+                    <h1 className="text-4xl md:text-5xl font-bold font-syne uppercase tracking-tight text-[#FFEEC8]">
                         Reclama tu Código Soberano
                     </h1>
                     <p className="text-zinc-400 text-sm md:text-base max-w-xl mx-auto">
@@ -68,7 +68,7 @@ export default function AffiliateClaimPage() {
                                     required
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
-                                    className="w-full bg-black/50 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ecb613] transition-colors"
+                                    className="w-full bg-black/50 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#FFEEC8] transition-colors"
                                     placeholder="Ej. Finca Los Arcos"
                                 />
                             </div>
@@ -81,7 +81,7 @@ export default function AffiliateClaimPage() {
                                     required
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full bg-black/50 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#ecb613] transition-colors"
+                                    className="w-full bg-black/50 border border-zinc-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#FFEEC8] transition-colors"
                                     placeholder="correo@ejemplo.com"
                                 />
                             </div>
@@ -95,14 +95,14 @@ export default function AffiliateClaimPage() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full py-4 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-extrabold uppercase tracking-widest text-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                                className="w-full py-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-extrabold uppercase tracking-widest text-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                             >
                                 {loading ? "Generando SSOT Criptográfico..." : "Reclamar Código S-Class"}
                             </button>
                         </form>
                     </div>
                 ) : (
-                    <div className="bg-[#09090d]/80 border border-[#ecb613]/50 p-8 rounded-3xl shadow-2xl shadow-[#ecb613]/10 backdrop-blur-md text-center space-y-8 animate-in fade-in zoom-in duration-500">
+                    <div className="bg-[#09090d]/80 border border-[#FFEEC8]/50 p-8 rounded-3xl shadow-2xl shadow-[#FFEEC8]/10 backdrop-blur-md text-center space-y-8 animate-in fade-in zoom-in duration-500">
                         <div className="space-y-2">
                             <h2 className="text-2xl font-bold font-syne uppercase text-white">Alta Completada</h2>
                             <p className="text-zinc-400 text-sm">Este es tu identificador criptográfico único e inmutable.</p>
@@ -120,7 +120,7 @@ export default function AffiliateClaimPage() {
                                 </div>
                             </div>
                             <div className="mt-6 space-y-2">
-                                <div className="text-3xl font-mono font-bold text-[#ecb613] tracking-widest">{code}</div>
+                                <div className="text-3xl font-mono font-bold text-[#FFEEC8] tracking-widest">{code}</div>
                             </div>
                         </div>
 
@@ -134,7 +134,7 @@ export default function AffiliateClaimPage() {
                                 />
                                 <button 
                                     onClick={() => navigator.clipboard.writeText(`https://productoraear.com/?ref=${code}`)}
-                                    className="p-2 bg-zinc-900 rounded-lg hover:bg-[#ecb613] hover:text-black transition-colors"
+                                    className="p-2 bg-zinc-900 rounded-lg hover:bg-[#FFEEC8] hover:text-black transition-colors"
                                     title="Copiar Enlace"
                                 >
                                     <Link className="w-4 h-4" />
@@ -143,7 +143,7 @@ export default function AffiliateClaimPage() {
                         </div>
                         
                         <div className="pt-6 border-t border-zinc-900">
-                            <a href="/admin/afiliados" className="text-sm font-mono text-[#ecb613] hover:underline uppercase tracking-widest">
+                            <a href="/admin/afiliados" className="text-sm font-mono text-[#FFEEC8] hover:underline uppercase tracking-widest">
                                 Ir al Dashboard de Liquidaciones
                             </a>
                         </div>

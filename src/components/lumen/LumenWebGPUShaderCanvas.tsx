@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react';
 /**
  * LumenWebGPUShaderCanvas
  * Offscreen/WebGL2/WebGPU responsive shader ambient background.
- * Implements subtle OLED `#030305` fluid noise lighting inspired by HorizonX.
+ * Implements subtle OLED `#080807` fluid noise lighting inspired by HorizonX.
  * Renders in a decoupled animation loop with zero main-thread blockage.
  */
 export function LumenWebGPUShaderCanvas() {
@@ -63,10 +63,10 @@ export function LumenWebGPUShaderCanvas() {
         float mouseDist = length(p - vec2(mouseNorm.x, -mouseNorm.y));
         float mouseGlow = smoothstep(0.8, 0.0, mouseDist) * 0.15;
 
-        // OLED deep palette (#030305 base, subtle gold #ecb613 & cyan #ecb613 highlights)
-        vec3 colBase = vec3(0.012, 0.012, 0.02); // #030305
-        vec3 colGold = vec3(0.925, 0.714, 0.075); // #ecb613
-        vec3 colCyan = vec3(0.0, 0.898, 1.0);    // #ecb613
+        // OLED deep palette (#080807 base, subtle gold #FFEEC8 & cyan #FFEEC8 highlights)
+        vec3 colBase = vec3(0.012, 0.012, 0.02); // #080807
+        vec3 colGold = vec3(0.925, 0.714, 0.075); // #FFEEC8
+        vec3 colCyan = vec3(0.0, 0.898, 1.0);    // #FFEEC8
 
         float vignette = 1.0 - smoothstep(0.3, 1.4, length(p));
         float goldMask = smoothstep(0.2, 0.7, n) * 0.08;
@@ -187,7 +187,7 @@ export function LumenWebGPUShaderCanvas() {
       {/* Fallback ambient radial gradients */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(236,182,19,0.12),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,229,255,0.06),transparent_50%)]" />
-      <div className="absolute inset-0 bg-[#030305]/40 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 bg-[#080807]/40 backdrop-blur-[1px]" />
     </div>
   );
 }

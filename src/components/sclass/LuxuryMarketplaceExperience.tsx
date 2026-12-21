@@ -244,13 +244,13 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
     <div className={`w-full bg-[#050505] text-white flex flex-col justify-between overflow-x-hidden font-sans select-none ${isSimulator ? 'p-3 h-full' : 'p-4 sm:p-8 min-h-screen'}`}>
 
       {/* Background Ambient Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[300px] rounded-full blur-[140px] bg-[#ecb613]/10 pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[300px] rounded-full blur-[140px] bg-[#FFEEC8]/10 pointer-events-none" />
 
       {/* 👑 TOP LUXURY HEADER */}
       <div className="w-full max-w-md mx-auto mb-3 relative z-20 space-y-2.5">
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
             <span className="text-[9px] font-mono font-black uppercase text-white tracking-widest">
               S-CLASS MARKETPLACE
             </span>
@@ -275,7 +275,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id as any)}
                 className={`py-2 px-1 rounded-xl text-[9px] font-mono font-bold transition-all flex flex-col items-center justify-center gap-0.5 ${isSel
-                    ? 'bg-[#ecb613] text-black shadow-md scale-[1.02]'
+                    ? 'bg-[#FFEEC8] text-black shadow-md scale-[1.02]'
                     : 'text-white/50 hover:text-white hover:bg-white/5'
                   }`}
               >
@@ -296,13 +296,13 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
               key={item.id}
               onClick={() => setSelectedItem(item)}
               className={`rounded-3xl border p-3.5 transition-all cursor-pointer relative overflow-hidden ${isSelected
-                  ? 'bg-gradient-to-r from-[#181824] via-[#12121a] to-[#0c0c12] border-[#ecb613] shadow-xl shadow-[#ecb613]/10 scale-[1.01]'
+                  ? 'bg-gradient-to-r from-[#181824] via-[#12121a] to-[#0c0c12] border-[#FFEEC8] shadow-xl shadow-[#FFEEC8]/10 scale-[1.01]'
                   : 'bg-[#0d0d14] border-white/10 hover:border-white/20'
                 }`}
             >
               {/* Badge & Rating */}
               <div className="flex items-center justify-between mb-2">
-                <span className="px-2 py-0.5 rounded-full bg-[#ecb613] text-black text-[8px] font-mono font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[8px] font-mono font-black uppercase tracking-wider">
                   {item.badge}
                 </span>
                 <div className="flex items-center gap-1 text-[10px] font-mono text-amber-400">
@@ -323,7 +323,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
                     sizes="80px"
                     className="object-cover group-hover:scale-105 transition-transform"
                   />
-                  <span className="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[7px] font-mono text-[#ecb613]">
+                  <span className="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[7px] font-mono text-[#FFEEC8]">
                     {item.affinity}
                   </span>
                 </div>
@@ -332,7 +332,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
                   <h3 className="text-xs font-black uppercase text-white truncate font-syne">
                     {item.title}
                   </h3>
-                  <p className="text-[9px] font-mono text-[#ecb613] truncate">
+                  <p className="text-[9px] font-mono text-[#FFEEC8] truncate">
                     {item.subtitle}
                   </p>
                   <p className="text-[8px] text-white/50 line-clamp-2 font-light leading-snug">
@@ -345,7 +345,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
               <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-white/5">
                 <div>
                   <span className="text-[8px] font-mono text-white/40 block">Tarifa Oficial</span>
-                  <span className="text-xs font-black text-[#ecb613] font-mono">
+                  <span className="text-xs font-black text-[#FFEEC8] font-mono">
                     {item.basePrice} € <span className="text-[8px] font-normal text-white/50">/ {item.unit}</span>
                   </span>
                 </div>
@@ -367,7 +367,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
       {/* 🎚️ INTERACTIVE SPEC CALCULATOR DRAWER */}
       <div className="w-full max-w-md mx-auto mt-3 bg-[#0e0e16] p-3.5 rounded-3xl border border-white/15 space-y-2.5 shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-          <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613]">
+          <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8]">
             Cotizador en Vivo // {selectedItem.title}
           </span>
           <span className="text-[9px] font-mono text-white/60">
@@ -381,7 +381,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
             <div>
               <div className="flex justify-between text-[9px] font-mono text-white/70 mb-0.5">
                 <span>Número de Asistentes</span>
-                <span className="text-[#ecb613] font-bold">{paxCount} PAX</span>
+                <span className="text-[#FFEEC8] font-bold">{paxCount} PAX</span>
               </div>
               <input
                 type="range"
@@ -389,7 +389,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
                 max={350}
                 value={paxCount}
                 onChange={e => setPaxCount(Number(e.target.value))}
-                className="w-full accent-[#ecb613] h-1 bg-white/10 rounded-lg cursor-pointer"
+                className="w-full accent-[#FFEEC8] h-1 bg-white/10 rounded-lg cursor-pointer"
               />
             </div>
           )}
@@ -397,7 +397,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
           <div>
             <div className="flex justify-between text-[9px] font-mono text-white/70 mb-0.5">
               <span>Desplazamiento desde Madrid</span>
-              <span className="text-[#ecb613] font-bold">{distanceKm} KM</span>
+              <span className="text-[#FFEEC8] font-bold">{distanceKm} KM</span>
             </div>
             <input
               type="range"
@@ -405,7 +405,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
               max={250}
               value={distanceKm}
               onChange={e => setDistanceKm(Number(e.target.value))}
-              className="w-full accent-[#ecb613] h-1 bg-white/10 rounded-lg cursor-pointer"
+              className="w-full accent-[#FFEEC8] h-1 bg-white/10 rounded-lg cursor-pointer"
             />
           </div>
         </div>
@@ -414,7 +414,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
         <div className="bg-black/50 p-2.5 rounded-2xl border border-white/10 flex items-center justify-between">
           <div>
             <span className="text-[8px] font-mono text-white/50 uppercase block">Presupuesto Cerrado</span>
-            <span className="text-sm font-black text-[#ecb613] font-mono">
+            <span className="text-sm font-black text-[#FFEEC8] font-mono">
               {calculatedTotal} €
             </span>
           </div>
@@ -430,7 +430,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
             onClick={() => setIsLocked(!isLocked)}
             className={`w-full py-3.5 px-4 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer transition-all ${isLocked
                 ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/25'
-                : 'bg-gradient-to-r from-[#ecb613] to-[#d99f0b] text-black shadow-lg shadow-[#ecb613]/25 hover:brightness-110 active:scale-95'
+                : 'bg-gradient-to-r from-[#FFEEC8] to-[#d99f0b] text-black shadow-lg shadow-[#FFEEC8]/25 hover:brightness-110 active:scale-95'
               }`}
           >
             <div className="flex items-center gap-1.5">

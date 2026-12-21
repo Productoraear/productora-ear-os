@@ -35,7 +35,7 @@ export function GhostTracker() {
       </div>
 
       <h3 className="text-sm font-black uppercase tracking-[0.3em] mb-8 flex items-center gap-3 italic">
-        <Navigation size={16} className="text-[#ecb613]" /> Ghost Tracking Network
+        <Navigation size={16} className="text-[#FFEEC8]" /> Ghost Tracking Network
       </h3>
 
       <div className="space-y-6 relative z-10">
@@ -47,11 +47,11 @@ export function GhostTracker() {
             className="p-6 bg-white/[0.02] border border-white/5 rounded-2xl flex items-center justify-between group hover:bg-white/[0.04] transition-all"
           >
             <div className="flex items-center gap-6">
-              <div className={`p-4 rounded-xl border ${unit.status === 'In Transit' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' : 'bg-[#ecb613]/10 border-[#ecb613]/20 text-[#ecb613]'}`}>
+              <div className={`p-4 rounded-xl border ${unit.status === 'In Transit' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' : 'bg-[#FFEEC8]/10 border-[#FFEEC8]/20 text-[#FFEEC8]'}`}>
                 {unit.status === 'In Transit' ? <Truck size={24} /> : <Box size={24} />}
               </div>
               <div>
-                <h4 className="text-sm font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition-colors">{unit.name}</h4>
+                <h4 className="text-sm font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition-colors">{unit.name}</h4>
                 <div className="flex items-center gap-3 mt-1">
                   <span className="text-[10px] font-black text-white/40 uppercase flex items-center gap-1">
                     <MapPin size={10} /> GPS: {unit.coords.lat}, {unit.coords.lng}
@@ -69,7 +69,7 @@ export function GhostTracker() {
               <motion.div 
                 animate={{ x: [-100, 100] }}
                 transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#ecb613]/40 to-transparent"
+                className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#FFEEC8]/40 to-transparent"
               />
             </div>
           </motion.div>

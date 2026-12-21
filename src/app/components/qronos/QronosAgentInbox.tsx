@@ -106,7 +106,7 @@ export function QronosAgentInbox({ className = '' }: { className?: string }) {
       <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
         <div className="flex items-center gap-2.5">
           <div className="text-base font-semibold text-white/90">Bandeja de Agentes (Action Queue)</div>
-          <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#ecb613]">
+          <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#FFEEC8]">
             {items.filter((i) => i.actionRequired).length} PENDIENTES
           </span>
         </div>
@@ -116,7 +116,7 @@ export function QronosAgentInbox({ className = '' }: { className?: string }) {
           <button
             onClick={() => setFilter(filter === 'actions' ? 'all' : 'actions')}
             className={`px-2.5 py-1 rounded-md text-xs font-mono transition-colors ${
-              filter === 'actions' ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white bg-white/[0.04]'
+              filter === 'actions' ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white bg-white/[0.04]'
             }`}
           >
             Acciones
@@ -173,7 +173,7 @@ export function QronosAgentInbox({ className = '' }: { className?: string }) {
                 {/* DETALLES DEL PAYLOAD DE ACCIÓN */}
                 {item.actionRequired && item.actionPayload && (
                   <div className="mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-md bg-black/50 border border-zinc-800 px-2.5 py-1.5 font-mono text-[11px] text-zinc-300">
-                    <span className="text-[#ecb613] font-bold">{item.actionPayload.amount}</span>
+                    <span className="text-[#FFEEC8] font-bold">{item.actionPayload.amount}</span>
                     <span className="text-zinc-500">·</span>
                     <span className="text-zinc-400">{item.actionPayload.recipient}</span>
                     <span className="text-zinc-500">·</span>

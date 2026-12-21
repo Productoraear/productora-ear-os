@@ -37,10 +37,10 @@ const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <Link href="/" onClick={closeMenus} className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-[#ecb613] rounded-xl flex items-center justify-center text-black group-hover:rotate-6 transition-transform shadow-[0_0_20px_rgba(236,182,19,0.3)]">
+            <div className="w-10 h-10 bg-[#FFEEC8] rounded-xl flex items-center justify-center text-black group-hover:rotate-6 transition-transform shadow-[0_0_20px_rgba(236,182,19,0.3)]">
               <Shield size={20} />
             </div>
-            <span className={`font-display text-xl font-black tracking-tighter transition-colors ${isScrolled ? 'text-[#ecb613]' : 'text-white'} group-hover:text-[#ecb613]`}>
+            <span className={`font-display text-xl font-black tracking-tighter transition-colors ${isScrolled ? 'text-[#FFEEC8]' : 'text-white'} group-hover:text-[#FFEEC8]`}>
               EAR <span className="text-white/40 font-light">OS</span>
             </span>
           </Link>
@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
               <Link 
                 key={item.name} 
                 href={item.path} 
-                className="px-4 py-2 text-white/60 hover:text-[#ecb613] hover:bg-white/5 rounded-lg transition-all"
+                className="px-4 py-2 text-white/60 hover:text-[#FFEEC8] hover:bg-white/5 rounded-lg transition-all"
               >
                 {item.name}
               </Link>
@@ -58,11 +58,11 @@ const Navbar: React.FC = () => {
             
             <SClassOmniNavigator />
 
-            <Link href="/acg" className="ml-2 px-5 py-2.5 bg-white/5 border border-[#D94F4F]/40 text-[#D94F4F] hover:bg-[#D94F4F]/10 transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px] uppercase tracking-wider">
+            <Link href="/acg" className="ml-2 px-5 py-2.5 bg-white/5 border border-[#E5412D]/40 text-[#E5412D] hover:bg-[#E5412D]/10 transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px] uppercase tracking-wider">
               <Zap size={14} /> ACG Reserva
             </Link>
 
-            <Link href="/the-signal" className="ml-2 px-6 py-2.5 bg-[#ecb613] text-black hover:shadow-[0_0_25px_rgba(236,182,19,0.4)] transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px]">
+            <Link href="/the-signal" className="ml-2 px-6 py-2.5 bg-[#FFEEC8] text-black hover:shadow-[0_0_25px_rgba(236,182,19,0.4)] transition-all duration-500 font-black flex items-center gap-2 rounded-xl text-[9px]">
               <Radio size={14} className="animate-pulse"/> THE SIGNAL
             </Link>
           </div>
@@ -93,7 +93,7 @@ const Navbar: React.FC = () => {
                 key={item.name} 
                 href={item.path} 
                 onClick={closeMenus} 
-                className="text-white text-3xl font-black uppercase tracking-tighter border-b border-white/5 pb-4 hover:text-[#ecb613] transition-colors"
+                className="text-white text-3xl font-black uppercase tracking-tighter border-b border-white/5 pb-4 hover:text-[#FFEEC8] transition-colors"
               >
                 {item.name}
               </Link>
@@ -103,7 +103,7 @@ const Navbar: React.FC = () => {
               href="/acg" 
               onClick={closeMenus} 
               aria-label="Acceder al Autonomous Commerce Grid"
-              className="w-full py-5 bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-[#D94F4F] font-black uppercase tracking-widest mt-8 flex items-center justify-center gap-3 rounded-2xl text-sm"
+              className="w-full py-5 bg-[#E5412D]/10 border border-[#E5412D]/40 text-[#E5412D] font-black uppercase tracking-widest mt-8 flex items-center justify-center gap-3 rounded-2xl text-sm"
             >
                <Zap size={20} /> MODO ACG · Reserva Directa
             </Link>
@@ -112,7 +112,7 @@ const Navbar: React.FC = () => {
               href="/the-signal" 
               onClick={closeMenus} 
               aria-label="Acceder a The Signal"
-              className="w-full py-5 bg-[#ecb613] text-black font-black uppercase tracking-widest mt-4 flex items-center justify-center gap-3 rounded-2xl shadow-[0_0_30px_rgba(236,182,19,0.3)] text-sm"
+              className="w-full py-5 bg-[#FFEEC8] text-black font-black uppercase tracking-widest mt-4 flex items-center justify-center gap-3 rounded-2xl shadow-[0_0_30px_rgba(236,182,19,0.3)] text-sm"
             >
                <Radio size={20} className="animate-pulse" /> THE SIGNAL
             </Link>

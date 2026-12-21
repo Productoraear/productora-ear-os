@@ -281,7 +281,7 @@ export function SovereignCollectiveEventBuilder({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-mono">
-            <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>ARQUITECTURA DE EVENTO MULTI-PROVEEDOR · {services.length} CASILLAS INTELIGENTES</span>
           </div>
           <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">{scopeLabel}</p>
@@ -294,20 +294,20 @@ export function SovereignCollectiveEventBuilder({
         </div>
 
         {/* Resumen flotante de selección colectiva */}
-        <div className="p-4 rounded-2xl bg-zinc-900 border border-[#ecb613]/30 flex items-center gap-4 shrink-0">
+        <div className="p-4 rounded-2xl bg-zinc-900 border border-[#FFEEC8]/30 flex items-center gap-4 shrink-0">
           <div>
             <div className="text-[10px] font-mono text-zinc-400 uppercase">Proveedores Coordinados</div>
             <div className="text-xl font-bold font-mono text-white">
               {totalProvidersCount} / {services.length} Servicios
             </div>
-            <div className="text-xs font-mono text-[#ecb613] font-bold">
+            <div className="text-xs font-mono text-[#FFEEC8] font-bold">
               Subtotal: {subtotalEur.toLocaleString('es-ES')} €
             </div>
           </div>
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="px-4 py-2.5 rounded-xl bg-[#ecb613] text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer shadow-lg shadow-amber-500/20"
+            className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] text-zinc-950 font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer shadow-lg shadow-amber-500/20"
           >
             Ver Bolsa ({items.length})
           </button>
@@ -326,7 +326,7 @@ export function SovereignCollectiveEventBuilder({
               onClick={() => toggleService(service)}
               className={`relative p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between gap-4 select-none ${
                 active
-                  ? 'bg-amber-950/20 border-[#ecb613] shadow-lg shadow-[#ecb613]/10 scale-[1.01]'
+                  ? 'bg-amber-950/20 border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10 scale-[1.01]'
                   : 'bg-zinc-900/60 border-white/5 hover:border-white/20 hover:bg-zinc-900/90'
               }`}
             >
@@ -335,7 +335,7 @@ export function SovereignCollectiveEventBuilder({
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
                       active
-                        ? 'bg-[#ecb613] text-zinc-950 font-bold'
+                        ? 'bg-[#FFEEC8] text-zinc-950 font-bold'
                         : 'bg-white/5 text-zinc-400 border border-white/10'
                     }`}
                   >
@@ -351,7 +351,7 @@ export function SovereignCollectiveEventBuilder({
                     <div
                       className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all ${
                         active
-                          ? 'bg-[#ecb613] border-[#ecb613] text-zinc-950'
+                          ? 'bg-[#FFEEC8] border-[#FFEEC8] text-zinc-950'
                           : 'border-white/20 text-transparent'
                       }`}
                     >
@@ -362,7 +362,7 @@ export function SovereignCollectiveEventBuilder({
 
                 <div>
                   <h3 className="text-base font-bold text-white font-display">{service.title}</h3>
-                  <div className="text-[11px] font-mono text-[#ecb613] mt-0.5">{service.providerName}</div>
+                  <div className="text-[11px] font-mono text-[#FFEEC8] mt-0.5">{service.providerName}</div>
                   <p className="text-xs text-zinc-400 mt-1 leading-relaxed font-sans">{service.description}</p>
                 </div>
               </div>
@@ -374,7 +374,7 @@ export function SovereignCollectiveEventBuilder({
                 </div>
                 <div className="text-right">
                   <span className="text-zinc-500 text-[10px] block">En Pack</span>
-                  <span className="text-[#ecb613] font-extrabold">{service.priceEur.toLocaleString('es-ES')} €</span>
+                  <span className="text-[#FFEEC8] font-extrabold">{service.priceEur.toLocaleString('es-ES')} €</span>
                 </div>
               </div>
             </div>
@@ -383,9 +383,9 @@ export function SovereignCollectiveEventBuilder({
       </div>
 
       {/* Dock de Cierre de Expediente Colectivo */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-zinc-900 via-[#141209] to-zinc-900 border border-[#ecb613]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-zinc-900 via-[#141209] to-zinc-900 border border-[#FFEEC8]/30 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-[#ecb613]">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-[#FFEEC8]">
             <ShieldCheck className="w-4 h-4" />
             <span>UN SOLO CONTRATO · EXPEDIENTE CENTRALIZADO</span>
           </div>
@@ -407,7 +407,7 @@ export function SovereignCollectiveEventBuilder({
           </button>
           <a
             href="/checkout"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-zinc-950 font-mono text-xs font-extrabold uppercase tracking-wider transition-all shadow-xl shadow-amber-500/20 hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-zinc-950 font-mono text-xs font-extrabold uppercase tracking-wider transition-all shadow-xl shadow-amber-500/20 hover:scale-105 active:scale-95"
           >
             <span>Bloquear Fecha VIP ({DEPOSITO_STRIPE_EUR} €)</span>
             <ArrowRight className="w-4 h-4" />

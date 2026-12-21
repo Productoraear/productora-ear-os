@@ -8,12 +8,12 @@
 :root {
   /* 🎨 Unified Color Palette (Silent Obsidian & S-Class Gold) */
   --ear-bg: #050505;
-  --ear-surface: #0a0a0a;
-  --ear-surface-2: #141414;
+  --ear-surface: #11110F;
+  --ear-surface-2: #1A1A17;
   --ear-muted: #a1a1aa;
   --ear-text: #f5f1e8;
-  --ear-accent: #ecb613; 
-  --ear-accent-2: #49d6b5; 
+  --ear-accent: #FFEEC8; 
+  --ear-accent-2: #FFEEC8; 
   --ear-danger: #ff4d4d;
   --ear-success: #10b981;
 

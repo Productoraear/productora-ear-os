@@ -90,7 +90,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030305",
+  themeColor: "#080807",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -189,7 +189,7 @@ const WRAPPER_CLASSES: string = [
   "[&_button:focus-visible]:ring-2 [&_a:focus-visible]:ring-2",
   "[&_button:focus-visible]:ring-white/40 [&_a:focus-visible]:ring-white/40",
   "[&_button:focus-visible]:ring-offset-2 [&_a:focus-visible]:ring-offset-2",
-  "[&_button:focus-visible]:ring-offset-[#030305] [&_a:focus-visible]:ring-offset-[#030305]",
+  "[&_button:focus-visible]:ring-offset-[#080807] [&_a:focus-visible]:ring-offset-[#080807]",
   "[&_input]:transition-[border-color,box-shadow,background-color] [&_input]:duration-200 [&_input]:ease-out",
   "[&_select]:transition-[border-color,box-shadow,background-color] [&_select]:duration-200 [&_select]:ease-out",
   "[&_textarea]:transition-[border-color,box-shadow,background-color] [&_textarea]:duration-200 [&_textarea]:ease-out",
@@ -197,7 +197,7 @@ const WRAPPER_CLASSES: string = [
   "[&_input:focus-visible]:ring-2 [&_select:focus-visible]:ring-2 [&_textarea:focus-visible]:ring-2",
   "[&_input:focus-visible]:ring-white/30 [&_select:focus-visible]:ring-white/30 [&_textarea:focus-visible]:ring-white/30",
   "[&_input:focus-visible]:ring-offset-2 [&_select:focus-visible]:ring-offset-2 [&_textarea:focus-visible]:ring-offset-2",
-  "[&_input:focus-visible]:ring-offset-[#030305] [&_select:focus-visible]:ring-offset-[#030305] [&_textarea:focus-visible]:ring-offset-[#030305]",
+  "[&_input:focus-visible]:ring-offset-[#080807] [&_select:focus-visible]:ring-offset-[#080807] [&_textarea:focus-visible]:ring-offset-[#080807]",
   "motion-reduce:[&_button]:transition-none motion-reduce:[&_a]:transition-none",
   "motion-reduce:[&_button:hover]:translate-y-0 motion-reduce:[&_a:hover]:translate-y-0",
   "motion-reduce:[&_button:active]:scale-100 motion-reduce:[&_a:active]:scale-100",
@@ -220,7 +220,7 @@ const KEYFRAMES_CSS: string = `
 export default function RegisterPage(): ReactElement {
   return (
     <main
-      className="relative flex min-h-screen w-full flex-col items-center justify-start overflow-x-hidden bg-[#030305] text-white antialiased selection:bg-white/15 selection:text-white"
+      className="relative flex min-h-screen w-full flex-col items-center justify-start overflow-x-hidden bg-[#080807] text-white antialiased selection:bg-white/15 selection:text-white"
       style={{ WebkitTapHighlightColor: "transparent" }}
     >
       <script

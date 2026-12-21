@@ -19,7 +19,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
 
   const assigneeBars = [
     { label: 'EA', name: 'Edwin Agudelo', top: 22, mid: 46, bot: 14, color: 'bg-rose-500' },
-    { label: 'QW', name: 'Qwen 27B Local', top: 19, mid: 41, bot: 12, color: 'bg-[#ecb613]' },
+    { label: 'QW', name: 'Qwen 27B Local', top: 19, mid: 41, bot: 12, color: 'bg-[#FFEEC8]' },
     { label: 'DS', name: 'DeepSeek Local', top: 17, mid: 37, bot: 11, color: 'bg-cyan-500' },
     { label: 'CL', name: 'Claude Architect', top: 17, mid: 37, bot: 11, color: 'bg-indigo-500' },
     { label: 'SN', name: 'Sentinel Reaper', top: 16, mid: 36, bot: 10, color: 'bg-emerald-500' },
@@ -40,7 +40,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
       {/* HEADER */}
       <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 text-sm">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-[#ecb613]" />
+          <Activity className="w-4 h-4 text-[#FFEEC8]" />
           <span className="font-display font-semibold text-white">Telemetría de Agentes & Rendimiento S-Class</span>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
@@ -62,7 +62,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
         {/* Card 2 */}
         <div className="rounded-lg border border-white/[0.08] bg-zinc-900/60 p-4">
           <p className="text-xs text-white/50 font-mono uppercase tracking-wider">Tareas en Progreso Local</p>
-          <p className="mt-1.5 text-2xl font-bold text-[#ecb613] font-mono">1.128</p>
+          <p className="mt-1.5 text-2xl font-bold text-[#FFEEC8] font-mono">1.128</p>
           <p className="mt-1 text-[11px] text-white/40 font-mono">100% Bare-Metal Ollama</p>
         </div>
 
@@ -90,7 +90,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
           {/* BARRA CON ANIMACIÓN DE ESCANER LÁSER QRONOS */}
           <div className="relative mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.1] after:pointer-events-none after:absolute after:inset-y-0 after:w-10 after:bg-gradient-to-r after:from-transparent after:via-white/70 after:to-transparent after:animate-[budget-meter-scan_4.5s_ease-in-out_infinite]">
             <div 
-              className="h-full rounded-full bg-gradient-to-r from-[#ecb613] via-amber-300 to-emerald-400 shadow-[0_0_8px_rgba(236,182,19,0.5)]" 
+              className="h-full rounded-full bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-emerald-400 shadow-[0_0_8px_rgba(236,182,19,0.5)]" 
               style={{ width: '68.4%' }} 
             />
           </div>
@@ -125,7 +125,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
                 <div key={idx} className="flex flex-col items-center h-full justify-end group">
                   <div className="w-full max-w-[12px] flex flex-col justify-end rounded-t overflow-hidden">
                     <div className="bg-slate-200" style={{ height: `${b.top}%` }} title="Completadas" />
-                    <div className="bg-[#ecb613]" style={{ height: `${b.mid}%` }} title="En Proceso" />
+                    <div className="bg-[#FFEEC8]" style={{ height: `${b.mid}%` }} title="En Proceso" />
                     <div className="bg-amber-600" style={{ height: `${b.bot}%` }} title="En Revisión" />
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
                 <tr className="border-b border-white/[0.08] text-white/40 text-[10px]">
                   <th className="pb-2 font-normal">Proyecto</th>
                   <th className="pb-2 font-normal text-right">Tareas</th>
-                  <th className="pb-2 font-normal text-right text-[#ecb613]">Qwen 27B</th>
+                  <th className="pb-2 font-normal text-right text-[#FFEEC8]">Qwen 27B</th>
                   <th className="pb-2 font-normal text-right text-cyan-300">DeepSeek</th>
                   <th className="pb-2 font-normal text-right text-rose-300">Edwin / Cl</th>
                 </tr>
@@ -168,7 +168,7 @@ export function QronosInsightsDashboard({ className = '' }: { className?: string
                   <tr key={idx} className="hover:bg-white/[0.02]">
                     <td className="py-2 text-white/80 truncate max-w-[150px]">{row.name}</td>
                     <td className="py-2 text-right text-white/60">{row.tasks}</td>
-                    <td className="py-2 text-right text-[#ecb613]">{row.qwen}</td>
+                    <td className="py-2 text-right text-[#FFEEC8]">{row.qwen}</td>
                     <td className="py-2 text-right text-cyan-400">{row.deepseek}</td>
                     <td className="py-2 text-right text-rose-400">{row.claude}</td>
                   </tr>

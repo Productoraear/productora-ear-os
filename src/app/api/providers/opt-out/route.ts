@@ -157,7 +157,7 @@ export async function GET(req: NextRequest) {
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin: 0 0 14px 0;
-      color: #ecb613;
+      color: #FFEEC8;
     }
     p { font-size: 14px; line-height: 1.6; color: #a1a1aa; margin-bottom: 20px; }
     .badge {
@@ -176,7 +176,7 @@ export async function GET(req: NextRequest) {
       display: block;
       width: 100%;
       padding: 14px 20px;
-      background: #ecb613;
+      background: #FFEEC8;
       color: #000000;
       text-decoration: none;
       border-radius: 14px;
@@ -264,7 +264,7 @@ export async function GET(req: NextRequest) {
     }
     .prov-title {
       font-size: 15px;
-      color: #AAD6CD;
+      color: #FFEEC8;
       margin-bottom: 20px;
       font-weight: 600;
     }
@@ -312,7 +312,7 @@ export async function GET(req: NextRequest) {
       transition: border-color 0.2s;
     }
     .input-group input:focus, .input-group select:focus {
-      border-color: #ecb613;
+      border-color: #FFEEC8;
     }
     .benefits-banner {
       background: linear-gradient(135deg, rgba(236,182,19,0.08), rgba(37,141,205,0.08));
@@ -325,7 +325,7 @@ export async function GET(req: NextRequest) {
     .benefits-banner h3 {
       margin: 0 0 10px 0;
       font-size: 14px;
-      color: #ecb613;
+      color: #FFEEC8;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -341,7 +341,7 @@ export async function GET(req: NextRequest) {
       display: block;
       width: 100%;
       padding: 15px;
-      background: linear-gradient(135deg, #ecb613, #f59e0b);
+      background: linear-gradient(135deg, #FFEEC8, #f59e0b);
       color: #000000;
       text-decoration: none;
       border-radius: 14px;
@@ -453,14 +453,14 @@ export async function GET(req: NextRequest) {
 
     <!-- PASO 2: OTP & DECISIÓN DEL TITULAR ACREDITADO (OCULTO INICIALMENTE) -->
     <div class="step-box" id="step2Box" style="display:none;">
-      <h4 style="margin:0 0 10px 0; font-size:14px; color:#ecb613;">Paso 2: Código de Autorización de Seguridad</h4>
+      <h4 style="margin:0 0 10px 0; font-size:14px; color:#FFEEC8;">Paso 2: Código de Autorización de Seguridad</h4>
       <p style="font-size:12px; color:#a1a1aa; margin-bottom:14px;">
         Hemos generado un código de verificación para garantizar que solo tú puedes gestionar la presencia de <strong>${provInfo.name}</strong>.
       </p>
 
-      <div style="background:#000; border:1px solid #ecb613; padding:12px; border-radius:12px; margin-bottom:16px; font-family:monospace; text-align:center;">
+      <div style="background:#000; border:1px solid #FFEEC8; padding:12px; border-radius:12px; margin-bottom:16px; font-family:monospace; text-align:center;">
         <span style="color:#71717a; font-size:11px;">Código OTP de Demostración:</span>
-        <div style="font-size:22px; font-weight:bold; color:#ecb613; letter-spacing:4px;" id="demoOtp">784920</div>
+        <div style="font-size:22px; font-weight:bold; color:#FFEEC8; letter-spacing:4px;" id="demoOtp">784920</div>
       </div>
 
       <div class="input-group">

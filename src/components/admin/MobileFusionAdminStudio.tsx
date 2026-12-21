@@ -39,7 +39,7 @@ export const PRESET_COMBOS = [
       authority: 'superhost-split',
       cta: 'slide-lock'
     },
-    color: '#ecb613'
+    color: '#FFEEC8'
   },
   {
     id: 'combo-b2b-logistics',
@@ -284,7 +284,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#ecb613] text-black text-[10px] font-black uppercase tracking-widest font-mono">
+            <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] font-black uppercase tracking-widest font-mono">
               ESTUDIO MODULAR S-CLASS
             </span>
             <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
@@ -314,7 +314,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
           <button
             onClick={handleSaveCustom}
-            className="py-2.5 px-5 rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all"
+            className="py-2.5 px-5 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all"
           >
             <Save size={16} aria-hidden="true" />
             <span>Guardar Configuración</span>
@@ -329,7 +329,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
           aria-pressed={activeTab === 'homepage'}
           aria-label="Portada Activa"
           className={`py-2 px-3.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${activeTab === 'homepage'
-            ? 'bg-[#ecb613] text-black shadow-md'
+            ? 'bg-[#FFEEC8] text-black shadow-md'
             : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
         >
@@ -342,7 +342,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
           aria-pressed={activeTab === 'editorial-lego'}
           aria-label="Lego 4 Perfiles"
           className={`py-2 px-3.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${activeTab === 'editorial-lego'
-            ? 'bg-[#ecb613] text-black shadow-md'
+            ? 'bg-[#FFEEC8] text-black shadow-md'
             : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
         >
@@ -355,7 +355,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
           aria-pressed={activeTab === 'custom'}
           aria-label="Mezclador Lego"
           className={`py-2 px-3.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${activeTab === 'custom'
-            ? 'bg-[#ecb613] text-black shadow-md'
+            ? 'bg-[#FFEEC8] text-black shadow-md'
             : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
         >
@@ -368,7 +368,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
           aria-pressed={activeTab === 'presets'}
           aria-label="5 Combos Mobile"
           className={`py-2 px-3.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${activeTab === 'presets'
-            ? 'bg-[#ecb613] text-black shadow-md'
+            ? 'bg-[#FFEEC8] text-black shadow-md'
             : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
         >
@@ -381,7 +381,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
           aria-pressed={activeTab === 'catalog'}
           aria-label="10 Arquetipos"
           className={`py-2 px-3.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${activeTab === 'catalog'
-            ? 'bg-[#ecb613] text-black shadow-md'
+            ? 'bg-[#FFEEC8] text-black shadow-md'
             : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
         >
@@ -420,13 +420,13 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                         }
                       }}
                       className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-start justify-between ${isSelected
-                        ? 'bg-gradient-to-r from-[#181822] to-[#121218] border-[#ecb613] shadow-lg shadow-[#ecb613]/10 scale-[1.01]'
+                        ? 'bg-gradient-to-r from-[#181822] to-[#121218] border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10 scale-[1.01]'
                         : 'bg-[#0e0e13] border-white/10 hover:border-white/20'
                         }`}
                     >
                       <div className="space-y-1 pr-3">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-black font-mono">
+                          <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-black font-mono">
                             {screen.badge}
                           </span>
                           <h4 className="text-xs sm:text-sm font-black text-white uppercase">{screen.name}</h4>
@@ -435,7 +435,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       </div>
 
                       {isSelected ? (
-                        <div className="px-2.5 py-1 rounded-lg bg-[#ecb613] text-black font-mono font-bold text-[10px] flex items-center gap-1 shrink-0">
+                        <div className="px-2.5 py-1 rounded-lg bg-[#FFEEC8] text-black font-mono font-bold text-[10px] flex items-center gap-1 shrink-0">
                           <Check size={12} className="stroke-[3]" />
                           <span>ACTIVA</span>
                         </div>
@@ -456,7 +456,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
             <div className="space-y-4 bg-[#0e0e13] p-5 rounded-3xl border border-white/10">
               <div className="border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-black font-mono">
+                  <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-black font-mono">
                     ESTÉTICA ALTA MODA // BENTO
                   </span>
                 </div>
@@ -470,7 +470,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 1. Default Profile on Load */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   1. Perfil Predeterminado al Cargar
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -484,7 +484,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setEditorialConfig({ ...editorialConfig, activeDefaultProfile: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-center transition-all ${editorialConfig.activeDefaultProfile === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8]'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -496,7 +496,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 2. Theme Styling */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   2. Paleta Estética & Glassmorphism
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -509,7 +509,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setEditorialConfig({ ...editorialConfig, themeStyle: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${editorialConfig.themeStyle === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8]'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -521,7 +521,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 3. Parallax Micro-interactions */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   3. Efectos Parallax & Profundidad 3D
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -533,7 +533,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={i}
                       onClick={() => setEditorialConfig({ ...editorialConfig, parallaxEnabled: opt.id })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${editorialConfig.parallaxEnabled === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8]'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -545,7 +545,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 4. Action CTA */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   4. Gatillo de Cierre & Despacho
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -558,7 +558,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setEditorialConfig({ ...editorialConfig, ctaAction: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${editorialConfig.ctaAction === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8]'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -584,7 +584,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 1. Header Block */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   1. Bloque de Cabecera (Header)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -597,7 +597,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setCustomConfig({ ...customConfig, header: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${customConfig.header === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613] shadow-md'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8] shadow-md'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -609,7 +609,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 2. Discovery Block */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   2. Descubrimiento de Artistas & Formatos
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -623,7 +623,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setCustomConfig({ ...customConfig, discovery: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${customConfig.discovery === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613] shadow-md'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8] shadow-md'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -635,7 +635,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 3. Logistics Block */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   3. Motor de Logística & Presupuesto
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -649,7 +649,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setCustomConfig({ ...customConfig, logistics: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${customConfig.logistics === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613] shadow-md'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8] shadow-md'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -661,7 +661,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
 
               {/* 4. Action CTA Block */}
               <div className="space-y-1.5">
-                <label className="text-xs font-mono font-bold uppercase text-[#ecb613] block">
+                <label className="text-xs font-mono font-bold uppercase text-[#FFEEC8] block">
                   4. Gatillo de Cierre & Reserva (CTA)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -674,7 +674,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                       key={opt.id}
                       onClick={() => setCustomConfig({ ...customConfig, cta: opt.id as any })}
                       className={`p-2.5 rounded-xl border text-xs font-mono text-left transition-all ${customConfig.cta === opt.id
-                        ? 'bg-[#ecb613] text-black font-bold border-[#ecb613] shadow-md'
+                        ? 'bg-[#FFEEC8] text-black font-bold border-[#FFEEC8] shadow-md'
                         : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'
                         }`}
                     >
@@ -710,14 +710,14 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                         }
                       }}
                       className={`p-3.5 rounded-2xl border cursor-pointer transition-all relative overflow-hidden ${isSelected
-                        ? 'bg-gradient-to-r from-[#181822] to-[#121218] border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                        ? 'bg-gradient-to-r from-[#181822] to-[#121218] border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                         : 'bg-[#0e0e13] border-white/10 hover:border-white/20'
                         }`}
                     >
                       <div className="flex items-start justify-between">
                         <div className="space-y-1 pr-2">
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded bg-[#ecb613] text-black text-[9px] font-black font-mono">
+                            <span className="px-2 py-0.5 rounded bg-[#FFEEC8] text-black text-[9px] font-black font-mono">
                               {preset.badge}
                             </span>
                             <h3 className="text-xs sm:text-sm font-black text-white uppercase">{preset.name}</h3>
@@ -726,7 +726,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                         </div>
 
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-[#ecb613] text-black flex items-center justify-center shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center shrink-0">
                             <CheckCircle2 size={14} aria-hidden="true" />
                           </div>
                         )}
@@ -763,7 +763,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
                     onClick={() => setCatalogArchetypeIndex(item.id)}
                     aria-pressed={catalogArchetypeIndex === item.id}
                     className={`p-3 rounded-2xl border text-xs font-mono font-bold text-left transition-all ${catalogArchetypeIndex === item.id
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md'
                       : 'bg-[#0e0e13] border-white/10 text-white/70 hover:bg-white/5'
                       }`}
                   >
@@ -780,7 +780,7 @@ export default function MobileFusionAdminStudio({ initialTab = 'homepage' }: Mob
         <div className="lg:col-span-5 flex flex-col items-center">
           <div className="w-full flex items-center justify-between mb-2 px-2 text-xs font-mono text-white/60">
             <span className="flex items-center gap-1.5">
-              <Eye size={14} className="text-[#ecb613]" aria-hidden="true" /> Previsualización en Vivo
+              <Eye size={14} className="text-[#FFEEC8]" aria-hidden="true" /> Previsualización en Vivo
             </span>
             <span className="text-emerald-400">● S-Class Simulator</span>
           </div>

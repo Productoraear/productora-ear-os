@@ -26,7 +26,7 @@ export const EdwinArtistVault: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'BIO' | 'EL_SILENCIO' | 'HITOS' | 'VIMUME'>('BIO');
 
   return (
-    <div className="bg-[#050505] text-white overflow-hidden selection:bg-[#ecb613]/30 font-sans">
+    <div className="bg-[#050505] text-white overflow-hidden selection:bg-[#FFEEC8]/30 font-sans">
       
       {/* 1. ECOSYSTEM S-CLASS HERO: EDWIN AGUDELO */}
       <EdwinEcosystemHero />
@@ -35,11 +35,11 @@ export const EdwinArtistVault: React.FC = () => {
       <section className="relative py-6 px-6 bg-[#08080c] border-y border-white/5">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <Phone size={22} />
             </div>
             <div>
-              <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#ecb613] block">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#FFEEC8] block">
                 Centralita de Contratación Directa
               </span>
               <span className="text-lg font-black text-white font-mono">
@@ -51,7 +51,7 @@ export const EdwinArtistVault: React.FC = () => {
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <a
               href={CENTRALITA.tel}
-              className="flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none px-6 py-3.5 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center justify-center gap-2"
             >
               <Phone size={16} />
               <span>Llamar Ahora</span>
@@ -79,7 +79,7 @@ export const EdwinArtistVault: React.FC = () => {
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
             <div className="space-y-3">
-              <span className="text-[#ecb613] text-xs font-black uppercase tracking-[0.3em] block font-mono">Soberanía de Contenido</span>
+              <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.3em] block font-mono">Soberanía de Contenido</span>
               <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne">Trayectoria Tridimensional</h2>
             </div>
             
@@ -87,7 +87,7 @@ export const EdwinArtistVault: React.FC = () => {
               <button
                 onClick={() => setActiveTab('BIO')}
                 className={`px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  activeTab === 'BIO' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+                  activeTab === 'BIO' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
                 }`}
               >
                 Orígenes y Garra
@@ -95,7 +95,7 @@ export const EdwinArtistVault: React.FC = () => {
               <button
                 onClick={() => setActiveTab('EL_SILENCIO')}
                 className={`px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  activeTab === 'EL_SILENCIO' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+                  activeTab === 'EL_SILENCIO' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
                 }`}
               >
                 El Silencio Justificado
@@ -103,7 +103,7 @@ export const EdwinArtistVault: React.FC = () => {
               <button
                 onClick={() => setActiveTab('HITOS')}
                 className={`px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  activeTab === 'HITOS' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+                  activeTab === 'HITOS' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
                 }`}
               >
                 Hitos y Autoridad
@@ -111,7 +111,7 @@ export const EdwinArtistVault: React.FC = () => {
               <button
                 onClick={() => setActiveTab('VIMUME')}
                 className={`px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap ${
-                  activeTab === 'VIMUME' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+                  activeTab === 'VIMUME' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
                 }`}
               >
                 VIMUME Neuroacústica
@@ -128,12 +128,12 @@ export const EdwinArtistVault: React.FC = () => {
                   transition={{ duration: 0.5 }}
                   className="space-y-6"
                 >
-                  <h3 className="text-3xl font-black uppercase text-[#ecb613] font-syne">La Forja del Artista Soberano</h3>
+                  <h3 className="text-3xl font-black uppercase text-[#FFEEC8] font-syne">La Forja del Artista Soberano</h3>
                   <p className="text-white/80 leading-relaxed text-sm">
                     La maestría escénica corrió por las venas de Edwin Agudelo desde sus inicios. Impulsado por la fuerza de los clásicos, comprendió rápidamente que el verdadero arte requería una estructura técnica infranqueable.
                     Dio sus primeros pasos profesionales como cantante en agrupaciones de alto rendimiento. Con la visión clara de forjar su propio destino, cruzó el Atlántico para elevar el estándar de producción.
                   </p>
-                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#ecb613] pl-6 py-2">
+                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#FFEEC8] pl-6 py-2">
                     "Empezar no es fácil. Desde la trinchera del escenario diseñé y coordiné la producción técnica de 37 grandes conciertos internacionales. Fue en esos escenarios donde comprendí el inmenso poder del mariachi al cantar junto a agrupaciones de primer nivel."
                   </p>
                 </motion.div>
@@ -146,7 +146,7 @@ export const EdwinArtistVault: React.FC = () => {
                   transition={{ duration: 0.5 }}
                   className="space-y-6"
                 >
-                  <h3 className="text-3xl font-black uppercase text-[#ecb613] font-syne">¿Por qué he estado callado 2 años?</h3>
+                  <h3 className="text-3xl font-black uppercase text-[#FFEEC8] font-syne">¿Por qué he estado callado 2 años?</h3>
                   <p className="text-white/70 text-base leading-relaxed">
                     Un artista no debe ser solo una voz; debe ser el arquitecto de su propia comunidad. Después de décadas en los escenarios, sentí que la música debía trascender el aplauso fugaz. Durante más de 2 años no hubo redes sociales, ni lanzamientos estridentes. 
                   </p>
@@ -156,7 +156,7 @@ export const EdwinArtistVault: React.FC = () => {
                   <p className="text-white/70 text-base leading-relaxed">
                     Codifiqué desde cero <strong>EAR OS</strong>, una infraestructura soberana para proteger el valor de mi arte sin depender de intermediarios. Paralelamente, desarrollé <strong>VIMUME</strong> (Viaje Musical por la Memoria), un protocolo neuroacústico para llevar dignidad y estimulación a las personas mayores en residencias.
                   </p>
-                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#ecb613] pl-6 py-2">
+                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#FFEEC8] pl-6 py-2">
                     "Mi silencio fue estratégico. Ser parte de mi comunidad hoy significa apoyar a un cantautor-empresario que no compite por precio, sino que utiliza el 10% de cada reserva para financiar musicoterapia para quienes han olvidado todo, menos la música de su juventud. Esto es arte con propósito real."
                   </p>
                 </motion.div>
@@ -169,14 +169,14 @@ export const EdwinArtistVault: React.FC = () => {
                   transition={{ duration: 0.5 }}
                   className="space-y-6"
                 >
-                  <h3 className="text-3xl font-black uppercase text-[#ecb613] font-syne">El Respaldo de Grandes Escenarios</h3>
+                  <h3 className="text-3xl font-black uppercase text-[#FFEEC8] font-syne">El Respaldo de Grandes Escenarios</h3>
                   <p className="text-white/70 text-base leading-relaxed">
                     La carrera de Edwin Agudelo en España está blindada por hitos de autoridad incuestionables. Ha aportado el marco musical y coordinado giras masivas de leyendas de la música:
                   </p>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
-                      <Star className="text-[#ecb613]" size={20} />
+                      <Star className="text-[#FFEEC8]" size={20} />
                       <h4 className="text-sm font-black uppercase">Soporte en Grandes Giras Internacionales</h4>
                       <p className="text-white/40 text-xs leading-relaxed uppercase">
                         Aportó la orquestación y el ensamble musical para la gran diva mexicana en <strong>La Cubierta de Leganés (Madrid)</strong> y en la <strong>Plaza de Toros de Valencia</strong>.
@@ -184,7 +184,7 @@ export const EdwinArtistVault: React.FC = () => {
                     </div>
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
-                      <Award className="text-[#ecb613]" size={20} />
+                      <Award className="text-[#FFEEC8]" size={20} />
                       <h4 className="text-sm font-black uppercase">Consulado & Teatro La Latina</h4>
                       <p className="text-white/40 text-xs leading-relaxed uppercase">
                         Presentó su primera producción profesional "Mi propia realidad" en el Teatro La Latina ante 1,000+ personas, recibiendo diploma de honor del <strong>Consulado de Colombia</strong>.
@@ -192,7 +192,7 @@ export const EdwinArtistVault: React.FC = () => {
                     </div>
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
-                      <Globe className="text-[#ecb613]" size={20} />
+                      <Globe className="text-[#FFEEC8]" size={20} />
                       <h4 className="text-sm font-black uppercase">Fitur & Escenario Global</h4>
                       <p className="text-white/40 text-xs leading-relaxed uppercase">
                         Representación musical en <strong>FITUR Madrid</strong> (2018-2020) y en el 70º Aniversario de Radio Internacional de España como embajador musical.
@@ -200,7 +200,7 @@ export const EdwinArtistVault: React.FC = () => {
                     </div>
 
                     <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-2">
-                      <Heart className="text-[#ecb613]" size={20} />
+                      <Heart className="text-[#FFEEC8]" size={20} />
                       <h4 className="text-sm font-black uppercase">Premios y Galardones</h4>
                       <p className="text-white/40 text-xs leading-relaxed uppercase">
                         Ganador de los premios "Más Latinos" y el máximo honor de la gala <strong>Gladiadores en el extranjero</strong> (2021) en la capital española.
@@ -217,14 +217,14 @@ export const EdwinArtistVault: React.FC = () => {
                   transition={{ duration: 0.5 }}
                   className="space-y-6"
                 >
-                  <h3 className="text-3xl font-black uppercase text-[#ecb613] font-syne">Ciencia y Legado: Viaje Musical por la Memoria</h3>
+                  <h3 className="text-3xl font-black uppercase text-[#FFEEC8] font-syne">Ciencia y Legado: Viaje Musical por la Memoria</h3>
                   <p className="text-white/70 text-base leading-relaxed">
                     Como CEO y arquitecto de <strong>VIMUME</strong>, he transformado la música tradicional en una herramienta terapéutica de alto impacto para luchar contra la soledad no deseada en la Silver Economy.
                   </p>
                   <p className="text-white/70 text-base leading-relaxed">
                     Mis interpretaciones están calibradas neuroacústicamente por debajo de 75 dB para proteger a nuestros mayores. Trabajamos en alianza con la <strong>Academia</strong> (estudiantes de Musicoterapia, Gerontología y Terapia Ocupacional) y bajo la estricta validación de médicos y familiares para recopilar métricas clínicas frente al Alzheimer.
                   </p>
-                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#ecb613] pl-6 py-2">
+                  <p className="text-white/60 text-sm leading-relaxed italic border-l-2 border-[#FFEEC8] pl-6 py-2">
                     "Este proyecto trasciende mi propia voz. Con miras a escalar hacia el IMSERSO y Fondos Europeos, al contratar mi espectáculo de gala, el 10% del beneficio se destina automáticamente a financiar musicoterapia para quienes sostienen nuestra historia. Tú celebras; ellos recuerdan."
                   </p>
                 </motion.div>
@@ -232,8 +232,8 @@ export const EdwinArtistVault: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5 relative aspect-square">
-              <div className="absolute -inset-4 bg-[#ecb613]/10 blur-[90px] opacity-40 rounded-full pointer-events-none" />
-              <div className="rounded-[3rem] border border-white/10 relative z-10 bg-white/5 overflow-hidden w-full h-full flex flex-col justify-between p-0 group hover:border-[#ecb613]/40 transition-all duration-700">
+              <div className="absolute -inset-4 bg-[#FFEEC8]/10 blur-[90px] opacity-40 rounded-full pointer-events-none" />
+              <div className="rounded-[3rem] border border-white/10 relative z-10 bg-white/5 overflow-hidden w-full h-full flex flex-col justify-between p-0 group hover:border-[#FFEEC8]/40 transition-all duration-700">
                 <div className="absolute inset-0 z-0">
                   <Image 
                     src="/images/mariachi.png" 
@@ -247,10 +247,10 @@ export const EdwinArtistVault: React.FC = () => {
                 
                 <div className="relative z-20 p-10 flex flex-col justify-between h-full">
                   <div className="flex justify-between items-start">
-                    <div className="w-12 h-12 rounded-xl bg-[#ecb613] flex items-center justify-center text-black font-black">
+                    <div className="w-12 h-12 rounded-xl bg-[#FFEEC8] flex items-center justify-center text-black font-black">
                       <Mic2 size={24} />
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#ecb613]/20">
+                    <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#FFEEC8]/20">
                       S-Class Elite
                     </span>
                   </div>
@@ -258,7 +258,7 @@ export const EdwinArtistVault: React.FC = () => {
                   <div className="space-y-3">
                     <div className="text-4xl font-black text-white leading-none font-syne uppercase tracking-tighter drop-shadow-lg">
                       Edwin Agudelo <br />
-                      <span className="text-[#ecb613]">Cantautor Charro</span>
+                      <span className="text-[#FFEEC8]">Cantautor Charro</span>
                     </div>
                     <p className="text-white/90 text-xs font-bold leading-relaxed uppercase tracking-wider drop-shadow-md">
                       "Tenor lírico con botonadura de plata y un repertorio de esperanza."
@@ -267,7 +267,7 @@ export const EdwinArtistVault: React.FC = () => {
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/80 drop-shadow-lg">Garantía Productora EAR</span>
-                    <Shield size={18} className="text-[#ecb613]" />
+                    <Shield size={18} className="text-[#FFEEC8]" />
                   </div>
                 </div>
               </div>
@@ -297,14 +297,14 @@ export const EdwinArtistVault: React.FC = () => {
         <div className="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-16 items-center">
           
           <div className="lg:col-span-6 space-y-8">
-            <span className="text-[#ecb613] text-xs font-black uppercase tracking-[0.4em] block font-mono">Embudo Ético de Atracción</span>
+            <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.4em] block font-mono">Embudo Ético de Atracción</span>
             <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter uppercase leading-[0.85] font-syne">
-              Reserva tu Fecha <br /> Sin <span className="text-[#ecb613]">Presiones</span>
+              Reserva tu Fecha <br /> Sin <span className="text-[#FFEEC8]">Presiones</span>
             </h2>
             <p className="text-white/60 text-base leading-relaxed">
               En Productora EAR creemos en la <strong>Soberanía del Cliente</strong> y la excelencia operativa. Bloquea tu fecha preferente en el calendario de Edwin Agudelo con un depósito de garantía reembolsable de <strong>100€</strong> procesado vía Stripe Live.
             </p>
-            <p className="text-white/40 text-xs font-bold leading-relaxed uppercase border-l-2 border-[#ecb613] pl-6 py-2">
+            <p className="text-white/40 text-xs font-bold leading-relaxed uppercase border-l-2 border-[#FFEEC8] pl-6 py-2">
               Si tras la llamada técnica decides no formalizar, el depósito de 100€ se te reembolsa de forma 100% automática a tu tarjeta en menos de 24 horas. Sin preguntas ni trabas.
             </p>
           </div>
@@ -320,8 +320,8 @@ export const EdwinArtistVault: React.FC = () => {
       <section className="py-24 px-8 border-t border-white/5 bg-[#050505] relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <Shield className="text-[#ecb613] mx-auto mb-6" size={36} />
-            <span className="text-[#ecb613] text-[10px] font-black uppercase tracking-[0.5em] mb-4 block font-mono">Ecosistema Auditado</span>
+            <Shield className="text-[#FFEEC8] mx-auto mb-6" size={36} />
+            <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em] mb-4 block font-mono">Ecosistema Auditado</span>
             <h2 className="text-3xl md:text-5xl font-black italic tracking-tighter uppercase font-syne">Evidencia Operativa Certificada</h2>
           </div>
           <TruthNuggets />

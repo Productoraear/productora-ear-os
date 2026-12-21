@@ -64,7 +64,7 @@ export function AdjacentMunicipalitiesCrossLinker({
     <section className="mt-16 pt-12 border-t border-white/10 relative overflow-x-hidden">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
         <div>
-          <span className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-widest flex items-center gap-1.5">
+          <span className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-widest flex items-center gap-1.5">
             <Navigation className="w-3.5 h-3.5" aria-hidden="true" /> Red Territorial y Cobertura Comarcal
           </span>
           <h3 className="text-2xl md:text-3xl font-bold text-white font-serif mt-1">
@@ -77,7 +77,7 @@ export function AdjacentMunicipalitiesCrossLinker({
 
         <Link
           href={`/checkout/presupuesto?format=${matchedService.slug}&base=${matchedService.averageTicket}`}
-          className="py-2.5 px-4 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shrink-0"
+          className="py-2.5 px-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> Cotizar para tu Municipio
         </Link>
@@ -89,7 +89,7 @@ export function AdjacentMunicipalitiesCrossLinker({
           <Link
             key={muni.id}
             href={`/bodas/${muni.provinceSlug}/${matchedService.slug}/${muni.slug}`}
-            className="p-4 rounded-2xl bg-[#09090d] border border-white/10 hover:border-[#ecb613]/50 hover:bg-[#12121c] transition-all group flex flex-col justify-between space-y-3"
+            className="p-4 rounded-2xl bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/50 hover:bg-[#12121c] transition-all group flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1">
               <div className="flex justify-between items-start">
@@ -100,15 +100,15 @@ export function AdjacentMunicipalitiesCrossLinker({
                   {muni.hasFincas ? 'Fincas' : 'Eventos'}
                 </span>
               </div>
-              <h4 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#258DCD] shrink-0" aria-hidden="true" />
+              <h4 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#BDBAB3] shrink-0" aria-hidden="true" />
                 {muni.name}
               </h4>
             </div>
 
             <div className="flex justify-between items-center pt-2 border-t border-white/5 text-[11px] font-mono text-gray-400">
               <span>Desde {matchedService.averageTicket} €</span>
-              <span className="text-[#ecb613] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              <span className="text-[#FFEEC8] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                 Ver Servicio <ArrowRight className="w-3 h-3" aria-hidden="true" />
               </span>
             </div>

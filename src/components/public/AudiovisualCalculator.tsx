@@ -59,7 +59,7 @@ export function AudiovisualCalculator({
     return (
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-8">
             <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                <div className="w-11 h-11 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                     <Calculator className="w-5 h-5" />
                 </div>
                 <div>
@@ -80,7 +80,7 @@ export function AudiovisualCalculator({
                         >
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-sm font-bold text-white">{product.label}</span>
-                                <span className="text-xs text-[#ecb613] font-mono">
+                                <span className="text-xs text-[#FFEEC8] font-mono">
                                     {formatEur(product.pricePerUnit)}
                                 </span>
                             </div>
@@ -98,7 +98,7 @@ export function AudiovisualCalculator({
                                     type="button"
                                     onClick={() => updateQuantity(product.id, 1)}
                                     aria-label={`Aumentar ${product.label}`}
-                                    className="w-9 h-9 rounded-xl bg-[#ecb613] text-black font-bold hover:bg-[#d4a210] transition-all"
+                                    className="w-9 h-9 rounded-xl bg-[#FFEEC8] text-black font-bold hover:bg-[#d4a210] transition-all"
                                 >
                                     +
                                 </button>
@@ -108,14 +108,14 @@ export function AudiovisualCalculator({
                 })}
             </div>
 
-            <div className="rounded-2xl bg-black/40 border border-[#ecb613]/20 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div className="rounded-2xl bg-black/40 border border-[#FFEEC8]/20 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
                 <div className="space-y-1">
                     <span className="text-xs font-mono text-white/40 uppercase tracking-widest">
                         Presupuesto orientativo total
                     </span>
                     <p className="text-3xl font-extrabold text-white">{formatEur(baseQuote)}</p>
                     <p className="text-xs text-white/50 flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#ecb613]" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
                         Incluye tarifa base SSOT y módulos seleccionados.
                     </p>
                 </div>
@@ -123,7 +123,7 @@ export function AudiovisualCalculator({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#ecb613] text-black font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest hover:bg-[#d4a210] transition-all shadow-lg"
+                    className="inline-flex items-center justify-center gap-2 bg-[#FFEEC8] text-black font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest hover:bg-[#d4a210] transition-all shadow-lg"
                 >
                     <PhoneCall className="w-4 h-4" /> Solicitar presupuesto
                 </a>

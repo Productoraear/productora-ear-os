@@ -158,7 +158,7 @@ class ProvidersErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBo
             </div>
             <button
               onClick={this.handleReset}
-              className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-bold text-xs transition-colors flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs transition-colors flex items-center gap-2"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Reintentar
@@ -196,7 +196,7 @@ function ProvidersLoadingSkeleton(): React.ReactElement {
         ))}
       </div>
       <div className="py-24 text-center space-y-3">
-        <RefreshCw className="w-8 h-8 text-[#ecb613] animate-spin mx-auto" />
+        <RefreshCw className="w-8 h-8 text-[#FFEEC8] animate-spin mx-auto" />
         <p className="text-xs font-mono text-zinc-400">Sincronizando particiones del Data Lake...</p>
       </div>
     </div>
@@ -366,7 +366,7 @@ function ProveedoresSyncContent(): React.ReactElement {
         <span>/</span>
         <span>Ventas</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Proveedores Edge CDN</span>
+        <span className="text-[#FFEEC8]">Proveedores Edge CDN</span>
       </div>
 
       {/* Header Soberano */}
@@ -376,30 +376,30 @@ function ProveedoresSyncContent(): React.ReactElement {
             DIRECTORIO &amp; PROVEEDORES EDGE CDN
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Partición pública optimizada sobre <span className="text-[#ecb613]">{totalCount > 0 ? totalCount.toLocaleString('es-ES') : GRAND_TOTAL_FORMATTED} nodos</span> curados • Latencia ultra-baja y sincronización en tiempo real
+            Partición pública optimizada sobre <span className="text-[#FFEEC8]">{totalCount > 0 ? totalCount.toLocaleString('es-ES') : GRAND_TOTAL_FORMATTED} nodos</span> curados • Latencia ultra-baja y sincronización en tiempo real
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setViewMode(prev => prev === 'grid' ? 'table' : 'grid')}
-            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-[#ecb613] font-bold hover:text-white hover:border-[#ecb613]/50 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-[#FFEEC8] font-bold hover:text-white hover:border-[#FFEEC8]/50 transition-colors"
           >
             Modo {viewMode === 'grid' ? 'Gestión' : 'Directorio'}
           </button>
           <Link
             href="/admin/call-center"
-            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#ecb613]/50 flex items-center gap-2 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 flex items-center gap-2 transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Phone className="w-3.5 h-3.5 text-[#FFEEC8]" />
             Abrir Call Center ({GRAND_TOTAL_FORMATTED})
           </Link>
           <button
             onClick={() => void fetchProviders()}
-            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50 transition-colors"
+            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#FFEEC8]/50 transition-colors"
             title="Refrescar datos"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#ecb613]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#FFEEC8]' : ''}`} />
           </button>
           <div className="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 font-bold flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -410,7 +410,7 @@ function ProveedoresSyncContent(): React.ReactElement {
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Nodos en Edge CDN</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -425,22 +425,22 @@ function ProveedoresSyncContent(): React.ReactElement {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Fincas &amp; Espacios</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
               <MapPin className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ecb613] mt-3">
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFEEC8] mt-3">
             {formatProviderCount(PROVIDERS_MANIFEST_TOTALS.finca)}
           </div>
           <div className="text-[10px] font-mono text-zinc-500 mt-1 flex items-center gap-1">
-            <span className="text-[#ecb613]">Comisiones</span> Split 80/10/10
+            <span className="text-[#FFEEC8]">Comisiones</span> Split 80/10/10
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Música &amp; Solistas</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -455,7 +455,7 @@ function ProveedoresSyncContent(): React.ReactElement {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Senior VIMUME</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
@@ -477,7 +477,7 @@ function ProveedoresSyncContent(): React.ReactElement {
       <div className="space-y-3 bg-[#050508] p-4 rounded-2xl border border-[#1a1a24]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h2 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#ecb613]" />
+            <ShieldCheck className="w-4 h-4 text-[#FFEEC8]" />
             Modo del asistente · Control manual del Director
           </h2>
           <span className="text-[10px] font-mono text-zinc-500">
@@ -497,12 +497,12 @@ function ProveedoresSyncContent(): React.ReactElement {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar proveedor por nombre, municipio, teléfono, servicio..."
-              className="w-full pl-10 pr-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+              className="w-full pl-10 pr-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-bold text-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs transition-colors"
           >
             Filtrar Nodos
           </button>
@@ -517,7 +517,7 @@ function ProveedoresSyncContent(): React.ReactElement {
                 setPage(1);
               }}
               className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all whitespace-nowrap ${selectedCat === tab.id
-                ? 'bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/40 font-bold'
+                ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] border border-[#FFEEC8]/40 font-bold'
                 : 'bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white'
                 }`}
             >
@@ -546,7 +546,7 @@ function ProveedoresSyncContent(): React.ReactElement {
       {/* Grid o Tabla de Proveedores */}
       {loading ? (
         <div className="py-24 text-center space-y-3">
-          <RefreshCw className="w-8 h-8 text-[#ecb613] animate-spin mx-auto" />
+          <RefreshCw className="w-8 h-8 text-[#FFEEC8] animate-spin mx-auto" />
           <p className="text-xs font-mono text-zinc-400">Sincronizando particiones del Data Lake...</p>
         </div>
       ) : providers.length === 0 ? (
@@ -567,7 +567,7 @@ function ProveedoresSyncContent(): React.ReactElement {
               <div
                 key={p.id || idx}
                 onClick={() => handleSelectProvider(p)}
-                className="p-4 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/50 transition-all cursor-pointer group flex flex-col justify-between"
+                className="p-4 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/50 transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div>
                   {/* Imagen o Placeholder */}
@@ -584,24 +584,24 @@ function ProveedoresSyncContent(): React.ReactElement {
                         <ImageIcon className="w-6 h-6" />
                       </div>
                     )}
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md text-[9px] font-mono text-[#ecb613] border border-[#ecb613]/30 uppercase">
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md text-[9px] font-mono text-[#FFEEC8] border border-[#FFEEC8]/30 uppercase">
                       {p.category || 'PROVEEDOR'}
                     </span>
                     {p.rating && (
                       <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md text-[10px] font-mono text-white flex items-center gap-1">
-                        <Star className="w-3 h-3 text-[#ecb613] fill-[#ecb613]" />
+                        <Star className="w-3 h-3 text-[#FFEEC8] fill-[#FFEEC8]" />
                         {Number(p.rating).toFixed(1)}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors line-clamp-1">
+                  <h2 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
                     {p.name}
                   </h2>
 
                   <div className="space-y-1 mt-2 text-xs text-zinc-400">
                     <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
-                      <MapPin className="w-3 h-3 text-[#ecb613]" />
+                      <MapPin className="w-3 h-3 text-[#FFEEC8]" />
                       <span className="truncate">{p.city || p.province || 'España'}</span>
                     </div>
                     {p.phone && (
@@ -635,7 +635,7 @@ function ProveedoresSyncContent(): React.ReactElement {
           <button
             onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             disabled={page <= 1}
-            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 disabled:opacity-30 text-white hover:border-[#ecb613]/50 transition-colors flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 disabled:opacity-30 text-white hover:border-[#FFEEC8]/50 transition-colors flex items-center gap-1"
           >
             <ChevronLeft className="w-4 h-4" />
             Anterior
@@ -643,7 +643,7 @@ function ProveedoresSyncContent(): React.ReactElement {
           <button
             onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
             disabled={page >= totalPages}
-            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 disabled:opacity-30 text-white hover:border-[#ecb613]/50 transition-colors flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 disabled:opacity-30 text-white hover:border-[#FFEEC8]/50 transition-colors flex items-center gap-1"
           >
             Siguiente
             <ChevronRight className="w-4 h-4" />
@@ -654,7 +654,7 @@ function ProveedoresSyncContent(): React.ReactElement {
       {/* Modal / Ficha Rápida del Proveedor */}
       {selectedProvider && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#050508] border border-[#ecb613]/40 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-white">
+          <div className="bg-[#050508] border border-[#FFEEC8]/40 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative text-white">
             <button
               onClick={() => setSelectedProvider(null)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white p-1"
@@ -662,12 +662,12 @@ function ProveedoresSyncContent(): React.ReactElement {
               ✕
             </button>
 
-            <div className="flex items-center justify-between text-xs font-mono text-[#ecb613] uppercase pr-6">
+            <div className="flex items-center justify-between text-xs font-mono text-[#FFEEC8] uppercase pr-6">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4" />
                 Ficha Maestra Proveedor S-Class
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                 ASIN: {resolveEarAsin({
                   id: selectedProvider.id,
                   slug: selectedProvider.slug,
@@ -700,7 +700,7 @@ function ProveedoresSyncContent(): React.ReactElement {
                 </div>
                 <div className="p-3 rounded-xl bg-black/50 border border-white/5">
                   <span className="text-zinc-500 text-[10px] block">CONTACTO DIRECTO</span>
-                  <span className="text-[#ecb613] font-bold">
+                  <span className="text-[#FFEEC8] font-bold">
                     {selectedProvider.phone || selectedProvider.telephone || `Centralita (${CENTRALITA_EAR_OS})`}
                   </span>
                 </div>
@@ -709,7 +709,7 @@ function ProveedoresSyncContent(): React.ReactElement {
               {/* Quick Enrichment Call Center */}
               <div className="p-4 rounded-xl bg-black/60 border border-white/10 space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-[#ecb613] uppercase font-bold tracking-wider flex items-center gap-1.5">
+                  <span className="text-[10px] text-[#FFEEC8] uppercase font-bold tracking-wider flex items-center gap-1.5">
                     <Phone className="w-3.5 h-3.5" /> Enriquecimiento Rápido · Call Center
                   </span>
                   {quickSaved && (
@@ -726,7 +726,7 @@ function ProveedoresSyncContent(): React.ReactElement {
                       value={quickPhone}
                       onChange={(e) => setQuickPhone(e.target.value)}
                       placeholder="+34 600 000 000"
-                      className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-white text-xs font-mono focus:border-[#ecb613] outline-none"
+                      className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-white text-xs font-mono focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                   <div className="space-y-1">
@@ -736,7 +736,7 @@ function ProveedoresSyncContent(): React.ReactElement {
                       value={quickSocial}
                       onChange={(e) => setQuickSocial(e.target.value)}
                       placeholder="instagram.com/... o web"
-                      className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-white text-xs font-mono focus:border-[#ecb613] outline-none"
+                      className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-white text-xs font-mono focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -774,14 +774,14 @@ function ProveedoresSyncContent(): React.ReactElement {
                 </button>
                 <button
                   onClick={() => openProviderProfile(selectedProvider)}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] font-bold text-xs flex items-center gap-2 hover:bg-[#ecb613]/25 transition-colors duration-300"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] font-bold text-xs flex items-center gap-2 hover:bg-[#FFEEC8]/25 transition-colors duration-300"
                 >
                   <Sliders className="w-3.5 h-3.5" />
                   Editar ficha (380 campos)
                 </button>
                 <button
                   onClick={() => setSelectedProvider(null)}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-bold text-xs"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-bold text-xs"
                 >
                   Cerrar Ficha
                 </button>
@@ -819,7 +819,7 @@ function ProveedoresSyncContent(): React.ReactElement {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO CRIPTOGRÁFICO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -842,7 +842,7 @@ function ProveedoresSyncContent(): React.ReactElement {
                 <a
                   href={activeResult.downloadUrl}
                   download={activeResult.filename}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Descargar Artefacto</span>

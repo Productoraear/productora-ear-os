@@ -28,7 +28,7 @@ export const MeshGradientBackground: React.FC<MeshGradientBackgroundProps> = Rea
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#ecb613]/25 via-amber-600/10 to-transparent blur-[120px]"
+          className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#FFEEC8]/25 via-amber-600/10 to-transparent blur-[120px]"
         />
 
         {/* Glow Orb 2 - Deep Stage Violet / Purple */}
@@ -65,7 +65,7 @@ export const MeshGradientBackground: React.FC<MeshGradientBackgroundProps> = Rea
         <div
           className="absolute inset-0 opacity-[0.025] mix-blend-overlay"
           style={{
-            backgroundImage: `radial-gradient(#ecb613 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(#FFEEC8 1px, transparent 1px)`,
             backgroundSize: '32px 32px',
           }}
         />

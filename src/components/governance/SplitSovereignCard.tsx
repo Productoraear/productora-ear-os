@@ -31,7 +31,7 @@ export default function SplitSovereignCard({
       pct: SOVEREIGN_SPLIT_RATIOS.earOs * 100,
       amount: baseFee * SOVEREIGN_SPLIT_RATIOS.earOs,
       icon: Cpu,
-      accent: '#ecb613',
+      accent: '#FFEEC8',
       desc: 'Pasarela Stripe (reserva segura), telemetría y soporte.',
     },
     {
@@ -39,7 +39,7 @@ export default function SplitSovereignCard({
       pct: SOVEREIGN_SPLIT_RATIOS.vimume * 100,
       amount: baseFee * SOVEREIGN_SPLIT_RATIOS.vimume,
       icon: HeartPulse,
-      accent: '#ecb613',
+      accent: '#FFEEC8',
       desc: 'Deducible Ley 49/2002 · SROI 4.85x.',
     },
   ];
@@ -53,11 +53,11 @@ export default function SplitSovereignCard({
 
   return (
     <div
-      className={`rounded-[2rem] border border-white/10 bg-[#030305] p-6 md:p-8 space-y-5 overflow-x-hidden ${className}`}
+      className={`rounded-[2rem] border border-white/10 bg-[#080807] p-6 md:p-8 space-y-5 overflow-x-hidden ${className}`}
     >
       <div className="flex items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
             Gobernanza Soberana
           </span>
           <h3 className="mt-1 text-lg font-black uppercase tracking-tight text-white font-syne">
@@ -139,7 +139,7 @@ export default function SplitSovereignCard({
       />
 
       <p className="flex items-center gap-2 text-[10px] font-mono text-white/40">
-        <Scale size={12} className="text-[#ecb613]" aria-hidden="true" />
+        <Scale size={12} className="text-[#FFEEC8]" aria-hidden="true" />
         El 10% social es deducible, no un canon parasitario. Ley 49/2002 · Modelo 182 AEAT.
       </p>
     </div>

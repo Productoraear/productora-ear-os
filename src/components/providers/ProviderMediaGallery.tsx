@@ -61,7 +61,7 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
           <button
             onClick={() => setActiveTab('photos')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all ${activeTab === 'photos'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'bg-white/5 text-white/60 hover:text-white'
               }`}
           >
@@ -70,7 +70,7 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
           <button
             onClick={() => setActiveTab('videos')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all ${activeTab === 'videos'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'bg-white/5 text-white/60 hover:text-white'
               }`}
           >
@@ -83,12 +83,12 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
       {activeTab === 'photos' && (
         <div className="space-y-3">
           {/* Visor Principal */}
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl bg-[#030305] border border-white/10 group shadow-2xl">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl bg-[#080807] border border-white/10 group shadow-2xl">
             {currentImage ? (
               <Image
                 key={selectedIndex + 1}
                 alt={`${providerName} - Imagen ${selectedIndex + 1}`}
-                className="object-contain bg-[#030305]"
+                className="object-contain bg-[#080807]"
                 fill
                 priority
                 sizes="(max-width: 1200px) 100vw, 800px"
@@ -152,11 +152,11 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
                   key={idx}
                   onClick={() => setSelectedIndex(idx)}
                   className={`relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border transition-all ${idx === selectedIndex
-                      ? 'border-[#ecb613] scale-105 shadow-md shadow-[#ecb613]/20 ring-2 ring-[#ecb613]/30'
+                      ? 'border-[#FFEEC8] scale-105 shadow-md shadow-[#FFEEC8]/20 ring-2 ring-[#FFEEC8]/30'
                       : 'border-white/10 opacity-50 hover:opacity-100'
                     }`}
                 >
-                  <Image src={img} alt={`Miniatura ${idx + 1}`} className="object-contain bg-[#030305]" fill sizes="120px" />
+                  <Image src={img} alt={`Miniatura ${idx + 1}`} className="object-contain bg-[#080807]" fill sizes="120px" />
                 </button>
               ))}
             </div>

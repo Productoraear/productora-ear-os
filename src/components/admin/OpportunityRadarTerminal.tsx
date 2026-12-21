@@ -174,7 +174,7 @@ export default function OpportunityRadarTerminal() {
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${scanning ? 'bg-amber-400' : 'bg-emerald-400'}`}></span>
               <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${scanning ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
             </span>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
               RADAR DE OPORTUNIDADES S-CLASS // BARRIDO FORENSE EN VIVO
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
@@ -194,10 +194,10 @@ export default function OpportunityRadarTerminal() {
           <button
             onClick={fetchOpportunities}
             disabled={loading || scanning}
-            className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-[#ecb613]/50 text-zinc-300 hover:text-white transition-all disabled:opacity-50"
+            className="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-[#FFEEC8]/50 text-zinc-300 hover:text-white transition-all disabled:opacity-50"
             title="Recargar almacén"
           >
-            <RefreshCcw className={`w-4 h-4 ${loading ? 'animate-spin text-[#ecb613]' : ''}`} />
+            <RefreshCcw className={`w-4 h-4 ${loading ? 'animate-spin text-[#FFEEC8]' : ''}`} />
           </button>
 
           <button
@@ -215,7 +215,7 @@ export default function OpportunityRadarTerminal() {
             className={`px-5 py-2.5 rounded-xl font-extrabold text-xs font-mono uppercase tracking-wider flex items-center gap-2.5 shadow-lg transition-all ${
               scanning
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-wait'
-                : 'bg-[#ecb613] hover:bg-amber-400 text-black shadow-[#ecb613]/25 hover:scale-[1.02] active:scale-[0.98]'
+                : 'bg-[#FFEEC8] hover:bg-amber-400 text-black shadow-[#FFEEC8]/25 hover:scale-[1.02] active:scale-[0.98]'
             }`}
           >
             <Radio className={`w-4 h-4 ${scanning ? 'animate-spin' : ''}`} />
@@ -242,7 +242,7 @@ export default function OpportunityRadarTerminal() {
         </div>
         <div className="p-3 rounded-2xl bg-black/40 border border-white/5">
           <div className="text-[10px] font-mono text-zinc-500 uppercase">Licitaciones / TED</div>
-          <div className="text-xl font-bold font-mono text-[#ecb613] mt-0.5" suppressHydrationWarning>
+          <div className="text-xl font-bold font-mono text-[#FFEEC8] mt-0.5" suppressHydrationWarning>
             {mounted ? opportunities.filter((o) => o.categories.includes('LICITACION_B2G') || o.source === 'TED_API').length : 0}
           </div>
         </div>
@@ -254,7 +254,7 @@ export default function OpportunityRadarTerminal() {
         </div>
         <div className="p-3 rounded-2xl bg-black/40 border border-white/5">
           <div className="text-[10px] font-mono text-zinc-500 uppercase">Barridos Históricos</div>
-          <div className="text-xl font-bold font-mono text-[#ecb613] mt-0.5" suppressHydrationWarning>
+          <div className="text-xl font-bold font-mono text-[#FFEEC8] mt-0.5" suppressHydrationWarning>
             {mounted ? scanCount : 0}
           </div>
         </div>
@@ -275,7 +275,7 @@ export default function OpportunityRadarTerminal() {
               onClick={() => setFilterCategory(tab.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${
                 filterCategory === tab.id
-                  ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-[#FFEEC8]/20'
                   : 'bg-zinc-900/60 border border-zinc-800 text-zinc-400 hover:text-white'
               }`}
             >
@@ -291,7 +291,7 @@ export default function OpportunityRadarTerminal() {
             placeholder="Buscar por título o municipio..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+            className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
           />
         </div>
       </div>
@@ -323,7 +323,7 @@ export default function OpportunityRadarTerminal() {
                       {opp.categories.map((cat, i) => (
                         <span
                           key={i}
-                          className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30"
+                          className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30"
                         >
                           {cat}
                         </span>
@@ -339,7 +339,7 @@ export default function OpportunityRadarTerminal() {
                       )}
                     </div>
 
-                    <h3 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors leading-snug">
+                    <h3 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors leading-snug">
                       {opp.title}
                     </h3>
                   </div>
@@ -372,7 +372,7 @@ export default function OpportunityRadarTerminal() {
 
                     <a
                       href={`/admin/licitaciones?title=${encodeURIComponent(opp.title)}&url=${encodeURIComponent(opp.url)}`}
-                      className="px-3 py-1.5 rounded-lg bg-[#ecb613]/10 hover:bg-[#ecb613]/20 text-xs font-mono text-[#ecb613] flex items-center gap-1.5 transition-colors border border-[#ecb613]/30"
+                      className="px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 text-xs font-mono text-[#FFEEC8] flex items-center gap-1.5 transition-colors border border-[#FFEEC8]/30"
                     >
                       <Landmark className="w-3 h-3" />
                       <span>Expediente Art. 118</span>

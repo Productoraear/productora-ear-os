@@ -48,7 +48,7 @@ export const CultDirectoryFilterBar: React.FC<CultDirectoryFilterBarProps> = ({
           onClick={onToggleOnlyBookmarked}
           className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all shrink-0 border ${
             onlyBookmarked
-              ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold shadow-[0_0_15px_rgba(236,182,19,0.35)]'
+              ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold shadow-[0_0_15px_rgba(236,182,19,0.35)]'
               : 'bg-zinc-900/90 text-zinc-400 border-zinc-800 hover:text-white hover:border-zinc-700'
           }`}
         >
@@ -80,16 +80,16 @@ export const CultDirectoryFilterBar: React.FC<CultDirectoryFilterBarProps> = ({
               }}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono tracking-wider uppercase transition-all shrink-0 border ${
                 isSelected
-                  ? 'bg-zinc-800 text-[#ecb613] border-[#ecb613]/60 font-bold shadow-[0_0_12px_rgba(236,182,19,0.2)]'
+                  ? 'bg-zinc-800 text-[#FFEEC8] border-[#FFEEC8]/60 font-bold shadow-[0_0_12px_rgba(236,182,19,0.2)]'
                   : 'bg-zinc-900/90 text-zinc-400 border-zinc-800 hover:text-zinc-200 hover:border-zinc-700'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#ecb613]' : 'text-zinc-400'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#FFEEC8]' : 'text-zinc-400'}`} />
               <span>{cat.label}</span>
               {typeof cat.count === 'number' && (
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                    isSelected ? 'bg-[#ecb613]/20 text-[#ecb613]' : 'bg-zinc-800 text-zinc-400'
+                    isSelected ? 'bg-[#FFEEC8]/20 text-[#FFEEC8]' : 'bg-zinc-800 text-zinc-400'
                   }`}
                 >
                   {cat.count > 999 ? `${(cat.count / 1000).toFixed(1)}k` : cat.count}

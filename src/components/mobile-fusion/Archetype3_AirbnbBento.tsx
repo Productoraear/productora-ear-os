@@ -47,11 +47,11 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
       {/* 🏷️ TOP AIRBNB HEADER & HOST BADGE */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+          <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
             EXPERIENCIA S-CLASS VERIFICADA
           </span>
-          <div className="flex items-center gap-1 text-xs font-mono text-[#ecb613]">
-            <Star size={14} className="fill-[#ecb613]" />
+          <div className="flex items-center gap-1 text-xs font-mono text-[#FFEEC8]">
+            <Star size={14} className="fill-[#FFEEC8]" />
             <span className="font-bold">4.99</span>
             <span className="text-white/40">(47 reseñas)</span>
           </div>
@@ -61,7 +61,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
           Recital Lírico & Mariachi XXI de Gran Gala
         </h2>
         <p className="text-xs text-white/60 flex items-center gap-1.5 font-mono">
-          <MapPin size={12} className="text-[#ecb613]" /> Cobertura en toda España · Sonorización Bose F1
+          <MapPin size={12} className="text-[#FFEEC8]" /> Cobertura en toda España · Sonorización Bose F1
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
             style={{ backgroundImage: `url(https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&auto=format&fit=crop&q=80)` }}
           >
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-            <span className="relative z-10 text-[10px] font-mono font-bold text-[#ecb613] text-center">
+            <span className="relative z-10 text-[10px] font-mono font-bold text-[#FFEEC8] text-center">
               +14 Fotos<br />y Riders
             </span>
           </div>
@@ -96,20 +96,20 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
       {/* 👑 SUPERHOST / PACIENTE CERO PROFILE CARD */}
       <div className="p-4 rounded-3xl bg-[#111116] border border-white/10 flex items-center gap-3.5">
         <div className="relative">
-          <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#ecb613]">
+          <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#FFEEC8]">
             <img src={SOVEREIGN_ARTIST.avatar} alt="Edwin Agudelo" className="w-full h-full object-cover" />
           </div>
-          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#ecb613] text-black flex items-center justify-center">
+          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center">
             <Award size={12} />
           </div>
         </div>
         <div className="flex-1">
           <div className="flex items-center gap-1.5">
             <h4 className="text-xs font-black uppercase text-white">{SOVEREIGN_ARTIST.name}</h4>
-            <span className="px-1.5 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] text-[8px] font-mono font-bold">SUPERHOST</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] text-[8px] font-mono font-bold">SUPERHOST</span>
           </div>
           <p className="text-[10px] text-white/50">{SOVEREIGN_ARTIST.title}</p>
-          <span className="text-[9px] text-[#ecb613] font-mono font-semibold block mt-0.5">
+          <span className="text-[9px] text-[#FFEEC8] font-mono font-semibold block mt-0.5">
             37+ Giras Internacionales · Método VIMUME
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
         <div className="space-y-1">
           <span className="text-[9px] font-mono text-white/40 uppercase block">FECHA DEL EVENTO</span>
           <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-            <Calendar size={14} className="text-[#ecb613]" />
+            <Calendar size={14} className="text-[#FFEEC8]" />
             <input
               type="date"
               value={eventDate}
@@ -134,7 +134,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
           <span className="text-[9px] font-mono text-white/40 uppercase block">INVITADOS (PAX)</span>
           <div className="flex items-center justify-between text-xs font-bold text-white">
             <div className="flex items-center gap-1">
-              <Users size={14} className="text-[#ecb613]" />
+              <Users size={14} className="text-[#FFEEC8]" />
               <span className="font-mono">{guestCount} pax</span>
             </div>
             <div className="flex items-center gap-1">
@@ -164,13 +164,13 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
                 key={fmt.id}
                 onClick={() => setSelectedFormat(fmt)}
                 className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${isSelected
-                    ? 'bg-[#15151c] border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                    ? 'bg-[#15151c] border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                     : 'bg-[#0d0d10] border-white/10 hover:border-white/20'
                   }`}
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613]">
+                    <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8]">
                       {fmt.musiciansCount === 1 ? 'Solista Especial' : `${fmt.musiciansCount} Músicos en Escena`}
                     </span>
                     <h4 className="text-sm font-black text-white">{fmt.name}</h4>
@@ -191,7 +191,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
           className="flex items-center justify-between cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <ShieldCheck size={16} className="text-[#ecb613]" />
+            <ShieldCheck size={16} className="text-[#FFEEC8]" />
             <span className="text-xs font-mono font-bold uppercase text-white">
               Desglose Soberano Transparente
             </span>
@@ -227,12 +227,12 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
             <span className="text-lg font-black text-white">{quote.total}€</span>
             <span className="text-[10px] text-white/50 font-mono">total evento</span>
           </div>
-          <span className="text-[9px] text-[#ecb613] font-mono block">100€ Depósito Stripe</span>
+          <span className="text-[9px] text-[#FFEEC8] font-mono block">100€ Depósito Stripe</span>
         </div>
 
         <button
           onClick={handleBooking}
-          className="py-3 px-5 rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all"
+          className="py-3 px-5 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all"
         >
           <span>Reservar Fecha</span>
           <ArrowRight size={16} />

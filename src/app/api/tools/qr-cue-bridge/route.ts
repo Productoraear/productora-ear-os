@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
         margin: 2,
         color: {
           dark: "#050505",
-          light: "#ecb613",
+          light: "#FFEEC8",
         },
       });
 
@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
       width: 320,
       margin: 2,
       color: {
-        dark: "#ecb613",
+        dark: "#FFEEC8",
         light: "#050505",
       },
     });

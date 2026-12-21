@@ -179,7 +179,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     name: 'Espacios & Fincas de Gala',
     allocated: 0,
     isLocked: false,
-    color: '#ecb613', // Oro Imperial
+    color: '#FFEEC8', // Oro Imperial
     icon: Building2,
     apiCategory: 'finca',
     routeHref: '/fincas',
@@ -207,7 +207,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     name: 'Música en Directo & Shows S-Class',
     allocated: 0,
     isLocked: false,
-    color: '#D94F4F', // Rubí Diamante
+    color: '#E5412D', // Rubí Diamante
     icon: Music,
     apiCategory: 'musica',
     routeHref: '/artistas',
@@ -220,7 +220,7 @@ const INITIAL_CATEGORIES: BudgetCategory[] = [
     name: 'Fotografía & Cinematografía',
     allocated: 0,
     isLocked: false,
-    color: '#ecb613', // Cyan Eléctrico
+    color: '#FFEEC8', // Cyan Eléctrico
     icon: Camera,
     apiCategory: 'foto',
     routeHref: '/proveedores?categoria=foto',
@@ -426,10 +426,10 @@ function sha256HexSync(text: string): string {
 
 // ── PESTAÑAS DEL RADAR NEURAL MULTI-GREMIO ──
 const RADAR_TRADES = [
-  { key: 'finca', label: 'Espacios & Fincas', icon: Building2, count: '9.978', color: '#ecb613' },
+  { key: 'finca', label: 'Espacios & Fincas', icon: Building2, count: '9.978', color: '#FFEEC8' },
   { key: 'catering', label: 'Catering & Gastro', icon: Utensils, count: '4.494', color: '#f59e0b' },
-  { key: 'musica', label: 'Música & Artistas', icon: Music, count: '6.710', color: '#D94F4F' },
-  { key: 'foto', label: 'Foto & Vídeo', icon: Camera, count: '36.517', color: '#ecb613' },
+  { key: 'musica', label: 'Música & Artistas', icon: Music, count: '6.710', color: '#E5412D' },
+  { key: 'foto', label: 'Foto & Vídeo', icon: Camera, count: '36.517', color: '#FFEEC8' },
   { key: 'decoracion', label: 'Flores & Decoración', icon: Palette, count: '1.750', color: '#a855f7' },
   { key: 'servicios', label: 'Ceremonia & Planners', icon: Heart, count: '9.350', color: '#f43f5e' },
   { key: 'moda', label: 'Moda Nupcial', icon: Sparkles, count: '8.985', color: '#fb7185' },
@@ -517,7 +517,7 @@ export default function SovereignBudgetPlanner() {
                   allocated: Number(c.allocated) || 0,
                   isLocked: c.isLocked === true,
                   description: typeof c.description === 'string' ? c.description : (base?.description ?? ''),
-                  color: base?.color || '#ecb613',
+                  color: base?.color || '#FFEEC8',
                   icon: base?.icon || Sparkles,
                   apiCategory: base?.apiCategory,
                   routeHref: base?.routeHref,
@@ -926,7 +926,7 @@ export default function SovereignBudgetPlanner() {
   };
 
   return (
-    <div className="w-full space-y-12 font-sans text-slate-100 selection:bg-[#ecb613] selection:text-black">
+    <div className="w-full space-y-12 font-sans text-slate-100 selection:bg-[#FFEEC8] selection:text-black">
 
       {/* ── ESCENARIOS PREDEFINIDOS RÁPIDOS (1-CLICK LUXURY SEED) ── */}
       <div className={`flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl border backdrop-blur-2xl shadow-2xl transition-all ${
@@ -934,8 +934,8 @@ export default function SovereignBudgetPlanner() {
           ? 'bg-[#FAF8F5]/95 border-amber-900/10 text-zinc-900'
           : 'bg-[#09090e]/90 border-white/10 text-slate-100'
       }`}>
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] uppercase tracking-wider">
-          <Sparkles size={14} className="text-[#ecb613]" />
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-wider">
+          <Sparkles size={14} className="text-[#FFEEC8]" />
           <span>Escenarios Maestros 1-Clic:</span>
         </div>
 
@@ -953,7 +953,7 @@ export default function SovereignBudgetPlanner() {
             type="button"
             onClick={() => applyPresetScenario(35000, 130)}
             aria-label="Aplicar escenario imperial de 35.000 euros para 130 invitados"
-            className="px-3.5 py-1.5 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-xs font-mono text-[#ecb613] font-bold transition flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,182,19,0.2)]"
+            className="px-3.5 py-1.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-xs font-mono text-[#FFEEC8] font-bold transition flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,182,19,0.2)]"
           >
             <span>👑 Imperial (35.000 € · 130 pax)</span>
           </button>
@@ -990,7 +990,7 @@ export default function SovereignBudgetPlanner() {
               aria-label="Activar Modo Oscuro Onyx"
               className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 ${
                 themeMode === 'dark'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-sm'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-sm'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -1003,7 +1003,7 @@ export default function SovereignBudgetPlanner() {
               aria-label="Activar Modo Marfil Champagne Nupcial"
               className={`px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 ${
                 themeMode === 'champagne'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-sm'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-sm'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -1017,20 +1017,20 @@ export default function SovereignBudgetPlanner() {
       {/* ── PANEL HUD MAESTRO DE 7 CIFRAS (OLED ONYX & GOLDEN AURA) ── */}
       <div className="relative rounded-[2.5rem] bg-gradient-to-b from-[#0c0c14] via-[#07070b] to-[#040407] border border-white/15 p-6 sm:p-10 lg:p-12 shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden">
         {/* Glow de Aura Imperial */}
-        <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-gradient-radial from-[#ecb613]/15 via-transparent to-transparent blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-gradient-radial from-[#ecb613]/10 via-transparent to-transparent blur-[120px]" />
+        <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-gradient-radial from-[#FFEEC8]/15 via-transparent to-transparent blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 bg-gradient-radial from-[#FFEEC8]/10 via-transparent to-transparent blur-[120px]" />
 
         <div className="relative z-10 space-y-8">
 
           {/* Fila Superior: Título + Acciones Pro */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6 border-b border-white/10">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono font-black uppercase tracking-[0.2em]">
-                <ShieldCheck size={13} className="text-[#ecb613]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono font-black uppercase tracking-[0.2em]">
+                <ShieldCheck size={13} className="text-[#FFEEC8]" />
                 <span>CONFIGURADOR PARTIDA A PARTIDA</span>
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-none">
-                Planificador Maestro <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">de Alta Producción</span>
+                Planificador Maestro <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white">de Alta Producción</span>
               </h1>
               <p className="text-xs sm:text-sm text-zinc-400 font-normal max-w-2xl leading-relaxed">
                 Control absoluto sobre todos los gremios del evento: Fincas, Catering, Artistas, Fotografía, Flores, Protocolo, Moda y Logística. Extrapolable a Bodas, Cumbres Corporativas, Festejos B2G y Galas Privadas con más de 90.000 proveedores en vivo.
@@ -1045,7 +1045,7 @@ export default function SovereignBudgetPlanner() {
                 aria-label="Copiar enlace mágico del presupuesto al portapapeles"
                 className="px-4 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white flex items-center gap-2 transition shadow-lg active:scale-95"
               >
-                {copiedLink ? <Check size={14} className="text-emerald-400" aria-hidden="true" /> : <Copy size={14} className="text-[#ecb613]" aria-hidden="true" />}
+                {copiedLink ? <Check size={14} className="text-emerald-400" aria-hidden="true" /> : <Copy size={14} className="text-[#FFEEC8]" aria-hidden="true" />}
                 <span className="font-bold">{copiedLink ? '¡Enlace Guardado!' : 'Copiar Hash'}</span>
               </button>
 
@@ -1070,10 +1070,10 @@ export default function SovereignBudgetPlanner() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
             {/* KPI 1: PRESUPUESTO MAESTRO */}
-            <div className="p-5 rounded-3xl bg-[#0e0e17] border border-white/10 space-y-2 hover:border-[#ecb613]/50 transition group">
+            <div className="p-5 rounded-3xl bg-[#0e0e17] border border-white/10 space-y-2 hover:border-[#FFEEC8]/50 transition group">
               <div className="flex justify-between items-center text-xs font-mono text-zinc-400">
                 <span className="uppercase font-bold tracking-wider">Presupuesto Objetivo</span>
-                <DollarSign size={14} className="text-[#ecb613]" />
+                <DollarSign size={14} className="text-[#FFEEC8]" />
               </div>
               <div className="relative">
                 <input
@@ -1084,7 +1084,7 @@ export default function SovereignBudgetPlanner() {
                   onChange={(e) => setTotalBudget(Number(e.target.value) || 0)}
                   placeholder="0 €"
                   aria-label="Presupuesto objetivo total en euros"
-                  className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#ecb613] transition"
+                  className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#FFEEC8] transition"
                 />
               </div>
               <button
@@ -1092,7 +1092,7 @@ export default function SovereignBudgetPlanner() {
                 onClick={handleAutoDistribute}
                 disabled={totalBudget <= 0}
                 aria-label="Auto-distribuir presupuesto proporcionalmente entre todas las partidas"
-                className="text-[10px] font-mono text-[#ecb613] hover:underline flex items-center gap-1 font-bold disabled:text-neutral-400 disabled:no-underline disabled:cursor-not-allowed pt-1"
+                className="text-[10px] font-mono text-[#FFEEC8] hover:underline flex items-center gap-1 font-bold disabled:text-neutral-400 disabled:no-underline disabled:cursor-not-allowed pt-1"
               >
                 <RefreshCw size={11} aria-hidden="true" /> Auto-distribuir proporcionalmente
               </button>
@@ -1102,7 +1102,7 @@ export default function SovereignBudgetPlanner() {
             <div className="p-5 rounded-3xl bg-[#0e0e17] border border-white/10 space-y-2">
               <div className="flex justify-between items-center text-xs font-mono text-zinc-400">
                 <span className="uppercase font-bold tracking-wider">Invitados (Aforo Pax)</span>
-                <Users size={14} className="text-[#ecb613]" />
+                <Users size={14} className="text-[#FFEEC8]" />
               </div>
               <input
                 type="number"
@@ -1111,7 +1111,7 @@ export default function SovereignBudgetPlanner() {
                 value={paxCount}
                 onChange={(e) => setPaxCount(Math.max(1, Number(e.target.value)))}
                 aria-label="Número de invitados"
-                className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#ecb613] transition"
+                className="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-white outline-none focus:text-[#FFEEC8] transition"
               />
               <span className="text-[10px] font-mono text-zinc-500 block pt-1">
                 Coste medio: {totalBudget > 0 && paxCount > 0 ? `${(totalBudget / paxCount).toFixed(0)} € / invitado` : '0 €/pax'}
@@ -1167,7 +1167,7 @@ export default function SovereignBudgetPlanner() {
           <div className="space-y-3 pt-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-zinc-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
-                <TrendingUp size={13} className="text-[#ecb613]" /> Espectro de Asignación Financiera
+                <TrendingUp size={13} className="text-[#FFEEC8]" /> Espectro de Asignación Financiera
               </span>
               <span className="text-white font-mono font-bold">
                 {totalAllocated.toLocaleString()} € de {totalBudget.toLocaleString()} €
@@ -1215,10 +1215,10 @@ export default function SovereignBudgetPlanner() {
       </div>
 
       {/* ── PACKS CANÓNICOS OFICIALES DE PRODUCTORA EAR (1-CLIC INTEGRADO) ── */}
-      <div className="space-y-4 rounded-3xl bg-[#090910] border border-[#ecb613]/30 p-6 sm:p-8">
+      <div className="space-y-4 rounded-3xl bg-[#090910] border border-[#FFEEC8]/30 p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase tracking-widest">
               <Award size={12} />
               <span>Formatos Canónicos Productora EAR · Caché Oficial</span>
             </div>
@@ -1241,13 +1241,13 @@ export default function SovereignBudgetPlanner() {
                 key={pack.id}
                 onClick={() => handleSelectOfficialPack(pack)}
                 className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-4 ${isSelected
-                  ? 'bg-[#ecb613]/15 border-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.2)] ring-1 ring-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] shadow-[0_0_25px_rgba(236,182,19,0.2)] ring-1 ring-[#FFEEC8]'
                   : 'bg-[#06060a] border-white/10 hover:border-white/20 hover:bg-[#0c0c14]'
                   }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/5 text-[#ecb613] border border-[#ecb613]/30">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/5 text-[#FFEEC8] border border-[#FFEEC8]/30">
                       {pack.badge}
                     </span>
                     <span className="text-lg font-black font-mono text-white">
@@ -1264,9 +1264,9 @@ export default function SovereignBudgetPlanner() {
 
                 <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] font-mono">
                   <span className="text-zinc-500 flex items-center gap-1">
-                    <Icon size={13} className="text-[#ecb613]" /> Sonido Bose Oficial
+                    <Icon size={13} className="text-[#FFEEC8]" /> Sonido Bose Oficial
                   </span>
-                  <span className={`font-bold ${isSelected ? 'text-[#ecb613]' : 'text-zinc-400 group-hover:text-white'}`}>
+                  <span className={`font-bold ${isSelected ? 'text-[#FFEEC8]' : 'text-zinc-400 group-hover:text-white'}`}>
                     {isSelected ? '✓ Seleccionado' : 'Asignar Pack →'}
                   </span>
                 </div>
@@ -1285,7 +1285,7 @@ export default function SovereignBudgetPlanner() {
         }`}>
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-2xl border ${realityAudit.score < 70 ? 'bg-red-500/20 border-red-500/40 text-red-400' : 'bg-[#ecb613]/20 border-[#ecb613]/40 text-[#ecb613]'
+            <div className={`p-2.5 rounded-2xl border ${realityAudit.score < 70 ? 'bg-red-500/20 border-red-500/40 text-red-400' : 'bg-[#FFEEC8]/20 border-[#FFEEC8]/40 text-[#FFEEC8]'
               }`}>
               <Sparkles size={20} />
             </div>
@@ -1328,11 +1328,11 @@ export default function SovereignBudgetPlanner() {
       {/* ── 💎 PASAPORTE DE EXPLORADOR EAR · GAMIFICACIÓN E INTERLINKING ACTIVO ── */}
       <div className={`rounded-3xl border p-5 sm:p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
         themeMode === 'champagne'
-          ? 'bg-gradient-to-r from-[#ecb613]/15 via-[#f5f1e8] to-[#ebe3d3] border-[#d8cdb8]'
-          : 'bg-gradient-to-r from-[#ecb613]/10 via-[#0d0d18] to-[#ecb613]/5 border-[#ecb613]/30'
+          ? 'bg-gradient-to-r from-[#FFEEC8]/15 via-[#f5f1e8] to-[#ebe3d3] border-[#d8cdb8]'
+          : 'bg-gradient-to-r from-[#FFEEC8]/10 via-[#0d0d18] to-[#FFEEC8]/5 border-[#FFEEC8]/30'
       }`}>
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ecb613] to-amber-600 text-black flex flex-col items-center justify-center font-black shadow-[0_0_20px_rgba(236,182,19,0.35)] shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFEEC8] to-amber-600 text-black flex flex-col items-center justify-center font-black shadow-[0_0_20px_rgba(236,182,19,0.35)] shrink-0">
             <span className="text-[10px] font-mono font-black leading-none">CRÉDITO</span>
             <span className="text-lg font-mono font-black leading-tight">+{explorerCredits}€</span>
           </div>
@@ -1341,7 +1341,7 @@ export default function SovereignBudgetPlanner() {
               <h3 className={`text-sm sm:text-base font-black font-syne uppercase tracking-wide ${themeMode === 'champagne' ? 'text-zinc-900' : 'text-white'}`}>
                 Pasaporte de Explorador EAR · Bonificación de Fianza
               </h3>
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30">
+              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30">
                 {exploredTrades.length} / {RADAR_TRADES.length} Gremios Descubiertos
               </span>
             </div>
@@ -1354,7 +1354,7 @@ export default function SovereignBudgetPlanner() {
         <div className="flex items-center gap-3 shrink-0 self-end md:self-center">
           <div className="text-right font-mono">
             <span className={`text-[10px] block uppercase ${themeMode === 'champagne' ? 'text-zinc-500' : 'text-zinc-400'}`}>Nivel de Curador</span>
-            <span className="text-xs font-black text-[#ecb613]">
+            <span className="text-xs font-black text-[#FFEEC8]">
               {explorerCredits >= 50 ? '🌟 Curador VIP S-Class' : '🧭 Explorador Nupcial'}
             </span>
           </div>
@@ -1372,7 +1372,7 @@ export default function SovereignBudgetPlanner() {
             }`}
           >
             <span>Explorar Radar</span>
-            <ChevronRight size={13} className="text-[#ecb613]" />
+            <ChevronRight size={13} className="text-[#FFEEC8]" />
           </button>
         </div>
       </div>
@@ -1381,7 +1381,7 @@ export default function SovereignBudgetPlanner() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-black block">
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black block">
               Desglose Exhaustivo Multi-Gremio
             </span>
             <h2 className={`text-2xl sm:text-3xl font-black font-syne uppercase ${themeMode === 'champagne' ? 'text-zinc-900' : 'text-white'}`}>
@@ -1413,7 +1413,7 @@ export default function SovereignBudgetPlanner() {
               <div
                 key={cat.id}
                 className={`p-6 rounded-[2rem] border transition-all flex flex-col justify-between gap-4 group ${cat.isLocked
-                  ? 'bg-[#0e0e18] border-[#ecb613]/70 shadow-[0_10px_35px_rgba(236,182,19,0.15)] ring-1 ring-[#ecb613]/30'
+                  ? 'bg-[#0e0e18] border-[#FFEEC8]/70 shadow-[0_10px_35px_rgba(236,182,19,0.15)] ring-1 ring-[#FFEEC8]/30'
                   : 'bg-[#08080d] border-white/10 hover:border-white/25 hover:bg-[#0c0c14]'
                   }`}
               >
@@ -1448,7 +1448,7 @@ export default function SovereignBudgetPlanner() {
                       aria-pressed={cat.isLocked}
                       aria-label={`${cat.isLocked ? 'Desbloquear' : 'Bloquear'} la partida ${cat.name}`}
                       className={`p-2 rounded-xl border font-mono text-[10px] font-bold uppercase transition flex items-center gap-1 ${cat.isLocked
-                        ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md'
                         : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
                         }`}
                       title={cat.isLocked ? 'Fijado: No se altera en auto-distribución' : 'Libre: Se adapta al presupuesto'}
@@ -1485,9 +1485,9 @@ export default function SovereignBudgetPlanner() {
                         onChange={(e) => handleAllocatedChange(cat.id, Number(e.target.value))}
                         placeholder="0"
                         aria-label={`Importe asignado a ${cat.name} en euros`}
-                        className="w-32 text-right bg-[#050508] border border-white/15 focus:border-[#ecb613] rounded-xl px-3 py-1.5 text-lg font-black font-mono text-white outline-none transition"
+                        className="w-32 text-right bg-[#050508] border border-white/15 focus:border-[#FFEEC8] rounded-xl px-3 py-1.5 text-lg font-black font-mono text-white outline-none transition"
                       />
-                      <span className="ml-1.5 font-mono text-xs text-[#ecb613] font-bold">€</span>
+                      <span className="ml-1.5 font-mono text-xs text-[#FFEEC8] font-bold">€</span>
                     </div>
                   </div>
 
@@ -1502,7 +1502,7 @@ export default function SovereignBudgetPlanner() {
                     onChange={(e) => handleAllocatedChange(cat.id, Number(e.target.value))}
                     aria-label={`Ajustar importe de ${cat.name} en euros`}
                     aria-valuetext={`${cat.allocated.toLocaleString('es-ES')} euros`}
-                    className="w-full h-1.5 bg-zinc-800 rounded-lg cursor-pointer accent-[#ecb613] disabled:opacity-30"
+                    className="w-full h-1.5 bg-zinc-800 rounded-lg cursor-pointer accent-[#FFEEC8] disabled:opacity-30"
                   />
                 </div>
 
@@ -1513,11 +1513,11 @@ export default function SovereignBudgetPlanner() {
                       type="button"
                       onClick={() => handleExploreTrade(cat.apiCategory!)}
                       aria-label={`Explorar ${cat.name} en el radar de proveedores`}
-                      className="text-[#ecb613] hover:underline flex items-center gap-1.5 font-bold"
+                      className="text-[#FFEEC8] hover:underline flex items-center gap-1.5 font-bold"
                     >
                       <Eye size={12} aria-hidden="true" />
                       <span>Explorar</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] font-bold">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] font-bold">
                         +5€ fianza
                       </span>
                     </button>
@@ -1543,9 +1543,9 @@ export default function SovereignBudgetPlanner() {
             <button
               type="button"
               onClick={() => setShowCustomPartidaAccordion(true)}
-              className="w-full py-4 px-6 rounded-2xl border border-dashed border-white/15 hover:border-[#ecb613]/50 bg-white/[0.02] hover:bg-white/[0.05] transition-all flex items-center justify-center gap-2 text-xs font-mono font-bold text-zinc-400 hover:text-white group"
+              className="w-full py-4 px-6 rounded-2xl border border-dashed border-white/15 hover:border-[#FFEEC8]/50 bg-white/[0.02] hover:bg-white/[0.05] transition-all flex items-center justify-center gap-2 text-xs font-mono font-bold text-zinc-400 hover:text-white group"
             >
-              <Plus size={15} className="text-[#ecb613] group-hover:rotate-90 transition-transform duration-300" />
+              <Plus size={15} className="text-[#FFEEC8] group-hover:rotate-90 transition-transform duration-300" />
               <span>¿Necesitas una partida especial? + Añadir Partida Personalizada al Final</span>
             </button>
           ) : (
@@ -1577,7 +1577,7 @@ export default function SovereignBudgetPlanner() {
                   value={newCatName}
                   onChange={(e) => setNewCatName(e.target.value)}
                   placeholder="Ej: Candy Bar & Repostería de Autor..."
-                  className={`flex-1 border rounded-xl px-4 py-3 text-xs font-mono focus:border-[#ecb613] outline-none ${
+                  className={`flex-1 border rounded-xl px-4 py-3 text-xs font-mono focus:border-[#FFEEC8] outline-none ${
                     themeMode === 'champagne'
                       ? 'bg-white border-zinc-300 text-zinc-900'
                       : 'bg-black/50 border-white/15 text-white'
@@ -1595,7 +1595,7 @@ export default function SovereignBudgetPlanner() {
                     handleAddCategory();
                     setShowCustomPartidaAccordion(false);
                   }}
-                  className="px-6 py-3 bg-[#ecb613] text-black font-black uppercase text-xs font-mono rounded-xl hover:bg-[#d8a40f] transition shadow-lg"
+                  className="px-6 py-3 bg-[#FFEEC8] text-black font-black uppercase text-xs font-mono rounded-xl hover:bg-[#d8a40f] transition shadow-lg"
                 >
                   Incorporar Partida
                 </button>
@@ -1611,7 +1611,7 @@ export default function SovereignBudgetPlanner() {
 
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-4 border-b border-white/10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase tracking-widest">
                 <Zap size={12} />
                 <span>DIRECTORIO CANÓNICO NACIONAL EN VIVO</span>
               </div>
@@ -1624,7 +1624,7 @@ export default function SovereignBudgetPlanner() {
             </div>
 
             <div className="text-xs font-mono text-zinc-400 bg-white/5 border border-white/10 px-4 py-2 rounded-2xl">
-              Gremio Activo: <strong className="text-[#ecb613]">{radarTotal.toLocaleString()}</strong> profesionales indexados
+              Gremio Activo: <strong className="text-[#FFEEC8]">{radarTotal.toLocaleString()}</strong> profesionales indexados
             </div>
           </div>
 
@@ -1645,11 +1645,11 @@ export default function SovereignBudgetPlanner() {
                   aria-pressed={isActive}
                   aria-label={`Mostrar proveedores del gremio ${trade.label}`}
                   className={`px-4 py-2.5 rounded-2xl border transition-all shrink-0 flex items-center gap-2 ${isActive
-                    ? 'bg-[#ecb613] text-black border-[#ecb613] font-black shadow-lg shadow-[#ecb613]/20'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-black shadow-lg shadow-[#FFEEC8]/20'
                     : 'bg-white/5 border-white/10 text-zinc-300 hover:text-white hover:bg-white/10'
                     }`}
                 >
-                  <Icon size={14} className={isActive ? 'text-black' : 'text-[#ecb613]'} aria-hidden="true" />
+                  <Icon size={14} className={isActive ? 'text-black' : 'text-[#FFEEC8]'} aria-hidden="true" />
                   <span>{trade.label}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-black/20 text-black' : 'bg-white/5 text-zinc-400'}`}>
                     {trade.count}
@@ -1680,7 +1680,7 @@ export default function SovereignBudgetPlanner() {
                 return (
                   <div
                     key={p.id}
-                    className="p-4 rounded-3xl bg-[#08080f] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between gap-4 group"
+                    className="p-4 rounded-3xl bg-[#08080f] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between gap-4 group"
                   >
                     <div className="space-y-3">
                       {/* Imagen Real */}
@@ -1697,8 +1697,8 @@ export default function SovereignBudgetPlanner() {
                             Imagen en Alta Definición
                           </div>
                         )}
-                        <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono font-bold text-[#ecb613] flex items-center gap-1">
-                          <Star size={11} className="fill-[#ecb613]" />
+                        <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono font-bold text-[#FFEEC8] flex items-center gap-1">
+                          <Star size={11} className="fill-[#FFEEC8]" />
                           <span>{p.rating ? p.rating.toFixed(1) : '5.0'}</span>
                         </div>
                       </div>
@@ -1708,7 +1708,7 @@ export default function SovereignBudgetPlanner() {
                         <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
                           {p.province || province} · {activeRadarTrade.toUpperCase()}
                         </span>
-                        <h4 className="font-bold text-base text-white font-syne truncate group-hover:text-[#ecb613] transition" title={p.name}>
+                        <h4 className="font-bold text-base text-white font-syne truncate group-hover:text-[#FFEEC8] transition" title={p.name}>
                           {p.name}
                         </h4>
                         <p className="text-[11px] text-zinc-400 font-normal line-clamp-2 mt-1">
@@ -1756,11 +1756,11 @@ export default function SovereignBudgetPlanner() {
       </div>
 
       {/* ── TERMINAL DE CIERRE SOBERANO & Stripe (reserva segura) (100 €) ── */}
-      <div className="rounded-[2.5rem] bg-gradient-to-r from-[#0d0d18] via-[#090910] to-[#0d0d18] border-2 border-[#ecb613]/70 p-8 sm:p-12 shadow-[0_20px_70px_rgba(236,182,19,0.25)] space-y-8">
+      <div className="rounded-[2.5rem] bg-gradient-to-r from-[#0d0d18] via-[#090910] to-[#0d0d18] border-2 border-[#FFEEC8]/70 p-8 sm:p-12 shadow-[0_20px_70px_rgba(236,182,19,0.25)] space-y-8">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-6 border-b border-white/10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-black uppercase tracking-widest">
-              <ShieldCheck size={13} className="text-[#ecb613]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
+              <ShieldCheck size={13} className="text-[#FFEEC8]" />
               <span>CIERRE VINCULANTE // FIANZA INMUTABLE 100 €</span>
             </div>
             <h3 className="text-2xl sm:text-4xl font-black font-syne uppercase text-white leading-tight">
@@ -1776,7 +1776,7 @@ export default function SovereignBudgetPlanner() {
 
           <div className="text-right font-mono space-y-1">
             <span className="text-xs text-zinc-400 uppercase tracking-wider block">Fianza de Bloqueo Oficial</span>
-            <span className="text-4xl sm:text-5xl font-black text-[#ecb613]">100,00 €</span>
+            <span className="text-4xl sm:text-5xl font-black text-[#FFEEC8]">100,00 €</span>
             <span className="text-[10px] text-zinc-500 block">Tarifa garantizada deducible</span>
           </div>
         </div>
@@ -1791,13 +1791,13 @@ export default function SovereignBudgetPlanner() {
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-zinc-400">10% Plataforma EAR OS</span>
-            <span className="text-xl font-black text-[#ecb613] block">{infraSplit.toLocaleString()} €</span>
+            <span className="text-xl font-black text-[#FFEEC8] block">{infraSplit.toLocaleString()} €</span>
             <span className="text-[10px] text-zinc-500">Telemetría, soporte & Edge</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-zinc-400">10% Retorno Social VIMUME</span>
-            <span className="text-xl font-black text-[#ecb613] block">{vimumeSplit.toLocaleString()} €</span>
+            <span className="text-xl font-black text-[#FFEEC8] block">{vimumeSplit.toLocaleString()} €</span>
             <span className="text-[10px] text-zinc-400">
               Deducción fiscal de hasta <strong>{fiscalDeductionMax.toFixed(0)} €</strong> (Ley 49/2002)
             </span>
@@ -1811,14 +1811,14 @@ export default function SovereignBudgetPlanner() {
               type="button"
               onClick={handleStripeDepositCheckout}
               disabled={depositLoading}
-              className="px-8 py-4 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs font-mono transition flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.4)] active:scale-95 disabled:opacity-50"
+              className="px-8 py-4 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs font-mono transition flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.4)] active:scale-95 disabled:opacity-50"
             >
               <ShieldCheck size={16} className="fill-black" />
               <span>{depositLoading ? 'Conectando con Stripe…' : 'Bloquear Fecha con 100,00 € deducibles'}</span>
             </button>
 
             <SovereignWhatsAppButton url={whatsappBudgetShare} category="Calculadora de Presupuesto" className="px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold uppercase text-xs font-mono transition flex items-center justify-center gap-2">
-              <MessageSquare size={16} className="text-[#ecb613]" />
+              <MessageSquare size={16} className="text-[#FFEEC8]" />
               <span>Consultar Fecha por WhatsApp (sin coste)</span>
             </SovereignWhatsAppButton>
           </div>
@@ -1856,7 +1856,7 @@ export default function SovereignBudgetPlanner() {
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
               placeholder="Ej: Candy Bar, Carpas Gigantes, Fuegos Artificiales..."
-              className="w-full bg-[#050508] border border-white/15 rounded-2xl px-4 py-3 text-sm text-white font-mono focus:border-[#ecb613] outline-none"
+              className="w-full bg-[#050508] border border-white/15 rounded-2xl px-4 py-3 text-sm text-white font-mono focus:border-[#FFEEC8] outline-none"
             />
             <div className="flex justify-end gap-2.5 pt-2 font-mono text-xs">
               <button
@@ -1869,7 +1869,7 @@ export default function SovereignBudgetPlanner() {
               <button
                 type="button"
                 onClick={handleAddCategory}
-                className="px-5 py-3 bg-[#ecb613] text-black font-black uppercase rounded-xl shadow-lg"
+                className="px-5 py-3 bg-[#FFEEC8] text-black font-black uppercase rounded-xl shadow-lg"
               >
                 Crear Partida
               </button>

@@ -59,7 +59,7 @@ const ROLE_CARDS: RoleCardMeta[] = [
     role: 'artistas',
     label: 'Artistas S-Class',
     badge: 'Tarifa directa sin comisiones',
-    color: '#ecb613',
+    color: '#FFEEC8',
     borderColor: 'rgba(236, 182, 19, 0.4)',
     glowColor: 'rgba(236, 182, 19, 0.2)',
     icon: Music4,
@@ -239,7 +239,7 @@ export function HomeNeuralConstellationSection() {
                 onClick={() => handleRoleSelect(card.role)}
                 aria-pressed={isSelected}
                 aria-label={`Seleccionar vertical ${card.label}: ${card.headline}`}
-                className={`text-left w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 cursor-pointer relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] ${
+                className={`text-left w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 cursor-pointer relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
                   isSelected
                     ? 'bg-zinc-900/90 border-white/30 shadow-xl'
                     : 'bg-zinc-950/60 hover:bg-zinc-900/50 border-white/10'

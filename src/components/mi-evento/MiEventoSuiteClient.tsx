@@ -276,7 +276,7 @@ export function MiEventoSuiteClient({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
+              <span className="rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                 Onboarding instantáneo sin registro
               </span>
               <span className="rounded-[2px] border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-[#BDBAB3]">
@@ -286,7 +286,7 @@ export function MiEventoSuiteClient({
             <h2 className="font-serif text-2xl text-[#FFFBF2] md:text-3xl">{state.title}</h2>
             <p className="font-mono text-xs text-[#BDBAB3]">
               Web pública de invitados:{' '}
-              <Link href={`/evento/${encodeURIComponent(state.eventSlug)}`} className="text-[#ecb613] underline">
+              <Link href={`/evento/${encodeURIComponent(state.eventSlug)}`} className="text-[#FFEEC8] underline">
                 /evento/{state.eventSlug}
               </Link>
             </p>
@@ -300,7 +300,7 @@ export function MiEventoSuiteClient({
                 onClick={() => handleModeSwitch(m)}
                 className={`rounded-[2px] border px-3 py-2 font-mono text-[11px] uppercase transition-colors ${
                   state.mode === m
-                    ? 'border-[#ecb613] bg-[#ecb613] font-bold text-[#080807]'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8] font-bold text-[#080807]'
                     : 'border-white/15 bg-[#080807] text-[#BDBAB3] hover:border-white/30'
                 }`}
               >
@@ -347,7 +347,7 @@ export function MiEventoSuiteClient({
       </section>
 
       {banner ? (
-        <div className="flex items-center justify-between rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2.5 text-xs text-[#FFEEC8]">
+        <div className="flex items-center justify-between rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs text-[#FFEEC8]">
           <span>{banner}</span>
           <button type="button" onClick={() => setBanner(null)} className="font-mono text-[10px] underline">
             Cerrar
@@ -373,7 +373,7 @@ export function MiEventoSuiteClient({
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center justify-center gap-2 rounded-[2px] border px-3 py-3 font-mono text-xs uppercase transition-colors ${
                 active
-                  ? 'border-[#ecb613] bg-[#ecb613] font-bold text-[#080807]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8] font-bold text-[#080807]'
                   : 'border-white/15 bg-[#0d0d0b] text-[#BDBAB3] hover:border-white/30'
               }`}
             >
@@ -395,7 +395,7 @@ export function MiEventoSuiteClient({
               {state.checklist.map((item) => (
                 <label
                   key={item.id}
-                  className="flex cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-white/10 bg-[#080807] p-3.5 hover:border-[#ecb613]/40"
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-white/10 bg-[#080807] p-3.5 hover:border-[#FFEEC8]/40"
                 >
                   <div className="flex items-center gap-3">
                     <input
@@ -407,13 +407,13 @@ export function MiEventoSuiteClient({
                         );
                         void persistState({ ...state, checklist: updated });
                       }}
-                      className="h-4 w-4 accent-[#ecb613]"
+                      className="h-4 w-4 accent-[#FFEEC8]"
                     />
                     <span className={`text-sm ${item.completed ? 'line-through text-[#BDBAB3]' : 'text-[#FFFBF2]'}`}>
                       {item.title}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] uppercase text-[#ecb613]">
+                  <span className="shrink-0 font-mono text-[10px] uppercase text-[#FFEEC8]">
                     {item.horizonLabel}
                   </span>
                 </label>
@@ -423,7 +423,7 @@ export function MiEventoSuiteClient({
 
           <section className="lg:col-span-5 rounded-[2px] border border-white/15 bg-[#0d0d0b] p-6 space-y-4">
             <h3 className="font-serif text-xl text-[#FFFBF2] flex items-center gap-2">
-              <Coins size={18} className="text-[#ecb613]" />
+              <Coins size={18} className="text-[#FFEEC8]" />
               Presupuestador Payment / Expense
             </h3>
             <div className="grid grid-cols-2 gap-3 font-mono text-xs">
@@ -462,7 +462,7 @@ export function MiEventoSuiteClient({
                 />
                 <Link
                   href="/presupuesto"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
                 >
                   Abrir /presupuesto completo
                 </Link>
@@ -491,7 +491,7 @@ export function MiEventoSuiteClient({
                     key={cand.slug}
                     type="button"
                     onClick={() => handleAddFavorite(cand)}
-                    className="rounded-[2px] border border-white/20 bg-[#080807] px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8] hover:border-[#ecb613]"
+                    className="rounded-[2px] border border-white/20 bg-[#080807] px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8] hover:border-[#FFEEC8]"
                   >
                     + {cand.name}
                   </button>
@@ -534,7 +534,7 @@ export function MiEventoSuiteClient({
                   });
                   setAddingFavoriteName('');
                 }}
-                className="rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
+                className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
               >
                 Añadir al comparador
               </button>
@@ -547,7 +547,7 @@ export function MiEventoSuiteClient({
                 {state.favoritesComparator.map((fav) => (
                   <article
                     key={fav.slug}
-                    className="rounded-[2px] border border-[#ecb613]/40 bg-[#080807] p-4 space-y-2"
+                    className="rounded-[2px] border border-[#FFEEC8]/40 bg-[#080807] p-4 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <strong className="font-serif text-lg text-[#FFFBF2]">{fav.name}</strong>
@@ -567,7 +567,7 @@ export function MiEventoSuiteClient({
                         <Trash2 size={14} />
                       </button>
                     </div>
-                    <p className="font-mono text-[10px] uppercase text-[#ecb613]">
+                    <p className="font-mono text-[10px] uppercase text-[#FFEEC8]">
                       {fav.category} · {fav.tier}
                     </p>
                     <p className="text-xs text-[#BDBAB3]">
@@ -625,9 +625,9 @@ export function MiEventoSuiteClient({
                     type="checkbox"
                     checked={newGuestBus}
                     onChange={(e) => setNewGuestBus(e.target.checked)}
-                    className="accent-[#ecb613]"
+                    className="accent-[#FFEEC8]"
                   />
-                  <Bus size={13} className="text-[#ecb613]" /> Necesita autobús
+                  <Bus size={13} className="text-[#FFEEC8]" /> Necesita autobús
                 </label>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -644,7 +644,7 @@ export function MiEventoSuiteClient({
                       }
                       className={`rounded-[2px] border px-2 py-1 font-mono text-[10px] ${
                         selected
-                          ? 'border-[#ecb613] bg-[#ecb613]/20 text-[#FFEEC8]'
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-[#FFEEC8]'
                           : 'border-white/10 bg-[#080807] text-[#BDBAB3]'
                       }`}
                     >
@@ -655,14 +655,14 @@ export function MiEventoSuiteClient({
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
+                className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
               >
                 <Plus size={13} /> Añadir invitado
               </button>
             </form>
 
             <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase text-[#ecb613] flex items-center gap-1.5">
+              <span className="font-mono text-[11px] uppercase text-[#FFEEC8] flex items-center gap-1.5">
                 <ClipboardPaste size={13} /> Pegar desde Excel / CSV (Nombre;Grupo;Alergenos;Autobus)
               </span>
               <textarea
@@ -675,7 +675,7 @@ export function MiEventoSuiteClient({
               <button
                 type="button"
                 onClick={handleClipboardImport}
-                className="w-full rounded-[2px] border border-[#ecb613] bg-[#ecb613]/15 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807]"
+                className="w-full rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8]/15 py-2 font-mono text-xs text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807]"
               >
                 Importar lista al instante y sincronizar con Finca
               </button>
@@ -690,7 +690,7 @@ export function MiEventoSuiteClient({
               <div className="flex flex-wrap gap-2">
                 <Link
                   href="/seating-planner"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#ecb613] px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8]"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8] px-3 py-1.5 font-mono text-[11px] text-[#FFEEC8]"
                 >
                   Abrir /seating-planner en vivo
                 </Link>
@@ -724,7 +724,7 @@ export function MiEventoSuiteClient({
                         {g.allergens.length > 0 ? `· Alérgenos: ${g.allergens.join(', ')}` : ''}
                       </p>
                     </div>
-                    <span className="rounded-[2px] border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#ecb613]">
+                    <span className="rounded-[2px] border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#FFEEC8]">
                       {g.rsvpStatus}
                     </span>
                   </div>
@@ -765,7 +765,7 @@ export function MiEventoSuiteClient({
                   'Línea añadida al carrito con candidato #2 de respaldo.',
                 );
               }}
-              className="rounded-[2px] border border-[#ecb613] bg-[#ecb613]/15 px-4 py-2 font-mono text-xs text-[#FFEEC8]"
+              className="rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8]/15 px-4 py-2 font-mono text-xs text-[#FFEEC8]"
             >
               + Simular línea con Respaldo #2
             </button>
@@ -774,7 +774,7 @@ export function MiEventoSuiteClient({
           {state.buyBoxCart.length === 0 ? (
             <p className="text-xs text-[#BDBAB3]">
               No hay reservas activas en la cesta de este evento. Puedes iniciar una desde{' '}
-              <Link href="/presupuesto" className="text-[#ecb613] underline">
+              <Link href="/presupuesto" className="text-[#FFEEC8] underline">
                 /presupuesto
               </Link>
               .
@@ -787,7 +787,7 @@ export function MiEventoSuiteClient({
                   className="flex flex-wrap items-center justify-between gap-4 rounded-[2px] border border-white/10 bg-[#080807] p-4 text-xs"
                 >
                   <div className="space-y-1">
-                    <span className="font-mono text-[10px] uppercase text-[#ecb613]">
+                    <span className="font-mono text-[10px] uppercase text-[#FFEEC8]">
                       {line.category} · Estado: {line.status}
                     </span>
                     <p className="text-sm font-medium text-[#FFFBF2]">{line.primaryName}</p>
@@ -801,7 +801,7 @@ export function MiEventoSuiteClient({
                     <button
                       type="button"
                       onClick={() => void handlePromoteFallback(line.lineId)}
-                      className="rounded-[2px] bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
+                      className="rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold text-[#080807]"
                     >
                       Promover candidato #2 (BuyBox Fallback)
                     </button>
@@ -830,7 +830,7 @@ export function MiEventoSuiteClient({
                 alt={`QR Álbum ${state.title}`}
                 width={112}
                 height={112}
-                className="h-28 w-28 rounded-[2px] border border-[#ecb613]/40 bg-[#FFFBF2] p-1.5"
+                className="h-28 w-28 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFFBF2] p-1.5"
               />
               <div className="space-y-2 text-xs">
                 <p className="text-[#BDBAB3]">
@@ -840,7 +840,7 @@ export function MiEventoSuiteClient({
                   <a
                     href={state.shareUrls.albumQrSvgDataUri}
                     download={`qr-album-${state.eventSlug}.svg`}
-                    className="inline-flex items-center gap-1 rounded-[2px] bg-[#ecb613] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
+                    className="inline-flex items-center gap-1 rounded-[2px] bg-[#FFEEC8] px-3 py-1.5 font-mono text-[11px] font-bold text-[#080807]"
                   >
                     <Download size={12} /> Descargar QR SVG
                   </a>
@@ -875,7 +875,7 @@ export function MiEventoSuiteClient({
                 Ningún invitado ha subido fotos aún. Prueba a subir la primera desde{' '}
                 <Link
                   href={`/evento/${encodeURIComponent(state.eventSlug)}#album`}
-                  className="text-[#ecb613] underline"
+                  className="text-[#FFEEC8] underline"
                 >
                   /evento/{state.eventSlug}#album
                 </Link>
@@ -906,11 +906,11 @@ export function MiEventoSuiteClient({
       {state.mode === 'EMPRESA_B2B' && (
         <section
           aria-label="Briefing Corporativo Ágil B2B"
-          className="mt-8 rounded-[2px] border border-[#ecb613]/40 bg-[#0d0d0b] p-6 space-y-5"
+          className="mt-8 rounded-[2px] border border-[#FFEEC8]/40 bg-[#0d0d0b] p-6 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 Briefing Corporativo Ágil · MICE &amp; Producción AV
               </p>
               <h3 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
@@ -939,7 +939,7 @@ export function MiEventoSuiteClient({
                 onClick={() => setB2bActType(act)}
                 className={`rounded-[2px] border px-3 py-1.5 font-mono text-xs transition-colors ${
                   b2bActType === act
-                    ? 'border-[#ecb613] bg-[#ecb613] text-[#080807] font-bold'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#080807] font-bold'
                     : 'border-white/15 text-[#BDBAB3] hover:text-[#FFFBF2]'
                 }`}
               >
@@ -1029,11 +1029,11 @@ export function MiEventoSuiteClient({
         return (
           <section
             aria-label="Expediente PLACSP de 4 bloques LCSP"
-            className="mt-8 rounded-[2px] border border-[#ecb613]/40 bg-[#0d0d0b] p-6 space-y-5"
+            className="mt-8 rounded-[2px] border border-[#FFEEC8]/40 bg-[#0d0d0b] p-6 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                   Dossier Institucional PLACSP · {blocks.faceRoutingChannel}
                 </p>
                 <h3 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
@@ -1093,7 +1093,7 @@ export function MiEventoSuiteClient({
                   onClick={() => setB2gCpvCode(cpv)}
                   className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] ${
                     b2gCpvCode === cpv
-                      ? 'border-[#ecb613] bg-[#ecb613] text-[#080807] font-bold'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#080807] font-bold'
                       : 'border-white/15 text-[#BDBAB3] hover:text-[#FFFBF2]'
                   }`}
                 >
@@ -1116,7 +1116,7 @@ export function MiEventoSuiteClient({
                         void navigator.clipboard?.writeText(doc.body);
                         setBanner(`Copiado: ${doc.title}`);
                       }}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] text-[#ecb613] hover:text-[#FFEEC8]"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] text-[#FFEEC8] hover:text-[#FFEEC8]"
                     >
                       <Copy size={11} /> Copiar
                     </button>

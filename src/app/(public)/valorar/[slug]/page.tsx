@@ -37,7 +37,7 @@ export default async function ValorarProviderPage({
     <main className="min-h-screen bg-[#080807] pt-28 pb-24 text-[#FFFBF2]">
       <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-10">
         <header className="border-b border-white/10 pb-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             Reputación verificada · Productora EAR
           </p>
           <h1 className="mt-2 font-serif text-3xl text-[#FFFBF2] md:text-5xl">

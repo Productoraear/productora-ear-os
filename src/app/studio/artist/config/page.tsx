@@ -122,7 +122,7 @@ export default function ArtistConfigPage() {
         <button
           onClick={handleSave}
           disabled={isSaving}
-          className="flex items-center gap-2 px-6 py-3 bg-[#ecb613] hover:bg-[#d4a00f] text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#ecb613]/10 disabled:opacity-50"
+          className="flex items-center gap-2 px-6 py-3 bg-[#FFEEC8] hover:bg-[#d4a00f] text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-[#FFEEC8]/10 disabled:opacity-50"
         >
           {saveStatus === 'saved' ? <CheckCircle2 size={16} /> : saveStatus === 'error' ? <AlertCircle size={16} /> : <Save size={16} />}
           {isSaving ? 'Guardando...' : saveStatus === 'saved' ? 'Guardado' : saveStatus === 'error' ? 'Error' : 'Guardar'}
@@ -145,7 +145,7 @@ export default function ArtistConfigPage() {
         {/* NOTIFICACIONES */}
         <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#ecb613]/10 rounded-lg text-[#ecb613]"><Bell size={18} /></div>
+            <div className="p-2 bg-[#FFEEC8]/10 rounded-lg text-[#FFEEC8]"><Bell size={18} /></div>
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Notificaciones</h3>
           </div>
 
@@ -158,7 +158,7 @@ export default function ArtistConfigPage() {
         {/* PRIVACIDAD */}
         <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#ecb613]/10 rounded-lg text-[#ecb613]"><Shield size={18} /></div>
+            <div className="p-2 bg-[#FFEEC8]/10 rounded-lg text-[#FFEEC8]"><Shield size={18} /></div>
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Privacidad</h3>
           </div>
 
@@ -171,7 +171,7 @@ export default function ArtistConfigPage() {
         {/* PAGOS */}
         <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#ecb613]/10 rounded-lg text-[#ecb613]"><CreditCard size={18} /></div>
+            <div className="p-2 bg-[#FFEEC8]/10 rounded-lg text-[#FFEEC8]"><CreditCard size={18} /></div>
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Pagos</h3>
           </div>
 
@@ -183,7 +183,7 @@ export default function ArtistConfigPage() {
             {config.payments.stripeConnected ? (
               <span className="text-[9px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">Conectado</span>
             ) : (
-              <button className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/30 px-4 py-1.5 rounded-full hover:bg-[#ecb613]/20 transition">
+              <button className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-4 py-1.5 rounded-full hover:bg-[#FFEEC8]/20 transition">
                 Conectar Stripe
               </button>
             )}
@@ -194,7 +194,7 @@ export default function ArtistConfigPage() {
             <select
               value={config.payments.payoutFrequency}
               onChange={e => setConfig(prev => ({ ...prev, payments: { ...prev.payments, payoutFrequency: e.target.value as 'weekly' | 'biweekly' | 'monthly' } }))}
-              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition"
+              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition"
             >
               <option value="weekly">Semanal</option>
               <option value="biweekly">Quincenal</option>
@@ -211,7 +211,7 @@ export default function ArtistConfigPage() {
                 value={config.payments.bankIBAN}
                 onChange={e => setConfig(prev => ({ ...prev, payments: { ...prev.payments, bankIBAN: e.target.value } }))}
                 placeholder="ES00 0000 0000 0000 0000 0000"
-                className="w-full pl-10 pr-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white font-mono focus:outline-none focus:border-[#ecb613] transition placeholder:text-neutral-700"
+                className="w-full pl-10 pr-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white font-mono focus:outline-none focus:border-[#FFEEC8] transition placeholder:text-neutral-700"
               />
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function ArtistConfigPage() {
         {/* PREFERENCIAS */}
         <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] p-8 space-y-6">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#ecb613]/10 rounded-lg text-[#ecb613]"><Settings size={18} /></div>
+            <div className="p-2 bg-[#FFEEC8]/10 rounded-lg text-[#FFEEC8]"><Settings size={18} /></div>
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Preferencias</h3>
           </div>
 
@@ -232,7 +232,7 @@ export default function ArtistConfigPage() {
               max={7}
               value={config.preferences.maxBookingsPerWeek}
               onChange={e => setConfig(prev => ({ ...prev, preferences: { ...prev.preferences, maxBookingsPerWeek: parseInt(e.target.value) || 1 } }))}
-              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition"
+              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition"
             />
           </div>
 
@@ -241,7 +241,7 @@ export default function ArtistConfigPage() {
             <select
               value={config.preferences.timezone}
               onChange={e => setConfig(prev => ({ ...prev, preferences: { ...prev.preferences, timezone: e.target.value } }))}
-              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#ecb613] transition"
+              className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition"
             >
               <option value="Europe/Madrid">Europa/Madrid (CET)</option>
               <option value="America/Bogota">América/Bogotá (COT)</option>
@@ -272,7 +272,7 @@ function ToggleRow({ icon, label, active, onToggle }: { icon: React.ReactNode; l
         <span className="text-white/30">{icon}</span>
         <span className="text-xs font-bold text-white/70">{label}</span>
       </div>
-      <button onClick={onToggle} className="text-[#ecb613] transition hover:scale-110">
+      <button onClick={onToggle} className="text-[#FFEEC8] transition hover:scale-110">
         {active ? <ToggleRight size={28} /> : <ToggleLeft size={28} className="text-white/20" />}
       </button>
     </div>

@@ -151,7 +151,7 @@ export default function B2GPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-[2px] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-all duration-300 hover:bg-[#ecb613]"
+              className="inline-flex items-center justify-center rounded-[2px] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-all duration-300 hover:bg-[#FFEEC8]"
             >
               Reservar Tarifa Solista — {TARIFA_BASE_SOLISTA_EUR} €
             </a>

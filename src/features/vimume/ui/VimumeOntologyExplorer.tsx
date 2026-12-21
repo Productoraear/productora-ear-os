@@ -40,14 +40,14 @@ const BLOCK_ICONS: Record<string, any> = {
 
 const BLOCK_COLORS: Record<string, { border: string; glow: string; text: string; bg: string }> = {
   A: { border: 'border-[#8b5cf6]/40', glow: 'rgba(139,92,246,0.2)', text: 'text-[#8b5cf6]', bg: 'bg-[#8b5cf6]/10' },
-  B: { border: 'border-[#AAD6CD]/40', glow: 'rgba(170,214,205,0.2)', text: 'text-[#AAD6CD]', bg: 'bg-[#AAD6CD]/10' },
+  B: { border: 'border-[#FFEEC8]/40', glow: 'rgba(170,214,205,0.2)', text: 'text-[#FFEEC8]', bg: 'bg-[#FFEEC8]/10' },
   C: { border: 'border-pink-500/40', glow: 'rgba(236,72,153,0.2)', text: 'text-pink-400', bg: 'bg-pink-500/10' },
   D: { border: 'border-cyan-500/40', glow: 'rgba(6,182,212,0.2)', text: 'text-cyan-400', bg: 'bg-cyan-500/10' },
   E: { border: 'border-emerald-500/40', glow: 'rgba(16,185,129,0.2)', text: 'text-emerald-400', bg: 'bg-emerald-500/10' },
   F: { border: 'border-blue-500/40', glow: 'rgba(59,130,246,0.2)', text: 'text-blue-400', bg: 'bg-blue-500/10' },
   G: { border: 'border-amber-500/40', glow: 'rgba(245,158,11,0.2)', text: 'text-amber-400', bg: 'bg-amber-500/10' },
   H: { border: 'border-indigo-500/40', glow: 'rgba(99,102,241,0.2)', text: 'text-indigo-400', bg: 'bg-indigo-500/10' },
-  I: { border: 'border-[#ecb613]/40', glow: 'rgba(236,182,19,0.2)', text: 'text-[#ecb613]', bg: 'bg-[#ecb613]/10' },
+  I: { border: 'border-[#FFEEC8]/40', glow: 'rgba(236,182,19,0.2)', text: 'text-[#FFEEC8]', bg: 'bg-[#FFEEC8]/10' },
   J: { border: 'border-purple-500/40', glow: 'rgba(168,85,247,0.2)', text: 'text-purple-400', bg: 'bg-purple-500/10' }
 };
 
@@ -87,7 +87,7 @@ export const VimumeOntologyExplorer: React.FC = () => {
   };
 
   return (
-    <div className="rounded-[2.5rem] bg-gradient-to-b from-[#0e0e14] via-[#08080c] to-[#040407] border border-[#ecb613]/30 p-6 sm:p-10 space-y-8 shadow-[0_0_80px_rgba(236,182,19,0.12)] relative overflow-hidden">
+    <div className="rounded-[2.5rem] bg-gradient-to-b from-[#0e0e14] via-[#08080c] to-[#040407] border border-[#FFEEC8]/30 p-6 sm:p-10 space-y-8 shadow-[0_0_80px_rgba(236,182,19,0.12)] relative overflow-hidden">
       {/* Glow ambiental dinámico */}
       <div 
         className="absolute top-0 right-1/4 w-96 h-96 rounded-full blur-[140px] pointer-events-none transition-colors duration-700" 
@@ -97,12 +97,12 @@ export const VimumeOntologyExplorer: React.FC = () => {
       {/* Header & Search Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10 relative z-10">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
             <Sparkles size={13} />
             <span>ARQUITECTURA DEL CONOCIMIENTO // BENTO GRID L1-L100</span>
           </div>
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight">
-            Matriz Ontológica <span className="text-[#ecb613]">100 Niveles de Verdad</span>
+            Matriz Ontológica <span className="text-[#FFEEC8]">100 Niveles de Verdad</span>
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 font-light max-w-2xl leading-relaxed">
             Explora las 100 dimensiones científicas, clínicas, acústicas y jurídicas que blindan a VIMUME como el estándar sociosanitario de vanguardia.
@@ -117,7 +117,7 @@ export const VimumeOntologyExplorer: React.FC = () => {
             placeholder="Buscar por concepto o nivel..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-black/60 border border-white/10 rounded-2xl py-2.5 pl-10 pr-4 text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+            className="w-full bg-black/60 border border-white/10 rounded-2xl py-2.5 pl-10 pr-4 text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
           />
         </div>
       </div>
@@ -165,7 +165,7 @@ export const VimumeOntologyExplorer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-[#ecb613] hover:underline"
+                className="text-[#FFEEC8] hover:underline"
               >
                 Limpiar búsqueda
               </button>
@@ -175,11 +175,11 @@ export const VimumeOntologyExplorer: React.FC = () => {
               {searchResults.map((lvl) => (
                 <div
                   key={`${lvl.blockId}-${lvl.level}`}
-                  className="p-4 rounded-2xl bg-black/60 border border-white/10 hover:border-[#ecb613]/50 transition-all space-y-2 flex flex-col justify-between"
+                  className="p-4 rounded-2xl bg-black/60 border border-white/10 hover:border-[#FFEEC8]/50 transition-all space-y-2 flex flex-col justify-between"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] font-black">
                         L{lvl.level}
                       </span>
                       <span className="text-[9px] font-mono text-zinc-400">
@@ -296,7 +296,7 @@ export const VimumeOntologyExplorer: React.FC = () => {
       {/* Footer Callout */}
       <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400 relative z-10">
         <div className="flex items-center gap-2">
-          <Zap size={14} className="text-[#ecb613]" />
+          <Zap size={14} className="text-[#FFEEC8]" />
           <span>Base de conocimiento indexada en RAG vectorial y oráculo cognitivo de EAR OS V2</span>
         </div>
         <span className="text-white font-bold">100 / 100 DIMENSIONES ACTIVAS</span>

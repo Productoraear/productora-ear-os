@@ -43,8 +43,8 @@ export default React.memo(function IntentFaqAccordion({ vertical = 'bodas_evento
       />
       <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#1a1a1a] pb-4 mb-6 gap-4">
         <div>
-          <span className="font-mono text-xs uppercase tracking-widest text-[#258DCD] flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#258DCD]" />
+          <span className="font-mono text-xs uppercase tracking-widest text-[#BDBAB3] flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#BDBAB3]" />
             Grafo de Intenciones y Garantías Oficiales
           </span>
           <h2 className="text-xl font-bold tracking-tight text-white mt-1">
@@ -55,7 +55,7 @@ export default React.memo(function IntentFaqAccordion({ vertical = 'bodas_evento
           href="tel:+34693693048"
           className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono py-2 px-4 rounded-xl transition-colors shrink-0"
         >
-          <Phone className="w-3.5 h-3.5 text-[#258DCD]" />
+          <Phone className="w-3.5 h-3.5 text-[#BDBAB3]" />
           <span>Centralita: +34 693 693 048</span>
         </a>
       </div>
@@ -65,7 +65,7 @@ export default React.memo(function IntentFaqAccordion({ vertical = 'bodas_evento
           <details key={index} className="group py-4 cursor-pointer">
             <summary className="font-semibold text-sm md:text-base text-zinc-200 hover:text-white flex justify-between items-center list-none select-none">
               <span className="pr-4">{node.question}</span>
-              <span className="text-[#258DCD] text-xs font-mono transition-transform duration-200 group-open:rotate-180 shrink-0">
+              <span className="text-[#BDBAB3] text-xs font-mono transition-transform duration-200 group-open:rotate-180 shrink-0">
                 ▼
               </span>
             </summary>
@@ -74,7 +74,7 @@ export default React.memo(function IntentFaqAccordion({ vertical = 'bodas_evento
               <div className="mt-4 pt-2 flex items-center justify-start">
                 <Link
                   href={node.target_route}
-                  className="inline-flex items-center gap-2 text-xs font-mono text-[#258DCD] hover:text-[#AAD6CD] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-mono text-[#BDBAB3] hover:text-[#FFEEC8] transition-colors"
                 >
                   <span>{node.cta_label}</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -57,15 +57,15 @@ export default function VendorLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-[#ecb613] selection:text-black font-sans">
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-[#FFEEC8] selection:text-black font-sans">
       
       {/* Glow Effect */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center space-y-3">
         <div className="inline-flex justify-center">
-          <div className="w-16 h-16 bg-[#09090d] border border-[#ecb613]/40 rounded-3xl flex items-center justify-center shadow-2xl shadow-amber-500/10 hover:scale-105 transition-all">
-            <Fingerprint className="w-8 h-8 text-[#ecb613]" />
+          <div className="w-16 h-16 bg-[#09090d] border border-[#FFEEC8]/40 rounded-3xl flex items-center justify-center shadow-2xl shadow-amber-500/10 hover:scale-105 transition-all">
+            <Fingerprint className="w-8 h-8 text-[#FFEEC8]" />
           </div>
         </div>
         
@@ -101,18 +101,18 @@ export default function VendorLogin() {
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="ej. edwin-agudelo o info@empresa.com"
                     required
-                    className="appearance-none block w-full px-4 py-3.5 border border-white/10 rounded-2xl placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#ecb613] focus:border-[#ecb613] bg-black/60 text-white text-xs font-mono transition-all"
+                    className="appearance-none block w-full px-4 py-3.5 border border-white/10 rounded-2xl placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#FFEEC8] focus:border-[#FFEEC8] bg-black/60 text-white text-xs font-mono transition-all"
                   />
                 </div>
                 <span className="text-[10px] font-mono text-zinc-500 mt-2 block">
-                  Piloto oficial habilitado: <strong className="text-[#ecb613]">edwin-agudelo</strong>
+                  Piloto oficial habilitado: <strong className="text-[#FFEEC8]">edwin-agudelo</strong>
                 </span>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-2xl font-mono text-xs font-black uppercase text-black bg-[#ecb613] hover:bg-amber-400 transition-all shadow-lg shadow-amber-950/40 hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-2xl font-mono text-xs font-black uppercase text-black bg-[#FFEEC8] hover:bg-amber-400 transition-all shadow-lg shadow-amber-950/40 hover:scale-[1.02] active:scale-95 disabled:opacity-50"
               >
                 <span>{loading ? 'Generando 2FA...' : 'Solicitar Código 2FA por WhatsApp'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function VendorLogin() {
           {step === 'CHALLENGE' && (
             <form onSubmit={handleVerifyOtp} className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
               <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 space-y-2">
-                <div className="flex items-center gap-2 text-[#ecb613] font-bold text-xs font-mono">
+                <div className="flex items-center gap-2 text-[#FFEEC8] font-bold text-xs font-mono">
                   <ShieldCheck size={16} />
                   <span>DESAFÍO SEGURIDAD 2FA WHATSAPP</span>
                 </div>
@@ -156,7 +156,7 @@ export default function VendorLogin() {
                     onChange={(e) => setOtp(e.target.value)}
                     placeholder="123456"
                     required
-                    className="appearance-none block w-full px-4 py-3.5 border border-white/10 rounded-2xl placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#ecb613] focus:border-[#ecb613] bg-black/60 text-white text-center text-lg font-mono tracking-widest transition-all"
+                    className="appearance-none block w-full px-4 py-3.5 border border-white/10 rounded-2xl placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#FFEEC8] focus:border-[#FFEEC8] bg-black/60 text-white text-center text-lg font-mono tracking-widest transition-all"
                   />
                 </div>
               </div>
@@ -164,7 +164,7 @@ export default function VendorLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-2xl font-mono text-xs font-black uppercase text-black bg-[#ecb613] hover:bg-amber-400 transition-all shadow-lg shadow-amber-950/40 hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                className="w-full flex justify-center items-center gap-2 py-4 px-4 rounded-2xl font-mono text-xs font-black uppercase text-black bg-[#FFEEC8] hover:bg-amber-400 transition-all shadow-lg shadow-amber-950/40 hover:scale-[1.02] active:scale-95 disabled:opacity-50"
               >
                 <span>{loading ? 'Verificando...' : 'Acceder al Panel Privado'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ export default function VendorLogin() {
           {/* Botón de acceso asistido para Administradores / Empleados */}
           <div className="mt-8 pt-6 border-t border-white/10 space-y-3">
             <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest text-center flex items-center justify-center gap-1.5">
-              <HelpCircle size={12} className="text-[#ecb613]" />
+              <HelpCircle size={12} className="text-[#FFEEC8]" />
               <span>¿Soporte Asistido o Gestión Delegada?</span>
             </div>
 
@@ -193,7 +193,7 @@ export default function VendorLogin() {
               disabled={loading}
               className="w-full py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-xs font-bold text-amber-300 hover:text-white transition-all flex items-center justify-center gap-2"
             >
-              <Sparkles size={14} className="text-[#ecb613]" />
+              <Sparkles size={14} className="text-[#FFEEC8]" />
               <span>Acceso Rápido Administrador (Edwin Agudelo)</span>
             </button>
           </div>

@@ -107,7 +107,7 @@ export default function ContactoPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-zinc-100 font-sans pt-24 pb-20 px-4 sm:px-6 selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-zinc-100 font-sans pt-24 pb-20 px-4 sm:px-6 selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-6xl mx-auto">
         {/* BREADCRUMB & HEADER */}
         <div className="text-center max-w-2xl mx-auto mb-10">

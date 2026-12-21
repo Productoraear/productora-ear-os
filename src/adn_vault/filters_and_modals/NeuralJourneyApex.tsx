@@ -143,8 +143,8 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                 {/* Header */}
                 <div className="flex flex-col gap-4 mb-20">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-[1px] bg-[#d4a855]" />
-                        <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#d4a855]">Neural Journey V2.0</span>
+                        <div className="w-10 h-[1px] bg-[#BDBAB3]" />
+                        <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#BDBAB3]">Neural Journey V2.0</span>
                     </div>
                     <h2 className="text-5xl md:text-7xl font-black text-white italic tracking-tighter uppercase leading-none">
                         Diseñando tu <span className="text-white/20">Realidad</span>
@@ -156,7 +156,7 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                     {STEPS.map((s, i) => (
                         <div 
                             key={s.id} 
-                            className={`flex-1 h-1 transition-all duration-1000 ${i <= step ? 'bg-[#d4a855]' : 'bg-white/10'}`} 
+                            className={`flex-1 h-1 transition-all duration-1000 ${i <= step ? 'bg-[#BDBAB3]' : 'bg-white/10'}`} 
                         />
                     ))}
                 </div>
@@ -179,17 +179,17 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                         key={opt.id} 
                                         onClick={() => handleAuraSelect(opt.id)}
                                         className={`group relative p-10 rounded-[3rem] border transition-all duration-700 text-left overflow-hidden ${
-                                            isSelected ? 'border-[#d4a855] bg-[#0a0a0a]' : 'border-white/5 bg-[#050505] hover:border-white/20'
+                                            isSelected ? 'border-[#BDBAB3] bg-[#11110F]' : 'border-white/5 bg-[#050505] hover:border-white/20'
                                         }`}
                                     >
                                         <div className="relative z-10">
-                                            <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-[#d4a855] mb-8 border border-white/10 group-hover:bg-[#d4a855] group-hover:text-black transition-all">
+                                            <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-[#BDBAB3] mb-8 border border-white/10 group-hover:bg-[#BDBAB3] group-hover:text-black transition-all">
                                                 <Icon size={24} strokeWidth={1} />
                                             </div>
                                             <h3 className="text-2xl font-black text-white uppercase italic tracking-widest mb-3">{opt.label}</h3>
                                             <p className="text-[11px] text-white/30 uppercase tracking-[0.2em] font-bold leading-relaxed">{opt.desc}</p>
                                         </div>
-                                        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#d4a855]/10 to-transparent blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                                        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#BDBAB3]/10 to-transparent blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                                     </button>
                                 );
                             })}
@@ -211,9 +211,9 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                     <button 
                                         key={opt.id} 
                                         onClick={() => handleClimaxSelect(opt.id)}
-                                        className="group p-12 rounded-[4rem] border border-white/5 bg-[#050505] hover:border-[#d4a855]/40 transition-all duration-700 text-center flex flex-col items-center"
+                                        className="group p-12 rounded-[4rem] border border-white/5 bg-[#050505] hover:border-[#BDBAB3]/40 transition-all duration-700 text-center flex flex-col items-center"
                                     >
-                                        <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center text-[#d4a855] mb-8 border border-white/10 group-hover:scale-110 transition-all duration-700">
+                                        <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center text-[#BDBAB3] mb-8 border border-white/10 group-hover:scale-110 transition-all duration-700">
                                             <Icon size={32} strokeWidth={1} />
                                         </div>
                                         <h3 className="text-xl font-black text-white uppercase italic tracking-widest mb-4">{opt.label}</h3>
@@ -235,11 +235,11 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                         >
                             <div className="grid md:grid-cols-2 gap-8">
                                 <div className="p-8 rounded-3xl bg-[#0f0f0f] border border-white/20 shadow-xl">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-[#ecb613] mb-4 block">Ubicación Estratégica</label>
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[#FFEEC8] mb-4 block">Ubicación Estratégica</label>
                                     <select 
                                         value={city} 
                                         onChange={e => setCity(e.target.value)}
-                                        className="w-full bg-[#181818] border border-white/20 rounded-2xl px-5 py-4 text-lg font-bold text-white focus:border-[#ecb613] outline-none transition-colors uppercase cursor-pointer"
+                                        className="w-full bg-[#181818] border border-white/20 rounded-2xl px-5 py-4 text-lg font-bold text-white focus:border-[#FFEEC8] outline-none transition-colors uppercase cursor-pointer"
                                     >
                                         <option value="" className="bg-[#181818] text-white/50">Seleccionar provincia...</option>
                                         <option value="madrid" className="bg-[#181818] text-white">Madrid (Sede Central)</option>
@@ -251,12 +251,12 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                     </select>
                                 </div>
                                 <div className="p-8 rounded-3xl bg-[#0f0f0f] border border-white/20 shadow-xl">
-                                    <label className="text-xs font-bold uppercase tracking-widest text-[#ecb613] mb-4 block">Fecha del Evento</label>
+                                    <label className="text-xs font-bold uppercase tracking-widest text-[#FFEEC8] mb-4 block">Fecha del Evento</label>
                                     <input 
                                         type="date" 
                                         value={date} 
                                         onChange={e => setDate(e.target.value)}
-                                        className="w-full bg-[#181818] border border-white/20 rounded-2xl px-5 py-4 text-lg font-bold text-white focus:border-[#ecb613] outline-none transition-colors cursor-pointer [color-scheme:dark]" 
+                                        className="w-full bg-[#181818] border border-white/20 rounded-2xl px-5 py-4 text-lg font-bold text-white focus:border-[#FFEEC8] outline-none transition-colors cursor-pointer [color-scheme:dark]" 
                                     />
                                 </div>
                             </div>
@@ -264,12 +264,12 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                             <div className="p-10 rounded-3xl bg-[#0f0f0f] border border-white/20 shadow-xl flex flex-col gap-8 relative overflow-hidden">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <span className="text-xs font-bold uppercase tracking-widest text-[#ecb613] block">Inversión Estimada Sugerida</span>
+                                        <span className="text-xs font-bold uppercase tracking-widest text-[#FFEEC8] block">Inversión Estimada Sugerida</span>
                                         <p className="text-xs text-white/60 mt-0.5">Calculada dinámicamente con control de aforo y rider</p>
                                     </div>
                                     <div className="text-right">
                                         <span className="text-4xl md:text-5xl font-black text-white">{(budget).toLocaleString()}</span>
-                                        <span className="text-[#ecb613] text-2xl font-black ml-1">€</span>
+                                        <span className="text-[#FFEEC8] text-2xl font-black ml-1">€</span>
                                     </div>
                                 </div>
 
@@ -277,7 +277,7 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                     type="range" min={5000} max={250000} step={5000} 
                                     value={budget} 
                                     onChange={e => setBudget(Number(e.target.value))}
-                                    className="w-full h-1 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#d4a855]" 
+                                    className="w-full h-1 bg-white/10 rounded-full appearance-none cursor-pointer accent-[#BDBAB3]" 
                                 />
 
                                 <div className="flex justify-between items-center pt-8 border-t border-white/5">
@@ -288,7 +288,7 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                     <button 
                                         onClick={() => setStep(3)}
                                         disabled={!city || !date}
-                                        className="px-12 py-6 bg-white text-black text-[11px] font-black uppercase tracking-[0.4em] rounded-2xl hover:bg-[#d4a855] hover:text-white transition-all disabled:opacity-10"
+                                        className="px-12 py-6 bg-white text-black text-[11px] font-black uppercase tracking-[0.4em] rounded-2xl hover:bg-[#BDBAB3] hover:text-white transition-all disabled:opacity-10"
                                     >
                                         Continuar <ArrowRight size={14} className="inline ml-2" />
                                     </button>
@@ -315,7 +315,7 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                             key={svc.id} 
                                             onClick={() => togglePriority(svc.id)}
                                             className={`p-10 rounded-[3rem] border transition-all duration-700 flex flex-col items-center gap-4 ${
-                                                isSelected ? 'border-[#d4a855] bg-[#d4a855] text-black shadow-2xl scale-105' : 'border-white/5 bg-[#050505] text-white hover:border-white/20'
+                                                isSelected ? 'border-[#BDBAB3] bg-[#BDBAB3] text-black shadow-2xl scale-105' : 'border-white/5 bg-[#050505] text-white hover:border-white/20'
                                             }`}
                                         >
                                             <Icon size={24} strokeWidth={1} />
@@ -327,7 +327,7 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                             <div className="flex justify-center mt-12">
                                 <button 
                                     onClick={handleSubmit}
-                                    className="px-20 py-10 bg-[#d4a855] text-black text-xs font-black uppercase tracking-[0.5em] rounded-[3rem] hover:bg-white transition-all shadow-[0_40px_80px_rgba(212,168,85,0.3)] hover:scale-105"
+                                    className="px-20 py-10 bg-[#BDBAB3] text-black text-xs font-black uppercase tracking-[0.5em] rounded-[3rem] hover:bg-white transition-all shadow-[0_40px_80px_rgba(212,168,85,0.3)] hover:scale-105"
                                 >
                                     Sincronizar Protocolo
                                 </button>
@@ -346,15 +346,15 @@ export const NeuralJourneyApex: React.FC<NeuralJourneyApexProps> = ({ isOpen, on
                                 <motion.div 
                                     animate={{ rotate: 360 }}
                                     transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                                    className="absolute inset-0 border border-[#d4a855]/20 rounded-full"
+                                    className="absolute inset-0 border border-[#BDBAB3]/20 rounded-full"
                                 />
                                 <motion.div 
                                     animate={{ rotate: -360 }}
                                     transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                                    className="absolute inset-4 border border-[#d4a855] border-t-transparent rounded-full"
+                                    className="absolute inset-4 border border-[#BDBAB3] border-t-transparent rounded-full"
                                 />
                                 <div className="absolute inset-0 flex items-center justify-center">
-                                    <ShieldCheck size={32} strokeWidth={1} className="text-[#d4a855]" />
+                                    <ShieldCheck size={32} strokeWidth={1} className="text-[#BDBAB3]" />
                                 </div>
                             </div>
                             <h3 className="text-2xl font-black text-white italic uppercase tracking-[0.4em] animate-pulse">Analizando Red Neural...</h3>

@@ -23,7 +23,7 @@ import type { MetaCompilerResult } from '@/lib/compiler/metacompiler-engine';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * TERMINAL DE ESTADOS DEL METACOMPILADOR (OLED #030305 · S-CLASS)
+ * TERMINAL DE ESTADOS DEL METACOMPILADOR (OLED #080807 · S-CLASS)
  * ════════════════════════════════════════════════════════════════════════════
  * Sustituye al prompt genérico por un editor estructurado Spec-First:
  *
@@ -76,7 +76,7 @@ function statusOf(result: MetaCompilerResult | null, state: MetaFsmState): NodeS
 
 const STATUS_STYLE: Readonly<Record<NodeStatus, { readonly dot: string; readonly text: string; readonly ring: string }>> = {
   PENDING: { dot: 'bg-zinc-700', text: 'text-zinc-500', ring: 'border-white/5' },
-  ACTIVE: { dot: 'bg-[#ecb613] animate-pulse', text: 'text-[#ecb613]', ring: 'border-[#ecb613]/40' },
+  ACTIVE: { dot: 'bg-[#FFEEC8] animate-pulse', text: 'text-[#FFEEC8]', ring: 'border-[#FFEEC8]/40' },
   PASS: { dot: 'bg-emerald-400', text: 'text-emerald-300', ring: 'border-emerald-500/30' },
   FAIL: { dot: 'bg-rose-500', text: 'text-rose-300', ring: 'border-rose-500/40' },
   SIN_EVIDENCIA: { dot: 'bg-amber-400', text: 'text-amber-300', ring: 'border-amber-500/40' },
@@ -186,10 +186,10 @@ export function MetaCompilerFsmPanel() {
   const orderedStates = contract?.states ?? META_FSM_STATES;
 
   return (
-    <section className="rounded-3xl border border-white/10 bg-[#030305] p-5 sm:p-6">
+    <section className="rounded-3xl border border-white/10 bg-[#080807] p-5 sm:p-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/5 pb-4">
         <div>
-          <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
+          <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFEEC8]">
             <GitBranch className="h-3.5 w-3.5" />
             <span>Maquina de estados discreta · motor local</span>
           </div>
@@ -215,7 +215,7 @@ export function MetaCompilerFsmPanel() {
             type="button"
             onClick={() => void run()}
             disabled={running || !localValidation.ok}
-            className="flex items-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2 text-[11px] font-bold text-black transition disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[11px] font-bold text-black transition disabled:cursor-not-allowed disabled:opacity-40"
           >
             {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
             Compilar
@@ -298,7 +298,7 @@ export function MetaCompilerFsmPanel() {
               <input
                 value={specId}
                 onChange={(event) => setSpecId(event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
             <label className="block">
@@ -306,7 +306,7 @@ export function MetaCompilerFsmPanel() {
               <input
                 value={promiseUrl}
                 onChange={(event) => setPromiseUrl(event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
             <label className="block sm:col-span-2">
@@ -314,7 +314,7 @@ export function MetaCompilerFsmPanel() {
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 text-[12px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 text-[12px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
             <label className="block sm:col-span-2">
@@ -322,7 +322,7 @@ export function MetaCompilerFsmPanel() {
               <input
                 value={summary}
                 onChange={(event) => setSummary(event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 text-[12px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 text-[12px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
             <label className="block">
@@ -333,7 +333,7 @@ export function MetaCompilerFsmPanel() {
                 value={nodesRaw}
                 onChange={(event) => setNodesRaw(event.target.value)}
                 rows={4}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
             <label className="block">
@@ -344,7 +344,7 @@ export function MetaCompilerFsmPanel() {
                 value={checksRaw}
                 onChange={(event) => setChecksRaw(event.target.value)}
                 rows={4}
-                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+                className="w-full rounded-lg border border-white/10 bg-[#08080c] px-3 py-2 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
               />
             </label>
           </div>
@@ -355,7 +355,7 @@ export function MetaCompilerFsmPanel() {
                 type="checkbox"
                 checked={seedOntology}
                 onChange={(event) => setSeedOntology(event.target.checked)}
-                className="h-3.5 w-3.5 accent-[#ecb613]"
+                className="h-3.5 w-3.5 accent-[#FFEEC8]"
               />
               Sembrar ontologia en PostgreSQL (idempotente)
             </label>

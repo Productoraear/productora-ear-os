@@ -144,17 +144,17 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
       className="glass-panel p-8 md:p-10 flex flex-col gap-8 group relative overflow-hidden transition-all duration-700 hover:shadow-[0_0_50px_rgba(212,168,85,0.15)] bg-[#050505] border border-white/10 rounded-3xl"
     >
       {/* Visual Artifacts */}
-      <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#ecb613]/5 blur-[80px] rounded-full group-hover:bg-[#ecb613]/10 transition-all duration-1000" />
+      <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#FFEEC8]/5 blur-[80px] rounded-full group-hover:bg-[#FFEEC8]/10 transition-all duration-1000" />
       
       <div className="flex flex-col gap-2 relative z-10">
         <div className="flex items-center gap-3">
           <motion.div 
             animate={isHovered ? { rotate: 360 } : {}}
-            className="p-2 bg-[#ecb613]/10 rounded-full text-[#ecb613]"
+            className="p-2 bg-[#FFEEC8]/10 rounded-full text-[#FFEEC8]"
           >
             <Sparkles size={16} />
           </motion.div>
-          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#ecb613]/60">VIMUME OS Asset</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#FFEEC8]/60">VIMUME OS Asset</span>
         </div>
         <h3 className="text-3xl font-black text-white italic tracking-tighter uppercase leading-tight">
           {category}
@@ -168,7 +168,7 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
           <motion.span className="text-5xl md:text-6xl font-black text-white tracking-tight">
             {rounded}
           </motion.span>
-          <span className="text-xs text-[#ecb613] font-bold font-mono">+ IVA</span>
+          <span className="text-xs text-[#FFEEC8] font-bold font-mono">+ IVA</span>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
         <button
           onClick={handleLockPrice}
           disabled={loading}
-          className="w-full py-3 bg-white/5 border border-[#ecb613]/30 hover:bg-[#ecb613]/10 text-[#ecb613] rounded-2xl text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer"
+          className="w-full py-3 bg-white/5 border border-[#FFEEC8]/30 hover:bg-[#FFEEC8]/10 text-[#FFEEC8] rounded-2xl text-xs font-mono uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <Lock className="w-4 h-4" /> Congelar Tarifa 72h con Hash SHA-256
         </button>
@@ -195,7 +195,7 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
           <button
             onClick={handleCheckout}
             disabled={loading}
-            className="w-full py-4 bg-[#ecb613] hover:bg-[#ffc61c] text-black rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ecb613]/20"
+            className="w-full py-4 bg-[#FFEEC8] hover:bg-[#ffc61c] text-black rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Abonar Garantía de Reserva (30%)'}
           </button>
@@ -204,8 +204,8 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
 
       {/* Mensajes de Autoridad */}
       {isGoldenCohort && (
-        <div className="p-4 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl text-xs text-slate-300">
-          <span className="text-[#ecb613] font-bold block mb-1">Finca Reconocida: {category}</span>
+        <div className="p-4 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl text-xs text-slate-300">
+          <span className="text-[#FFEEC8] font-bold block mb-1">Finca Reconocida: {category}</span>
           <p className="text-[11px] text-slate-400">Configuración acústica pre-homologada para evitar problemas de limitadores de sonido.</p>
         </div>
       )}
@@ -219,7 +219,7 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
         className="w-full bg-white text-black font-black py-5 rounded-2xl flex items-center justify-center gap-4 transition-all relative overflow-hidden group/btn cursor-pointer shadow-xl"
       >
         <motion.div 
-          className="absolute inset-0 bg-[#ecb613] translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500"
+          className="absolute inset-0 bg-[#FFEEC8] translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500"
         />
         <div className="relative z-10 flex items-center gap-3">
           {loading ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />}
@@ -229,7 +229,7 @@ export const BespokePricer: React.FC<BespokePricerProps> = ({
 
       <div className="flex justify-between items-center pt-4 border-t border-white/5 opacity-30 text-white">
          <Activity size={12} />
-         <Shield size={12} className="text-[#ecb613]" />
+         <Shield size={12} className="text-[#FFEEC8]" />
          <Target size={12} />
       </div>
     </motion.div>

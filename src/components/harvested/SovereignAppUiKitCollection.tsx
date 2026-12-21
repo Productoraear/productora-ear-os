@@ -162,7 +162,7 @@ export function SovereignAppUiKitCollection() {
   const activeKit = KITS.find((k) => k.key === selectedKit) || KITS[0];
 
   return (
-    <div className="min-h-screen bg-[#030305] text-zinc-100 py-10 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#080807] text-zinc-100 py-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* Collection Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between pb-8 mb-8 border-b border-white/10 gap-4">

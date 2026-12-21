@@ -240,7 +240,7 @@ export default function AdminCommandCenterPage() {
         <span>/</span>
         <span>IA &amp; GPU</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Centro de Mando &amp; Skills</span>
+        <span className="text-[#FFEEC8]">Centro de Mando &amp; Skills</span>
       </div>
 
       {/* Header S-Class */}
@@ -250,7 +250,7 @@ export default function AdminCommandCenterPage() {
             CENTRO DE MANDO // COMMAND CENTER
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Bóvedas Unificadas: Disco Local + Cerebro Obsidian • <span className="text-[#ecb613]">{GRAND_TOTAL_FORMATTED} Proveedores</span> auditados • GPU Bare-Metal 24GB
+            Bóvedas Unificadas: Disco Local + Cerebro Obsidian • <span className="text-[#FFEEC8]">{GRAND_TOTAL_FORMATTED} Proveedores</span> auditados • GPU Bare-Metal 24GB
           </p>
         </div>
 
@@ -263,7 +263,7 @@ export default function AdminCommandCenterPage() {
           </div>
           <Link
             href="/"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/40 text-xs font-mono text-[#ecb613] hover:bg-[#ecb613]/20 transition-all flex items-center gap-2 font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-xs font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 transition-all flex items-center gap-2 font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Ver Web</span>
@@ -273,7 +273,7 @@ export default function AdminCommandCenterPage() {
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Hardware Host</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -288,22 +288,22 @@ export default function AdminCommandCenterPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Bóveda SSOT</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
               <BrainCircuit className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ecb613] mt-3">
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFEEC8] mt-3">
             {GRAND_TOTAL_FORMATTED}
           </div>
           <div className="text-[10px] font-mono text-zinc-500 mt-1 flex items-center gap-1">
-            <span className="text-[#ecb613]">Nodos auditados</span> verificados
+            <span className="text-[#FFEEC8]">Nodos auditados</span> verificados
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Protocolo ZTM</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -318,7 +318,7 @@ export default function AdminCommandCenterPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Gobernanza Militar</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
@@ -335,11 +335,11 @@ export default function AdminCommandCenterPage() {
       </div>
 
       {/* Banner Consultora Soberana */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-black to-zinc-950 border border-[#ecb613]/30 shadow-[0_0_30px_rgba(236,182,19,0.1)] relative overflow-hidden">
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-black to-zinc-950 border border-[#FFEEC8]/30 shadow-[0_0_30px_rgba(236,182,19,0.1)] relative overflow-hidden">
         <div className="relative z-10 space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#ecb613]" />
-            <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+            <Sparkles className="w-4 h-4 text-[#FFEEC8]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
               ORÁCULO MAESTRO DE CRECIMIENTO MUSICAL &amp; VENTAS 24H
             </span>
           </div>
@@ -353,7 +353,7 @@ export default function AdminCommandCenterPage() {
               onChange={(e) => setOracleQuery(e.target.value)}
               aria-label="Consulta al Oráculo"
               placeholder="Ej: ¿Cómo cualifico un lead de boda antes de cotizar?"
-              className="flex-1 px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white placeholder:text-zinc-500 outline-none focus:border-[#ecb613] focus-visible:ring-2 focus-visible:ring-[#ecb613] transition-all duration-300 ease-out"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white placeholder:text-zinc-500 outline-none focus:border-[#FFEEC8] focus-visible:ring-2 focus-visible:ring-[#FFEEC8] transition-all duration-300 ease-out"
               onKeyDown={(e) => {
                 if (e.key === 'Enter') void handleConsult(oracleQuery);
               }}
@@ -361,18 +361,18 @@ export default function AdminCommandCenterPage() {
             <button
               onClick={() => void handleConsult(oracleQuery)}
               disabled={isConsulting}
-              className="px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono font-bold text-xs transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] shrink-0 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono font-bold text-xs transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)] shrink-0 cursor-pointer disabled:opacity-50"
             >
               {isConsulting ? 'Consultando...' : 'Preguntar al Oráculo'}
             </button>
           </div>
           {oracleError && (
-            <div role="alert" className="mt-4 p-4 rounded-xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-xs font-mono text-[#D94F4F]">
+            <div role="alert" className="mt-4 p-4 rounded-xl bg-[#E5412D]/10 border border-[#E5412D]/40 text-xs font-mono text-[#E5412D]">
               {oracleError}
             </div>
           )}
           {oracleOutput && (
-            <div className="mt-4 p-4 rounded-xl bg-black/80 border border-[#ecb613]/40 text-xs font-mono text-zinc-200 whitespace-pre-wrap animate-fadeIn">
+            <div className="mt-4 p-4 rounded-xl bg-black/80 border border-[#FFEEC8]/40 text-xs font-mono text-zinc-200 whitespace-pre-wrap animate-fadeIn">
               {oracleOutput}
             </div>
           )}
@@ -386,7 +386,7 @@ export default function AdminCommandCenterPage() {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${filter === cat ? 'bg-[#ecb613] text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${filter === cat ? 'bg-[#FFEEC8] text-black font-bold shadow-sm' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 }`}
             >
               {cat === 'ALL' ? `Todas (${TOOLS.length})` : cat}
@@ -399,7 +399,7 @@ export default function AdminCommandCenterPage() {
           placeholder="Filtrar herramientas..."
           value={activeQuery}
           onChange={(e) => setActiveQuery(e.target.value)}
-          className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder:text-zinc-500 outline-none focus:border-[#ecb613] w-64"
+          className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder:text-zinc-500 outline-none focus:border-[#FFEEC8] w-64"
         />
       </div>
 
@@ -410,11 +410,11 @@ export default function AdminCommandCenterPage() {
           return (
             <div
               key={tool.id}
-              className="group relative p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/50 transition-all duration-200 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:scale-[1.01]"
+              className="group relative p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/50 transition-all duration-200 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:scale-[1.01]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 group-hover:border-[#ecb613]/50 flex items-center justify-center text-[#ecb613] transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 group-hover:border-[#FFEEC8]/50 flex items-center justify-center text-[#FFEEC8] transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-zinc-400 border border-white/5">
@@ -423,7 +423,7 @@ export default function AdminCommandCenterPage() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors font-mono">
+                  <h3 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors font-mono">
                     {tool.title}
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1 line-clamp-3 leading-relaxed">
@@ -444,7 +444,7 @@ export default function AdminCommandCenterPage() {
                 {tool.targetUrl ? (
                   <Link
                     href={tool.targetUrl}
-                    className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white/5 hover:bg-[#ecb613] hover:text-black text-xs font-mono font-bold text-zinc-200 transition-all border border-white/10 hover:border-[#ecb613]"
+                    className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black text-xs font-mono font-bold text-zinc-200 transition-all border border-white/10 hover:border-[#FFEEC8]"
                   >
                     <span>Abrir Herramienta</span>
                     <ExternalLink className="w-3.5 h-3.5" />

@@ -141,12 +141,12 @@ export const ArtistSEOSwarm: React.FC = () => {
 
   return (
     <div className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 md:p-12 space-y-8 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ecb613]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FFEEC8]/5 blur-[120px] rounded-full pointer-events-none" />
 
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-6">
         <div>
-          <span className="text-[#ecb613] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
+          <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
             <Sparkles size={14} /> Swarm SEO & B2G Dominance Engine
           </span>
           <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne">Control de Canales y Municipios</h3>
@@ -158,7 +158,7 @@ export const ArtistSEOSwarm: React.FC = () => {
           <button
             onClick={() => setActiveTab('swarm')}
             className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
-              activeTab === 'swarm' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+              activeTab === 'swarm' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
             }`}
           >
             Matriz Swarm
@@ -166,18 +166,18 @@ export const ArtistSEOSwarm: React.FC = () => {
           <button
             onClick={() => setActiveTab('leads')}
             className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all relative ${
-              activeTab === 'leads' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+              activeTab === 'leads' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
             }`}
           >
             Leads B2G
             {leads.filter(l => l.status === 'PENDING').length > 0 && (
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#ecb613] rounded-full animate-ping" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#FFEEC8] rounded-full animate-ping" />
             )}
           </button>
           <button
             onClick={() => setActiveTab('compiler')}
             className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
-              activeTab === 'compiler' ? 'bg-[#ecb613] text-black font-black' : 'text-white/60 hover:text-white'
+              activeTab === 'compiler' ? 'bg-[#FFEEC8] text-black font-black' : 'text-white/60 hover:text-white'
             }`}
           >
             Compilador Local
@@ -202,7 +202,7 @@ export const ArtistSEOSwarm: React.FC = () => {
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-5 space-y-1">
               <span className="text-[9px] font-black text-white/30 uppercase tracking-widest block">CTR Promedio Swarm</span>
-              <span className="text-2xl font-black text-[#ecb613] font-mono">4.82%</span>
+              <span className="text-2xl font-black text-[#FFEEC8] font-mono">4.82%</span>
               <span className="text-[8px] text-emerald-400 font-bold uppercase tracking-wider block mt-1">+1.2% este mes</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-5 space-y-1">
@@ -220,7 +220,7 @@ export const ArtistSEOSwarm: React.FC = () => {
               placeholder="Buscar combinación activa por ciudad o intención..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/5 rounded-xl pl-12 pr-6 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+              className="w-full bg-white/5 border border-white/5 rounded-xl pl-12 pr-6 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
             />
           </div>
 
@@ -233,7 +233,7 @@ export const ArtistSEOSwarm: React.FC = () => {
               >
                 <div className="space-y-2 max-w-2xl">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] text-[9px] font-black uppercase tracking-widest border border-[#ecb613]/20 font-mono">
+                    <span className="px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] text-[9px] font-black uppercase tracking-widest border border-[#FFEEC8]/20 font-mono">
                       {v.eventType.toUpperCase()}
                     </span>
                     <span className="text-white/30 text-[9px] font-black uppercase font-mono">
@@ -284,7 +284,7 @@ export const ArtistSEOSwarm: React.FC = () => {
                     <span className="px-2 py-0.5 rounded bg-white/5 text-white/50 text-[9px] font-bold font-mono">
                       {lead.id}
                     </span>
-                    <span className="text-[#ecb613] text-[9px] font-black uppercase tracking-widest font-mono">
+                    <span className="text-[#FFEEC8] text-[9px] font-black uppercase tracking-widest font-mono">
                       {lead.role} de {lead.municipality} ({lead.province})
                     </span>
                   </div>
@@ -349,7 +349,7 @@ export const ArtistSEOSwarm: React.FC = () => {
                 placeholder="Ej. Cantalapiedra, Salamanca"
                 value={customCity}
                 onChange={(e) => setCustomCity(e.target.value)}
-                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
               />
             </div>
 
@@ -358,7 +358,7 @@ export const ArtistSEOSwarm: React.FC = () => {
               <select
                 value={customEvent}
                 onChange={(e) => setCustomEvent(e.target.value)}
-                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
               >
                 <option value="ayuntamientos" className="bg-[#050505] text-white">Ayuntamientos (B2G)</option>
                 <option value="centros de dia" className="bg-[#050505] text-white">Centros de Día</option>
@@ -373,7 +373,7 @@ export const ArtistSEOSwarm: React.FC = () => {
               <select
                 value={customShow}
                 onChange={(e) => setCustomShow(e.target.value)}
-                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
               >
                 <option value="show institucional" className="bg-[#050505] text-white">Show Institucional y Cultural</option>
                 <option value="show para mayores" className="bg-[#050505] text-white">Show Terapéutico Neuroacústico</option>
@@ -384,7 +384,7 @@ export const ArtistSEOSwarm: React.FC = () => {
 
             <button
               type="submit"
-              className="md:col-span-3 bg-[#ecb613] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl hover:bg-white transition-all shadow-xl shadow-[#ecb613]/5"
+              className="md:col-span-3 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/5"
             >
               Compilar URL Local
             </button>

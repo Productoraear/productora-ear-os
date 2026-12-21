@@ -262,7 +262,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8 selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8 selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -275,7 +275,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
         <div className="flex items-center justify-between mb-8">
           <Link
             href="/arsenal/luces-navidad"
-            className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-[#FFEEC8] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Volver al Catálogo de Alumbrado Monumental
           </Link>
@@ -300,7 +300,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
                 className="w-full h-full object-contain max-h-[600px] rounded-xl"
               />
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-black/90 backdrop-blur-md border border-[#ecb613]/50 font-mono text-xs text-[#ecb613] font-bold">
+                <span className="px-3 py-1 rounded-full bg-black/90 backdrop-blur-md border border-[#FFEEC8]/50 font-mono text-xs text-[#FFEEC8] font-bold">
                   Ref: {product.sku}
                 </span>
               </div>
@@ -313,7 +313,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
 
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono uppercase tracking-widest mb-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono uppercase tracking-widest mb-3">
                   <Sparkles className="w-3.5 h-3.5" />
                   {product.category}
                 </div>
@@ -358,7 +358,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="text-[10px] text-neutral-500 uppercase block font-mono">Tarifa Oficial Distribuidor</span>
-                    <span className="text-2xl font-black text-[#ecb613]">{product.priceDisplay || 'Bajo Presupuesto'}</span>
+                    <span className="text-2xl font-black text-[#FFEEC8]">{product.priceDisplay || 'Bajo Presupuesto'}</span>
                   </div>
                   <span className="text-xs text-neutral-400 font-mono">Suministro & Montaje</span>
                 </div>
@@ -378,13 +378,13 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
                   <Link
                     key={rel.id}
                     href={`/arsenal/luces-navidad/${rel.id}`}
-                    className="group p-3 rounded-xl bg-white/[0.02] hover:bg-white/5 border border-white/5 hover:border-[#ecb613]/50 transition-all block"
+                    className="group p-3 rounded-xl bg-white/[0.02] hover:bg-white/5 border border-white/5 hover:border-[#FFEEC8]/50 transition-all block"
                   >
                     <div className="h-28 w-full bg-black rounded-lg overflow-hidden mb-2 flex items-center justify-center">
                       <img src={rel.image} alt={rel.name} className="h-full w-full object-contain group-hover:scale-105 transition-transform" />
                     </div>
-                    <span className="text-[10px] font-mono text-[#ecb613] block">{rel.sku}</span>
-                    <span className="text-xs font-semibold text-white line-clamp-1 group-hover:text-[#ecb613] transition-colors">{rel.name}</span>
+                    <span className="text-[10px] font-mono text-[#FFEEC8] block">{rel.sku}</span>
+                    <span className="text-xs font-semibold text-white line-clamp-1 group-hover:text-[#FFEEC8] transition-colors">{rel.name}</span>
                   </Link>
                 ))}
               </div>

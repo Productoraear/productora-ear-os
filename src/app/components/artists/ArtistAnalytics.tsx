@@ -47,14 +47,14 @@ export const ArtistAnalytics: React.FC<ArtistAnalyticsProps> = ({ analytics }) =
 
       {/* Dynamic Graph Simulation */}
       <div className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/5 blur-[90px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/5 blur-[90px] rounded-full pointer-events-none" />
         <h4 className="text-sm font-black uppercase tracking-widest text-white/40 mb-8">Tendencia Anual de Streams</h4>
         
         <div className="h-64 flex items-end gap-3 pt-6 border-b border-white/5">
           {[30, 45, 38, 55, 68, 60, 75, 88, 92, 85, 98, 100].map((val, idx) => (
             <div key={idx} className="flex-1 flex flex-col items-center gap-2 group cursor-pointer">
               <div 
-                className="w-full bg-white/5 group-hover:bg-[#ecb613] rounded-t-lg transition-all" 
+                className="w-full bg-white/5 group-hover:bg-[#FFEEC8] rounded-t-lg transition-all" 
                 style={{ height: `${val * 1.8}px` }} 
               />
               <span className="text-[8px] font-black uppercase text-white/20 group-hover:text-white transition-colors font-mono">

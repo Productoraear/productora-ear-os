@@ -8,7 +8,7 @@
 
 import type { HormoziValueItem } from '@/lib/seo/searchIntentEngine';
 
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 
 interface HormoziOfferStackProps {
   valueStack: HormoziValueItem[];
@@ -34,7 +34,7 @@ export default function HormoziOfferStack({ valueStack, valueTotal, basePrice, d
 
       <ul className="space-y-3">
         {valueStack.map((item, i) => (
-          <li key={item.label} className="flex items-center justify-between gap-4 rounded-xl bg-[#030305] border border-white/10 p-4">
+          <li key={item.label} className="flex items-center justify-between gap-4 rounded-xl bg-[#080807] border border-white/10 p-4">
             <div className="flex items-start gap-3">
               <span className="font-mono text-xs mt-0.5" style={{ color: ACCENT }}>
                 {String(i + 1).padStart(2, '0')}
@@ -52,11 +52,11 @@ export default function HormoziOfferStack({ valueStack, valueTotal, basePrice, d
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Precio real desde</p>
           <p className="text-2xl text-white font-bold mt-1">{money(basePrice)}</p>
         </div>
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Fianza Stripe</p>
           <p className="text-2xl text-white font-bold mt-1">{money(deposit)}</p>
         </div>

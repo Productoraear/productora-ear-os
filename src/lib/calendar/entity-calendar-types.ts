@@ -47,11 +47,11 @@ export interface CalendarEntityKindMeta {
 }
 
 export const CALENDAR_ENTITY_KINDS: readonly CalendarEntityKindMeta[] = Object.freeze([
-  { kind: 'artista', label: 'Artistas & Intérpretes', shortLabel: 'Artista', accent: '#ecb613', providerCategory: 'musica', weddingGremioId: 'musica' },
-  { kind: 'musica', label: 'Música & Animación', shortLabel: 'Música', accent: '#ecb613', providerCategory: 'musica', weddingGremioId: 'musica' },
+  { kind: 'artista', label: 'Artistas & Intérpretes', shortLabel: 'Artista', accent: '#FFEEC8', providerCategory: 'musica', weddingGremioId: 'musica' },
+  { kind: 'musica', label: 'Música & Animación', shortLabel: 'Música', accent: '#FFEEC8', providerCategory: 'musica', weddingGremioId: 'musica' },
   { kind: 'finca', label: 'Fincas & Espacios', shortLabel: 'Finca', accent: '#34D399', providerCategory: 'finca', weddingGremioId: 'fincas' },
   { kind: 'catering', label: 'Catering & Brasas', shortLabel: 'Catering', accent: '#F97316', providerCategory: 'catering', weddingGremioId: 'catering' },
-  { kind: 'tecnica', label: 'Audiovisuales & Sonido', shortLabel: 'Técnica', accent: '#ecb613', providerCategory: 'sonido', weddingGremioId: 'tecnica' },
+  { kind: 'tecnica', label: 'Audiovisuales & Sonido', shortLabel: 'Técnica', accent: '#FFEEC8', providerCategory: 'sonido', weddingGremioId: 'tecnica' },
   { kind: 'fotografia', label: 'Foto & Vídeo', shortLabel: 'Foto', accent: '#FB7185', providerCategory: 'foto', weddingGremioId: 'fotografia' },
   { kind: 'moda', label: 'Moda & Complementos', shortLabel: 'Moda', accent: '#E7C6A5', providerCategory: 'moda', weddingGremioId: 'moda' },
   { kind: 'decoracion', label: 'Decoración & Floristería', shortLabel: 'Decoración', accent: '#FBBF24', providerCategory: 'decoracion', weddingGremioId: 'decoracion' },

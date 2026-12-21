@@ -21,7 +21,7 @@ export const ArtistBioEditor: React.FC<ArtistBioEditorProps> = ({ artist, canEdi
             <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Metadatos oficiales y biografía indexable</p>
           </div>
           <div className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-[9px] font-black uppercase text-white/60 tracking-widest flex items-center gap-2">
-            <ShieldCheck size={12} className="text-[#ecb613]" /> Roster Firmado
+            <ShieldCheck size={12} className="text-[#FFEEC8]" /> Roster Firmado
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export const ArtistBioEditor: React.FC<ArtistBioEditorProps> = ({ artist, canEdi
                 value={bioShort}
                 disabled={!canEdit}
                 onChange={(e) => setBioShort(e.target.value)}
-                className="w-full bg-white/5 px-6 py-4 rounded-xl text-white text-sm border border-white/5 focus:border-[#ecb613]/50 focus:outline-none transition-colors disabled:opacity-60 resize-none h-20"
+                className="w-full bg-white/5 px-6 py-4 rounded-xl text-white text-sm border border-white/5 focus:border-[#FFEEC8]/50 focus:outline-none transition-colors disabled:opacity-60 resize-none h-20"
               />
             </div>
 
@@ -70,7 +70,7 @@ export const ArtistBioEditor: React.FC<ArtistBioEditorProps> = ({ artist, canEdi
                 value={bioLong}
                 disabled={!canEdit}
                 onChange={(e) => setBioLong(e.target.value)}
-                className="w-full bg-white/5 px-6 py-4 rounded-xl text-white text-sm border border-white/5 focus:border-[#ecb613]/50 focus:outline-none transition-colors disabled:opacity-60 resize-none h-44"
+                className="w-full bg-white/5 px-6 py-4 rounded-xl text-white text-sm border border-white/5 focus:border-[#FFEEC8]/50 focus:outline-none transition-colors disabled:opacity-60 resize-none h-44"
               />
             </div>
           </div>
@@ -95,7 +95,7 @@ export const ArtistBioEditor: React.FC<ArtistBioEditorProps> = ({ artist, canEdi
           <div className="flex justify-end pt-6">
             <button
               onClick={() => onSave?.({ bioShort, bioLong })}
-              className="bg-[#ecb613] text-black font-black uppercase tracking-[0.25em] text-xs px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#ecb613]/5"
+              className="bg-[#FFEEC8] text-black font-black uppercase tracking-[0.25em] text-xs px-8 py-4 rounded-xl flex items-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/5"
             >
               Guardar Cambios <Edit3 size={14} />
             </button>

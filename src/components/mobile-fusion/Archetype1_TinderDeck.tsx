@@ -86,13 +86,13 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
       {/* 🧭 TOP BRAND & MATCH PILL */}
       <div className="flex items-center justify-between mb-3 z-10">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] font-bold text-xs">
+          <div className="w-8 h-8 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] font-bold text-xs">
             EA
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] font-black uppercase tracking-wider text-white">Tinder Discovery</span>
-              <span className="px-1.5 py-0.5 rounded bg-[#ecb613]/20 text-[#ecb613] text-[9px] font-mono font-bold">VIBE-MATCH</span>
+              <span className="px-1.5 py-0.5 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] text-[9px] font-mono font-bold">VIBE-MATCH</span>
             </div>
             <span className="text-[10px] text-white/50 block">Desliza para descubrir formatos</span>
           </div>
@@ -104,7 +104,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
       {/* 💞 COUPLE TELEMETRY — ASTRA TENSOR LIVE INPUTS */}
       <div className="flex items-center gap-2 z-10 pb-2 overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl px-2 py-1 shrink-0">
-          <Users size={12} className="text-[#ecb613]" />
+          <Users size={12} className="text-[#FFEEC8]" />
           <button
             onClick={() => adjustPax(-PAX_STEP)}
             aria-label="Menos invitados"
@@ -124,7 +124,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
         </div>
 
         <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl px-2 py-1 shrink-0">
-          <MapPin size={12} className="text-[#ecb613]" />
+          <MapPin size={12} className="text-[#FFEEC8]" />
           <button
             onClick={() => adjustDistance(-DISTANCE_STEP)}
             aria-label="Menos distancia"
@@ -150,7 +150,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
               onClick={() => setStyle(styleIntent)}
               className={`px-2 py-1.5 rounded-lg text-[8px] font-mono font-bold uppercase tracking-tight transition-all active:scale-95 ${
                 couple.styleIntent === styleIntent
-                  ? 'bg-[#ecb613] text-black'
+                  ? 'bg-[#FFEEC8] text-black'
                   : 'bg-white/5 text-white/50 hover:text-white border border-white/10'
               }`}
             >
@@ -214,9 +214,9 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
             <div className="relative z-10 mb-3 bg-black/50 backdrop-blur-xl border border-white/10 p-2.5 rounded-2xl flex items-center justify-between">
               <button
                 onClick={(e) => { e.stopPropagation(); setIsPlayingAudio(!isPlayingAudio); }}
-                className="flex items-center gap-2 text-xs font-bold text-white hover:text-[#ecb613] transition-colors"
+                className="flex items-center gap-2 text-xs font-bold text-white hover:text-[#FFEEC8] transition-colors"
               >
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center ${isPlayingAudio ? 'bg-[#ecb613] text-black animate-pulse' : 'bg-white/10 text-white'}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center ${isPlayingAudio ? 'bg-[#FFEEC8] text-black animate-pulse' : 'bg-white/10 text-white'}`}>
                   <Volume2 size={14} />
                 </div>
                 <span className="text-[11px]">{isPlayingAudio ? 'Reproduciendo demo lírica...' : 'Escuchar Voz en Directo'}</span>
@@ -229,7 +229,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                     key={i}
                     animate={{ height: isPlayingAudio ? [`${h * 0.2}%`, `${h}%`, `${h * 0.4}%`] : '20%' }}
                     transition={{ repeat: Infinity, duration: 0.8 + (i * 0.1), ease: 'easeInOut' }}
-                    className="w-1 bg-[#ecb613] rounded-full"
+                    className="w-1 bg-[#FFEEC8] rounded-full"
                     style={{ height: `${h}%` }}
                   />
                 ))}
@@ -239,11 +239,11 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
             {/* Card Content & Authority */}
             <div className="relative z-10 space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2 py-0.5 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+                <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
                   {currentFormat.musiciansCount === 1 ? 'SOLISTA ESTRELLA' : `${currentFormat.musiciansCount} MÚSICOS`}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-white/10 border border-white/10 text-white text-[9px] font-mono flex items-center gap-1">
-                  <Star size={10} className="text-[#ecb613] fill-[#ecb613]" /> {currentFormat.rating} ({currentFormat.reviewCount})
+                  <Star size={10} className="text-[#FFEEC8] fill-[#FFEEC8]" /> {currentFormat.rating} ({currentFormat.reviewCount})
                 </span>
                 <span className="text-[9px] text-white/70 font-mono">
                   {currentFormat.duration}
@@ -254,7 +254,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                 <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white font-syne flex items-center gap-2">
                   {currentFormat.name}
                 </h3>
-                <p className="text-xs text-[#ecb613] font-medium line-clamp-1">
+                <p className="text-xs text-[#FFEEC8] font-medium line-clamp-1">
                   {currentFormat.subtitle}
                 </p>
               </div>
@@ -278,7 +278,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                   <span className="text-[9px] text-white/50 block font-mono">TARIFA COMPLETA</span>
                   <div className="flex items-baseline gap-1">
                     <span className="text-xl font-black text-white">{currentFormat.basePrice}€</span>
-                    <span className="text-[10px] text-[#ecb613] font-mono">100€ Depósito</span>
+                    <span className="text-[10px] text-[#FFEEC8] font-mono">100€ Depósito</span>
                   </div>
                 </div>
 
@@ -319,10 +319,10 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
         <button
           onClick={() => handleSwipe('right')}
           aria-label="Marcar formato como favorito"
-          className="flex flex-col items-center justify-center p-3 min-h-[48px] rounded-2xl bg-gradient-to-b from-[#ecb613]/20 to-[#121216] border border-[#ecb613]/50 text-[#ecb613] active:scale-95 transition-all shadow-lg shadow-[#ecb613]/10"
+          className="flex flex-col items-center justify-center p-3 min-h-[48px] rounded-2xl bg-gradient-to-b from-[#FFEEC8]/20 to-[#121216] border border-[#FFEEC8]/50 text-[#FFEEC8] active:scale-95 transition-all shadow-lg shadow-[#FFEEC8]/10"
           title="Super-Like"
         >
-          <div className="w-9 h-9 rounded-full bg-[#ecb613] text-black flex items-center justify-center">
+          <div className="w-9 h-9 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center">
             <Heart size={18} className="fill-black" />
           </div>
           <span className="text-[9px] font-mono font-black mt-1">MATCH</span>
@@ -344,10 +344,10 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
         <button
           onClick={handleLockOrNext}
           aria-label="Bloquear fecha con Edwin"
-          className="flex flex-col items-center justify-center p-3 min-h-[48px] rounded-2xl bg-[#ecb613] text-black active:scale-95 transition-all shadow-lg shadow-[#ecb613]/30 font-black"
+          className="flex flex-col items-center justify-center p-3 min-h-[48px] rounded-2xl bg-[#FFEEC8] text-black active:scale-95 transition-all shadow-lg shadow-[#FFEEC8]/30 font-black"
         >
-          <div className="w-9 h-9 rounded-full bg-black text-[#ecb613] flex items-center justify-center">
-            <Zap size={18} className="fill-[#ecb613]" />
+          <div className="w-9 h-9 rounded-full bg-black text-[#FFEEC8] flex items-center justify-center">
+            <Zap size={18} className="fill-[#FFEEC8]" />
           </div>
           <span className="text-[9px] font-mono uppercase tracking-tight mt-1">BLOQUEAR</span>
         </button>
@@ -365,7 +365,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
             <div className="space-y-4 overflow-y-auto pr-1">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
-                  <span className="text-[9px] font-mono text-[#ecb613] uppercase">Especificaciones de Concierto</span>
+                  <span className="text-[9px] font-mono text-[#FFEEC8] uppercase">Especificaciones de Concierto</span>
                   <h4 className="text-lg font-black text-white uppercase">{currentFormat.name}</h4>
                 </div>
                 <button
@@ -381,7 +381,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                 <ul className="space-y-1.5 text-xs text-white/70">
                   {currentFormat.riderEquipment.map((eq, i) => (
                     <li key={i} className="flex items-center gap-2 bg-white/5 p-2 rounded-xl border border-white/5">
-                      <ShieldCheck size={14} className="text-[#ecb613] shrink-0" />
+                      <ShieldCheck size={14} className="text-[#FFEEC8] shrink-0" />
                       <span>{eq}</span>
                     </li>
                   ))}
@@ -392,7 +392,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                 <h5 className="text-xs font-mono font-bold text-white/80 uppercase">Repertorio Insignia</h5>
                 <div className="flex flex-wrap gap-1.5">
                   {currentFormat.repertoire.map((song, i) => (
-                    <span key={i} className="text-xs bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] px-2.5 py-1 rounded-lg font-mono">
+                    <span key={i} className="text-xs bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] px-2.5 py-1 rounded-lg font-mono">
                       {song}
                     </span>
                   ))}
@@ -402,7 +402,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
               <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-white/50 font-mono">Depósito reserva garantizada</span>
-                  <span className="font-bold text-[#ecb613]">100 €</span>
+                  <span className="font-bold text-[#FFEEC8]">100 €</span>
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-white/50 font-mono">Liquidación post-concierto</span>
@@ -416,7 +416,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
 
             <button
               onClick={handleLockOrNext}
-              className="w-full py-3.5 rounded-2xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
+              className="w-full py-3.5 rounded-2xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
             >
               <span>Confirmar Bloqueo con Edwin</span>
               <ArrowRight size={16} />

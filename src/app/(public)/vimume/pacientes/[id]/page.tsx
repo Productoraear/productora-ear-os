@@ -14,11 +14,11 @@ export default async function PacienteDetailPage({ params }: PageProps) {
   const patient = VIMUME_SAMPLE_PATIENTS.find((p) => p.id === id) || VIMUME_SAMPLE_PATIENTS[0];
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-28 pb-24 px-6">
+    <main className="min-h-screen bg-[#080807] text-white pt-28 pb-24 px-6">
       <div className="max-w-6xl mx-auto space-y-8">
         <Link 
           href="/vimume/centros" 
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] hover:underline"
         >
           <ArrowLeft size={14} /> VOLVER AL DIRECTORIO DE CENTROS
         </Link>

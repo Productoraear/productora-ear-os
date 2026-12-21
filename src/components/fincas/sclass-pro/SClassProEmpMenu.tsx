@@ -44,15 +44,15 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
   ];
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white flex flex-col selection:bg-[#ecb613] selection:text-black overflow-x-hidden">
+    <div className="min-h-screen bg-[#080807] text-white flex flex-col selection:bg-[#FFEEC8] selection:text-black overflow-x-hidden">
       {/* Top Cockpit Header Bar */}
       <header className="sticky top-0 z-40 bg-[#060609]/95 backdrop-blur-md border-b border-zinc-800/80 px-4 lg:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
 
           {/* Brand & Vendor Badge */}
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ecb613] to-[#8a6805] p-0.5 shadow-lg shadow-[#ecb613]/10">
-              <div className="w-full h-full bg-black rounded-[10px] flex items-center justify-center font-['Syne'] font-black text-sm text-[#ecb613]">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFEEC8] to-[#8a6805] p-0.5 shadow-lg shadow-[#FFEEC8]/10">
+              <div className="w-full h-full bg-black rounded-[10px] flex items-center justify-center font-['Syne'] font-black text-sm text-[#FFEEC8]">
                 EAR
               </div>
             </div>
@@ -79,14 +79,14 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
           {/* Right Status Badges */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300">
-              <Phone className="w-3.5 h-3.5 text-[#ecb613]" />
+              <Phone className="w-3.5 h-3.5 text-[#FFEEC8]" />
               <span>Soporte Directo:</span>
-              <a href={toCentralitaTelHref()} className="text-white hover:text-[#ecb613] transition font-bold">
+              <a href={toCentralitaTelHref()} className="text-white hover:text-[#FFEEC8] transition font-bold">
                 {CENTRALITA_EAR_OS}
               </a>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-xs font-mono text-[#ecb613]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-xs font-mono text-[#FFEEC8]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Pack Soberano: 100% Abierto</span>
             </div>
@@ -117,11 +117,11 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
                 onClick={() => setCurrentTab(tab.id as ProTabId)}
                 aria-pressed={isActive}
                 className={`flex items-center gap-2.5 px-4 py-2.5 min-h-[48px] rounded-xl text-xs font-mono whitespace-nowrap transition border ${isActive
-                    ? "bg-[#ecb613] text-black border-[#ecb613] font-bold shadow-lg shadow-[#ecb613]/10"
+                    ? "bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold shadow-lg shadow-[#FFEEC8]/10"
                     : "bg-zinc-900/40 text-zinc-400 border-zinc-800/60 hover:text-zinc-200 hover:bg-zinc-800/50"
                   }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-black" : "text-[#ecb613]"}`} />
+                <Icon className={`w-4 h-4 ${isActive ? "text-black" : "text-[#FFEEC8]"}`} />
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span
@@ -160,7 +160,7 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
             <span className="text-zinc-400">•</span>
             <span className="text-zinc-400">Rider Bose &lt; 75 dB SPL</span>
             <span className="text-zinc-400">•</span>
-            <span className="text-[#ecb613]">Depósito Stripe 100,00 €</span>
+            <span className="text-[#FFEEC8]">Depósito Stripe 100,00 €</span>
           </div>
         </div>
       </footer>

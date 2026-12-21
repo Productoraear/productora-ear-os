@@ -163,13 +163,13 @@ export default function MariachiPricingPacks() {
       </div>
       {/* Título de Sección */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <Sparkles size={14} />
           TARIFAS TRANSPARENTES // PRODUCTORA EAR
         </div>
         <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
           Packs Cerrados con <br />
-          <span className="text-[#ecb613]">Depósito Deducible de 100 €</span>
+          <span className="text-[#FFEEC8]">Depósito Deducible de 100 €</span>
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
           Sin presupuestos inflados ni regateos a ciegas. Cada pack incluye vestuario de gran gala, sonido calibrado y bloqueo garantizado de agenda.
@@ -185,19 +185,19 @@ export default function MariachiPricingPacks() {
             <div
               key={pack.id}
               className={`relative rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${isPopular
-                ? 'bg-gradient-to-b from-[#13121d] to-[#07070b] border-2 border-[#ecb613] shadow-2xl shadow-[#ecb613]/10 scale-[1.02]'
+                ? 'bg-gradient-to-b from-[#13121d] to-[#07070b] border-2 border-[#FFEEC8] shadow-2xl shadow-[#FFEEC8]/10 scale-[1.02]'
                 : 'bg-[#060609] border border-white/10 hover:border-white/20'
                 }`}
             >
               {isPopular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#ecb613] text-black text-[10px] font-mono font-bold uppercase tracking-wider shadow-md">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] font-mono font-bold uppercase tracking-wider shadow-md">
                   ⭐ FORMACIÓN ESTRELLA BODAS
                 </div>
               )}
 
               <div className="space-y-5">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest">
+                  <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest">
                     {PACK_BADGES[pack.id]}
                   </span>
                   <h3 className="text-xl font-bold font-syne text-white mt-0.5">
@@ -216,7 +216,7 @@ export default function MariachiPricingPacks() {
                     </span>
                     <span className="text-xs text-white/40 font-mono">/ total</span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#ecb613]">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#FFEEC8]">
                     <span>Depósito de bloqueo:</span>
                     <strong className="underline">100 € (Deducible)</strong>
                   </div>
@@ -229,7 +229,7 @@ export default function MariachiPricingPacks() {
                 <ul className="space-y-2.5 text-xs text-white/70 font-sans">
                   {features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />
+                      <Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                       <span className="leading-tight">{feat}</span>
                     </li>
                   ))}
@@ -242,7 +242,7 @@ export default function MariachiPricingPacks() {
                   type="button"
                   onClick={() => handleStripeCheckout(pack)}
                   disabled={loadingId === pack.id}
-                  className="w-full py-3 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-[#ecb613]/20 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-3 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-[#FFEEC8]/20 disabled:opacity-50 cursor-pointer"
                 >
                   <CreditCard size={14} />
                   {loadingId === pack.id ? 'Conectando...' : 'Bloquear Fecha (100 €)'}
@@ -268,9 +268,9 @@ export default function MariachiPricingPacks() {
       </div>
 
       {/* BANNER DE DIGNIFICACIÓN LABORAL & RED DE AFILIADOS EAR OS */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#09090f] to-[#0d0d14] border border-[#ecb613]/20 p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="rounded-3xl bg-gradient-to-r from-[#0d0d14] via-[#09090f] to-[#0d0d14] border border-[#FFEEC8]/20 p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">
             <Gift size={14} />
             DIGNIFICACIÓN PROFESIONAL & PROGRAMA DE AFILIADOS EAR OS
           </div>
@@ -289,7 +289,7 @@ export default function MariachiPricingPacks() {
             href="/mariachis/unirse"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-xs uppercase tracking-wider transition-all"
           >
-            <Users size={14} className="text-[#ecb613]" />
+            <Users size={14} className="text-[#FFEEC8]" />
             Unirse a la Red de Músicos
           </Link>
           <MariachiCtaLink
@@ -300,7 +300,7 @@ export default function MariachiPricingPacks() {
             origin="/mariachis"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-wider transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-wider transition-all"
           >
             <MessageCircle size={14} />
             Coordinación (+34 693 693 048)

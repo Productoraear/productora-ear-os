@@ -127,12 +127,12 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por nombre o categoría..."
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-2 pl-9 pr-4 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-2 pl-9 pr-4 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
         <button 
           onClick={openCreate}
-          className="w-full sm:w-auto px-4 py-2 bg-[#ecb613] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(236,182,19,0.3)]"
+          className="w-full sm:w-auto px-4 py-2 bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs font-mono uppercase rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(236,182,19,0.3)]"
         >
           <Plus className="w-4 h-4" />
           Añadir Proveedor
@@ -189,7 +189,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
                   <td className="px-4 py-3 text-right flex items-center justify-end gap-2">
                     <button
                       onClick={() => onOpenProfile(p)}
-                      className="p-1.5 rounded-lg bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613]/20 transition-colors"
+                      className="p-1.5 rounded-lg bg-[#FFEEC8]/10 text-[#FFEEC8] hover:bg-[#FFEEC8]/20 transition-colors"
                       title="Editar ficha completa (380 campos)"
                     >
                       <Sliders className="w-4 h-4" />
@@ -228,8 +228,8 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
       {/* MODAL DE EDICIÓN/CREACIÓN */}
       {(isCreating || editingProvider) && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#050508] border border-[#ecb613]/40 rounded-2xl w-full max-w-md p-6 shadow-2xl relative text-white space-y-4">
-            <h2 className="text-xl font-bold font-syne uppercase text-[#ecb613]">
+          <div className="bg-[#050508] border border-[#FFEEC8]/40 rounded-2xl w-full max-w-md p-6 shadow-2xl relative text-white space-y-4">
+            <h2 className="text-xl font-bold font-syne uppercase text-[#FFEEC8]">
               {isCreating ? 'NUEVO PROVEEDOR' : 'EDITAR PROVEEDOR'}
             </h2>
 
@@ -240,7 +240,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
                   type="text"
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -249,7 +249,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
                   <select
                     value={formData.category}
                     onChange={e => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#FFEEC8]"
                   >
                     <option value="finca">Finca</option>
                     <option value="musica">Música</option>
@@ -264,7 +264,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
                     type="text"
                     value={formData.province}
                     onChange={e => setFormData({ ...formData, province: e.target.value })}
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -274,7 +274,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
                   type="text"
                   value={formData.telephone}
                   onChange={e => setFormData({ ...formData, telephone: e.target.value })}
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
             </div>
@@ -288,7 +288,7 @@ export function ProvidersAdminTable({ providers, onRefresh, onOpenProfile }: Pro
               </button>
               <button
                 onClick={handleSave}
-                className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-bold font-mono text-xs hover:bg-[#d8a510] transition-colors"
+                className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs hover:bg-[#d8a510] transition-colors"
               >
                 Guardar Proveedor
               </button>

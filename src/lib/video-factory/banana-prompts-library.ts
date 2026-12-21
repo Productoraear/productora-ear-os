@@ -58,7 +58,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "24K_Gold.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -79,7 +79,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "slide",
     recommendedSfx: "1982 Brass.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -100,7 +100,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "70s Classic.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -121,7 +121,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "808_Class.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -163,7 +163,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "2 Bar Sequence.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -184,7 +184,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "3D Chords.nksf.ogg",
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     previewVideoUrl: "",
   },
 
@@ -209,7 +209,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "80s Bell.nksf.ogg",
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     previewVideoUrl: "",
   },
   {
@@ -230,7 +230,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "80_Analog_Ding.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -251,7 +251,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "slide",
     recommendedSfx: "1975_Mini.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -272,7 +272,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "fade",
     recommendedSfx: "80s_Analog.nksf.ogg",
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     previewVideoUrl: "",
   },
   {
@@ -293,7 +293,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "glitch",
     recommendedSfx: "808_Long_Kick.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -314,7 +314,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "90s Pop Hook.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -335,7 +335,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "flash",
     recommendedSfx: "8Bit_Artillary.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
 
@@ -423,7 +423,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "zoom",
     recommendedSfx: "12 OSC Bass.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -465,7 +465,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "24K_Gold.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
 
@@ -490,7 +490,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "808_Class.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -532,7 +532,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "1982 Brass.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -553,7 +553,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "glitch",
     recommendedSfx: "2Bar_Up_Mayhem.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -574,7 +574,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "cyber",
     transition: "zoom",
     recommendedSfx: "808_Class.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
 
@@ -599,7 +599,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "1982 Brass.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -620,7 +620,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "slide",
     recommendedSfx: "808_Tom.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -641,7 +641,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "ruby",
     transition: "zoom",
     recommendedSfx: "3-Fngr Death Punch.nksf.ogg",
-    previewColor: "#D94F4F",
+    previewColor: "#E5412D",
     previewVideoUrl: "",
   },
   {
@@ -662,7 +662,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "80s Bell.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
 
@@ -687,7 +687,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "15 Inch Per Second.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -708,7 +708,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "808_Long_Kick.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -729,7 +729,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "slide",
     recommendedSfx: "24K_Gold.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -775,7 +775,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "zoom",
     recommendedSfx: "5th Avenue.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -796,7 +796,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "fade",
     recommendedSfx: "7 Worlds.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
   {
@@ -817,7 +817,7 @@ export const REAL_SITUATIONS_CATALOG: RealSituation[] = [
     colorLUT: "gold",
     transition: "flash",
     recommendedSfx: "24K_Gold.nksf.ogg",
-    previewColor: "#ecb613",
+    previewColor: "#FFEEC8",
     previewVideoUrl: "",
   },
 ];

@@ -24,7 +24,7 @@ export default function VillaEscorialParkPage() {
   const [showTourModal, setShowTourModal] = useState<boolean>(false);
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black pt-24 pb-20 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* CABECERA EDITORIAL S-CLASS */}
         <div className="mb-10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">

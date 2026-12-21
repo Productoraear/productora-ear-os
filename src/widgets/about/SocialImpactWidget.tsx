@@ -53,7 +53,7 @@ const SocialImpactWidget: React.FC = () => {
                 <span className="text-xs text-white/20 font-black uppercase tracking-[0.4em]">Familias Impactadas</span>
               </div>
               <div>
-                <span className="text-6xl font-black text-[#ecb613] font-syne block mb-2">90%</span>
+                <span className="text-6xl font-black text-[#FFEEC8] font-syne block mb-2">90%</span>
                 <span className="text-xs text-white/20 font-black uppercase tracking-[0.4em]">Mejora Emocional Registrada</span>
               </div>
               <blockquote className="border-l-4 border-pink-500 pl-6 italic text-white/60 text-lg">
@@ -66,11 +66,11 @@ const SocialImpactWidget: React.FC = () => {
       {/* Methodology Shield */}
       <div className="bg-[#0d0d0d] border border-white/5 rounded-3xl p-10 md:p-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 p-10 opacity-5">
-          <ShieldCheck size={180} className="text-[#ecb613]" />
+          <ShieldCheck size={180} className="text-[#FFEEC8]" />
         </div>
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
            <div>
-              <h3 className="text-3xl font-black uppercase mb-6 font-syne">Rigor <span className="text-[#ecb613]">Científico</span></h3>
+              <h3 className="text-3xl font-black uppercase mb-6 font-syne">Rigor <span className="text-[#FFEEC8]">Científico</span></h3>
               <p className="text-white/40 leading-relaxed mb-8">
                 No hacemos entretenimiento; aplicamos clínica. Cada intervención es precedida por un **Mapeo de la Banda Sonora Vital™**, identificando anclas emocionales específicas de la biografía de cada mayor.
               </p>
@@ -106,7 +106,7 @@ function Pillar({ icon, title, desc }: { icon: React.ReactNode, title: string, d
 function MethodCard({ icon, label }: { icon: React.ReactNode, label: string }) {
   return (
     <div className="p-6 bg-black border border-white/5 rounded-2xl flex flex-col items-center text-center gap-3">
-       <div className="text-[#ecb613]">{icon}</div>
+       <div className="text-[#FFEEC8]">{icon}</div>
        <span className="text-[10px] font-black uppercase tracking-widest text-white/40">{label}</span>
     </div>
   );

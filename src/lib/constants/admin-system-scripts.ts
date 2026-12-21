@@ -172,19 +172,19 @@ export const SCRIPT_CATEGORY_METADATA: Record<
   runtime_resilience: {
     label: 'Resucitador & Emergencias',
     iconName: 'Flame',
-    color: '#D94F4F',
+    color: '#E5412D',
     desc: 'Desbloqueo de puertos zombies (3007), purga de caché .next y resucitación.',
   },
   type_sanity: {
     label: 'Sanidad de Código & Tipos',
     iconName: 'ShieldCheck',
-    color: '#ecb613',
+    color: '#FFEEC8',
     desc: 'Verificaciones tsc, validación de Zona Cero SSOT y tarifas inmutables.',
   },
   database_seeds: {
     label: 'Base de Datos & Semillas',
     iconName: 'Database',
-    color: '#ecb613',
+    color: '#FFEEC8',
     desc: 'Sincronización de fichas, semillas B2G y regeneración de esquemas Prisma.',
   },
   payments_webhooks: {

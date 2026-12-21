@@ -38,7 +38,7 @@ const INDEX_HEALTH = [
 const MetricCard = ({ title, value, subtext, icon }: { title: string, value: string, subtext: string, icon: string }) => (
   <motion.div 
     whileHover={{ scale: 1.02, borderColor: 'rgba(242, 202, 80, 0.4)' }}
-    className="p-6 bg-[#1C1B1B] border border-transparent transition-all group"
+    className="p-6 bg-[#1A1A17] border border-transparent transition-all group"
   >
     <div className="flex justify-between items-start mb-4">
       <span className="font-mono text-[0.65rem] tracking-widest text-[#C6C6C6] uppercase">{title}</span>
@@ -69,10 +69,10 @@ const FenixCommandCenter: React.FC = () => {
             <h2 className="font-serif italic text-2xl uppercase tracking-tight text-white">Telemetry Logs</h2>
             <span className="font-mono text-[0.6rem] text-[#F2CA50] tracking-[0.2rem]">LIVE_FEED_01</span>
           </div>
-          <div className="overflow-x-auto bg-[#0A0A0A] border border-[#4D4635]/10 rounded-sm">
+          <div className="overflow-x-auto bg-[#11110F] border border-[#4D4635]/10 rounded-sm">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#1C1B1B] font-mono text-[0.65rem] tracking-widest text-[#C6C6C6] uppercase">
+                <tr className="bg-[#1A1A17] font-mono text-[0.65rem] tracking-widest text-[#C6C6C6] uppercase">
                   <th className="px-4 py-3 font-medium">Operation</th>
                   <th className="px-4 py-3 font-medium">Latency</th>
                   <th className="px-4 py-3 font-medium">Tokens</th>
@@ -81,7 +81,7 @@ const FenixCommandCenter: React.FC = () => {
               </thead>
               <tbody className="font-mono text-[0.75rem] divide-y divide-[#4D4635]/5">
                 {TELEMETRY_DATA.map((log, i) => (
-                  <tr key={i} className="hover:bg-[#1C1B1B] transition-colors">
+                  <tr key={i} className="hover:bg-[#1A1A17] transition-colors">
                     <td className="px-4 py-4 text-[#F2CA50]">{log.operation}</td>
                     <td className="px-4 py-4 text-[#E5E2E1]">{log.latency}</td>
                     <td className="px-4 py-4 text-[#E5E2E1]">{log.tokens}</td>
@@ -114,7 +114,7 @@ const FenixCommandCenter: React.FC = () => {
                   <span>{index.name}</span>
                   <span>{index.value}%</span>
                 </div>
-                <div className="h-1 w-full bg-[#1C1B1B] overflow-hidden">
+                <div className="h-1 w-full bg-[#1A1A17] overflow-hidden">
                   <motion.div 
                     initial={{ width: 0 }}
                     animate={{ width: `${index.value}%` }}
@@ -125,7 +125,7 @@ const FenixCommandCenter: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="mt-8 p-4 bg-[#0A0A0A] border border-[#4D4635]/10 border-l-2 border-l-[#F2CA50] italic">
+          <div className="mt-8 p-4 bg-[#11110F] border border-[#4D4635]/10 border-l-2 border-l-[#F2CA50] italic">
             <p className="font-mono text-[0.7rem] text-[#C6C6C6] leading-relaxed">
               Integration threshold reached for all active neural sectors. ASTRA is currently processing RAG background optimization.
             </p>

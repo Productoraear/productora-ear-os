@@ -14,16 +14,16 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   }, [error]);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#030305] text-white flex flex-col items-center justify-center p-6 text-center font-sans selection:bg-[#ecb613] selection:text-black">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ecb613]/5 blur-[160px]" />
+    <div className="relative min-h-screen overflow-hidden bg-[#080807] text-white flex flex-col items-center justify-center p-6 text-center font-sans selection:bg-[#FFEEC8] selection:text-black">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFEEC8]/5 blur-[160px]" />
 
-      <div className="relative z-10 w-full max-w-lg space-y-6 rounded-[2.5rem] border border-[#ecb613]/30 bg-[#09090d] p-8 shadow-[0_20px_70px_rgba(0,0,0,0.9)] md:p-12">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]">
+      <div className="relative z-10 w-full max-w-lg space-y-6 rounded-[2.5rem] border border-[#FFEEC8]/30 bg-[#09090d] p-8 shadow-[0_20px_70px_rgba(0,0,0,0.9)] md:p-12">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
           <ShieldAlert size={32} aria-hidden="true" />
         </div>
 
         <div className="space-y-2">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
             S-Class Resilience Shield
           </span>
           <h2 className="font-syne text-2xl font-black uppercase text-white md:text-3xl">
@@ -44,7 +44,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <button
             type="button"
             onClick={() => reset()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-black uppercase tracking-wider text-black shadow-lg transition-all hover:bg-amber-400 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-6 py-3 text-xs font-black uppercase tracking-wider text-black shadow-lg transition-all hover:bg-amber-400 sm:w-auto"
           >
             <RefreshCw size={14} aria-hidden="true" />
             <span>Reintentar Nodo</span>

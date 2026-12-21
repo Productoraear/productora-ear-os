@@ -14,7 +14,7 @@ export default function MariachiLandingDirectory() {
     return (
         <div id="ocasiones" className="space-y-8">
             <div className="text-center max-w-3xl mx-auto space-y-3">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
                     <ArrowUpRight size={14} />
                     OCASIONES & INTENCIONES DE BÚSQUEDA
                 </div>
@@ -42,7 +42,7 @@ export default function MariachiLandingDirectory() {
                                 >
                                     {landing.navLabel}
                                 </span>
-                                <h3 className="text-xl font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                                <h3 className="text-xl font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                                     {landing.h1}
                                 </h3>
                                 <p className="text-xs text-white/50 font-sans leading-relaxed line-clamp-3">

@@ -141,7 +141,7 @@ export default function MesaDeMando({ dataMode }: MesaDeMandoProps) {
                     data-testid={`mesa-mode-${option.id.toLowerCase()}`}
                     className={`flex min-h-[44px] flex-col items-start justify-center rounded-xl border px-3 py-1.5 text-left ${
                       active
-                        ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-white'
+                        ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 text-white'
                         : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25'
                     }`}
                   >
@@ -197,8 +197,8 @@ export default function MesaDeMando({ dataMode }: MesaDeMandoProps) {
         ) : null}
 
         {prefs.context ? (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/[0.08] px-2.5 py-2">
-            <p className="min-w-0 text-[11px] text-[#ecb613]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.08] px-2.5 py-2">
+            <p className="min-w-0 text-[11px] text-[#FFEEC8]">
               Contexto activo: <strong className="text-white">{prefs.context.label}</strong>
             </p>
             <button

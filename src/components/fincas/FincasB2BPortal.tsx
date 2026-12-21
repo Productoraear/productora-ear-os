@@ -249,14 +249,14 @@ export default function FincasB2BPortal() {
   };
 
   return (
-    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#050507] text-white selection:bg-[#ecb613] selection:text-black font-sans">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#050507] text-white selection:bg-[#FFEEC8] selection:text-black font-sans">
 
       {/* ── TOPBAR DE GOBERNANZA B2B ── */}
       <aside aria-label="Gobernanza B2B" className="w-full border-b border-white/10 bg-[#09090d]/90 backdrop-blur-md px-4 sm:px-6 py-2 text-xs text-white/60">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-            <span className="text-[#ecb613] font-bold uppercase tracking-wider truncate">Nodo B2B Empresas & Fincas</span>
+            <span className="text-[#FFEEC8] font-bold uppercase tracking-wider truncate">Nodo B2B Empresas & Fincas</span>
             <span className="text-white/20 hidden sm:inline">•</span>
             <span className="hidden sm:inline">Pacto de los 100 Fundadores (42/100 Asignadas)</span>
           </div>
@@ -271,10 +271,10 @@ export default function FincasB2BPortal() {
 
       {/* ── HERO BANNER CINEMÁTICO ── */}
       <section className="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-white/10">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[800px] max-w-full bg-gradient-radial from-[#ecb613]/10 via-[#ecb613]/5 to-transparent blur-[120px] z-0" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[800px] max-w-full bg-gradient-radial from-[#FFEEC8]/10 via-[#FFEEC8]/5 to-transparent blur-[120px] z-0" />
 
         <div className="relative z-10 mx-auto max-w-7xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#ecb613] max-w-full truncate">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8] max-w-full truncate">
             <Sparkles size={12} className="shrink-0" aria-hidden="true" />
             <span className="truncate">Programa de Captación Exclusiva · Top 100 Fincas de España</span>
           </div>
@@ -283,7 +283,7 @@ export default function FincasB2BPortal() {
             <div className="lg:col-span-8 space-y-4">
               <h2 className="font-syne text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight leading-[0.98] break-words">
                 Pacto de los 100 Fundadores:<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white">
                   Igualamos tu cuota con tarifa vitalicia y 0% de fuga.
                 </span>
               </h2>
@@ -296,13 +296,13 @@ export default function FincasB2BPortal() {
             <div className="lg:col-span-4 rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="font-mono text-xs uppercase text-white/50">Cupo 100 Fundadores</span>
-                <span className="rounded-full bg-[#ecb613] px-2 py-0.5 font-mono text-[9px] font-black text-black uppercase">
+                <span className="rounded-full bg-[#FFEEC8] px-2 py-0.5 font-mono text-[9px] font-black text-black uppercase">
                   58 Libres
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-3 text-center font-mono">
                 <div className="p-3 rounded-2xl bg-black/40 border border-white/5">
-                  <span className="text-2xl font-black text-[#ecb613] block">42 / 100</span>
+                  <span className="text-2xl font-black text-[#FFEEC8] block">42 / 100</span>
                   <span className="text-[10px] text-white/40 uppercase">Plazas Asignadas</span>
                 </div>
                 <div className="p-3 rounded-2xl bg-black/40 border border-white/5">
@@ -329,15 +329,15 @@ export default function FincasB2BPortal() {
               aria-pressed={activeView === 'PACTO_100_FUNDADORES'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeView === 'PACTO_100_FUNDADORES'
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 ring-1 ring-amber-300'
-                  : 'text-white/80 hover:bg-white/5 hover:text-white border border-[#ecb613]/30 bg-[#ecb613]/5'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 ring-1 ring-amber-300'
+                  : 'text-white/80 hover:bg-white/5 hover:text-white border border-[#FFEEC8]/30 bg-[#FFEEC8]/5'
               }`}
             >
-              <Sparkles size={14} className="text-[#ecb613] shrink-0" aria-hidden="true" />
+              <Sparkles size={14} className="text-[#FFEEC8] shrink-0" aria-hidden="true" />
               <span>Pacto 100 Fundadores</span>
               {/*
                 Contraste AA: el badge hereda el fondo del botón. Con la pestaña activa
-                el botón es oro (#ecb613) y `text-emerald-400` sobre `emerald-500/20`
+                el botón es oro (#FFEEC8) y `text-emerald-400` sobre `emerald-500/20`
                 medía 1.09:1 (audit:contrast:core). En ese estado el badge pasa a
                 negro sobre blanco translúcido; inactivo conserva el verde esmeralda.
               */}
@@ -357,7 +357,7 @@ export default function FincasB2BPortal() {
               aria-pressed={activeView === 'DIRECTORIO_NACIONAL_COMPLETO'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeView === 'DIRECTORIO_NACIONAL_COMPLETO'
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -370,7 +370,7 @@ export default function FincasB2BPortal() {
               aria-pressed={activeView === 'CATALOGO_12_FINCAS'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeView === 'CATALOGO_12_FINCAS'
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -383,7 +383,7 @@ export default function FincasB2BPortal() {
               aria-pressed={activeView === 'SIMULADOR_AFILIACION'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeView === 'SIMULADOR_AFILIACION'
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -396,7 +396,7 @@ export default function FincasB2BPortal() {
               aria-pressed={activeView === 'ONBOARDING_EXPRESS_15MIN'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activeView === 'ONBOARDING_EXPRESS_15MIN'
-                  ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                   : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}
             >
@@ -412,9 +412,9 @@ export default function FincasB2BPortal() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-white/70 hover:text-[#ecb613] flex items-center gap-1.5 transition-colors"
+              className="text-xs font-mono text-white/70 hover:text-[#FFEEC8] flex items-center gap-1.5 transition-colors"
             >
-              <Phone size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <Phone size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               <span>Centralita: {CENTRALITA.display}</span>
             </a>
           </div>
@@ -431,12 +431,12 @@ export default function FincasB2BPortal() {
           <div className="space-y-12">
 
             {/* BLOQUE A: CONTADOR DINÁMICO DE PLAZAS (SLOT ALLOCATION METER) */}
-            <div className="rounded-3xl border border-[#ecb613]/40 bg-gradient-to-r from-[#09090d] via-[#14120a] to-[#09090d] p-6 sm:p-10 space-y-6 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-80 h-80 bg-[#ecb613]/5 blur-3xl rounded-full pointer-events-none" />
+            <div className="rounded-3xl border border-[#FFEEC8]/40 bg-gradient-to-r from-[#09090d] via-[#14120a] to-[#09090d] p-6 sm:p-10 space-y-6 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-[#FFEEC8]/5 blur-3xl rounded-full pointer-events-none" />
 
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-wider">
                     <Award size={14} />
                     <span>Convocatoria Oficial Limitada a 100 Fincas en España</span>
                   </div>
@@ -453,7 +453,7 @@ export default function FincasB2BPortal() {
                   <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest block">
                     Próxima Plaza Asignable
                   </span>
-                  <div className="font-syne text-5xl font-black text-[#ecb613]">
+                  <div className="font-syne text-5xl font-black text-[#FFEEC8]">
                     #{founderMatch.founderSlotNumber ?? 43}
                   </div>
                   <div className="text-xs font-mono text-emerald-400 flex items-center justify-center gap-1.5 pt-1">
@@ -472,7 +472,7 @@ export default function FincasB2BPortal() {
                 <div className="h-3 w-full rounded-full bg-white/10 overflow-hidden p-0.5">
                   <div
                     style={{ width: '42%' }}
-                    className="h-full rounded-full bg-gradient-to-r from-amber-500 via-[#ecb613] to-amber-300 shadow-md shadow-[#ecb613]/30"
+                    className="h-full rounded-full bg-gradient-to-r from-amber-500 via-[#FFEEC8] to-amber-300 shadow-md shadow-[#FFEEC8]/30"
                   />
                 </div>
               </div>
@@ -484,7 +484,7 @@ export default function FincasB2BPortal() {
               {/* Controles de entrada del simulador (7 cols) */}
               <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#09090d]/90 p-6 sm:p-8 space-y-6">
                 <div className="border-b border-white/10 pb-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-wider mb-1">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-wider mb-1">
                     <Scale size={14} />
                     <span>Calculadora de Igualación Vitalicia</span>
                   </div>
@@ -519,7 +519,7 @@ export default function FincasB2BPortal() {
                         }}
                         className={`px-3 py-2.5 rounded-xl font-mono text-xs font-bold transition-all border cursor-pointer ${
                           previousPortal === p.name
-                            ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md'
+                            ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md'
                             : 'bg-white/5 text-zinc-400 border-white/10 hover:text-white'
                         }`}
                       >
@@ -542,7 +542,7 @@ export default function FincasB2BPortal() {
                     step={10}
                     value={previousMonthlyFee}
                     onChange={(e) => setPreviousMonthlyFee(Number(e.target.value))}
-                    className="w-full accent-[#ecb613] cursor-pointer"
+                    className="w-full accent-[#FFEEC8] cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] font-mono text-zinc-500">
                     <span>50 €/mes (Mínimo homologado)</span>
@@ -598,7 +598,7 @@ export default function FincasB2BPortal() {
 
                 {/* Nota de garantía de 0% de IPC */}
                 <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-2 text-xs font-mono">
-                  <div className="flex items-center gap-2 text-[#ecb613]">
+                  <div className="flex items-center gap-2 text-[#FFEEC8]">
                     <ShieldCheck size={16} />
                     <span className="font-bold">Garantía Contractual de Congelación 0% IPC</span>
                   </div>
@@ -616,8 +616,8 @@ export default function FincasB2BPortal() {
                 </div>
 
                 {/* Cuota igualada */}
-                <div className="p-4 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 space-y-1">
-                  <span className="text-xs font-mono uppercase text-[#ecb613] font-bold">Cuota Mensual Congelada</span>
+                <div className="p-4 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 space-y-1">
+                  <span className="text-xs font-mono uppercase text-[#FFEEC8] font-bold">Cuota Mensual Congelada</span>
                   <div className="flex items-baseline gap-2">
                     <span className="font-syne text-3xl sm:text-4xl font-black text-white">
                       {founderMatch.matchedMonthlyFeeEur.toFixed(2)} €
@@ -687,7 +687,7 @@ export default function FincasB2BPortal() {
                   <button
                     type="button"
                     onClick={handleApplyFounderPactFromSimulator}
-                    className="w-full py-4 px-6 rounded-2xl bg-[#ecb613] text-black font-syne text-xs font-black uppercase tracking-wider hover:bg-white transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-4 px-6 rounded-2xl bg-[#FFEEC8] text-black font-syne text-xs font-black uppercase tracking-wider hover:bg-white transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Solicitar Homologación con Cuota Igualada ({founderMatch.matchedMonthlyFeeEur.toFixed(0)} €/mes)</span>
                     <ArrowRight size={16} />
@@ -701,7 +701,7 @@ export default function FincasB2BPortal() {
                     rel="noopener noreferrer"
                     className="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                   >
-                    <Phone size={14} className="text-[#ecb613]" />
+                    <Phone size={14} className="text-[#FFEEC8]" />
                     <span>Consultar por WhatsApp Directivo</span>
                   </a>
                 </div>
@@ -712,7 +712,7 @@ export default function FincasB2BPortal() {
             {/* BLOQUE C: MATRIZ COMPARATIVA OFICIAL BODAS.NET VS EAR OS (0% FUGA) */}
             <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 sm:p-10 space-y-6">
               <div className="border-b border-white/10 pb-4 max-w-3xl">
-                <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
                   Transparencia Contractual Absoluta
                 </span>
                 <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white mt-1">
@@ -729,7 +729,7 @@ export default function FincasB2BPortal() {
                     <tr className="border-b border-white/10 text-zinc-400 uppercase text-[11px]">
                       <th className="py-3 px-4">Concepto Evaluado</th>
                       <th className="py-3 px-4 text-zinc-400">Directorios Tradicionales</th>
-                      <th className="py-3 px-4 text-[#ecb613] font-bold">Productora EAR OS (Escaparate Exclusivo)</th>
+                      <th className="py-3 px-4 text-[#FFEEC8] font-bold">Productora EAR OS (Escaparate Exclusivo)</th>
                       <th className="py-3 px-4 text-right">Ventaja</th>
                     </tr>
                   </thead>
@@ -738,7 +738,7 @@ export default function FincasB2BPortal() {
                       <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
                         <td className="py-4 px-4 font-bold text-white font-sans">{row.concepto}</td>
                         <td className="py-4 px-4 text-zinc-400">{row.bodasNet}</td>
-                        <td className="py-4 px-4 text-emerald-300 font-bold bg-[#ecb613]/5 rounded-xl">
+                        <td className="py-4 px-4 text-emerald-300 font-bold bg-[#FFEEC8]/5 rounded-xl">
                           {row.earOs}
                         </td>
                         <td className="py-4 px-4 text-right">
@@ -772,7 +772,7 @@ export default function FincasB2BPortal() {
             {/* BARRA DE FILTRADO */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#09090d] p-4">
               <div className="flex items-center gap-3">
-                <Building2 className="text-[#ecb613]" size={20} />
+                <Building2 className="text-[#FFEEC8]" size={20} />
                 <div>
                   <h3 className="font-syne text-sm font-bold uppercase text-white">Red Oficial Certificada</h3>
                   <p className="font-mono text-xs text-white/50">Mostrando {filteredFincas.length} de 12 fincas auditadas</p>
@@ -787,7 +787,7 @@ export default function FincasB2BPortal() {
                     onClick={() => setProvinciaFilter(p)}
                     className={`rounded-lg px-3 py-1.5 font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
                       provinciaFilter === p
-                        ? 'bg-[#ecb613] text-black'
+                        ? 'bg-[#FFEEC8] text-black'
                         : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10'
                     }`}
                   >
@@ -802,12 +802,12 @@ export default function FincasB2BPortal() {
               {filteredFincas.map((finca) => (
                 <div
                   key={finca.id}
-                  className="rounded-3xl border border-white/10 bg-[#09090d] p-6 flex flex-col justify-between space-y-6 hover:border-[#ecb613]/50 transition-all group"
+                  className="rounded-3xl border border-white/10 bg-[#09090d] p-6 flex flex-col justify-between space-y-6 hover:border-[#FFEEC8]/50 transition-all group"
                 >
                   <div className="space-y-4">
                     {/* Header Card */}
                     <div className="flex items-center justify-between">
-                      <span className="rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613] flex items-center gap-1">
+                      <span className="rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8] flex items-center gap-1">
                         <ShieldCheck size={11} />
                         <span>Auditada EAR OS</span>
                       </span>
@@ -817,11 +817,11 @@ export default function FincasB2BPortal() {
                     </div>
 
                     <div>
-                      <h3 className="font-syne text-xl font-bold uppercase text-white group-hover:text-[#ecb613] transition-colors">
+                      <h3 className="font-syne text-xl font-bold uppercase text-white group-hover:text-[#FFEEC8] transition-colors">
                         {finca.name}
                       </h3>
                       <p className="flex items-center gap-1 font-mono text-xs text-white/50 mt-1">
-                        <MapPin size={12} className="text-[#ecb613]" />
+                        <MapPin size={12} className="text-[#FFEEC8]" />
                         <span>{finca.location}</span>
                       </p>
                     </div>
@@ -837,12 +837,12 @@ export default function FincasB2BPortal() {
                         <strong className="text-white">{finca.capacidadMaxPax} pax</strong>
                       </div>
                       <div className="flex items-center justify-between text-white/70">
-                        <span className="flex items-center gap-1.5"><Zap size={12} className="text-[#ecb613]" /> Acometida:</span>
-                        <strong className="text-[#ecb613]">{finca.potenciaKw} kW ({finca.tomaElectrica})</strong>
+                        <span className="flex items-center gap-1.5"><Zap size={12} className="text-[#FFEEC8]" /> Acometida:</span>
+                        <strong className="text-[#FFEEC8]">{finca.potenciaKw} kW ({finca.tomaElectrica})</strong>
                       </div>
                       <div className="flex items-center justify-between text-white/70">
-                        <span className="flex items-center gap-1.5"><Volume2 size={12} className="text-[#ecb613]" /> Sonometría:</span>
-                        <strong className="text-[#ecb613]">{finca.limiteAcustico.interiorDBA} dBA int. / {finca.limiteAcustico.exteriorDBA} dBA ext.</strong>
+                        <span className="flex items-center gap-1.5"><Volume2 size={12} className="text-[#FFEEC8]" /> Sonometría:</span>
+                        <strong className="text-[#FFEEC8]">{finca.limiteAcustico.interiorDBA} dBA int. / {finca.limiteAcustico.exteriorDBA} dBA ext.</strong>
                       </div>
                       <div className="flex items-center justify-between text-white/70">
                         <span className="flex items-center gap-1.5"><ShieldCheck size={12} className="text-emerald-400" /> Póliza RC:</span>
@@ -863,7 +863,7 @@ export default function FincasB2BPortal() {
                         setCommissionRate(finca.comisionAfiliacionPct);
                         setActiveView('SIMULADOR_AFILIACION');
                       }}
-                      className="w-full rounded-xl bg-white/10 py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-[#ecb613] hover:text-black transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full rounded-xl bg-white/10 py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FFEEC8] hover:text-black transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Percent size={13} />
                       <span>Simular Ingresos de esta Finca</span>
@@ -874,9 +874,9 @@ export default function FincasB2BPortal() {
             </div>
 
             {/* CALL TO ACTION PARA NUEVAS FINCAS */}
-            <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-r from-[#0c0c12] via-[#12121c] to-[#0c0c12] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="rounded-3xl border border-[#FFEEC8]/30 bg-gradient-to-r from-[#0c0c12] via-[#12121c] to-[#0c0c12] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613] font-bold">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8] font-bold">
                   ¿Gestiona una Finca o Espacio para Bodas en la Zona Centro?
                 </span>
                 <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
@@ -888,7 +888,7 @@ export default function FincasB2BPortal() {
               </div>
               <button
                 onClick={() => setActiveView('ONBOARDING_EXPRESS_15MIN')}
-                className="shrink-0 rounded-xl bg-[#ecb613] px-7 py-4 font-mono text-xs font-black uppercase tracking-widest text-black hover:bg-white transition-all shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+                className="shrink-0 rounded-xl bg-[#FFEEC8] px-7 py-4 font-mono text-xs font-black uppercase tracking-widest text-black hover:bg-white transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
               >
                 Iniciar Onboarding &lt; 15 min
               </button>
@@ -904,7 +904,7 @@ export default function FincasB2BPortal() {
           <div className="space-y-12">
 
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 Transparencia Algorítmica & Cash-Flow B2B
               </span>
               <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
@@ -929,7 +929,7 @@ export default function FincasB2BPortal() {
                     step="100"
                     value={eventTicket}
                     onChange={(e) => setEventTicket(Number(e.target.value))}
-                    className="w-full accent-[#ecb613] cursor-pointer"
+                    className="w-full accent-[#FFEEC8] cursor-pointer"
                   />
                   <div className="flex justify-between text-xs font-mono text-white/50 mt-1">
                     <span>1.500 €</span>
@@ -950,7 +950,7 @@ export default function FincasB2BPortal() {
                         onClick={() => setCommissionRate(rate)}
                         className={`py-2.5 rounded-xl font-mono text-xs font-bold transition-all border cursor-pointer ${
                           commissionRate === rate
-                            ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                            ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                             : 'bg-white/5 text-white/60 border-white/10 hover:text-white'
                         }`}
                       >
@@ -971,11 +971,11 @@ export default function FincasB2BPortal() {
                     step="1"
                     value={annualEventsCount}
                     onChange={(e) => setAnnualEventsCount(Number(e.target.value))}
-                    className="w-full accent-[#ecb613] cursor-pointer"
+                    className="w-full accent-[#FFEEC8] cursor-pointer"
                   />
                   <div className="flex justify-between text-xs font-mono text-white/50 mt-1">
                     <span>5 eventos</span>
-                    <strong className="text-[#ecb613] text-sm">{annualEventsCount} eventos/año</strong>
+                    <strong className="text-[#FFEEC8] text-sm">{annualEventsCount} eventos/año</strong>
                     <span>50 eventos</span>
                   </div>
                 </div>
@@ -994,7 +994,7 @@ export default function FincasB2BPortal() {
                       if (invoiceCifError) setInvoiceCifError(null);
                     }}
                     placeholder="Ej. B12345678"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm font-mono text-white uppercase focus:border-[#ecb613] outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm font-mono text-white uppercase focus:border-[#FFEEC8] outline-none"
                   />
                   {invoiceCifError && (
                     <p role="alert" className="mt-2 text-xs font-mono text-rose-400">
@@ -1008,7 +1008,7 @@ export default function FincasB2BPortal() {
                     type="button"
                     onClick={handleGenerateInvoicePreview}
                     disabled={isGeneratingInvoice}
-                    className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black font-mono text-xs font-bold uppercase tracking-wider text-white transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black font-mono text-xs font-bold uppercase tracking-wider text-white transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <FileText size={15} />
                     <span>{isGeneratingInvoice ? 'Generando Autofactura...' : 'Generar Borrador de Autofactura Real'}</span>
@@ -1020,7 +1020,7 @@ export default function FincasB2BPortal() {
               <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8 space-y-6">
                 <div>
                   <span className="font-mono text-xs uppercase text-white/50 block">Liquidación por Evento</span>
-                  <div className="font-syne text-4xl font-black text-[#ecb613] mt-1">
+                  <div className="font-syne text-4xl font-black text-[#FFEEC8] mt-1">
                     {commissionCalc.comisionNeta.toLocaleString('es-ES')} €
                   </div>
                   <span className="text-xs font-mono text-white/40 block">
@@ -1063,7 +1063,7 @@ export default function FincasB2BPortal() {
           <div className="space-y-10">
 
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 Protocolo de Homologación S-Class
               </span>
               <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
@@ -1082,11 +1082,11 @@ export default function FincasB2BPortal() {
                 <form onSubmit={handleSubmitOnboarding} className="space-y-6">
 
                   {/* SECCIÓN 0: PACTO DE LOS 100 FUNDADORES */}
-                  <div className="rounded-2xl border border-[#ecb613]/40 bg-gradient-to-r from-amber-950/20 via-black to-black p-5 space-y-4">
+                  <div className="rounded-2xl border border-[#FFEEC8]/40 bg-gradient-to-r from-amber-950/20 via-black to-black p-5 space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <Award size={18} className="text-[#ecb613]" />
-                        <span className="font-syne text-sm font-bold uppercase text-[#ecb613]">
+                        <Award size={18} className="text-[#FFEEC8]" />
+                        <span className="font-syne text-sm font-bold uppercase text-[#FFEEC8]">
                           Pacto de los 100 Fundadores (Price-Match Vitalicio)
                         </span>
                       </div>
@@ -1094,7 +1094,7 @@ export default function FincasB2BPortal() {
                         type="checkbox"
                         checked={onboardingData.isFounderPactApplied}
                         onChange={(e) => setOnboardingData({ ...onboardingData, isFounderPactApplied: e.target.checked })}
-                        className="h-5 w-5 accent-[#ecb613] cursor-pointer"
+                        className="h-5 w-5 accent-[#FFEEC8] cursor-pointer"
                       />
                     </div>
 
@@ -1107,7 +1107,7 @@ export default function FincasB2BPortal() {
                             placeholder="Portal Generalista, Guía..."
                             value={onboardingData.portalAnterior}
                             onChange={(e) => setOnboardingData({ ...onboardingData, portalAnterior: e.target.value })}
-                            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                           />
                         </div>
                         <div>
@@ -1118,10 +1118,10 @@ export default function FincasB2BPortal() {
                             placeholder="250"
                             value={onboardingData.cuotaAnteriorEurMes}
                             onChange={(e) => setOnboardingData({ ...onboardingData, cuotaAnteriorEurMes: Number(e.target.value) })}
-                            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                            className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                           />
                         </div>
-                        <p className="text-[11px] font-mono text-[#ecb613] sm:col-span-2">
+                        <p className="text-[11px] font-mono text-[#FFEEC8] sm:col-span-2">
                           ✓ Al aprobarse la homologación técnica, tu cuota quedará igualada de por vida a {onboardingData.cuotaAnteriorEurMes} €/mes (0% IPC).
                         </p>
                       </div>
@@ -1130,7 +1130,7 @@ export default function FincasB2BPortal() {
 
                   {/* SECCIÓN 1: DATOS FISCALES Y DE CONTACTO */}
                   <div className="space-y-4">
-                    <h3 className="font-syne text-base font-bold uppercase text-[#ecb613] flex items-center gap-2">
+                    <h3 className="font-syne text-base font-bold uppercase text-[#FFEEC8] flex items-center gap-2">
                       <Building2 size={16} /> 1. Datos Identificativos de la Finca
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1142,7 +1142,7 @@ export default function FincasB2BPortal() {
                           placeholder="Ej: Finca Monte Real"
                           value={onboardingData.name}
                           onChange={(e) => setOnboardingData({ ...onboardingData, name: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                         />
                       </div>
                       <div>
@@ -1153,7 +1153,7 @@ export default function FincasB2BPortal() {
                           placeholder="Ej: San Lorenzo de El Escorial (Madrid)"
                           value={onboardingData.location}
                           onChange={(e) => setOnboardingData({ ...onboardingData, location: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                         />
                       </div>
                       <div>
@@ -1164,7 +1164,7 @@ export default function FincasB2BPortal() {
                           placeholder="B-12345678"
                           value={onboardingData.cif}
                           onChange={(e) => setOnboardingData({ ...onboardingData, cif: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                         />
                       </div>
                       <div>
@@ -1175,7 +1175,7 @@ export default function FincasB2BPortal() {
                           placeholder="Nombre y Apellidos"
                           value={onboardingData.director}
                           onChange={(e) => setOnboardingData({ ...onboardingData, director: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                         />
                       </div>
                       <div>
@@ -1186,7 +1186,7 @@ export default function FincasB2BPortal() {
                           placeholder="+34 600 000 000"
                           value={onboardingData.telefono}
                           onChange={(e) => setOnboardingData({ ...onboardingData, telefono: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                         />
                       </div>
                       <div>
@@ -1197,7 +1197,7 @@ export default function FincasB2BPortal() {
                           placeholder="direccion@finca.es"
                           value={onboardingData.email}
                           onChange={(e) => setOnboardingData({ ...onboardingData, email: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                         />
                       </div>
                     </div>
@@ -1205,7 +1205,7 @@ export default function FincasB2BPortal() {
 
                   {/* SECCIÓN 2: SEGURIDAD ELÉCTRICA Y RIDER */}
                   <div className="space-y-4 border-t border-white/10 pt-6">
-                    <h3 className="font-syne text-base font-bold uppercase text-[#ecb613] flex items-center gap-2">
+                    <h3 className="font-syne text-base font-bold uppercase text-[#FFEEC8] flex items-center gap-2">
                       <Zap size={16} /> 2. Auditoría de Potencia Eléctrica
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1217,7 +1217,7 @@ export default function FincasB2BPortal() {
                           max="150"
                           value={onboardingData.potenciaKw}
                           onChange={(e) => setOnboardingData({ ...onboardingData, potenciaKw: Number(e.target.value) })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                         />
                         <span className="text-[10px] font-mono text-white/40">Mínimo exigido: 15 kW trifásico</span>
                       </div>
@@ -1226,7 +1226,7 @@ export default function FincasB2BPortal() {
                         <select
                           value={onboardingData.tomaElectrica}
                           onChange={(e) => setOnboardingData({ ...onboardingData, tomaElectrica: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono cursor-pointer"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono cursor-pointer"
                         >
                           <option value="CETAC 32A 3P+N+T">CETAC 32A 3P+N+T (Recomendado)</option>
                           <option value="CETAC 16A 3P+N+T">CETAC 16A 3P+N+T (Válido)</option>
@@ -1238,7 +1238,7 @@ export default function FincasB2BPortal() {
 
                   {/* SECCIÓN 3: PÓLIZA DE RESPONSABILIDAD CIVIL */}
                   <div className="space-y-4 border-t border-white/10 pt-6">
-                    <h3 className="font-syne text-base font-bold uppercase text-[#ecb613] flex items-center gap-2">
+                    <h3 className="font-syne text-base font-bold uppercase text-[#FFEEC8] flex items-center gap-2">
                       <ShieldCheck size={16} /> 3. Póliza de Responsabilidad Civil (RC)
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1247,7 +1247,7 @@ export default function FincasB2BPortal() {
                         <select
                           value={onboardingData.polizaRCEuros}
                           onChange={(e) => setOnboardingData({ ...onboardingData, polizaRCEuros: Number(e.target.value) })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono cursor-pointer"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono cursor-pointer"
                         >
                           <option value={150000}>150.000 € (Insuficiente)</option>
                           <option value={300000}>300.000 € (Mínimo Homologado)</option>
@@ -1262,7 +1262,7 @@ export default function FincasB2BPortal() {
                           placeholder="Mapfre, Allianz, Zurich..."
                           value={onboardingData.aseguradora}
                           onChange={(e) => setOnboardingData({ ...onboardingData, aseguradora: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                         />
                       </div>
                       <div>
@@ -1272,7 +1272,7 @@ export default function FincasB2BPortal() {
                           placeholder="POL-RC-XXXXXX"
                           value={onboardingData.numeroPoliza}
                           onChange={(e) => setOnboardingData({ ...onboardingData, numeroPoliza: e.target.value })}
-                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                          className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                         />
                       </div>
                     </div>
@@ -1289,7 +1289,7 @@ export default function FincasB2BPortal() {
                         type="checkbox"
                         checked={onboardingData.accesoConvoy14Plazas}
                         onChange={(e) => setOnboardingData({ ...onboardingData, accesoConvoy14Plazas: e.target.checked })}
-                        className="h-5 w-5 accent-[#ecb613] cursor-pointer"
+                        className="h-5 w-5 accent-[#FFEEC8] cursor-pointer"
                       />
                     </div>
                   </div>
@@ -1297,7 +1297,7 @@ export default function FincasB2BPortal() {
                   <button
                     type="submit"
                     disabled={submittingOnboarding}
-                    className="w-full py-4 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-black uppercase tracking-widest hover:bg-white transition-all shadow-xl shadow-[#ecb613]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-4 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-black uppercase tracking-widest hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <CheckCircle2 size={16} />
                     <span>{submittingOnboarding ? 'Verificando con Servidor B2B...' : 'Validar Homologación Técnica (< 15 min)'}</span>
@@ -1313,14 +1313,14 @@ export default function FincasB2BPortal() {
                     className={`rounded-2xl p-6 border space-y-4 ${
                       onboardingResult.resultadoAuditoria.aprobado
                         ? 'border-emerald-500/40 bg-emerald-950/30'
-                        : 'border-[#D94F4F]/40 bg-rose-950/30'
+                        : 'border-[#E5412D]/40 bg-rose-950/30'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       {onboardingResult.resultadoAuditoria.aprobado ? (
                         <ShieldCheck className="text-emerald-400 shrink-0" size={28} />
                       ) : (
-                        <AlertTriangle className="text-[#D94F4F] shrink-0" size={28} />
+                        <AlertTriangle className="text-[#E5412D] shrink-0" size={28} />
                       )}
                       <div>
                         <h4 className="font-syne text-base font-bold uppercase text-white">
@@ -1334,9 +1334,9 @@ export default function FincasB2BPortal() {
 
                     {/* TARJETA DORADA DE PLAZA DE FUNDADOR ASIGNADA */}
                     {onboardingResult.pactoFundadores?.applied && (
-                      <div className="rounded-xl border border-[#ecb613]/50 bg-gradient-to-r from-amber-950/40 via-black to-[#09090d] p-4 font-mono text-xs space-y-2">
+                      <div className="rounded-xl border border-[#FFEEC8]/50 bg-gradient-to-r from-amber-950/40 via-black to-[#09090d] p-4 font-mono text-xs space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[#ecb613] font-bold uppercase flex items-center gap-1.5">
+                          <span className="text-[#FFEEC8] font-bold uppercase flex items-center gap-1.5">
                             <Award size={15} /> Plaza de Fundador Reservada:
                           </span>
                           <strong className="text-white text-sm font-syne">
@@ -1368,7 +1368,7 @@ export default function FincasB2BPortal() {
               {/* AUDITORÍA ALGORÍTMICA EN TIEMPO REAL */}
               <div className="lg:col-span-4 rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-6">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613] font-bold">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8] font-bold">
                     Score de Cumplimiento Técnico
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
@@ -1381,7 +1381,7 @@ export default function FincasB2BPortal() {
                 <div className="h-2 rounded-full bg-white/10 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-500 ${
-                      auditStatus.score >= 80 ? 'bg-emerald-400' : auditStatus.score >= 50 ? 'bg-[#ecb613]' : 'bg-[#D94F4F]'
+                      auditStatus.score >= 80 ? 'bg-emerald-400' : auditStatus.score >= 50 ? 'bg-[#FFEEC8]' : 'bg-[#E5412D]'
                     }`}
                     style={{ width: `${auditStatus.score}%` }}
                   />
@@ -1393,7 +1393,7 @@ export default function FincasB2BPortal() {
                     {onboardingData.polizaRCEuros >= 300000 ? (
                       <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 size={12} /> Válida</span>
                     ) : (
-                      <span className="text-[#D94F4F] flex items-center gap-1"><AlertTriangle size={12} /> Insuficiente</span>
+                      <span className="text-[#E5412D] flex items-center gap-1"><AlertTriangle size={12} /> Insuficiente</span>
                     )}
                   </div>
 
@@ -1402,7 +1402,7 @@ export default function FincasB2BPortal() {
                     {onboardingData.potenciaKw >= 15 ? (
                       <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 size={12} /> Aprobada</span>
                     ) : (
-                      <span className="text-[#D94F4F] flex items-center gap-1"><AlertTriangle size={12} /> Baja</span>
+                      <span className="text-[#E5412D] flex items-center gap-1"><AlertTriangle size={12} /> Baja</span>
                     )}
                   </div>
 
@@ -1411,7 +1411,7 @@ export default function FincasB2BPortal() {
                     {onboardingData.tomaElectrica.includes('CETAC') ? (
                       <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 size={12} /> Normalizada</span>
                     ) : (
-                      <span className="text-[#D94F4F] flex items-center gap-1"><AlertTriangle size={12} /> No CETAC</span>
+                      <span className="text-[#E5412D] flex items-center gap-1"><AlertTriangle size={12} /> No CETAC</span>
                     )}
                   </div>
 
@@ -1420,13 +1420,13 @@ export default function FincasB2BPortal() {
                     {onboardingData.accesoConvoy14Plazas ? (
                       <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 size={12} /> Despejado</span>
                     ) : (
-                      <span className="text-[#D94F4F] flex items-center gap-1"><AlertTriangle size={12} /> Restringido</span>
+                      <span className="text-[#E5412D] flex items-center gap-1"><AlertTriangle size={12} /> Restringido</span>
                     )}
                   </div>
                 </div>
 
                 <div className="rounded-2xl bg-black/40 border border-white/5 p-4 space-y-2">
-                  <span className="font-mono text-[10px] uppercase text-[#ecb613] font-bold block">
+                  <span className="font-mono text-[10px] uppercase text-[#FFEEC8] font-bold block">
                     Beneficio para la Finca Certificada
                   </span>
                   <p className="text-xs text-white/70 leading-relaxed">
@@ -1450,15 +1450,15 @@ export default function FincasB2BPortal() {
             <p>Soberanía técnica para fincas, recintos y wedding planners de la Zona Centro.</p>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/empresarios" className="text-white hover:text-[#ecb613]">
+            <Link href="/empresarios" className="text-white hover:text-[#FFEEC8]">
               Canal Empresarios
             </Link>
             <span>•</span>
-            <Link href="/artistas" className="text-white hover:text-[#ecb613]">
+            <Link href="/artistas" className="text-white hover:text-[#FFEEC8]">
               Roster de Artistas
             </Link>
             <span>•</span>
-            <a href={toCentralitaTelHref()} className="text-[#ecb613]">
+            <a href={toCentralitaTelHref()} className="text-[#FFEEC8]">
               {CENTRALITA.display}
             </a>
           </div>

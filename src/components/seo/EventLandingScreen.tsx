@@ -22,7 +22,7 @@ export interface EventLandingScreenProps {
 
 export default function EventLandingScreen({ model }: EventLandingScreenProps) {
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-[#f5f5f7]">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-[#f5f5f7]">
       {model.structuredData.map((block, index) => (
         <script
           key={`ld-${index}`}
@@ -41,7 +41,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
                 {index > 0 ? <span aria-hidden="true">/</span> : null}
                 <Link
                   href={crumb.href}
-                  className="transition-colors duration-300 ease-out hover:text-[#ecb613]"
+                  className="transition-colors duration-300 ease-out hover:text-[#FFEEC8]"
                 >
                   {crumb.label}
                 </Link>
@@ -51,7 +51,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
         </nav>
 
         <header className="mb-12">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#ecb613]">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FFEEC8]">
             {model.eyebrow}
           </p>
           <h1 className="text-balance text-3xl font-semibold leading-tight text-[#f5f5f7] sm:text-4xl">
@@ -92,7 +92,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
                 <ul className="mt-4 space-y-2">
                   {section.bullets.map((bullet) => (
                     <li key={bullet} className="flex gap-3 text-sm leading-relaxed text-[#d4d4d8]">
-                      <span aria-hidden="true" className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ecb613]" />
+                      <span aria-hidden="true" className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFEEC8]" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -114,9 +114,9 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
               <Link
                 key={`${link.href}-${link.label}`}
                 href={link.href}
-                className="group rounded-2xl border border-white/10 bg-[#09090d]/60 px-5 py-4 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-[#09090d]"
+                className="group rounded-2xl border border-white/10 bg-[#09090d]/60 px-5 py-4 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#09090d]"
               >
-                <span className="block text-sm font-medium text-[#f5f5f7] group-hover:text-[#ecb613]">
+                <span className="block text-sm font-medium text-[#f5f5f7] group-hover:text-[#FFEEC8]">
                   {link.label}
                 </span>
                 <span className="mt-1 block text-xs text-[#71717a]">{link.hint}</span>
@@ -144,7 +144,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
           </div>
         </section>
 
-        <section className="mt-14 rounded-3xl border border-[#ecb613]/30 bg-[#09090d]/80 p-7 backdrop-blur-md">
+        <section className="mt-14 rounded-3xl border border-[#FFEEC8]/30 bg-[#09090d]/80 p-7 backdrop-blur-md">
           <h2 className="text-xl font-semibold text-[#f5f5f7]">{model.ctaLabel}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#a1a1aa]">
             Tarifa base {EVENT_SSOT_COPY.basePrice}. Depósito de {EVENT_SSOT_COPY.deposit}{' '}
@@ -154,13 +154,13 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-full bg-[#ecb613] px-6 py-3 text-sm font-semibold text-[#030305] transition-all duration-300 ease-out hover:bg-[#f5cf5b]"
+              className="inline-flex items-center justify-center rounded-full bg-[#FFEEC8] px-6 py-3 text-sm font-semibold text-[#080807] transition-all duration-300 ease-out hover:bg-[#f5cf5b]"
             >
               Ver disponibilidad real
             </Link>
             <a
               href={model.whatsappUrl}
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-[#f5f5f7] transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-[#f5f5f7] transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:text-[#FFEEC8]"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -176,13 +176,13 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
         </section>
 
         <footer className="w-full max-w-full overflow-x-hidden mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-sm leading-relaxed text-[#a1a1aa]">
-          <Link href="/eventos" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
+          <Link href="/eventos" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
             Catálogo de eventos
           </Link>
-          <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
+          <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
             Registro público de pruebas
           </Link>
-          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#ecb613]">
+          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
             Precios
           </Link>
           <span className="font-mono text-xs sm:text-sm">

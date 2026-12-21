@@ -175,7 +175,7 @@ export default function ArsenalPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: '#030305',
+        backgroundColor: '#080807',
         color: '#e6e6ea',
         fontFamily:
           'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',

@@ -224,7 +224,7 @@ export default function PresupuestoExperienceShell({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <div className="absolute -top-24 left-1/2 h-72 w-full max-w-[40rem] -translate-x-1/2 rounded-full bg-[#ecb613]/15 blur-[100px]" />
+          <div className="absolute -top-24 left-1/2 h-72 w-full max-w-[40rem] -translate-x-1/2 rounded-full bg-[#FFEEC8]/15 blur-[100px]" />
           <div className="absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-amber-500/10 blur-[90px]" />
         </motion.div>
 
@@ -232,7 +232,7 @@ export default function PresupuestoExperienceShell({
           style={{ y: titleY, opacity: opacityFade }}
           className="relative z-10 mx-auto max-w-4xl space-y-5 text-center"
         >
-          <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+          <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
             <VanguardShieldSparkIcon size={16} />
             <span>01 · Diseño editorial · Tarifa transparente</span>
           </div>
@@ -248,7 +248,7 @@ export default function PresupuestoExperienceShell({
 
           <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-5 pt-1 text-xs text-zinc-300">
             <span className="inline-flex items-center justify-center gap-1.5">
-              <VanguardRadarIcon size={15} className="text-[#ecb613] shrink-0" />
+              <VanguardRadarIcon size={15} className="text-[#FFEEC8] shrink-0" />
               52 provincias reales
             </span>
             <span className="inline-flex items-center justify-center gap-1.5">
@@ -271,7 +271,7 @@ export default function PresupuestoExperienceShell({
           <div className="pt-2">
             <a
               href="#selector-opciones"
-              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-[#ecb613]/50 hover:bg-white/10 active:scale-[0.99] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-[#FFEEC8]/50 hover:bg-white/10 active:scale-[0.99] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
             >
               Ver opciones de presupuesto <ArrowDown size={15} aria-hidden="true" />
             </a>
@@ -283,16 +283,16 @@ export default function PresupuestoExperienceShell({
       {preselection && preselectionState !== 'cleared' ? (
         <section
           aria-label="Confirmación de ficha preseleccionada"
-          className="min-h-[120px] rounded-2xl border border-[#ecb613]/50 bg-[#100e08] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+          className="min-h-[120px] rounded-2xl border border-[#FFEEC8]/50 bg-[#100e08] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
           <div className="space-y-1.5 min-w-0">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
               01 · Ficha preseleccionada ({preselection.kind === 'artista' ? 'Artista' : 'Espacio / Proveedor'})
             </p>
             <h3 className="font-serif text-xl text-[#FFFBF2]">
               Has llegado desde{' '}
-              <span className="text-[#ecb613]">{preselection.displayName}</span> (
+              <span className="text-[#FFEEC8]">{preselection.displayName}</span> (
               {preselection.province})
             </h3>
             <p className="text-xs text-zinc-300 leading-relaxed max-w-2xl">
@@ -312,7 +312,7 @@ export default function PresupuestoExperienceShell({
               <button
                 type="button"
                 onClick={handleConfirmPreselection}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black hover:bg-[#f5c83b] transition-colors cursor-pointer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black hover:bg-[#f5c83b] transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 Confirmar preselección
@@ -333,7 +333,7 @@ export default function PresupuestoExperienceShell({
       <section id="selector-opciones" className="scroll-mt-28 space-y-6">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between px-1">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               02 · Dos maneras claras de construir tu presupuesto
             </p>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#FFFBF2]">
@@ -356,12 +356,12 @@ export default function PresupuestoExperienceShell({
           <div
             className={`rounded-2xl border p-5 sm:p-6 space-y-3 transition-colors ${
               selectedOptionMode === 'pack_llave_en_mano'
-                ? 'border-[#ecb613] bg-[#ecb613]/10'
+                ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
                 : 'border-white/10 bg-[#09090d]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ecb613] px-3 py-1 text-[11px] font-bold text-black">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEEC8] px-3 py-1 text-[11px] font-bold text-black">
                 <PackageCheck className="h-3.5 w-3.5" />
                 Opción A
               </span>
@@ -384,7 +384,7 @@ export default function PresupuestoExperienceShell({
           <div
             className={`rounded-2xl border p-5 sm:p-6 space-y-3 transition-colors ${
               selectedOptionMode === 'seleccion_a_medida'
-                ? 'border-[#ecb613] bg-[#ecb613]/10'
+                ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
                 : 'border-white/10 bg-[#09090d]'
             }`}
           >
@@ -424,9 +424,9 @@ export default function PresupuestoExperienceShell({
                 type="button"
                 onClick={() => handleSelectMode(opt.mode, opt.id)}
                 aria-pressed={isSelected}
-                className={`group flex min-h-[132px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                className={`group flex min-h-[132px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
                   isSelected
-                    ? 'border-[#ecb613] bg-[#ecb613]/10 shadow-[0_0_28px_rgba(236,182,19,0.14)]'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-[0_0_28px_rgba(236,182,19,0.14)]'
                     : 'border-white/10 bg-[#09090d] hover:border-white/25 hover:bg-white/[0.03]'
                 }`}
               >
@@ -435,7 +435,7 @@ export default function PresupuestoExperienceShell({
                     <span
                       className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                         isSelected
-                          ? 'bg-[#ecb613] text-black'
+                          ? 'bg-[#FFEEC8] text-black'
                           : 'bg-white/10 text-zinc-200'
                       }`}
                     >
@@ -445,7 +445,7 @@ export default function PresupuestoExperienceShell({
                       size={20}
                       className={
                         isSelected
-                          ? 'text-[#ecb613]'
+                          ? 'text-[#FFEEC8]'
                           : 'text-zinc-300 group-hover:text-white'
                       }
                     />
@@ -472,7 +472,7 @@ export default function PresupuestoExperienceShell({
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="space-y-1.5 max-w-3xl">
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 <Users className="h-3.5 w-3.5" />
                 Para Wedding Planners, coordinadores y festivales
               </p>
@@ -489,7 +489,7 @@ export default function PresupuestoExperienceShell({
                 Enlace compartible socios/novios
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#FFEEC8]" />
                 Alternativa rápida en limítrofes
               </span>
             </div>

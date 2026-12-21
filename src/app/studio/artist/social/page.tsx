@@ -16,7 +16,7 @@
  *      Honestidad AF-5: un post es Publicado solo si tiene `publishedUrl` real.
  *   4. MUTACIONES: server actions con los mismos Zod que la API (SEC-4) y
  *      ownership verificado en servidor.
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -171,7 +171,7 @@ async function SocialSection({ error }: { error?: string }) {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Social Hub</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se declaran publicaciones
@@ -211,7 +211,7 @@ async function SocialSection({ error }: { error?: string }) {
         </div>
       )}
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin publicaciones declaradas: no se generan KPIs de social (source=demo). Crea el primer
           post abajo.
         </div>
@@ -264,7 +264,7 @@ async function SocialSection({ error }: { error?: string }) {
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
           >
             <Plus size={12} aria-hidden="true" /> Crear borrador
           </button>
@@ -286,7 +286,7 @@ async function SocialSection({ error }: { error?: string }) {
                 key={bucket.key}
                 className={`rounded-lg border px-1 py-2 text-center ${
                   bucket.count > 0
-                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10'
+                    ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10'
                     : 'border-white/5 bg-white/[0.02]'
                 }`}
               >
@@ -295,7 +295,7 @@ async function SocialSection({ error }: { error?: string }) {
                 </p>
                 <p
                   className={`mt-1 font-mono text-sm font-black ${
-                    bucket.count > 0 ? 'text-[#ecb613]' : 'text-white/25'
+                    bucket.count > 0 ? 'text-[#FFEEC8]' : 'text-white/25'
                   }`}
                 >
                   {bucket.count}
@@ -415,7 +415,7 @@ function PostCard({ post }: { post: PostRow }) {
       </div>
 
       {post.publishedUrl !== null && (
-        <p className="mt-2 flex items-center gap-1.5 font-mono text-[9px] text-[#ecb613]">
+        <p className="mt-2 flex items-center gap-1.5 font-mono text-[9px] text-[#FFEEC8]">
           <Link2 size={10} aria-hidden="true" />
           <a href={post.publishedUrl} target="_blank" rel="noreferrer" className="underline">
             {post.publishedUrl}
@@ -450,7 +450,7 @@ function PostCard({ post }: { post: PostRow }) {
           defaultValue={post.publishedUrl ?? ''}
           placeholder="URL real del post (requerida si Publicado)"
           aria-label="URL del post publicado"
-          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 placeholder:text-white/25 outline-none focus:border-[#ecb613]/50"
+          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 placeholder:text-white/25 outline-none focus:border-[#FFEEC8]/50"
         />
         <input
           name="scheduledAt"
@@ -459,7 +459,7 @@ function PostCard({ post }: { post: PostRow }) {
             post.scheduledAt !== null ? post.scheduledAt.slice(0, 16) : ''
           }
           aria-label="Fecha de programación"
-          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 outline-none focus:border-[#ecb613]/50"
+          className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 outline-none focus:border-[#FFEEC8]/50"
         />
         <div className="flex items-center gap-2">
           <button

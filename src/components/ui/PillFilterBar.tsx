@@ -73,8 +73,8 @@ export const PillFilterBar: React.FC<PillFilterBarProps> = ({
                   key={option.id}
                   onClick={() => handleSelect(option.id)}
                   className={`px-[18px] py-[8px] rounded-[100px] text-[14px] font-sans transition-all duration-300 ease-out whitespace-nowrap cursor-pointer ${isActive
-                      ? 'bg-[#ecb613] text-[#030305] font-medium'
-                      : 'bg-transparent text-white/80 border border-white/10 hover:border-[#ecb613]/40 hover:text-[#ecb613] font-normal'
+                      ? 'bg-[#FFEEC8] text-[#080807] font-medium'
+                      : 'bg-transparent text-white/80 border border-white/10 hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] font-normal'
                     }`}
                 >
                   {option.label}

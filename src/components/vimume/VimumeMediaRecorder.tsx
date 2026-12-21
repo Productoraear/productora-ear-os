@@ -161,8 +161,8 @@ export default function VimumeMediaRecorder({
   return (
     <MediaRecorderErrorBoundary fallback={<MediaRecorderFallback />}>
       <Suspense fallback={<MediaRecorderFallback />}>
-        <div className={`relative overflow-hidden rounded-3xl border border-[#8b5cf6]/25 bg-[#030305] p-5 text-white ${className}`}>
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#ecb613]/10 blur-[100px] pointer-events-none" />
+        <div className={`relative overflow-hidden rounded-3xl border border-[#8b5cf6]/25 bg-[#080807] p-5 text-white ${className}`}>
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#FFEEC8]/10 blur-[100px] pointer-events-none" />
       <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/10">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-[#8b5cf6]/10 border border-[#8b5cf6]/30">

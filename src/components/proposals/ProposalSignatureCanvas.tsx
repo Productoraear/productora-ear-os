@@ -47,7 +47,7 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 2.8;
-    ctx.strokeStyle = '#ecb613'; // Tinta oro S-Class
+    ctx.strokeStyle = '#FFEEC8'; // Tinta oro S-Class
   }, []);
 
   useEffect(() => {
@@ -155,10 +155,10 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="w-full max-w-lg rounded-2xl border border-[#ecb613]/30 bg-[#07070a] p-6 shadow-2xl shadow-[#ecb613]/10">
+      <div className="w-full max-w-lg rounded-2xl border border-[#FFEEC8]/30 bg-[#07070a] p-6 shadow-2xl shadow-[#FFEEC8]/10">
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <PenTool className="w-5 h-5 text-[#ecb613]" />
+            <PenTool className="w-5 h-5 text-[#FFEEC8]" />
             <h3 className="text-lg font-bold text-white font-syne tracking-tight">
               Firma Digital de la Propuesta
             </h3>
@@ -172,7 +172,7 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
         </div>
 
         <p className="mt-3 text-xs text-neutral-300">
-          Al estampar tu firma en el lienzo confirmas la aceptación de los servicios seleccionados por un importe total estimado de <strong className="text-[#ecb613]">{totalFormateado}</strong>.
+          Al estampar tu firma en el lienzo confirmas la aceptación de los servicios seleccionados por un importe total estimado de <strong className="text-[#FFEEC8]">{totalFormateado}</strong>.
         </p>
 
         {/* Lienzo táctil */}
@@ -204,7 +204,7 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
           </span>
           <button
             onClick={handleClear}
-            className="flex items-center gap-1 text-neutral-400 hover:text-[#ecb613] transition-colors"
+            className="flex items-center gap-1 text-neutral-400 hover:text-[#FFEEC8] transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Borrar trazo
@@ -222,7 +222,7 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
             onClick={handleConfirmSignature}
             disabled={!hasStroke || submitting}
             className={`flex-1 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${hasStroke && !submitting
-              ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f] shadow-lg shadow-[#ecb613]/20 cursor-pointer'
+              ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f] shadow-lg shadow-[#FFEEC8]/20 cursor-pointer'
               : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'
               }`}
           >

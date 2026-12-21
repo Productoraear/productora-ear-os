@@ -38,7 +38,7 @@ export default async function AdminProviderFieldsPage({
 
   if (!auth.ok) {
     return (
-      <main className="flex min-h-screen w-full items-center justify-center bg-[#030305] px-4 text-[#F4F1EA]">
+      <main className="flex min-h-screen w-full items-center justify-center bg-[#080807] px-4 text-[#F4F1EA]">
         <section className="w-full max-w-md space-y-4 rounded-3xl border border-white/10 bg-[#09090D] p-6 text-center">
           <h1 className="text-lg font-bold">Acceso restringido a Administración</h1>
           <p className="text-sm text-[#8E8A80]">
@@ -47,7 +47,7 @@ export default async function AdminProviderFieldsPage({
           </p>
           <Link
             href={`/login?from=${encodeURIComponent(`/admin/proveedores/${rawSlug}`)}`}
-            className="inline-flex items-center justify-center rounded-xl bg-[#ecb613] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45]"
+            className="inline-flex items-center justify-center rounded-xl bg-[#FFEEC8] px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45]"
           >
             Iniciar sesión Admin
           </Link>
@@ -61,7 +61,7 @@ export default async function AdminProviderFieldsPage({
     slug = normalizeProviderSlug(rawSlug);
   } catch {
     return (
-      <main className="flex min-h-screen w-full items-center justify-center bg-[#030305] px-4 text-[#F4F1EA]">
+      <main className="flex min-h-screen w-full items-center justify-center bg-[#080807] px-4 text-[#F4F1EA]">
         <section className="w-full max-w-md space-y-3 rounded-3xl border border-rose-500/30 bg-[#09090D] p-6 text-center">
           <h1 className="text-lg font-bold text-rose-300">Slug de proveedor inválido</h1>
           <p className="text-sm text-[#8E8A80]">
@@ -86,7 +86,7 @@ export default async function AdminProviderFieldsPage({
   ).map((bp) => ({ key: bp.key, label: bp.label }));
 
   return (
-    <main className="min-h-screen w-full bg-[#030305] text-[#F4F1EA]">
+    <main className="min-h-screen w-full bg-[#080807] text-[#F4F1EA]">
       <AdminProviderFieldEditor
         slug={snapshot.providerSlug}
         initialCategory={snapshot.category}

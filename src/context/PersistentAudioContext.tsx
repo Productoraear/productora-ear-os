@@ -205,10 +205,10 @@ function PersistentAudioBar(): React.JSX.Element | null {
   return (
     <aside
       aria-label="Reproductor de audio persistente"
-      className="fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-4 left-4 z-[80] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#ecb613]/35 bg-[#050507]/95 p-3 text-[#F4F1EA] shadow-2xl backdrop-blur-xl"
+      className="fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-4 left-4 z-[80] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#FFEEC8]/35 bg-[#050507]/95 p-3 text-[#F4F1EA] shadow-2xl backdrop-blur-xl"
     >
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]">
           <Disc3
             className={`h-5 w-5 ${isPlaying ? 'motion-safe:animate-spin' : ''}`}
             style={{ animationDuration: '5s' }}
@@ -225,7 +225,7 @@ function PersistentAudioBar(): React.JSX.Element | null {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? 'Pausar audio' : 'Reproducir audio'}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ecb613] text-black hover:bg-[#f6c83b]"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFEEC8] text-black hover:bg-[#f6c83b]"
         >
           {isPlaying ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
         </button>
@@ -255,13 +255,13 @@ function PersistentAudioBar(): React.JSX.Element | null {
           value={Math.floor(currentTime)}
           onChange={(e) => seek(Number(e.target.value))}
           aria-label="Progreso de reproducción"
-          className="h-1 flex-1 cursor-pointer accent-[#ecb613]"
+          className="h-1 flex-1 cursor-pointer accent-[#FFEEC8]"
         />
         <span className="w-8 text-right text-[10px] tabular-nums text-[#8E8A80]">{pct}%</span>
         <button
           type="button"
           onClick={() => router.push(currentTrack.bookingHref ?? '/presupuesto')}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#ecb613]/15 px-2.5 py-1 text-[11px] font-semibold text-[#ecb613] hover:bg-[#ecb613]/25"
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FFEEC8]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/25"
         >
           <span>Reservar ({currentTrack.priceEur ?? TARIFA_BASE_SOLISTA_EUR} €)</span>
           <ArrowRight className="h-3 w-3" aria-hidden="true" />

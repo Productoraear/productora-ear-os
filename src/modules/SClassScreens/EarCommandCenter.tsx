@@ -42,7 +42,7 @@ export default function EarCommandCenter() {
       <header className="mb-12 flex justify-between items-end border-b border-white/10 pb-6">
         <div>
           <h1 className="text-4xl font-black uppercase tracking-tighter text-white">
-            CENTRO DE MANDO <span className="text-[#d4a855]">FÉNIX</span>
+            CENTRO DE MANDO <span className="text-[#BDBAB3]">FÉNIX</span>
           </h1>
           <p className="text-sm text-white/40 uppercase tracking-[0.3em] mt-2 font-bold">
             Protocolo S-Class Gold Activo • Productora de Eventos
@@ -50,10 +50,10 @@ export default function EarCommandCenter() {
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-[#d4a855] animate-pulse" />
-            <span className="text-[10px] uppercase tracking-wider text-[#d4a855] font-black">Sincronización Nexus: Activa</span>
+            <div className="w-2 h-2 rounded-full bg-[#BDBAB3] animate-pulse" />
+            <span className="text-[10px] uppercase tracking-wider text-[#BDBAB3] font-black">Sincronización Nexus: Activa</span>
           </div>
-          <div className="glass-pane px-4 py-2 text-[10px] uppercase tracking-wider font-black border-[#d4a855]/20">
+          <div className="glass-pane px-4 py-2 text-[10px] uppercase tracking-wider font-black border-[#BDBAB3]/20">
             {user ? user.email : 'ACCESO INVITADO (NO SEGURO)'}
           </div>
         </div>

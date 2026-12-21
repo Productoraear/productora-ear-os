@@ -159,7 +159,7 @@ export default function VimumeFiscalCertificateModal({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono font-bold text-xs uppercase tracking-wider transition-colors ${className}`}
+        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono font-bold text-xs uppercase tracking-wider transition-colors ${className}`}
       >
         <FileBadge className="w-4 h-4" />
         {triggerLabel}
@@ -172,16 +172,16 @@ export default function VimumeFiscalCertificateModal({
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-[#0b0b10] border border-[#ecb613]/30 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto text-white shadow-[0_0_80px_rgba(236,182,19,0.2)]"
+              className="relative w-full max-w-2xl bg-[#0b0b10] border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[92vh] overflow-y-auto text-white shadow-[0_0_80px_rgba(236,182,19,0.2)]"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30">
-                    <Landmark className="w-6 h-6 text-[#ecb613]" />
+                  <div className="p-3 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
+                    <Landmark className="w-6 h-6 text-[#FFEEC8]" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
                       Ley 49/2002 · Modelo 182 AEAT
                     </p>
                     <h3 className="text-xl font-black font-syne tracking-tight">
@@ -208,7 +208,7 @@ export default function VimumeFiscalCertificateModal({
                   onClick={() => setDonorType('persona_fisica')}
                   className={`flex items-center gap-2 p-4 rounded-2xl border text-left transition-all ${
                     donorType === 'persona_fisica'
-                      ? 'bg-[#ecb613]/10 border-[#ecb613]'
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]'
                       : 'bg-white/[0.02] border-white/10 text-zinc-400 hover:border-white/30'
                   }`}
                 >
@@ -223,7 +223,7 @@ export default function VimumeFiscalCertificateModal({
                   onClick={() => setDonorType('persona_juridica')}
                   className={`flex items-center gap-2 p-4 rounded-2xl border text-left transition-all ${
                     donorType === 'persona_juridica'
-                      ? 'bg-[#ecb613]/10 border-[#ecb613]'
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]'
                       : 'bg-white/[0.02] border-white/10 text-zinc-400 hover:border-white/30'
                   }`}
                 >
@@ -248,7 +248,7 @@ export default function VimumeFiscalCertificateModal({
                     step={5}
                     value={amount}
                     onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full bg-black/60 border border-[#ecb613]/30 rounded-xl px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-[#FFEEC8]/30 rounded-xl px-4 py-2.5 text-sm font-mono font-bold text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -258,14 +258,14 @@ export default function VimumeFiscalCertificateModal({
                     placeholder="Nombre o Razón Social"
                     value={donorName}
                     onChange={(e) => setDonorName(e.target.value)}
-                    className="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                    className="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <input
                     type="text"
                     placeholder="NIF / CIF"
                     value={donorTaxId}
                     onChange={(e) => setDonorTaxId(e.target.value.toUpperCase())}
-                    className="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                    className="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-mono text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -274,7 +274,7 @@ export default function VimumeFiscalCertificateModal({
                     type="checkbox"
                     checked={isRecurring}
                     onChange={(e) => setIsRecurring(e.target.checked)}
-                    className="mt-1 w-4 h-4 rounded bg-black border-zinc-700 text-[#ecb613] focus:ring-[#ecb613]"
+                    className="mt-1 w-4 h-4 rounded bg-black border-zinc-700 text-[#FFEEC8] focus:ring-[#FFEEC8]"
                   />
                   <span className="text-[11px] text-zinc-400 leading-relaxed">
                     Donación fidelizada plurianual (más de 3 años) ·
@@ -284,7 +284,7 @@ export default function VimumeFiscalCertificateModal({
               </div>
 
               {/* Resumen */}
-              <div className="rounded-2xl bg-black/50 border border-[#ecb613]/20 p-4 space-y-2">
+              <div className="rounded-2xl bg-black/50 border border-[#FFEEC8]/20 p-4 space-y-2">
                 <div className="flex justify-between text-xs font-mono">
                   <span className="text-zinc-400">Deducción total</span>
                   <strong className="text-emerald-400">{breakdown.deduccionTotal.toFixed(2)} €</strong>
@@ -295,7 +295,7 @@ export default function VimumeFiscalCertificateModal({
                 </div>
                 <div className="flex justify-between text-xs font-mono">
                   <span className="text-zinc-400">Impacto SROI (4.85x)</span>
-                  <strong className="text-[#ecb613]">{breakdown.sroiGenerado.toFixed(2)} €</strong>
+                  <strong className="text-[#FFEEC8]">{breakdown.sroiGenerado.toFixed(2)} €</strong>
                 </div>
               </div>
 
@@ -328,7 +328,7 @@ export default function VimumeFiscalCertificateModal({
                   type="button"
                   onClick={handleGenerate}
                   disabled={generating || amount < 5}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-mono font-bold transition-colors disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-mono font-bold transition-colors disabled:opacity-50"
                 >
                   {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                   Generar Certificado

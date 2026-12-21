@@ -232,12 +232,12 @@ export default function ArtistBookingSpecSheet({
       {/* CABECERA DE CONTRATACIÓN */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800/80 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-wider mb-1 font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-wider mb-1 font-bold">
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Ficha de Contratación Homologada · EAR OS S-Class</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
-            Contratar a <span className="text-[#ecb613]">{artistName}</span>
+            Contratar a <span className="text-[#FFEEC8]">{artistName}</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-mono">
             {artistProvince} · {priceLabel} · pago directo transparente {splitLabel}
@@ -256,7 +256,7 @@ export default function ArtistBookingSpecSheet({
       <div className="space-y-3">
         <div className="flex justify-between items-center text-xs font-mono">
           <span className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-            <CalendarIcon className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+            <CalendarIcon className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
             <span>1. Fecha del Evento & Calendario en Tiempo Real</span>
           </span>
           <span className="text-[11px] text-slate-500">
@@ -279,7 +279,7 @@ export default function ArtistBookingSpecSheet({
          ═══════════════════════════════════════════════════════════════════ */}
       <div className="space-y-3">
         <label className="text-xs font-mono text-slate-300 uppercase font-bold flex items-center gap-1.5">
-          <Users className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+          <Users className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
           <span>2. Formato Escénico & Integrantes</span>
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono">
@@ -293,19 +293,19 @@ export default function ArtistBookingSpecSheet({
                 onClick={() => setSelectedFormat(fmt.id)}
                 aria-pressed={isSelected}
                 className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between ${isSelected
-                  ? 'bg-[#ecb613]/15 border-[#ecb613] shadow-[0_0_15px_rgba(236,182,19,0.25)]'
+                  ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] shadow-[0_0_15px_rgba(236,182,19,0.25)]'
                   : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-300'
                   }`}
               >
                 <div>
                   <div className="flex justify-between items-start mb-1">
                     <span className="text-xs font-bold text-white font-syne uppercase">{fmt.name}</span>
-                    <span className="text-[10px] text-[#ecb613] font-bold">{fmt.members}</span>
+                    <span className="text-[10px] text-[#FFEEC8] font-bold">{fmt.members}</span>
                   </div>
                   <p className="text-[10px] text-slate-400 font-sans leading-tight">{fmt.desc}</p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-white/5 text-right">
-                  <span className="text-xs font-black text-[#ecb613]">~{cost} €</span>
+                  <span className="text-xs font-black text-[#FFEEC8]">~{cost} €</span>
                 </div>
               </button>
             );
@@ -320,14 +320,14 @@ export default function ArtistBookingSpecSheet({
         {/* FRANJA HORARIA */}
         <div className="space-y-2">
           <label className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+            <Clock className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>3. Franja Horaria</span>
           </label>
           <select
             value={selectedTimeSlot}
             onChange={(e) => setSelectedTimeSlot(e.target.value)}
             aria-label="Franja horaria del pase"
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           >
             {TIME_SLOTS.map((ts) => (
               <option key={ts.id} value={ts.id}>
@@ -340,14 +340,14 @@ export default function ArtistBookingSpecSheet({
         {/* TIPO DE EVENTO */}
         <div className="space-y-2">
           <label className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+            <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>4. Tipo de Celebración</span>
           </label>
           <select
             value={selectedEventType}
             onChange={(e) => setSelectedEventType(e.target.value)}
             aria-label="Tipo de celebración"
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           >
             {EVENT_TYPES.map((et) => (
               <option key={et.id} value={et.id}>
@@ -360,14 +360,14 @@ export default function ArtistBookingSpecSheet({
         {/* AFORO ESTIMADO */}
         <div className="space-y-2">
           <label className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+            <Users className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>5. Aforo Estimado (Pax)</span>
           </label>
           <select
             value={selectedPax}
             onChange={(e) => setSelectedPax(e.target.value)}
             aria-label="Aforo estimado"
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           >
             {PAX_RANGES.map((pr) => (
               <option key={pr.id} value={pr.id}>
@@ -385,14 +385,14 @@ export default function ArtistBookingSpecSheet({
         {/* RIDER ACÚSTICO LEY 37/2003 */}
         <div className="space-y-2">
           <label className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-            <Volume2 className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+            <Volume2 className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>6. Rider Acústico & Espacio (Ley 37/2003)</span>
           </label>
           <select
             value={selectedAcoustic}
             onChange={(e) => setSelectedAcoustic(e.target.value)}
             aria-label="Rider acústico y espacio"
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           >
             {ACOUSTIC_RIDERS.map((ar) => (
               <option key={ar.id} value={ar.id}>
@@ -409,10 +409,10 @@ export default function ArtistBookingSpecSheet({
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <label className="text-slate-300 uppercase font-bold flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>7. Logística Km 0 (Distancia)</span>
             </label>
-            <span className="text-[#ecb613] font-bold">{distanceKm} km</span>
+            <span className="text-[#FFEEC8] font-bold">{distanceKm} km</span>
           </div>
           <input
             type="range"
@@ -423,7 +423,7 @@ export default function ArtistBookingSpecSheet({
             onChange={(e) => setDistanceKm(Number(e.target.value))}
             aria-label="Distancia en kilómetros"
             aria-valuetext={`${distanceKm} kilómetros`}
-            className="w-full accent-[#ecb613] bg-slate-800 h-2 rounded-lg cursor-pointer"
+            className="w-full accent-[#FFEEC8] bg-slate-800 h-2 rounded-lg cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-slate-500">
             <span>0 km (Radio local)</span>
@@ -445,7 +445,7 @@ export default function ArtistBookingSpecSheet({
             onChange={(e) => setTemaPersonalizado(e.target.value)}
             aria-label="Canción especial o vals nupcial personalizado"
             placeholder="Ej: Si nos dejan, Bésame mucho, Vals Vienés..."
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+            className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
           />
         </div>
 
@@ -455,7 +455,7 @@ export default function ArtistBookingSpecSheet({
               type="checkbox"
               checked={necesitaMicroDiscurso}
               onChange={(e) => setNecesitaMicroDiscurso(e.target.checked)}
-              className="accent-[#ecb613] w-4 h-4 rounded"
+              className="accent-[#FFEEC8] w-4 h-4 rounded"
             />
             <span>Incluir microfonía inalámbrica Shure Beta para discursos</span>
           </label>
@@ -465,7 +465,7 @@ export default function ArtistBookingSpecSheet({
               type="checkbox"
               checked={finHoraTardia}
               onChange={(e) => setFinHoraTardia(e.target.checked)}
-              className="accent-[#ecb613] w-4 h-4 rounded"
+              className="accent-[#FFEEC8] w-4 h-4 rounded"
             />
             <span>Hora de finalización después de las {String(HORA_FIN_HOTEL).padStart(2, '0')}:00 AM (+{SUPLEMENTO_HOTEL_EUR} € hotel)</span>
           </label>
@@ -475,13 +475,13 @@ export default function ArtistBookingSpecSheet({
       {/* ═══════════════════════════════════════════════════════════════════
           SECCIÓN 5: DESGLOSE ECONÓMICO TRANSPARENTE & pago directo transparente
          ═══════════════════════════════════════════════════════════════════ */}
-      <div className="p-5 rounded-2xl bg-black/60 border border-[#ecb613]/40 space-y-3 font-mono text-xs">
+      <div className="p-5 rounded-2xl bg-black/60 border border-[#FFEEC8]/40 space-y-3 font-mono text-xs">
         <div className="flex justify-between items-center border-b border-white/10 pb-2">
           <span className="font-bold text-white uppercase flex items-center gap-1.5">
-            <DollarSign className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+            <DollarSign className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
             <span>Desglose Económico Transparente (pago directo transparente {splitLabel})</span>
           </span>
-          <span className="text-[#ecb613] font-bold text-sm">
+          <span className="text-[#FFEEC8] font-bold text-sm">
             Total Estimado: {totalPresupuesto.toFixed(2)} €
           </span>
         </div>
@@ -501,7 +501,7 @@ export default function ArtistBookingSpecSheet({
           </div>
           <div>
             <span className="text-slate-500 uppercase block text-[10px]">Logística Km + Hotel</span>
-            <span className="font-bold text-[#ecb613]">{totalLogistica.toFixed(2)} €</span>
+            <span className="font-bold text-[#FFEEC8]">{totalLogistica.toFixed(2)} €</span>
           </div>
         </div>
 
@@ -527,7 +527,7 @@ export default function ArtistBookingSpecSheet({
           type="button"
           onClick={handleStripeDeposit}
           disabled={depositLoading}
-          className="flex-1 bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs py-4 px-6 rounded-2xl text-center transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs py-4 px-6 rounded-2xl text-center transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {depositLoading ? (
             <>

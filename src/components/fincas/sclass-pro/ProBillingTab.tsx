@@ -126,9 +126,9 @@ export function ProBillingTab() {
 
           <button
             onClick={() => setShowCertificateModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-[#ecb613] text-zinc-200 text-xs font-mono transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-[#FFEEC8] text-zinc-200 text-xs font-mono transition"
           >
-            <FileText className="w-4 h-4 text-[#ecb613]" />
+            <FileText className="w-4 h-4 text-[#FFEEC8]" />
             Certificado Modelo 182 AEAT
           </button>
         </div>
@@ -159,9 +159,9 @@ export function ProBillingTab() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
         {/* Left Form: Stripe Reserva garantizada 100€ Link Generator */}
-        <div className="lg:col-span-5 p-6 rounded-2xl border border-[#ecb613]/25 bg-[#08080c] space-y-5">
+        <div className="lg:col-span-5 p-6 rounded-2xl border border-[#FFEEC8]/25 bg-[#08080c] space-y-5">
           <div className="flex items-center gap-2 text-white font-bold text-sm font-['Syne']">
-            <CreditCard className="w-4 h-4 text-[#ecb613]" />
+            <CreditCard className="w-4 h-4 text-[#FFEEC8]" />
             Generador de Enlace de Bloqueo Stripe (100,00 €)
           </div>
 
@@ -178,7 +178,7 @@ export function ProBillingTab() {
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
@@ -189,13 +189,13 @@ export function ProBillingTab() {
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-lg flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-lg flex items-center justify-center gap-2"
             >
               <Plus className="w-4 h-4" />
               Generar Checkout Stripe 100 €
@@ -203,8 +203,8 @@ export function ProBillingTab() {
           </form>
 
           {generatedStripeLink && (
-            <div className="p-3.5 rounded-xl bg-black border border-[#ecb613]/40 space-y-2 animate-in fade-in duration-200">
-              <div className="text-[10px] font-mono text-[#ecb613] uppercase font-semibold">
+            <div className="p-3.5 rounded-xl bg-black border border-[#FFEEC8]/40 space-y-2 animate-in fade-in duration-200">
+              <div className="text-[10px] font-mono text-[#FFEEC8] uppercase font-semibold">
                 ✓ Checkout Activo
               </div>
               <p className="text-[11px] font-mono text-zinc-400 truncate">
@@ -214,7 +214,7 @@ export function ProBillingTab() {
                 onClick={handleCopyLink}
                 className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition flex items-center justify-center gap-1.5"
               >
-                <Copy className="w-3.5 h-3.5 text-[#ecb613]" />
+                <Copy className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 {copiedLink ? "¡Enlace Copiado al Portapapeles!" : "Copiar Enlace de Pago"}
               </button>
             </div>
@@ -225,7 +225,7 @@ export function ProBillingTab() {
         <div className="lg:col-span-7 rounded-2xl border border-zinc-800 bg-[#08080c] p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
             <h3 className="text-sm font-bold font-['Syne'] text-white uppercase tracking-wider flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-[#ecb613]" />
+              <Receipt className="w-4 h-4 text-[#FFEEC8]" />
               Historial de Recibos & Liquidaciones ({invoices.length})
             </h3>
             <span className="text-xs font-mono text-emerald-400">Stripe Live Sync</span>
@@ -287,10 +287,10 @@ export function ProBillingTab() {
       {/* Modal / Card: Certificado Modelo 182 AEAT */}
       {showCertificateModal && (
         <div role="presentation" className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Certificado fiscal Modelo 182 AEAT" className="max-w-xl w-full rounded-2xl border border-[#ecb613]/50 bg-[#08080c] p-6 lg:p-8 space-y-5 shadow-2xl relative">
+          <div role="dialog" aria-modal="true" aria-label="Certificado fiscal Modelo 182 AEAT" className="max-w-xl w-full rounded-2xl border border-[#FFEEC8]/50 bg-[#08080c] p-6 lg:p-8 space-y-5 shadow-2xl relative">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-2 text-white font-bold text-base font-['Syne']">
-                <FileText className="w-5 h-5 text-[#ecb613]" aria-hidden="true" />
+                <FileText className="w-5 h-5 text-[#FFEEC8]" aria-hidden="true" />
                 Certificado Fiscal Modelo 182 AEAT (Ley 49/2002)
               </div>
               <button
@@ -321,7 +321,7 @@ export function ProBillingTab() {
               </div>
               <div className="flex justify-between">
                 <span className="text-zinc-400">Retorno Social Contrastado (SROI):</span>
-                <span className="text-[#ecb613] font-bold">4.85x dividendo reputacional</span>
+                <span className="text-[#FFEEC8] font-bold">4.85x dividendo reputacional</span>
               </div>
             </div>
 

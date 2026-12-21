@@ -132,7 +132,7 @@ export default function SobreNosotrosPage() {
                 desc: "No competimos con la medicina; nos integramos. Entregamos informes basados en evidencia clínica.",
                 quote: "Es clínica, no entretenimiento.",
                 icon: Microscope,
-                color: "#ecb613"
+                color: "#FFEEC8"
               },
               { 
                 tag: "SOCIOS", 

@@ -5,10 +5,10 @@ import { WEDDING_TAXONOMY_SSOT } from '@/config/weddingTaxonomy';
 import { ChevronDown, Sparkles, Building2, Briefcase, Users, Crown, Zap } from 'lucide-react';
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  'lugares-boda': <Building2 size={14} className="text-[#ecb613]" />,
-  'proveedores': <Briefcase size={14} className="text-[#ecb613]" />,
-  'novias': <Crown size={14} className="text-[#ecb613]" />,
-  'novios': <Users size={14} className="text-[#ecb613]" />,
+  'lugares-boda': <Building2 size={14} className="text-[#FFEEC8]" />,
+  'proveedores': <Briefcase size={14} className="text-[#FFEEC8]" />,
+  'novias': <Crown size={14} className="text-[#FFEEC8]" />,
+  'novios': <Users size={14} className="text-[#FFEEC8]" />,
 };
 
 const SClassOmniNavigator: React.FC = () => {
@@ -39,9 +39,9 @@ const SClassOmniNavigator: React.FC = () => {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="px-4 py-2 text-white/60 hover:text-[#ecb613] hover:bg-white/5 rounded-lg transition-all font-body text-[10px] tracking-[0.3em] uppercase font-black flex items-center gap-1.5"
+        className="px-4 py-2 text-white/60 hover:text-[#FFEEC8] hover:bg-white/5 rounded-lg transition-all font-body text-[10px] tracking-[0.3em] uppercase font-black flex items-center gap-1.5"
       >
-        <Sparkles size={13} className="text-[#ecb613]" />
+        <Sparkles size={13} className="text-[#FFEEC8]" />
         Explorar Bodas
         <ChevronDown size={13} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -51,8 +51,8 @@ const SClassOmniNavigator: React.FC = () => {
           {/* Header telemetry */}
           <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center">
-                <Sparkles size={16} className="text-[#ecb613]" />
+              <span className="w-9 h-9 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center">
+                <Sparkles size={16} className="text-[#FFEEC8]" />
               </span>
               <div>
                 <p className="font-syne text-sm font-black uppercase tracking-tight text-white">
@@ -67,7 +67,7 @@ const SClassOmniNavigator: React.FC = () => {
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
                 {WEDDING_TAXONOMY_SSOT.mainMenuItems.length} Bloques
               </span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#ecb613]">
+              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#FFEEC8]">
                 {WEDDING_TAXONOMY_SSOT.tools.length} Tools
               </span>
             </div>
@@ -79,7 +79,7 @@ const SClassOmniNavigator: React.FC = () => {
                 <Link
                   href={category.href}
                   onClick={handleClose}
-                  className="flex items-center gap-2 text-white font-syne text-xs font-black uppercase tracking-wide hover:text-[#ecb613] transition-colors mb-3 group"
+                  className="flex items-center gap-2 text-white font-syne text-xs font-black uppercase tracking-wide hover:text-[#FFEEC8] transition-colors mb-3 group"
                 >
                   {CATEGORY_ICONS[category.id]}
                   <span>{category.title}</span>
@@ -90,7 +90,7 @@ const SClassOmniNavigator: React.FC = () => {
                       <Link
                         href={item.href}
                         onClick={handleClose}
-                        className="block px-2 py-1.5 text-white/50 hover:text-[#ecb613] hover:bg-white/[0.04] rounded-lg text-[11px] font-body transition-all"
+                        className="block px-2 py-1.5 text-white/50 hover:text-[#FFEEC8] hover:bg-white/[0.04] rounded-lg text-[11px] font-body transition-all"
                       >
                         {item.name}
                       </Link>
@@ -110,7 +110,7 @@ const SClassOmniNavigator: React.FC = () => {
               <Link
                 href="/acg"
                 onClick={handleClose}
-                className="px-3 py-1.5 rounded-lg text-[10px] font-body font-bold uppercase tracking-wide border transition-all border-[#D94F4F]/30 bg-[#D94F4F]/5 text-[#D94F4F] hover:bg-[#D94F4F]/15"
+                className="px-3 py-1.5 rounded-lg text-[10px] font-body font-bold uppercase tracking-wide border transition-all border-[#E5412D]/30 bg-[#E5412D]/5 text-[#E5412D] hover:bg-[#E5412D]/15"
               >
                 <span className="flex items-center gap-1.5"><Zap size={12} /> ACG Reserva Directa</span>
               </Link>
@@ -121,7 +121,7 @@ const SClassOmniNavigator: React.FC = () => {
                   onClick={handleClose}
                   className={`px-3 py-1.5 rounded-lg text-[10px] font-body font-bold uppercase tracking-wide border transition-all ${
                     tool.isB2B
-                      ? 'border-[#ecb613]/30 bg-[#ecb613]/5 text-[#ecb613] hover:bg-[#ecb613]/15'
+                      ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/5 text-[#FFEEC8] hover:bg-[#FFEEC8]/15'
                       : 'border-white/10 bg-white/[0.03] text-white/60 hover:text-white hover:bg-white/[0.06]'
                   }`}
                 >

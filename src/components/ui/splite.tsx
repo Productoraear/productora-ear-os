@@ -38,7 +38,7 @@ class SplineErrorBoundary extends Component<SplineBoundaryProps, SplineBoundaryS
 const SplineFallback: React.FC = () => (
   <div className="relative w-full h-full min-h-[350px] flex items-center justify-center overflow-hidden bg-black/50 backdrop-blur-sm rounded-3xl border border-white/10">
     <div className="flex flex-col items-center gap-3">
-      <div className="w-8 h-8 border-2 border-white/20 border-t-[#ecb613] rounded-full animate-spin" />
+      <div className="w-8 h-8 border-2 border-white/20 border-t-[#FFEEC8] rounded-full animate-spin" />
       <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">Escena 3D no disponible</span>
     </div>
   </div>
@@ -64,7 +64,7 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
           {!loaded && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-10">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-8 h-8 border-2 border-white/20 border-t-[#ecb613] rounded-full animate-spin" />
+                <div className="w-8 h-8 border-2 border-white/20 border-t-[#FFEEC8] rounded-full animate-spin" />
                 <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">Cargando Escena 3D...</span>
               </div>
             </div>

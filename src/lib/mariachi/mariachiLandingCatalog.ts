@@ -62,9 +62,9 @@ export interface MariachiLandingDefinition {
  * Mapa de acentos al sistema de diseño OLED (valor hexadecimal real).
  */
 export const MARIACHI_ACCENT_HEX: Readonly<Record<MariachiLandingAccent, string>> = {
-    oro: '#ecb613',
-    rubi: '#D94F4F',
-    cyan: '#ecb613',
+    oro: '#FFEEC8',
+    rubi: '#E5412D',
+    cyan: '#FFEEC8',
 };
 
 /**

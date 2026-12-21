@@ -9,7 +9,7 @@ import dynamic from 'next/dynamic';
  */
 const SovereignSpatialCanvas = dynamic(() => import('./SovereignSpatialCanvas'), {
   ssr: false,
-  loading: () => <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#030305]" />,
+  loading: () => <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#080807]" />,
 });
 
 export default function SpatialHeroBackdrop(): React.JSX.Element {

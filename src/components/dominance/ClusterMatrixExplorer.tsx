@@ -30,23 +30,23 @@ export interface ClusterMatrixExplorerProps {
 
 const ACCENT_CLASSES: Readonly<Record<ClusterAccent, { chip: string; link: string }>> = {
     oro: {
-        chip: 'data-[active=true]:bg-[#ecb613] data-[active=true]:text-black data-[active=true]:border-[#ecb613]',
-        link: 'hover:border-[#ecb613]/60 hover:bg-[#ecb613]/[0.06]',
+        chip: 'data-[active=true]:bg-[#FFEEC8] data-[active=true]:text-black data-[active=true]:border-[#FFEEC8]',
+        link: 'hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/[0.06]',
     },
     rubi: {
-        chip: 'data-[active=true]:bg-[#D94F4F] data-[active=true]:text-black data-[active=true]:border-[#D94F4F]',
-        link: 'hover:border-[#D94F4F]/60 hover:bg-[#D94F4F]/[0.06]',
+        chip: 'data-[active=true]:bg-[#E5412D] data-[active=true]:text-black data-[active=true]:border-[#E5412D]',
+        link: 'hover:border-[#E5412D]/60 hover:bg-[#E5412D]/[0.06]',
     },
     cyan: {
-        chip: 'data-[active=true]:bg-[#ecb613] data-[active=true]:text-black data-[active=true]:border-[#ecb613]',
-        link: 'hover:border-[#ecb613]/60 hover:bg-[#ecb613]/[0.06]',
+        chip: 'data-[active=true]:bg-[#FFEEC8] data-[active=true]:text-black data-[active=true]:border-[#FFEEC8]',
+        link: 'hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/[0.06]',
     },
 };
 
 const ACCENT_DOT: Readonly<Record<ClusterAccent, string>> = {
-    oro: 'bg-[#ecb613]',
-    rubi: 'bg-[#D94F4F]',
-    cyan: 'bg-[#ecb613]',
+    oro: 'bg-[#FFEEC8]',
+    rubi: 'bg-[#E5412D]',
+    cyan: 'bg-[#FFEEC8]',
 };
 
 /**
@@ -92,7 +92,7 @@ export function ClusterMatrixExplorer({
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder={searchPlaceholder}
                         aria-label={searchPlaceholder}
-                        className="w-full rounded-2xl bg-black/40 border border-white/10 py-3 pl-11 pr-11 text-sm text-white placeholder:text-gray-500 outline-none transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:ring-2 focus:ring-[#ecb613]/20"
+                        className="w-full rounded-2xl bg-black/40 border border-white/10 py-3 pl-11 pr-11 text-sm text-white placeholder:text-gray-500 outline-none transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:ring-2 focus:ring-[#FFEEC8]/20"
                     />
                     {query.length > 0 && (
                         <button

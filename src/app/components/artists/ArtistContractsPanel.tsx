@@ -18,10 +18,10 @@ export const ArtistContractsPanel: React.FC<ArtistContractsPanelProps> = ({ cont
         {contracts.map((c) => {
           return (
             <div key={c.id} className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 space-y-6 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full" />
               
               <div className="flex justify-between items-start">
-                <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
+                <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
                   <FileText size={20} />
                 </div>
                 <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -54,7 +54,7 @@ export const ArtistContractsPanel: React.FC<ArtistContractsPanelProps> = ({ cont
               </div>
 
               <div className="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest pt-4">
-                <Calendar size={12} className="text-[#ecb613]" /> Vigencia: {c.startDate} al {c.endDate}
+                <Calendar size={12} className="text-[#FFEEC8]" /> Vigencia: {c.startDate} al {c.endDate}
               </div>
 
               <button className="w-full bg-white/5 text-white py-4 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-all flex items-center justify-center gap-2 border border-white/5">

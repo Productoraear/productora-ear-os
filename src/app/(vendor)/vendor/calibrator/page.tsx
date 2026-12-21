@@ -14,7 +14,7 @@ export default function VendorCalibratorPage() {
     return (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out">
             <header className="border-b border-white/10 pb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[10px] font-mono text-[#ecb613] font-bold uppercase mb-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase mb-3">
                     🎛️ Motor Neural Bilateral
                 </div>
                 <h1 className="text-3xl sm:text-4xl font-black font-syne text-white tracking-tight">

@@ -101,7 +101,7 @@ export default function ThemeToggle({ isVimumeContext = false }: ThemeToggleProp
       >
         {/* Glow behind when pressing */}
         {isPressing && (
-          <span className="absolute inset-0 bg-[#ecb613]/20 animate-pulse rounded-full" />
+          <span className="absolute inset-0 bg-[#FFEEC8]/20 animate-pulse rounded-full" />
         )}
 
         {/* SVG Progress Circle for 3s Long Press */}
@@ -112,7 +112,7 @@ export default function ThemeToggle({ isVimumeContext = false }: ThemeToggleProp
               cy="24"
               r="22"
               fill="none"
-              stroke="#ecb613"
+              stroke="#FFEEC8"
               strokeWidth="2"
               strokeDasharray="138"
               strokeDashoffset={138 - (138 * progress) / 100}
@@ -126,7 +126,7 @@ export default function ThemeToggle({ isVimumeContext = false }: ThemeToggleProp
           {!mounted ? (
             <Moon className="w-5 h-5 text-white" />
           ) : isLightMode ? (
-            <Sun className="w-5 h-5 text-[#ecb613] animate-spin-slow" />
+            <Sun className="w-5 h-5 text-[#FFEEC8] animate-spin-slow" />
           ) : (
             <Moon className="w-5 h-5 text-white" />
           )}
@@ -135,7 +135,7 @@ export default function ThemeToggle({ isVimumeContext = false }: ThemeToggleProp
 
       {/* Secret Gestural Tooltip Hint */}
       {isPressing && (
-        <div className="absolute top-14 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-black/90 border border-[#ecb613]/30 rounded-lg text-[8px] font-mono font-bold uppercase tracking-widest text-[#ecb613] whitespace-nowrap z-50 pointer-events-none animate-bounce">
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-black/90 border border-[#FFEEC8]/30 rounded-lg text-[8px] font-mono font-bold uppercase tracking-widest text-[#FFEEC8] whitespace-nowrap z-50 pointer-events-none animate-bounce">
           Hold {Math.max(3 - Math.floor((progress * 3) / 100), 1)}s to toggle
         </div>
       )}

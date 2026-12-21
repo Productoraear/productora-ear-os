@@ -25,9 +25,9 @@ const CY = 100;
 const RADIUS = 58;
 const LABEL_RADIUS = 82;
 
-const GOLD = '#ecb613';
+const GOLD = '#FFEEC8';
 const GOLD_BRIGHT = '#f5c538';
-const CYAN = '#ecb613';
+const CYAN = '#FFEEC8';
 
 interface Vec2 {
   readonly x: number;
@@ -126,7 +126,7 @@ export default function AstraTensorSpiderChart({
   return (
     <div
       className={`relative rounded-2xl bg-[#09090d]/80 border backdrop-blur-md p-2.5 transition-all duration-300 ease-out ${
-        isElite ? 'border-[#ecb613]/50' : 'border-white/10'
+        isElite ? 'border-[#FFEEC8]/50' : 'border-white/10'
       } ${className}`}
       style={isElite ? { boxShadow: '0 0 28px rgba(236,182,19,0.22)' } : undefined}
     >

@@ -30,13 +30,13 @@ export function AgencyPortalPanel() {
 
   const stats = [
     { label: 'Sincronicidad', val: '98.2%', icon: Target, color: '#4dff88' },
-    { label: 'Nodos Activos', val: '14/15', icon: Network, color: '#d4af37' },
+    { label: 'Nodos Activos', val: '14/15', icon: Network, color: '#FFEEC8' },
     { label: 'Latencia Red', val: '4ms', icon: Radio, color: '#4d94ff' },
     { label: 'Energía (Watts)', val: '12.4kW', icon: Zap, color: '#ff4d4d' },
   ];
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white font-sans selection:bg-[#d4af37] selection:text-black p-4 md:p-12 overflow-hidden relative rounded-[3rem] border border-white/5">
+    <div className="bg-[#11110F] min-h-screen text-white font-sans selection:bg-[#FFEEC8] selection:text-black p-4 md:p-12 overflow-hidden relative rounded-[3rem] border border-white/5">
       
       {/* BACKGROUND GRID DYNAMICO */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-20 overflow-hidden">
@@ -49,11 +49,11 @@ export function AgencyPortalPanel() {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 border-b border-white/5 pb-12">
            <div className="space-y-4">
               <div className="flex items-center gap-4">
-                 <div className="w-16 h-16 bg-[#d4af37]/10 rounded-2xl flex items-center justify-center text-[#d4af37] border border-[#d4af37]/20 shadow-[0_0_40px_rgba(212,175,55,0.1)]">
+                 <div className="w-16 h-16 bg-[#FFEEC8]/10 rounded-2xl flex items-center justify-center text-[#FFEEC8] border border-[#FFEEC8]/20 shadow-[0_0_40px_rgba(212,175,55,0.1)]">
                     <Cpu size={32} />
                  </div>
                  <div>
-                    <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">Nexus <span className="text-[#d4af37]">OS</span></h1>
+                    <h1 className="text-5xl font-black uppercase tracking-tighter italic leading-none">Nexus <span className="text-[#FFEEC8]">OS</span></h1>
                     <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-[0.4em] mt-2">Plataforma de Interconexión de Proveedores de Élite</p>
                  </div>
               </div>
@@ -84,7 +84,7 @@ export function AgencyPortalPanel() {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-zinc-900/40 backdrop-blur-3xl p-8 rounded-[2rem] border border-white/5 group hover:border-[#d4af37]/20 transition-all shadow-xl"
+                className="bg-zinc-900/40 backdrop-blur-3xl p-8 rounded-[2rem] border border-white/5 group hover:border-[#FFEEC8]/20 transition-all shadow-xl"
               >
                  <div className="flex items-center justify-between mb-4">
                     <div className="w-10 h-10 rounded-xl bg-black/40 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -105,9 +105,9 @@ export function AgencyPortalPanel() {
            <div className="xl:col-span-8 space-y-12">
               <section className="bg-zinc-900/20 rounded-[3rem] border border-white/5 p-12 overflow-hidden relative group">
                  <div className="absolute top-0 right-0 p-8">
-                    <LayoutGrid size={24} className="text-zinc-700 group-hover:text-[#d4af37] transition-colors" />
+                    <LayoutGrid size={24} className="text-zinc-700 group-hover:text-[#FFEEC8] transition-colors" />
                  </div>
-                 <h2 className="text-2xl font-black uppercase tracking-tighter mb-8 italic">Despliegue de Activos <span className="text-[#d4af37]/40">Tiempo Real</span></h2>
+                 <h2 className="text-2xl font-black uppercase tracking-tighter mb-8 italic">Despliegue de Activos <span className="text-[#FFEEC8]/40">Tiempo Real</span></h2>
                  
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {[1, 2, 3, 4].map(asset => (
@@ -128,16 +128,16 @@ export function AgencyPortalPanel() {
                                 <span>82%</span>
                              </div>
                              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                                <div className="h-full bg-[#d4af37] w-[82%]" />
+                                <div className="h-full bg-[#FFEEC8] w-[82%]" />
                              </div>
                           </div>
 
                           <div className="flex justify-between pt-4 border-t border-white/5">
                              <div className="flex items-center gap-2">
-                                <MapPin size={12} className="text-[#d4af37]" />
+                                <MapPin size={12} className="text-[#FFEEC8]" />
                                 <span className="text-[10px] font-bold">ZONA A-4</span>
                              </div>
-                             <button className="text-[8px] font-black uppercase tracking-widest text-[#d4af37] hover:text-white transition-colors">
+                             <button className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8] hover:text-white transition-colors">
                                 Ver Cámara HW
                              </button>
                           </div>
@@ -155,13 +155,13 @@ export function AgencyPortalPanel() {
                       { time: '19:30', task: 'Instalación Arreglo Lineal Martin Audio', status: 'current' },
                       { time: '21:00', task: 'Soundcheck Nivel III (Aislamiento)', status: 'future' },
                     ].map((step, i) => (
-                       <div key={i} className={`p-8 rounded-[2rem] border flex items-center gap-12 ${step.status === 'current' ? 'bg-[#d4af37]/5 border-[#d4af37]/30' : 'bg-transparent border-white/5 opacity-40'}`}>
+                       <div key={i} className={`p-8 rounded-[2rem] border flex items-center gap-12 ${step.status === 'current' ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/30' : 'bg-transparent border-white/5 opacity-40'}`}>
                           <div className="text-3xl font-black font-mono tracking-tighter w-24 shrink-0">{step.time}</div>
                           <div className="flex-1">
                              <h4 className="text-xl font-bold tracking-tight">{step.task}</h4>
                              <p className="text-[10px] uppercase font-black tracking-widest text-zinc-500 mt-1">Estado: {step.status === 'done' ? 'COMPLETADO' : step.status === 'current' ? 'EN CURSO' : 'PENDIENTE'}</p>
                           </div>
-                          {step.status === 'current' && <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2 }} className="w-4 h-4 bg-[#d4af37] rounded-full shadow-[0_0_20px_#d4af37]" />}
+                          {step.status === 'current' && <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 2 }} className="w-4 h-4 bg-[#FFEEC8] rounded-full shadow-[0_0_20px_#FFEEC8]" />}
                        </div>
                     ))}
                  </div>
@@ -173,7 +173,7 @@ export function AgencyPortalPanel() {
               <div className="bg-zinc-900 border border-white/5 rounded-[3.5rem] p-12 space-y-12">
                  <div className="flex items-center justify-between">
                     <h3 className="text-xl font-black uppercase tracking-tighter flex items-center gap-4">
-                       <Bell size={20} className="text-[#d4af37]" /> Terminal
+                       <Bell size={20} className="text-[#FFEEC8]" /> Terminal
                     </h3>
                     <div className="w-2 h-2 bg-[#4dff88] rounded-full animate-pulse" />
                  </div>
@@ -200,8 +200,8 @@ export function AgencyPortalPanel() {
               </div>
 
               <div className="bg-black border border-white/5 rounded-[3.5rem] p-12 flex flex-col items-center text-center space-y-8 overflow-hidden relative">
-                 <div className="absolute inset-0 bg-gradient-to-tr from-[#d4af37]/10 to-transparent pointer-events-none" />
-                 <ShieldCheck size={64} className="text-[#d4af37] mb-4" />
+                 <div className="absolute inset-0 bg-gradient-to-tr from-[#FFEEC8]/10 to-transparent pointer-events-none" />
+                 <ShieldCheck size={64} className="text-[#FFEEC8] mb-4" />
                  <h3 className="text-2xl font-black uppercase tracking-tighter">Certificación <br />S-Class 2026</h3>
                  <p className="text-zinc-500 text-xs leading-relaxed max-w-xs">Este nodo operativo cumple con el Protocolo Fantasma de Dominancia Técnica y Calidad Audiovisual.</p>
                  <div className="px-6 py-2 bg-zinc-900 rounded-full text-[8px] font-black uppercase tracking-[0.3em] border border-white/10">

@@ -180,7 +180,7 @@ export default function VendorEscaparatePage() {
   if (loading) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-zinc-400" aria-busy="true">
-        <Loader2 size={28} className="animate-spin text-[#ecb613]" />
+        <Loader2 size={28} className="animate-spin text-[#FFEEC8]" />
         <span className="text-xs font-mono uppercase tracking-widest">Cargando escaparate…</span>
       </div>
     );
@@ -211,7 +211,7 @@ export default function VendorEscaparatePage() {
             Optimiza tu ficha comercial, biografía, tarifa, rider acústico y enlaces audiovisuales.
           </p>
         </div>
-        <span className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 text-[#ecb613] font-mono text-xs font-bold rounded-2xl self-start sm:self-auto">
+        <span className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 text-[#FFEEC8] font-mono text-xs font-bold rounded-2xl self-start sm:self-auto">
           <ExternalLink size={14} />
           <span>Tier: {(loaded?.tier ?? 'FREE').toUpperCase()}</span>
         </span>
@@ -236,7 +236,7 @@ export default function VendorEscaparatePage() {
         {/* Bloque 1: Datos Principales */}
         <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-xl space-y-6">
           <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2 border-b border-white/10 pb-4">
-            <Sparkles size={16} className="text-[#ecb613]" />
+            <Sparkles size={16} className="text-[#FFEEC8]" />
             <span>Información Básica de Marca</span>
           </h3>
 
@@ -250,7 +250,7 @@ export default function VendorEscaparatePage() {
                 required
                 minLength={2}
                 maxLength={80}
-                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#ecb613] text-sm"
+                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#FFEEC8] text-sm"
               />
             </div>
 
@@ -262,7 +262,7 @@ export default function VendorEscaparatePage() {
                 onChange={(e) => setBio(e.target.value)}
                 maxLength={5000}
                 className={`w-full bg-black/60 border rounded-2xl p-4 text-white focus:outline-none text-xs font-sans leading-relaxed ${
-                  bioBlocked ? 'border-rose-500/60' : 'border-white/10 focus:border-[#ecb613]'
+                  bioBlocked ? 'border-rose-500/60' : 'border-white/10 focus:border-[#FFEEC8]'
                 }`}
               />
               {bioBlocked && (
@@ -288,7 +288,7 @@ export default function VendorEscaparatePage() {
                   value={baseRateEur}
                   onChange={(e) => setBaseRateEur(e.target.value)}
                   placeholder="350"
-                  className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
               <div>
@@ -300,7 +300,7 @@ export default function VendorEscaparatePage() {
                   value={soundLimitDba}
                   onChange={(e) => setSoundLimitDba(e.target.value)}
                   placeholder="75"
-                  className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
             </div>
@@ -310,7 +310,7 @@ export default function VendorEscaparatePage() {
         {/* Bloque 2: Integración Audiovisual (YouTube / Spotify) */}
         <div className="p-6 sm:p-8 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-xl space-y-6">
           <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2 border-b border-white/10 pb-4">
-            <Music size={16} className="text-[#ecb613]" />
+            <Music size={16} className="text-[#FFEEC8]" />
             <span>Muestras de Demostración (Vídeo &amp; Audio)</span>
           </h3>
 
@@ -325,7 +325,7 @@ export default function VendorEscaparatePage() {
                 value={youtubeUrl}
                 onChange={(e) => setYoutubeUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
@@ -339,7 +339,7 @@ export default function VendorEscaparatePage() {
                 value={spotifyUrl}
                 onChange={(e) => setSpotifyUrl(e.target.value)}
                 placeholder="https://open.spotify.com/..."
-                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-black/60 border border-white/10 rounded-2xl p-4 text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function VendorEscaparatePage() {
           <button
             type="submit"
             disabled={!canSave}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#ecb613] hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-black font-mono text-xs font-black uppercase rounded-2xl transition-all shadow-xl shadow-amber-950/40 hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#FFEEC8] hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-black font-mono text-xs font-black uppercase rounded-2xl transition-all shadow-xl shadow-amber-950/40 hover:scale-105"
           >
             {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
             <span>{saving ? 'Guardando…' : 'Guardar Cambios en Escaparate'}</span>
@@ -389,7 +389,7 @@ export default function VendorEscaparatePage() {
       {/* Previsualización en vivo del escaparate público */}
       <section aria-label="Previsualización en vivo" className="space-y-4">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-zinc-400">
-          <ExternalLink size={14} className="text-[#ecb613]" />
+          <ExternalLink size={14} className="text-[#FFEEC8]" />
           <span>Previsualización en vivo del escaparate público</span>
         </div>
         <VendorShowcaseCard

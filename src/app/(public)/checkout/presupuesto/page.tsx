@@ -183,15 +183,15 @@ function ExternalVendorEscrowCheckout({
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8">
       {/* Header Escrow Proveedor S-Class */}
-      <div className="rounded-3xl bg-[#09090d] border border-[#258DCD]/30 p-6 md:p-8 relative overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.9)]">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#258DCD]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="rounded-3xl bg-[#09090d] border border-[#BDBAB3]/30 p-6 md:p-8 relative overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.9)]">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#BDBAB3]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 bg-[#258DCD]/10 text-[#AAD6CD] border border-[#258DCD]/30 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#258DCD]" /> DIRECTORIO HOMOLOGADO S-CLASS
+              <span className="px-3 py-1 bg-[#BDBAB3]/10 text-[#FFEEC8] border border-[#BDBAB3]/30 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#BDBAB3]" /> DIRECTORIO HOMOLOGADO S-CLASS
               </span>
-              <span className="px-3 py-1 bg-amber-500/10 text-[#ecb613] border border-amber-500/30 rounded-full text-xs font-mono font-bold">
+              <span className="px-3 py-1 bg-amber-500/10 text-[#FFEEC8] border border-amber-500/30 rounded-full text-xs font-mono font-bold">
                 {effectivePackTitle}
               </span>
               <span className="px-3 py-1 bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-mono font-bold">
@@ -211,7 +211,7 @@ function ExternalVendorEscrowCheckout({
 
           <div className="flex flex-col items-end gap-1 shrink-0">
             <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest">FIRMA CRIPTOGRÁFICA ESCROW</span>
-            <span className="px-3.5 py-2 bg-black/80 border border-[#258DCD]/40 rounded-xl text-xs font-mono text-[#AAD6CD] font-bold shadow-[0_0_20px_rgba(37,141,205,0.2)]">
+            <span className="px-3.5 py-2 bg-black/80 border border-[#BDBAB3]/40 rounded-xl text-xs font-mono text-[#FFEEC8] font-bold shadow-[0_0_20px_rgba(37,141,205,0.2)]">
               {priceLockHash}
             </span>
           </div>
@@ -227,7 +227,7 @@ function ExternalVendorEscrowCheckout({
               <div>
                 <span className="text-xs font-mono text-neutral-500 uppercase tracking-widest block">Proveedor Homologado</span>
                 <h3 className="text-2xl font-bold text-white font-syne">{cleanVenueName}</h3>
-                <span className="text-xs font-mono text-[#AAD6CD] block mt-0.5">Formato: {effectivePackTitle}</span>
+                <span className="text-xs font-mono text-[#FFEEC8] block mt-0.5">Formato: {effectivePackTitle}</span>
               </div>
               <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-amber-400 font-bold">
                 Tarifa Base: {officialBasePrice.toLocaleString('es-ES')} €
@@ -236,7 +236,7 @@ function ExternalVendorEscrowCheckout({
 
             {/* Cláusula de Desvinculación Artística y Autonomía Absoluta */}
             <div className="p-4 rounded-2xl bg-black/40 border border-white/5 flex items-start gap-3.5 text-xs text-neutral-300">
-              <ShieldCheck className="w-5 h-5 text-[#258DCD] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-5 h-5 text-[#BDBAB3] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <span className="font-bold text-white block uppercase tracking-wider text-[11px] font-mono">
                   Supervisión Técnica & Autonomía Artística
@@ -259,7 +259,7 @@ function ExternalVendorEscrowCheckout({
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full bg-[#121218] border border-white/20 hover:border-[#ecb613]/60 focus:border-[#ecb613] rounded-xl px-3.5 py-2.5 text-white text-xs font-mono font-bold focus:outline-none [color-scheme:dark] shadow-inner"
+                    className="w-full bg-[#121218] border border-white/20 hover:border-[#FFEEC8]/60 focus:border-[#FFEEC8] rounded-xl px-3.5 py-2.5 text-white text-xs font-mono font-bold focus:outline-none [color-scheme:dark] shadow-inner"
                   />
                 </div>
                 <div>
@@ -275,7 +275,7 @@ function ExternalVendorEscrowCheckout({
                     className={`w-full border rounded-xl px-3.5 py-2.5 text-xs font-mono ${
                       isVenueProvider
                         ? 'bg-white/5 border-emerald-500/30 text-emerald-300 font-bold cursor-not-allowed'
-                        : 'bg-[#121218] border-white/20 text-white focus:outline-none focus:border-[#258DCD]'
+                        : 'bg-[#121218] border-white/20 text-white focus:outline-none focus:border-[#BDBAB3]'
                     }`}
                   />
                 </div>
@@ -292,7 +292,7 @@ function ExternalVendorEscrowCheckout({
                   step="10"
                   value={pax}
                   onChange={(e) => setPax(Number(e.target.value))}
-                  className="w-full h-2 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-[#258DCD]"
+                  className="w-full h-2 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-[#BDBAB3]"
                 />
               </div>
             </div>
@@ -301,18 +301,18 @@ function ExternalVendorEscrowCheckout({
 
         {/* Columna Derecha: Resumen Financiero & Depósito Stripe Escrow */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-3xl bg-[#08080c] border border-[#258DCD]/30 p-6 sm:p-8 space-y-6 shadow-2xl">
+          <div className="rounded-3xl bg-[#08080c] border border-[#BDBAB3]/30 p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="border-b border-white/10 pb-4">
               <span className="text-[10px] font-mono text-neutral-400 block uppercase tracking-widest">
                 CUSTODIA FIDUCIARIA (ESCROW S-CLASS)
               </span>
               <div className="flex justify-between items-baseline mt-2">
                 <span className="text-2xl font-bold text-white font-serif">{cleanVenueName}</span>
-                <span className="text-3xl font-black text-[#AAD6CD] font-mono">
+                <span className="text-3xl font-black text-[#FFEEC8] font-mono">
                   {totalWithVat.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
                 </span>
               </div>
-              <span className="text-[11px] text-[#ecb613] block font-mono mt-0.5">
+              <span className="text-[11px] text-[#FFEEC8] block font-mono mt-0.5">
                 {effectivePackTitle}
               </span>
               <span className="text-[11px] text-neutral-400 block mt-1 font-mono">
@@ -331,7 +331,7 @@ function ExternalVendorEscrowCheckout({
               </div>
               <div className="flex justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
                 <span className="text-neutral-400">10% Póliza RC & Supervisión EAR:</span>
-                <span className="font-bold text-[#258DCD]">{earInfrastructure10.toLocaleString('es-ES')} €</span>
+                <span className="font-bold text-[#BDBAB3]">{earInfrastructure10.toLocaleString('es-ES')} €</span>
               </div>
               <div className="flex justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
                 <span className="text-neutral-400">10% Fondo Social VIMUME:</span>
@@ -346,14 +346,14 @@ function ExternalVendorEscrowCheckout({
                 placeholder="Nombre o Persona de Contacto"
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                className="w-full bg-[#121218] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#258DCD]"
+                className="w-full bg-[#121218] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#BDBAB3]"
               />
               <input
                 type="tel"
                 placeholder="Teléfono / WhatsApp (ej: +34 600 000 000)"
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
-                className="w-full bg-[#121218] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#258DCD]"
+                className="w-full bg-[#121218] border border-white/10 rounded-xl px-4 py-3 text-white text-xs focus:outline-none focus:border-[#BDBAB3]"
               />
             </div>
 
@@ -508,12 +508,12 @@ function EdwinAgudeloGalaCheckout() {
       <div className="relative overflow-hidden rounded-[2.5rem] bg-[#020202] border border-white/5 shadow-[0_0_150px_rgba(236,182,19,0.05)] isolate p-8 md:p-14">
         {/* Cinematic Spotlight & Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-        <div className="absolute top-[-50%] left-[-20%] w-[140%] h-[150%] bg-[radial-gradient(ellipse_at_top,#ecb6131a,transparent_50%)] pointer-events-none" />
+        <div className="absolute top-[-50%] left-[-20%] w-[140%] h-[150%] bg-[radial-gradient(ellipse_at_top,#FFEEC81a,transparent_50%)] pointer-events-none" />
         
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="px-4 py-1.5 bg-black/60 text-[#ecb613] border border-[#ecb613]/20 rounded-full text-xs font-mono font-bold uppercase tracking-[0.2em] flex items-center gap-2 backdrop-blur-md">
+              <span className="px-4 py-1.5 bg-black/60 text-[#FFEEC8] border border-[#FFEEC8]/20 rounded-full text-xs font-mono font-bold uppercase tracking-[0.2em] flex items-center gap-2 backdrop-blur-md">
                 <Sparkles className="w-4 h-4" /> VANGUARDIA S-CLASS
               </span>
               <span className="px-4 py-1.5 bg-emerald-950/40 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-mono backdrop-blur-md">
@@ -526,21 +526,21 @@ function EdwinAgudeloGalaCheckout() {
             
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-neutral-200 to-neutral-600 font-serif leading-[1.1] mb-6 drop-shadow-2xl">
               Terminal de Gala <br />
-              <span className="bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffdb58] to-[#cc9900]">Inmersiva S-Class.</span>
+              <span className="bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffdb58] to-[#cc9900]">Inmersiva S-Class.</span>
             </h1>
             
-            <p className="text-lg text-neutral-400 font-light leading-relaxed max-w-2xl border-l-2 border-[#ecb613]/40 pl-6">
+            <p className="text-lg text-neutral-400 font-light leading-relaxed max-w-2xl border-l-2 border-[#FFEEC8]/40 pl-6">
               Arquitectura acústica calibrada a <strong className="text-white">sonido profesional calibrado</strong> (Bose F1 812), telemetría logística en tiempo real y aseguramiento criptográfico de tu evento. La experiencia sonora definitiva.
             </p>
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-2 w-full md:w-auto bg-black/40 backdrop-blur-xl p-5 rounded-2xl border border-white/10">
             <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.3em]">FIRMA DE SESIÓN VANGUARDISTA</span>
-            <div className="text-sm font-mono text-[#ecb613] font-black tracking-widest break-all">
+            <div className="text-sm font-mono text-[#FFEEC8] font-black tracking-widest break-all">
               {priceLockHash}
             </div>
             <div className="mt-2 w-full h-1 bg-neutral-900 rounded-full overflow-hidden">
-              <div className="w-full h-full bg-gradient-to-r from-transparent via-[#ecb613] to-transparent animate-[pulse_2s_ease-in-out_infinite]" />
+              <div className="w-full h-full bg-gradient-to-r from-transparent via-[#FFEEC8] to-transparent animate-[pulse_2s_ease-in-out_infinite]" />
             </div>
           </div>
         </div>
@@ -556,7 +556,7 @@ function EdwinAgudeloGalaCheckout() {
             <div className="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent rounded-[2rem] pointer-events-none" />
             
             <h3 className="text-sm font-black uppercase tracking-[0.2em] text-neutral-300 flex items-center gap-3 mb-8">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">01</span>
+              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">01</span>
               Arquitectura del Ensamble
             </h3>
 
@@ -573,17 +573,17 @@ function EdwinAgudeloGalaCheckout() {
                     onMouseLeave={() => setHoveredFormat(null)}
                     className={`relative p-5 rounded-2xl border text-left transition-all duration-500 overflow-hidden ${
                       isSelected
-                        ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.2)] scale-[1.02]'
-                        : 'bg-black/50 border-white/5 hover:border-white/20 text-neutral-400 hover:bg-[#0a0a0a]'
+                        ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.2)] scale-[1.02]'
+                        : 'bg-black/50 border-white/5 hover:border-white/20 text-neutral-400 hover:bg-[#11110F]'
                     }`}
                   >
                     {/* Glowing effect inside card */}
                     {(isSelected || isHovered) && (
-                      <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#ecb613]/20 rounded-full blur-[50px] pointer-events-none transition-opacity duration-500" />
+                      <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#FFEEC8]/20 rounded-full blur-[50px] pointer-events-none transition-opacity duration-500" />
                     )}
                     
                     <div className="relative z-10 flex justify-between items-start mb-3">
-                      <span className={`font-black text-lg ${isSelected ? 'text-[#ecb613]' : 'text-white'}`}>
+                      <span className={`font-black text-lg ${isSelected ? 'text-[#FFEEC8]' : 'text-white'}`}>
                         {f.name}
                       </span>
                       <span className={`font-mono text-base font-bold ${isSelected ? 'text-white' : 'text-neutral-500'}`}>
@@ -596,8 +596,8 @@ function EdwinAgudeloGalaCheckout() {
                     
                     {isSelected && (
                       <div className="absolute top-4 right-4 flex items-center justify-center">
-                        <div className="absolute w-3 h-3 rounded-full bg-[#ecb613] animate-ping opacity-75" />
-                        <div className="relative w-2 h-2 rounded-full bg-[#ecb613]" />
+                        <div className="absolute w-3 h-3 rounded-full bg-[#FFEEC8] animate-ping opacity-75" />
+                        <div className="relative w-2 h-2 rounded-full bg-[#FFEEC8]" />
                       </div>
                     )}
                   </button>
@@ -609,7 +609,7 @@ function EdwinAgudeloGalaCheckout() {
           {/* Módulo 2 y 3: Logística y Entorno (Combinados en un panel técnico) */}
           <div className="relative group rounded-[2rem] bg-[#050505] border border-white/5 p-8 transition-all duration-500 hover:border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
             <h3 className="text-sm font-black uppercase tracking-[0.2em] text-neutral-300 flex items-center gap-3 mb-8">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#258DCD]/10 text-[#258DCD] border border-[#258DCD]/30">02</span>
+              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#BDBAB3]/10 text-[#BDBAB3] border border-[#BDBAB3]/30">02</span>
               Telemetría y Entorno Acústico
             </h3>
 
@@ -619,7 +619,7 @@ function EdwinAgudeloGalaCheckout() {
                 <div className="flex justify-between items-end mb-4">
                   <label className="text-xs font-mono text-neutral-400 uppercase tracking-widest">Vector de Distancia (Origen: Méntrida)</label>
                   <span className="text-2xl font-black text-white font-mono tracking-tighter">
-                    {distanceKm} <span className="text-sm text-[#258DCD]">KM</span>
+                    {distanceKm} <span className="text-sm text-[#BDBAB3]">KM</span>
                   </span>
                 </div>
                 
@@ -635,7 +635,7 @@ function EdwinAgudeloGalaCheckout() {
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                   />
                   <div 
-                    className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#258DCD] to-[#AAD6CD] rounded-full shadow-[0_0_15px_rgba(37,141,205,0.6)]"
+                    className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#BDBAB3] to-[#FFEEC8] rounded-full shadow-[0_0_15px_rgba(37,141,205,0.6)]"
                     style={{ width: `${(distanceKm / 450) * 100}%` }}
                   />
                   {/* Thumb Visual */}
@@ -650,31 +650,31 @@ function EdwinAgudeloGalaCheckout() {
                 <div className="grid grid-cols-2 gap-4 mt-6">
                   <div className="p-4 rounded-xl bg-black/60 border border-white/5 flex flex-col justify-between">
                     <span className="text-[10px] font-mono text-neutral-500 uppercase">Impacto Logístico (&gt;50km)</span>
-                    <span className="font-mono font-bold text-lg text-white mt-1">{billableKm} <span className="text-xs text-neutral-400">km</span> <span className="text-[#258DCD]">× {COSTE_KM.toFixed(2).replace('.', ',')}€</span></span>
-                    <span className="font-mono font-black text-[#258DCD] text-xl mt-2">{kmLogisticsCost} €</span>
+                    <span className="font-mono font-bold text-lg text-white mt-1">{billableKm} <span className="text-xs text-neutral-400">km</span> <span className="text-[#BDBAB3]">× {COSTE_KM.toFixed(2).replace('.', ',')}€</span></span>
+                    <span className="font-mono font-black text-[#BDBAB3] text-xl mt-2">{kmLogisticsCost} €</span>
                   </div>
                   <div className="p-4 rounded-xl bg-black/60 border border-white/5 flex flex-col justify-between">
                     <span className="text-[10px] font-mono text-neutral-500 uppercase">Pernocta S-Class (&gt;{KM_HOTEL}km)</span>
                     <span className="font-mono font-bold text-lg text-white mt-1">
                       {hotelSurcharge > 0 ? 'REQUERIDA' : 'EXENTA'}
                     </span>
-                    <span className={`font-mono font-black text-xl mt-2 ${hotelSurcharge > 0 ? 'text-[#ecb613]' : 'text-neutral-600'}`}>
+                    <span className={`font-mono font-black text-xl mt-2 ${hotelSurcharge > 0 ? 'text-[#FFEEC8]' : 'text-neutral-600'}`}>
                       {hotelSurcharge > 0 ? `+${hotelSurcharge} €` : '0 €'}
                     </span>
                   </div>
                 </div>
                 
-                <label className="flex items-start gap-3 mt-4 p-4 rounded-xl bg-[#0a0a0a] border border-white/5 cursor-pointer group hover:bg-[#111]">
+                <label className="flex items-start gap-3 mt-4 p-4 rounded-xl bg-[#11110F] border border-white/5 cursor-pointer group hover:bg-[#111]">
                   <div className="mt-0.5">
                     <input
                       type="checkbox"
                       checked={isNightHour}
                       onChange={(e) => setIsNightHour(e.target.checked)}
-                      className="w-5 h-5 rounded bg-black border-neutral-700 text-[#ecb613] focus:ring-0 focus:ring-offset-0 checked:border-[#ecb613] transition-colors"
+                      className="w-5 h-5 rounded bg-black border-neutral-700 text-[#FFEEC8] focus:ring-0 focus:ring-offset-0 checked:border-[#FFEEC8] transition-colors"
                     />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-semibold text-white group-hover:text-[#ecb613] transition-colors">Operación Nocturna Extendida</span>
+                    <span className="text-sm font-semibold text-white group-hover:text-[#FFEEC8] transition-colors">Operación Nocturna Extendida</span>
                     <span className="text-xs text-neutral-500 mt-1">El evento finaliza después de las 01:00 AM (Aplica suplemento de alojamiento +80€ independientemente de la distancia).</span>
                   </div>
                 </label>
@@ -689,7 +689,7 @@ function EdwinAgudeloGalaCheckout() {
                   <select
                     value={selectedVenue}
                     onChange={(e) => setVenue(e.target.value as Parameters<typeof setVenue>[0])}
-                    className="w-full bg-black/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-semibold focus:outline-none focus:border-[#258DCD] focus:ring-1 focus:ring-[#258DCD] appearance-none"
+                    className="w-full bg-black/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm font-semibold focus:outline-none focus:border-[#BDBAB3] focus:ring-1 focus:ring-[#BDBAB3] appearance-none"
                     style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundPosition: 'right 1rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.2em' }}
                   >
                     {VENUES.map((v) => (
@@ -728,7 +728,7 @@ function EdwinAgudeloGalaCheckout() {
                   </div>
                   <div className="text-[10px] font-mono text-neutral-600 mt-2 flex justify-between">
                     <span>Requerimiento Acústico:</span>
-                    <span className="text-[#AAD6CD] font-bold">{pax * 12} Watts RMS (Bose F1)</span>
+                    <span className="text-[#FFEEC8] font-bold">{pax * 12} Watts RMS (Bose F1)</span>
                   </div>
                 </div>
               </div>
@@ -764,15 +764,15 @@ function EdwinAgudeloGalaCheckout() {
               isVimume={isVimumeContext}
             />
 
-            <div className="relative rounded-[2rem] bg-gradient-to-b from-[#111116] to-[#050505] border border-[#ecb613]/20 p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
+            <div className="relative rounded-[2rem] bg-gradient-to-b from-[#111116] to-[#050505] border border-[#FFEEC8]/20 p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
               {/* Golden Glow Background */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-[#ecb613]/10 blur-[60px] rounded-full pointer-events-none" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-[#FFEEC8]/10 blur-[60px] rounded-full pointer-events-none" />
               
               <div className="relative z-10 space-y-6">
                 <div className="border-b border-white/10 pb-6 text-center">
                   <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.4em] mb-3 block">PRESUPUESTO OMEGA</span>
                   <div className="text-6xl font-black text-white font-mono tracking-tighter drop-shadow-xl flex items-start justify-center gap-2">
-                    <span className="text-2xl text-[#ecb613] mt-2">€</span>
+                    <span className="text-2xl text-[#FFEEC8] mt-2">€</span>
                     {totalWithVat.toLocaleString('es-ES', { minimumFractionDigits: 2 })}
                   </div>
                   <div className="text-xs text-neutral-400 mt-3 font-mono flex items-center justify-center gap-2">
@@ -784,7 +784,7 @@ function EdwinAgudeloGalaCheckout() {
 
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-1.5 h-6 bg-[#ecb613] rounded-full" />
+                    <div className="w-1.5 h-6 bg-[#FFEEC8] rounded-full" />
                     <span className="text-xs font-mono font-bold text-neutral-300 uppercase tracking-widest">Distribución Inteligente S-Class</span>
                   </div>
                   
@@ -794,8 +794,8 @@ function EdwinAgudeloGalaCheckout() {
                       <span className="font-bold text-white text-sm">{artistNet80.toLocaleString('es-ES')} €</span>
                     </div>
                     <div className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 group hover:bg-white/10 transition-colors">
-                      <span className="text-neutral-400 group-hover:text-[#258DCD] transition-colors">Logística EAR OS (10%)</span>
-                      <span className="font-bold text-[#258DCD] text-sm">{earInfrastructure10.toLocaleString('es-ES')} €</span>
+                      <span className="text-neutral-400 group-hover:text-[#BDBAB3] transition-colors">Logística EAR OS (10%)</span>
+                      <span className="font-bold text-[#BDBAB3] text-sm">{earInfrastructure10.toLocaleString('es-ES')} €</span>
                     </div>
                     <div className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 group hover:bg-white/10 transition-colors">
                       <span className="text-neutral-400 group-hover:text-emerald-400 transition-colors">Fondo VIMUME (10%)</span>
@@ -815,7 +815,7 @@ function EdwinAgudeloGalaCheckout() {
                         placeholder="Nombre Oficial (Persona o Razón Social)"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full bg-black border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-[#ecb613] focus:ring-1 focus:ring-[#ecb613] transition-all placeholder:text-neutral-600"
+                        className="w-full bg-black border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-[#FFEEC8] focus:ring-1 focus:ring-[#FFEEC8] transition-all placeholder:text-neutral-600"
                       />
                     </div>
                     <div className="relative">
@@ -827,7 +827,7 @@ function EdwinAgudeloGalaCheckout() {
                         placeholder="Teléfono Directo / WhatsApp"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
-                        className="w-full bg-black border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-[#ecb613] focus:ring-1 focus:ring-[#ecb613] transition-all placeholder:text-neutral-600"
+                        className="w-full bg-black border border-white/10 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-[#FFEEC8] focus:ring-1 focus:ring-[#FFEEC8] transition-all placeholder:text-neutral-600"
                       />
                     </div>
                   </div>
@@ -835,9 +835,9 @@ function EdwinAgudeloGalaCheckout() {
                   <button
                     onClick={handleStripeDeposit}
                     disabled={isProcessingStripe}
-                    className="relative w-full group overflow-hidden rounded-xl bg-[#ecb613] text-black font-black text-sm uppercase tracking-widest transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 shadow-[0_0_40px_rgba(236,182,19,0.4)]"
+                    className="relative w-full group overflow-hidden rounded-xl bg-[#FFEEC8] text-black font-black text-sm uppercase tracking-widest transition-all hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 shadow-[0_0_40px_rgba(236,182,19,0.4)]"
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-amber-400 to-[#ecb613] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-amber-400 to-[#FFEEC8] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="relative px-6 py-4 flex items-center justify-center gap-3">
                       <Lock className="w-5 h-5" />
                       {isProcessingStripe
@@ -902,7 +902,7 @@ function CheckoutPresupuestoContent() {
 
 export default function CheckoutPresupuestoPage() {
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black font-sans">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
       <Suspense fallback={<div className="text-center py-20 font-mono text-gray-500">Cargando Terminal S-Class...</div>}>
         <CheckoutPresupuestoContent />
       </Suspense>

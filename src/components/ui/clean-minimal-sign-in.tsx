@@ -39,7 +39,7 @@ const SignIn2: React.FC<SignIn2Props> = React.memo(({ onSuccess, className }) =>
   return (
     <div className={`w-full flex items-center justify-center p-4 z-1 ${className || ''}`}>
       <div className="w-full max-w-sm bg-gradient-to-b from-neutral-900 via-[#0a0a0f] to-[#050505] rounded-3xl shadow-2xl p-8 flex flex-col items-center border border-white/10 text-white">
-        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-[#ecb613] mb-6 shadow-lg shadow-[#ecb613]/20">
+        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-[#FFEEC8] mb-6 shadow-lg shadow-[#FFEEC8]/20">
           <LogIn className="w-7 h-7 text-black" />
         </div>
         <h2 className="text-2xl font-semibold mb-2 text-center text-white font-syne">
@@ -57,7 +57,7 @@ const SignIn2: React.FC<SignIn2Props> = React.memo(({ onSuccess, className }) =>
               placeholder="tu@email.com"
               type="email"
               value={email}
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-[#ecb613]/50 bg-white/5 text-white text-sm placeholder:text-white/30"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-[#FFEEC8]/50 bg-white/5 text-white text-sm placeholder:text-white/30"
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
@@ -69,7 +69,7 @@ const SignIn2: React.FC<SignIn2Props> = React.memo(({ onSuccess, className }) =>
               placeholder="••••••••"
               type="password"
               value={password}
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-[#ecb613]/50 bg-white/5 text-white text-sm placeholder:text-white/30"
+              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-[#FFEEC8]/50 bg-white/5 text-white text-sm placeholder:text-white/30"
               onChange={(e) => setPassword(e.target.value)}
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 cursor-pointer text-xs select-none"></span>
@@ -78,14 +78,14 @@ const SignIn2: React.FC<SignIn2Props> = React.memo(({ onSuccess, className }) =>
             {error ? (
               <div className="text-xs text-red-400 text-left">{error}</div>
             ) : <span />}
-            <button className="text-xs text-[#ecb613] hover:underline font-medium">
+            <button className="text-xs text-[#FFEEC8] hover:underline font-medium">
               ¿Olvidaste tu clave?
             </button>
           </div>
         </div>
         <button
           onClick={handleSignIn}
-          className="w-full bg-[#ecb613] text-black font-bold py-3 rounded-xl shadow-lg hover:brightness-110 cursor-pointer transition mb-4 mt-3 text-xs uppercase tracking-widest font-mono"
+          className="w-full bg-[#FFEEC8] text-black font-bold py-3 rounded-xl shadow-lg hover:brightness-110 cursor-pointer transition mb-4 mt-3 text-xs uppercase tracking-widest font-mono"
         >
           Iniciar Sesión
         </button>

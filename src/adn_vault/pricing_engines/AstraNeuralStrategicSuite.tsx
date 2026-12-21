@@ -48,15 +48,15 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
     <div className="w-full space-y-10 text-white font-sans">
       
       {/* CABECERA SUITE NEURAL HIGH-TICKET */}
-      <div className="bg-[#070709] border border-[#ecb613]/30 rounded-[3rem] p-8 md:p-12 shadow-[0_0_50px_rgba(236,182,19,0.1)] relative overflow-hidden space-y-8">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-[#070709] border border-[#FFEEC8]/30 rounded-[3rem] p-8 md:p-12 shadow-[0_0_50px_rgba(236,182,19,0.1)] relative overflow-hidden space-y-8">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" /> ASTRA NEURAL STRATEGIC SUITE • HIGH-TICKET ENGINE
           </div>
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-            Acelerador de <span className="text-[#ecb613] italic">Autoridad & Caché de Alto Valor</span>
+            Acelerador de <span className="text-[#FFEEC8] italic">Autoridad & Caché de Alto Valor</span>
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-3xl leading-relaxed font-light">
             Metodología y herramientas cognitivas integradas desde el Astra Neural Engine para transformar agrupaciones en <strong>Atletas Culturales de Alto Rendimiento</strong> bajo el estándar de producción de EAR OS.
@@ -69,7 +69,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             onClick={() => setActiveTab('ARSENAL')}
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
               activeTab === 'ARSENAL' 
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-black' 
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-black' 
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
@@ -80,7 +80,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             onClick={() => setActiveTab('SPLIT_CALC')}
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
               activeTab === 'SPLIT_CALC' 
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-black' 
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-black' 
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
@@ -91,7 +91,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             onClick={() => setActiveTab('PROFILE_LAB')}
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
               activeTab === 'PROFILE_LAB' 
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-black' 
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-black' 
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
@@ -102,7 +102,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             onClick={() => setActiveTab('COUNCIL')}
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-mono font-bold uppercase transition-all cursor-pointer ${
               activeTab === 'COUNCIL' 
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 font-black' 
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 font-black' 
                 : 'bg-white/5 text-slate-300 hover:bg-white/10'
             }`}
           >
@@ -124,67 +124,67 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             exit={{ opacity: 0, y: -15 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
-            <div className="bg-[#0a0a0d] border border-white/10 hover:border-[#ecb613]/50 p-8 rounded-3xl space-y-4 flex flex-col justify-between group transition-all">
+            <div className="bg-[#0a0a0d] border border-white/10 hover:border-[#FFEEC8]/50 p-8 rounded-3xl space-y-4 flex flex-col justify-between group transition-all">
               <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block">Nivel 1 • Gala Institucional</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block">Nivel 1 • Gala Institucional</span>
                 <h3 className="text-xl font-black uppercase text-white">Gran Concierto & Mariachi Sinfónico</h3>
                 <p className="text-xs text-slate-400 leading-relaxed font-light">
                   Formación de 6 a 8 maestros de conservatorio, trajes charros de alta gala bordados a mano, sonorización Bose F1 y microfonía inalámbrica Shure Axient.
                 </p>
                 <div className="pt-2 space-y-1 text-[11px] font-mono text-slate-300">
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Cumplimiento Art. 118 LCSP</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Póliza RC 1.000.000 €</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Montaje y prueba T-120min</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Cumplimiento Art. 118 LCSP</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Póliza RC 1.000.000 €</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Montaje y prueba T-120min</div>
                 </div>
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">1.250 € - 3.500 €</span>
-                <Link href="/cotizador?service=mariachi-imperial" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/cotizador?service=mariachi-imperial" className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#0a0a0d] border border-[#ecb613]/40 p-8 rounded-3xl space-y-4 flex flex-col justify-between shadow-2xl relative">
-              <div className="absolute top-4 right-4 bg-[#ecb613] text-black text-[9px] font-mono font-black px-2.5 py-0.5 rounded-full uppercase">
+            <div className="bg-[#0a0a0d] border border-[#FFEEC8]/40 p-8 rounded-3xl space-y-4 flex flex-col justify-between shadow-2xl relative">
+              <div className="absolute top-4 right-4 bg-[#FFEEC8] text-black text-[9px] font-mono font-black px-2.5 py-0.5 rounded-full uppercase">
                 Recomendado
               </div>
               <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block">Nivel 2 • Experiencia B2B / Bodas VIP</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block">Nivel 2 • Experiencia B2B / Bodas VIP</span>
                 <h3 className="text-xl font-black uppercase text-white">Espectáculo Híbrido Acústico & DJ</h3>
                 <p className="text-xs text-slate-400 leading-relaxed font-light">
                   Transición sin interrupción desde música en vivo de alta emoción (ceremonia / cóctel) hasta sesión DJ con robótica DMX e iluminación cálida de ambientación.
                 </p>
                 <div className="pt-2 space-y-1 text-[11px] font-mono text-slate-300">
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Comisión 10% para Wedding Planner</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> SLA 99.9% Cero llamadas a deshora</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Sonido envolvente no invasivo</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Comisión 10% para Wedding Planner</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> SLA 99.9% Cero llamadas a deshora</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Sonido envolvente no invasivo</div>
                 </div>
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">1.850 € - 4.500 €</span>
-                <Link href="/cotizador?service=espectaculo-hibrido" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/cotizador?service=espectaculo-hibrido" className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#0a0a0d] border border-white/10 hover:border-[#ecb613]/50 p-8 rounded-3xl space-y-4 flex flex-col justify-between group transition-all">
+            <div className="bg-[#0a0a0d] border border-white/10 hover:border-[#FFEEC8]/50 p-8 rounded-3xl space-y-4 flex flex-col justify-between group transition-all">
               <div className="space-y-3">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block">Nivel 3 • Gran Escenario & Festivales</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block">Nivel 3 • Gran Escenario & Festivales</span>
                 <h3 className="text-xl font-black uppercase text-white">Producción Titan S-Class Completa</h3>
                 <p className="text-xs text-slate-400 leading-relaxed font-light">
                   Ingeniería acústica Line Array de alta presión (hasta 5.000 pax), puente de luces truss homologado, realización multicámara 4K y streaming en directo.
                 </p>
                 <div className="pt-2 space-y-1 text-[11px] font-mono text-slate-300">
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Dirección técnica FOH y monitores</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Certificado de solidez estructural</div>
-                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Redundancia N+1 en mesa y etapas</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Dirección técnica FOH y monitores</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Certificado de solidez estructural</div>
+                  <div className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Redundancia N+1 en mesa y etapas</div>
                 </div>
               </div>
               <div className="pt-6 border-t border-white/5 flex justify-between items-center">
                 <span className="text-xl font-black font-mono text-white">3.500 € - 12.000 €</span>
-                <Link href="/cotizador?service=produccion-titan" className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1">
+                <Link href="/cotizador?service=produccion-titan" className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1">
                   Cotizar <ArrowRight size={12} />
                 </Link>
               </div>
@@ -210,7 +210,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-mono text-slate-500 uppercase block">Caché Total del Evento</span>
-                <span className="text-3xl font-black font-mono text-[#ecb613]">{cachePrice} €</span>
+                <span className="text-3xl font-black font-mono text-[#FFEEC8]">{cachePrice} €</span>
               </div>
             </div>
 
@@ -218,7 +218,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               <input 
                 type="range" min="500" max="10000" step="100" value={cachePrice}
                 onChange={(e) => setCachePrice(parseInt(e.target.value, 10))}
-                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
               />
               <div className="flex justify-between text-[10px] font-mono text-slate-500">
                 <span>500 €</span>
@@ -236,8 +236,8 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-[#ecb613]/10 border border-[#ecb613]/30 p-6 rounded-2xl space-y-2">
-                <span className="text-[10px] font-mono uppercase text-[#ecb613] font-bold block">10% • Infraestructura EAR OS</span>
+              <div className="bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 p-6 rounded-2xl space-y-2">
+                <span className="text-[10px] font-mono uppercase text-[#FFEEC8] font-bold block">10% • Infraestructura EAR OS</span>
                 <div className="text-3xl font-black font-mono text-white">{split.platformAmount.toFixed(0)} €</div>
                 <p className="text-[11px] text-slate-300 font-light">
                   Mantenimiento de software 24/7, soporte técnico, rider Bose y captación programática.
@@ -275,7 +275,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                 <select 
                   value={artistType}
                   onChange={(e) => setArtistType(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#FFEEC8]"
                 >
                   <option value="MARIACHI_GALA" className="bg-black">Mariachi de Alta Gala (Edwin Agudelo)</option>
                   <option value="DUO_ACUSTICO" className="bg-black">Dúo Acústico / Solista Lírico</option>
@@ -301,7 +301,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
                 <select 
                   value={formationLevel}
                   onChange={(e) => setFormationLevel(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-white/5 border border-white/10 text-white px-4 py-3 rounded-2xl text-xs font-mono focus:outline-none focus:border-[#FFEEC8]"
                 >
                   <option value="CONSERVATORIO" className="bg-black">Músicos de Conservatorio Superior</option>
                   <option value="PRO_EXPERIENCE" className="bg-black">+10 Años de Trayectoria Demostrable</option>
@@ -310,9 +310,9 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-6 bg-black/40 border border-[#ecb613]/20 rounded-2xl flex items-center justify-between">
+            <div className="p-6 bg-black/40 border border-[#FFEEC8]/20 rounded-2xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase block">Índice de Autoridad Calculado</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block">Índice de Autoridad Calculado</span>
                 <span className="text-2xl font-black text-white font-mono">
                   {hasHomologatedRider ? '98.5 / 100 • S-Class Authority' : '72.0 / 100 • Requiere Homologación'}
                 </span>
@@ -334,7 +334,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
             className="bg-[#0a0a0d] border border-white/10 p-8 md:p-12 rounded-3xl space-y-6"
           >
             <div className="flex items-center gap-3">
-              <Bot className="w-6 h-6 text-[#ecb613]" />
+              <Bot className="w-6 h-6 text-[#FFEEC8]" />
               <div>
                 <h3 className="text-2xl font-black uppercase text-white">Consejo Asesor Sintético (516 Nodos RAG)</h3>
                 <p className="text-xs text-slate-400 font-light">
@@ -345,7 +345,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
               <div className="bg-white/5 border border-white/5 p-5 rounded-2xl space-y-2">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase block">Mentor: Los Ganadores</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block">Mentor: Los Ganadores</span>
                 <h4 className="font-bold text-sm text-white">Disciplina y Estándar de Ejecución</h4>
                 <p className="text-xs text-slate-400 font-light">
                   "No compitas por precio. Compite asegurando puntualidad militar, rider impecable y SLA 99.9%."
@@ -353,7 +353,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
 
               <div className="bg-white/5 border border-white/5 p-5 rounded-2xl space-y-2">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase block">Mentor: El Mentalista</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block">Mentor: El Mentalista</span>
                 <h4 className="font-bold text-sm text-white">Neurobranding y Anclaje</h4>
                 <p className="text-xs text-slate-400 font-light">
                   "Muestra la propuesta integral de 3.500€ antes de ofrecer el depósito de 0.50€ para asegurar tranquilidad."
@@ -361,7 +361,7 @@ export const AstraNeuralStrategicSuite: React.FC = () => {
               </div>
 
               <div className="bg-white/5 border border-white/5 p-5 rounded-2xl space-y-2">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase block">Mentor: El Club 10X</span>
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block">Mentor: El Club 10X</span>
                 <h4 className="font-bold text-sm text-white">Apalancamiento de Software</h4>
                 <p className="text-xs text-slate-400 font-light">
                   "Deja que los 30.823 activos y las landing pages programáticas capten clientes 24/7 para tu agenda."

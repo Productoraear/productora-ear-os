@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 
 export default function PanelReservasPage() {
     return (
-        <main className="min-h-screen bg-[#030305] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black">
+        <main className="min-h-screen bg-[#080807] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black">
             <div className="max-w-7xl mx-auto space-y-8">
 
                 {/* CABECERA PRINCIPAL DEL RADAR */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
                     <div className="space-y-2">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase font-bold">
-                            <Activity size={13} className="text-[#ecb613] animate-pulse" />
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
+                            <Activity size={13} className="text-[#FFEEC8] animate-pulse" />
                             <span>TELEMETRÍA EN TIEMPO REAL // RADAR DE CIERRE S-CLASS</span>
                         </div>
                         <h1 className="text-3xl sm:text-4xl font-black font-syne uppercase tracking-tight text-white">
@@ -33,9 +33,9 @@ export default function PanelReservasPage() {
                     <div className="flex items-center gap-3">
                         <Link
                             href="/panel/agentes"
-                            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 text-xs font-mono text-[#ecb613] flex items-center gap-2 transition-all hover:scale-105"
+                            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 text-xs font-mono text-[#FFEEC8] flex items-center gap-2 transition-all hover:scale-105"
                         >
-                            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-pulse" />
                             <span>Consola de Agentes AI ➔</span>
                         </Link>
                         <a

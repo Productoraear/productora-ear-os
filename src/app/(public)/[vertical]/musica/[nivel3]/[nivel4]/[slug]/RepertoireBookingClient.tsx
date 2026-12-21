@@ -98,7 +98,7 @@ export default function RepertoireBookingClient({
 
   return (
     <section className="space-y-6">
-      <div className="flex items-center gap-2 text-[#ecb613]">
+      <div className="flex items-center gap-2 text-[#FFEEC8]">
         <Music2 size={16} aria-hidden="true" />
         <span className="text-xs font-mono uppercase tracking-[0.3em] font-bold">
           Repertorio Canónico Interactivo
@@ -116,7 +116,7 @@ export default function RepertoireBookingClient({
           type="button"
           onClick={handleLockDate}
           disabled={isLocking}
-          className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#ecb613] hover:bg-[#ecb613]/90 disabled:opacity-60 disabled:cursor-wait text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] active:scale-95"
+          className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#FFEEC8] hover:bg-[#FFEEC8]/90 disabled:opacity-60 disabled:cursor-wait text-black font-mono text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] active:scale-95"
         >
           {isLocking ? (
             <Loader2 size={15} className="animate-spin" aria-hidden="true" />
@@ -130,9 +130,9 @@ export default function RepertoireBookingClient({
           href={`https://wa.me/${centralitaClean}?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-all hover:border-[#ecb613]/40"
+          className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-all hover:border-[#FFEEC8]/40"
         >
-          <Phone size={15} className="text-[#ecb613]" aria-hidden="true" />
+          <Phone size={15} className="text-[#FFEEC8]" aria-hidden="true" />
           WhatsApp Centralita Oficial ({centralita})
         </a>
       </div>

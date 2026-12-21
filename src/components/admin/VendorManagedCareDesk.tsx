@@ -124,8 +124,8 @@ export default function VendorManagedCareDesk() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Crown className="w-4 h-4 text-[#ecb613]" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+            <Crown className="w-4 h-4 text-[#FFEEC8]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
               VENDOR MANAGED CARE // PLANES GESTIONADOS PRO & ELITE
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
@@ -171,7 +171,7 @@ export default function VendorManagedCareDesk() {
                   onClick={() => setSelectedVendor(v)}
                   className={`w-full text-left p-4 rounded-2xl transition-all border flex flex-col justify-between space-y-2 ${
                     isSelected
-                      ? 'bg-zinc-900/90 border-[#ecb613] shadow-lg shadow-[#ecb613]/10'
+                      ? 'bg-zinc-900/90 border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/10'
                       : 'bg-zinc-950/60 border-zinc-900 hover:border-zinc-700'
                   }`}
                 >
@@ -186,7 +186,7 @@ export default function VendorManagedCareDesk() {
                     <span
                       className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full ${
                         v.tier === 'PREMIUM'
-                          ? 'bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/40'
+                          ? 'bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/40'
                           : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
                       }`}
                     >
@@ -350,7 +350,7 @@ export default function VendorManagedCareDesk() {
                               onClick={() => setActiveReplyLeadId(isReplying ? null : lead.id)}
                               className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors border border-zinc-800"
                             >
-                              <MessageSquare className="w-3.5 h-3.5 text-[#ecb613]" />
+                              <MessageSquare className="w-3.5 h-3.5 text-[#FFEEC8]" />
                               <span>{isReplying ? 'Cerrar Respuesta' : 'Responder Concierge'}</span>
                             </button>
                           </div>
@@ -376,12 +376,12 @@ export default function VendorManagedCareDesk() {
                               onChange={(e) =>
                                 setReplyText((prev) => ({ ...prev, [lead.id]: e.target.value }))
                               }
-                              className="w-full p-2.5 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+                              className="w-full p-2.5 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
                             />
                             <div className="flex justify-end gap-2">
                               <button
                                 onClick={() => handleSendConciergeMessage(lead.id)}
-                                className="px-4 py-1.5 rounded-lg bg-[#ecb613] hover:bg-amber-400 text-black font-mono font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-[#ecb613]/20"
+                                className="px-4 py-1.5 rounded-lg bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-[#FFEEC8]/20"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Enviar Respuesta Oficial</span>

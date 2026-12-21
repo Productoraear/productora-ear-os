@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { generateArtistSEOMeta, generateEventSchema } from '@/lib/artists/seo';
@@ -63,7 +63,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
   const whatsappHref: string = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -73,7 +73,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
         {/* Hero */}
         <section className="space-y-6 text-center max-w-3xl mx-auto">
           <div className="flex justify-center items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 flex items-center gap-1.5 transition-all duration-500 hover:bg-[#ecb613]/15 hover:border-[#ecb613]/40 hover:shadow-[0_0_24px_-6px_rgba(236,182,19,0.5)]">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 flex items-center gap-1.5 transition-all duration-500 hover:bg-[#FFEEC8]/15 hover:border-[#FFEEC8]/40 hover:shadow-[0_0_24px_-6px_rgba(236,182,19,0.5)]">
               <Sparkles size={12} className="animate-pulse" /> Hitos Singulares
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -98,9 +98,9 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
               Edwin Agudelo y su equipo de gala interpretan rancheras, boleros y baladas en formato acústico o con sonorización profesional. Repertorio adaptado a bodas de plata, bodas de oro y aniversarios de trayectoria, con entrada coordinada y dedicatorias personalizadas.
             </p>
           </div>
-          <div className="group bg-white/5 border border-white/10 rounded-3xl p-8 space-y-4 transition-all duration-500 hover:bg-white/[0.07] hover:border-[#ecb613]/30 hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.25)]">
+          <div className="group bg-white/5 border border-white/10 rounded-3xl p-8 space-y-4 transition-all duration-500 hover:bg-white/[0.07] hover:border-[#FFEEC8]/30 hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.25)]">
             <Calendar
-              className="text-[#ecb613] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-4deg]"
+              className="text-[#FFEEC8] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-4deg]"
               size={36}
             />
             <h3 className="text-lg font-black uppercase">Coordinación del evento</h3>
@@ -113,10 +113,10 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
         <ArtistPricingMatrix />
 
         {/* CTA de compra real — Depósito 100 € deducible con bloqueo atómico de fecha/hora */}
-        <section className="relative overflow-hidden bg-[#09090d]/80 border border-white/10 backdrop-blur-md rounded-3xl p-10 md:p-14 text-center space-y-6 max-w-3xl mx-auto transition-all duration-500 hover:border-[#ecb613]/25 hover:shadow-[0_0_80px_-30px_rgba(236,182,19,0.35)]">
+        <section className="relative overflow-hidden bg-[#09090d]/80 border border-white/10 backdrop-blur-md rounded-3xl p-10 md:p-14 text-center space-y-6 max-w-3xl mx-auto transition-all duration-500 hover:border-[#FFEEC8]/25 hover:shadow-[0_0_80px_-30px_rgba(236,182,19,0.35)]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full bg-[#ecb613]/10 blur-3xl opacity-60 transition-opacity duration-700 hover:opacity-100"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full bg-[#FFEEC8]/10 blur-3xl opacity-60 transition-opacity duration-700 hover:opacity-100"
           />
           <h2 className="relative text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-syne">
             Bloquea tu fecha hoy
@@ -128,7 +128,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
           <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href="/reservar/solista"
-              className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#ecb613] text-black text-sm font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.03] hover:shadow-[0_12px_40px_-10px_rgba(236,182,19,0.7)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#FFEEC8] text-black text-sm font-black uppercase tracking-widest transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:scale-[1.03] hover:shadow-[0_12px_40px_-10px_rgba(236,182,19,0.7)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               Bloquear Fecha (Stripe {DEPOSITO_STRIPE_EUR} €)
               <ArrowRight
@@ -140,7 +140,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white/10 text-white text-sm font-black uppercase tracking-widest border border-white/10 transition-all duration-300 ease-out hover:bg-white/20 hover:border-white/25 hover:scale-[1.03] hover:shadow-[0_12px_40px_-12px_rgba(255,255,255,0.25)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white/10 text-white text-sm font-black uppercase tracking-widest border border-white/10 transition-all duration-300 ease-out hover:bg-white/20 hover:border-white/25 hover:scale-[1.03] hover:shadow-[0_12px_40px_-12px_rgba(255,255,255,0.25)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <MessageCircle
                 size={16}

@@ -83,7 +83,7 @@ export function PublicValorarClient({
     <div className="space-y-12">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <section className="rounded-[2px] border border-white/15 bg-[#0d0d0b] p-6 md:p-8 lg:col-span-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             Valoración verificada post-evento
           </p>
           <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2] md:text-3xl">
@@ -104,11 +104,11 @@ export function PublicValorarClient({
                     onClick={() => setRating(starValue)}
                     className={`rounded-[2px] border p-2 transition-colors ${
                       starValue <= rating
-                        ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                         : 'border-white/15 bg-[#080807] text-[#BDBAB3]'
                     }`}
                   >
-                    <Star size={18} className={starValue <= rating ? 'fill-[#ecb613]' : ''} />
+                    <Star size={18} className={starValue <= rating ? 'fill-[#FFEEC8]' : ''} />
                   </button>
                 ))}
               </div>
@@ -127,7 +127,7 @@ export function PublicValorarClient({
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ej. Laura y Javier"
-                  className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] placeholder:text-[#7a7872] focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] placeholder:text-[#7a7872] focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
 
@@ -140,7 +140,7 @@ export function PublicValorarClient({
                   required
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
             </div>
@@ -157,7 +157,7 @@ export function PublicValorarClient({
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value)}
                 placeholder="Boda, aniversario, evento de empresa..."
-                className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#ecb613] focus:outline-none"
+                className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
               />
             </label>
 
@@ -173,7 +173,7 @@ export function PublicValorarClient({
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Cuéntanos puntualidad, trato, sonido o montaje el día del evento."
-                className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] placeholder:text-[#7a7872] focus:border-[#ecb613] focus:outline-none"
+                className="w-full rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] placeholder:text-[#7a7872] focus:border-[#FFEEC8] focus:outline-none"
               />
             </label>
 
@@ -184,8 +184,8 @@ export function PublicValorarClient({
             ) : null}
 
             {savedOk ? (
-              <div className="flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-3 text-xs text-[#FFEEC8]">
-                <CheckCircle2 size={16} className="shrink-0 text-[#ecb613]" />
+              <div className="flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-3 text-xs text-[#FFEEC8]">
+                <CheckCircle2 size={16} className="shrink-0 text-[#FFEEC8]" />
                 <span>Valoración publicada correctamente en el historial de {businessName}.</span>
               </div>
             ) : null}
@@ -193,7 +193,7 @@ export function PublicValorarClient({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613] bg-[#ecb613] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#FFEEC8] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#FFEEC8] disabled:opacity-60"
             >
               <Send size={14} />
               <span>{submitting ? 'Publicando...' : 'Enviar valoración verificada'}</span>
@@ -220,7 +220,7 @@ export function PublicValorarClient({
             )}
             <Link
               href={`/proveedores/${encodeURIComponent(providerSlug)}`}
-              className="mt-5 inline-block font-mono text-xs uppercase tracking-wider text-[#ecb613] underline underline-offset-4 hover:text-[#FFEEC8]"
+              className="mt-5 inline-block font-mono text-xs uppercase tracking-wider text-[#FFEEC8] underline underline-offset-4 hover:text-[#FFEEC8]"
             >
               Volver a la ficha del proveedor
             </Link>
@@ -234,14 +234,14 @@ export function PublicValorarClient({
               >
                 <div className="flex items-center justify-between text-xs">
                   <strong className="text-[#FFFBF2]">{rev.clientName}</strong>
-                  <span className="font-mono text-[#ecb613]">{rev.rating}/5 ★</span>
+                  <span className="font-mono text-[#FFEEC8]">{rev.rating}/5 ★</span>
                 </div>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#BDBAB3]">
                   {rev.eventType} · {rev.eventDate}
                 </p>
                 <p className="text-xs leading-relaxed text-[#BDBAB3]">{rev.comment}</p>
                 {rev.replyText ? (
-                  <p className="border-l-2 border-[#ecb613]/60 pl-3 text-xs text-[#FFEEC8]">
+                  <p className="border-l-2 border-[#FFEEC8]/60 pl-3 text-xs text-[#FFEEC8]">
                     Respuesta del proveedor: {rev.replyText}
                   </p>
                 ) : null}

@@ -80,7 +80,7 @@ function formatDate(date: Date): string {
 
 function WalletSkeleton(): React.ReactElement {
     return (
-        <div className="min-h-screen bg-[#030305] w-full overflow-x-hidden">
+        <div className="min-h-screen bg-[#080807] w-full overflow-x-hidden">
             <div className="max-w-5xl mx-auto px-6 py-16">
                 <header className="mb-12">
                     <div className="h-6 w-48 rounded-full bg-white/5 animate-pulse mb-4" />
@@ -123,10 +123,10 @@ function WalletSkeleton(): React.ReactElement {
 
 function WalletError({ message }: { message: string }): React.ReactElement {
     return (
-        <div className="min-h-screen bg-[#030305] w-full overflow-x-hidden flex items-center justify-center px-6">
-            <div className="max-w-md w-full rounded-3xl bg-[#09090d]/80 border border-[#D94F4F]/30 backdrop-blur-md p-8 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 flex items-center justify-center">
-                    <svg className="w-8 h-8 text-[#D94F4F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <div className="min-h-screen bg-[#080807] w-full overflow-x-hidden flex items-center justify-center px-6">
+            <div className="max-w-md w-full rounded-3xl bg-[#09090d]/80 border border-[#E5412D]/30 backdrop-blur-md p-8 text-center">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/30 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#E5412D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                     </svg>
                 </div>
@@ -180,12 +180,12 @@ async function WalletContent(): Promise<React.ReactElement> {
     const totalVimume10 = splitByEvent.reduce((s, e) => s + e.vimume10, 0);
 
     return (
-        <div className="min-h-screen bg-[#030305] w-full overflow-x-hidden">
+        <div className="min-h-screen bg-[#080807] w-full overflow-x-hidden">
             <div className="max-w-5xl mx-auto px-6 py-16">
                 {/* Header */}
                 <header className="mb-12">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-wider mb-4">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-pulse" />
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider mb-4">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] animate-pulse" />
                         AuraWallet · Ledger Inmutable
                     </div>
                     <h1 className="text-4xl sm:text-5xl font-black font-syne text-white tracking-tight">
@@ -199,12 +199,12 @@ async function WalletContent(): Promise<React.ReactElement> {
 
                 {/* Balance Card */}
                 <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-8 mb-8 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#ecb613]/5 rounded-full blur-3xl" />
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-[#FFEEC8]/5 rounded-full blur-3xl" />
                     <div className="relative">
                         <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-bold mb-2">
                             Balance Actual
                         </div>
-                        <div className="text-5xl sm:text-6xl font-black font-mono text-[#ecb613] tracking-tight">
+                        <div className="text-5xl sm:text-6xl font-black font-mono text-[#FFEEC8] tracking-tight">
                             {hasTransactions && wallet ? formatEUR(wallet.balance) : '0,00 €'}
                         </div>
                         <div className="mt-4 flex items-center gap-2 text-[11px] text-zinc-500 font-mono">
@@ -265,7 +265,7 @@ async function WalletContent(): Promise<React.ReactElement> {
                                             {formatDate(tx.createdAt)} · {tx.type.toUpperCase()}
                                         </div>
                                     </div>
-                                    <div className={`font-mono font-bold text-sm ml-4 whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-400' : 'text-[#D94F4F]'}`}>
+                                    <div className={`font-mono font-bold text-sm ml-4 whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-400' : 'text-[#E5412D]'}`}>
                                         {tx.amount >= 0 ? '+' : ''}{formatEUR(tx.amount)}
                                     </div>
                                 </div>
@@ -273,8 +273,8 @@ async function WalletContent(): Promise<React.ReactElement> {
                         </div>
                     ) : (
                         <div className="px-6 py-16 text-center">
-                            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 flex items-center justify-center">
-                                <svg className="w-8 h-8 text-[#ecb613]/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 flex items-center justify-center">
+                                <svg className="w-8 h-8 text-[#FFEEC8]/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                             </div>
@@ -305,18 +305,18 @@ async function WalletContent(): Promise<React.ReactElement> {
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden flex">
-                                            <div className="h-full bg-[#ecb613] transition-all duration-500" style={{ width: '80%' }} />
+                                            <div className="h-full bg-[#FFEEC8] transition-all duration-500" style={{ width: '80%' }} />
                                             <div className="h-full bg-cyan-500/60 transition-all duration-500" style={{ width: '10%' }} />
-                                            <div className="h-full bg-[#D94F4F]/60 transition-all duration-500" style={{ width: '10%' }} />
+                                            <div className="h-full bg-[#E5412D]/60 transition-all duration-500" style={{ width: '10%' }} />
                                         </div>
                                         <span className="text-xs font-mono text-zinc-400 whitespace-nowrap">
                                             {formatEUR(event.total)}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-4 mt-2 text-[10px] font-mono">
-                                        <span className="text-[#ecb613]">80% = {formatEUR(event.artist80)}</span>
+                                        <span className="text-[#FFEEC8]">80% = {formatEUR(event.artist80)}</span>
                                         <span className="text-cyan-400">10% EAR = {formatEUR(event.earOs10)}</span>
-                                        <span className="text-[#D94F4F]">10% VIM = {formatEUR(event.vimume10)}</span>
+                                        <span className="text-[#E5412D]">10% VIM = {formatEUR(event.vimume10)}</span>
                                     </div>
                                 </div>
                             ))}

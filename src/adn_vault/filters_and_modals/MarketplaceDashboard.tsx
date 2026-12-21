@@ -40,7 +40,7 @@ export const MarketplaceDashboard: React.FC = () => {
           title="Total Intenciones" 
           val={analytics.reduce((acc, curr) => acc + curr.total_events, 0)} 
           icon={Zap} 
-          color="#d4a855" 
+          color="#BDBAB3" 
         />
         <StatCard 
           title="Sesiones Únicas" 
@@ -66,7 +66,7 @@ export const MarketplaceDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div className="glass-panel p-10 rounded-[3rem]">
           <h3 className="text-xl font-black uppercase tracking-widest mb-8 flex items-center gap-4">
-            <BarChart3 className="text-[#d4a855]" /> Rendimiento por Occasión
+            <BarChart3 className="text-[#BDBAB3]" /> Rendimiento por Occasión
           </h3>
           <div className="space-y-6">
             {analytics
@@ -82,10 +82,10 @@ export const MarketplaceDashboard: React.FC = () => {
                       <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: `${(a.total_events / 100) * 100}%` }}
-                        className="h-full bg-[#d4a855]"
+                        className="h-full bg-[#BDBAB3]"
                       />
                     </div>
-                    <span className="text-[10px] font-black text-[#d4a855]">{a.total_events}</span>
+                    <span className="text-[10px] font-black text-[#BDBAB3]">{a.total_events}</span>
                   </div>
                 </div>
               ))}

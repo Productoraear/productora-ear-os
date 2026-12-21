@@ -24,7 +24,7 @@ export const MediaShowcase: React.FC = () => {
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <Youtube className="text-[#d4a855]" size={20} />
+              <Youtube className="text-[#BDBAB3]" size={20} />
               <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Showcase de Autor</span>
             </div>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">
@@ -86,7 +86,7 @@ export const MediaShowcase: React.FC = () => {
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#d4a855]">{img.alt}</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3]">{img.alt}</span>
               </div>
             </motion.div>
           ))}

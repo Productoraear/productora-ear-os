@@ -55,7 +55,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'Wedding Planners',
     subtitle: 'Dirección & Logística Integral 360',
     description: 'Coordinación impecable de la arquitectura técnica, escénica y emocional de vuestra gran celebración.',
-    icon: <Crown className="w-6 h-6 text-[#ecb613]" />,
+    icon: <Crown className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Explorar Planners Homologados',
     ctaHref: '/proveedores?categoria=wedding-planners',
     highlightTag: 'Dirección 360',
@@ -66,7 +66,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'Catering Gourmet',
     subtitle: 'Alta Cocina de Autor',
     description: 'Banquete inolvidable en alianza con chefs galardonados y bodegas seleccionadas.',
-    icon: <Wine className="w-6 h-6 text-[#ecb613]" />,
+    icon: <Wine className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Conectar con Catering Gourmet',
     ctaHref: '/proveedores?categoria=catering',
     highlightTag: 'Experiencia Sensorial',
@@ -77,7 +77,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'Maestros de Ceremonia',
     subtitle: 'Voz, Elegancia & Narrativa',
     description: 'Narrativa emotiva y dirección vocal para que vuestro "Sí, quiero" trascienda el tiempo.',
-    icon: <Mic2 className="w-6 h-6 text-[#ecb613]" />,
+    icon: <Mic2 className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Contratar Maestro de Ceremonia',
     ctaHref: '/proveedores?categoria=maestros-de-ceremonia',
     highlightTag: 'Protocolo de Autor',
@@ -88,7 +88,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'Protocolo Plan B',
     subtitle: 'Blindaje Técnico Militar',
     description: 'Sistemas de energía redundantes y equipos acústicos dobles para cero imprevistos.',
-    icon: <ShieldCheck className="w-6 h-6 text-[#ecb613]" />,
+    icon: <ShieldCheck className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Activar Blindaje Redundante',
     ctaHref: '/presupuesto?servicio=plan-b',
     highlightTag: 'Garantía 100%',
@@ -99,7 +99,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'Diseño de Espacios',
     subtitle: 'Arquitectura Efímera & Escenografía',
     description: 'Transformación escénica monumental de fincas, jardines y salones con iluminación de gala.',
-    icon: <Palette className="w-6 h-6 text-[#ecb613]" />,
+    icon: <Palette className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Diseño y Escenografía Nupcial',
     ctaHref: '/proveedores?categoria=decoracion',
     highlightTag: 'Atmósfera Visual',
@@ -110,7 +110,7 @@ const weddingBlocks: WeddingBlock[] = [
     title: 'DJ & Sound Design',
     subtitle: 'Acústica de Alta Fidelidad',
     description: 'Sistemas profesionales Bose F1 Model 812, microfonía Shure Beta 87A e iluminación robotizada.',
-    icon: <Disc className="w-6 h-6 text-[#ecb613]" />,
+    icon: <Disc className="w-6 h-6 text-[#FFEEC8]" />,
     ctaText: 'Configurar DJ & Sound Bose',
     ctaHref: '/proveedores?categoria=dj-sonido',
     highlightTag: 'Presión sonido profesional calibrado',
@@ -135,11 +135,11 @@ const topProvincesBanquetes = [
 
 export default function BodasPage() {
   return (
-    <main className="min-h-screen bg-[#060507] text-white pt-24 pb-20 px-4 md:px-8 font-sans selection:bg-[#ecb613]/30 overflow-x-hidden relative">
+    <main className="min-h-screen bg-[#060507] text-white pt-24 pb-20 px-4 md:px-8 font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden relative">
 
       {/* FLUIDO WEBGL S-CLASS: Shaders reactivos al cursor (Nivel Awwwards) */}
       <VanguardFluidBackground
-        accentColor="#ecb613"
+        accentColor="#FFEEC8"
         accentColorSecondary="#0a0806"
         cursorReactivity={0.9}
         speed={1.1}
@@ -147,7 +147,7 @@ export default function BodasPage() {
       />
 
       {/* Iluminación ambiental dorada champagne de gala */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1300px] h-[650px] bg-gradient-radial from-[#ecb613]/18 via-[#d4af37]/8 to-transparent blur-[180px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1300px] h-[650px] bg-gradient-radial from-[#FFEEC8]/18 via-[#FFEEC8]/8 to-transparent blur-[180px] pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-20 relative z-10 text-[#FFFBF2]">
 
@@ -164,8 +164,8 @@ export default function BodasPage() {
               transition={{ duration: 0.7 }}
               className="flex items-center gap-4"
             >
-              <span className="h-px w-12 bg-gradient-to-r from-[#ecb613] to-transparent" />
-              <span className="text-[11px] font-mono font-black uppercase tracking-[0.35em] text-[#ecb613]">
+              <span className="h-px w-12 bg-gradient-to-r from-[#FFEEC8] to-transparent" />
+              <span className="text-[11px] font-mono font-black uppercase tracking-[0.35em] text-[#FFEEC8]">
                 Arquitectura Nupcial de Autor · España
               </span>
             </motion.div>
@@ -178,10 +178,10 @@ export default function BodasPage() {
             >
               Bodas de{' '}
               <span className="relative inline-block">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#f5d77f] to-[#ecb613]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#f5d77f] to-[#FFEEC8]">
                   Alta Distinción
                 </span>
-                <span className="absolute -bottom-2 left-0 h-[3px] w-full bg-gradient-to-r from-[#ecb613] via-[#f5d77f]/60 to-transparent" />
+                <span className="absolute -bottom-2 left-0 h-[3px] w-full bg-gradient-to-r from-[#FFEEC8] via-[#f5d77f]/60 to-transparent" />
               </span>
             </motion.h1>
 
@@ -204,7 +204,7 @@ export default function BodasPage() {
                 href={CENTRALITA.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-5 bg-gradient-to-r from-[#ecb613] via-[#f5d77f] to-[#ecb613] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.03] cursor-pointer"
+                className="px-8 py-5 bg-gradient-to-r from-[#FFEEC8] via-[#f5d77f] to-[#FFEEC8] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.03] cursor-pointer"
               >
                 <Calendar size={18} />
                 <span>Consultar Fecha con Asesor Nupcial</span>
@@ -212,9 +212,9 @@ export default function BodasPage() {
 
               <Link
                 href="/artistas/edwin-agudelo"
-                className="px-8 py-5 bg-white/5 hover:bg-white/10 text-white font-black text-xs uppercase tracking-widest rounded-2xl border border-white/15 flex items-center justify-center gap-3 transition-all duration-300 cursor-pointer backdrop-blur-xl hover:border-[#ecb613]/50"
+                className="px-8 py-5 bg-white/5 hover:bg-white/10 text-white font-black text-xs uppercase tracking-widest rounded-2xl border border-white/15 flex items-center justify-center gap-3 transition-all duration-300 cursor-pointer backdrop-blur-xl hover:border-[#FFEEC8]/50"
               >
-                <Music size={18} className="text-[#ecb613]" />
+                <Music size={18} className="text-[#FFEEC8]" />
                 <span>Show Solista Premium</span>
               </Link>
             </motion.div>
@@ -227,19 +227,19 @@ export default function BodasPage() {
               className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-6 border-t border-white/10"
             >
               <div className="flex items-center gap-2">
-                <div className="flex items-center text-[#ecb613]">
+                <div className="flex items-center text-[#FFEEC8]">
                   {[...Array(5)].map((_, s) => (
-                    <Star key={s} size={13} className="fill-[#ecb613]" />
+                    <Star key={s} size={13} className="fill-[#FFEEC8]" />
                   ))}
                 </div>
                 <span className="text-[11px] font-mono text-white/70 uppercase tracking-wider">5.0 · Opiniones verificadas</span>
               </div>
               <div className="flex items-center gap-2 text-white/70">
-                <BadgeCheck size={15} className="text-[#ecb613]" />
+                <BadgeCheck size={15} className="text-[#FFEEC8]" />
                 <span className="text-[11px] font-mono uppercase tracking-wider">Depósito 100€ 100% deducible</span>
               </div>
               <div className="flex items-center gap-2 text-white/70">
-                <ShieldCheck size={15} className="text-[#ecb613]" />
+                <ShieldCheck size={15} className="text-[#FFEEC8]" />
                 <span className="text-[11px] font-mono uppercase tracking-wider">Plan B · Cero imprevistos</span>
               </div>
             </motion.div>
@@ -255,7 +255,7 @@ export default function BodasPage() {
           >
             <div className="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none">
               {/* Halo dorado tras el marco */}
-              <div className="absolute -inset-6 bg-gradient-radial from-[#ecb613]/22 via-[#ecb613]/5 to-transparent blur-3xl pointer-events-none" />
+              <div className="absolute -inset-6 bg-gradient-radial from-[#FFEEC8]/22 via-[#FFEEC8]/5 to-transparent blur-3xl pointer-events-none" />
 
               <div className="group relative aspect-[3/4] rounded-[2px] overflow-hidden border border-white/15 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
                 {WEDDING_REEL_URL ? (
@@ -286,13 +286,13 @@ export default function BodasPage() {
                 <div className="absolute inset-0 rounded-[2.5rem] ring-1 ring-inset ring-white/10" />
 
                 {/* Sello dorado superior */}
-                <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-black uppercase tracking-widest">
+                <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
                   <Sparkles size={12} /> Directo & Emotivo
                 </div>
 
                 {/* Caption inferior (no tapa al sujeto) */}
                 <div className="absolute bottom-0 inset-x-0 p-6 space-y-1">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">En vivo</p>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">En vivo</p>
                   <p className="text-sm font-black uppercase text-white font-syne tracking-tight">
                     Edwin Agudelo · Banda sonora de vuestra boda
                   </p>
@@ -309,7 +309,7 @@ export default function BodasPage() {
         {/* 2. BUSCADOR INTELIGENTE NUPCIAL DUAL & NAVEGACIÓN S-CLASS */}
         <section className="pt-2">
           <div className="text-center mb-6 space-y-2">
-            <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
               Buscador Inteligente Nupcial
             </span>
             <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne">
@@ -328,7 +328,7 @@ export default function BodasPage() {
         <section className="pt-2">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-6 rounded-3xl bg-[#0c0a0e] border border-white/10">
             <div className="md:col-span-2 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-black uppercase tracking-widest font-mono">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-black uppercase tracking-widest font-mono">
                 <Armchair size={13} /> Herramientas Pro
               </div>
               <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
@@ -341,7 +341,7 @@ export default function BodasPage() {
             <div className="flex md:items-end justify-start md:justify-end">
               <Link
                 href="/bodas/herramientas/mesas"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest transition-all hover:scale-105 shadow-[0_10px_35px_rgba(236,182,19,0.35)]"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest transition-all hover:scale-105 shadow-[0_10px_35px_rgba(236,182,19,0.35)]"
               >
                 <Armchair size={15} />
                 Abrir Gestión de Mesas
@@ -365,7 +365,7 @@ export default function BodasPage() {
             title="BODAS & MÚSICA EN VIVO"
             subtitle="Ingeniería acústica Bose F1 y producción escénica de autor para celebraciones inolvidables"
             badge="EXPERIENCIA INMERSIVA 60FPS"
-            accentColor="#ecb613"
+            accentColor="#FFEEC8"
             mediaUrl="https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg"
           />
         </section>
@@ -374,7 +374,7 @@ export default function BodasPage() {
         <section className="space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-white/10 pb-6">
             <div>
-              <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#ecb613]">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
                 Directorio Exclusivo
               </span>
               <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne leading-[1.1] text-balance">
@@ -386,7 +386,7 @@ export default function BodasPage() {
             </div>
             <Link
               href="/fincas"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-[#ecb613] hover:text-black border border-white/10 text-xs font-black uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black border border-white/10 text-xs font-black uppercase tracking-wider transition-all"
             >
               <span>Ver Catálogo Completo de Fincas</span>
               <ArrowRight size={14} />
@@ -398,18 +398,18 @@ export default function BodasPage() {
               <Link
                 key={prov.slug}
                 href={`/fincas/p/${prov.slug}`}
-                className="p-5 rounded-2xl bg-[#0c0a0e] border border-white/10 hover:border-[#ecb613] transition-all flex flex-col justify-between group shadow-lg hover:shadow-[0_10px_30px_rgba(236,182,19,0.15)] hover:-translate-y-1"
+                className="p-5 rounded-2xl bg-[#0c0a0e] border border-white/10 hover:border-[#FFEEC8] transition-all flex flex-col justify-between group shadow-lg hover:shadow-[0_10px_30px_rgba(236,182,19,0.15)] hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
-                    <Building2 size={18} className="text-[#ecb613] group-hover:text-black" />
+                  <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
+                    <Building2 size={18} className="text-[#FFEEC8] group-hover:text-black" />
                   </div>
-                  <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-1 rounded-full font-bold">
+                  <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-1 rounded-full font-bold">
                     {prov.count}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-lg font-black uppercase text-white font-syne group-hover:text-[#ecb613] transition-colors">
+                  <h3 className="text-lg font-black uppercase text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
                     {prov.name}
                   </h3>
                   <p className="text-[10px] font-mono text-zinc-500 uppercase mt-0.5 flex items-center gap-1">
@@ -425,7 +425,7 @@ export default function BodasPage() {
         {/* 6. LOS 6 PILARES DE LA CELEBRACIÓN (TARJETAS VISUALES CON IMÁGENES HD) */}
         <section className="space-y-10">
           <div className="text-center space-y-2">
-            <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#ecb613]">
+            <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
               Infraestructura 360
             </span>
             <h2 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne">
@@ -444,7 +444,7 @@ export default function BodasPage() {
               >
                 <HolographicTiltCard
                   className="rounded-3xl group min-h-[380px]"
-                  glareColor="#ecb613"
+                  glareColor="#FFEEC8"
                   maxTilt={9}
                   hoverScale={1.02}
                   glareIntensity={0.6}
@@ -462,19 +462,19 @@ export default function BodasPage() {
 
                     <div className="relative z-10 space-y-4">
                       <div className="flex items-center justify-between">
-                        <div className="p-3.5 rounded-2xl bg-[#ecb613]/15 border border-[#ecb613]/30 backdrop-blur-md group-hover:scale-110 transition-transform">
+                        <div className="p-3.5 rounded-2xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 backdrop-blur-md group-hover:scale-110 transition-transform">
                           {block.icon}
                         </div>
-                        <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-[#ecb613] font-mono backdrop-blur-md">
+                        <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-[#FFEEC8] font-mono backdrop-blur-md">
                           {block.highlightTag}
                         </span>
                       </div>
 
                       <div className="pt-2">
-                        <h3 className="text-2xl font-black uppercase text-white font-syne tracking-tight group-hover:text-[#ecb613] transition-colors">
+                        <h3 className="text-2xl font-black uppercase text-white font-syne tracking-tight group-hover:text-[#FFEEC8] transition-colors">
                           {block.title}
                         </h3>
-                        <p className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest mt-1">
+                        <p className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest mt-1">
                           {block.subtitle}
                         </p>
                       </div>
@@ -487,7 +487,7 @@ export default function BodasPage() {
                     <div className="relative z-10 pt-6">
                       <Link
                         href={block.ctaHref}
-                        className="w-full py-4 px-5 rounded-xl bg-white/10 group-hover:bg-[#ecb613] group-hover:text-black text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md"
+                        className="w-full py-4 px-5 rounded-xl bg-white/10 group-hover:bg-[#FFEEC8] group-hover:text-black text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md"
                       >
                         <span>{block.ctaText}</span>
                         <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -501,12 +501,12 @@ export default function BodasPage() {
         </section>
 
         {/* 7. SHOW SOLISTA PREMIUM EDWIN AGUDELO (SECCIÓN DESTACADA CÁLIDA) */}
-        <section className="p-8 sm:p-14 rounded-[3rem] bg-gradient-to-br from-[#181216] via-[#1a150c] to-[#120e14] border border-[#ecb613]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-[120px] pointer-events-none" />
+        <section className="p-8 sm:p-14 rounded-[3rem] bg-gradient-to-br from-[#181216] via-[#1a150c] to-[#120e14] border border-[#FFEEC8]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[120px] pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/15 text-[#ecb613] text-[10px] font-black uppercase tracking-widest font-mono border border-[#ecb613]/40">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/15 text-[#FFEEC8] text-[10px] font-black uppercase tracking-widest font-mono border border-[#FFEEC8]/40">
                 <Crown size={14} /> Banda Sonora de Vuestra Boda
               </div>
 
@@ -520,7 +520,7 @@ export default function BodasPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
-                  <span className="text-lg font-black text-[#ecb613] font-syne">Solista 350€</span>
+                  <span className="text-lg font-black text-[#FFEEC8] font-syne">Solista 350€</span>
                   <p className="text-[10px] text-white/60 uppercase mt-0.5">2 salidas de 30 min + Sonido Bose</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md">
@@ -539,7 +539,7 @@ export default function BodasPage() {
                 href={CENTRALITA.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-5 bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl hover:scale-105 cursor-pointer text-center"
+                className="w-full py-5 bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl hover:scale-105 cursor-pointer text-center"
               >
                 <Phone size={16} />
                 <span>Hablar con Edwin Agudelo</span>
@@ -560,17 +560,17 @@ export default function BodasPage() {
         <section className="space-y-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/10 pb-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-black uppercase tracking-widest font-mono">
-                <Star size={12} className="fill-[#ecb613]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-black uppercase tracking-widest font-mono">
+                <Star size={12} className="fill-[#FFEEC8]" />
                 <span>100% Recomendado por Parejas</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne leading-[1.1] text-balance">
-                Opiniones Reales & <span className="text-[#ecb613]">Garantía Verificada</span>
+                Opiniones Reales & <span className="text-[#FFEEC8]">Garantía Verificada</span>
               </h2>
             </div>
             <a
               href="/reservar/solista"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-[#ecb613] hover:bg-white text-black text-xs font-black uppercase tracking-wider transition-all shadow-[0_0_30px_rgba(236,182,19,0.35)] hover:scale-105"
+              className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black text-xs font-black uppercase tracking-wider transition-all shadow-[0_0_30px_rgba(236,182,19,0.35)] hover:scale-105"
             >
               <span>Bloquear Fecha con Garantía Oficial (5.0★)</span>
             </a>
@@ -606,13 +606,13 @@ export default function BodasPage() {
               <motion.div
                 key={idx}
                 whileHover={{ y: -5 }}
-                className="p-6 rounded-3xl bg-[#0c0a0e] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between space-y-4 shadow-xl"
+                className="p-6 rounded-3xl bg-[#0c0a0e] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between space-y-4 shadow-xl"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-[#ecb613]">
+                    <div className="flex items-center gap-1 text-[#FFEEC8]">
                       {[...Array(5)].map((_, s) => (
-                        <Star key={s} size={14} className="fill-[#ecb613]" />
+                        <Star key={s} size={14} className="fill-[#FFEEC8]" />
                       ))}
                     </div>
                     <span className="text-[10px] font-mono text-white/40">{rev.fecha}</span>
@@ -631,7 +631,7 @@ export default function BodasPage() {
                   <span className="text-[10px] font-mono font-bold text-white uppercase">
                     {rev.autor}
                   </span>
-                  <span className="text-[9px] font-mono uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="text-[9px] font-mono uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-0.5 rounded-full font-semibold">
                     Verificado
                   </span>
                 </div>

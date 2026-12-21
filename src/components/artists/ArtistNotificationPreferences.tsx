@@ -8,8 +8,8 @@
  * (email / WhatsApp / in-app) y el panel debe ser honesto y accesible.
  *
  * Reglas que se respetan aquí:
- *   · Taste Engine OLED: fondo #030305 / #050507, un único acento por vista
- *     (oro #ecb613), bordes border-white/10, sin emojis (iconos heroicons).
+ *   · Taste Engine OLED: fondo #080807 / #050507, un único acento por vista
+ *     (oro #FFEEC8), bordes border-white/10, sin emojis (iconos heroicons).
  *   · Accesibilidad real: cada canal es un <button role="switch"> con
  *     aria-checked, aria-labelledby y aria-describedby, navegable con Tab y
  *     activable con Enter/Espacio (comportamiento nativo del <button>).
@@ -154,7 +154,7 @@ export default function ArtistNotificationPreferences({
       className="bg-[#050507] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6"
     >
       <header className="flex items-start gap-4 border-b border-white/10 pb-5">
-        <div className="p-2.5 rounded-xl bg-[#ecb613]/10 text-[#ecb613] shrink-0">
+        <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] shrink-0">
           <BellIcon className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div className="min-w-0">
@@ -166,7 +166,7 @@ export default function ArtistNotificationPreferences({
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 mt-1">
             Elige por dónde te avisamos. Canales activos:{" "}
-            <span className="font-mono text-[#ecb613]">{enabledCount}</span> de{" "}
+            <span className="font-mono text-[#FFEEC8]">{enabledCount}</span> de{" "}
             <span className="font-mono text-zinc-300">{CHANNEL_META.length}</span>. Consultas
             urgentes en la centralita {CENTRALITA_EAR_OS}.
           </p>
@@ -214,8 +214,8 @@ export default function ArtistNotificationPreferences({
                 aria-describedby={`channel-desc-${meta.id}`}
                 disabled={locked || busy}
                 onClick={() => void toggle(meta.id)}
-                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] ${
-                  checked ? "bg-[#ecb613] border-[#ecb613]" : "bg-zinc-800 border-white/10"
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] ${
+                  checked ? "bg-[#FFEEC8] border-[#FFEEC8]" : "bg-zinc-800 border-white/10"
                 } ${locked || busy ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
               >
                 <span className="sr-only">
@@ -223,7 +223,7 @@ export default function ArtistNotificationPreferences({
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`inline-block h-5 w-5 transform rounded-full bg-[#030305] transition-transform duration-200 ${
+                  className={`inline-block h-5 w-5 transform rounded-full bg-[#080807] transition-transform duration-200 ${
                     checked ? "translate-x-6" : "translate-x-1"
                   }`}
                 />
@@ -241,7 +241,7 @@ export default function ArtistNotificationPreferences({
           </p>
         )}
         {status === "error" && (
-          <p className="text-xs font-mono text-[#D94F4F] flex items-center gap-2">
+          <p className="text-xs font-mono text-[#E5412D] flex items-center gap-2">
             <ExclamationTriangleIcon className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             No se pudo guardar. Cambio revertido: vuelve a intentarlo.
           </p>

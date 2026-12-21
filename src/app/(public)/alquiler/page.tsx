@@ -124,19 +124,19 @@ const structuredData = {
 
 export default function AlquilerPage() {
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-[#f5f5f5]">
+    <main className="w-full overflow-x-hidden bg-[#080807] text-[#f5f5f5]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#ecb613]">
+        <p className="font-mono text-xs uppercase tracking-[0.35em] text-[#FFEEC8]">
           Alquiler · Equipos &amp; DJ
         </p>
         <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
           Sonido, luz y escena
-          <span className="block text-[#ecb613]">listos para tu evento.</span>
+          <span className="block text-[#FFEEC8]">listos para tu evento.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#c9c9d1]">
           Equipos profesionales, DJ y solista premium con precio transparente,
@@ -145,12 +145,12 @@ export default function AlquilerPage() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {/* Solista Premium — precio SSOT */}
-          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 p-8 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#ecb613]/50 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.35)]">
+          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 p-8 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#FFEEC8]/50 hover:shadow-[0_20px_60px_-20px_rgba(236,182,19,0.35)]">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#ecb613]/10 opacity-0 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-100"
+              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FFEEC8]/10 opacity-0 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-100"
             />
-            <span className="inline-flex rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#ecb613] transition-colors duration-300 ease-out group-hover:border-[#ecb613]/60 group-hover:bg-[#ecb613]/15">
+            <span className="inline-flex rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8] transition-colors duration-300 ease-out group-hover:border-[#FFEEC8]/60 group-hover:bg-[#FFEEC8]/15">
               Solista Premium
             </span>
             <h2 className="mt-5 font-display text-3xl font-semibold">
@@ -168,7 +168,7 @@ export default function AlquilerPage() {
             </p>
             <a
               href="/reservar/solista"
-              className="group/cta mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-4 font-semibold text-[#030305] transition-all duration-300 ease-out hover:bg-[#ffd84d] hover:shadow-[0_0_28px_rgba(236,182,19,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:scale-[0.98]"
+              className="group/cta mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-4 font-semibold text-[#080807] transition-all duration-300 ease-out hover:bg-[#ffd84d] hover:shadow-[0_0_28px_rgba(236,182,19,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:scale-[0.98]"
             >
               <span>Reservar fecha y hora</span>
               <span
@@ -181,12 +181,12 @@ export default function AlquilerPage() {
           </article>
 
           {/* Alquiler de Equipos / DJ — CTA real a WhatsApp */}
-          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 p-8 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#ecb613]/50 hover:shadow-[0_20px_60px_-20px_rgba(0,229,255,0.35)]">
+          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 p-8 backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#FFEEC8]/50 hover:shadow-[0_20px_60px_-20px_rgba(0,229,255,0.35)]">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#ecb613]/10 opacity-0 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-100"
+              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FFEEC8]/10 opacity-0 blur-3xl transition-opacity duration-500 ease-out group-hover:opacity-100"
             />
-            <span className="inline-flex rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#ecb613] transition-colors duration-300 ease-out group-hover:border-[#ecb613]/60 group-hover:bg-[#ecb613]/15">
+            <span className="inline-flex rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8] transition-colors duration-300 ease-out group-hover:border-[#FFEEC8]/60 group-hover:bg-[#FFEEC8]/15">
               Equipos &amp; DJ
             </span>
             <h2 className="mt-5 font-display text-3xl font-semibold">
@@ -198,20 +198,20 @@ export default function AlquilerPage() {
             </p>
             <ul className="mt-5 space-y-2 text-sm text-[#c9c9d1]">
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#ecb613]">▸</span> Packs ajustados a tu aforo
+                <span className="text-[#FFEEC8]">▸</span> Packs ajustados a tu aforo
               </li>
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#ecb613]">▸</span> Rider acústico por contexto
+                <span className="text-[#FFEEC8]">▸</span> Rider acústico por contexto
               </li>
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#ecb613]">▸</span> Logística S-Class {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}
+                <span className="text-[#FFEEC8]">▸</span> Logística S-Class {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}
               </li>
             </ul>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/cta mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-6 py-4 font-semibold text-white transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:shadow-[0_0_28px_rgba(0,229,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:scale-[0.98]"
+              className="group/cta mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-6 py-4 font-semibold text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:shadow-[0_0_28px_rgba(0,229,255,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:scale-[0.98]"
             >
               <span>Solicitar presupuesto por WhatsApp</span>
               <span

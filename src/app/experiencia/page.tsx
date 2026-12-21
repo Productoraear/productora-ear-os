@@ -50,7 +50,7 @@ const JSON_LD: Readonly<Record<string, unknown>> = {
 export default function ExperienciaPage(): React.JSX.Element {
   const jsonLd = JSON.stringify(JSON_LD).replace(/</g, "\\u003c");
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white py-16 px-4">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white py-16 px-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}

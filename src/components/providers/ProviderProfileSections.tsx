@@ -47,15 +47,15 @@ function SectionField({
   readonly items: readonly string[];
 }): React.ReactElement {
   return (
-    <div className="p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#ecb613]/40 transition-all duration-300">
-      <span className="block text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold">
+    <div className="p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#FFEEC8]/40 transition-all duration-300">
+      <span className="block text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold">
         {label}
       </span>
       {items.length > 0 ? (
         <ul className="mt-2 space-y-1.5">
           {items.map((item, index) => (
             <li key={`${label}-${index}`} className="text-xs sm:text-sm text-zinc-300 font-light flex gap-2">
-              <span aria-hidden="true" className="text-[#ecb613]/70 shrink-0">▸</span>
+              <span aria-hidden="true" className="text-[#FFEEC8]/70 shrink-0">▸</span>
               <span className="whitespace-pre-line">{maskContactInfo(sanitizeCommercialIdentity(item))}</span>
             </li>
           ))}
@@ -80,7 +80,7 @@ export async function ProviderProfileSections({
     <div className="space-y-6 pt-4">
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="space-y-0.5">
-          <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+          <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
             Ficha declarada por el proveedor
           </span>
           <h3 className="text-2xl font-bold font-syne text-white uppercase">Condiciones y Detalle Verificado</h3>
@@ -101,11 +101,11 @@ export async function ProviderProfileSections({
               {section.pairs.map((pair, index) => (
                 <details
                   key={`${section.id}-pair-${index}`}
-                  className="group p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#ecb613]/40 transition-all duration-300"
+                  className="group p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#FFEEC8]/40 transition-all duration-300"
                 >
                   <summary className="cursor-pointer list-none text-sm font-bold text-white font-syne flex items-start justify-between gap-3">
                     <span>{maskContactInfo(sanitizeCommercialIdentity(pair.question))}</span>
-                    <span aria-hidden="true" className="text-[#ecb613] text-xs mt-0.5 shrink-0 transition-transform duration-300 group-open:rotate-45">+</span>
+                    <span aria-hidden="true" className="text-[#FFEEC8] text-xs mt-0.5 shrink-0 transition-transform duration-300 group-open:rotate-45">+</span>
                   </summary>
                   <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed font-light whitespace-pre-line">
                     {maskContactInfo(sanitizeCommercialIdentity(pair.answer))}

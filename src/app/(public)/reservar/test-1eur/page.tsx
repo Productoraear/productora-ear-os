@@ -71,7 +71,7 @@ function Test1EurContent() {
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
     ctx.scale(dpr, dpr);
-    ctx.strokeStyle = '#ecb613';
+    ctx.strokeStyle = '#FFEEC8';
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -207,11 +207,11 @@ function Test1EurContent() {
   if (statusParam === 'success') {
     return (
       <div className="max-w-2xl mx-auto px-6 py-20 text-center space-y-8">
-        <div className="w-20 h-20 mx-auto rounded-full bg-[#ecb613]/20 border border-[#ecb613] flex items-center justify-center text-[#ecb613] shadow-[0_0_50px_rgba(236,182,19,0.3)]">
+        <div className="w-20 h-20 mx-auto rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8] flex items-center justify-center text-[#FFEEC8] shadow-[0_0_50px_rgba(236,182,19,0.3)]">
           <CheckCircle2 className="w-10 h-10" />
         </div>
         <div className="space-y-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613]">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8]">
             Reserva & Contrato Blindados
           </span>
           <h1 className="text-3xl sm:text-4xl font-black uppercase text-white font-syne">
@@ -231,7 +231,7 @@ function Test1EurContent() {
           </div>
           <div className="flex justify-between items-center text-xs text-white/50 border-b border-white/10 pb-3">
             <span>Sello Hash SHA-256:</span>
-            <span className="font-mono text-[#ecb613]">{hashParam || 'CONFIRMED-SECURE-SHA256'}</span>
+            <span className="font-mono text-[#FFEEC8]">{hashParam || 'CONFIRMED-SECURE-SHA256'}</span>
           </div>
           <div className="flex justify-between items-center text-xs text-white/50">
             <span>Teléfono Vinculado:</span>
@@ -244,7 +244,7 @@ function Test1EurContent() {
             href={CENTRALITA.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 bg-[#ecb613] text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 hover:bg-white transition-all shadow-[0_10px_35px_rgba(236,182,19,0.4)]"
+            className="px-8 py-4 bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 hover:bg-white transition-all shadow-[0_10px_35px_rgba(236,182,19,0.4)]"
           >
             <MessageCircle className="w-4 h-4" /> Hablar con Edwin por WhatsApp
           </a>
@@ -256,18 +256,18 @@ function Test1EurContent() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-8">
       {/* ⏱️ Holding Countdown Timer Bar */}
-      <div className="rounded-2xl bg-[#0c0c12] border border-[#ecb613]/30 p-4 sm:p-5 relative overflow-hidden shadow-[0_0_30px_rgba(236,182,19,0.15)]">
+      <div className="rounded-2xl bg-[#0c0c12] border border-[#FFEEC8]/30 p-4 sm:p-5 relative overflow-hidden shadow-[0_0_30px_rgba(236,182,19,0.15)]">
         <div
-          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-[#ecb613] to-amber-500 transition-all duration-1000"
+          className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-[#FFEEC8] to-amber-500 transition-all duration-1000"
           style={{ width: `${timerProgress}%` }}
         />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <Clock className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] block font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] block font-bold">
                 Ventana de Retención Exclusiva (60 Minutos)
               </span>
               <p className="text-xs text-white/70">
@@ -276,7 +276,7 @@ function Test1EurContent() {
             </div>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-            <span className="text-xl sm:text-2xl font-black font-mono text-[#ecb613]">
+            <span className="text-xl sm:text-2xl font-black font-mono text-[#FFEEC8]">
               {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
             </span>
           </div>
@@ -285,7 +285,7 @@ function Test1EurContent() {
 
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-black uppercase tracking-widest">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
           <ShieldCheck className="w-3.5 h-3.5" /> Acuerdo Bilateral S-Class · Depósito Simbólico 1,00 €
         </span>
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-white font-syne leading-tight">
@@ -302,11 +302,11 @@ function Test1EurContent() {
         {/* Left: Summary Card */}
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 space-y-5">
           <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <Music className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider block font-bold">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">
                 Artista Confirmado
               </span>
               <h2 className="text-base font-black uppercase text-white font-syne">Edwin Agudelo</h2>
@@ -317,30 +317,30 @@ function Test1EurContent() {
           <div className="space-y-3 text-xs">
             <div className="flex justify-between items-center py-2 border-b border-white/5">
               <span className="text-white/50 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#ecb613]" /> Fecha del Evento:
+                <Calendar className="w-4 h-4 text-[#FFEEC8]" /> Fecha del Evento:
               </span>
               <span className="font-mono text-white font-bold">{eventDate}</span>
             </div>
 
             <div className="flex justify-between items-center py-2 border-b border-white/5">
               <span className="text-white/50 flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#ecb613]" /> Teléfono Cliente:
+                <Phone className="w-4 h-4 text-[#FFEEC8]" /> Teléfono Cliente:
               </span>
               <span className="font-mono text-white font-bold">{hasClientPhone ? `+${rawPhone}` : CENTRALITA.display}</span>
             </div>
 
             <div className="flex justify-between items-center py-2 border-b border-white/5">
               <span className="text-white/50 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#ecb613]" /> pago directo transparente:
+                <ShieldCheck className="w-4 h-4 text-[#FFEEC8]" /> pago directo transparente:
               </span>
               <span className="text-white/80">80% Artista / 10% EAR / 10% VIMUME</span>
             </div>
 
             <div className="flex justify-between items-center py-2 border-b border-white/5">
               <span className="text-white/50 flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#ecb613]" /> Depósito de Prueba:
+                <Lock className="w-4 h-4 text-[#FFEEC8]" /> Depósito de Prueba:
               </span>
-              <span className="text-xl font-black font-mono text-[#ecb613]">1,00 €</span>
+              <span className="text-xl font-black font-mono text-[#FFEEC8]">1,00 €</span>
             </div>
           </div>
 
@@ -363,24 +363,24 @@ function Test1EurContent() {
         {/* Right: Artist Pre-Signature + Biometric Signature Pad */}
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 space-y-6 flex flex-col justify-between">
           {/* Pre-Signature Badge */}
-          <div className="rounded-2xl bg-gradient-to-br from-[#12120e] to-[#0a0a0d] border border-[#ecb613]/40 p-4 space-y-3 relative overflow-hidden">
+          <div className="rounded-2xl bg-gradient-to-br from-[#12120e] to-[#0a0a0d] border border-[#FFEEC8]/40 p-4 space-y-3 relative overflow-hidden">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-black flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" /> Pre-Firmado por el Artista
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Pre-Firmado por el Artista
               </span>
-              <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+              <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
                 SHA-256 VERIFIED
               </span>
             </div>
 
             {/* Simulated Artistic Signature SVG */}
             <div className="py-2 flex items-center justify-center">
-              <svg viewBox="0 0 320 80" className="w-56 h-14 text-[#ecb613] stroke-current fill-none stroke-[2.5]">
+              <svg viewBox="0 0 320 80" className="w-56 h-14 text-[#FFEEC8] stroke-current fill-none stroke-[2.5]">
                 <path
                   d="M 20,50 Q 50,10 80,45 T 140,40 Q 180,60 210,25 T 260,50 Q 280,30 300,45"
                   strokeLinecap="round"
                 />
-                <text x="75" y="72" fill="#ecb613" fontSize="12" fontFamily="serif" fontStyle="italic">
+                <text x="75" y="72" fill="#FFEEC8" fontSize="12" fontFamily="serif" fontStyle="italic">
                   Edwin Agudelo · EAR OS Master
                 </text>
               </svg>
@@ -395,7 +395,7 @@ function Test1EurContent() {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-syne font-bold uppercase text-white flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#ecb613]" /> Tu Firma Digital
+                <FileText className="w-4 h-4 text-[#FFEEC8]" /> Tu Firma Digital
               </span>
               {hasSignature && (
                 <button
@@ -436,8 +436,8 @@ function Test1EurContent() {
             />
 
             {/* Sello Diplomático Bilateral VIMUME con QR Criptográfico */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#0e0e0b] to-[#09090d] border border-[#ecb613]/40 p-4 space-y-3 relative overflow-hidden">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-black flex items-center gap-1.5">
+            <div className="rounded-2xl bg-gradient-to-br from-[#0e0e0b] to-[#09090d] border border-[#FFEEC8]/40 p-4 space-y-3 relative overflow-hidden">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" /> Sello Diplomático Bilateral VIMUME
               </span>
 
@@ -465,7 +465,7 @@ function Test1EurContent() {
                   )}
                 </div>
                 <div className="space-y-1.5 text-[10px] font-mono">
-                  <span className="text-[#ecb613] font-black uppercase tracking-wider block">Impacto Social VIMUME</span>
+                  <span className="text-[#FFEEC8] font-black uppercase tracking-wider block">Impacto Social VIMUME</span>
                   <span className="text-white/60 block">Deducción 80% IRPF</span>
                   <span className="text-white/60 block">SROI 4.85x</span>
                   <span className="text-white/40 block break-all leading-snug">Hash: {contractHash.slice(0, 24)}…</span>
@@ -487,7 +487,7 @@ function Test1EurContent() {
               type="button"
               onClick={handleCheckout}
               disabled={isLoading}
-              className="w-full py-4 bg-[#ecb613] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.02] disabled:opacity-50"
+              className="w-full py-4 bg-[#FFEEC8] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.02] disabled:opacity-50"
             >
               {isLoading ? (
                 <>
@@ -502,11 +502,11 @@ function Test1EurContent() {
 
             <div className="flex items-center justify-center gap-4 text-[10px] font-mono text-white/40">
               <span className="flex items-center gap-1">
-                <Lock className="w-3 h-3 text-[#ecb613]" /> Stripe TLS 256-bit
+                <Lock className="w-3 h-3 text-[#FFEEC8]" /> Stripe TLS 256-bit
               </span>
               <span>·</span>
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#ecb613]" /> contratación directa transparente
+                <Sparkles className="w-3 h-3 text-[#FFEEC8]" /> contratación directa transparente
               </span>
             </div>
           </div>
@@ -518,7 +518,7 @@ function Test1EurContent() {
 
 export default function Test1EurPage() {
   return (
-    <main className="min-h-screen bg-[#030305] text-white">
+    <main className="min-h-screen bg-[#080807] text-white">
       <Suspense
         fallback={
           <div className="min-h-screen flex items-center justify-center text-xs font-mono text-white/50">

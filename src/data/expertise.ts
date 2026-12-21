@@ -9,7 +9,7 @@ export const EXPERTISE_SERVICES: ExpertiseService[] = [
     description: "La vanguardia absoluta del folklore mexicano. Edwin Axis ofrece una experiencia artística S-Class que redefine el género para el mercado global.",
     items: ["Ritual Mariachi S-Class", "Banda Monumental Axis", "Corridos Platinum Experience", "Producción de Autor"],
     icon: Crown,
-    color: "text-[#d4a855]"
+    color: "text-[#BDBAB3]"
   },
   {
     title: "Narrativa Corporativa",

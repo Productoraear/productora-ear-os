@@ -94,7 +94,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
 
   return (
     <div className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] sm:rounded-[3.5rem] p-6 sm:p-12 space-y-8 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/5 blur-[90px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/5 blur-[90px] rounded-full pointer-events-none" />
 
       {/* Selector de Canal: Particular (B2C) vs Ayuntamiento/Institucional (B2G) */}
       <div className="flex bg-white/5 border border-white/10 rounded-2xl p-1 relative z-10">
@@ -103,7 +103,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
           onClick={() => { setFlowType('B2C'); setSuccess(false); }}
           className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 min-h-[44px] ${
             flowType === 'B2C' 
-              ? 'bg-[#ecb613] text-black font-black' 
+              ? 'bg-[#FFEEC8] text-black font-black' 
               : 'text-white/60 hover:text-white'
           }`}
         >
@@ -114,7 +114,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
           onClick={() => { setFlowType('B2G'); setSuccess(false); }}
           className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 min-h-[44px] ${
             flowType === 'B2G' 
-              ? 'bg-[#ecb613] text-black font-black' 
+              ? 'bg-[#FFEEC8] text-black font-black' 
               : 'text-white/60 hover:text-white'
           }`}
         >
@@ -123,7 +123,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
       </div>
 
       <div>
-        <span className="text-[#ecb613] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
+        <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
           <Sparkles size={14} /> 
           {flowType === 'B2C' ? 'Reserva Instantánea S-Class' : 'Canal Preferente de Licitación Menor'}
         </span>
@@ -151,12 +151,12 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
           <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
             <a
               href={`/cotizador?items=cuarteto-gala&date=${eventDate}`}
-              className="py-3 px-6 rounded-xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider min-h-[44px] flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 active:scale-95 transition-all"
+              className="py-3 px-6 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider min-h-[44px] flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 active:scale-95 transition-all"
             >
               <span>Ver Desglose en Cotizador</span>
             </a>
             {flowType === 'B2G' && (
-              <span className="inline-flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-4 py-3 rounded-xl border border-[#ecb613]/25 cursor-pointer hover:bg-white hover:text-black transition-all min-h-[44px]">
+              <span className="inline-flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-4 py-3 rounded-xl border border-[#FFEEC8]/25 cursor-pointer hover:bg-white hover:text-black transition-all min-h-[44px]">
                 <FileText size={14} /> Descargar Borrador en PDF
               </span>
             )}
@@ -172,7 +172,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
               required
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+              className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
             />
           </div>
 
@@ -188,7 +188,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. Carmen Rodríguez"
                     value={b2cName}
                     onChange={(e) => setB2cName(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
@@ -199,7 +199,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. +34 600 000 000"
                     value={b2cPhone}
                     onChange={(e) => setB2cPhone(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#ecb613] text-black font-black uppercase tracking-[0.2em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#ecb613]/10 disabled:opacity-60 min-h-[48px] active:scale-95"
+                className="w-full bg-[#FFEEC8] text-black font-black uppercase tracking-[0.2em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/10 disabled:opacity-60 min-h-[48px] active:scale-95"
               >
                 <CalendarIcon size={16} /> {loading ? 'Registrando Pre-reserva...' : 'Bloquear Fecha de Actuación'}
               </button>
@@ -250,7 +250,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. Ayuntamiento de Medinaceli"
                     value={institutionName}
                     onChange={(e) => setInstitutionName(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
@@ -261,7 +261,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. P4211300F"
                     value={cif}
                     onChange={(e) => setCif(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -275,7 +275,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. Carlos García"
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
@@ -286,7 +286,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. festejos@medinaceli.es"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
@@ -297,7 +297,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
                     placeholder="Ej. +34 975 326 000"
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#ecb613]/50 focus:outline-none transition-colors"
+                    className="w-full bg-white/5 border border-white/5 rounded-xl px-5 py-4 text-white text-xs font-bold font-mono focus:border-[#FFEEC8]/50 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#ecb613] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#ecb613]/5 disabled:opacity-60"
+                className="w-full bg-[#FFEEC8] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/5 disabled:opacity-60"
               >
                 <FileText size={14} /> {loading ? 'Emitiendo Solicitud Oficial...' : 'Generar Propuesta de Contrato Menor (0€)'}
               </button>

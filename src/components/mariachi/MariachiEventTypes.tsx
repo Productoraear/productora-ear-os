@@ -23,7 +23,7 @@ const EVENT_TYPES: EventType[] = [
     title: 'Bodas & Fincas de Lujo',
     tagline: 'Elegancia nupcial y momentos inolvidables',
     badge: 'Más Solicitado',
-    icon: <Heart className="text-[#D94F4F]" size={24} />,
+    icon: <Heart className="text-[#E5412D]" size={24} />,
     description: 'Música en vivo para cóctel, ceremonia religiosa/civil o apertura de fiesta. Adaptamos la formación al límite de ruido de cada finca.',
     bulletPoints: [
       'Entrada sorpresa de los novios o cóctel de bienvenida',
@@ -38,7 +38,7 @@ const EVENT_TYPES: EventType[] = [
     title: 'Serenatas & Pedidas de Mano',
     tagline: 'El detalle más romántico y memorable',
     badge: 'Sorpresa Garantizada',
-    icon: <Sparkles className="text-[#ecb613]" size={24} />,
+    icon: <Sparkles className="text-[#FFEEC8]" size={24} />,
     description: 'Llegada sigilosa bajo el balcón, en terraza privada o restaurante. Emoción a flor de piel para aniversarios o declaración de amor.',
     bulletPoints: [
       'Coordinación secreta con el cómplice para la sorpresa',
@@ -68,7 +68,7 @@ const EVENT_TYPES: EventType[] = [
     title: 'Fiestas Patronales & Ayuntamientos',
     tagline: 'Del mariachi solo a la producción integral llave en mano',
     badge: 'Contrato menor · Art. 118 LCSP',
-    icon: <Landmark className="text-[#ecb613]" size={24} />,
+    icon: <Landmark className="text-[#FFEEC8]" size={24} />,
     description: 'Ferias, plazas mayores, semanas culturales y verbenas. Contratamos el mariachi solo o el concierto completo con escenario, sonido, luces y técnicos, en una sola factura electrónica (FACe).',
     bulletPoints: [
       'Actuación de mariachi (solo artístico): presupuesto según formación',
@@ -114,7 +114,7 @@ export default function MariachiEventTypes() {
     <div id="tipos-de-evento" className="space-y-8">
       {/* Cabecera */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <Sparkles size={14} />
           EXPERIENCIAS A MEDIDA // COBERTURA INTEGRAL
         </div>
@@ -135,7 +135,7 @@ export default function MariachiEventTypes() {
               key={ev.id}
               onClick={() => setSelectedId(ev.id)}
               className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${isActive
-                ? 'bg-[#ecb613] text-black font-bold shadow-lg shadow-[#ecb613]/20 scale-105'
+                ? 'bg-[#FFEEC8] text-black font-bold shadow-lg shadow-[#FFEEC8]/20 scale-105'
                 : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
                 }`}
             >
@@ -149,7 +149,7 @@ export default function MariachiEventTypes() {
       {/* Tarjeta Detallada del Evento Seleccionado */}
       <div className="rounded-3xl bg-[#07070b] border border-white/10 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xl">
         <div className="lg:col-span-7 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/15 text-[#ecb613] text-[11px] font-mono uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/15 text-[#FFEEC8] text-[11px] font-mono uppercase">
             {selectedEvent.badge}
           </div>
           <h3 className="text-2xl sm:text-4xl font-black font-syne uppercase text-white">
@@ -165,7 +165,7 @@ export default function MariachiEventTypes() {
           <div className="space-y-2.5 pt-2">
             {selectedEvent.bulletPoints.map((bp, i) => (
               <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-white/70 font-sans">
-                <CheckCircle2 size={16} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={16} className="text-[#FFEEC8] shrink-0" />
                 <span>{bp}</span>
               </div>
             ))}
@@ -174,7 +174,7 @@ export default function MariachiEventTypes() {
           <div className="pt-4 flex flex-wrap items-center gap-4">
             <button
               onClick={() => handleWhatsAppForEvent(selectedEvent.title)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all cursor-pointer shadow-md shadow-[#ecb613]/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all cursor-pointer shadow-md shadow-[#FFEEC8]/20"
             >
               Consultar Disponibilidad para {selectedEvent.title}
               <ArrowRight size={14} />
@@ -183,8 +183,8 @@ export default function MariachiEventTypes() {
         </div>
 
         {/* Panel Lateral: Pack Recomendado */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-black/40 border border-[#ecb613]/20 space-y-4">
-          <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-black/40 border border-[#FFEEC8]/20 space-y-4">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
             FORMACIÓN RECOMENDADA
           </span>
           <h4 className="text-lg font-bold font-syne text-white">
@@ -196,7 +196,7 @@ export default function MariachiEventTypes() {
           <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 text-xs font-mono text-white/70 space-y-1">
             <div className="flex justify-between">
               <span>Depósito Reserva Stripe:</span>
-              <strong className="text-[#ecb613]">100 € (Deducible)</strong>
+              <strong className="text-[#FFEEC8]">100 € (Deducible)</strong>
             </div>
             <div className="flex justify-between">
               <span>Rider Acústico:</span>
@@ -205,7 +205,7 @@ export default function MariachiEventTypes() {
           </div>
           <a
             href="#precios"
-            className="block text-center text-xs font-mono text-[#ecb613] hover:underline pt-1"
+            className="block text-center text-xs font-mono text-[#FFEEC8] hover:underline pt-1"
           >
             Ver tabla completa de precios y packs &rarr;
           </a>

@@ -189,11 +189,11 @@ export function ContractSigningClient({
     };
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black">
+        <main className="min-h-screen bg-[#080807] text-white pt-28 pb-20 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black">
             <div className="max-w-4xl mx-auto space-y-8">
                 {/* Header */}
                 <div className="space-y-3 border-b border-white/10 pb-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono">
                         <Lock className="w-3.5 h-3.5" />
                         <span>EXPEDIENTE DE RESERVA · ART. 1255 CÓDIGO CIVIL</span>
                     </div>
@@ -213,7 +213,7 @@ export function ContractSigningClient({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-[#09090d]/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md space-y-3">
                         <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                            <Shield className="w-4 h-4 text-[#ecb613]" />
+                            <Shield className="w-4 h-4 text-[#FFEEC8]" />
                             Partes Intervinientes
                         </h2>
                         <div className="space-y-2 text-xs">
@@ -227,7 +227,7 @@ export function ContractSigningClient({
                                 {initial.providerSlug && (
                                     <Link
                                         href={`/proveedores/${encodeURIComponent(initial.providerSlug)}`}
-                                        className="mt-1 inline-flex items-center gap-1 text-[11px] font-mono text-[#ecb613] hover:text-[#f5d273] transition-colors"
+                                        className="mt-1 inline-flex items-center gap-1 text-[11px] font-mono text-[#FFEEC8] hover:text-[#f5d273] transition-colors"
                                     >
                                         Ver ficha y agenda del proveedor
                                         <ExternalLink className="w-3 h-3" />
@@ -243,7 +243,7 @@ export function ContractSigningClient({
 
                     <div className="bg-[#09090d]/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md space-y-3">
                         <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-[#ecb613]" />
+                            <Calendar className="w-4 h-4 text-[#FFEEC8]" />
                             Detalles de la Convocatoria
                         </h2>
                         <div className="space-y-2 text-xs">
@@ -273,7 +273,7 @@ export function ContractSigningClient({
                 <div className="bg-[#09090d]/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-4">
                     <div className="flex items-center justify-between border-b border-white/10 pb-4">
                         <div className="flex items-center gap-2">
-                            <BadgePercent className="w-5 h-5 text-[#ecb613]" />
+                            <BadgePercent className="w-5 h-5 text-[#FFEEC8]" />
                             <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
                                 Desglose Económico Transparente
                             </h2>
@@ -296,15 +296,15 @@ export function ContractSigningClient({
                             <span className="text-[11px] text-emerald-300 block">Fianza Descontada</span>
                             <span className="text-base font-bold font-mono text-emerald-400">-{depositDeducted.toFixed(2)} €</span>
                         </div>
-                        <div className="p-3 bg-[#ecb613]/10 rounded-xl border border-[#ecb613]/30">
-                            <span className="text-[11px] text-[#ecb613] block">Saldo Final al Evento</span>
-                            <span className="text-base font-bold font-mono text-[#ecb613]">{remainingToPay.toFixed(2)} €</span>
+                        <div className="p-3 bg-[#FFEEC8]/10 rounded-xl border border-[#FFEEC8]/30">
+                            <span className="text-[11px] text-[#FFEEC8] block">Saldo Final al Evento</span>
+                            <span className="text-base font-bold font-mono text-[#FFEEC8]">{remainingToPay.toFixed(2)} €</span>
                         </div>
                     </div>
 
                     <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[11px] text-gray-400 space-y-1">
                         <div className="text-white font-medium flex items-center gap-1.5">
-                            <Shield className="w-3.5 h-3.5 text-[#ecb613]" />
+                            <Shield className="w-3.5 h-3.5 text-[#FFEEC8]" />
                             pago directo transparente Aplicado (80/10/10):
                         </div>
                         <p>
@@ -322,7 +322,7 @@ export function ContractSigningClient({
                 {/* Cláusulas Vinculantes */}
                 <div className="bg-[#09090d]/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-3">
                     <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                        <FileCheck2 className="w-4 h-4 text-[#ecb613]" />
+                        <FileCheck2 className="w-4 h-4 text-[#FFEEC8]" />
                         Cláusulas Vinculantes (Extracto)
                     </h2>
                     <ul className="space-y-2 text-xs text-gray-300 list-disc list-inside">
@@ -356,9 +356,9 @@ export function ContractSigningClient({
 
                 {/* Bloqueo Transaccional de Depósito en Stripe */}
                 {canTriggerDepositCheckout && (
-                    <div className="bg-[#09090d]/80 border border-[#ecb613]/30 rounded-2xl p-6 backdrop-blur-md space-y-3">
+                    <div className="bg-[#09090d]/80 border border-[#FFEEC8]/30 rounded-2xl p-6 backdrop-blur-md space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h2 className="text-xs font-semibold text-[#ecb613] uppercase tracking-wider flex items-center gap-2">
+                            <h2 className="text-xs font-semibold text-[#FFEEC8] uppercase tracking-wider flex items-center gap-2">
                                 <Lock className="w-4 h-4" />
                                 Depósito Vinculante reserva garantizada ({depositDeducted.toFixed(2)} €)
                             </h2>
@@ -377,13 +377,13 @@ export function ContractSigningClient({
                                 placeholder="Correo electrónico para recibo Stripe *"
                                 aria-label="Correo electrónico para depósito"
                                 maxLength={160}
-                                className="flex-1 rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs font-mono text-white placeholder:text-zinc-500 focus:border-[#ecb613] focus:outline-none"
+                                className="flex-1 rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs font-mono text-white placeholder:text-zinc-500 focus:border-[#FFEEC8] focus:outline-none"
                             />
                             <button
                                 type="button"
                                 onClick={() => void handleContractDepositCheckout()}
                                 disabled={depositLoading}
-                                className="px-5 py-2.5 rounded-xl font-bold text-xs font-mono uppercase tracking-wider bg-[#ecb613] text-black hover:bg-[#f5d273] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                                className="px-5 py-2.5 rounded-xl font-bold text-xs font-mono uppercase tracking-wider bg-[#FFEEC8] text-black hover:bg-[#f5d273] disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
                             >
                                 <Lock className="w-3.5 h-3.5" />
                                 {depositLoading
@@ -416,7 +416,7 @@ export function ContractSigningClient({
                                 id="termsCheckbox"
                                 checked={isAgreed}
                                 onChange={(e) => setIsAgreed(e.target.checked)}
-                                className="mt-1 w-4 h-4 rounded border-gray-600 text-[#ecb613] focus:ring-[#ecb613] bg-black cursor-pointer"
+                                className="mt-1 w-4 h-4 rounded border-gray-600 text-[#FFEEC8] focus:ring-[#FFEEC8] bg-black cursor-pointer"
                             />
                             <label htmlFor="termsCheckbox" className="text-xs text-gray-300 cursor-pointer">
                                 Acepto los términos del contrato, la deducción íntegra de los {depositDeducted.toFixed(2)} € de fianza y confirmo que mi rúbrica digital equivale legalmente a firma manuscrita fehaciente (Reglamento eIDAS / Ley 6/2020 de servicios electrónicos de confianza).
@@ -428,7 +428,7 @@ export function ContractSigningClient({
                                 type="button"
                                 onClick={handleSealContract}
                                 disabled={!providerConfirmed || !clientSignature || !isAgreed}
-                                className="px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-[#ecb613] to-[#d8a40f] text-black disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all flex items-center gap-2 shadow-xl shadow-[#ecb613]/20"
+                                className="px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-[#FFEEC8] to-[#d8a40f] text-black disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all flex items-center gap-2 shadow-xl shadow-[#FFEEC8]/20"
                             >
                                 <Lock className="w-4 h-4" />
                                 Sellar Contrato y Confirmar Convocatoria

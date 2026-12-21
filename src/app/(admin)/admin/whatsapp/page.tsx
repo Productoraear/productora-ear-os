@@ -62,7 +62,7 @@ class WhatsAppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryS
         return this.props.fallback;
       }
       return (
-        <div className="min-h-screen bg-[#030305] text-white p-6 sm:p-10 flex items-center justify-center">
+        <div className="min-h-screen bg-[#080807] text-white p-6 sm:p-10 flex items-center justify-center">
           <div className="max-w-lg w-full p-6 rounded-3xl bg-[#09090d]/80 border border-red-500/30 backdrop-blur-md space-y-4 shadow-2xl">
             <div className="flex items-center gap-2 text-red-400">
               <AlertTriangle size={18} />
@@ -76,7 +76,7 @@ class WhatsAppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryS
             <button
               type="button"
               onClick={this.handleReset}
-              className="px-4 py-2 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono transition-all"
+              className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono transition-all"
             >
               Reintentar
             </button>
@@ -90,7 +90,7 @@ class WhatsAppErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryS
 
 function WhatsAppDispatchSkeleton(): ReactNode {
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-6 sm:p-10 space-y-8">
+    <div className="min-h-screen bg-[#080807] text-white p-6 sm:p-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div className="space-y-3">
           <div className="h-5 w-48 rounded-full bg-white/5 animate-pulse" />
@@ -230,11 +230,11 @@ function WhatsAppDispatchContent(): ReactNode {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-6 sm:p-10 space-y-8">
+    <div className="min-h-screen bg-[#080807] text-white p-6 sm:p-10 space-y-8">
       {/* Cabecera */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-wider mb-2">
             <Sparkles size={12} />
             Centralita Oficial WhatsApp
           </div>
@@ -251,7 +251,7 @@ function WhatsAppDispatchContent(): ReactNode {
             href={`tel:${CENTRAL_PHONE}`}
             className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 flex items-center gap-2 transition-all"
           >
-            <PhoneCall size={14} className="text-[#ecb613]" />
+            <PhoneCall size={14} className="text-[#FFEEC8]" />
             Llamar Centralita
           </a>
         </div>
@@ -262,7 +262,7 @@ function WhatsAppDispatchContent(): ReactNode {
         {/* Columna Izquierda: Formulario de Configuración */}
         <div className="lg:col-span-1 p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md space-y-5 shadow-2xl">
           <h2 className="text-sm font-bold font-syne text-white uppercase tracking-wider flex items-center gap-2">
-            <MessageSquare size={16} className="text-[#ecb613]" />
+            <MessageSquare size={16} className="text-[#FFEEC8]" />
             Configurar Plantilla
           </h2>
 
@@ -274,7 +274,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 type="button"
                 onClick={() => { setTemplateType('solista'); setCustomPrice(TARIFA_BASE_SOLISTA_EUR); }}
                 className={`p-3 rounded-xl border text-left font-mono text-xs flex items-center gap-2 transition-all ${templateType === 'solista'
-                  ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]'
                   : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'
                   }`}
               >
@@ -286,7 +286,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 type="button"
                 onClick={() => { setTemplateType('mariachi'); setCustomPrice(MARIACHI_DEFAULT_TOTAL_EUR); }}
                 className={`p-3 rounded-xl border text-left font-mono text-xs flex items-center gap-2 transition-all ${templateType === 'mariachi'
-                  ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]'
                   : 'bg-white/5 border-white/5 text-zinc-400 hover:text-white'
                   }`}
               >
@@ -329,7 +329,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 placeholder="Ej: Carmen Gómez / Ayto. de Toledo"
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
               />
             </div>
 
@@ -339,7 +339,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 type="text"
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
               />
             </div>
 
@@ -349,7 +349,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
               />
             </div>
 
@@ -360,7 +360,7 @@ function WhatsAppDispatchContent(): ReactNode {
                   type="number"
                   value={customPrice}
                   onChange={(e) => setCustomPrice(Number(e.target.value))}
-                  className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                  className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
                 />
               </div>
             )}
@@ -371,7 +371,7 @@ function WhatsAppDispatchContent(): ReactNode {
         <div className="lg:col-span-2 p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md space-y-6 flex flex-col justify-between shadow-2xl">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#ecb613] flex items-center gap-1.5">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1.5">
                 <ShieldCheck size={14} /> Vista Previa del Mensaje
               </span>
               <button
@@ -408,10 +408,10 @@ function WhatsAppDispatchContent(): ReactNode {
       </div>
 
       {/* Simulador en Vivo · Agente WhatsApp Edwin Agudelo */}
-      <section className="p-6 rounded-3xl bg-[#09090d]/85 border border-[#ecb613]/30 backdrop-blur-md space-y-4 shadow-2xl">
+      <section className="p-6 rounded-3xl bg-[#09090d]/85 border border-[#FFEEC8]/30 backdrop-blur-md space-y-4 shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
               Prueba en Vivo · Agente WhatsApp Edwin Agudelo
             </span>
             <h2 className="text-lg font-bold font-syne text-white mt-0.5">
@@ -437,7 +437,7 @@ function WhatsAppDispatchContent(): ReactNode {
               type="text"
               value={simPhone}
               onChange={(e) => setSimPhone(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#FFEEC8] focus:outline-none"
             />
           </div>
           <div className="md:col-span-3 flex gap-2 items-end">
@@ -454,7 +454,7 @@ function WhatsAppDispatchContent(): ReactNode {
                   }
                 }}
                 placeholder="Ej: 18 de octubre en Toledo para 120 personas, quiero emocionar a mi madre"
-                className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#ecb613] focus:outline-none"
+                className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white font-mono focus:border-[#FFEEC8] focus:outline-none"
               />
             </div>
             <button
@@ -463,7 +463,7 @@ function WhatsAppDispatchContent(): ReactNode {
                 void runWhatsAppSimulation(false);
               }}
               disabled={simLoading}
-              className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#f7cb45] text-black font-bold font-mono text-xs transition-all disabled:opacity-50"
+              className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#f7cb45] text-black font-bold font-mono text-xs transition-all disabled:opacity-50"
             >
               {simLoading ? 'Enviando...' : 'Enviar turno'}
             </button>
@@ -488,15 +488,15 @@ function WhatsAppDispatchContent(): ReactNode {
                 className={`p-4 rounded-2xl border text-xs font-mono whitespace-pre-wrap ${
                   turn.role === 'user'
                     ? 'bg-white/5 border-white/10 text-zinc-200 ml-8'
-                    : 'bg-[#0c0c10] border-[#ecb613]/30 text-zinc-100 mr-8'
+                    : 'bg-[#0c0c10] border-[#FFEEC8]/30 text-zinc-100 mr-8'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-[10px] uppercase tracking-wider">
-                  <span className="text-[#ecb613] font-bold">
+                  <span className="text-[#FFEEC8] font-bold">
                     {turn.role === 'user' ? `Cliente (${simPhone})` : 'Agente WhatsApp · Edwin Agudelo'}
                   </span>
                   {turn.stage && (
-                    <span className="px-2 py-0.5 rounded bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30">
+                    <span className="px-2 py-0.5 rounded bg-[#FFEEC8]/15 text-[#FFEEC8] border border-[#FFEEC8]/30">
                       {turn.stage}
                       {turn.handoffToHuman ? ' · HANDOFF' : ''}
                     </span>

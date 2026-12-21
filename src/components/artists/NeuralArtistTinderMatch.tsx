@@ -174,7 +174,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
                         <h3 className="text-base sm:text-lg font-bold font-syne text-white flex items-center gap-2">
-                            <SlidersHorizontal size={16} className="text-[#ecb613]" aria-hidden="true" />
+                            <SlidersHorizontal size={16} className="text-[#FFEEC8]" aria-hidden="true" />
                             <span>Selector Neural de Artista (200 Dimensiones)</span>
                         </h3>
                         <p className="text-xs text-zinc-400">
@@ -186,7 +186,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                         onClick={() => setIsSwipeMode(!isSwipeMode)}
                         className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-zinc-300 flex items-center gap-1.5 transition-all"
                     >
-                        <Sparkles size={12} className="text-[#ecb613]" aria-hidden="true" />
+                        <Sparkles size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                         <span>{isSwipeMode ? 'Vista Cuadrícula' : 'Activar Modo Match Rápido'}</span>
                     </button>
                 </div>
@@ -197,7 +197,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                         <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
                             Formato de Formación (12)
                         </span>
-                        <span className="text-[10px] font-mono text-[#ecb613]">
+                        <span className="text-[10px] font-mono text-[#FFEEC8]">
                             {selectedFormat ?? 'Todos'}
                         </span>
                     </div>
@@ -210,7 +210,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                                     onClick={() => setSelectedFormat(active ? null : f)}
                                     aria-pressed={active}
                                     className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                                        ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613]'
+                                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8]'
                                         : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                                         }`}
                                 >
@@ -226,7 +226,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                     <div className="space-y-2">
                         <div className="flex justify-between text-xs font-mono">
                             <span className="text-zinc-400 uppercase">Presupuesto Música en Vivo:</span>
-                            <strong className="text-[#ecb613] text-sm">{formatEuro(budget)}</strong>
+                            <strong className="text-[#FFEEC8] text-sm">{formatEuro(budget)}</strong>
                         </div>
                         <input
                             type="range"
@@ -237,7 +237,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                             onChange={(e) => setBudget(Number(e.target.value))}
                             aria-label="Presupuesto de música en vivo"
                             aria-valuetext={`${formatEuro(budget)}`}
-                            className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+                            className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
                         />
                         <div className="flex justify-between text-[10px] font-mono text-zinc-500">
                             <span>350 € solista</span>
@@ -255,7 +255,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                             value={province}
                             onChange={(e) => setProvince(e.target.value)}
                             aria-label="Provincia del evento"
-                            className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#ecb613]"
+                            className="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#FFEEC8]"
                         >
                             {PROVINCIAS.map((p) => (
                                 <option key={p} value={p}>
@@ -275,14 +275,14 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
 
             {/* 📱 MODO SWIPE RÁPIDO (TINDER MODE) */}
             {isSwipeMode && activeSwipeArtist && (
-                <div className="max-w-md mx-auto p-4 bg-[#090912] rounded-3xl border border-[#ecb613]/40 shadow-2xl space-y-4 text-center">
+                <div className="max-w-md mx-auto p-4 bg-[#090912] rounded-3xl border border-[#FFEEC8]/40 shadow-2xl space-y-4 text-center">
                     <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black">
                         <img
                             src={activeSwipeArtist.img || activeSwipeArtist.imageUrls?.[0] || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop'}
                             alt={activeSwipeArtist.name}
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#ecb613] text-[#ecb613] font-mono text-xs font-black">
+                        <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FFEEC8] text-[#FFEEC8] font-mono text-xs font-black">
                             {activeSwipeArtist.matchResult.bilateralScore}% Afinidad
                         </div>
                     </div>
@@ -290,10 +290,10 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                     <div className="space-y-1 text-left">
                         <h3 className="text-xl font-bold font-syne text-white">{activeSwipeArtist.name}</h3>
                         <p className="text-xs font-mono text-zinc-400 flex items-center gap-1">
-                            <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" />
+                            <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                             <span>{activeSwipeArtist.province || 'Madrid'}, España</span>
                         </p>
-                        <p className="text-xs font-mono text-[#ecb613]">
+                        <p className="text-xs font-mono text-[#FFEEC8]">
                             {activeSwipeArtist.formats.join(' · ')} · desde {formatEuro(activeSwipeArtist.basePrice)}
                         </p>
                     </div>
@@ -317,7 +317,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                         href={activeSwipeArtist.contactHref || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block w-full py-3.5 bg-[#ecb613] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all shadow-lg text-center"
+                        className="block w-full py-3.5 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all shadow-lg text-center"
                     >
                         Contactar Artista
                     </a>
@@ -362,7 +362,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                             return (
                                 <div
                                     key={artist.id}
-                                    className="rounded-3xl bg-[#090910] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
+                                    className="rounded-3xl bg-[#090910] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
                                 >
                                     <div className="relative aspect-[16/10] bg-black overflow-hidden">
                                         <img
@@ -372,7 +372,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                                         />
 
                                         <div className="absolute top-3 left-3">
-                                            <span className={`px-3 py-1 rounded-full text-xs font-mono font-black backdrop-blur-md border ${isTop ? 'bg-[#ecb613] text-black border-amber-300' : 'bg-black/80 text-[#ecb613] border-[#ecb613]/40'
+                                            <span className={`px-3 py-1 rounded-full text-xs font-mono font-black backdrop-blur-md border ${isTop ? 'bg-[#FFEEC8] text-black border-amber-300' : 'bg-black/80 text-[#FFEEC8] border-[#FFEEC8]/40'
                                                 }`}>
                                                 {matchResult.bilateralScore}% Match
                                             </span>
@@ -385,15 +385,15 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
 
                                     <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                                         <div className="space-y-2">
-                                            <h4 className="text-lg font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                                            <h4 className="text-lg font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                                                 {artist.name}
                                             </h4>
                                             <p className="text-xs text-zinc-400 flex items-center gap-1 font-mono">
-                                                <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" />
+                                                <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                                                 <span>{artist.province || 'Madrid'}, España</span>
                                             </p>
                                             <p className="text-[11px] text-zinc-400 font-mono flex items-center gap-1">
-                                                <Guitar size={12} className="text-[#ecb613]" aria-hidden="true" />
+                                                <Guitar size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                                                 <span>{Array.isArray(artist.formats) && artist.formats.length > 0 ? artist.formats.join(' · ') : ((artist as any).gremioTag || artist.category || 'Música en Directo')}</span>
                                             </p>
 
@@ -412,7 +412,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                                                 href={artist.contactHref || '#'}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="block w-full py-3 bg-[#ecb613] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all text-center"
+                                                className="block w-full py-3 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all text-center"
                                             >
                                                 Contactar Artista
                                             </a>

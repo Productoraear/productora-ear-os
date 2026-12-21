@@ -160,8 +160,8 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
-            <span className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest font-black">
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
+            <span className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black">
               Colecciones Exclusivas de Alta Demanda
             </span>
           </div>
@@ -169,7 +169,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
             onClick={() => setIsSwipeMode(!isSwipeMode)}
             className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-zinc-300 flex items-center gap-1.5 transition-all"
           >
-            <Sparkles size={12} className="text-[#ecb613]" />
+            <Sparkles size={12} className="text-[#FFEEC8]" />
             <span>{isSwipeMode ? 'Vista Cuadrícula Airbnb' : 'Activar Modo Match Rápido'}</span>
           </button>
         </div>
@@ -182,7 +182,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                 key={cat.id}
                 onClick={() => setSelectedHormoziCategory(isSelected ? null : cat.slug)}
                 className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between h-28 relative overflow-hidden group ${isSelected
-                  ? 'bg-gradient-to-br from-[#1c1a0e] to-[#09090d] border-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
+                  ? 'bg-gradient-to-br from-[#1c1a0e] to-[#09090d] border-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
                   : 'bg-[#08080e]/90 border-white/10 hover:border-white/20 hover:bg-[#0c0c14]'
                   }`}
               >
@@ -193,7 +193,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                   </span>
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold font-syne text-white leading-tight group-hover:text-[#ecb613] transition-colors">
+                  <h4 className="text-xs font-bold font-syne text-white leading-tight group-hover:text-[#FFEEC8] transition-colors">
                     {cat.title}
                   </h4>
                   <p className="text-[9px] text-zinc-400 font-mono line-clamp-1 mt-0.5">
@@ -211,7 +211,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
             <h3 className="text-base sm:text-lg font-bold font-syne text-white flex items-center gap-2">
-              <SlidersHorizontal size={16} className="text-[#ecb613]" />
+              <SlidersHorizontal size={16} className="text-[#FFEEC8]" />
               <span>Calibrador Neural de Boda (200 Dimensiones)</span>
             </h3>
             <p className="text-xs text-zinc-400">
@@ -242,7 +242,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
               onChange={(e) => setGuestCount(Number(e.target.value))}
               aria-label="Número de invitados"
               aria-valuetext={`${guestCount} comensales`}
-              className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+              className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>50 íntima</span>
@@ -254,7 +254,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-mono">
               <span className="text-zinc-400 uppercase">Presupuesto Objetivo Total:</span>
-              <strong className="text-[#ecb613] text-sm">{totalBudget.toLocaleString('es-ES')} €</strong>
+              <strong className="text-[#FFEEC8] text-sm">{totalBudget.toLocaleString('es-ES')} €</strong>
             </div>
             <input
               type="range"
@@ -265,7 +265,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
               onChange={(e) => setTotalBudget(Number(e.target.value))}
               aria-label="Presupuesto objetivo total"
               aria-valuetext={`${totalBudget.toLocaleString('es-ES')} euros`}
-              className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+              className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>15.000 € base</span>
@@ -281,7 +281,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
               Tipologías Arquitectónicas (22)
             </span>
-            <span className="text-[10px] font-mono text-[#ecb613]">
+            <span className="text-[10px] font-mono text-[#FFEEC8]">
               {selectedTypologies.length} seleccionadas
             </span>
           </div>
@@ -297,7 +297,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     )
                   }
                   className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                    ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613]'
+                    ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8]'
                     : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                     }`}
                 >
@@ -311,7 +311,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
               Entornos Paisajísticos (14)
             </span>
-            <span className="text-[10px] font-mono text-[#ecb613]">
+            <span className="text-[10px] font-mono text-[#FFEEC8]">
               {selectedEnvironments.length} seleccionados
             </span>
           </div>
@@ -327,7 +327,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     )
                   }
                   className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                    ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613]'
+                    ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8]'
                     : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                     }`}
                 >
@@ -341,7 +341,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
               Estilos Decorativos (16)
             </span>
-            <span className="text-[10px] font-mono text-[#ecb613]">
+            <span className="text-[10px] font-mono text-[#FFEEC8]">
               {selectedStyles.length} seleccionados
             </span>
           </div>
@@ -357,7 +357,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     )
                   }
                   className={`px-3 py-1.5 rounded-full border text-[11px] font-mono transition-all ${active
-                    ? 'bg-[#D94F4F]/15 border-[#D94F4F] text-[#D94F4F]'
+                    ? 'bg-[#E5412D]/15 border-[#E5412D] text-[#E5412D]'
                     : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/30'
                     }`}
                 >
@@ -372,7 +372,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
           <button
             onClick={() => setRequiresOwnKitchen(!requiresOwnKitchen)}
-            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresOwnKitchen ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
+            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresOwnKitchen ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
               }`}
           >
             <span className="block text-[10px] uppercase text-zinc-500">Gastronomía</span>
@@ -381,7 +381,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
           <button
             onClick={() => setRequiresAccommodation(!requiresAccommodation)}
-            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresAccommodation ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
+            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresAccommodation ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
               }`}
           >
             <span className="block text-[10px] uppercase text-zinc-500">Alojamiento</span>
@@ -390,7 +390,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
           <button
             onClick={() => setRequiresCivilLegal(!requiresCivilLegal)}
-            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresCivilLegal ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
+            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresCivilLegal ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
               }`}
           >
             <span className="block text-[10px] uppercase text-zinc-500">Ceremonia</span>
@@ -399,7 +399,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
           <button
             onClick={() => setRequiresAllNightParty(!requiresAllNightParty)}
-            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresAllNightParty ? 'bg-[#ecb613]/10 border-[#ecb613] text-[#ecb613]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
+            className={`p-3 rounded-2xl border text-left text-xs font-mono transition-all ${requiresAllNightParty ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-[#FFEEC8]' : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20'
               }`}
           >
             <span className="block text-[10px] uppercase text-zinc-500">Horario de Fiesta</span>
@@ -410,14 +410,14 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
       {/* 📱 MODO SWIPE RÁPIDO (TINDER MODE) */}
       {isSwipeMode && activeSwipeFinca && (
-        <div className="max-w-md mx-auto p-4 bg-[#090912] rounded-3xl border border-[#ecb613]/40 shadow-2xl space-y-4 text-center">
+        <div className="max-w-md mx-auto p-4 bg-[#090912] rounded-3xl border border-[#FFEEC8]/40 shadow-2xl space-y-4 text-center">
           <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black">
             <img
               src={activeSwipeFinca.img || activeSwipeFinca.imageUrls?.[0] || 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800&auto=format&fit=crop'}
               alt={activeSwipeFinca.name}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#ecb613] text-[#ecb613] font-mono text-xs font-black">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FFEEC8] text-[#FFEEC8] font-mono text-xs font-black">
               {activeSwipeFinca.matchResult.score}% Afinidad
             </div>
           </div>
@@ -425,7 +425,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
           <div className="space-y-1 text-left">
             <h3 className="text-xl font-bold font-syne text-white">{activeSwipeFinca.name}</h3>
             <p className="text-xs font-mono text-zinc-400 flex items-center gap-1">
-              <MapPin size={12} className="text-[#ecb613]" />
+              <MapPin size={12} className="text-[#FFEEC8]" />
               <span>{activeSwipeFinca.province || 'Madrid'}, España</span>
             </p>
           </div>
@@ -450,7 +450,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
           <button
             onClick={() => handleQuickUnlock(activeSwipeFinca)}
             disabled={isUnlocking}
-            className="w-full py-3.5 bg-[#ecb613] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
           >
             <Lock size={14} />
             <span>Desbloquear Teléfono Maître · 1,00 €</span>
@@ -495,7 +495,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
               return (
                 <div
                   key={finca.id}
-                  className="rounded-3xl bg-[#090910] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
+                  className="rounded-3xl bg-[#090910] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
                 >
                   <div className="relative aspect-[16/10] bg-black overflow-hidden">
                     <img
@@ -506,7 +506,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
                     {/* Badge Match Score */}
                     <div className="absolute top-3 left-3">
-                      <span className={`px-3 py-1 rounded-full text-xs font-mono font-black backdrop-blur-md border ${isTop ? 'bg-[#ecb613] text-black border-amber-300' : 'bg-black/80 text-[#ecb613] border-[#ecb613]/40'
+                      <span className={`px-3 py-1 rounded-full text-xs font-mono font-black backdrop-blur-md border ${isTop ? 'bg-[#FFEEC8] text-black border-amber-300' : 'bg-black/80 text-[#FFEEC8] border-[#FFEEC8]/40'
                         }`}>
                         {matchResult.score}% Match
                       </span>
@@ -519,11 +519,11 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
 
                   <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <h4 className="text-lg font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                      <h4 className="text-lg font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                         {finca.name}
                       </h4>
                       <p className="text-xs text-zinc-400 flex items-center gap-1 font-mono">
-                        <MapPin size={12} className="text-[#ecb613]" />
+                        <MapPin size={12} className="text-[#FFEEC8]" />
                         <span>{finca.province || 'Madrid'}, España</span>
                       </p>
 
@@ -542,7 +542,7 @@ export const NeuralFincaTinderMatch: React.FC<NeuralFincaTinderMatchProps> = ({ 
                     <div className="space-y-2 pt-3 border-t border-white/10">
                       <button
                         onClick={() => handleQuickUnlock(finca)}
-                        className="w-full py-3 bg-[#ecb613] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md"
+                        className="w-full py-3 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black font-mono text-xs uppercase rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md"
                       >
                         <Lock size={13} />
                         <span>Contacto Directo Maître · 1,00 €</span>

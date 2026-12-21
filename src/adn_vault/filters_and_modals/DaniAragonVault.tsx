@@ -147,7 +147,7 @@ export const DaniAragonVault: React.FC = () => {
 
       {/* Fondo con brillo atmosférico */}
       <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#a855f7]/10 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#ecb613]/10 blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#FFEEC8]/10 blur-[110px] rounded-full pointer-events-none" />
 
       {/* CABECERA DE LA BÓVEDA */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-6 mb-8">
@@ -219,7 +219,7 @@ export const DaniAragonVault: React.FC = () => {
         <div className="lg:col-span-8 space-y-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-mono text-[#ecb613] font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">
+              <span className="text-[9px] font-mono text-[#FFEEC8] font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">
                 {currentTrack.category}
               </span>
               <span className="text-[9px] font-mono text-white/40">
@@ -241,7 +241,7 @@ export const DaniAragonVault: React.FC = () => {
               className="h-2.5 w-full bg-white/10 rounded-full cursor-pointer relative overflow-hidden group"
             >
               <div 
-                className="h-full bg-gradient-to-r from-purple-500 to-[#ecb613] rounded-full transition-all duration-150"
+                className="h-full bg-gradient-to-r from-purple-500 to-[#FFEEC8] rounded-full transition-all duration-150"
                 style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
               />
             </div>
@@ -372,7 +372,7 @@ export const DaniAragonVault: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 shrink-0 text-xs font-mono">
-                <span className="text-[9px] text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded hidden sm:inline-block">
+                <span className="text-[9px] text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded hidden sm:inline-block">
                   {track.category}
                 </span>
                 <span className="text-white/40">{track.duration}</span>

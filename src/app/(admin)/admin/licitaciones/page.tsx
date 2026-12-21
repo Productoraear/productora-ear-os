@@ -166,7 +166,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ecb613] hover:text-[#ecb613]/80 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] hover:text-[#FFEEC8]/80 transition-colors"
               >
                 <RefreshCw className="w-3 h-3" />
                 Reintentar
@@ -243,7 +243,7 @@ function ListSkeleton(): ReactNode {
 function InlineLoader({ label }: { label: string }): ReactNode {
   return (
     <div className="flex items-center justify-center gap-2 py-8 text-xs font-mono text-zinc-500">
-      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#ecb613]" />
+      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FFEEC8]" />
       <span>Cargando {label}…</span>
     </div>
   );
@@ -256,11 +256,11 @@ function InlineLoader({ label }: { label: string }): ReactNode {
 function KpiCards(): ReactNode {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+      <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
         <div className="flex items-center justify-between pb-2">
           <span className="text-xs font-medium text-zinc-400">Tope Preventivo Legal</span>
-          <div className="w-8 h-8 rounded-lg bg-[#ecb613]/10 flex items-center justify-center">
-            <Landmark className="w-4 h-4 text-[#ecb613]" />
+          <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 flex items-center justify-center">
+            <Landmark className="w-4 h-4 text-[#FFEEC8]" />
           </div>
         </div>
         <div className="text-2xl font-bold font-mono text-white">
@@ -367,7 +367,7 @@ function TenderList({
             placeholder="Buscar ayuntamiento o pliego..."
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+            className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
           />
         </div>
       </div>
@@ -376,11 +376,11 @@ function TenderList({
         {filteredTenders.map((tender) => (
           <div
             key={tender.id}
-            className="p-5 rounded-xl bg-zinc-950/60 border border-zinc-900 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between group space-y-4"
+            className="p-5 rounded-xl bg-zinc-950/60 border border-zinc-900 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between group space-y-4"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#ecb613] font-bold bg-[#ecb613]/10 px-2 py-0.5 rounded border border-[#ecb613]/20">
+                <span className="font-mono text-xs text-[#FFEEC8] font-bold bg-[#FFEEC8]/10 px-2 py-0.5 rounded border border-[#FFEEC8]/20">
                   {tender.id}
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-emerald-400 border border-zinc-800">
@@ -388,7 +388,7 @@ function TenderList({
                 </span>
               </div>
 
-              <h3 className="text-sm font-bold text-white group-hover:text-[#ecb613] transition-colors">
+              <h3 className="text-sm font-bold text-white group-hover:text-[#FFEEC8] transition-colors">
                 {tender.municipality}
               </h3>
               <p className="text-xs text-zinc-300 font-light">{tender.event}</p>
@@ -478,7 +478,7 @@ function ExecutionResultModal({
 
           <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
             <span className="text-zinc-500 text-[10px] block">SELLO CRIPTOGRÁFICO SHA-256</span>
-            <span className="text-[#ecb613] text-[11px] break-all">{result.sha256}</span>
+            <span className="text-[#FFEEC8] text-[11px] break-all">{result.sha256}</span>
           </div>
 
           <div className="space-y-1">
@@ -501,7 +501,7 @@ function ExecutionResultModal({
             <a
               href={result.downloadUrl}
               download={result.filename}
-              className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs font-mono flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Descargar Artefacto</span>
@@ -565,7 +565,7 @@ export default function LicitacionesAdminCatminPage(): ReactNode {
             <span>/</span>
             <span>Finanzas &amp; Legal</span>
             <span>/</span>
-            <span className="text-[#ecb613] font-bold">B2G &amp; Licitaciones</span>
+            <span className="text-[#FFEEC8] font-bold">B2G &amp; Licitaciones</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-syne uppercase mt-1">
             B2G &amp; Contratación Menor (&lt; {SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €)

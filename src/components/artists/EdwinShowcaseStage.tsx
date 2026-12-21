@@ -204,7 +204,7 @@ export function EdwinShowcaseStage({
       >
         <div className="border-b border-white/10 pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFEEC8]">
               02 · Escenario en Directo
             </p>
             <h2 className="mt-1 font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
@@ -220,7 +220,7 @@ export function EdwinShowcaseStage({
         <button
           type="button"
           onClick={() => setActiveVideo(FEATURED_VIDEO)}
-          className="group relative block w-full overflow-hidden rounded-[2px] border border-[#ecb613]/35 bg-[#0A0A0F] text-left"
+          className="group relative block w-full overflow-hidden rounded-[2px] border border-[#FFEEC8]/35 bg-[#0A0A0F] text-left"
         >
           <div className="relative aspect-[16/7] w-full overflow-hidden bg-black">
             <img
@@ -228,15 +228,15 @@ export function EdwinShowcaseStage({
               alt={FEATURED_VIDEO.title}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-black/30 to-transparent" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#ecb613] text-[#030305] transition-transform group-hover:scale-110">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FFEEC8] text-[#080807] transition-transform group-hover:scale-110">
                 <Play strokeWidth={1.5} className="ml-0.5 h-7 w-7 fill-current" />
               </span>
             </div>
             <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                   {FEATURED_VIDEO.subtitle}
                 </p>
                 <h3 className="font-serif text-2xl text-[#F4F1EA]">
@@ -257,7 +257,7 @@ export function EdwinShowcaseStage({
               key={video.id}
               type="button"
               onClick={() => setActiveVideo(video)}
-              className="group overflow-hidden rounded-[2px] border border-white/10 bg-[#0A0A0F] text-left transition-colors hover:border-[#ecb613]/60"
+              className="group overflow-hidden rounded-[2px] border border-white/10 bg-[#0A0A0F] text-left transition-colors hover:border-[#FFEEC8]/60"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-black">
                 <img
@@ -267,7 +267,7 @@ export function EdwinShowcaseStage({
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/35 group-hover:bg-black/20">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ecb613] text-[#030305]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFEEC8] text-[#080807]">
                     <Play strokeWidth={1.5} className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export function EdwinShowcaseStage({
                 </span>
               </div>
               <div className="p-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                   {video.subtitle}
                 </p>
                 <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F4F1EA]">
@@ -291,9 +291,9 @@ export function EdwinShowcaseStage({
         <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Music strokeWidth={1.5} className="h-5 w-5 text-[#ecb613]" />
+              <Music strokeWidth={1.5} className="h-5 w-5 text-[#FFEEC8]" />
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                   Archivo Sonoro Oficial
                 </p>
                 <p className="text-xs text-[#BDBAB3]">
@@ -327,7 +327,7 @@ export function EdwinShowcaseStage({
       >
         <div className="border-b border-white/10 pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFEEC8]">
               03 · Formatos, Ocasiones y Tarifas
             </p>
             <h2 className="mt-1 font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
@@ -342,7 +342,7 @@ export function EdwinShowcaseStage({
         {/* Selector interactivo de músicos adicionales (80 € Madrid / 120 € fuera) */}
         <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               Personaliza el número de músicos adicionales
             </p>
             <p className="text-xs text-[#BDBAB3] tabular-nums">
@@ -356,16 +356,16 @@ export function EdwinShowcaseStage({
             <button
               type="button"
               onClick={() => setInsideMadrid((prev) => !prev)}
-              className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] text-[#F4F1EA] hover:border-[#ecb613]"
+              className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] text-[#F4F1EA] hover:border-[#FFEEC8]"
             >
               {insideMadrid ? 'Zona: Madrid (80 €)' : 'Zona: Fuera de Madrid (120 €)'}
             </button>
-            <div className="inline-flex items-center gap-2 rounded-[2px] border border-white/15 bg-[#030305] px-2 py-1">
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-white/15 bg-[#080807] px-2 py-1">
               <button
                 type="button"
                 aria-label="Restar músico adicional"
                 onClick={() => setExtraMusicians((n) => Math.max(0, n - 1))}
-                className="p-1 text-[#BDBAB3] hover:text-[#ecb613]"
+                className="p-1 text-[#BDBAB3] hover:text-[#FFEEC8]"
               >
                 <Minus strokeWidth={1.5} className="h-3.5 w-3.5" />
               </button>
@@ -376,7 +376,7 @@ export function EdwinShowcaseStage({
                 type="button"
                 aria-label="Añadir músico adicional"
                 onClick={() => setExtraMusicians((n) => Math.min(12, n + 1))}
-                className="p-1 text-[#BDBAB3] hover:text-[#ecb613]"
+                className="p-1 text-[#BDBAB3] hover:text-[#FFEEC8]"
               >
                 <Plus strokeWidth={1.5} className="h-3.5 w-3.5" />
               </button>
@@ -396,10 +396,10 @@ export function EdwinShowcaseStage({
             return (
               <article
                 key={fmt.id}
-                className="flex flex-col justify-between rounded-[2px] border border-white/10 bg-[#08080C] p-5 transition-colors hover:border-[#ecb613]/50"
+                className="flex flex-col justify-between rounded-[2px] border border-white/10 bg-[#08080C] p-5 transition-colors hover:border-[#FFEEC8]/50"
               >
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                     {fmt.musiciansLabel} · {fmt.duration}
                   </span>
                   <h3 className="mt-2 font-serif text-2xl text-[#F4F1EA]">{fmt.title}</h3>
@@ -417,7 +417,7 @@ export function EdwinShowcaseStage({
                   <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3 text-xs text-[#F4F1EA]/85">
                     {fmt.pieces.map((piece) => (
                       <li key={piece} className="flex items-start gap-1.5">
-                        <Sparkles strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" />
+                        <Sparkles strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" />
                         <span>{piece}</span>
                       </li>
                     ))}
@@ -426,7 +426,7 @@ export function EdwinShowcaseStage({
 
                 <Link
                   href={href}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#030305] transition-colors hover:bg-[#f5c83b]"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#f5c83b]"
                 >
                   Seleccionar formato
                   <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
@@ -439,13 +439,13 @@ export function EdwinShowcaseStage({
         {/* Ruleta / Rueda estilo Apple de Ocasiones + Reseñas Reales */}
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-[2px] border border-white/10 bg-[#08080C] p-5 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               Selector de Ocasión (desliza)
             </p>
             <div
               role="listbox"
               aria-label="Ocasiones disponibles"
-              className="h-44 overflow-y-auto snap-y snap-mandatory divide-y divide-white/5 rounded-[2px] border border-white/10 bg-[#030305] px-2"
+              className="h-44 overflow-y-auto snap-y snap-mandatory divide-y divide-white/5 rounded-[2px] border border-white/10 bg-[#080807] px-2"
             >
               {APPLE_WHEEL_OCCASIONS.map((occ) => {
                 const active = selectedOccasion === occ;
@@ -458,7 +458,7 @@ export function EdwinShowcaseStage({
                     onClick={() => setSelectedOccasion(occ)}
                     className={`snap-center flex w-full items-center justify-between px-4 py-3.5 text-left text-sm transition-colors ${
                       active
-                        ? 'font-serif text-lg text-[#ecb613]'
+                        ? 'font-serif text-lg text-[#FFEEC8]'
                         : 'text-[#8E8A80] hover:text-[#F4F1EA]'
                     }`}
                   >
@@ -481,7 +481,7 @@ export function EdwinShowcaseStage({
                 <p className="text-xs leading-relaxed text-[#BDBAB3]">
                   &ldquo;{rev.text}&rdquo;
                 </p>
-                <footer className="font-mono text-[11px] text-[#ecb613]">
+                <footer className="font-mono text-[11px] text-[#FFEEC8]">
                   {rev.author}
                 </footer>
               </blockquote>
@@ -505,11 +505,11 @@ export function EdwinShowcaseStage({
       <section
         id="contratacion"
         aria-label="Contratación y Kit de Prensa"
-        className="rounded-[2px] border border-[#ecb613]/30 bg-[#08080C] p-6 sm:p-10 space-y-6"
+        className="rounded-[2px] border border-[#FFEEC8]/30 bg-[#08080C] p-6 sm:p-10 space-y-6"
       >
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
           <div className="space-y-4">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFEEC8]">
               05 · Contratación &amp; Kit de Prensa
             </p>
             <h2 className="font-serif text-3xl text-[#F4F1EA] sm:text-4xl">
@@ -521,8 +521,8 @@ export function EdwinShowcaseStage({
             </p>
 
             {/* Calendario de disponibilidad conectado a /reservar/solista (bloquea fechas pasadas) */}
-            <div className="rounded-[2px] border border-white/10 bg-[#030305] p-4 space-y-3 max-w-md">
-              <label className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <div className="rounded-[2px] border border-white/10 bg-[#080807] p-4 space-y-3 max-w-md">
+              <label className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                 <Calendar strokeWidth={1.5} className="h-3.5 w-3.5" />
                 Consultar disponibilidad de fecha
               </label>
@@ -532,7 +532,7 @@ export function EdwinShowcaseStage({
                   min={todayIso}
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="flex-1 rounded-[2px] border border-white/15 bg-[#08080C] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#ecb613] focus:outline-none"
+                  className="flex-1 rounded-[2px] border border-white/15 bg-[#08080C] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
                 />
                 <Link
                   href={
@@ -544,7 +544,7 @@ export function EdwinShowcaseStage({
                   className={`inline-flex items-center gap-1.5 rounded-[2px] px-4 py-2 font-mono text-xs font-semibold uppercase ${
                     isPastDate
                       ? 'pointer-events-none bg-white/10 text-[#8E8A80]'
-                      : 'bg-[#ecb613] text-[#030305] hover:bg-[#f5c83b]'
+                      : 'bg-[#FFEEC8] text-[#080807] hover:bg-[#f5c83b]'
                   }`}
                 >
                   Comprobar
@@ -565,7 +565,7 @@ export function EdwinShowcaseStage({
           <div className="flex flex-col gap-3">
             <Link
               href="/presupuesto?artista=edwin-agudelo&aceptacion=90"
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#030305] transition-colors hover:bg-[#f5c83b]"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#f5c83b]"
             >
               Calcular presupuesto y reservar
               <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
@@ -574,27 +574,27 @@ export function EdwinShowcaseStage({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#030305] px-5 py-3.5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#080807] px-5 py-3.5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
             >
-              <MessageCircle strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              <MessageCircle strokeWidth={1.5} className="h-4 w-4 text-[#FFEEC8]" />
               Hablar con Contratación ({CENTRALITA_EAR_OS})
             </a>
             <a
               href={EPK_DRIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-[#F4F1EA]/90 transition-colors hover:border-[#FFEEC8]/50 hover:text-[#FFEEC8]"
             >
-              <FolderDown strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              <FolderDown strokeWidth={1.5} className="h-4 w-4 text-[#FFEEC8]" />
               Descargar Kit de Prensa (Drive)
               <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5 opacity-70" />
             </a>
             <a
               href={RIDER_PDF_URL}
               download="edwin-agudelo-rider-tecnico.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-transparent px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#FFEEC8] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+              className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-transparent px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#FFEEC8] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
             >
-              <FileDown strokeWidth={1.5} className="h-4 w-4 text-[#ecb613]" />
+              <FileDown strokeWidth={1.5} className="h-4 w-4 text-[#FFEEC8]" />
               Descargar Rider Técnico (PDF)
             </a>
           </div>
@@ -611,12 +611,12 @@ export function EdwinShowcaseStage({
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-[2px] border border-[#ecb613]/40 bg-[#050507]"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[2px] border border-[#FFEEC8]/40 bg-[#050507]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div className="min-w-0 pr-4">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                   {activeVideo.subtitle}
                 </p>
                 <h3 className="truncate text-sm font-semibold text-[#F4F1EA]">

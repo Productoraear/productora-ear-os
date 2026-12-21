@@ -117,7 +117,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 `;
 
 export default React.memo(function VanguardFluidBackground({
-    accentColor = '#ecb613',
+    accentColor = '#FFEEC8',
     accentColorSecondary = '#0a0806',
     cursorReactivity = 0.85,
     speed = 1.0,

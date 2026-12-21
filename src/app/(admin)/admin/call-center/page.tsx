@@ -254,14 +254,14 @@ Responde de forma ejecutiva y concisa.`;
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] space-y-6 max-w-7xl mx-auto font-sans">
+    <div className="min-h-screen bg-[#080807] space-y-6 max-w-7xl mx-auto font-sans">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
         <Link href="/admin" className="hover:text-zinc-300 transition-colors">Admin</Link>
         <span>/</span>
         <span>Ventas</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Call Center Outbound</span>
+        <span className="text-[#FFEEC8]">Call Center Outbound</span>
       </div>
 
       {/* Top Header Bar */}
@@ -271,7 +271,7 @@ Responde de forma ejecutiva y concisa.`;
             CALL CENTER &amp; PROSPECCIÓN OUTBOUND
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Consola táctica de telemarketing sobre <span className="text-[#ecb613]">{GRAND_TOTAL_FORMATTED} fichas</span> auditadas • Guiones de objeción y cierre hacia WhatsApp
+            Consola táctica de telemarketing sobre <span className="text-[#FFEEC8]">{GRAND_TOTAL_FORMATTED} fichas</span> auditadas • Guiones de objeción y cierre hacia WhatsApp
           </p>
         </div>
 
@@ -279,7 +279,7 @@ Responde de forma ejecutiva y concisa.`;
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={handleExportCSV}
-            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#ecb613]/40 flex items-center gap-2 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#FFEEC8]/40 flex items-center gap-2 transition-colors"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
             Exportar CSV
@@ -288,7 +288,7 @@ Responde de forma ejecutiva y concisa.`;
             href="/EAR_CALL_CENTER_PROVEEDORES.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/40 text-xs font-mono text-[#ecb613] hover:bg-[#ecb613]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-xs font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             Deck Standalone ({GRAND_TOTAL_FORMATTED})
@@ -298,7 +298,7 @@ Responde de forma ejecutiva y concisa.`;
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Total en Vista</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -313,7 +313,7 @@ Responde de forma ejecutiva y concisa.`;
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">En Conversación</span>
             <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
@@ -328,7 +328,7 @@ Responde de forma ejecutiva y concisa.`;
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Interesados HOT</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -343,7 +343,7 @@ Responde de forma ejecutiva y concisa.`;
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Cerrados / Señal</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
@@ -372,7 +372,7 @@ Responde de forma ejecutiva y concisa.`;
                 placeholder="Buscar por nombre, municipio, provincia..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-black/60 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]/50 font-mono"
+                className="w-full bg-black/60 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]/50 font-mono"
               />
             </div>
             <div className="grid grid-cols-3 gap-2 text-[11px] font-mono">
@@ -423,7 +423,7 @@ Responde de forma ejecutiva y concisa.`;
           <div className="flex-1 overflow-y-auto max-h-[580px] divide-y divide-[#1a1a24]">
             {loading ? (
               <div className="p-8 text-center text-xs font-mono text-zinc-500">
-                <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#ecb613]" />
+                <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#FFEEC8]" />
                 Indexando catálogo de proveedores...
               </div>
             ) : filteredProviders.length === 0 ? (
@@ -439,14 +439,14 @@ Responde de forma ejecutiva y concisa.`;
                     key={p.id}
                     onClick={() => setSelectedId(p.id)}
                     className={`w-full p-3.5 text-left transition-colors flex items-center justify-between gap-3 ${isSelected
-                      ? 'bg-[#ecb613]/10 border-l-2 border-[#ecb613]'
+                      ? 'bg-[#FFEEC8]/10 border-l-2 border-[#FFEEC8]'
                       : 'hover:bg-white/[0.02]'
                       }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-white truncate">{p.name}</span>
-                        <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-zinc-900 border border-zinc-800 text-[#ecb613]">
+                        <span className="text-[9px] font-mono uppercase px-1.5 py-0.2 rounded bg-zinc-900 border border-zinc-800 text-[#FFEEC8]">
                           {p.category}
                         </span>
                       </div>
@@ -475,7 +475,7 @@ Responde de forma ejecutiva y concisa.`;
                           st === 'closed' ? 'bg-purple-400 shadow-[0_0_6px_#c084fc]' :
                             st === 'rejected' ? 'bg-red-400' : 'bg-zinc-600'
                         }`} title={`Estado: ${st}`} />
-                      <ChevronRight className={`w-4 h-4 ${isSelected ? 'text-[#ecb613]' : 'text-zinc-600'}`} />
+                      <ChevronRight className={`w-4 h-4 ${isSelected ? 'text-[#FFEEC8]' : 'text-zinc-600'}`} />
                     </div>
                   </button>
                 );
@@ -492,7 +492,7 @@ Responde de forma ejecutiva y concisa.`;
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1 || loading}
-                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 hover:border-[#ecb613]/50 transition-colors flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 hover:border-[#FFEEC8]/50 transition-colors flex items-center gap-1"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 Ant.
@@ -503,7 +503,7 @@ Responde de forma ejecutiva y concisa.`;
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages || loading}
-                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 hover:border-[#ecb613]/50 transition-colors flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 disabled:opacity-30 hover:border-[#FFEEC8]/50 transition-colors flex items-center gap-1"
               >
                 Sig.
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ Responde de forma ejecutiva y concisa.`;
                       {selectedProvider.name}
                     </h2>
                     <div className="text-xs text-zinc-400 flex items-center gap-2 mt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#ecb613]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" />
                       <span>{selectedProvider.municipality ? `${selectedProvider.municipality}, ` : ''}{selectedProvider.province}</span>
                     </div>
                   </div>
@@ -612,7 +612,7 @@ Responde de forma ejecutiva y concisa.`;
                 <button
                   onClick={() => setActiveTab('audit')}
                   className={`py-3 px-4 border-b-2 font-semibold transition-colors flex items-center gap-1.5 ${activeTab === 'audit'
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                 >
@@ -622,7 +622,7 @@ Responde de forma ejecutiva y concisa.`;
                 <button
                   onClick={() => setActiveTab('pitch')}
                   className={`py-3 px-4 border-b-2 font-semibold transition-colors flex items-center gap-1.5 ${activeTab === 'pitch'
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                 >
@@ -637,7 +637,7 @@ Responde de forma ejecutiva y concisa.`;
                     }
                   }}
                   className={`py-3 px-4 border-b-2 font-semibold transition-colors flex items-center gap-1.5 ${activeTab === 'ai_pitch'
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-transparent text-amber-500/80 hover:text-amber-400'
                     }`}
                 >
@@ -647,7 +647,7 @@ Responde de forma ejecutiva y concisa.`;
                 <button
                   onClick={() => setActiveTab('wa')}
                   className={`py-3 px-4 border-b-2 font-semibold transition-colors flex items-center gap-1.5 ${activeTab === 'wa'
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                 >
@@ -657,7 +657,7 @@ Responde de forma ejecutiva y concisa.`;
                 <button
                   onClick={() => setActiveTab('crm')}
                   className={`py-3 px-4 border-b-2 font-semibold transition-colors flex items-center gap-1.5 ${activeTab === 'crm'
-                    ? 'border-[#ecb613] text-[#ecb613]'
+                    ? 'border-[#FFEEC8] text-[#FFEEC8]'
                     : 'border-transparent text-zinc-500 hover:text-zinc-300'
                     }`}
                 >
@@ -672,7 +672,7 @@ Responde de forma ejecutiva y concisa.`;
                   <div className="space-y-4">
                     {/* Tarjeta de Origen y Enlaces Directos 100% Verificables */}
                     <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-                      <div className="flex items-center justify-between text-xs font-mono text-[#ecb613] font-semibold border-b border-zinc-800 pb-2">
+                      <div className="flex items-center justify-between text-xs font-mono text-[#FFEEC8] font-semibold border-b border-zinc-800 pb-2">
                         <span>ORIGEN DE DATOS & FICHA TÉCNICA VERIFICABLE</span>
                         <span className="text-[10px] text-zinc-400 font-mono">100% AUDITADO</span>
                       </div>
@@ -746,7 +746,7 @@ Responde de forma ejecutiva y concisa.`;
                     </div>
 
                     <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-2">
-                      <div className="flex items-center justify-between text-xs font-mono text-[#ecb613] font-semibold">
+                      <div className="flex items-center justify-between text-xs font-mono text-[#FFEEC8] font-semibold">
                         <span>DIAGNÓSTICO COMERCIAL // AUDITORÍA EAR OS</span>
                         <span className="text-emerald-400">SCORE: 92/100</span>
                       </div>
@@ -767,7 +767,7 @@ Responde de forma ejecutiva y concisa.`;
                 {activeTab === 'pitch' && (
                   <div className="space-y-4 text-xs font-sans">
                     <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-2">
-                      <span className="font-mono font-bold text-[#ecb613] block">PASO 1: Saludo de Autoridad & Halago</span>
+                      <span className="font-mono font-bold text-[#FFEEC8] block">PASO 1: Saludo de Autoridad & Halago</span>
                       <p className="text-zinc-300 leading-relaxed">
                         "Hola <strong>{selectedProvider.name}</strong>, buenos días. Te llamo de <strong>Productora EAR</strong>. Estábamos auditando los mejores proveedores de {selectedProvider.category} en {selectedProvider.province} y tu ficha destaca por su reputación. ¿Tienes un minuto rápido?"
                       </p>
@@ -809,7 +809,7 @@ Responde de forma ejecutiva y concisa.`;
                       <button
                         onClick={() => generateAiPitch(selectedProvider)}
                         disabled={isGeneratingPitch}
-                        className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d4a310] text-black font-mono font-bold text-xs flex items-center gap-2 disabled:opacity-50 transition-colors shrink-0 shadow-lg shadow-amber-950/40"
+                        className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d4a310] text-black font-mono font-bold text-xs flex items-center gap-2 disabled:opacity-50 transition-colors shrink-0 shadow-lg shadow-amber-950/40"
                       >
                         {isGeneratingPitch ? (
                           <>
@@ -839,7 +839,7 @@ Responde de forma ejecutiva y concisa.`;
                             key={idx}
                             disabled={isGeneratingPitch}
                             onClick={() => generateAiPitch(selectedProvider, chip.prompt)}
-                            className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-[#ecb613]/60 hover:text-white transition-all disabled:opacity-40"
+                            className="text-[11px] font-mono px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-[#FFEEC8]/60 hover:text-white transition-all disabled:opacity-40"
                           >
                             {chip.label}
                           </button>
@@ -851,13 +851,13 @@ Responde de forma ejecutiva y concisa.`;
                     <div className="relative p-5 rounded-2xl bg-black/60 border border-white/10 space-y-3">
                       <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2">
                         <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" />
                           Guion Generado para Operador Telefónico
                         </span>
                         {aiPitch && (
                           <button
                             onClick={() => handleCopy(aiPitch, 'ai_pitch')}
-                            className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1"
+                            className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1"
                           >
                             {copiedField === 'ai_pitch' ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                             {copiedField === 'ai_pitch' ? '¡Copiado!' : 'Copiar Guion'}
@@ -867,7 +867,7 @@ Responde de forma ejecutiva y concisa.`;
 
                       {isGeneratingPitch ? (
                         <div className="py-12 flex flex-col items-center justify-center gap-3 text-zinc-400 font-mono text-xs">
-                          <Loader2 className="w-6 h-6 animate-spin text-[#ecb613]" />
+                          <Loader2 className="w-6 h-6 animate-spin text-[#FFEEC8]" />
                           <span>DeepSeek S-Class está formulando la mejor estrategia de cierre...</span>
                         </div>
                       ) : aiPitchError ? (
@@ -898,7 +898,7 @@ Responde de forma ejecutiva y concisa.`;
                             setCustomObjection('');
                           }
                         }}
-                        className="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#ecb613]/50"
+                        className="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#FFEEC8]/50"
                       />
                       <button
                         onClick={() => {
@@ -922,7 +922,7 @@ Responde de forma ejecutiva y concisa.`;
                       <span>Plantilla Pre-Rellenada para {selectedProvider.name}</span>
                       <button
                         onClick={() => handleCopy(getWhatsAppMessage(selectedProvider), 'wa')}
-                        className="text-[#ecb613] hover:underline flex items-center gap-1"
+                        className="text-[#FFEEC8] hover:underline flex items-center gap-1"
                       >
                         {copiedField === 'wa' ? '¡Copiado!' : 'Copiar Texto'}
                       </button>
@@ -946,7 +946,7 @@ Responde de forma ejecutiva y concisa.`;
                             key={st}
                             onClick={() => saveCRM(selectedProvider.id, st, currentCRM.notes)}
                             className={`py-2 px-3 rounded-xl border text-center font-bold transition-all ${currentCRM.status === st
-                              ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                              ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                               : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700'
                               }`}
                           >
@@ -967,7 +967,7 @@ Responde de forma ejecutiva y concisa.`;
                         placeholder="Escribe aquí observaciones, tarifas negociadas, nombre de la persona de contacto..."
                         value={currentCRM.notes}
                         onChange={e => saveCRM(selectedProvider.id, currentCRM.status, e.target.value)}
-                        className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#ecb613]/50"
+                        className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#FFEEC8]/50"
                       />
                     </div>
                   </div>

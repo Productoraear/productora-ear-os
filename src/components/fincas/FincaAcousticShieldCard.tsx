@@ -40,7 +40,7 @@ const FincaAcousticShieldCard: React.FC<FincaAcousticShieldCardProps> = ({
           <span
             className={`w-11 h-11 rounded-xl flex items-center justify-center border ${
               blindada
-                ? 'bg-[#ecb613]/10 border-[#ecb613]/30'
+                ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30'
                 : 'bg-white/[0.03] border-white/10'
             }`}
             role="img"
@@ -54,7 +54,7 @@ const FincaAcousticShieldCard: React.FC<FincaAcousticShieldCardProps> = ({
               <ShieldCheck
                 size={20}
                 strokeWidth={1.75}
-                className="text-[#ecb613]"
+                className="text-[#FFEEC8]"
                 aria-hidden="true"
                 focusable="false"
               />
@@ -74,7 +74,7 @@ const FincaAcousticShieldCard: React.FC<FincaAcousticShieldCardProps> = ({
             </h3>
             <span
               className={`font-mono text-[9px] uppercase tracking-widest ${
-                blindada ? 'text-[#ecb613]' : 'text-white/40'
+                blindada ? 'text-[#FFEEC8]' : 'text-white/40'
               }`}
             >
               {estadoLabel}
@@ -133,7 +133,7 @@ const FincaAcousticShieldCard: React.FC<FincaAcousticShieldCardProps> = ({
       <span
         className={`inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border font-mono text-[9px] uppercase tracking-widest ${
           blindada
-            ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+            ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
             : 'border-white/10 bg-white/[0.03] text-white/50'
         }`}
         role="status"

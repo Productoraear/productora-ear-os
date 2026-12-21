@@ -28,9 +28,9 @@ export interface FixtureGlyphProps {
 
 /** Acento plano por elemento (UNSLOP §4 · paleta OLED S-Class). */
 export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.freeze({
-  dancefloor: '#ecb613',
+  dancefloor: '#FFEEC8',
   cakeTable: '#f4a1c0',
-  bar: '#ecb613',
+  bar: '#FFEEC8',
   stage: '#8b8bf5',
   'tent-3x3': '#d4b46a',
   'tent-6x6': '#d4b46a',
@@ -41,18 +41,18 @@ export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.free
   'bedouin-10x15': '#d4b46a',
   'bedouin-15x20': '#d4b46a',
   'tent-gable': '#cbb078',
-  pergola: '#ecb613',
+  pergola: '#FFEEC8',
   wall: '#a1a1aa',
   'pillar-round': '#cbd5e1',
   'pillar-square': '#cbd5e1',
   'door-swing': '#38bdf8',
   stairs: '#a1a1aa',
   'stage-modular': '#8b8bf5',
-  'u-table': '#ecb613',
-  'oval-presidential': '#ecb613',
-  'cocktail-table': '#ecb613',
-  'bar-curved': '#ecb613',
-  'mobile-bar': '#ecb613',
+  'u-table': '#FFEEC8',
+  'oval-presidential': '#FFEEC8',
+  'cocktail-table': '#FFEEC8',
+  'bar-curved': '#FFEEC8',
+  'mobile-bar': '#FFEEC8',
   'chair-chiavari': '#e8c97a',
   'chair-crossback': '#c89f6d',
   'chair-tiffany': '#e2e8f0',
@@ -68,9 +68,9 @@ export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.free
   pedestal: '#e4d5b7',
   lectern: '#e4d5b7',
   'centerpiece-low': '#57d99a',
-  'candelabra-tall': '#ecb613',
-  photocall: '#ecb613',
-  'photobooth-360': '#ecb613',
+  'candelabra-tall': '#FFEEC8',
+  photocall: '#FFEEC8',
+  'photobooth-360': '#FFEEC8',
   'cake-table': '#f4a1c0',
   'candy-bar': '#f4a1c0',
   'jamon-corner': '#e07a5f',
@@ -92,7 +92,7 @@ export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.free
   'entry-portico': '#e4d5b7',
   'masonry-wall': '#b4aca0',
   'stone-column': '#d6cfc2',
-  'moving-head': '#ecb613',
+  'moving-head': '#FFEEC8',
   'esparto-pouf': '#d9a962',
 });
 
@@ -538,9 +538,9 @@ function renderAisle(style: 'white' | 'jute' | 'persian'): FixtureArtRenderer {
     return (
       <>
         <rect x={0} y={0} width={w} height={h} rx={2} fill={fillMap[style]} stroke={stroke} strokeWidth={strokeWidth} />
-        <rect x={inset} y={inset} width={Math.max(2, w - inset * 2)} height={Math.max(2, h - inset * 2)} fill="none" stroke={style === 'white' ? '#ecb613' : accent} strokeWidth={0.9} strokeDasharray={style === 'jute' ? '2 2' : '4 3'} />
+        <rect x={inset} y={inset} width={Math.max(2, w - inset * 2)} height={Math.max(2, h - inset * 2)} fill="none" stroke={style === 'white' ? '#FFEEC8' : accent} strokeWidth={0.9} strokeDasharray={style === 'jute' ? '2 2' : '4 3'} />
         {style === 'persian' ? (
-          <polygon points={`${w / 2},${h * 0.36} ${w * 0.72},${h * 0.5} ${w / 2},${h * 0.64} ${w * 0.28},${h * 0.5}`} fill="rgba(236,182,19,0.22)" stroke="#ecb613" strokeWidth={0.9} />
+          <polygon points={`${w / 2},${h * 0.36} ${w * 0.72},${h * 0.5} ${w / 2},${h * 0.64} ${w * 0.28},${h * 0.5}`} fill="rgba(236,182,19,0.22)" stroke="#FFEEC8" strokeWidth={0.9} />
         ) : (
           <line x1={w / 2} y1={inset} x2={w / 2} y2={h - inset} stroke={accent} strokeWidth={0.7} strokeOpacity={0.5} />
         )}
@@ -570,7 +570,7 @@ function renderCenterpiece({ w, h, accent, stroke, strokeWidth }: ArtContext): R
         const rad = (deg * Math.PI) / 180;
         return <circle key={deg} cx={r2(cx + Math.cos(rad) * r * 0.5)} cy={r2(cy + Math.sin(rad) * r * 0.5)} r={r2(r * 0.24)} fill="rgba(87,217,154,0.28)" stroke={accent} strokeWidth={0.8} />;
       })}
-      <circle cx={cx} cy={cy} r={r * 0.22} fill="#ecb613" />
+      <circle cx={cx} cy={cy} r={r * 0.22} fill="#FFEEC8" />
     </>
   );
 }
@@ -702,7 +702,7 @@ function renderStringLights({ w, h, accent, stroke, strokeWidth, idPrefix }: Art
       {[0.18, 0.34, 0.5, 0.66, 0.82].map((t, idx) => (
         <g key={t}>
           {/* Halo cálido dorado: guirnalda encendida en la noche */}
-          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(5, h * 0.18)} fill="#ecb613" opacity={0.4} filter={`url(#${idPrefix}-halo)`} />
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(5, h * 0.18)} fill="#FFEEC8" opacity={0.4} filter={`url(#${idPrefix}-halo)`} />
           <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.38 : h * 0.62} r={Math.max(2, h * 0.09)} fill={accent} />
         </g>
       ))}
@@ -718,7 +718,7 @@ function renderStringLightsZigzag({ w, h, accent, stroke, strokeWidth, idPrefix 
       <polyline points={pts} fill="none" stroke={accent} strokeWidth={1.2} />
       {[0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88].map((t, idx) => (
         <g key={t}>
-          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(5, Math.min(w, h) * 0.13)} fill="#ecb613" opacity={0.4} filter={`url(#${idPrefix}-halo)`} />
+          <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(5, Math.min(w, h) * 0.13)} fill="#FFEEC8" opacity={0.4} filter={`url(#${idPrefix}-halo)`} />
           <circle cx={w * t} cy={idx % 2 === 0 ? h * 0.35 : h * 0.68} r={Math.max(2, Math.min(w, h) * 0.06)} fill={accent} />
         </g>
       ))}
@@ -951,7 +951,7 @@ function renderTentTransparent({ w, h, accent, stroke, strokeWidth, idPrefix }: 
       ].map(([x1, y1, dx, dy], idx) => (
         <g key={idx}>
           <line x1={x1} y1={y1} x2={x1 + dx} y2={y1 + dy} stroke="#e0f2fe" strokeWidth={0.8} strokeOpacity={0.75} />
-          <circle cx={x1 + dx} cy={y1 + dy} r={1.1} fill="#ecb613" />
+          <circle cx={x1 + dx} cy={y1 + dy} r={1.1} fill="#FFEEC8" />
         </g>
       ))}
     </>
@@ -982,12 +982,12 @@ function renderEntryPortico({ w, h, accent, stroke, strokeWidth, idPrefix }: Art
         strokeOpacity={0.85}
       />
       {/* Clave dorada central del arco */}
-      <rect x={w * 0.46} y={h * 0.14} width={w * 0.08} height={h * 0.24} rx={1} fill="#ecb613" stroke="#78560a" strokeWidth={0.6} />
+      <rect x={w * 0.46} y={h * 0.14} width={w * 0.08} height={h * 0.24} rx={1} fill="#FFEEC8" stroke="#78560a" strokeWidth={0.6} />
       {/* Dos columnas laterales monumentales */}
       <rect x={w * 0.06} y={colY} width={colW} height={colH} rx={2} fill={`url(#${idPrefix}-stone)`} stroke={stroke} strokeWidth={strokeWidth} />
-      <circle cx={w * 0.06 + colW / 2} cy={h / 2} r={Math.min(colW, colH) * 0.3} fill="none" stroke="#ecb613" strokeWidth={0.85} />
+      <circle cx={w * 0.06 + colW / 2} cy={h / 2} r={Math.min(colW, colH) * 0.3} fill="none" stroke="#FFEEC8" strokeWidth={0.85} />
       <rect x={w * 0.94 - colW} y={colY} width={colW} height={colH} rx={2} fill={`url(#${idPrefix}-stone)`} stroke={stroke} strokeWidth={strokeWidth} />
-      <circle cx={w * 0.94 - colW / 2} cy={h / 2} r={Math.min(colW, colH) * 0.3} fill="none" stroke="#ecb613" strokeWidth={0.85} />
+      <circle cx={w * 0.94 - colW / 2} cy={h / 2} r={Math.min(colW, colH) * 0.3} fill="none" stroke="#FFEEC8" strokeWidth={0.85} />
     </>
   );
 }
@@ -1068,7 +1068,7 @@ function renderStoneColumn({ w, h, accent, stroke, strokeWidth, idPrefix }: ArtC
         );
       })}
       {/* Rosetón cenital del capitel */}
-      <circle cx={cx} cy={cy} r={shaftR * 0.4} fill="#b4aca0" stroke="#ecb613" strokeWidth={0.65} />
+      <circle cx={cx} cy={cy} r={shaftR * 0.4} fill="#b4aca0" stroke="#FFEEC8" strokeWidth={0.65} />
     </>
   );
 }
@@ -1079,22 +1079,22 @@ function renderMovingHead({ w, h, stroke, strokeWidth, idPrefix }: ArtContext): 
   const r = Math.min(w, h) * 0.34;
   return (
     <>
-      {/* Haz cálido #ecb613 difuminado con feGaussianBlur */}
+      {/* Haz cálido #FFEEC8 difuminado con feGaussianBlur */}
       <polygon
         points={`${cx - r * 0.35},${cy} ${cx + r * 0.35},${cy} ${cx + r * 2.1},${cy - r * 2.4} ${cx - r * 2.1},${cy - r * 2.4}`}
         fill={`url(#${idPrefix}-beam)`}
         opacity={0.72}
         filter={`url(#${idPrefix}-halo)`}
       />
-      <circle cx={cx} cy={cy} r={Math.max(8, r * 1.9)} fill="#ecb613" opacity={0.34} filter={`url(#${idPrefix}-halo)`} />
+      <circle cx={cx} cy={cy} r={Math.max(8, r * 1.9)} fill="#FFEEC8" opacity={0.34} filter={`url(#${idPrefix}-halo)`} />
       {/* Base de anclaje a truss + sombra */}
       <rect x={cx - r * 0.95} y={cy - r * 0.85} width={r * 1.9} height={r * 1.7} rx={2.5} fill="#14141a" stroke={stroke} strokeWidth={strokeWidth * 0.9} filter={`url(#${idPrefix}-shadow)`} />
       {/* Horquilla U lateral de cabeza móvil */}
-      <rect x={cx - r * 1.05} y={cy - r * 0.42} width={r * 0.3} height={r * 0.84} rx={1} fill="#3f3f46" stroke="#ecb613" strokeWidth={0.65} />
-      <rect x={cx + r * 0.75} y={cy - r * 0.42} width={r * 0.3} height={r * 0.84} rx={1} fill="#3f3f46" stroke="#ecb613" strokeWidth={0.65} />
+      <rect x={cx - r * 1.05} y={cy - r * 0.42} width={r * 0.3} height={r * 0.84} rx={1} fill="#3f3f46" stroke="#FFEEC8" strokeWidth={0.65} />
+      <rect x={cx + r * 0.75} y={cy - r * 0.42} width={r * 0.3} height={r * 0.84} rx={1} fill="#3f3f46" stroke="#FFEEC8" strokeWidth={0.65} />
       {/* Cabezal óptico LED circular */}
-      <circle cx={cx} cy={cy} r={r * 0.68} fill="#272730" stroke="#ecb613" strokeWidth={1.1} />
-      <circle cx={cx} cy={cy} r={r * 0.38} fill="#ecb613" />
+      <circle cx={cx} cy={cy} r={r * 0.68} fill="#272730" stroke="#FFEEC8" strokeWidth={1.1} />
+      <circle cx={cx} cy={cy} r={r * 0.38} fill="#FFEEC8" />
       <circle cx={cx} cy={cy} r={r * 0.18} fill="#fef08a" />
     </>
   );
@@ -1260,11 +1260,11 @@ function FixtureSharedDefs({ idPrefix }: { readonly idPrefix: string }) {
         <stop offset="55%" stopColor="#49443d" />
         <stop offset="100%" stopColor="#322f2a" />
       </linearGradient>
-      {/* Cabeza móvil LED: haz cálido #ecb613 */}
+      {/* Cabeza móvil LED: haz cálido #FFEEC8 */}
       <linearGradient id={`${idPrefix}-beam`} x1="0.5" y1="1" x2="0.5" y2="0">
-        <stop offset="0%" stopColor="#ecb613" stopOpacity="0.85" />
+        <stop offset="0%" stopColor="#FFEEC8" stopOpacity="0.85" />
         <stop offset="55%" stopColor="#f7cb45" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#ecb613" stopOpacity="0" />
+        <stop offset="100%" stopColor="#FFEEC8" stopOpacity="0" />
       </linearGradient>
       {/* Puf de esparto: fibra natural trenzada */}
       <radialGradient id={`${idPrefix}-esparto`} cx="45%" cy="40%" r="70%">
@@ -1370,8 +1370,8 @@ export default function FixtureGlyph({ fixture, metersToPx, selected, onSelect }
 
       {locked ? (
         <g transform={`translate(${boxW - 10} 2)`} aria-hidden="true">
-          <rect x={0} y={4} width={8} height={6} rx={1.5} fill="#07070a" stroke="#ecb613" strokeWidth={1} />
-          <path d="M 2 4 V 2.5 A 2 2 0 0 1 6 2.5 V 4" fill="none" stroke="#ecb613" strokeWidth={1} />
+          <rect x={0} y={4} width={8} height={6} rx={1.5} fill="#07070a" stroke="#FFEEC8" strokeWidth={1} />
+          <path d="M 2 4 V 2.5 A 2 2 0 0 1 6 2.5 V 4" fill="none" stroke="#FFEEC8" strokeWidth={1} />
         </g>
       ) : null}
 

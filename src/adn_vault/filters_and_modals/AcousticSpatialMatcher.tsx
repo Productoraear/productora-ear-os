@@ -94,16 +94,16 @@ export const AcousticSpatialMatcher: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#08080a] border border-[#ecb613]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_50px_rgba(236,182,19,0.1)] space-y-10 text-white font-sans">
+    <div className="w-full bg-[#08080a] border border-[#FFEEC8]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_50px_rgba(236,182,19,0.1)] space-y-10 text-white font-sans">
       
       {/* HEADER MATCHMAKER */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-8">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase">
             <Sparkles className="w-3.5 h-3.5" /> RECOMENDADOR ACÚSTICO & INVENTARIO ACTIVO
           </div>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight uppercase">
-            Match Acústico <span className="text-[#ecb613] italic">Por Espacio</span>
+            Match Acústico <span className="text-[#FFEEC8] italic">Por Espacio</span>
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-xl">
             Ajusta los metros cuadrados de tu salón o finca. El algoritmo calcula la presión sonora requerida (12 W/pax) y te asigna el equipamiento exacto disponible en inventario.
@@ -111,7 +111,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 bg-black/60 border border-white/10 px-5 py-3 rounded-2xl">
-          <Calendar className="w-4 h-4 text-[#ecb613]" />
+          <Calendar className="w-4 h-4 text-[#FFEEC8]" />
           <div>
             <span className="text-[9px] uppercase tracking-widest text-slate-500 font-bold block">Fecha del Evento</span>
             <input 
@@ -131,9 +131,9 @@ export const AcousticSpatialMatcher: React.FC = () => {
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <label className="text-xs font-mono uppercase tracking-widest text-slate-300 flex items-center gap-2">
-              <Maximize2 className="w-4 h-4 text-[#ecb613]" /> Superficie del Espacio (m²)
+              <Maximize2 className="w-4 h-4 text-[#FFEEC8]" /> Superficie del Espacio (m²)
             </label>
-            <span className="text-2xl font-black text-[#ecb613] font-mono">{m2} m²</span>
+            <span className="text-2xl font-black text-[#FFEEC8] font-mono">{m2} m²</span>
           </div>
           <input 
             type="range"
@@ -142,7 +142,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
             step="5"
             value={m2}
             onChange={(e) => setM2(parseInt(e.target.value, 10))}
-            className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+            className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
           />
           <div className="flex justify-between text-[10px] text-slate-500 font-mono">
             <span>15 m² (Salón Íntimo)</span>
@@ -155,7 +155,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <label className="text-xs font-mono uppercase tracking-widest text-slate-300 flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#ecb613]" /> Asistentes / Aforo (PAX)
+              <Users className="w-4 h-4 text-[#FFEEC8]" /> Asistentes / Aforo (PAX)
             </label>
             <span className="text-2xl font-black text-white font-mono">{pax} PAX</span>
           </div>
@@ -185,7 +185,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
             onClick={() => setSelectedBrand(brand)}
             className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase transition-all shrink-0 cursor-pointer ${
               selectedBrand === brand 
-                ? 'bg-[#ecb613] text-black shadow-md' 
+                ? 'bg-[#FFEEC8] text-black shadow-md' 
                 : 'bg-white/5 text-slate-400 hover:text-white border border-white/5'
             }`}
           >
@@ -195,22 +195,22 @@ export const AcousticSpatialMatcher: React.FC = () => {
       </div>
 
       {/* RESULTADO DEL CÁLCULO & RECOMENDACIÓN MATCH */}
-      <div className="bg-gradient-to-br from-[#121216] to-[#0a0a0c] border border-[#ecb613]/20 rounded-[2.5rem] p-6 md:p-10 space-y-8">
+      <div className="bg-gradient-to-br from-[#121216] to-[#0a0a0c] border border-[#FFEEC8]/20 rounded-[2.5rem] p-6 md:p-10 space-y-8">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 border-b border-white/10 pb-6">
           <div>
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-[0.3em] font-black">Configuración Óptima Detectada</span>
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-[0.3em] font-black">Configuración Óptima Detectada</span>
             <h3 className="text-2xl md:text-4xl font-black mt-1 text-white">
               {recommendation.recommendedSoundPack.name}
             </h3>
             <p className="text-xs text-slate-400 font-mono mt-2 flex items-center gap-2">
-              <Info className="w-4 h-4 text-[#ecb613] shrink-0" />
+              <Info className="w-4 h-4 text-[#FFEEC8] shrink-0" />
               {recommendation.explanation}
             </p>
           </div>
 
           <div className="text-left lg:text-right bg-black/50 p-4 rounded-2xl border border-white/5">
             <span className="text-[10px] text-slate-500 font-mono uppercase block">Presupuesto Sugerido Pack</span>
-            <span className="text-3xl font-display font-black text-[#ecb613]">{recommendation.estimatedBasePrice} €</span>
+            <span className="text-3xl font-display font-black text-[#FFEEC8]">{recommendation.estimatedBasePrice} €</span>
             <span className="text-[9px] text-slate-400 block font-mono">Garantía Reserva: 0.50 €</span>
           </div>
         </div>
@@ -220,9 +220,9 @@ export const AcousticSpatialMatcher: React.FC = () => {
           
           {/* P.A. */}
           <div className="bg-black/60 border border-white/5 p-4 rounded-2xl space-y-3">
-            <div className="flex justify-between items-center text-[#ecb613]">
+            <div className="flex justify-between items-center text-[#FFEEC8]">
               <Speaker className="w-5 h-5" />
-              <span className="text-[9px] font-mono font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">P.A. Principal</span>
+              <span className="text-[9px] font-mono font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">P.A. Principal</span>
             </div>
             <div>
               <p className="font-bold text-sm text-white">{recommendation.recommendedSoundPack.name}</p>
@@ -238,9 +238,9 @@ export const AcousticSpatialMatcher: React.FC = () => {
 
           {/* MESAS */}
           <div className="bg-black/60 border border-white/5 p-4 rounded-2xl space-y-3">
-            <div className="flex justify-between items-center text-[#ecb613]">
+            <div className="flex justify-between items-center text-[#FFEEC8]">
               <Sliders className="w-5 h-5" />
-              <span className="text-[9px] font-mono font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">Mezcla Digital</span>
+              <span className="text-[9px] font-mono font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">Mezcla Digital</span>
             </div>
             <div>
               <p className="font-bold text-sm text-white">{recommendation.recommendedMixer.name}</p>
@@ -256,9 +256,9 @@ export const AcousticSpatialMatcher: React.FC = () => {
 
           {/* MICRÓFONOS */}
           <div className="bg-black/60 border border-white/5 p-4 rounded-2xl space-y-3">
-            <div className="flex justify-between items-center text-[#ecb613]">
+            <div className="flex justify-between items-center text-[#FFEEC8]">
               <Mic2 className="w-5 h-5" />
-              <span className="text-[9px] font-mono font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">Microfonía RF</span>
+              <span className="text-[9px] font-mono font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">Microfonía RF</span>
             </div>
             <div>
               <p className="font-bold text-sm text-white">{recommendation.recommendedMics.name}</p>
@@ -274,9 +274,9 @@ export const AcousticSpatialMatcher: React.FC = () => {
 
           {/* ILUMINACIÓN */}
           <div className="bg-black/60 border border-white/5 p-4 rounded-2xl space-y-3">
-            <div className="flex justify-between items-center text-[#ecb613]">
+            <div className="flex justify-between items-center text-[#FFEEC8]">
               <Zap className="w-5 h-5" />
-              <span className="text-[9px] font-mono font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">Iluminación</span>
+              <span className="text-[9px] font-mono font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">Iluminación</span>
             </div>
             <div>
               <p className="font-bold text-sm text-white">{recommendation.recommendedLighting.name}</p>
@@ -303,7 +303,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
             disabled={isReserving || InventoryEngine.getAvailableStock(recommendation.recommendedSoundPack.id) === 0}
             className={`w-full sm:w-auto px-10 py-4 font-black uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-3 shadow-xl cursor-pointer ${
               InventoryEngine.getAvailableStock(recommendation.recommendedSoundPack.id) > 0
-                ? 'bg-[#ecb613] hover:bg-[#d4a210] text-black shadow-[#ecb613]/20 active:scale-95'
+                ? 'bg-[#FFEEC8] hover:bg-[#d4a210] text-black shadow-[#FFEEC8]/20 active:scale-95'
                 : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
             }`}
           >
@@ -319,7 +319,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
       <div className="space-y-6">
         <div className="flex justify-between items-center">
           <h3 className="text-xl font-bold uppercase tracking-tight flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#ecb613]" /> Catálogo de Inventario en Tiempo Real
+            <Layers className="w-5 h-5 text-[#FFEEC8]" /> Catálogo de Inventario en Tiempo Real
           </h3>
           <span className="text-xs font-mono text-slate-400">10 Unidades Base / Ítem</span>
         </div>
@@ -330,11 +330,11 @@ export const AcousticSpatialMatcher: React.FC = () => {
             return (
               <div 
                 key={item.id}
-                className="bg-black/50 border border-white/10 hover:border-[#ecb613]/40 p-6 rounded-3xl space-y-4 transition-all flex flex-col justify-between"
+                className="bg-black/50 border border-white/10 hover:border-[#FFEEC8]/40 p-6 rounded-3xl space-y-4 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-wider">{item.category}</span>
+                    <span className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider">{item.category}</span>
                     <span className="text-[10px] font-mono text-slate-400 uppercase bg-white/5 px-2 py-0.5 rounded">{item.brand}</span>
                   </div>
                   <h4 className="font-bold text-base text-white">{item.name}</h4>
@@ -367,7 +367,7 @@ export const AcousticSpatialMatcher: React.FC = () => {
                     disabled={isReserving || available === 0}
                     className={`w-full py-2.5 font-bold uppercase text-[10px] tracking-widest rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       available > 0 
-                        ? 'bg-white/10 hover:bg-[#ecb613] hover:text-black text-white' 
+                        ? 'bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white' 
                         : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'
                     }`}
                   >

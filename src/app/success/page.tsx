@@ -161,7 +161,7 @@ function SuccessVoucherContent() {
     sessionId !== 'EAR-LOCAL-DEMO' && syncState === 'confirmed';
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white py-24 px-4 sm:px-6 lg:px-8 selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white py-24 px-4 sm:px-6 lg:px-8 selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-4xl mx-auto">
         {/* 1. HERO SUCCESS BANNER */}
         <div className="text-center mb-10">
@@ -169,12 +169,12 @@ function SuccessVoucherContent() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-[#ecb613] to-[#ffd471] flex items-center justify-center shadow-[0_0_40px_rgba(236,182,19,0.5)]"
+            className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-[#FFEEC8] to-[#ffd471] flex items-center justify-center shadow-[0_0_40px_rgba(236,182,19,0.5)]"
           >
             <CheckCircle2 className="w-12 h-12 text-black" />
           </motion.div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             Transacción Verificada &amp; Compromiso Protegido
           </div>
@@ -188,7 +188,7 @@ function SuccessVoucherContent() {
 
           <div className="mt-4 min-h-[36px] flex items-center justify-center text-xs font-mono">
             {syncState === 'confirming' ? (
-              <span className="inline-flex items-center gap-2 text-[#ecb613]">
+              <span className="inline-flex items-center gap-2 text-[#FFEEC8]">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 Validando expediente de presupuesto...
               </span>
@@ -209,7 +209,7 @@ function SuccessVoucherContent() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           id="voucher-certificate"
-          className="bg-gradient-to-b from-[#111] via-[#090909] to-[#0c0c0c] border-2 border-[#ecb613]/60 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(0,0,0,0.9)] relative overflow-hidden mb-8"
+          className="bg-gradient-to-b from-[#111] via-[#090909] to-[#0c0c0c] border-2 border-[#FFEEC8]/60 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(0,0,0,0.9)] relative overflow-hidden mb-8"
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/[0.015] font-black text-9xl font-syne select-none pointer-events-none">
             EAR OS
@@ -217,7 +217,7 @@ function SuccessVoucherContent() {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-white/10 gap-4 relative z-10">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] font-bold block">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] font-bold block">
                 Comprobante Oficial de Reserva
               </span>
               <h2 className="text-xl sm:text-2xl font-bold font-syne text-white">
@@ -230,7 +230,7 @@ function SuccessVoucherContent() {
                 Localizador de Reserva
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-lg sm:text-xl font-mono font-black text-[#ecb613]">
+                <span className="text-lg sm:text-xl font-mono font-black text-[#FFEEC8]">
                   {localizerId}
                 </span>
                 <button
@@ -283,7 +283,7 @@ function SuccessVoucherContent() {
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-neutral-400">NIF Mercantil:</span>
-                <span className="text-[#ecb613] font-bold">B87910311</span>
+                <span className="text-[#FFEEC8] font-bold">B87910311</span>
               </div>
               <div className="flex justify-between border-b border-white/5 pb-2">
                 <span className="text-neutral-400">Seguro de RC:</span>
@@ -301,7 +301,7 @@ function SuccessVoucherContent() {
           </div>
 
           <div className="p-4 rounded-2xl bg-black/50 border border-white/10 mb-8 relative z-10">
-            <h4 className="text-xs font-bold text-[#ecb613] font-mono uppercase tracking-wider mb-1 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-[#FFEEC8] font-mono uppercase tracking-wider mb-1 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" /> Cobertura y Compromiso Técnico Productora EAR
             </h4>
             <p className="text-xs text-neutral-300 leading-relaxed">
@@ -315,7 +315,7 @@ function SuccessVoucherContent() {
                 onClick={handlePrint}
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-all flex items-center justify-center gap-2 border border-white/10 w-full sm:w-auto cursor-pointer"
               >
-                <Printer className="w-4 h-4 text-[#ecb613]" /> Imprimir Certificado
+                <Printer className="w-4 h-4 text-[#FFEEC8]" /> Imprimir Certificado
               </button>
 
               {isDossierUnlocked ? (
@@ -323,7 +323,7 @@ function SuccessVoucherContent() {
                   href={dossierHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30 font-semibold text-xs transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
+                  className="px-5 py-3 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30 font-semibold text-xs transition-all flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
                   <FileText className="w-4 h-4" /> Ver Dossier Oficial (PDF)
                 </a>
@@ -334,7 +334,7 @@ function SuccessVoucherContent() {
                   aria-disabled="true"
                   className="px-5 py-3 rounded-xl bg-white/5 text-neutral-400 border border-white/10 font-semibold text-xs flex items-center justify-center gap-2 w-full sm:w-auto cursor-not-allowed opacity-70"
                 >
-                  <Lock className="w-4 h-4 text-[#ecb613]" />{' '}
+                  <Lock className="w-4 h-4 text-[#FFEEC8]" />{' '}
                   {syncState === 'confirming'
                     ? 'Verificando pago...'
                     : 'Dossier PDF bloqueado (requiere pago confirmado)'}
@@ -355,7 +355,7 @@ function SuccessVoucherContent() {
               href={`https://wa.me/34693693048?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 w-full sm:w-auto"
+              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-extrabold text-xs sm:text-sm hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 w-full sm:w-auto"
             >
               <PhoneCall className="w-4 h-4" /> Notificar a Centralita WhatsApp
             </a>
@@ -365,7 +365,7 @@ function SuccessVoucherContent() {
         {/* 3. PRÓXIMOS PASOS */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
           <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10">
-            <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black text-xs font-bold flex items-center justify-center mb-3">
+            <span className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black text-xs font-bold flex items-center justify-center mb-3">
               1
             </span>
             <h4 className="text-sm font-bold text-white mb-1">
@@ -377,7 +377,7 @@ function SuccessVoucherContent() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10">
-            <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black text-xs font-bold flex items-center justify-center mb-3">
+            <span className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black text-xs font-bold flex items-center justify-center mb-3">
               2
             </span>
             <h4 className="text-sm font-bold text-white mb-1">Ficha y Rider</h4>
@@ -387,7 +387,7 @@ function SuccessVoucherContent() {
           </div>
 
           <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10">
-            <span className="w-6 h-6 rounded-full bg-[#ecb613] text-black text-xs font-bold flex items-center justify-center mb-3">
+            <span className="w-6 h-6 rounded-full bg-[#FFEEC8] text-black text-xs font-bold flex items-center justify-center mb-3">
               3
             </span>
             <h4 className="text-sm font-bold text-white mb-1">
@@ -403,7 +403,7 @@ function SuccessVoucherContent() {
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-[#FFEEC8] transition-colors"
           >
             <ArrowRight className="w-3.5 h-3.5 rotate-180" /> Volver al Inicio de Productora EAR
           </Link>
@@ -418,7 +418,7 @@ export default function SuccessPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-black flex items-center justify-center">
-          <div className="w-10 h-10 border-4 border-[#ecb613]/30 border-t-[#ecb613] rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-[#FFEEC8]/30 border-t-[#FFEEC8] rounded-full animate-spin" />
         </div>
       }
     >

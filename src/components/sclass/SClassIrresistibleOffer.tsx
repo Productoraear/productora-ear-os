@@ -102,15 +102,15 @@ export default React.memo(function SClassIrresistibleOffer({
   };
 
   return (
-    <section className="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-[#030305] text-white border-t border-b border-white/10">
+    <section className="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-[#080807] text-white border-t border-b border-white/10">
       {/* Luz ambiental sutil Diamante Rojo y Cyan */}
-      <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-radial from-[#D94F4F]/15 via-[#258DCD]/10 to-transparent blur-[140px]" />
+      <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-radial from-[#E5412D]/15 via-[#BDBAB3]/10 to-transparent blur-[140px]" />
 
       <div className="relative mx-auto max-w-5xl space-y-16">
 
         {/* ── PASO 1: LA PROMESA TRANSFORMACIONAL (Lo que compran, no el producto) ── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D94F4F]/50 bg-[#D94F4F]/10 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#D94F4F]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5412D]/50 bg-[#E5412D]/10 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#E5412D]">
             <Sparkles size={13} />
             <span>{promiseBadge}</span>
           </div>
@@ -127,10 +127,10 @@ export default React.memo(function SClassIrresistibleOffer({
           {benefits.map((b, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-white/10 bg-[#09090e] p-6 space-y-3 hover:border-[#D94F4F]/40 transition-colors"
+              className="rounded-2xl border border-white/10 bg-[#09090e] p-6 space-y-3 hover:border-[#E5412D]/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D94F4F]/15 font-mono text-xs font-bold text-[#D94F4F]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E5412D]/15 font-mono text-xs font-bold text-[#E5412D]">
                   0{i + 1}
                 </span>
                 <h3 className="font-syne text-base font-bold uppercase text-white tracking-wide">
@@ -147,7 +147,7 @@ export default React.memo(function SClassIrresistibleOffer({
         {/* ── PASO 3: ENTREGABLES EXACTOS Y MEDIBLES (Lo tangible) ── */}
         <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-[#0a0a12] to-[#050507] p-8 sm:p-12 space-y-8">
           <div className="space-y-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#AAD6CD]">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FFEEC8]">
               {deliverablesBadge}
             </span>
             <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
@@ -159,9 +159,9 @@ export default React.memo(function SClassIrresistibleOffer({
             {deliverables.map((d, i) => (
               <div
                 key={i}
-                className="flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.02] p-4 hover:border-[#AAD6CD]/30 transition-colors"
+                className="flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.02] p-4 hover:border-[#FFEEC8]/30 transition-colors"
               >
-                <CheckCircle2 size={20} className="text-[#D94F4F] shrink-0 mt-0.5" />
+                <CheckCircle2 size={20} className="text-[#E5412D] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-mono text-xs font-bold uppercase text-white tracking-wide">{d.spec}</p>
                   <p className="text-xs text-white/60 font-sans mt-0.5 leading-relaxed">{d.detail}</p>
@@ -172,10 +172,10 @@ export default React.memo(function SClassIrresistibleOffer({
         </div>
 
         {/* ── PASO 4: EL PRECIO ANCLADO (Solo aquí, después de entender el valor) ── */}
-        <div className="relative rounded-3xl border-2 border-[#D94F4F] bg-[#09090d] p-8 sm:p-12 shadow-[0_0_60px_rgba(255,43,68,0.2)]">
+        <div className="relative rounded-3xl border-2 border-[#E5412D] bg-[#09090d] p-8 sm:p-12 shadow-[0_0_60px_rgba(255,43,68,0.2)]">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 text-center md:text-left">
-              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#D94F4F] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#E5412D] font-bold">
                 Inversión Total Garantizada
               </span>
               {priceAnchor.totalValueEstimate && (
@@ -191,7 +191,7 @@ export default React.memo(function SClassIrresistibleOffer({
                   {priceAnchor.periodOrFormat}
                 </span>
               </div>
-              <p className="font-mono text-xs text-[#AAD6CD]">
+              <p className="font-mono text-xs text-[#FFEEC8]">
                 Bloqueo Inmediato de Fecha con depósito de solo <strong>{priceAnchor.depositAmount}</strong>
               </p>
             </div>
@@ -199,7 +199,7 @@ export default React.memo(function SClassIrresistibleOffer({
             <div className="flex flex-col items-center md:items-end gap-3 shrink-0">
               <a
                 href={scarcity.checkoutUrl}
-                className="rounded-xl bg-[#D94F4F] px-8 py-4 font-mono text-xs font-black uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(255,43,68,0.4)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-3 cursor-pointer"
+                className="rounded-xl bg-[#E5412D] px-8 py-4 font-mono text-xs font-black uppercase tracking-[0.2em] text-white shadow-[0_0_30px_rgba(255,43,68,0.4)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-3 cursor-pointer"
               >
                 <Lock size={15} />
                 <span>{scarcity.ctaPrimaryText}</span>
@@ -215,11 +215,11 @@ export default React.memo(function SClassIrresistibleOffer({
 
         {/* ── PASO 5: LA GARANTÍA (Elimina el miedo a decidir) ── */}
         <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#AAD6CD]/10 border border-[#AAD6CD]/30 text-[#AAD6CD]">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
             <ShieldCheck size={36} />
           </div>
           <div className="space-y-1 text-center sm:text-left">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#AAD6CD] font-bold">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8] font-bold">
               {guarantee.badgeText || "GARANTÍA SOBERANA RIESGO CERO"}
             </span>
             <h4 className="font-syne text-lg sm:text-xl font-bold uppercase text-white">
@@ -234,7 +234,7 @@ export default React.memo(function SClassIrresistibleOffer({
         {/* ── PASO 6: LOS BONOS (Regalos reales que suman valor sin inflar el precio) ── */}
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.25em] text-[#D94F4F] font-bold">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.25em] text-[#E5412D] font-bold">
               <Gift size={14} />
               <span>Bonos de Alto Impacto Incluidos de Forma Gratuita</span>
             </span>
@@ -250,10 +250,10 @@ export default React.memo(function SClassIrresistibleOffer({
             {bonuses.map((bonus, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-white/10 bg-[#07070b] p-6 space-y-3 relative overflow-hidden hover:border-[#AAD6CD]/30 transition-colors"
+                className="rounded-2xl border border-white/10 bg-[#07070b] p-6 space-y-3 relative overflow-hidden hover:border-[#FFEEC8]/30 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase font-bold text-[#D94F4F] bg-[#D94F4F]/10 px-2.5 py-1 rounded-md">
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#E5412D] bg-[#E5412D]/10 px-2.5 py-1 rounded-md">
                     Bono Gratuito 0{i + 1}
                   </span>
                   <span className="font-mono text-xs text-white/40 line-through">
@@ -274,7 +274,7 @@ export default React.memo(function SClassIrresistibleOffer({
         {/* ── PASO 7: DERRIBO PREVENTIVO DE OBJECIONES (FAQ de Conversión) ── */}
         <div className="space-y-6 max-w-3xl mx-auto">
           <div className="text-center space-y-2">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#AAD6CD] font-bold">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#FFEEC8] font-bold">
               Claridad Absoluta
             </span>
             <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
@@ -292,15 +292,15 @@ export default React.memo(function SClassIrresistibleOffer({
                 >
                   <button
                     onClick={() => toggleObjection(i)}
-                    className="w-full p-4 text-left flex items-center justify-between gap-4 font-syne text-sm font-bold uppercase text-white hover:text-[#D94F4F] transition-colors cursor-pointer"
+                    className="w-full p-4 text-left flex items-center justify-between gap-4 font-syne text-sm font-bold uppercase text-white hover:text-[#E5412D] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-3">
-                      <HelpCircle size={16} className="text-[#D94F4F] shrink-0" />
+                      <HelpCircle size={16} className="text-[#E5412D] shrink-0" />
                       <span>{obj.question}</span>
                     </span>
                     <ChevronDown
                       size={16}
-                      className={`text-white/50 transition-transform ${isOpen ? 'rotate-180 text-[#D94F4F]' : ''}`}
+                      className={`text-white/50 transition-transform ${isOpen ? 'rotate-180 text-[#E5412D]' : ''}`}
                     />
                   </button>
                   {isOpen && (
@@ -315,9 +315,9 @@ export default React.memo(function SClassIrresistibleOffer({
         </div>
 
         {/* ── PASO 8: ESCASEZ REAL Y CIERRE FINAL (Límite genuino) ── */}
-        <div className="rounded-3xl border border-[#D94F4F]/50 bg-gradient-to-r from-[#0d0d14] via-[#1a0f14] to-[#0d0d14] p-8 sm:p-12 text-center space-y-6 shadow-[0_0_50px_rgba(255,43,68,0.2)]">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#D94F4F]/10 border border-[#D94F4F]/40 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[#FF6B7D]">
-            <Flame size={14} className="animate-pulse text-[#D94F4F]" />
+        <div className="rounded-3xl border border-[#E5412D]/50 bg-gradient-to-r from-[#0d0d14] via-[#1a0f14] to-[#0d0d14] p-8 sm:p-12 text-center space-y-6 shadow-[0_0_50px_rgba(255,43,68,0.2)]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#E5412D]/10 border border-[#E5412D]/40 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-[#FF6B7D]">
+            <Flame size={14} className="animate-pulse text-[#E5412D]" />
             <span>{scarcity.urgencyBadge}</span>
           </div>
 
@@ -333,7 +333,7 @@ export default React.memo(function SClassIrresistibleOffer({
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href={scarcity.checkoutUrl}
-              className="rounded-xl bg-[#D94F4F] px-10 py-5 font-mono text-xs font-black uppercase tracking-[0.2em] text-white shadow-[0_0_40px_rgba(255,43,68,0.5)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-3 cursor-pointer"
+              className="rounded-xl bg-[#E5412D] px-10 py-5 font-mono text-xs font-black uppercase tracking-[0.2em] text-white shadow-[0_0_40px_rgba(255,43,68,0.5)] transition-all hover:scale-105 hover:bg-white hover:text-black flex items-center gap-3 cursor-pointer"
             >
               <Lock size={16} />
               <span>{scarcity.ctaPrimaryText}</span>
@@ -343,7 +343,7 @@ export default React.memo(function SClassIrresistibleOffer({
                 href={`https://wa.me/34693693048?text=${encodeURIComponent(scarcity.whatsappText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-8 py-5 font-mono text-xs font-bold uppercase tracking-widest text-[#AAD6CD] hover:bg-[#AAD6CD]/20 transition-colors flex items-center gap-2"
+                className="rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-8 py-5 font-mono text-xs font-bold uppercase tracking-widest text-[#FFEEC8] hover:bg-[#FFEEC8]/20 transition-colors flex items-center gap-2"
               >
                 <span>Consultar Disponibilidad por WhatsApp</span>
                 <ArrowRight size={14} />

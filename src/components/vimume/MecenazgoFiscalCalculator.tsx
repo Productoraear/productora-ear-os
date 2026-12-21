@@ -156,7 +156,7 @@ export function MecenazgoFiscalCalculator({
         <div className={`relative rounded-[2.5rem] bg-[#07070a] border border-[#8b5cf6]/30 p-6 sm:p-10 shadow-[0_0_80px_rgba(139,92,246,0.12)] text-white ${className}`}>
       {/* GLOW DECORATIVO */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8b5cf6]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#ecb613]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* CABECERA */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/10">
@@ -166,7 +166,7 @@ export function MecenazgoFiscalCalculator({
             <span>INGENIERÍA FISCAL // LEY 49/2002 & MODELO 182 AEAT</span>
           </div>
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight">
-            Calculadora de Mecenazgo & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#AAD6CD] to-[#ecb613]">Deducción Fiscal</span>
+            Calculadora de Mecenazgo & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#FFEEC8] to-[#FFEEC8]">Deducción Fiscal</span>
           </h3>
           <p className="text-sm text-zinc-400 max-w-2xl font-light">
             Deducción del <strong>80%</strong> en los primeros 250 € para particulares y hasta el <strong>50%</strong> en el Impuesto de Sociedades para empresas. Multiplicador de impacto <strong>4,85x SROI</strong>.
@@ -192,7 +192,7 @@ export function MecenazgoFiscalCalculator({
             onClick={() => setDonorType('persona_juridica')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
               donorType === 'persona_juridica'
-                ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
+                ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -292,7 +292,7 @@ export function MecenazgoFiscalCalculator({
 
           {/* DATOS FISCALES OPCIONALES PARA CERTIFICADO */}
           <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-3">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#AAD6CD] block font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] block font-bold">
               DATOS PARA EMISIÓN DEL CERTIFICADO FISCAL (OPCIONAL)
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -331,10 +331,10 @@ export function MecenazgoFiscalCalculator({
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#AAD6CD] block font-bold">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] block font-bold">
                   Deducción Fiscal (Hacienda)
                 </span>
-                <span className="text-2xl font-mono font-bold text-[#AAD6CD]">
+                <span className="text-2xl font-mono font-bold text-[#FFEEC8]">
                   - {breakdown.deduccionTotal.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €
                 </span>
               </div>
@@ -361,7 +361,7 @@ export function MecenazgoFiscalCalculator({
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div className="bg-white/[0.02] border border-white/10 rounded-xl p-3 text-center">
                 <span className="text-[9px] font-mono text-zinc-400 block uppercase">Retorno SROI (4.85x)</span>
-                <span className="text-lg font-mono font-bold text-[#ecb613]">
+                <span className="text-lg font-mono font-bold text-[#FFEEC8]">
                   {breakdown.sroiGenerado.toLocaleString('es-ES', { minimumFractionDigits: 0 })} €
                 </span>
               </div>
@@ -388,7 +388,7 @@ export function MecenazgoFiscalCalculator({
               type="button"
               disabled={isCheckingOut || amount < 5}
               onClick={handleProceedPayment}
-              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#8b5cf6] via-purple-600 to-[#ecb613] text-white font-mono font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
+              className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#8b5cf6] via-purple-600 to-[#FFEEC8] text-white font-mono font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
             >
               {isCheckingOut ? (
                 <>
@@ -452,14 +452,14 @@ export function MecenazgoFiscalCalculator({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[10px] text-[#AAD6CD] uppercase font-bold">Entidad Beneficiaria:</div>
+                  <div className="text-[10px] text-[#FFEEC8] uppercase font-bold">Entidad Beneficiaria:</div>
                   <div className="text-white font-bold">{modelo182Draft.entidadBeneficiaria.razonSocial}</div>
                   <div className="text-zinc-400">CIF: {modelo182Draft.entidadBeneficiaria.nif} • Reg: {modelo182Draft.entidadBeneficiaria.registroEntidades}</div>
                   <div className="text-zinc-500 text-[10px]">{modelo182Draft.entidadBeneficiaria.marcoLegal}</div>
                 </div>
 
                 <div className="space-y-1 border-t border-white/10 pt-3">
-                  <div className="text-[10px] text-[#AAD6CD] uppercase font-bold">Donante / Aportante:</div>
+                  <div className="text-[10px] text-[#FFEEC8] uppercase font-bold">Donante / Aportante:</div>
                   <div className="text-white font-bold">{modelo182Draft.donante.nombreOrazonSocial}</div>
                   <div className="text-zinc-400">NIF/CIF: {modelo182Draft.donante.nifCif}</div>
                   <div className="text-zinc-500 text-[10px]">
@@ -469,7 +469,7 @@ export function MecenazgoFiscalCalculator({
                 </div>
 
                 <div className="space-y-1.5 border-t border-white/10 pt-3">
-                  <div className="text-[10px] text-[#ecb613] uppercase font-bold">Desglose de Deducción Ley 49/2002:</div>
+                  <div className="text-[10px] text-[#FFEEC8] uppercase font-bold">Desglose de Deducción Ley 49/2002:</div>
                   <div className="flex justify-between text-zinc-300">
                     <span>Importe íntegro donado:</span>
                     <strong className="text-white">{modelo182Draft.detalleAportacion.donacionBruta.toFixed(2)} €</strong>
@@ -488,7 +488,7 @@ export function MecenazgoFiscalCalculator({
                   )}
                   <div className="flex justify-between text-white font-bold pt-2 border-t border-white/5">
                     <span>Deducción Total en Cuota:</span>
-                    <span className="text-[#AAD6CD]">{modelo182Draft.detalleAportacion.deduccionTotal.toFixed(2)} €</span>
+                    <span className="text-[#FFEEC8]">{modelo182Draft.detalleAportacion.deduccionTotal.toFixed(2)} €</span>
                   </div>
                   <div className="flex justify-between text-zinc-400">
                     <span>Coste Real Neto para Donante:</span>

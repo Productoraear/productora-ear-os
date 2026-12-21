@@ -38,7 +38,7 @@ export default async function VendorCalendarPage() {
           </p>
           <Link
             href="/vendor/login"
-            className="inline-flex items-center gap-2 mt-4 px-5 py-3 rounded-2xl bg-[#ecb613] text-black font-bold font-mono text-xs hover:bg-[#f5d273] transition-all"
+            className="inline-flex items-center gap-2 mt-4 px-5 py-3 rounded-2xl bg-[#FFEEC8] text-black font-bold font-mono text-xs hover:bg-[#f5d273] transition-all"
           >
             Acceder a mi panel
           </Link>
@@ -75,7 +75,7 @@ export default async function VendorCalendarPage() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-4">
           <h3 className="text-sm font-bold font-syne text-white flex items-center gap-2">
-            <Link2 size={14} className="text-[#ecb613]" />
+            <Link2 size={14} className="text-[#FFEEC8]" />
             <span>Exportar a Google / Apple Calendar</span>
           </h3>
           <p className="text-[11px] text-zinc-400 font-light">
@@ -93,7 +93,7 @@ export default async function VendorCalendarPage() {
             href={icalPath}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-bold hover:bg-[#f5d273] transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold hover:bg-[#f5d273] transition-all"
           >
             Abrir feed .ics
           </a>
@@ -101,7 +101,7 @@ export default async function VendorCalendarPage() {
 
         <div className="p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 space-y-4">
           <h3 className="text-sm font-bold font-syne text-white flex items-center gap-2">
-            <Lock size={14} className="text-[#D94F4F]" />
+            <Lock size={14} className="text-[#E5412D]" />
             <span>Aislamiento multi-rol</span>
           </h3>
           <p className="text-[11px] text-zinc-400 font-light">

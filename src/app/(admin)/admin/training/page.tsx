@@ -73,7 +73,7 @@ export default function TrainingCenterAdminPage() {
         <span>/</span>
         <span>Ventas</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Omni Training Center</span>
+        <span className="text-[#FFEEC8]">Omni Training Center</span>
       </div>
 
       {/* Header */}
@@ -83,7 +83,7 @@ export default function TrainingCenterAdminPage() {
             OMNI TRAINING CENTER &amp; CIERRE TÁCTICO
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Entrenamiento en manejo de objeciones • Guiones de conversión • Simulador canónico del <span className="text-[#ecb613]">Split Soberano 80/10/10</span>
+            Entrenamiento en manejo de objeciones • Guiones de conversión • Simulador canónico del <span className="text-[#FFEEC8]">Split Soberano 80/10/10</span>
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function TrainingCenterAdminPage() {
           <a
             href="/admin/training"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/40 text-xs font-mono text-[#ecb613] hover:bg-[#ecb613]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-xs font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 flex items-center gap-2 transition-all font-bold shadow-[0_0_15px_rgba(236,182,19,0.15)]"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             Deck Standalone
@@ -101,7 +101,7 @@ export default function TrainingCenterAdminPage() {
 
       {/* KPI Cards CATMÍN S-Class */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Artista Ejecutor (80%)</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
@@ -116,7 +116,7 @@ export default function TrainingCenterAdminPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">EAR OS Infra (10%)</span>
             <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
@@ -131,7 +131,7 @@ export default function TrainingCenterAdminPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Impacto VIMUME (10%)</span>
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
@@ -146,18 +146,18 @@ export default function TrainingCenterAdminPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group">
+        <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Facturación Bruta</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ecb613] mt-3">
+          <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFEEC8] mt-3">
             {totalRevenue.toLocaleString('es-ES')} €
           </div>
           <div className="text-[10px] font-mono text-zinc-500 mt-1 flex items-center gap-1">
-            <span className="text-[#ecb613]">{simulatedEvents} eventos</span> proyectados
+            <span className="text-[#FFEEC8]">{simulatedEvents} eventos</span> proyectados
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ export default function TrainingCenterAdminPage() {
         <div className="flex items-center justify-between border-b border-[#1a1a24] pb-4">
           <div>
             <h2 className="text-lg font-bold text-white font-mono flex items-center gap-2">
-              <DollarSign className="w-5 h-5 text-[#ecb613]" />
+              <DollarSign className="w-5 h-5 text-[#FFEEC8]" />
               Simulador de Comisiones & Reparto 80/10/10
             </h2>
             <p className="text-xs text-zinc-400 mt-0.5">
@@ -184,7 +184,7 @@ export default function TrainingCenterAdminPage() {
             <div>
               <div className="flex justify-between text-xs font-mono text-zinc-400 mb-1">
                 <span>Número de Bodas / Eventos al Año:</span>
-                <span className="text-[#ecb613] font-bold">{simulatedEvents}</span>
+                <span className="text-[#FFEEC8] font-bold">{simulatedEvents}</span>
               </div>
               <input
                 type="range"
@@ -192,7 +192,7 @@ export default function TrainingCenterAdminPage() {
                 max="50"
                 value={simulatedEvents}
                 onChange={e => setSimulatedEvents(Number(e.target.value))}
-                className="w-full accent-[#ecb613] bg-zinc-900 h-2 rounded-lg"
+                className="w-full accent-[#FFEEC8] bg-zinc-900 h-2 rounded-lg"
               />
             </div>
 
@@ -223,8 +223,8 @@ export default function TrainingCenterAdminPage() {
               <span className="text-[9px] text-zinc-500 mt-1 block">Honorarios directos</span>
             </div>
             <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 text-center">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase block">10% EAR OS</span>
-              <span className="text-xl font-bold text-[#ecb613] font-mono mt-1 block">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block">10% EAR OS</span>
+              <span className="text-xl font-bold text-[#FFEEC8] font-mono mt-1 block">
                 {earOsShare.toLocaleString('es-ES', { maximumFractionDigits: 0 })} €
               </span>
               <span className="text-[9px] text-zinc-500 mt-1 block">Gobierno & Plataforma</span>
@@ -256,7 +256,7 @@ export default function TrainingCenterAdminPage() {
                   key={obj.id}
                   onClick={() => setSelectedObjection(obj)}
                   className={`w-full p-4 rounded-xl text-left border transition-all ${isSelected
-                    ? 'bg-[#ecb613]/10 border-[#ecb613] text-white'
+                    ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white'
                     : 'bg-[#050508] border-[#1a1a24] text-zinc-400 hover:text-white hover:bg-white/[0.02]'
                     }`}
                 >
@@ -279,7 +279,7 @@ export default function TrainingCenterAdminPage() {
         <div className="lg:col-span-7 p-6 rounded-3xl bg-[#09090d]/80 border border-white/10 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-[#1a1a24] pb-3">
-              <span className="text-xs font-mono text-[#ecb613] font-bold uppercase">
+              <span className="text-xs font-mono text-[#FFEEC8] font-bold uppercase">
                 🎯 Respuesta Táctica Homologada
               </span>
               <span className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-800 px-2 py-0.5 rounded">

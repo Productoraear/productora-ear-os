@@ -169,7 +169,7 @@ export default function FincasParaBodaPortal() {
 
 
   return (
-    <div className="min-h-screen bg-[#050508] text-white selection:bg-[#ecb613] selection:text-black font-sans w-full overflow-x-hidden pt-28 sm:pt-32 pb-32">
+    <div className="min-h-screen bg-[#050508] text-white selection:bg-[#FFEEC8] selection:text-black font-sans w-full overflow-x-hidden pt-28 sm:pt-32 pb-32">
 
       {/* ── 🏰 NAVEGACIÓN DEDICADA S-CLASS: FINCASPARABODA.COM (BODAS.NET KILLER) ── */}
       <header className="fixed top-0 left-0 w-full z-[100] transition-all">
@@ -178,7 +178,7 @@ export default function FincasParaBodaPortal() {
           <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2 font-mono text-[11px]">
             <div className="flex items-center gap-2 text-zinc-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[#ecb613] font-bold">fincasparaboda.com</span>
+              <span className="text-[#FFEEC8] font-bold">fincasparaboda.com</span>
               <span className="text-zinc-500 hidden sm:inline">|</span>
               <span className="hidden sm:inline">Directorio Nacional de Espacios para Bodas · 0% Comisiones de Agencia</span>
             </div>
@@ -192,7 +192,7 @@ export default function FincasParaBodaPortal() {
               </span>
               <span className="text-zinc-500 hidden sm:inline">•</span>
               <a href={CENTRALITA.tel} className="hover:text-white flex items-center gap-1 text-zinc-300">
-                <Phone size={11} className="text-[#ecb613]" /> Centralita: {CENTRALITA.display}
+                <Phone size={11} className="text-[#FFEEC8]" /> Centralita: {CENTRALITA.display}
               </a>
             </div>
           </div>
@@ -204,14 +204,14 @@ export default function FincasParaBodaPortal() {
 
             {/* LOGO FINCASPARABODA */}
             <Link href="/fincasparaboda" className="flex items-center gap-2.5 group shrink-0">
-              <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#ecb613] to-amber-600 p-0.5 flex items-center justify-center shadow-[0_0_20px_rgba(236,182,19,0.35)] group-hover:scale-105 transition-all">
+              <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#FFEEC8] to-amber-600 p-0.5 flex items-center justify-center shadow-[0_0_20px_rgba(236,182,19,0.35)] group-hover:scale-105 transition-all">
                 <div className="w-full h-full bg-black rounded-[14px] flex items-center justify-center">
-                  <Crown size={18} className="text-[#ecb613]" />
+                  <Crown size={18} className="text-[#FFEEC8]" />
                 </div>
               </div>
               <div>
                 <span className="font-syne font-black text-base sm:text-lg text-white tracking-tight uppercase block leading-none">
-                  Fincas<span className="text-[#ecb613]">ParaBoda</span>
+                  Fincas<span className="text-[#FFEEC8]">ParaBoda</span>
                 </span>
                 <span className="text-[9px] font-mono text-zinc-400 tracking-widest uppercase block">
                   by Productora EAR // Colección Oficial
@@ -221,17 +221,17 @@ export default function FincasParaBodaPortal() {
 
             {/* ENLACES DE NAVEGACIÓN DESKTOP */}
             <div className="hidden lg:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-300">
-              <a href="#catalogo-nacional" className="hover:text-[#ecb613] transition-colors flex items-center gap-1.5">
+              <a href="#catalogo-nacional" className="hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5">
                 <span>Directorio ({totalFound.toLocaleString('es-ES')})</span>
               </a>
-              <a href="#coleccion-privada" className="hover:text-[#ecb613] transition-colors flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[#ecb613]" />
+              <a href="#coleccion-privada" className="hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5">
+                <ShieldCheck size={13} className="text-[#FFEEC8]" />
                 <span>12 Homologadas</span>
               </a>
-              <a href="#por-que-nosotros" className="hover:text-[#ecb613] transition-colors flex items-center gap-1.5">
+              <a href="#por-que-nosotros" className="hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5">
                 <span className="text-emerald-400 font-bold">0% Comisiones</span>
               </a>
-              <Link href="/reservar/solista" className="hover:text-[#ecb613] transition-colors flex items-center gap-1.5 text-zinc-400">
+              <Link href="/reservar/solista" className="hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5 text-zinc-400">
                 <span>Música Edwin Agudelo (350€)</span>
               </Link>
             </div>
@@ -244,7 +244,7 @@ export default function FincasParaBodaPortal() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#ecb613] hover:bg-[#d9a40e] text-black font-black font-mono text-xs uppercase rounded-full transition-all shadow-md shadow-amber-500/20 active:scale-95"
+                className="flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#FFEEC8] hover:bg-[#d9a40e] text-black font-black font-mono text-xs uppercase rounded-full transition-all shadow-md shadow-amber-500/20 active:scale-95"
               >
                 <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
                 <MessageCircle size={14} />
@@ -256,14 +256,14 @@ export default function FincasParaBodaPortal() {
                 href={CENTRALITA.tel}
                 className="hidden xl:flex items-center gap-1.5 px-3.5 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-mono text-xs font-bold transition-all"
               >
-                <Phone size={12} className="text-[#ecb613]" />
+                <Phone size={12} className="text-[#FFEEC8]" />
                 <span>{CENTRALITA.display}</span>
               </a>
 
               {/* Botón menú móvil */}
               <button
                 onClick={() => setMobileNavOpen(!mobileNavOpen)}
-                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-[#ecb613] transition-colors"
+                className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:text-[#FFEEC8] transition-colors"
                 aria-label="Abrir menú"
               >
                 {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
@@ -278,14 +278,14 @@ export default function FincasParaBodaPortal() {
               <a
                 href="#catalogo-nacional"
                 onClick={() => setMobileNavOpen(false)}
-                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#ecb613]"
+                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#FFEEC8]"
               >
                 🏰 Catálogo Nacional ({totalFound.toLocaleString('es-ES')} Fincas)
               </a>
               <a
                 href="#coleccion-privada"
                 onClick={() => setMobileNavOpen(false)}
-                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#ecb613]"
+                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#FFEEC8]"
               >
                 👑 12 Fincas Homologadas Oficiales
               </a>
@@ -299,7 +299,7 @@ export default function FincasParaBodaPortal() {
               <Link
                 href="/reservar/solista"
                 onClick={() => setMobileNavOpen(false)}
-                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#ecb613]"
+                className="block py-2 px-3 rounded-xl hover:bg-white/5 hover:text-[#FFEEC8]"
               >
                 🎤 Solista Edwin Agudelo (Desde 350€)
               </Link>
@@ -308,7 +308,7 @@ export default function FincasParaBodaPortal() {
                   href={CENTRALITA.tel}
                   className="w-full py-2.5 bg-white/5 border border-white/10 text-white rounded-xl font-bold flex items-center justify-center gap-1.5"
                 >
-                  <Phone size={13} className="text-[#ecb613]" />
+                  <Phone size={13} className="text-[#FFEEC8]" />
                   <span>Llamar: {CENTRALITA.display}</span>
                 </a>
               </div>
@@ -323,13 +323,13 @@ export default function FincasParaBodaPortal() {
 
         <div className="max-w-6xl mx-auto text-center space-y-6 relative z-10">
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase font-bold tracking-widest shadow-lg">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase font-bold tracking-widest shadow-lg">
             <Sparkles size={14} />
             <span>Directorio de Bodas 2026 // {totalFound.toLocaleString('es-ES')} Espacios Exclusivos</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-[1.08]">
-            Encuentra la <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white italic">Finca de tus Sueños</span> para tu Boda
+            Encuentra la <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white italic">Finca de tus Sueños</span> para tu Boda
           </h1>
 
           <p className="text-zinc-300 text-sm sm:text-lg max-w-3xl mx-auto font-light leading-relaxed">
@@ -338,7 +338,7 @@ export default function FincasParaBodaPortal() {
 
           {/* 🔍 GRAN BUSCADOR BODAS.NET STYLE */}
           <div className="pt-4 max-w-5xl mx-auto">
-            <div className="p-3 sm:p-4 rounded-3xl bg-[#0e0e16]/90 border border-[#ecb613]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div className="p-3 sm:p-4 rounded-3xl bg-[#0e0e16]/90 border border-[#FFEEC8]/40 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-xl grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
 
               {/* 1. Selector Tipo de Finca */}
               <div className="sm:col-span-3 text-left px-3 py-2 bg-black/50 rounded-2xl border border-white/10">
@@ -404,7 +404,7 @@ export default function FincasParaBodaPortal() {
                     setCurrentPage(1);
                     fetchFincas();
                   }}
-                  className="w-full py-4 px-4 bg-[#ecb613] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95"
+                  className="w-full py-4 px-4 bg-[#FFEEC8] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95"
                 >
                   <Search size={15} />
                   <span>Buscar</span>
@@ -424,8 +424,8 @@ export default function FincasParaBodaPortal() {
                   setCurrentPage(1);
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-mono transition-all flex items-center gap-2 shrink-0 ${selectedCategory === cat.id
-                  ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-amber-500/20'
-                  : 'bg-white/5 text-zinc-300 border border-white/10 hover:border-[#ecb613]/50 hover:text-white'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-amber-500/20'
+                  : 'bg-white/5 text-zinc-300 border border-white/10 hover:border-[#FFEEC8]/50 hover:text-white'
                   }`}
               >
                 <span>{cat.icon}</span>
@@ -441,7 +441,7 @@ export default function FincasParaBodaPortal() {
       <section id="por-que-nosotros" className="py-12 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#07070b]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-2 mb-8">
-            <span className="text-xs font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+            <span className="text-xs font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
               ¿Por qué reservar en fincasparaboda.com vs portales tradicionales?
             </span>
             <h2 className="text-2xl sm:text-3xl font-black font-syne text-white uppercase">
@@ -464,7 +464,7 @@ export default function FincasParaBodaPortal() {
 
             {/* Beneficio 2 */}
             <div className="p-6 rounded-3xl bg-[#0c0c14] border border-white/10 hover:border-amber-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#ecb613]">
+              <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#FFEEC8]">
                 <Lock size={18} />
               </div>
               <h3 className="text-base font-bold text-white font-syne">precio garantizado Inmutable 100€</h3>
@@ -503,7 +503,7 @@ export default function FincasParaBodaPortal() {
       <section id="coleccion-privada" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ecb613] uppercase font-bold tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] uppercase font-bold tracking-wider mb-1">
               <Award size={14} />
               <span>Colección Privada Oficial // Madrid, Toledo & Guadalajara</span>
             </div>
@@ -515,7 +515,7 @@ export default function FincasParaBodaPortal() {
             href={CENTRALITA.tel}
             className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl text-xs font-mono font-bold flex items-center gap-2 self-start md:self-auto"
           >
-            <Phone size={14} className="text-[#ecb613]" />
+            <Phone size={14} className="text-[#FFEEC8]" />
             <span>Consultar Pack Completo con Voz de Edwin Agudelo</span>
           </a>
         </div>
@@ -524,20 +524,20 @@ export default function FincasParaBodaPortal() {
           {SCLASS_12_FINCAS_HOMOLOGADAS.slice(0, 3).map((f) => (
             <div
               key={f.id}
-              className="p-6 rounded-3xl bg-gradient-to-b from-[#12121a] to-[#09090f] border border-[#ecb613]/30 hover:border-[#ecb613] transition-all flex flex-col justify-between group space-y-4 shadow-xl"
+              className="p-6 rounded-3xl bg-gradient-to-b from-[#12121a] to-[#09090f] border border-[#FFEEC8]/30 hover:border-[#FFEEC8] transition-all flex flex-col justify-between group space-y-4 shadow-xl"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase font-bold">
                     {f.provincia} • {f.distanciaHubMentridaKm} km Hub
                   </span>
                   <ShieldCheck className="text-emerald-400" size={18} />
                 </div>
-                <h3 className="text-xl font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                <h3 className="text-xl font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                   {f.name}
                 </h3>
                 <p className="text-xs text-zinc-400 flex items-center gap-1 font-mono">
-                  <MapPin size={12} className="text-[#ecb613]" />
+                  <MapPin size={12} className="text-[#FFEEC8]" />
                   <span>{f.location}</span>
                 </p>
                 <p className="text-xs text-zinc-300 leading-relaxed font-light line-clamp-2">
@@ -562,7 +562,7 @@ export default function FincasParaBodaPortal() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 bg-[#ecb613] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-xl flex items-center justify-center gap-2 transition-all shadow-md"
+                  className="w-full py-3 bg-[#FFEEC8] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-xl flex items-center justify-center gap-2 transition-all shadow-md"
                 >
                   <MessageCircle size={14} />
                   <span>Ver Disponibilidad WhatsApp</span>
@@ -598,7 +598,7 @@ export default function FincasParaBodaPortal() {
         {/* Grid de Fincas */}
         {loading ? (
           <div className="py-24 text-center space-y-4">
-            <div className="w-12 h-12 border-4 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="w-12 h-12 border-4 border-[#FFEEC8] border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="text-sm font-mono text-zinc-400">Cargando espacios verificados en {selectedProvince}...</p>
           </div>
         ) : displayedFincas.length > 0 ? (
@@ -616,7 +616,7 @@ export default function FincasParaBodaPortal() {
               return (
                 <div
                   key={finca.id}
-                  className="rounded-3xl bg-[#0a0a10] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
+                  className="rounded-3xl bg-[#0a0a10] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between overflow-hidden group shadow-xl hover:-translate-y-1 duration-300"
                 >
                   {/* Carrusel de Fotos */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
@@ -627,7 +627,7 @@ export default function FincasParaBodaPortal() {
 
                     {/* Badge Categoría */}
                     <div className="absolute top-3 left-3 pointer-events-none">
-                      <span className="px-2.5 py-1 bg-black/80 backdrop-blur-md border border-[#ecb613]/40 text-[#ecb613] rounded-full text-[10px] font-mono uppercase font-bold">
+                      <span className="px-2.5 py-1 bg-black/80 backdrop-blur-md border border-[#FFEEC8]/40 text-[#FFEEC8] rounded-full text-[10px] font-mono uppercase font-bold">
                         {finca.category || 'Finca para Bodas'}
                       </span>
                     </div>
@@ -643,12 +643,12 @@ export default function FincasParaBodaPortal() {
                   {/* Body Info */}
                   <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <h3 className="text-lg font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors line-clamp-1">
+                      <h3 className="text-lg font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
                         {finca.name}
                       </h3>
 
                       <p className="text-xs text-zinc-400 flex items-center gap-1 font-mono">
-                        <MapPin size={12} className="text-[#ecb613]" />
+                        <MapPin size={12} className="text-[#FFEEC8]" />
                         <span>{finca.address || `${finca.province}, España`}</span>
                       </p>
 
@@ -661,7 +661,7 @@ export default function FincasParaBodaPortal() {
                     <div className="grid grid-cols-2 gap-2 pt-3 border-t border-white/5 text-[11px] font-mono">
                       <div className="p-2 bg-black/40 rounded-xl">
                         <span className="text-[9px] text-zinc-500 uppercase block">Menú / Alquiler</span>
-                        <span className="font-bold text-[#ecb613]">Desde {finca.basePrice || 95} €</span>
+                        <span className="font-bold text-[#FFEEC8]">Desde {finca.basePrice || 95} €</span>
                       </div>
                       <div className="p-2 bg-black/40 rounded-xl">
                         <span className="text-[9px] text-zinc-500 uppercase block">Capacidad Máx</span>
@@ -676,7 +676,7 @@ export default function FincasParaBodaPortal() {
                           setActiveFincaContact(finca);
                           setContactSent(false);
                         }}
-                        className="w-full py-3 bg-[#ecb613] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-xl transition-all text-center flex items-center justify-center gap-1"
+                        className="w-full py-3 bg-[#FFEEC8] hover:bg-[#d9a40e] text-black font-black text-xs font-mono uppercase rounded-xl transition-all text-center flex items-center justify-center gap-1"
                       >
                         <MessageCircle size={13} />
                         <span>Pedir Presupuesto</span>
@@ -707,7 +707,7 @@ export default function FincasParaBodaPortal() {
                 setSearchKeyword('');
                 setCurrentPage(1);
               }}
-              className="px-6 py-2.5 bg-[#ecb613] text-black font-mono text-xs font-bold uppercase rounded-xl"
+              className="px-6 py-2.5 bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase rounded-xl"
             >
               Restablecer Filtros
             </button>
@@ -723,7 +723,7 @@ export default function FincasParaBodaPortal() {
                 setCurrentPage(prev => Math.max(prev - 1, 1));
                 window.scrollTo({ top: 500, behavior: 'smooth' });
               }}
-              className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono disabled:opacity-30 hover:border-[#ecb613]"
+              className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono disabled:opacity-30 hover:border-[#FFEEC8]"
             >
               <ChevronLeft size={16} />
             </button>
@@ -736,7 +736,7 @@ export default function FincasParaBodaPortal() {
                 setCurrentPage(prev => Math.min(prev + 1, totalPages));
                 window.scrollTo({ top: 500, behavior: 'smooth' });
               }}
-              className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono disabled:opacity-30 hover:border-[#ecb613]"
+              className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono disabled:opacity-30 hover:border-[#FFEEC8]"
             >
               <ChevronRight size={16} />
             </button>
@@ -748,7 +748,7 @@ export default function FincasParaBodaPortal() {
       {/* ── MODAL CONCIERGE NUPCIAL / PRESUPUESTO EN 1 CLIC ── */}
       {activeFincaContact && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0e0e16] border border-[#ecb613]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
+          <div className="bg-[#0e0e16] border border-[#FFEEC8]/40 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
             <button
               onClick={() => setActiveFincaContact(null)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-white p-2"
@@ -757,7 +757,7 @@ export default function FincasParaBodaPortal() {
             </button>
 
             <div className="space-y-1 text-left">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                 Contacto Directo Sin Comisiones
               </span>
               <h3 className="text-2xl font-bold font-syne text-white">
@@ -798,7 +798,7 @@ export default function FincasParaBodaPortal() {
                     type="text"
                     required
                     placeholder="Ej. Laura y Carlos"
-                    className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                    className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                   />
                 </div>
 
@@ -811,7 +811,7 @@ export default function FincasParaBodaPortal() {
                       type="tel"
                       required
                       placeholder="+34 600 000 000"
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                      className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -821,7 +821,7 @@ export default function FincasParaBodaPortal() {
                     <input
                       type="date"
                       required
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                      className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -830,7 +830,7 @@ export default function FincasParaBodaPortal() {
                   <label className="text-[10px] font-mono uppercase text-zinc-400 block mb-1">
                     Número Aproximado de Invitados
                   </label>
-                  <select className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#ecb613] focus:outline-none cursor-pointer">
+                  <select className="w-full px-4 py-3 bg-black/60 border border-white/10 rounded-xl text-sm text-white focus:border-[#FFEEC8] focus:outline-none cursor-pointer">
                     <option value="50">Hasta 80 invitados (Íntima)</option>
                     <option value="150" selected>Entre 100 y 180 invitados</option>
                     <option value="250">Entre 180 y 280 invitados</option>
@@ -856,7 +856,7 @@ export default function FincasParaBodaPortal() {
                         console.error('Error:', err);
                       }
                     }}
-                    className="w-full py-4 bg-[#ecb613] hover:bg-amber-400 text-black font-black text-xs font-mono uppercase rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-[#FFEEC8] hover:bg-amber-400 text-black font-black text-xs font-mono uppercase rounded-xl transition-all shadow-lg flex items-center justify-center gap-2"
                   >
                     <Lock size={14} />
                     <span>Desbloquear Teléfono Directo Maître & WhatsApp · 1,00 €</span>
@@ -876,7 +876,7 @@ export default function FincasParaBodaPortal() {
                     type="submit"
                     className="w-full py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-mono uppercase rounded-xl transition-all flex items-center justify-center gap-2"
                   >
-                    <Calendar size={14} className="text-[#ecb613]" />
+                    <Calendar size={14} className="text-[#FFEEC8]" />
                     <span>Confirmar Cita de Visita en Agenda de la Finca</span>
                   </button>
                 </div>
@@ -893,7 +893,7 @@ export default function FincasParaBodaPortal() {
 
       {/* ── FOOTER DEDICADO FINCASPARABODA.COM ── */}
       <footer className="border-t border-white/10 bg-[#040407] py-12 px-4 sm:px-6 lg:px-8 text-center text-xs text-zinc-500 space-y-4">
-        <div className="flex justify-center items-center gap-2 text-[#ecb613] font-bold font-mono">
+        <div className="flex justify-center items-center gap-2 text-[#FFEEC8] font-bold font-mono">
           <Crown size={16} />
           <span>fincasparaboda.com // Productora EAR</span>
         </div>

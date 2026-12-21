@@ -53,13 +53,13 @@ export default function CognitiveModules() {
   ];
 
   return (
-    <div className="p-6 rounded-3xl bg-[#09090d] border border-[#ecb613]/20 shadow-[0_10px_40px_rgba(236,182,19,0.05)] space-y-8 animate-in fade-in zoom-in duration-500 overflow-x-hidden">
+    <div className="p-6 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/20 shadow-[0_10px_40px_rgba(236,182,19,0.05)] space-y-8 animate-in fade-in zoom-in duration-500 overflow-x-hidden">
 
       {/* Header y Selectores */}
       <div className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center">
         <div>
           <h3 className="text-xl font-bold text-white font-serif flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-[#ecb613]" /> Armamento Cognitivo
+            <Cpu className="w-5 h-5 text-[#FFEEC8]" /> Armamento Cognitivo
           </h3>
           <p className="text-gray-400 text-xs mt-1">Configuración del motor de inferencia proactivo (LLM Engine).</p>
         </div>
@@ -68,13 +68,13 @@ export default function CognitiveModules() {
           <div className="flex items-center gap-2 bg-black/50 p-1.5 rounded-lg border border-white/10">
             <button
               onClick={() => setBrainType('corporativo')}
-              className={`px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono font-bold transition-all ${brainType === 'corporativo' ? 'bg-[#ecb613] text-black' : 'text-gray-400 hover:text-white'}`}
+              className={`px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono font-bold transition-all ${brainType === 'corporativo' ? 'bg-[#FFEEC8] text-black' : 'text-gray-400 hover:text-white'}`}
             >
               CORPORATIVO
             </button>
             <button
               onClick={() => setBrainType('artistico')}
-              className={`px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono font-bold transition-all ${brainType === 'artistico' ? 'bg-[#ecb613] text-black' : 'text-gray-400 hover:text-white'}`}
+              className={`px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono font-bold transition-all ${brainType === 'artistico' ? 'bg-[#FFEEC8] text-black' : 'text-gray-400 hover:text-white'}`}
             >
               ARTÍSTICO
             </button>
@@ -89,13 +89,13 @@ export default function CognitiveModules() {
           <div className="flex items-center gap-2 bg-black/50 p-1.5 rounded-lg border border-white/10">
             <button
               onClick={() => setOperationMode('consultor')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono transition-all ${operationMode === 'consultor' ? 'bg-[#258DCD] text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono transition-all ${operationMode === 'consultor' ? 'bg-[#BDBAB3] text-white' : 'text-gray-400 hover:text-white'}`}
             >
               <MessageSquare className="w-3.5 h-3.5" /> CHAT / CONSULTOR
             </button>
             <button
               onClick={() => setOperationMode('generador')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono transition-all ${operationMode === 'generador' ? 'bg-[#258DCD] text-white' : 'text-gray-400 hover:text-white'}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[48px] touch-manipulation rounded-md text-xs font-mono transition-all ${operationMode === 'generador' ? 'bg-[#BDBAB3] text-white' : 'text-gray-400 hover:text-white'}`}
             >
               <PenTool className="w-3.5 h-3.5" /> EDITOR / GENERADOR
             </button>
@@ -106,10 +106,10 @@ export default function CognitiveModules() {
       {/* Grid de 5 Módulos */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {modules.map((mod) => (
-          <div key={mod.id} className="p-4 rounded-xl bg-black/40 border border-white/5 hover:border-[#ecb613]/30 hover:bg-[#14141e] transition-all group flex flex-col justify-between h-full">
+          <div key={mod.id} className="p-4 rounded-xl bg-black/40 border border-white/5 hover:border-[#FFEEC8]/30 hover:bg-[#14141e] transition-all group flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <div className="p-2 bg-white/5 rounded-lg group-hover:bg-[#ecb613]/10 transition-colors">
+                <div className="p-2 bg-white/5 rounded-lg group-hover:bg-[#FFEEC8]/10 transition-colors">
                   {mod.icon}
                 </div>
                 <span className="text-[9px] px-2 py-0.5 rounded-sm bg-emerald-950/50 text-emerald-400 border border-emerald-500/20 font-mono">
@@ -124,7 +124,7 @@ export default function CognitiveModules() {
 
             <div className="mt-4 pt-3 border-t border-white/5 flex justify-between items-center">
               <span className="text-[10px] text-gray-600 font-mono uppercase">Inferencia local</span>
-              <button className="text-xs font-bold text-[#ecb613] min-h-[48px] touch-manipulation opacity-0 group-hover:opacity-100 transition-opacity">
+              <button className="text-xs font-bold text-[#FFEEC8] min-h-[48px] touch-manipulation opacity-0 group-hover:opacity-100 transition-opacity">
                 Configurar →
               </button>
             </div>

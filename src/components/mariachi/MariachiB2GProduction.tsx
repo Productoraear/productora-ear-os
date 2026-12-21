@@ -57,7 +57,7 @@ export default function MariachiB2GProduction() {
   return (
     <div id="ayuntamientos" className="space-y-10">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <Landmark size={14} />
           Ayuntamientos · Ferias · Fiestas Patronales
         </div>
@@ -76,13 +76,13 @@ export default function MariachiB2GProduction() {
             <div className="space-y-3">
               <h3 className="text-lg font-bold font-syne text-white">{t.name}</h3>
               <p className="text-xs text-white/50">{t.scope}</p>
-              <div className="text-2xl font-black font-mono text-[#ecb613]">
+              <div className="text-2xl font-black font-mono text-[#FFEEC8]">
                 {fmt(t.rangeEUR[0])} – {fmt(t.rangeEUR[1])} €
               </div>
               <p className="text-[10px] font-mono text-white/40">Rango orientativo sin IVA · precio final por presupuesto</p>
               <ul className="space-y-2 text-xs text-white/70">
                 {t.includes.map((i) => (
-                  <li key={i} className="flex gap-2"><Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />{i}</li>
+                  <li key={i} className="flex gap-2"><Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />{i}</li>
                 ))}
               </ul>
             </div>
@@ -93,7 +93,7 @@ export default function MariachiB2GProduction() {
       <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-3">
           <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2">
-            <FileText size={18} className="text-[#ecb613]" /> Referencias de mercado para la memoria del expediente
+            <FileText size={18} className="text-[#FFEEC8]" /> Referencias de mercado para la memoria del expediente
           </h3>
           <table className="w-full text-xs font-mono">
             <tbody>
@@ -110,15 +110,15 @@ export default function MariachiB2GProduction() {
         <div className="space-y-4 text-sm text-white/70">
           <p>Te entregamos el paquete documental listo para el expediente:</p>
           <ul className="space-y-2 text-xs">
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613]" />Presupuesto desglosado por partidas</li>
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613]" />Ficha técnica y rider (festejos 90-102 dBA, con limitador si se exige)</li>
-            <li className="flex gap-2"><Check size={14} className="text-[#ecb613]" />Factura electrónica a través de FACe</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8]" />Presupuesto desglosado por partidas</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8]" />Ficha técnica y rider (festejos 90-102 dBA, con limitador si se exige)</li>
+            <li className="flex gap-2"><Check size={14} className="text-[#FFEEC8]" />Factura electrónica a través de FACe</li>
           </ul>
           <a
             href={`https://wa.me/34693693048?text=${wa}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#ecb613] hover:bg-cyan-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-cyan-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all"
           >
             <MessageCircle size={14} /> Pedir presupuesto para mi municipio
           </a>

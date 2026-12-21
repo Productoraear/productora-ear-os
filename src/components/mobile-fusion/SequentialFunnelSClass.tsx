@@ -247,18 +247,18 @@ export default function SequentialFunnelSClass({
   }
 
   return (
-    <div className="min-h-screen bg-[#020203] text-white selection:bg-[#ecb613] selection:text-black relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#020203] text-white selection:bg-[#FFEEC8] selection:text-black relative overflow-x-hidden">
       {/* Ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[#ecb613]/5 blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-[#FFEEC8]/5 blur-[140px] pointer-events-none" />
 
       <header className="relative z-30 w-full max-w-[420px] mx-auto px-3 pt-3 pb-2">
         <div className="bg-[#0d0d12]/90 border border-white/10 rounded-3xl p-3 backdrop-blur-2xl shadow-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-[#ecb613] text-black flex items-center justify-center font-black text-xs">Ω</div>
+              <div className="w-8 h-8 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center font-black text-xs">Ω</div>
               <div>
                 <h1 className="text-[11px] font-black uppercase tracking-wider text-white">Funnel Secuencial S-Class</h1>
-                <span className="text-[9px] text-[#ecb613] font-mono">TINDER → AIRBNB → BODAS → UBER</span>
+                <span className="text-[9px] text-[#FFEEC8] font-mono">TINDER → AIRBNB → BODAS → UBER</span>
               </div>
             </div>
             <button
@@ -277,16 +277,16 @@ export default function SequentialFunnelSClass({
               const isActive = step === s.id;
               return (
                 <React.Fragment key={s.id}>
-                  {i > 0 && <div className={`h-px flex-1 ${isDone ? 'bg-[#ecb613]' : 'bg-white/10'}`} />}
+                  {i > 0 && <div className={`h-px flex-1 ${isDone ? 'bg-[#FFEEC8]' : 'bg-white/10'}`} />}
                   <div className="flex flex-col items-center gap-0.5 min-w-[52px]">
                     <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black border transition-colors ${isDone
-                        ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                         : isActive
-                          ? 'bg-[#ecb613]/20 text-[#ecb613] border-[#ecb613]'
+                          ? 'bg-[#FFEEC8]/20 text-[#FFEEC8] border-[#FFEEC8]'
                           : 'bg-white/5 text-white/40 border-white/10'}`}>
                       {isDone ? <Check size={12} strokeWidth={3} /> : s.id}
                     </div>
-                    <span className={`text-[8px] font-mono font-bold uppercase ${isActive ? 'text-[#ecb613]' : 'text-white/40'}`}>{s.tag}</span>
+                    <span className={`text-[8px] font-mono font-bold uppercase ${isActive ? 'text-[#FFEEC8]' : 'text-white/40'}`}>{s.tag}</span>
                   </div>
                 </React.Fragment>
               );
@@ -303,7 +303,7 @@ export default function SequentialFunnelSClass({
             aria-label="Progreso de actos del viaje neural"
           >
             <motion.div
-              className="h-full w-full origin-left bg-[#ecb613]"
+              className="h-full w-full origin-left bg-[#FFEEC8]"
               initial={false}
               animate={{ scaleX: step / 5 }}
               transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 24 }}
@@ -313,8 +313,8 @@ export default function SequentialFunnelSClass({
           {/* Slot reservado de insignia de logro (min-h-[28px], CLS = 0) */}
           <div className="mt-2 min-h-[28px] flex items-center justify-between gap-2 px-2.5 rounded-xl bg-white/[0.03] border border-white/10">
             <div className="flex items-center gap-1.5 min-w-0">
-              <Award size={13} className={lastBadgeStep ? 'text-[#ecb613] shrink-0' : 'text-white/35 shrink-0'} />
-              <span className={`text-[10px] font-mono truncate ${lastBadgeStep ? 'text-[#ecb613] font-bold' : 'text-white/50'}`}>
+              <Award size={13} className={lastBadgeStep ? 'text-[#FFEEC8] shrink-0' : 'text-white/35 shrink-0'} />
+              <span className={`text-[10px] font-mono truncate ${lastBadgeStep ? 'text-[#FFEEC8] font-bold' : 'text-white/50'}`}>
                 {lastBadgeStep
                   ? `${ACT_ACHIEVEMENT_LABEL[lastBadgeStep]} · +${ACT_XP_REWARD[lastBadgeStep]} XP`
                   : `Acto 0${step}/05 · Avanza para desbloquear +XP`}
@@ -384,25 +384,25 @@ export default function SequentialFunnelSClass({
             {step === 5 && (
               <div className="flex flex-col min-h-screen bg-[#050505] text-white p-4 select-none overflow-y-auto no-scrollbar space-y-4 pb-8">
                 <div className="space-y-1">
-                  <span className="px-3 py-1 rounded-full bg-[#ecb613] text-black text-[9px] font-black uppercase font-mono tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
                     RESUMEN & BLOQUEO ATÓMICO
                   </span>
                   <h2 className="text-xl font-black uppercase tracking-tight font-syne">{selectedFormat.name}</h2>
                   <p className="text-[11px] text-white/50 font-mono flex items-center gap-1.5">
-                    <Calendar size={12} className="text-[#ecb613]" /> {state.eventDate}
+                    <Calendar size={12} className="text-[#FFEEC8]" /> {state.eventDate}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                   <div className="bg-[#111116] border border-white/10 rounded-2xl p-3 flex items-center gap-2">
-                    <Users size={14} className="text-[#ecb613]" />
+                    <Users size={14} className="text-[#FFEEC8]" />
                     <div>
                       <span className="text-[9px] text-white/40 block">AFORO</span>
                       <span className="font-bold">{state.guestCount} pax</span>
                     </div>
                   </div>
                   <div className="bg-[#111116] border border-white/10 rounded-2xl p-3 flex items-center gap-2">
-                    <MapPin size={14} className="text-[#ecb613]" />
+                    <MapPin size={14} className="text-[#FFEEC8]" />
                     <div>
                       <span className="text-[9px] text-white/40 block">DESPLAZAMIENTO</span>
                       <span className="font-bold">{state.distanceKm} km</span>
@@ -416,7 +416,7 @@ export default function SequentialFunnelSClass({
                     </div>
                   </div>
                   <div className="bg-[#111116] border border-white/10 rounded-2xl p-3 flex items-center gap-2">
-                    <Sparkles size={14} className="text-[#ecb613]" />
+                    <Sparkles size={14} className="text-[#FFEEC8]" />
                     <div>
                       <span className="text-[9px] text-white/40 block">TIMELINE</span>
                       <span className="font-bold">{state.milestoneFormatIds.length} hitos</span>
@@ -442,7 +442,7 @@ export default function SequentialFunnelSClass({
                   )}
                   <div className="pt-2 border-t border-white/10 flex justify-between font-black text-sm">
                     <span className="text-white">Total Evento</span>
-                    <span className="text-[#ecb613]">{quote.total} €</span>
+                    <span className="text-[#FFEEC8]">{quote.total} €</span>
                   </div>
                   <div className="flex justify-between text-white/70">
                     <span>Músicos (80%)</span>
@@ -465,14 +465,14 @@ export default function SequentialFunnelSClass({
                     value={clientName}
                     onChange={e => setClientName(e.target.value)}
                     placeholder="Nombre y apellidos"
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-3 min-h-[48px] text-sm text-white placeholder-white/30 outline-none focus:border-[#ecb613]/60"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-3 min-h-[48px] text-sm text-white placeholder-white/30 outline-none focus:border-[#FFEEC8]/60"
                   />
                   <input
                     type="tel"
                     value={clientPhone}
                     onChange={e => setClientPhone(e.target.value)}
                     placeholder="+34 600 000 000"
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-3 min-h-[48px] text-sm text-white placeholder-white/30 outline-none focus:border-[#ecb613]/60"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-3 min-h-[48px] text-sm text-white placeholder-white/30 outline-none focus:border-[#FFEEC8]/60"
                   />
                 </div>
 
@@ -490,7 +490,7 @@ export default function SequentialFunnelSClass({
                 <button
                   onClick={handleStripeLock}
                   disabled={isLocking}
-                  className="w-full py-4 min-h-[52px] rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all disabled:opacity-60 disabled:pointer-events-none"
+                  className="w-full py-4 min-h-[52px] rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all disabled:opacity-60 disabled:pointer-events-none"
                 >
                   {isLocking ? <Loader2 size={16} className="animate-spin" /> : <Lock size={16} />}
                   <span>{isLocking ? 'Creando sesión Stripe...' : `Bloquear Fecha · ${quote.deposit}€ Depósito`}</span>

@@ -70,7 +70,7 @@ export const StatDisplayBand: React.FC<StatDisplayBandProps> = ({ stats, title }
                       {stat.value}
                     </span>
                     {stat.superscript && (
-                      <span className="font-sans font-light text-2xl md:text-4xl text-[#ecb613] ml-1">
+                      <span className="font-sans font-light text-2xl md:text-4xl text-[#FFEEC8] ml-1">
                         {stat.superscript}
                       </span>
                     )}

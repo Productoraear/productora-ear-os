@@ -36,7 +36,7 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-white border-l-2 border-[#D4AF37]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-white border-l-2 border-[#FFEEC8]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -44,7 +44,7 @@ export default function Page() {
 
       <div className="mx-auto max-w-5xl px-6 py-20">
         <div className="text-center mb-14">
-          <span className="text-[#D4AF37] text-[10px] font-bold tracking-[0.4em] uppercase mb-4 block">
+          <span className="text-[#FFEEC8] text-[10px] font-bold tracking-[0.4em] uppercase mb-4 block">
             Sector Asegurado
           </span>
           <h1 className="text-3xl md:text-5xl font-serif font-black uppercase italic tracking-widest">
@@ -57,8 +57,8 @@ export default function Page() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 transition-all duration-300 hover:border-[#D4AF37]/60 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.35)]">
-            <span className="text-[#D4AF37] text-[10px] font-bold tracking-[0.3em] uppercase block mb-3">
+          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 transition-all duration-300 hover:border-[#FFEEC8]/60 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.35)]">
+            <span className="text-[#FFEEC8] text-[10px] font-bold tracking-[0.3em] uppercase block mb-3">
               Tarifa Solista
             </span>
             <div className="flex items-baseline gap-2 mb-4">
@@ -72,14 +72,14 @@ export default function Page() {
             </p>
             <Link
               href="/reservar/solista"
-              className="inline-flex items-center justify-center w-full rounded-2xl bg-[#D4AF37] text-black font-bold uppercase tracking-widest text-xs py-4 transition-all duration-300 hover:bg-[#e6c455] hover:scale-[1.02]"
+              className="inline-flex items-center justify-center w-full rounded-2xl bg-[#FFEEC8] text-black font-bold uppercase tracking-widest text-xs py-4 transition-all duration-300 hover:bg-[#e6c455] hover:scale-[1.02]"
             >
               Reservar Solista
             </Link>
           </div>
 
-          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 transition-all duration-300 hover:border-[#D4AF37]/60 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.35)]">
-            <span className="text-[#D4AF37] text-[10px] font-bold tracking-[0.3em] uppercase block mb-3">
+          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 transition-all duration-300 hover:border-[#FFEEC8]/60 hover:-translate-y-1 hover:shadow-[0_0_40px_-10px_rgba(212,175,55,0.35)]">
+            <span className="text-[#FFEEC8] text-[10px] font-bold tracking-[0.3em] uppercase block mb-3">
               Alquiler & Packs
             </span>
             <div className="flex items-baseline gap-2 mb-4">
@@ -94,7 +94,7 @@ export default function Page() {
             <div className="flex flex-col gap-3">
               <Link
                 href="/alquiler"
-                className="inline-flex items-center justify-center w-full rounded-2xl border border-[#D4AF37]/60 text-[#D4AF37] font-bold uppercase tracking-widest text-xs py-4 transition-all duration-300 hover:bg-[#D4AF37] hover:text-black"
+                className="inline-flex items-center justify-center w-full rounded-2xl border border-[#FFEEC8]/60 text-[#FFEEC8] font-bold uppercase tracking-widest text-xs py-4 transition-all duration-300 hover:bg-[#FFEEC8] hover:text-black"
               >
                 Ver Alquiler
               </Link>
@@ -108,7 +108,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="mt-10 rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 text-center transition-all duration-300 hover:border-[#D4AF37]/60">
+        <div className="mt-10 rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 text-center transition-all duration-300 hover:border-[#FFEEC8]/60">
           <p className="text-white/60 text-sm mb-4">
             ¿Necesitas atención directa? Centralita EAR OS disponible.
           </p>
@@ -116,7 +116,7 @@ export default function Page() {
             href={WHATSAPP_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-2xl bg-[#D4AF37] text-black font-bold uppercase tracking-widest text-xs px-8 py-4 transition-all duration-300 hover:bg-[#e6c455] hover:scale-[1.02]"
+            className="inline-flex items-center justify-center rounded-2xl bg-[#FFEEC8] text-black font-bold uppercase tracking-widest text-xs px-8 py-4 transition-all duration-300 hover:bg-[#e6c455] hover:scale-[1.02]"
           >
             WhatsApp {CENTRALITA_EAR_OS}
           </a>

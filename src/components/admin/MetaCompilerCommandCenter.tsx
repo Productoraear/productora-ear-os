@@ -20,7 +20,7 @@ import { buildDefaultSpec } from '@/lib/compiler/metacompiler-spec';
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * CENTRO DE MANDO SOBERANO DEL METACOMPILADOR (OLED #030305 · S-CLASS)
+ * CENTRO DE MANDO SOBERANO DEL METACOMPILADOR (OLED #080807 · S-CLASS)
  * ════════════════════════════════════════════════════════════════════════════
  * Bloques, todos alimentados por sondas REALES del servidor:
  *
@@ -141,12 +141,12 @@ export function MetaCompilerCommandCenter() {
 
   return (
     <section
-      className={`rounded-3xl border ${BORDER} bg-[#030305] p-5 sm:p-6`}
+      className={`rounded-3xl border ${BORDER} bg-[#080807] p-5 sm:p-6`}
       aria-label="Centro de mando del metacompilador"
     >
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E1E26] pb-4">
         <div>
-          <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
+          <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFEEC8]">
             <Cpu className="h-3.5 w-3.5" />
             <span>Centro de mando soberano · motor local</span>
           </div>
@@ -174,7 +174,7 @@ export function MetaCompilerCommandCenter() {
             type="button"
             onClick={() => void sealNow()}
             disabled={sealing || sealBlocked}
-            className="flex items-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2 text-[11px] font-bold text-black transition disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[11px] font-bold text-black transition disabled:cursor-not-allowed disabled:opacity-40"
             title={
               sealBlocked
                 ? 'Bloqueado: matriz de conectores sin paridad (puerta huérfana).'
@@ -358,7 +358,7 @@ export function MetaCompilerCommandCenter() {
                 type="checkbox"
                 checked={deployOnSeal}
                 onChange={(event) => setDeployOnSeal(event.target.checked)}
-                className="h-3 w-3 accent-[#ecb613]"
+                className="h-3 w-3 accent-[#FFEEC8]"
               />
               <span className="text-[10px] text-zinc-400">
                 Desplegar a produccion al sellar (requiere webhook)

@@ -36,7 +36,7 @@ export default function NeuralNavigation({ fincas }: NeuralNavigationProps) {
                 <button
                     type="button"
                     onClick={nextFinca}
-                    className="inline-flex items-center gap-2 px-4 py-3 bg-[#ecb613] text-black font-mono text-xs font-black uppercase rounded-xl hover:bg-amber-300 transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-3 bg-[#FFEEC8] text-black font-mono text-xs font-black uppercase rounded-xl hover:bg-amber-300 transition-all"
                 >
                     Siguiente Finca <ArrowRight size={16} />
                 </button>

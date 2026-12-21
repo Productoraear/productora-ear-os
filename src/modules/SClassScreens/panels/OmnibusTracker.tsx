@@ -81,16 +81,16 @@ export default function OmnibusTracker() {
         <div className="flex flex-col gap-6 h-full text-white font-inter">
             {/* Header: Command Center Pulse */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 p-8 bg-black/60 backdrop-blur-3xl border border-white/5 rounded-[3rem] relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#d4a855]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#BDBAB3]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 
                 <div className="flex items-center gap-6 relative z-10">
-                    <div className="w-20 h-20 bg-black rounded-3xl flex items-center justify-center text-[#d4a855] border border-[#d4a855]/30 shadow-[0_0_40px_rgba(212,168,85,0.1)] relative">
-                        <div className="absolute inset-0 bg-[#d4a855]/5 rounded-3xl animate-pulse" />
+                    <div className="w-20 h-20 bg-black rounded-3xl flex items-center justify-center text-[#BDBAB3] border border-[#BDBAB3]/30 shadow-[0_0_40px_rgba(212,168,85,0.1)] relative">
+                        <div className="absolute inset-0 bg-[#BDBAB3]/5 rounded-3xl animate-pulse" />
                         <Truck size={40} className="relative z-10" />
                     </div>
                     <div>
                         <h1 className="text-4xl font-black italic uppercase tracking-tighter leading-none">
-                            Omnibus <span className="text-[#d4a855]">Tracker</span>
+                            Omnibus <span className="text-[#BDBAB3]">Tracker</span>
                         </h1>
                         <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.5em] mt-3">
                             Imperial Logistics {"//"} Fleet Operations Command
@@ -101,7 +101,7 @@ export default function OmnibusTracker() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
                     {[
                         { label: 'Unidades', val: '24', icon: Activity, color: 'text-emerald-500' },
-                        { label: 'Conflictos', val: '2', icon: AlertTriangle, color: 'text-[#d4a855]' },
+                        { label: 'Conflictos', val: '2', icon: AlertTriangle, color: 'text-[#BDBAB3]' },
                         { label: 'Latencia', val: '14ms', icon: Radio, color: 'text-blue-500' },
                         { label: 'Seguridad', val: 'LVL 10', icon: Shield, color: 'text-zinc-500' }
                     ].map((st, i) => (
@@ -135,14 +135,14 @@ export default function OmnibusTracker() {
                                     onClick={() => handleSelectUnit(unit.id)}
                                     className={`p-5 rounded-[2rem] border cursor-pointer transition-all relative overflow-hidden group ${
                                         selectedId === unit.id 
-                                        ? 'bg-[#d4a855] border-[#d4a855] text-black shadow-[0_0_30px_rgba(212,168,85,0.2)]' 
+                                        ? 'bg-[#BDBAB3] border-[#BDBAB3] text-black shadow-[0_0_30px_rgba(212,168,85,0.2)]' 
                                         : 'bg-white/5 border-white/5 hover:border-white/20'
                                     }`}
                                 >
                                     <div className="flex items-center justify-between relative z-10">
                                         <div className="flex items-center gap-4">
                                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs ${
-                                                selectedId === unit.id ? 'bg-black text-[#d4a855]' : 'bg-white/5 text-zinc-500'
+                                                selectedId === unit.id ? 'bg-black text-[#BDBAB3]' : 'bg-white/5 text-zinc-500'
                                             }`}>
                                                 {unit.id.split('-')[1]}
                                             </div>
@@ -159,7 +159,7 @@ export default function OmnibusTracker() {
                                         <div className="flex-1 h-1 bg-black/10 rounded-full overflow-hidden">
                                             <motion.div 
                                                 animate={{ width: `${unit.load}%` }}
-                                                className={`h-full ${selectedId === unit.id ? 'bg-black' : 'bg-[#d4a855]'}`} 
+                                                className={`h-full ${selectedId === unit.id ? 'bg-black' : 'bg-[#BDBAB3]'}`} 
                                             />
                                         </div>
                                         <span className="text-[8px] font-black uppercase">{Math.round(unit.load)}%</span>
@@ -178,13 +178,13 @@ export default function OmnibusTracker() {
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,168,85,0.05),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                         
                         <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 group-hover:rotate-6 transition-transform duration-1000">
-                            <Globe size={300} className="text-[#d4a855]" />
+                            <Globe size={300} className="text-[#BDBAB3]" />
                         </div>
 
                         <div className="flex flex-col md:flex-row justify-between items-start mb-12 relative z-10">
                             <div className="space-y-6">
                                 <div className="flex items-center gap-3">
-                                    <span className="px-5 py-2 bg-[#d4a855]/10 border border-[#d4a855]/30 rounded-full text-[9px] font-black text-[#d4a855] uppercase tracking-[0.3em]">
+                                    <span className="px-5 py-2 bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 rounded-full text-[9px] font-black text-[#BDBAB3] uppercase tracking-[0.3em]">
                                         ACTIVO {selectedUnit.id} {"//"} SECURE_FLEET
                                     </span>
                                     <span className={`px-4 py-1.5 rounded-full text-[8px] font-black uppercase tracking-widest bg-white/5 border border-white/10 ${
@@ -198,15 +198,15 @@ export default function OmnibusTracker() {
                                 </h2>
                                 <div className="flex items-center gap-6 text-zinc-500 text-[10px] font-black uppercase tracking-[0.2em]">
                                     <div className="flex items-center gap-2">
-                                        <MapPin size={12} className="text-[#d4a855]" /> {selectedUnit.location}
+                                        <MapPin size={12} className="text-[#BDBAB3]" /> {selectedUnit.location}
                                     </div>
                                     <div className="flex items-center gap-2">
-                                        <Clock size={12} className="text-[#d4a855]" /> ETA: 14:30
+                                        <Clock size={12} className="text-[#BDBAB3]" /> ETA: 14:30
                                     </div>
                                 </div>
                             </div>
                             <div className="mt-8 md:mt-0 text-right">
-                                <div className="text-7xl font-black italic text-[#d4a855] tracking-tighter drop-shadow-[0_0_20px_rgba(212,168,85,0.3)]">
+                                <div className="text-7xl font-black italic text-[#BDBAB3] tracking-tighter drop-shadow-[0_0_20px_rgba(212,168,85,0.3)]">
                                     {selectedUnit.latency}
                                 </div>
                                 <div className="text-[10px] text-zinc-600 font-black uppercase tracking-[0.4em] mt-3">Latencia de Red</div>
@@ -220,8 +220,8 @@ export default function OmnibusTracker() {
                                 { label: 'Combustible', val: '72%', icon: TrendingUp },
                                 { label: 'Estatus Hub', val: 'SYNCED', icon: CheckCircle2 }
                             ].map((stat, i) => (
-                                <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-3xl group/stat hover:border-[#d4a855]/40 transition-all hover:-translate-y-2">
-                                    <stat.icon size={20} className="text-zinc-600 mb-4 group-hover/stat:text-[#d4a855] transition-colors" />
+                                <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-3xl group/stat hover:border-[#BDBAB3]/40 transition-all hover:-translate-y-2">
+                                    <stat.icon size={20} className="text-zinc-600 mb-4 group-hover/stat:text-[#BDBAB3] transition-colors" />
                                     <div className="text-lg font-black text-white italic tracking-tight uppercase">{stat.val}</div>
                                     <div className="text-[9px] text-zinc-600 font-black uppercase tracking-widest mt-1.5">{stat.label}</div>
                                 </div>
@@ -229,7 +229,7 @@ export default function OmnibusTracker() {
                         </div>
 
                         {/* Visualizer Mockup */}
-                        <div className="mt-12 h-32 w-full bg-white/5 border border-white/5 rounded-3xl relative overflow-hidden flex items-end gap-1 p-6 group-hover:border-[#d4a855]/20 transition-colors">
+                        <div className="mt-12 h-32 w-full bg-white/5 border border-white/5 rounded-3xl relative overflow-hidden flex items-end gap-1 p-6 group-hover:border-[#BDBAB3]/20 transition-colors">
                             {Array.from({ length: 40 }).map((_, i) => (
                                 <motion.div
                                     key={i}
@@ -238,7 +238,7 @@ export default function OmnibusTracker() {
                                         opacity: [0.3, 0.6, 0.3]
                                     }}
                                     transition={{ duration: 1 + Math.random(), repeat: Infinity, ease: 'easeInOut' }}
-                                    className="flex-1 bg-gradient-to-t from-[#d4a855] to-[#d4a855]/20 rounded-full"
+                                    className="flex-1 bg-gradient-to-t from-[#BDBAB3] to-[#BDBAB3]/20 rounded-full"
                                 />
                             ))}
                             <div className="absolute inset-0 flex items-center justify-center">
@@ -258,7 +258,7 @@ export default function OmnibusTracker() {
                         <div className="flex gap-4">
                             <button 
                                 onClick={() => igniteTripwire('fleet_forensic_open', { unitId: selectedId })}
-                                className="px-8 py-3 bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-[#d4a855] hover:text-black transition-all group"
+                                className="px-8 py-3 bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-[#BDBAB3] hover:text-black transition-all group"
                             >
                                 <div className="flex items-center gap-3">
                                     <Eye size={14} /> Abrir Panel Forense
@@ -266,7 +266,7 @@ export default function OmnibusTracker() {
                             </button>
                             <button 
                                 onClick={handleRedeploy}
-                                className="px-8 py-3 bg-[#d4a855] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#d4a855]/10"
+                                className="px-8 py-3 bg-[#BDBAB3] text-black text-[10px] font-black uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#BDBAB3]/10"
                             >
                                 Ejecutar Redespliegue
                             </button>

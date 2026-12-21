@@ -65,7 +65,7 @@ const StatNode = ({ label, value, suffix, description, icon: Icon, color, delay 
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay }}
-            className="relative group p-10 bg-zinc-900/40 border border-white/5 rounded-[3rem] overflow-hidden backdrop-blur-xl hover:border-[#d4af37]/30 transition-all shadow-2xl"
+            className="relative group p-10 bg-zinc-900/40 border border-white/5 rounded-[3rem] overflow-hidden backdrop-blur-xl hover:border-[#FFEEC8]/30 transition-all shadow-2xl"
         >
             <div className={`absolute -top-10 -right-10 w-32 h-32 ${color} opacity-[0.03] blur-3xl group-hover:opacity-10 transition-opacity`} />
             
@@ -73,7 +73,7 @@ const StatNode = ({ label, value, suffix, description, icon: Icon, color, delay 
                 <div className={`p-4 bg-black border border-white/10 rounded-2xl ${color.replace('bg-', 'text-')} shadow-xl`}>
                     <Icon size={24} />
                 </div>
-                <div className="flex items-center gap-1 text-[#d4af37]">
+                <div className="flex items-center gap-1 text-[#FFEEC8]">
                     <ArrowUpRight size={14} />
                     <span className="text-[10px] font-black tracking-widest italic">ACTIVE</span>
                 </div>
@@ -84,7 +84,7 @@ const StatNode = ({ label, value, suffix, description, icon: Icon, color, delay 
                     <span className="text-5xl font-black text-white italic tracking-tighter tabular-nums">
                         {count.toLocaleString()}
                     </span>
-                    <span className="text-xl font-black text-[#d4af37] italic uppercase tracking-tighter">{suffix}</span>
+                    <span className="text-xl font-black text-[#FFEEC8] italic uppercase tracking-tighter">{suffix}</span>
                 </div>
                 <h3 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em]">{label}</h3>
             </div>
@@ -105,11 +105,11 @@ export function GrowthPulsePanel() {
             <div className="flex items-center justify-between px-4">
                 <div>
                     <h3 className="text-2xl font-black text-white uppercase italic tracking-tighter flex items-center gap-4">
-                        EL PULSO <span className="text-[#d4af37]">DEL CRECIMIENTO</span>
+                        EL PULSO <span className="text-[#FFEEC8]">DEL CRECIMIENTO</span>
                         <div className="flex gap-1">
-                            <div className="w-1 h-1 bg-[#d4af37] rounded-full animate-ping" />
-                            <div className="w-1 h-1 bg-[#d4af37] rounded-full animate-ping delay-100" />
-                            <div className="w-1 h-1 bg-[#d4af37] rounded-full animate-ping delay-200" />
+                            <div className="w-1 h-1 bg-[#FFEEC8] rounded-full animate-ping" />
+                            <div className="w-1 h-1 bg-[#FFEEC8] rounded-full animate-ping delay-100" />
+                            <div className="w-1 h-1 bg-[#FFEEC8] rounded-full animate-ping delay-200" />
                         </div>
                     </h3>
                     <p className="text-[10px] text-zinc-600 font-black uppercase tracking-[0.4em] mt-1">S-Class Global Telemetry Engine</p>
@@ -144,7 +144,7 @@ export function GrowthPulsePanel() {
                     suffix="UNITS"
                     description="Flujo recurrente de suscripciones S-Class en 42 regiones globales."
                     icon={Zap}
-                    color="bg-[#d4af37]"
+                    color="bg-[#FFEEC8]"
                     delay={0.3}
                 />
                 <StatNode 
@@ -180,7 +180,7 @@ export function GrowthPulsePanel() {
             <div className="p-12 bg-black border border-white/5 rounded-[4rem] relative overflow-hidden h-64 grayscale opacity-30 hover:grayscale-0 hover:opacity-100 transition-all cursor-crosshair">
                  <div className="absolute inset-0 flex items-end justify-between px-20 pb-10 opacity-20">
                      {[40, 70, 45, 90, 65, 80, 50, 95, 75, 100].map((h, i) => (
-                         <div key={i} className="w-8 bg-[#d4af37] rounded-t-lg transition-all duration-1000" style={{ height: `${h}%` }} />
+                         <div key={i} className="w-8 bg-[#FFEEC8] rounded-t-lg transition-all duration-1000" style={{ height: `${h}%` }} />
                      ))}
                  </div>
                  <div className="relative z-10 flex flex-col items-center justify-center h-full text-center">

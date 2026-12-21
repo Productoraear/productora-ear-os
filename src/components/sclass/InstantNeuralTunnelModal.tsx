@@ -127,12 +127,12 @@ export function InstantNeuralTunnelModal({
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Identidad & Telemetría XP en vivo */}
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative w-9 h-9 shrink-0 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.3)]">
+            <div className="relative w-9 h-9 shrink-0 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.3)]">
               <Sliders size={18} className="motion-safe:animate-pulse" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold text-[#ecb613] uppercase tracking-[0.2em] bg-[#ecb613]/10 px-2 py-0.5 rounded border border-[#ecb613]/25">
+                <span className="text-[10px] font-mono font-bold text-[#FFEEC8] uppercase tracking-[0.2em] bg-[#FFEEC8]/10 px-2 py-0.5 rounded border border-[#FFEEC8]/25">
                   HUD S-CLASS // {activeProfile.toUpperCase()}
                 </span>
                 <span className="text-[10px] font-mono font-bold text-white/80 uppercase tracking-wider">
@@ -149,7 +149,7 @@ export function InstantNeuralTunnelModal({
                 aria-label="Progreso de rango S-Class"
               >
                 <div
-                  className="h-full w-full origin-left bg-[#ecb613] transition-transform duration-300 motion-reduce:transition-none"
+                  className="h-full w-full origin-left bg-[#FFEEC8] transition-transform duration-300 motion-reduce:transition-none"
                   style={{ transform: `scaleX(${rankStatus.ratio})` }}
                 />
               </div>
@@ -164,7 +164,7 @@ export function InstantNeuralTunnelModal({
               aria-pressed={audioEnabled}
               className={`px-3 py-2 rounded-xl border text-[11px] font-mono font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
                 audioEnabled
-                  ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
+                  ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/40 text-[#FFEEC8]'
                   : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white'
               }`}
             >
@@ -194,7 +194,7 @@ export function InstantNeuralTunnelModal({
               onClick={() => handleSelectMode('playable')}
               className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
                 mode === 'playable'
-                  ? 'bg-[#ecb613] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
                   : 'bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 border border-white/10'
               }`}
             >
@@ -208,7 +208,7 @@ export function InstantNeuralTunnelModal({
               onClick={() => handleSelectMode('direct')}
               className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${
                 mode === 'direct'
-                  ? 'bg-[#ecb613] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
                   : 'bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 border border-white/10'
               }`}
             >

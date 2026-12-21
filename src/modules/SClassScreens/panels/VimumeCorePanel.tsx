@@ -45,7 +45,7 @@ export function VimumeCorePanel() {
   }, []);
 
   const stats = [
-    { label: 'Ingesta Total', val: `${sessions.length} Sesiones`, color: '#d4af37' },
+    { label: 'Ingesta Total', val: `${sessions.length} Sesiones`, color: '#FFEEC8' },
     { label: 'Átomos RAG', val: atomsCount.toLocaleString(), color: '#4d94ff' },
     { label: 'Densidad Conocimiento', val: `${(atomsCount / (sessions.length || 1)).toFixed(1)} / ses`, color: '#4dff88' },
     { label: 'Estado Bóveda', val: sessions.length > 0 ? 'SINCRO' : 'OFFLINE', color: '#ff4d94' },
@@ -66,7 +66,7 @@ export function VimumeCorePanel() {
              opacity: [0.2, 0.4, 0.2]
            }}
            transition={{ duration: 10, repeat: Infinity }}
-           className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-[#d4af37]/10 blur-[150px] rounded-full"
+           className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-[#FFEEC8]/10 blur-[150px] rounded-full"
         />
       </div>
 
@@ -76,15 +76,15 @@ export function VimumeCorePanel() {
         <header className="flex flex-col md:flex-row justify-between items-start gap-8">
            <div className="space-y-4">
               <div className="flex items-center gap-6">
-                 <div className="w-20 h-20 bg-gradient-to-tr from-zinc-900 to-black rounded-[2.5rem] flex items-center justify-center text-[#d4af37] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,1)]">
+                 <div className="w-20 h-20 bg-gradient-to-tr from-zinc-900 to-black rounded-[2.5rem] flex items-center justify-center text-[#FFEEC8] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,1)]">
                     <Waves size={40} className={isAspirating ? 'animate-pulse' : ''} />
                  </div>
                  <div>
-                    <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Vimume <span className="text-[#d4af37]">Core</span></h1>
+                    <h1 className="text-6xl font-black italic tracking-tighter uppercase leading-none">Vimume <span className="text-[#FFEEC8]">Core</span></h1>
                     <div className="mt-2 flex items-center gap-4">
                        <span className="text-[10px] tracking-[0.4em] font-black uppercase text-zinc-500">Bóveda H: Forensic Explorer</span>
                        <div className="h-1px w-12 bg-white/10" />
-                       <span className="text-[10px] font-mono text-[#d4af37]">S-CLASS OMEGA PHASE</span>
+                       <span className="text-[10px] font-mono text-[#FFEEC8]">S-CLASS OMEGA PHASE</span>
                     </div>
                  </div>
               </div>
@@ -99,7 +99,7 @@ export function VimumeCorePanel() {
                  <div className="w-[1px] h-8 bg-white/10" />
                  <div className="text-center">
                     <div className="text-xs font-black text-zinc-500 uppercase tracking-widest">Sincronía</div>
-                    <div className="text-2xl font-black text-[#d4af37] italic">{sessions.length > 52 ? 'OVERFLOW' : 'ESTABLE'}</div>
+                    <div className="text-2xl font-black text-[#FFEEC8] italic">{sessions.length > 52 ? 'OVERFLOW' : 'ESTABLE'}</div>
                  </div>
               </div>
            </div>
@@ -122,13 +122,13 @@ export function VimumeCorePanel() {
                         exit={{ opacity: 0 }}
                         className="flex flex-col items-center space-y-12 w-full px-24"
                       >
-                         <h2 className="text-3xl font-black uppercase tracking-tighter italic text-[#d4af37] animate-pulse">Aspirando Bóveda H: ...</h2>
+                         <h2 className="text-3xl font-black uppercase tracking-tighter italic text-[#FFEEC8] animate-pulse">Aspirando Bóveda H: ...</h2>
                          <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden relative">
                             <motion.div 
                               initial={{ x: '-100%' }}
                               animate={{ x: '100%' }}
                               transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-                              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"
+                              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFEEC8] to-transparent"
                             />
                          </div>
                          <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">Procesando {atomsCount} átomos de conocimiento...</div>
@@ -141,8 +141,8 @@ export function VimumeCorePanel() {
                         exit={{ opacity: 0 }}
                         className="flex flex-col items-center space-y-8"
                       >
-                         <div className="w-32 h-32 bg-[#d4af37]/10 rounded-full flex items-center justify-center border border-[#d4af37]/30 group-hover:scale-110 transition-transform shadow-[0_0_80px_rgba(212,175,55,0.1)]">
-                            <Bot size={56} className="text-[#d4af37]" />
+                         <div className="w-32 h-32 bg-[#FFEEC8]/10 rounded-full flex items-center justify-center border border-[#FFEEC8]/30 group-hover:scale-110 transition-transform shadow-[0_0_80px_rgba(212,175,55,0.1)]">
+                            <Bot size={56} className="text-[#FFEEC8]" />
                          </div>
                          <div className="text-center">
                             <h2 className="text-4xl font-black uppercase tracking-tighter italic leading-none">Bóveda H: <br />Activa</h2>
@@ -161,7 +161,7 @@ export function VimumeCorePanel() {
                     <div key={i} className="bg-zinc-900 p-10 rounded-[3rem] border border-white/5 hover:border-white/10 transition-all flex justify-between items-center group cursor-pointer shadow-xl">
                        <div className="space-y-1">
                           <div className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">{s.label}</div>
-                          <div className="text-4xl font-black italic tracking-tighter group-hover:text-[#d4af37] transition-colors uppercase">{s.val}</div>
+                          <div className="text-4xl font-black italic tracking-tighter group-hover:text-[#FFEEC8] transition-colors uppercase">{s.val}</div>
                        </div>
                        <Activity size={32} style={{ color: s.color }} className="opacity-40" />
                     </div>
@@ -170,7 +170,7 @@ export function VimumeCorePanel() {
 
               <section className="bg-zinc-900 border border-white/5 rounded-[4rem] p-12 space-y-12">
                  <h3 className="text-2xl font-black uppercase tracking-tighter italic flex items-center gap-4">
-                    <Brain className="text-[#d4af37]" size={28} /> Auditoría Real del RAG
+                    <Brain className="text-[#FFEEC8]" size={28} /> Auditoría Real del RAG
                  </h3>
                  <div className="space-y-8">
                     {[
@@ -184,14 +184,14 @@ export function VimumeCorePanel() {
                                 <item.icon size={20} className="text-zinc-500" />
                                 <span className="text-xs font-black uppercase tracking-widest">{item.area}</span>
                              </div>
-                             <span className="text-sm font-mono font-bold text-[#d4af37]">{item.val.toFixed(1)}%</span>
+                             <span className="text-sm font-mono font-bold text-[#FFEEC8]">{item.val.toFixed(1)}%</span>
                           </div>
                           <div className="w-full h-2 bg-black rounded-full overflow-hidden border border-white/5">
                              <motion.div 
                                initial={{ width: 0 }}
                                animate={{ width: `${item.val}%` }}
                                transition={{ duration: 1.5, delay: i * 0.2 }}
-                               className="h-full bg-[#d4af37]"
+                               className="h-full bg-[#FFEEC8]"
                              />
                           </div>
                        </div>
@@ -202,7 +202,7 @@ export function VimumeCorePanel() {
 
            {/* TOOLKIT & SESSION LOGS */}
            <div className="xl:col-span-4 space-y-12">
-              <div className="bg-[#d4af37] p-12 rounded-[4rem] text-black space-y-12 shadow-2xl relative overflow-hidden group">
+              <div className="bg-[#FFEEC8] p-12 rounded-[4rem] text-black space-y-12 shadow-2xl relative overflow-hidden group">
                  <h2 className="text-3xl font-black uppercase italic tracking-tighter leading-none relative z-10">Bóveda <br />Digital</h2>
                  <p className="text-[10px] font-bold uppercase leading-relaxed opacity-80 relative z-10">
                     Sincronización en tiempo real con el archivo histórico recuperado. 
@@ -224,13 +224,13 @@ export function VimumeCorePanel() {
                  </h3>
                  <div className="space-y-6 overflow-y-auto pr-4 custom-scrollbar flex-1">
                     {sessions.slice(0, 10).map((session, idx) => (
-                       <div key={idx} className="flex flex-col gap-2 border-l-2 border-white/10 pl-6 py-2 group cursor-pointer hover:border-[#d4af37] transition-all">
+                       <div key={idx} className="flex flex-col gap-2 border-l-2 border-white/10 pl-6 py-2 group cursor-pointer hover:border-[#FFEEC8] transition-all">
                           <span className="text-[10px] font-mono text-zinc-500 uppercase">#{session.id} - {session.type}</span>
-                          <span className="text-sm font-bold uppercase group-hover:text-[#d4af37] transition-colors truncate">{session.title}</span>
+                          <span className="text-sm font-bold uppercase group-hover:text-[#FFEEC8] transition-colors truncate">{session.title}</span>
                        </div>
                     ))}
                  </div>
-                 <button className="text-xs font-black uppercase tracking-widest text-[#d4af37] hover:text-white transition-colors flex items-center gap-4 pt-4 border-t border-white/5">
+                 <button className="text-xs font-black uppercase tracking-widest text-[#FFEEC8] hover:text-white transition-colors flex items-center gap-4 pt-4 border-t border-white/5">
                     Ver {sessions.length} sesiones <Bot size={16} />
                  </button>
               </div>

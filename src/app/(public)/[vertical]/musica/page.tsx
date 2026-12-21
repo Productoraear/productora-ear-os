@@ -47,12 +47,12 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
   const profile = OCCASION_PROFILES[occasion];
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-14">
         <nav aria-label="Miga de pan" className="flex items-center flex-wrap gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/" className="hover:text-[#ecb613] transition-colors">Inicio</Link>
+          <Link href="/" className="hover:text-[#FFEEC8] transition-colors">Inicio</Link>
           <span aria-hidden>/</span>
-          <span className="text-[#ecb613] font-bold" aria-current="page">{profile.label}</span>
+          <span className="text-[#FFEEC8] font-bold" aria-current="page">{profile.label}</span>
           <span aria-hidden>/</span>
           <span className="text-zinc-300 font-bold">Música</span>
         </nav>
@@ -60,7 +60,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
         <header className="space-y-4 max-w-4xl">
           <h1 className="text-4xl sm:text-5xl font-black font-syne tracking-tight text-white uppercase leading-none">
             Música en Directo para{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-amber-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-400">
               {profile.label}
             </span>
           </h1>
@@ -72,7 +72,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
         </header>
 
         <section className="space-y-4">
-          <span className="text-xs font-mono text-[#ecb613] uppercase tracking-[0.3em] font-bold">
+          <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-[0.3em] font-bold">
             // Géneros Artísticos
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -80,7 +80,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
               <Link
                 key={genre}
                 href={`/${occasion}/musica/${genre}/madrid`}
-                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#ecb613]/30 transition-all"
+                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#FFEEC8]/30 transition-all"
               >
                 <h2 className="text-lg font-bold font-syne text-white">{ARTIST_SUBCATEGORY_LABELS[genre as keyof typeof ARTIST_SUBCATEGORY_LABELS]}</h2>
                 <p className="text-[11px] font-mono text-zinc-500 mt-1">/{occasion}/musica/{genre}/&lt;provincia&gt;</p>
@@ -90,7 +90,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
         </section>
 
         <section className="space-y-4">
-          <span className="text-xs font-mono text-[#ecb613] uppercase tracking-[0.3em] font-bold">
+          <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-[0.3em] font-bold">
             // Cobertura Provincial (52 provincias)
           </span>
           <div className="flex flex-wrap gap-2">
@@ -100,7 +100,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
                 <Link
                   key={prov}
                   href={`/${occasion}/musica/${prov}/mariachis`}
-                  className="px-3.5 py-2 rounded-xl bg-white/[0.03] hover:bg-[#ecb613]/10 border border-white/10 hover:border-[#ecb613]/30 text-xs font-mono text-zinc-400 hover:text-[#ecb613] transition-all"
+                  className="px-3.5 py-2 rounded-xl bg-white/[0.03] hover:bg-[#FFEEC8]/10 border border-white/10 hover:border-[#FFEEC8]/30 text-xs font-mono text-zinc-400 hover:text-[#FFEEC8] transition-all"
                 >
                   {resolved.name} · {resolved.distanceFromHubKm} km
                 </Link>

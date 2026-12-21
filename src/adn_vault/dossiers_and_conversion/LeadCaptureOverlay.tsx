@@ -39,10 +39,10 @@ export const LeadCaptureOverlay: React.FC<LeadCaptureOverlayProps> = ({ isOpen, 
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.9, y: 20 }}
-            className="w-full max-w-xl bg-[#050505] border border-[#D4AF37]/20 rounded-[3rem] p-12 relative overflow-hidden"
+            className="w-full max-w-xl bg-[#050505] border border-[#FFEEC8]/20 rounded-[3rem] p-12 relative overflow-hidden"
           >
             {/* Artifacts Visuales */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#D4AF37]/5 blur-[100px] rounded-full" />
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#FFEEC8]/5 blur-[100px] rounded-full" />
             
             <button 
               onClick={onClose}
@@ -54,12 +54,12 @@ export const LeadCaptureOverlay: React.FC<LeadCaptureOverlayProps> = ({ isOpen, 
             {!isSuccess ? (
               <div className="relative z-10 space-y-8">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#D4AF37]/10 rounded-2xl flex items-center justify-center text-[#D4AF37]">
+                  <div className="w-12 h-12 bg-[#FFEEC8]/10 rounded-2xl flex items-center justify-center text-[#FFEEC8]">
                     <ShieldCheck size={28} />
                   </div>
                   <div>
                     <h3 className="text-2xl font-black uppercase tracking-tighter text-white">Invitación al Círculo</h3>
-                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#D4AF37]">Acceso a Activos S-Class</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#FFEEC8]">Acceso a Activos S-Class</p>
                   </div>
                 </div>
 
@@ -77,7 +77,7 @@ export const LeadCaptureOverlay: React.FC<LeadCaptureOverlayProps> = ({ isOpen, 
                       placeholder="NOMBRE COMPLETO" 
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-5 text-[10px] font-black uppercase tracking-widest focus:border-[#D4AF37] outline-none transition-all"
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-5 text-[10px] font-black uppercase tracking-widest focus:border-[#FFEEC8] outline-none transition-all"
                     />
                   </div>
                   <div className="relative">
@@ -88,13 +88,13 @@ export const LeadCaptureOverlay: React.FC<LeadCaptureOverlayProps> = ({ isOpen, 
                       placeholder="EMAIL PROFESIONAL (@gob.es)" 
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-5 text-[10px] font-black uppercase tracking-widest focus:border-[#D4AF37] outline-none transition-all"
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-6 py-5 text-[10px] font-black uppercase tracking-widest focus:border-[#FFEEC8] outline-none transition-all"
                     />
                   </div>
                   
                   <button 
                     disabled={isSubmitting}
-                    className="w-full py-6 bg-[#D4AF37] text-black font-black uppercase tracking-[0.4em] text-[11px] rounded-2xl hover:bg-white transition-all shadow-[0_20px_40px_rgba(212,175,55,0.2)] flex items-center justify-center gap-3"
+                    className="w-full py-6 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.4em] text-[11px] rounded-2xl hover:bg-white transition-all shadow-[0_20px_40px_rgba(212,175,55,0.2)] flex items-center justify-center gap-3"
                   >
                     {isSubmitting ? 'VALIDANDO...' : 'SOLICITAR ACCESO'} <ArrowRight size={16} />
                   </button>

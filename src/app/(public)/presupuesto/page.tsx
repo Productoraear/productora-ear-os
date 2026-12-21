@@ -74,11 +74,11 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
   return (
     <section
       aria-labelledby="seating-courtesy-title"
-      className="rounded-2xl border border-[#ecb613]/40 bg-[#ecb613]/5 p-5"
+      className="rounded-2xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/5 p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1.5">
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#ecb613]">
+          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#FFEEC8]">
             <LayoutList size={12} aria-hidden="true" /> Plano de mesas vinculado
           </p>
           <h2
@@ -89,7 +89,7 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
           </h2>
           <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
             Tu plano viaja con este presupuesto (referencia{' '}
-            <span className="font-mono text-[#ecb613]">{planHash}</span>). El depósito de{' '}
+            <span className="font-mono text-[#FFEEC8]">{planHash}</span>). El depósito de{' '}
             <span className="font-mono text-white">
               {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
             </span>{' '}
@@ -98,7 +98,7 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
         </div>
         <a
           href="#configurador-partidas"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#f5c94a]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#f5c94a]"
         >
           Cotizar ahora <ArrowRight size={14} aria-hidden="true" />
         </a>
@@ -134,7 +134,7 @@ function SeatingValuationPanel({
           Coste del plano para {pax} comensales
         </h2>
         <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-          plano referenciado <span className="text-[#ecb613]">{planHash}</span>
+          plano referenciado <span className="text-[#FFEEC8]">{planHash}</span>
         </span>
       </div>
       <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
@@ -267,7 +267,7 @@ export default async function PresupuestoPage({
         />
         <header className="border-b border-[#2B2A26] pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               01 · Configurador Editorial de Evento
             </p>
             <h1 className="mt-1 font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">

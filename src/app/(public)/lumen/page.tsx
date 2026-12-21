@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function LumenPage() {
   return (
-    <main className="relative min-h-screen bg-[#030305] text-zinc-100 overflow-x-hidden selection:bg-amber-500 selection:text-zinc-950">
+    <main className="relative min-h-screen bg-[#080807] text-zinc-100 overflow-x-hidden selection:bg-amber-500 selection:text-zinc-950">
       {/* Background WebGL/WebGPU Reactive Shader */}
       <LumenWebGPUShaderCanvas />
 

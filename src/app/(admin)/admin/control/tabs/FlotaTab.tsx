@@ -308,13 +308,13 @@ function validateForm(values: FormValues): string | null {
 function StatusPill({ value }: { value?: string | null }): ReactElement {
     const tone =
         value === 'IDLE'
-            ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+            ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
             : value === 'EN_ROUTE'
-              ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+              ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
               : value === 'ON_SITE'
                 ? 'border-white/25 bg-white/10 text-white'
                 : value === 'MAINTENANCE'
-                  ? 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
+                  ? 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
                   : 'border-white/15 bg-white/5 text-white/60';
 
     return (
@@ -356,7 +356,7 @@ function StatusControl({
                 value={value}
                 disabled={disabled}
                 onChange={(event) => onCommit(event.target.value)}
-                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
             >
                 {value.length === 0 ? <option value="">— estado no homologado</option> : null}
                 {FLEET_STATUSES.map((status) => (
@@ -581,7 +581,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                     <h2 className="text-lg font-semibold text-white">Flota operativa</h2>
-                    <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]">
+                    <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]">
                         {loadError !== null ? '—' : total}
                     </span>
                     {status === 'success' && visible.length !== rows.length ? (
@@ -604,7 +604,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                     type="button"
                     onClick={() => void reload()}
                     disabled={busy}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                     Refrescar
@@ -612,7 +612,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
             </div>
 
             <p className="mb-5 flex items-start gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/50">
-                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                 El servidor canoniza el identificador a MAYÚSCULAS y rechaza duplicados con un 409. Los
                 estados EN RUTA y EN SITIO exigen ubicación declarada: sin ella no se escribe el cambio.
                 Si una unidad no tiene lectura GPS se muestra «—»: el panel nunca inventa coordenadas.
@@ -621,7 +621,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
             {sessionExpired ? (
                 <div
                     role="alert"
-                    className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 text-sm text-[#D94F4F]"
+                    className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-3 text-sm text-[#E5412D]"
                 >
                     <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="flex-1">
@@ -629,7 +629,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                     </span>
                     <Link
                         href={LOGIN_HREF}
-                        className="rounded-full border border-[#D94F4F]/50 px-3 py-1 text-xs font-semibold text-[#D94F4F] transition-all duration-300 ease-out hover:bg-[#D94F4F]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D94F4F]"
+                        className="rounded-full border border-[#E5412D]/50 px-3 py-1 text-xs font-semibold text-[#E5412D] transition-all duration-300 ease-out hover:bg-[#E5412D]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
                     >
                         Volver a entrar
                     </Link>
@@ -639,13 +639,13 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
             {loadError !== null ? (
                 <div
                     role="alert"
-                    className="mb-5 rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 text-sm text-[#D94F4F]"
+                    className="mb-5 rounded-2xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-3 text-sm text-[#E5412D]"
                 >
                     <p className="flex items-center gap-2 font-semibold">
                         <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                         No se pudo leer la flota: {describeError(loadError).text}
                     </p>
-                    <ul className="mt-1 space-y-0.5 text-xs text-[#D94F4F]/80">
+                    <ul className="mt-1 space-y-0.5 text-xs text-[#E5412D]/80">
                         {describeError(loadError).details.map((detail) => (
                             <li key={detail}>{detail}</li>
                         ))}
@@ -662,8 +662,8 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                         role={notice.kind === 'error' ? 'alert' : 'status'}
                         className={`rounded-2xl border px-4 py-3 text-sm ${
                             notice.kind === 'error'
-                                ? 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F]'
-                                : 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]'
+                                ? 'border-[#E5412D]/40 bg-[#E5412D]/10 text-[#E5412D]'
+                                : 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]'
                         }`}
                     >
                         <p className="flex items-center gap-2 font-semibold">
@@ -677,7 +677,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                         {notice.details.length > 0 ? (
                             <ul
                                 className={`mt-1 space-y-0.5 text-xs ${
-                                    notice.kind === 'error' ? 'text-[#D94F4F]/80' : 'text-[#ecb613]/80'
+                                    notice.kind === 'error' ? 'text-[#E5412D]/80' : 'text-[#FFEEC8]/80'
                                 }`}
                             >
                                 {notice.details.map((detail) => (
@@ -714,7 +714,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.unitCode}
                             onChange={(event) => setField('unitCode', event.target.value)}
                             placeholder="FLT-01"
-                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -731,7 +731,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.code}
                             onChange={(event) => setField('code', event.target.value)}
                             placeholder="ACTA-2026"
-                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -746,7 +746,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                             name="status"
                             value={form.status}
                             onChange={(event) => setField('status', event.target.value)}
-                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none"
                         >
                             {FLEET_STATUSES.map((status) => (
                                 <option key={status} value={status}>
@@ -769,7 +769,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                             onChange={(event) => setField('currentLocation', event.target.value)}
                             placeholder="Méntrida, Toledo"
                             aria-describedby="flota-location-hint"
-                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-lg border border-white/10 bg-black/40 px-2 py-1.5 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                         <span id="flota-location-hint" className="text-[10px] text-white/30">
                             Obligatoria si el estado es En ruta o En sitio.
@@ -779,7 +779,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                     <div className="flex items-end">
                         <button
                             type="submit"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             Dar de alta
@@ -788,7 +788,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                 </fieldset>
 
                 {formError !== null ? (
-                    <p role="alert" className="mt-3 flex items-center gap-2 text-xs text-[#D94F4F]">
+                    <p role="alert" className="mt-3 flex items-center gap-2 text-xs text-[#E5412D]">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         {formError}
                     </p>
@@ -880,14 +880,14 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                                                         disabled={busy}
                                                         onChange={(event) => setDraft(row.id, event.target.value)}
                                                         placeholder="sin declarar"
-                                                        className="w-40 rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                                                        className="w-40 rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white placeholder:text-white/30 transition-all duration-300 ease-out focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
                                                     />
                                                     <button
                                                         type="button"
                                                         disabled={busy}
                                                         aria-label={`Guardar la ubicación de la unidad ${label}`}
                                                         onClick={() => void commitLocation(row)}
-                                                        className="rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+                                                        className="rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
                                                     >
                                                         Guardar
                                                     </button>
@@ -913,7 +913,7 @@ export function FlotaTab({ query = '' }: { query?: string }): ReactElement {
                                                 <div className="flex flex-col gap-0.5">
                                                     <span className="flex items-center gap-1 font-mono text-xs text-white/70">
                                                         <MapPin
-                                                            className="h-3 w-3 shrink-0 text-[#ecb613]"
+                                                            className="h-3 w-3 shrink-0 text-[#FFEEC8]"
                                                             aria-hidden="true"
                                                         />
                                                         {position.coordinates}

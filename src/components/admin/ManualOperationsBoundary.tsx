@@ -13,7 +13,7 @@ function ManualSkeleton(): ReactElement {
                 {Array.from({ length: 6 }).map((_, i) => (
                     <div
                         key={i}
-                        className="h-40 rounded-xl border border-zinc-900/60 bg-[#030305]"
+                        className="h-40 rounded-xl border border-zinc-900/60 bg-[#080807]"
                     />
                 ))}
             </div>
@@ -54,7 +54,7 @@ class ManualErrorBoundary extends Component<
             return (
                 <div
                     role="alert"
-                    className="rounded-xl border border-red-900/60 bg-[#030305] p-6 font-mono text-sm text-red-300"
+                    className="rounded-xl border border-red-900/60 bg-[#080807] p-6 font-mono text-sm text-red-300"
                 >
                     <p className="mb-2 text-base font-semibold text-red-400">
                         Error al cargar el Manual de Operaciones
@@ -65,7 +65,7 @@ class ManualErrorBoundary extends Component<
                     <button
                         type="button"
                         onClick={this.handleReset}
-                        className="rounded-md border border-[#ecb613]/60 px-3 py-1.5 text-xs font-semibold text-[#ecb613] transition-colors hover:bg-[#ecb613]/10"
+                        className="rounded-md border border-[#FFEEC8]/60 px-3 py-1.5 text-xs font-semibold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/10"
                     >
                         Reintentar
                     </button>

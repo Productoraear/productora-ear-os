@@ -27,10 +27,10 @@ export default function ArtistDashboardPage() {
         </div>
         <div className="bg-white/[0.02] border border-white/5 p-6 rounded-[2rem] flex items-center gap-6">
            <div className="flex flex-col items-end">
-             <span className="text-[9px] font-black uppercase tracking-widest text-[#ecb613]">Estado del Perfil</span>
+             <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]">Estado del Perfil</span>
              <span className="text-xl font-black italic tracking-tighter text-white uppercase">Publicado</span>
            </div>
-           <div className="w-12 h-12 bg-[#ecb613]/20 rounded-full flex items-center justify-center text-[#ecb613]">
+           <div className="w-12 h-12 bg-[#FFEEC8]/20 rounded-full flex items-center justify-center text-[#FFEEC8]">
              <CheckCircle2 size={24} />
            </div>
         </div>
@@ -50,7 +50,7 @@ export default function ArtistDashboardPage() {
         <div className="lg:col-span-2 space-y-8">
           <div className="flex justify-between items-end">
             <h3 className="text-2xl font-black uppercase italic tracking-tighter">Eventos en el Horizonte</h3>
-            <span className="text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-[#ecb613] transition-colors cursor-pointer">Ver Calendario Completo</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-[#FFEEC8] transition-colors cursor-pointer">Ver Calendario Completo</span>
           </div>
           
           <div className="space-y-4">
@@ -81,7 +81,7 @@ export default function ArtistDashboardPage() {
            <h3 className="text-2xl font-black uppercase italic tracking-tighter">Señales del Nexo</h3>
            <div className="space-y-4">
               <AlertItem 
-                icon={<AlertCircle size={18} className="text-[#ecb613]" />}
+                icon={<AlertCircle size={18} className="text-[#FFEEC8]" />}
                 title="Actualización de Rider"
                 desc="Se requiere validación técnica para el evento en Valencia."
               />
@@ -90,7 +90,7 @@ export default function ArtistDashboardPage() {
                 title="Liquidación en Proceso"
                 desc="La factura #2026-088 está siendo auditada por el Ledger."
               />
-              <div className="p-10 bg-gradient-to-br from-[#ecb613]/10 to-transparent border border-[#ecb613]/20 rounded-[3rem] space-y-6">
+              <div className="p-10 bg-gradient-to-br from-[#FFEEC8]/10 to-transparent border border-[#FFEEC8]/20 rounded-[3rem] space-y-6">
                 <h4 className="text-xl font-black uppercase italic tracking-tighter leading-none italic">Soberanía de Datos</h4>
                 <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold leading-relaxed">
                   Toda la información contractual está protegida bajo protocolos RLS de Productora EAR.
@@ -108,16 +108,16 @@ function KpiCard({ title, value, trend, icon }: { title: string, value: string, 
   return (
     <div className="bg-white/[0.02] border border-white/5 p-8 rounded-[2.5rem] hover:bg-white/[0.04] transition-all group">
       <div className="flex justify-between items-start mb-8">
-        <div className="p-3 bg-white/5 rounded-2xl text-[#ecb613] group-hover:bg-[#ecb613] group-hover:text-black transition-all">
+        <div className="p-3 bg-white/5 rounded-2xl text-[#FFEEC8] group-hover:bg-[#FFEEC8] group-hover:text-black transition-all">
           {icon}
         </div>
-        <ArrowUpRight size={16} className="text-white/20 group-hover:text-[#ecb613] transition-colors" />
+        <ArrowUpRight size={16} className="text-white/20 group-hover:text-[#FFEEC8] transition-colors" />
       </div>
       <div>
         <h4 className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2">{title}</h4>
         <div className="flex items-baseline gap-4">
           <span className="text-3xl font-black italic tracking-tighter">{value}</span>
-          <span className="text-[9px] font-bold text-[#ecb613] uppercase tracking-widest">{trend}</span>
+          <span className="text-[9px] font-bold text-[#FFEEC8] uppercase tracking-widest">{trend}</span>
         </div>
       </div>
     </div>
@@ -127,7 +127,7 @@ function KpiCard({ title, value, trend, icon }: { title: string, value: string, 
 function BookingRow({ date, name, location, status, isHighlight = false }: { date: string, name: string, location: string, status: string, isHighlight?: boolean }) {
   return (
     <div className={`p-8 rounded-3xl border flex items-center justify-between transition-all group ${
-      isHighlight ? 'bg-[#ecb613]/5 border-[#ecb613]/20' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'
+      isHighlight ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/20' : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'
     }`}>
       <div className="flex items-center gap-10">
          <div className="text-center">
@@ -143,7 +143,7 @@ function BookingRow({ date, name, location, status, isHighlight = false }: { dat
       <div className="flex items-center gap-8">
          <span className={`text-[9px] font-black uppercase tracking-widest px-4 py-2 rounded-full border ${
            status === 'CONFIRMADO' ? 'bg-green-500/10 border-green-500/20 text-green-500' :
-           status === 'RESERVADO' ? 'bg-[#ecb613]/10 border-[#ecb613]/20 text-[#ecb613]' :
+           status === 'RESERVADO' ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/20 text-[#FFEEC8]' :
            'bg-white/5 border-white/10 text-white/40'
          }`}>
            {status}
@@ -159,7 +159,7 @@ function AlertItem({ icon, title, desc }: { icon: React.ReactNode, title: string
     <div className="flex gap-6 p-6 rounded-3xl bg-white/[0.01] border border-white/5 hover:border-white/10 transition-all cursor-pointer group">
        <div className="pt-1">{icon}</div>
        <div>
-          <h4 className="text-xs font-black uppercase tracking-widest group-hover:text-[#ecb613] transition-colors">{title}</h4>
+          <h4 className="text-xs font-black uppercase tracking-widest group-hover:text-[#FFEEC8] transition-colors">{title}</h4>
           <p className="text-[10px] text-white/30 italic leading-relaxed mt-2">{desc}</p>
        </div>
     </div>

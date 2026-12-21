@@ -60,7 +60,7 @@ export const SOVEREIGN_DOMAINS: Readonly<Record<SovereignDomainId, SovereignDoma
     brandHeadline: 'Directorio Exclusivo de Fincas, Palacios y Restaurantes para Bodas',
     defaultTitle: 'Fincas para Bodas, Espacios Singulares y Banquetes Homologados',
     conciergePhone: CENTRALITA_EAR_OS,
-    themeAccent: '#ecb613',
+    themeAccent: '#FFEEC8',
     defaultHomePath: '/fincas',
     allowedPublicPrefixes: Object.freeze([
       '/',
@@ -108,7 +108,7 @@ export const SOVEREIGN_DOMAINS: Readonly<Record<SovereignDomainId, SovereignDoma
     brandHeadline: 'Neuroacústica 40Hz, Terapias No Farmacológicas y Programas B2G para Mayores',
     defaultTitle: 'VIMUME :: Impacto Clínico, Neuro-musicoterapia y Licitaciones Sociales',
     conciergePhone: CENTRALITA_EAR_OS,
-    themeAccent: '#ecb613',
+    themeAccent: '#FFEEC8',
     defaultHomePath: '/vimume',
     allowedPublicPrefixes: Object.freeze([
       '/',
@@ -140,7 +140,7 @@ export const SOVEREIGN_DOMAINS: Readonly<Record<SovereignDomainId, SovereignDoma
     brandHeadline: 'Red Soberana de Músicos, Solistas de Gala, Mariachis y Orquestas Populares',
     defaultTitle: 'Artistas Europa :: Contratación Musical sin Intermediarios · Split 80/10/10',
     conciergePhone: CENTRALITA_EAR_OS,
-    themeAccent: '#D94F4F',
+    themeAccent: '#E5412D',
     defaultHomePath: '/artistas',
     allowedPublicPrefixes: Object.freeze([
       '/',
@@ -186,7 +186,7 @@ export const SOVEREIGN_DOMAINS: Readonly<Record<SovereignDomainId, SovereignDoma
     brandHeadline: 'Producción Audiovisual Integral, Sonorización S-Class y Licitaciones Públicas',
     defaultTitle: 'Productora EAR :: Alquiler de Audiovisuales, Bodas & Eventos B2G',
     conciergePhone: CENTRALITA_EAR_OS,
-    themeAccent: '#ecb613',
+    themeAccent: '#FFEEC8',
     defaultHomePath: '/',
     allowedPublicPrefixes: Object.freeze([
       '/',

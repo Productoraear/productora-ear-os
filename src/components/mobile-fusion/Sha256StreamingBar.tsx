@@ -70,17 +70,17 @@ export default function Sha256StreamingBar({
         <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-white/50 flex items-center gap-1.5">
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-              settled ? 'bg-emerald-400' : 'bg-[#ecb613] animate-ping'
+              settled ? 'bg-emerald-400' : 'bg-[#FFEEC8] animate-ping'
             }`}
           />
           {label}
         </span>
-        <span className={`text-[9px] font-mono font-bold ${settled ? 'text-emerald-400' : 'text-[#ecb613]'}`}>
+        <span className={`text-[9px] font-mono font-bold ${settled ? 'text-emerald-400' : 'text-[#FFEEC8]'}`}>
           {settled ? 'BLOQUEADO' : 'CALCULANDO…'}
         </span>
       </div>
       <p
-        className="text-[11px] leading-relaxed font-mono break-all text-[#ecb613] select-all tabular-nums"
+        className="text-[11px] leading-relaxed font-mono break-all text-[#FFEEC8] select-all tabular-nums"
         style={{ textShadow: '0 0 8px rgba(0,229,255,0.35)' }}
         aria-label={`Hash SHA-256 del contrato: ${display}`}
       >

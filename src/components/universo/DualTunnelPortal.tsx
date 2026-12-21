@@ -262,7 +262,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(4,4,7,0.1)_0%,rgba(4,4,7,0.92)_78%)]" />
         <div className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-6xl px-6 pb-14 pt-20">
-          <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-[#ecb613]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-[#FFEEC8]">
             {content.actNumber} · {content.name}
           </span>
           <h1 className="mt-2 max-w-3xl text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
@@ -275,14 +275,14 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
             <button
               type="button"
               onClick={handleOpenNeuralJourney}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-3 text-xs sm:text-sm font-bold text-[#050508] shadow-[0_0_24px_rgba(236,182,19,0.28)] hover:bg-[#f2c43a] transition-colors"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#FFEEC8] px-5 py-3 text-xs sm:text-sm font-bold text-[#050508] shadow-[0_0_24px_rgba(236,182,19,0.28)] hover:bg-[#f2c43a] transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               Iniciar Viaje Neural Jugable (+XP)
             </button>
             <Link
               href={goldenPathHref}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-black/60 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:border-[#ecb613]/60 hover:text-[#ecb613] transition-colors"
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-black/60 px-4 py-3 text-xs sm:text-sm font-semibold text-white hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8] transition-colors"
             >
               {goldenPathLabel}
               <ArrowRight className="w-4 h-4" />
@@ -299,7 +299,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
 
       {/* ═══════════ DOBLE TÚNEL COGNITIVO ═══════════ */}
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-[#ecb613]">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-[#FFEEC8]">
           <Brain className="w-4 h-4" />
           Doble Túnel Cognitivo
         </div>
@@ -317,13 +317,13 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           <div
             className={`rounded-3xl border p-6 transition-all ${
               tunnel === 'A'
-                ? 'border-[#ecb613]/60 bg-[#0d0d12] shadow-[0_0_30px_rgba(236,182,19,0.1)]'
+                ? 'border-[#FFEEC8]/60 bg-[#0d0d12] shadow-[0_0_30px_rgba(236,182,19,0.1)]'
                 : 'border-white/10 bg-[#09090d] hover:border-white/25'
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+                <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                   <MessageCircle className="w-4 h-4" />
                 </div>
                 <div>
@@ -339,7 +339,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                 onClick={() => setTunnel('A')}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold border transition-colors ${
                   tunnel === 'A'
-                    ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                     : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
                 }`}
               >
@@ -356,7 +356,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               onChange={(e) => setNeuralMessage(e.target.value)}
               rows={4}
               placeholder={`Ej.: "Boda el 12 de septiembre en ${province}, 120 invitados, quiero música en directo con entrada sorpresa…"`}
-              className="mt-4 w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613] resize-none"
+              className="mt-4 w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8] resize-none"
             />
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
@@ -380,13 +380,13 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           <div
             className={`rounded-3xl border p-6 transition-all ${
               tunnel === 'B'
-                ? 'border-[#ecb613]/60 bg-[#0d0d12] shadow-[0_0_30px_rgba(236,182,19,0.1)]'
+                ? 'border-[#FFEEC8]/60 bg-[#0d0d12] shadow-[0_0_30px_rgba(236,182,19,0.1)]'
                 : 'border-white/10 bg-[#09090d] hover:border-white/25'
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+                <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                 onClick={() => setTunnel('B')}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold border transition-colors ${
                   tunnel === 'B'
-                    ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                     : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white'
                 }`}
               >
@@ -439,7 +439,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
         <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+              <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
@@ -455,7 +455,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               <select
                 value={province}
                 onChange={(e) => selectProvince(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#ecb613]"
+                className="px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#FFEEC8]"
                 aria-label="Provincia de destino"
               >
                 {ALL_SPANISH_PROVINCES.map((p) => (
@@ -482,7 +482,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
 
           {quoteLoading ? (
             <div className="mt-6 flex items-center gap-2 text-xs font-mono text-zinc-400">
-              <Loader2 className="w-4 h-4 animate-spin text-[#ecb613]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#FFEEC8]" />
               Calculando despliegue desde el Hub Méntrida…
             </div>
           ) : quote ? (
@@ -520,7 +520,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
         <section className="mx-auto max-w-6xl px-6 pb-16">
           <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+              <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                 <Music className="w-4 h-4" />
               </div>
               <div>
@@ -541,8 +541,8 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                     onClick={() => toggleTheme(theme)}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-mono border transition-all ${
                       active
-                        ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
-                        : 'bg-zinc-950 border-white/10 text-zinc-300 hover:border-[#ecb613]/50 hover:text-white'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
+                        : 'bg-zinc-950 border-white/10 text-zinc-300 hover:border-[#FFEEC8]/50 hover:text-white'
                     }`}
                   >
                     {theme}
@@ -560,7 +560,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           {/* Embudo elástico 3–20 pasos */}
           <div className="lg:col-span-3 rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+              <div className="w-9 h-9 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                 <Ticket className="w-4 h-4" />
               </div>
               <div>
@@ -581,9 +581,9 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                   aria-label={`Paso ${i + 1} de ${funnelTotal}`}
                   className={`h-2 flex-1 rounded-full transition-all ${
                     i < step
-                      ? 'bg-[#ecb613]'
+                      ? 'bg-[#FFEEC8]'
                       : i === step - 1
-                        ? 'bg-[#ecb613]/60'
+                        ? 'bg-[#FFEEC8]/60'
                         : 'bg-white/10 hover:bg-white/20'
                   }`}
                 />
@@ -620,9 +620,9 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           </div>
 
           {/* Condición financiera soberana */}
-          <div className="lg:col-span-2 rounded-3xl border border-[#ecb613]/40 bg-gradient-to-b from-[#0d0d12] to-[#09090d] p-6 sm:p-8">
+          <div className="lg:col-span-2 rounded-3xl border border-[#FFEEC8]/40 bg-gradient-to-b from-[#0d0d12] to-[#09090d] p-6 sm:p-8">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#ecb613] text-black flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[#FFEEC8] text-black flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
@@ -637,8 +637,8 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
 
             {content.isEdwinSoloist ? (
               <div className="mt-5 space-y-3">
-                <div className="p-4 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30">
-                  <div className="text-3xl font-bold text-[#ecb613]">
+                <div className="p-4 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
+                  <div className="text-3xl font-bold text-[#FFEEC8]">
                     {RESERVA_EDWIN_PCT}%
                   </div>
                   <div className="text-[11px] text-zinc-300 mt-1">
@@ -652,7 +652,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                 </div>
                 <Link
                   href={reserveHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-3.5 text-sm font-bold text-black hover:bg-[#d8a510] transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-5 py-3.5 text-sm font-bold text-black hover:bg-[#d8a510] transition-colors"
                 >
                   {reserveLabel} <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -673,7 +673,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                 </div>
                 <Link
                   href={reserveHref}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-3.5 text-sm font-bold text-black hover:bg-[#d8a510] transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-5 py-3.5 text-sm font-bold text-black hover:bg-[#d8a510] transition-colors"
                 >
                   {reserveLabel} <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -684,7 +684,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               <button
                 type="button"
                 onClick={handleOpenNeuralJourney}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#ecb613]/45 bg-[#ecb613]/15 px-5 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#ecb613]/25 transition-colors"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#FFEEC8]/45 bg-[#FFEEC8]/15 px-5 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#FFEEC8]/25 transition-colors"
               >
                 <Sparkles className="w-4 h-4" /> Iniciar Viaje Neural Jugable (+XP)
               </button>
@@ -712,7 +712,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
         <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 sm:p-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-[#ecb613]">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-[#FFEEC8]">
                 <MapPin className="w-3.5 h-3.5" />
                 Despliegue Territorial Oficial · {ALL_SPANISH_PROVINCES.length} Provincias
               </div>
@@ -732,14 +732,14 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                   onChange={(e) => setProvinceQuery(e.target.value)}
                   placeholder="Buscar provincia..."
                   aria-label="Buscar provincia entre las 52 provincias"
-                  className="w-44 rounded-xl border border-white/15 bg-zinc-950 py-2 pl-8 pr-3 text-xs text-white placeholder:text-zinc-500 focus:border-[#ecb613] focus:outline-none"
+                  className="w-44 rounded-xl border border-white/15 bg-zinc-950 py-2 pl-8 pr-3 text-xs text-white placeholder:text-zinc-500 focus:border-[#FFEEC8] focus:outline-none"
                 />
               </div>
               <select
                 value={province}
                 onChange={(e) => selectProvince(e.target.value)}
                 aria-label="Seleccionar provincia de las 52 provincias"
-                className="min-w-[180px] rounded-xl border border-white/15 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-[#ecb613] focus:outline-none"
+                className="min-w-[180px] rounded-xl border border-white/15 bg-zinc-950 px-3 py-2 text-xs text-white focus:border-[#FFEEC8] focus:outline-none"
               >
                 {filteredProvinces.map((item) => (
                   <option key={item} value={item}>
@@ -758,8 +758,8 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                 onClick={() => selectProvince(item.province)}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   provinceToSlug(province) === provinceToSlug(item.province)
-                    ? 'border-[#ecb613] bg-[#ecb613] text-[#050508]'
-                    : 'border-white/15 bg-black/50 text-zinc-200 hover:border-[#ecb613]/60 hover:text-white'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050508]'
+                    : 'border-white/15 bg-black/50 text-zinc-200 hover:border-[#FFEEC8]/60 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -770,31 +770,31 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
           <div className="mt-5 grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href={`/bodas/${activeProvinceSlug}`}
-              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#FFEEC8]/50 transition-colors"
             >
               <span>Eventos en {province}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#FFEEC8]" />
             </Link>
             <Link
               href={`/proveedores?provincia=${encodeURIComponent(province)}`}
-              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#FFEEC8]/50 transition-colors"
             >
               <span>Proveedores en {province}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#FFEEC8]" />
             </Link>
             <Link
               href="/artistas/provincias"
-              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#ecb613]/50 transition-colors"
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-4 py-3 text-xs font-semibold text-white hover:border-[#FFEEC8]/50 transition-colors"
             >
               <span>Mapa 52 Provincias</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#FFEEC8]" />
             </Link>
             <Link
               href={`/cotizador?universo=${encodeURIComponent(content.verticalKey)}&provincia=${encodeURIComponent(province)}`}
-              className="flex items-center justify-between rounded-2xl border border-[#ecb613]/35 bg-[#ecb613]/10 px-4 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#ecb613]/20 transition-colors"
+              className="flex items-center justify-between rounded-2xl border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-4 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#FFEEC8]/20 transition-colors"
             >
               <span>Presupuesto en {province}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#ecb613]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#FFEEC8]" />
             </Link>
           </div>
         </div>
@@ -830,8 +830,8 @@ function ChipGroup({
               onClick={() => onSelect(option.label)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-mono border transition-all ${
                 active
-                  ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
-                  : 'bg-zinc-950 border-white/10 text-zinc-300 hover:border-[#ecb613]/50 hover:text-white'
+                  ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
+                  : 'bg-zinc-950 border-white/10 text-zinc-300 hover:border-[#FFEEC8]/50 hover:text-white'
               }`}
             >
               {option.label}

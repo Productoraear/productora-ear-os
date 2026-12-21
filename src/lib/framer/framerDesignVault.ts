@@ -54,13 +54,13 @@ export const FRAMER_PHYSICS_PRESETS: Record<string, FramerPhysicsPreset> = {
 
 // ━━ 2. TOKENS DE DISEÑO VISUAL OLED S-CLASS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 export const FRAMER_OLED_TOKENS: Record<string, string> = {
-  bgVoid: '#030305',
+  bgVoid: '#080807',
   bgSurface: '#08080c',
   bgGlass: 'rgba(15, 15, 24, 0.65)',
   borderGlass: 'rgba(255, 255, 255, 0.08)',
-  accentGold: '#ecb613',
-  accentRuby: '#D94F4F',
-  accentCyan: '#ecb613',
+  accentGold: '#FFEEC8',
+  accentRuby: '#E5412D',
+  accentCyan: '#FFEEC8',
   textPrimary: '#FFFFFF',
   textSecondary: '#A1A1AA',
   glowGold: '0 0 30px rgba(236, 182, 19, 0.25)',

@@ -4,9 +4,9 @@ import React from 'react';
 export type AtmosphereTone = 'oro' | 'rubi' | 'cian' | 'brasa';
 
 const TONE_RGB: Readonly<Record<AtmosphereTone, string>> = {
-  oro: '236,182,19', // #ecb613 Oro Mate · dinero
-  rubi: '255,43,68', // #D94F4F · bloqueo de fecha
-  cian: '0,229,255', // #ecb613 · acústica
+  oro: '236,182,19', // #FFEEC8 Oro Mate · dinero
+  rubi: '255,43,68', // #E5412D · bloqueo de fecha
+  cian: '0,229,255', // #FFEEC8 · acústica
   brasa: '255,120,40', // parrilla de carbón
 };
 

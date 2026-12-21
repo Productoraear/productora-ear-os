@@ -17,7 +17,7 @@
  *     (< 75 dB SPL, sonido profesional calibrado) y fianza deducible de 100,00 € Stripe (reserva segura).
  *  6. Encargo transaccional en 1-clic despachado al Server Action
  *     `dispatchFincaLogisticsOrderAction` vía `useTransition` con feedback n8n.
- *  7. Estética OLED pura (#030305, #050507, oro #ecb613, layout soberano sin overflow).
+ *  7. Estética OLED pura (#080807, #050507, oro #FFEEC8, layout soberano sin overflow).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -250,15 +250,15 @@ export default function FincaMenuSimulator2026({
   };
 
   return (
-    <div className="relative w-full overflow-x-hidden bg-[#030305] text-white font-sans py-8 px-4 sm:px-6 lg:px-8 selection:bg-[#ecb613] selection:text-black">
+    <div className="relative w-full overflow-x-hidden bg-[#080807] text-white font-sans py-8 px-4 sm:px-6 lg:px-8 selection:bg-[#FFEEC8] selection:text-black">
       
       {/* ── BANNER PROTOCOLO PACTO 100 FUNDADORES ── */}
       {show100FoundersPactBanner && (
-        <aside aria-label="Pacto de los 100 Fundadores" className="mx-auto max-w-7xl mb-8 rounded-2xl border border-[#ecb613]/30 bg-gradient-to-r from-[#09090d] via-[#12110c] to-[#09090d] p-4 text-xs font-mono">
+        <aside aria-label="Pacto de los 100 Fundadores" className="mx-auto max-w-7xl mb-8 rounded-2xl border border-[#FFEEC8]/30 bg-gradient-to-r from-[#09090d] via-[#12110c] to-[#09090d] p-4 text-xs font-mono">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 rounded-full bg-[#ecb613] animate-pulse" />
-              <strong className="text-[#ecb613] uppercase tracking-wider font-bold">
+              <span className="flex h-2.5 w-2.5 rounded-full bg-[#FFEEC8] animate-pulse" />
+              <strong className="text-[#FFEEC8] uppercase tracking-wider font-bold">
                 Pacto de los 100 Fundadores (Temporada 2026)
               </strong>
               <span className="text-white/40 hidden md:inline">• 0% Fuga a Competidores</span>
@@ -274,8 +274,8 @@ export default function FincaMenuSimulator2026({
 
       {/* ── ENCABEZADO PRINCIPAL DEL SIMULADOR ── */}
       <div className="mx-auto max-w-7xl mb-10 space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#ecb613]">
-          <Sparkles size={13} className="text-[#ecb613]" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
+          <Sparkles size={13} className="text-[#FFEEC8]" />
           <span>Motor Gastronómico & Logístico S-Class</span>
         </div>
         <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white tracking-tight">
@@ -299,7 +299,7 @@ export default function FincaMenuSimulator2026({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 className="font-syne text-lg font-bold uppercase text-white flex items-center gap-2">
-                  <Building2 size={18} className="text-[#ecb613]" />
+                  <Building2 size={18} className="text-[#FFEEC8]" />
                   <span>1. Espacio & Categoría de Evento</span>
                 </h3>
                 <p className="font-mono text-xs text-white/50">Seleccione el espacio colaborador y tipo de celebración</p>
@@ -314,7 +314,7 @@ export default function FincaMenuSimulator2026({
                     onClick={() => handleCategoryChange(cat)}
                     className={`px-3 py-1.5 rounded-lg uppercase font-bold transition-all cursor-pointer ${
                       selectedCategory === cat
-                        ? 'bg-[#ecb613] text-black shadow-sm'
+                        ? 'bg-[#FFEEC8] text-black shadow-sm'
                         : 'text-white/60 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -332,7 +332,7 @@ export default function FincaMenuSimulator2026({
               <select
                 value={selectedFincaId}
                 onChange={(e) => handleSelectFinca(e.target.value)}
-                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#ecb613] outline-none font-sans cursor-pointer"
+                className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-[#FFEEC8] outline-none font-sans cursor-pointer"
               >
                 <option value="ezkertza-berria-otzarreta">
                   {sanitizeCommercialIdentity('Restaurante Ezkertza Berria & Otzarreta')} — Eduardo Martínez (Paciente Cero · Menús Oficiales 2026)
@@ -343,7 +343,7 @@ export default function FincaMenuSimulator2026({
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] font-mono text-[#ecb613]/90 pt-1">
+              <p className="text-[11px] font-mono text-[#FFEEC8]/90 pt-1">
                 {isEduardoEzkertzaExclusive
                   ? sanitizeCommercialIdentity(
                       'Ley del Paciente Cero activa: Los 7 menús de boda, comunión y grupos aquí desglosados pertenecen en exclusiva a Eduardo Martínez (Restaurante Ezkertza Berria & Otzarreta).',
@@ -359,7 +359,7 @@ export default function FincaMenuSimulator2026({
           <section className="rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md p-6 space-y-6">
             <div className="border-b border-white/10 pb-4">
               <h3 className="font-syne text-lg font-bold uppercase text-white flex items-center gap-2">
-                <Utensils size={18} className="text-[#ecb613]" />
+                <Utensils size={18} className="text-[#FFEEC8]" />
                 <span>
                   {isEduardoEzkertzaExclusive
                     ? sanitizeCommercialIdentity(
@@ -378,8 +378,8 @@ export default function FincaMenuSimulator2026({
             </div>
 
             {!isEduardoEzkertzaExclusive ? (
-              <div className="rounded-2xl border border-[#ecb613]/30 bg-black/60 p-5 space-y-4 font-mono text-xs">
-                <div className="text-[#ecb613] font-bold uppercase">
+              <div className="rounded-2xl border border-[#FFEEC8]/30 bg-black/60 p-5 space-y-4 font-mono text-xs">
+                <div className="text-[#FFEEC8] font-bold uppercase">
                   Separación Estricta de Catálogos (Ley del Paciente Cero)
                 </div>
                 <p className="text-white/80 font-sans leading-relaxed">
@@ -417,7 +417,7 @@ export default function FincaMenuSimulator2026({
                     onClick={() => setSelectedMenuId(menu.id)}
                     className={`relative rounded-2xl p-4 border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
                       isSelected
-                        ? 'border-[#ecb613] bg-gradient-to-b from-[#18160f] to-[#09090d] shadow-lg shadow-[#ecb613]/10 ring-1 ring-[#ecb613]'
+                        ? 'border-[#FFEEC8] bg-gradient-to-b from-[#18160f] to-[#09090d] shadow-lg shadow-[#FFEEC8]/10 ring-1 ring-[#FFEEC8]'
                         : 'border-white/10 bg-black/40 hover:border-white/20 hover:bg-white/[0.02]'
                     }`}
                   >
@@ -425,12 +425,12 @@ export default function FincaMenuSimulator2026({
                       <div className="flex items-start justify-between gap-2">
                         <span className="font-syne font-bold text-sm text-white">{menu.name}</span>
                         {isSelected && (
-                          <span className="shrink-0 rounded-full bg-[#ecb613] p-1 text-black">
+                          <span className="shrink-0 rounded-full bg-[#FFEEC8] p-1 text-black">
                             <Check size={12} strokeWidth={3} />
                           </span>
                         )}
                       </div>
-                      <p className="font-mono text-[11px] text-[#ecb613] uppercase font-bold">{menu.tag}</p>
+                      <p className="font-mono text-[11px] text-[#FFEEC8] uppercase font-bold">{menu.tag}</p>
                       <p className="text-xs text-white/60 line-clamp-2 leading-relaxed">{menu.subtitle}</p>
                     </div>
 
@@ -456,7 +456,7 @@ export default function FincaMenuSimulator2026({
               <div className="rounded-2xl border border-white/10 bg-black/60 p-5 space-y-4 font-sans text-xs">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-2">
-                    <Wine size={16} className="text-[#ecb613]" />
+                    <Wine size={16} className="text-[#FFEEC8]" />
                     <span className="font-syne font-bold text-white uppercase text-sm">
                       Ficha Gastronómica: {selectedMenu.name}
                     </span>
@@ -464,14 +464,14 @@ export default function FincaMenuSimulator2026({
                   <button
                     type="button"
                     onClick={() => setExpandedMenuDetails(!expandedMenuDetails)}
-                    className="font-mono text-[11px] text-[#ecb613] hover:underline cursor-pointer"
+                    className="font-mono text-[11px] text-[#FFEEC8] hover:underline cursor-pointer"
                   >
                     {expandedMenuDetails ? 'Ocultar composición' : 'Ver composición completa'}
                   </button>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-white/80"><strong className="text-[#ecb613]">Plato estrella:</strong> {selectedMenu.highlight}</p>
+                  <p className="text-white/80"><strong className="text-[#FFEEC8]">Plato estrella:</strong> {selectedMenu.highlight}</p>
                   <p className="text-white/60"><strong className="text-white/80">Bodega incluida:</strong> {selectedMenu.cellar.join(' • ')}</p>
                   <p className="text-white/60"><strong className="text-white/80">Acústica:</strong> {selectedMenu.soundIncluded}</p>
                 </div>
@@ -492,7 +492,7 @@ export default function FincaMenuSimulator2026({
                       <div className="space-y-1">
                         {selectedMenu.mainCourses.map((m, i) => (
                           <div key={i} className="text-white/70">
-                            <span className="text-[#ecb613] font-bold">• {m.name}:</span> {m.desc}
+                            <span className="text-[#FFEEC8] font-bold">• {m.name}:</span> {m.desc}
                           </div>
                         ))}
                       </div>
@@ -512,7 +512,7 @@ export default function FincaMenuSimulator2026({
           <section className="rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md p-6 space-y-6">
             <div className="border-b border-white/10 pb-4">
               <h3 className="font-syne text-lg font-bold uppercase text-white flex items-center gap-2">
-                <Truck size={18} className="text-[#ecb613]" />
+                <Truck size={18} className="text-[#FFEEC8]" />
                 <span>3. Parámetros Operativos &amp; Logística</span>
               </h3>
               <p className="font-mono text-xs text-white/50">
@@ -526,7 +526,7 @@ export default function FincaMenuSimulator2026({
               <div className="space-y-2">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-white/70 flex items-center gap-1.5">
-                    <Users size={14} className="text-[#ecb613]" /> Aforo de Comensales:
+                    <Users size={14} className="text-[#FFEEC8]" /> Aforo de Comensales:
                   </span>
                   <strong className="text-white text-sm">{guestCount} pax</strong>
                 </div>
@@ -545,7 +545,7 @@ export default function FincaMenuSimulator2026({
                     max="1000"
                     value={guestCount}
                     onChange={(e) => setGuestCount(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                    className="flex-1 bg-black/60 border border-white/15 rounded-xl px-4 py-2 text-center text-sm font-mono text-white focus:border-[#ecb613] outline-none"
+                    className="flex-1 bg-black/60 border border-white/15 rounded-xl px-4 py-2 text-center text-sm font-mono text-white focus:border-[#FFEEC8] outline-none"
                   />
                   <button
                     type="button"
@@ -565,7 +565,7 @@ export default function FincaMenuSimulator2026({
                       onClick={() => setGuestCount(quickPax)}
                       className={`px-2 py-0.5 rounded-md font-mono text-[10px] uppercase cursor-pointer ${
                         guestCount === quickPax
-                          ? 'bg-[#ecb613] text-black font-bold'
+                          ? 'bg-[#FFEEC8] text-black font-bold'
                           : 'bg-white/5 text-white/50 hover:bg-white/10'
                       }`}
                     >
@@ -579,7 +579,7 @@ export default function FincaMenuSimulator2026({
               <div className="space-y-2">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-white/70 flex items-center gap-1.5">
-                    <MapPin size={14} className="text-[#ecb613]" /> Distancia desde base:
+                    <MapPin size={14} className="text-[#FFEEC8]" /> Distancia desde base:
                   </span>
                   <strong className="text-white text-sm">{distanceKm} km</strong>
                 </div>
@@ -591,7 +591,7 @@ export default function FincaMenuSimulator2026({
                   step="5"
                   value={distanceKm}
                   onChange={(e) => setDistanceKm(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] cursor-pointer"
+                  className="w-full accent-[#FFEEC8] cursor-pointer"
                 />
 
                 <div className="flex justify-between font-mono text-[10px] text-white/40">
@@ -605,7 +605,7 @@ export default function FincaMenuSimulator2026({
               <div className="space-y-2">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-white/70 flex items-center gap-1.5">
-                    <Clock size={14} className="text-[#ecb613]" /> Hora de Cierre Prevista:
+                    <Clock size={14} className="text-[#FFEEC8]" /> Hora de Cierre Prevista:
                   </span>
                   <strong className="text-white text-sm">{eventEndTime} h</strong>
                 </div>
@@ -618,7 +618,7 @@ export default function FincaMenuSimulator2026({
                       onClick={() => setEventEndTime(time)}
                       className={`py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-pointer ${
                         eventEndTime === time
-                          ? 'bg-[#ecb613] text-black'
+                          ? 'bg-[#FFEEC8] text-black'
                           : 'bg-white/5 text-white/60 hover:bg-white/10 border border-white/10'
                       }`}
                     >
@@ -676,7 +676,7 @@ export default function FincaMenuSimulator2026({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
                 <h3 className="font-syne text-lg font-bold uppercase text-white flex items-center gap-2">
-                  <Sparkles size={18} className="text-[#ecb613]" />
+                  <Sparkles size={18} className="text-[#FFEEC8]" />
                   <span>4. Complementos & Extras Oficiales (16 Servicios)</span>
                 </h3>
                 <p className="font-mono text-xs text-white/50">
@@ -704,13 +704,13 @@ export default function FincaMenuSimulator2026({
                     onClick={() => handleToggleExtra(extra.id)}
                     className={`rounded-2xl p-3.5 border transition-all cursor-pointer flex items-start gap-3 select-none ${
                       isSelected
-                        ? 'border-[#ecb613] bg-[#ecb613]/10 text-white'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 text-white'
                         : 'border-white/10 bg-black/40 text-white/70 hover:border-white/20 hover:bg-white/[0.02]'
                     }`}
                   >
                     <div
                       className={`mt-0.5 h-4 w-4 shrink-0 rounded flex items-center justify-center transition-colors ${
-                        isSelected ? 'bg-[#ecb613] text-black' : 'border border-white/30'
+                        isSelected ? 'bg-[#FFEEC8] text-black' : 'border border-white/30'
                       }`}
                     >
                       {isSelected && <Check size={11} strokeWidth={3} />}
@@ -721,7 +721,7 @@ export default function FincaMenuSimulator2026({
                         <span className="font-syne text-xs font-bold text-white truncate">{extra.name}</span>
                       </div>
                       <p className="text-[11px] text-white/50 line-clamp-2 leading-tight">{extra.desc}</p>
-                      <div className="font-mono text-xs text-[#ecb613] font-bold pt-1">
+                      <div className="font-mono text-xs text-[#FFEEC8] font-bold pt-1">
                         {formatCentsEur(extra.priceCents)}
                         <span className="text-white/40 text-[10px] font-normal">
                           {extra.isPerPax ? ' / pax' : ' (fijo)'}
@@ -767,7 +767,7 @@ export default function FincaMenuSimulator2026({
               </div>
               <div className="flex justify-between items-baseline font-mono pt-3 border-t border-white/10">
                 <span className="text-white font-bold text-sm uppercase">Total Evento con IVA:</span>
-                <span className="font-syne text-2xl sm:text-3xl font-black text-[#ecb613]">
+                <span className="font-syne text-2xl sm:text-3xl font-black text-[#FFEEC8]">
                   {pricingResult ? formatCentsEur(pricingResult.totalWithIvaCents) : '...'}
                 </span>
               </div>
@@ -792,13 +792,13 @@ export default function FincaMenuSimulator2026({
             <div className="rounded-2xl border border-white/5 bg-black/40 p-4 space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between text-white/60">
                 <span className="uppercase text-[10px] tracking-wider text-white/40">pago directo transparente:</span>
-                <span className="text-[10px] text-[#ecb613]">Sin Comisiones Ocultas</span>
+                <span className="text-[10px] text-[#FFEEC8]">Sin Comisiones Ocultas</span>
               </div>
 
               {/* Barra de Distribución Visual */}
               <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden flex">
-                <div style={{ width: '80%' }} className="bg-[#ecb613] h-full" title="80% Artista / Proveedores" />
-                <div style={{ width: '10%' }} className="bg-[#ecb613] h-full" title="10% EAR OS Infraestructura" />
+                <div style={{ width: '80%' }} className="bg-[#FFEEC8] h-full" title="80% Artista / Proveedores" />
+                <div style={{ width: '10%' }} className="bg-[#FFEEC8] h-full" title="10% EAR OS Infraestructura" />
                 <div style={{ width: '10%' }} className="bg-pink-500 h-full" title="10% VIMUME Impacto Social" />
               </div>
 
@@ -811,7 +811,7 @@ export default function FincaMenuSimulator2026({
                 </div>
                 <div>
                   <span className="text-white/40 block">10% EAR OS:</span>
-                  <strong className="text-[#ecb613] truncate block">
+                  <strong className="text-[#FFEEC8] truncate block">
                     {pricingResult ? formatCentsEur(pricingResult.split.earOsCents) : '...'}
                   </strong>
                 </div>
@@ -828,7 +828,7 @@ export default function FincaMenuSimulator2026({
             <div className="rounded-2xl border border-white/5 bg-black/40 p-4 space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-white/70 flex items-center gap-1.5">
-                  <Volume2 size={13} className="text-[#ecb613]" /> Rider Acústico Certificado:
+                  <Volume2 size={13} className="text-[#FFEEC8]" /> Rider Acústico Certificado:
                 </span>
                 <span className="text-[10px] rounded bg-emerald-500/10 text-emerald-400 px-2 py-0.5 border border-emerald-500/20 font-bold">
                   &lt; 75 dB SPL (Ley 37/2003)
@@ -846,9 +846,9 @@ export default function FincaMenuSimulator2026({
             <div className="rounded-2xl border border-white/5 bg-black/40 p-4 space-y-1.5 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-white/70 flex items-center gap-1.5">
-                  <CreditCard size={13} className="text-[#ecb613]" /> Bloqueo con Depósito Deducible:
+                  <CreditCard size={13} className="text-[#FFEEC8]" /> Bloqueo con Depósito Deducible:
                 </span>
-                <strong className="text-[#ecb613]">{DEPOSITO_STRIPE_EUR},00 €</strong>
+                <strong className="text-[#FFEEC8]">{DEPOSITO_STRIPE_EUR},00 €</strong>
               </div>
               <p className="text-[10px] text-white/50 leading-relaxed">
                 100% deducible de la liquidación final. Saldo pendiente tras reserva: <strong>{pricingResult ? formatCentsEur(pricingResult.metadata.pendingBalanceWithIvaCents) : '...'}</strong>.
@@ -859,7 +859,7 @@ export default function FincaMenuSimulator2026({
             <button
               type="button"
               onClick={() => setIsOrderModalOpen(true)}
-              className="w-full py-4 px-6 rounded-2xl bg-[#ecb613] text-black font-syne text-sm font-black uppercase tracking-wider hover:bg-white transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2 cursor-pointer group"
+              className="w-full py-4 px-6 rounded-2xl bg-[#FFEEC8] text-black font-syne text-sm font-black uppercase tracking-wider hover:bg-white transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 cursor-pointer group"
             >
               <span>⚡ Encargar Logística Integral en 1-Clic</span>
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -926,14 +926,14 @@ export default function FincaMenuSimulator2026({
 
             {/* Header del Modal */}
             <div className="space-y-1">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#ecb613] font-bold">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8] font-bold">
                 Transacción B2B Directa
               </span>
               <h3 className="font-syne text-2xl font-black uppercase text-white">
                 Encargo de Logística Integral 1-Clic
               </h3>
               <p className="text-xs text-white/60">
-                Espacio: <strong className="text-white">{currentFinca?.name}</strong> • Menú: <strong className="text-[#ecb613]">{selectedMenu.name}</strong> ({guestCount} pax)
+                Espacio: <strong className="text-white">{currentFinca?.name}</strong> • Menú: <strong className="text-[#FFEEC8]">{selectedMenu.name}</strong> ({guestCount} pax)
               </p>
             </div>
 
@@ -957,7 +957,7 @@ export default function FincaMenuSimulator2026({
                       placeholder="Ej: Marcos Hurtado"
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
 
@@ -969,7 +969,7 @@ export default function FincaMenuSimulator2026({
                       placeholder="director@finca.es"
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none"
+                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
 
@@ -981,7 +981,7 @@ export default function FincaMenuSimulator2026({
                       placeholder="+34 600 000 000"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                     />
                   </div>
 
@@ -992,7 +992,7 @@ export default function FincaMenuSimulator2026({
                       required
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#ecb613] outline-none font-mono"
+                      className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -1004,7 +1004,7 @@ export default function FincaMenuSimulator2026({
                     placeholder="Acceso por camino rural, horario de prueba de sonido, acometida CETAC disponible..."
                     value={orderNotes}
                     onChange={(e) => setOrderNotes(e.target.value)}
-                    className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2 text-sm text-white focus:border-[#ecb613] outline-none resize-none"
+                    className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2 text-sm text-white focus:border-[#FFEEC8] outline-none resize-none"
                   />
                 </div>
 
@@ -1012,7 +1012,7 @@ export default function FincaMenuSimulator2026({
                 <div className="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-2 font-mono text-xs">
                   <div className="flex justify-between text-white/70">
                     <span>Presupuesto Estimado con IVA:</span>
-                    <strong className="text-[#ecb613]">{pricingResult ? formatCentsEur(pricingResult.totalWithIvaCents) : '...'}</strong>
+                    <strong className="text-[#FFEEC8]">{pricingResult ? formatCentsEur(pricingResult.totalWithIvaCents) : '...'}</strong>
                   </div>
                   <div className="flex justify-between text-white/70">
                     <span>Comisión Finca ({Math.round(affiliateRate * 100)}%):</span>
@@ -1035,7 +1035,7 @@ export default function FincaMenuSimulator2026({
                   <button
                     type="submit"
                     disabled={isPending}
-                    className="px-6 py-3 rounded-xl bg-[#ecb613] text-black font-syne text-xs font-black uppercase tracking-wider hover:bg-white transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2"
+                    className="px-6 py-3 rounded-xl bg-[#FFEEC8] text-black font-syne text-xs font-black uppercase tracking-wider hover:bg-white transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2"
                   >
                     {isPending ? (
                       <>
@@ -1081,7 +1081,7 @@ export default function FincaMenuSimulator2026({
                   </div>
                   <div className="flex justify-between text-white/70">
                     <span>Centralita Directa:</span>
-                    <a href={toCentralitaTelHref()} className="text-[#ecb613] font-bold">
+                    <a href={toCentralitaTelHref()} className="text-[#FFEEC8] font-bold">
                       {CENTRALITA_EAR_OS}
                     </a>
                   </div>
@@ -1097,7 +1097,7 @@ export default function FincaMenuSimulator2026({
                     setIsOrderModalOpen(false);
                     setOrderResult(null);
                   }}
-                  className="px-8 py-3 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black font-mono text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
+                  className="px-8 py-3 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black font-mono text-xs font-bold uppercase tracking-wider text-white transition-all cursor-pointer"
                 >
                   Cerrar y Continuar Simulando
                 </button>

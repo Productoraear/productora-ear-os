@@ -7,7 +7,7 @@ interface VigilCinematicProps {
   verticalColor?: string;
 }
 
-function hexToRgb(hex: string = '#ecb613'): [number, number, number] {
+function hexToRgb(hex: string = '#FFEEC8'): [number, number, number] {
   const clean = hex.replace('#', '');
   const bigint = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
   if (isNaN(bigint)) return [0.925, 0.714, 0.075];
@@ -23,7 +23,7 @@ function hexToRgb(hex: string = '#ecb613'): [number, number, number] {
  * piedra procedural iluminada por luna fría y brasa cromática según el Viaje del Cliente.
  * Desacoplado del hilo principal, sin bloqueo, acelerado por hardware con degradación elegante.
  */
-export function VigilCinematicWebGLLogoPortal({ activeVertical = 'default', verticalColor = '#ecb613' }: VigilCinematicProps) {
+export function VigilCinematicWebGLLogoPortal({ activeVertical = 'default', verticalColor = '#FFEEC8' }: VigilCinematicProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const colorRef = useRef<[number, number, number]>(hexToRgb(verticalColor));
 
@@ -68,7 +68,7 @@ export function VigilCinematicWebGLLogoPortal({ activeVertical = 'default', vert
         float t = u_time * 0.2;
 
         // Atmósfera nocturna de páramo Vigil: luna fría pálida cenital + brasa del viaje del cliente
-        vec3 colNightVoid = vec3(0.012, 0.012, 0.02); // #030305 base
+        vec3 colNightVoid = vec3(0.012, 0.012, 0.02); // #080807 base
         vec3 colPaleMoon  = vec3(0.65, 0.75, 0.9);   // Luz de luna fría
         vec3 colVertical  = u_vertical_color;        // Brasa viva de la vertical activa
 

@@ -115,12 +115,12 @@ export default function OracleAmbientInterface() {
       <div className="relative group">
         {/* Glow dorado ambiental */}
         <div
-          className="absolute -inset-0.5 bg-gradient-to-r from-[#ecb613]/40 to-amber-600/20 rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition duration-500"
+          className="absolute -inset-0.5 bg-gradient-to-r from-[#FFEEC8]/40 to-amber-600/20 rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition duration-500"
           aria-hidden="true"
         />
 
         <div
-          className={`relative bg-[#050508]/95 border border-[#ecb613]/30 backdrop-blur-xl rounded-2xl p-4 shadow-2xl text-white transition-all duration-300 ${expanded ? 'w-[420px] max-h-[580px] flex flex-col' : 'min-w-[300px]'
+          className={`relative bg-[#050508]/95 border border-[#FFEEC8]/30 backdrop-blur-xl rounded-2xl p-4 shadow-2xl text-white transition-all duration-300 ${expanded ? 'w-[420px] max-h-[580px] flex flex-col' : 'min-w-[300px]'
             }`}
         >
           {/* Header */}
@@ -141,17 +141,17 @@ export default function OracleAmbientInterface() {
               }}
             >
               <div
-                className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 shrink-0"
+                className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 shrink-0"
                 aria-hidden="true"
               >
-                <Sparkles className="w-4 h-4 text-[#ecb613] animate-pulse" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 text-[#FFEEC8] animate-pulse" aria-hidden="true" />
                 <span className="absolute -top-1 -right-1 flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ecb613] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ecb613]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FFEEC8] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFEEC8]" />
                 </span>
               </div>
               <div>
-                <div className="text-[10px] tracking-wider uppercase font-mono text-[#ecb613] font-semibold flex items-center gap-1.5">
+                <div className="text-[10px] tracking-wider uppercase font-mono text-[#FFEEC8] font-semibold flex items-center gap-1.5">
                   ORÁCULO S-CLASS
                   <span
                     className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
@@ -178,7 +178,7 @@ export default function OracleAmbientInterface() {
                 href="/admin/agentes"
                 title="Abrir el roster real de agentes de respaldo (.agents/skills)"
                 aria-label="Abrir el roster real de agentes de respaldo"
-                className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-[#ecb613] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-[#FFEEC8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
               >
                 <Bot className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
@@ -188,7 +188,7 @@ export default function OracleAmbientInterface() {
                   onClick={handleClear}
                   title="Limpiar chat"
                   aria-label="Limpiar historial de conversación del Oráculo"
-                  className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-red-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-red-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -199,7 +199,7 @@ export default function OracleAmbientInterface() {
                 aria-label={expanded ? "Contraer panel del oráculo" : "Expandir telemetría y chat"}
                 aria-expanded={expanded}
                 aria-controls="oracle-panel-body"
-                className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                className="p-1.5 rounded-md hover:bg-white/5 text-zinc-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
               >
                 {expanded ? <ChevronDown className="w-4 h-4" aria-hidden="true" /> : <ChevronUp className="w-4 h-4" aria-hidden="true" />}
               </button>
@@ -222,7 +222,7 @@ export default function OracleAmbientInterface() {
               >
                 <div className="text-center">
                   <span className="text-zinc-500 block">Tarifa Base</span>
-                  <span className="text-[#ecb613] font-bold" aria-label="Tarifa base: 350 euros">350,00 €</span>
+                  <span className="text-[#FFEEC8] font-bold" aria-label="Tarifa base: 350 euros">350,00 €</span>
                 </div>
                 <div className="text-center border-x border-white/5">
                   <span className="text-zinc-500 block">Split</span>
@@ -252,15 +252,15 @@ export default function OracleAmbientInterface() {
                   >
                     {m.role === 'assistant' && (
                       <div
-                        className="w-6 h-6 rounded bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center shrink-0 mt-0.5"
+                        className="w-6 h-6 rounded bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center shrink-0 mt-0.5"
                         aria-hidden="true"
                       >
-                        <Bot className="w-3.5 h-3.5 text-[#ecb613]" aria-hidden="true" />
+                        <Bot className="w-3.5 h-3.5 text-[#FFEEC8]" aria-hidden="true" />
                       </div>
                     )}
                     <div
                       className={`rounded-xl p-2.5 max-w-[85%] leading-relaxed ${m.role === 'user'
-                        ? 'bg-[#ecb613]/20 border border-[#ecb613]/40 text-white font-medium'
+                        ? 'bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-white font-medium'
                         : 'bg-white/5 border border-white/10 text-zinc-300 font-mono text-[11px]'
                         }`}
                     >
@@ -271,7 +271,7 @@ export default function OracleAmbientInterface() {
                           aria-live="polite"
                           aria-label="Generando respuesta del Oráculo"
                         >
-                          <Loader2 className="w-3 h-3 animate-spin text-[#ecb613]" aria-hidden="true" />
+                          <Loader2 className="w-3 h-3 animate-spin text-[#FFEEC8]" aria-hidden="true" />
                           Generando...
                         </span>
                       ) : null)}
@@ -299,7 +299,7 @@ export default function OracleAmbientInterface() {
                   type="button"
                   onClick={() => handleSubmit(undefined, 'Auditar split para servicio de 1.200€ en Madrid')}
                   aria-label="Consultar al Oráculo: auditar split para servicio de 1.200 euros en Madrid"
-                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   Split 1.200€
                 </button>
@@ -307,7 +307,7 @@ export default function OracleAmbientInterface() {
                   type="button"
                   onClick={() => handleSubmit(undefined, 'Calcular kilometraje desde Méntrida a Cuenca (180 km)')}
                   aria-label="Consultar al Oráculo: calcular kilometraje desde Méntrida a Cuenca, 180 kilómetros"
-                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   Logística Cuenca
                 </button>
@@ -315,7 +315,7 @@ export default function OracleAmbientInterface() {
                   type="button"
                   onClick={() => handleSubmit(undefined, 'Límite legal Art. 118 LCSP y acústica')}
                   aria-label="Consultar al Oráculo: límite legal artículo 118 LCSP y acústica"
-                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="px-2 py-1 rounded bg-white/5 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   Regla B2G
                 </button>
@@ -338,14 +338,14 @@ export default function OracleAmbientInterface() {
                   aria-required="true"
                   aria-disabled={loading}
                   disabled={loading}
-                  className="flex-1 bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]/50 focus:ring-1 focus:ring-[#ecb613]/50 disabled:opacity-50 font-sans"
+                  className="flex-1 bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]/50 focus:ring-1 focus:ring-[#FFEEC8]/50 disabled:opacity-50 font-sans"
                 />
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
                   aria-label={loading ? 'Enviando consulta al Oráculo, espere por favor' : 'Enviar pregunta al Oráculo'}
                   aria-busy={loading}
-                  className="bg-[#ecb613] hover:bg-amber-400 text-black font-semibold px-3 py-2 rounded-xl text-xs flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+                  className="bg-[#FFEEC8] hover:bg-amber-400 text-black font-semibold px-3 py-2 rounded-xl text-xs flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
                 >
                   {loading ? (
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

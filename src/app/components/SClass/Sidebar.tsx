@@ -172,13 +172,13 @@ export function Sidebar() {
           onClick={() => setMobileOpen(false)} 
           className="flex items-center gap-3 group cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#ecb613] to-amber-300 flex items-center justify-center text-black font-black font-syne text-xs shadow-[0_0_15px_rgba(236,182,19,0.4)] group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FFEEC8] to-amber-300 flex items-center justify-center text-black font-black font-syne text-xs shadow-[0_0_15px_rgba(236,182,19,0.4)] group-hover:scale-105 transition-transform">
             Ω
           </div>
           <div>
-            <div className="font-syne font-black text-sm tracking-wider text-white group-hover:text-[#ecb613] transition-colors flex items-center gap-1.5">
+            <div className="font-syne font-black text-sm tracking-wider text-white group-hover:text-[#FFEEC8] transition-colors flex items-center gap-1.5">
               <span>S-CLASS OS</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#ecb613]/20 text-[#ecb613] font-mono font-bold">
+              <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] font-mono font-bold">
                 ENTERPRISE
               </span>
             </div>
@@ -207,7 +207,7 @@ export function Sidebar() {
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder="Filtrar pestañas (ej. flota, artistas, b2g)..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder:text-zinc-600 text-[11px] font-mono focus:outline-none focus:border-[#ecb613] transition-colors"
+            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder:text-zinc-600 text-[11px] font-mono focus:outline-none focus:border-[#FFEEC8] transition-colors"
           />
           {searchFilter && (
             <button 
@@ -234,11 +234,11 @@ export function Sidebar() {
               <button
                 onClick={() => toggleCategory(cat.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer ${
-                  hasActiveChild ? 'text-[#ecb613] bg-[#ecb613]/5' : 'text-zinc-400 hover:text-white hover:bg-white/[0.03]'
+                  hasActiveChild ? 'text-[#FFEEC8] bg-[#FFEEC8]/5' : 'text-zinc-400 hover:text-white hover:bg-white/[0.03]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <CatIcon size={14} className={hasActiveChild ? 'text-[#ecb613]' : 'text-zinc-500'} />
+                  <CatIcon size={14} className={hasActiveChild ? 'text-[#FFEEC8]' : 'text-zinc-500'} />
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
                     {cat.categoryName}
                   </span>
@@ -270,12 +270,12 @@ export function Sidebar() {
                           className={`
                             group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer block text-left
                             ${isActive 
-                              ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]' 
+                              ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]' 
                               : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'}
                           `}
                         >
                           <div className="flex items-center gap-2.5 truncate">
-                            <ItemIcon size={13} className={isActive ? 'text-black' : 'text-zinc-500 group-hover:text-[#ecb613] transition-colors'} />
+                            <ItemIcon size={13} className={isActive ? 'text-black' : 'text-zinc-500 group-hover:text-[#FFEEC8] transition-colors'} />
                             <span className="text-[11px] font-mono font-medium truncate">
                               {item.name}
                             </span>
@@ -329,7 +329,7 @@ export function Sidebar() {
       <div className="md:hidden fixed top-3 left-3 z-[80]">
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="p-2.5 rounded-2xl bg-[#0a0a10]/95 backdrop-blur-md border border-[#ecb613]/40 text-[#ecb613] hover:text-white shadow-2xl flex items-center gap-2 text-xs font-mono font-bold cursor-pointer"
+          className="p-2.5 rounded-2xl bg-[#0a0a10]/95 backdrop-blur-md border border-[#FFEEC8]/40 text-[#FFEEC8] hover:text-white shadow-2xl flex items-center gap-2 text-xs font-mono font-bold cursor-pointer"
           aria-label="Abrir Menú de Administración"
         >
           <Menu size={18} />

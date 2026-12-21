@@ -66,11 +66,11 @@ export function PartnerShowcaseTelemetryCard({
   return (
     <section
       aria-label="Telemetría del escaparate flagship Ezkertza Berria"
-      className="w-full overflow-x-hidden rounded-3xl border border-[#ecb613]/25 bg-[#09090d]/80 backdrop-blur-md p-5 sm:p-6 space-y-5"
+      className="w-full overflow-x-hidden rounded-3xl border border-[#FFEEC8]/25 bg-[#09090d]/80 backdrop-blur-md p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+          <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
             <Crown className="w-5 h-5" />
           </div>
           <div>
@@ -95,7 +95,7 @@ export function PartnerShowcaseTelemetryCard({
           </span>
           <Link
             href={detailHref}
-            className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#ecb613]/50 transition-all text-[10px] font-mono uppercase tracking-wider inline-flex items-center gap-1.5"
+            className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-all text-[10px] font-mono uppercase tracking-wider inline-flex items-center gap-1.5"
           >
             Ver ficha <ExternalLink className="w-3 h-3" />
           </Link>
@@ -103,9 +103,9 @@ export function PartnerShowcaseTelemetryCard({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
+        <div className="rounded-2xl border border-white/10 bg-[#080807] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-            <Award className="w-3.5 h-3.5 text-[#ecb613]" /> Landings propias
+            <Award className="w-3.5 h-3.5 text-[#FFEEC8]" /> Landings propias
           </div>
           <p className="text-xl font-bold font-mono text-white mt-1.5">
             {snapshot ? snapshot.landingsPropietariasCount : '—'}
@@ -113,9 +113,9 @@ export function PartnerShowcaseTelemetryCard({
           <p className="text-[10px] text-zinc-600 mt-0.5">Exclusividad sin competidores</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
+        <div className="rounded-2xl border border-white/10 bg-[#080807] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-            <TrendingUp className="w-3.5 h-3.5 text-[#ecb613]" /> URLs pSEO red
+            <TrendingUp className="w-3.5 h-3.5 text-[#FFEEC8]" /> URLs pSEO red
           </div>
           <p className="text-xl font-bold font-mono text-white mt-1.5">
             {snapshot ? snapshot.redGlobalUrlsPseo.toLocaleString('es-ES') : '—'}
@@ -123,9 +123,9 @@ export function PartnerShowcaseTelemetryCard({
           <p className="text-[10px] text-zinc-600 mt-0.5">Indexación soberana activa</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
+        <div className="rounded-2xl border border-white/10 bg-[#080807] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-            <Eye className="w-3.5 h-3.5 text-[#D94F4F]" /> Sesiones auditadas
+            <Eye className="w-3.5 h-3.5 text-[#E5412D]" /> Sesiones auditadas
           </div>
           <p className="text-xl font-bold font-mono text-white mt-1.5">
             {snapshot ? snapshot.redGlobalSesionesAuditadas.toLocaleString('es-ES') : '—'}
@@ -133,7 +133,7 @@ export function PartnerShowcaseTelemetryCard({
           <p className="text-[10px] text-zinc-600 mt-0.5">Microsoft Clarity · campo</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
+        <div className="rounded-2xl border border-white/10 bg-[#080807] p-3.5">
           <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Red proveedores
           </div>
@@ -144,7 +144,7 @@ export function PartnerShowcaseTelemetryCard({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-[#030305] p-3.5">
+      <div className="rounded-2xl border border-white/10 bg-[#080807] p-3.5">
         <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2.5">
           Contador de este navegador (no es tráfico de servidor)
         </p>

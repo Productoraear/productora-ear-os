@@ -55,7 +55,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
       <div className="p-6 rounded-3xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-zinc-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] flex items-center gap-1.5">
               <Sparkles className="w-3 h-3" />
               PORTAL EMPRESAS &bull; S-CLASS PRO V7.0
             </span>
@@ -73,7 +73,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
           <button
             type="button"
             onClick={() => navigate('solicitudes')}
-            className="px-4 py-2.5 rounded-full bg-[#ecb613] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all shadow-[0_0_15px_rgba(236,182,19,0.3)] active:scale-95"
+            className="px-4 py-2.5 rounded-full bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all shadow-[0_0_15px_rgba(236,182,19,0.3)] active:scale-95"
           >
             Ver 223 Solicitudes
           </button>
@@ -93,9 +93,9 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="p-5 rounded-2xl bg-[#09090b] border border-zinc-800 shadow-lg space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-[#ecb613]" /> Impresiones
+              <Eye className="w-3.5 h-3.5 text-[#FFEEC8]" /> Impresiones
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
               Histórico
             </span>
           </div>
@@ -112,9 +112,9 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="p-5 rounded-2xl bg-[#09090b] border border-zinc-800 shadow-lg space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5 text-[#ecb613]" /> Solicitudes
+              <MessageSquare className="w-3.5 h-3.5 text-[#FFEEC8]" /> Solicitudes
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
               CRM Activo
             </span>
           </div>
@@ -171,7 +171,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
           <div>
             <h3 className="text-base font-bold font-syne text-white uppercase tracking-wider flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#ecb613]" />
+              <TrendingUp className="w-4 h-4 text-[#FFEEC8]" />
               Impresiones en el Catálogo &bull; Últimos 12 Meses
             </h3>
             <p className="text-xs text-zinc-400">
@@ -189,10 +189,10 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
               const heightPercent = Math.max((item.count / maxVal) * 100, 8);
               return (
                 <div key={idx} className="flex-1 flex flex-col items-center gap-2 group h-full justify-end">
-                  <span className="text-[11px] font-mono font-bold text-zinc-400 group-hover:text-[#ecb613] transition-colors">
+                  <span className="text-[11px] font-mono font-bold text-zinc-400 group-hover:text-[#FFEEC8] transition-colors">
                     {item.count}
                   </span>
-                  <div className="w-full max-w-[34px] bg-zinc-800 rounded-t-lg group-hover:bg-[#ecb613] transition-all relative overflow-hidden flex items-end" style={{ height: `${heightPercent}%` }}>
+                  <div className="w-full max-w-[34px] bg-zinc-800 rounded-t-lg group-hover:bg-[#FFEEC8] transition-all relative overflow-hidden flex items-end" style={{ height: `${heightPercent}%` }}>
                     <div className="w-full h-full bg-gradient-to-t from-transparent via-white/5 to-white/15" />
                   </div>
                   <span className="text-[10px] font-mono text-zinc-500 group-hover:text-white transition-colors">
@@ -210,7 +210,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
         <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="space-y-2 mb-6">
-          <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F]">
+          <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D]">
             DICTAMEN FINANCIERO DEMOLEDOR
           </span>
           <h3 className="text-xl sm:text-2xl font-black font-syne text-white uppercase tracking-tight">
@@ -246,8 +246,8 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
             </ul>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/30 space-y-3">
-            <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
+          <div className="p-5 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/30 space-y-3">
+            <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
               <ShieldCheck className="w-4 h-4" /> La Infraestructura S-Class Pro (EAR OS)
             </div>
             <ul className="text-xs space-y-2 text-zinc-300 font-sans">

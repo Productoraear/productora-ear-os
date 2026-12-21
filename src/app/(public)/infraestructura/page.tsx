@@ -60,7 +60,7 @@ const pillars = [
 
 export default function InfraestructuraPage() {
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-[#f5f5f7] px-6 py-12">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-[#f5f5f7] px-6 py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

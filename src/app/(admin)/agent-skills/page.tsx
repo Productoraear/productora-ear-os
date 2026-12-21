@@ -145,7 +145,7 @@ const LIFECYCLE_STAGES: Stage[] = [
     principles: [
       'Auditoría de seguridad militar: HSTS, CSP estricto y saneamiento de entradas.',
       'Veto Estratégico inmutable: Prohibido exponer clave privada de Stripe en cliente.',
-      'Anti-Slop visual: Prohibidos degradados violeta/azul genéricos; estética OLED pura (#030305).'
+      'Anti-Slop visual: Prohibidos degradados violeta/azul genéricos; estética OLED pura (#080807).'
     ],
     excuses: [
       {
@@ -215,14 +215,14 @@ export default function AgentSkillsPage() {
   const [selectedStage, setSelectedStage] = useState<Stage>(LIFECYCLE_STAGES[0]);
 
   return (
-    <div className="min-h-screen bg-[#030305] text-[#F3F4F6] font-sans antialiased selection:bg-[#ecb613]/20 selection:text-[#ecb613] pb-24 w-full overflow-x-hidden">
+    <div className="min-h-screen bg-[#080807] text-[#F3F4F6] font-sans antialiased selection:bg-[#FFEEC8]/20 selection:text-[#FFEEC8] pb-24 w-full overflow-x-hidden">
       {/* Header S-Class */}
       <header className="border-b border-[#1A1A24] bg-[#050507]/90 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
               href="/command-center"
-              className="p-2.5 rounded-lg border border-[#262638] bg-[#09090F] hover:border-[#ecb613]/50 text-[#A1A1AA] hover:text-[#F3F4F6] transition-all group"
+              className="p-2.5 rounded-lg border border-[#262638] bg-[#09090F] hover:border-[#FFEEC8]/50 text-[#A1A1AA] hover:text-[#F3F4F6] transition-all group"
             >
               <ArrowLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
             </Link>
@@ -264,7 +264,7 @@ export default function AgentSkillsPage() {
         <div className="p-8 rounded-2xl border border-[#1A1A24] bg-[#07070B] shadow-2xl relative overflow-hidden">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#1A1A24]">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#ecb613]" />
+              <Zap className="w-5 h-5 text-[#FFEEC8]" />
               <h2 className="text-lg font-bold text-white tracking-wide">
                 Flujo Canónico: De la Idea al Despliegue en Producción
               </h2>
@@ -286,7 +286,7 @@ export default function AgentSkillsPage() {
                       type="button"
                       onClick={() => setSelectedStage(stage)}
                       className={`flex flex-col items-center text-center p-3 rounded-xl border transition-all cursor-pointer flex-1 group relative ${isSelected
-                          ? 'border-[#ecb613] bg-[#ecb613]/10 scale-105 shadow-lg shadow-[#ecb613]/10'
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 scale-105 shadow-lg shadow-[#FFEEC8]/10'
                           : 'border-[#1F1F2E] bg-[#0C0C14] hover:border-zinc-500 hover:bg-[#12121E]'
                         }`}
                     >
@@ -391,7 +391,7 @@ export default function AgentSkillsPage() {
                 </span>
                 <p className="text-xs text-zinc-400 font-mono">
                   No se permite avanzar a la siguiente fase sin validación estricta de TypeScript:
-                  <code className="text-[#ecb613] ml-1">{"npx tsc --noEmit -> Exit Code 0"}</code>.
+                  <code className="text-[#FFEEC8] ml-1">{"npx tsc --noEmit -> Exit Code 0"}</code>.
                 </p>
               </div>
             </div>
@@ -441,7 +441,7 @@ export default function AgentSkillsPage() {
                   Ejecuta INSTALAR_AGENT_SKILLS.bat en la terminal para sincronizar las 24 skills.
                 </p>
               </div>
-              <span className="text-xs font-mono px-3 py-1.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 font-bold">
+              <span className="text-xs font-mono px-3 py-1.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 font-bold">
                 INSTALAR_AGENT_SKILLS.bat
               </span>
             </div>

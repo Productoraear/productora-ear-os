@@ -30,7 +30,7 @@ class LatticeColibriErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="relative w-full min-h-[580px] flex items-center justify-center bg-[#030305]">
+        <div className="relative w-full min-h-[580px] flex items-center justify-center bg-[#080807]">
           <p className="font-mono text-xs tracking-widest uppercase text-[#fdb927]">
             Escena no disponible — se está restableciendo
           </p>
@@ -269,7 +269,7 @@ function LatticeColibriHero3DScene() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#030305] select-none"
+      className="relative w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center overflow-hidden bg-[#080807] select-none"
     >
       {/* ── 1. CANVAS THREE.JS LATTICE 3D ── */}
       {!webglError ? (
@@ -286,7 +286,7 @@ function LatticeColibriHero3DScene() {
       )}
 
       {/* ── 2. GRADIENTES CINEMÁTICOS MONOCROMO & AURA VIMUME ── */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-[#030305]/80 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/80 pointer-events-none z-10" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.08)_0%,rgba(39,195,168,0.05)_40%,transparent_75%)] pointer-events-none z-10" />
 
       {/* ── 3. OVERLAY CLINICO Y ACCIÓN INSTITUCIONAL (100% RESPONSIVE) ── */}
@@ -298,7 +298,7 @@ function LatticeColibriHero3DScene() {
           <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-white">
             PROYECTO VIMUME // ONDAS GAMMA 40 HZ
           </span>
-          <span className="text-[9px] font-mono text-[#AAD6CD] hidden sm:inline">
+          <span className="text-[9px] font-mono text-[#FFEEC8] hidden sm:inline">
             MODELO LATTICE x MATERIA
           </span>
         </div>
@@ -363,7 +363,7 @@ export default function LatticeColibriHero3D() {
     <LatticeColibriErrorBoundary>
       <Suspense
         fallback={
-          <div className="relative w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center bg-[#030305]">
+          <div className="relative w-full min-h-[580px] sm:min-h-[660px] lg:min-h-[760px] flex items-center justify-center bg-[#080807]">
             <p className="font-mono text-xs tracking-widest uppercase text-[#8B5CF6] animate-pulse">
               Inicializando escena neuroacústica…
             </p>

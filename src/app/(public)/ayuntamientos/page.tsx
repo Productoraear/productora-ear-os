@@ -41,7 +41,7 @@ export default function AyuntamientosB2GPage() {
   const whatsappText = 'Hola Productora EAR, solicito pliego técnico y propuesta de contrato menor Art. 118 LCSP para nuestro municipio.';
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-40 px-4 md:px-8 selection:bg-[#06b6d4] selection:text-black">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-24 pb-40 px-4 md:px-8 selection:bg-[#06b6d4] selection:text-black">
       <B2GFaqJsonLd />
       <script
         type="application/ld+json"

@@ -112,7 +112,7 @@ export default async function DjParaBodasMasterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black font-sans pb-32">
+    <main className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pb-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -125,18 +125,18 @@ export default async function DjParaBodasMasterPage() {
           <span>/</span>
           <Link href="/bodas" className="hover:text-zinc-300 transition-colors">Bodas</Link>
           <span>/</span>
-          <span className="text-[#ecb613] font-bold">DJs para Bodas</span>
+          <span className="text-[#FFEEC8] font-bold">DJs para Bodas</span>
         </nav>
       </div>
 
       {/* ⚡ HERO / HOOK HORMOZI ($100M OFFER) */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-12">
         <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#08080c] p-6 sm:p-10 md:p-14 shadow-2xl">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Badges de Urgencia & Confianza */}
           <div className="relative z-10 flex flex-wrap items-center gap-2 mb-6">
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               GRAND SLAM OFFER // COBERTURA NACIONAL
             </span>
@@ -152,7 +152,7 @@ export default async function DjParaBodasMasterPage() {
           {/* Titular de Máximo Deseo (Dream Outcome) */}
           <div className="relative z-10 max-w-4xl space-y-4">
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white font-mono uppercase leading-tight">
-              DJs PARA BODAS CON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-amber-200">PISTA LLENA</span> DE 00:00 A 06:00
+              DJs PARA BODAS CON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-amber-200">PISTA LLENA</span> DE 00:00 A 06:00
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-zinc-300 font-light leading-relaxed max-w-3xl">
               Olvídate del DJ que vacía la fiesta poniendo sus temas favoritos. Contrata a un DJ profesional homologado con 
@@ -164,7 +164,7 @@ export default async function DjParaBodasMasterPage() {
           <div className="relative z-10 flex flex-wrap items-center gap-4 pt-8">
             <a
               href="/checkout/presupuesto?servicio=dj"
-              className="px-8 py-4 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-[#ecb613]/25 transition-all transform hover:scale-[1.02] cursor-pointer"
+              className="px-8 py-4 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-[#FFEEC8]/25 transition-all transform hover:scale-[1.02] cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               Bloquear DJ con 100 € (Stripe)
@@ -184,7 +184,7 @@ export default async function DjParaBodasMasterPage() {
               href="tel:+34693693048"
               className="px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 font-mono text-xs font-semibold flex items-center gap-2 transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#ecb613]" />
+              <Phone className="w-4 h-4 text-[#FFEEC8]" />
               Centralita 24h
             </a>
           </div>
@@ -193,7 +193,7 @@ export default async function DjParaBodasMasterPage() {
           <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10 pt-6 border-t border-white/10 text-xs font-mono">
             <div className="bg-black/50 p-3 rounded-xl border border-white/5">
               <span className="text-zinc-500 block text-[10px] uppercase">TARIFA COMPLETA</span>
-              <span className="text-xl sm:text-2xl font-bold text-[#ecb613]">Desde 450 €</span>
+              <span className="text-xl sm:text-2xl font-bold text-[#FFEEC8]">Desde 450 €</span>
               <span className="text-[10px] text-zinc-400 block">4h barra libre + sonido</span>
             </div>
             <div className="bg-black/50 p-3 rounded-xl border border-white/5">
@@ -218,7 +218,7 @@ export default async function DjParaBodasMasterPage() {
       {/* 🎯 BENTO GRID: LOS 3 DOLORES DE LOS NOVIOS RESUELTOS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
         <div className="border-b border-white/10 pb-4 mb-8">
-          <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold block mb-1">
+          <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold block mb-1">
             INTENCIÓN RESUELTA // ANTI-ESTRÉS NUPCIAL
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold font-mono text-white uppercase">
@@ -276,9 +276,9 @@ export default async function DjParaBodasMasterPage() {
 
       {/* 📦 EL GRAND SLAM VALUE STACKER ($100M OFFER) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
-        <div className="rounded-3xl border border-[#ecb613]/40 bg-[#08080c] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl border border-[#FFEEC8]/40 bg-[#08080c] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
           <div className="mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
               <Zap className="w-3.5 h-3.5" />
               EL VALOR COMPLETO DEL SERVICIO (HORMOZI STACK)
             </div>
@@ -305,7 +305,7 @@ export default async function DjParaBodasMasterPage() {
                 className="flex items-center justify-between gap-4 p-4 rounded-xl bg-black/50 border border-white/5 font-mono text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-6 h-6 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] text-[10px] font-bold">
+                  <span className="w-6 h-6 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] text-[10px] font-bold">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span className="text-zinc-200">{item.label}</span>
@@ -316,13 +316,13 @@ export default async function DjParaBodasMasterPage() {
           </ul>
 
           {/* Sumatorio y Comparativa */}
-          <div className="mt-6 p-5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono">
+          <div className="mt-6 p-5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono">
             <div>
               <span className="text-xs text-zinc-400 uppercase tracking-widest block">VALOR ACUMULADO DEL PAQUETE</span>
               <span className="text-2xl sm:text-3xl font-black text-zinc-400 line-through">2.900 €</span>
             </div>
             <div className="sm:text-right">
-              <span className="text-xs text-[#ecb613] uppercase tracking-widest font-bold block">TARIFA S-CLASS EAR OS</span>
+              <span className="text-xs text-[#FFEEC8] uppercase tracking-widest font-bold block">TARIFA S-CLASS EAR OS</span>
               <span className="text-3xl sm:text-4xl font-black text-white">Desde 450 €</span>
               <span className="text-[10px] text-emerald-400 block font-bold">Reserva hoy con depósito de 100 €</span>
             </div>
@@ -346,7 +346,7 @@ export default async function DjParaBodasMasterPage() {
             <Link
               key={prov.slug}
               href={`/bodas/${prov.slug}/dj`}
-              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-[#ecb613] hover:text-[#ecb613] text-xs font-mono text-zinc-300 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-[#FFEEC8] hover:text-[#FFEEC8] text-xs font-mono text-zinc-300 transition-colors"
             >
               {prov.name}
             </Link>
@@ -368,7 +368,7 @@ export default async function DjParaBodasMasterPage() {
             </div>
             <Link
               href="/proveedores?gremio=dj"
-              className="text-xs font-mono text-[#ecb613] hover:underline font-bold"
+              className="text-xs font-mono text-[#FFEEC8] hover:underline font-bold"
             >
               Ver Directorio Completo →
             </Link>
@@ -383,7 +383,7 @@ export default async function DjParaBodasMasterPage() {
               return (
                 <div
                   key={dj.id || dj.slug || i}
-                  className="rounded-2xl bg-[#08080c] border border-white/10 overflow-hidden hover:border-[#ecb613]/50 transition-all flex flex-col justify-between p-5 space-y-4"
+                  className="rounded-2xl bg-[#08080c] border border-white/10 overflow-hidden hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between p-5 space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-zinc-900 border border-white/5">
@@ -400,7 +400,7 @@ export default async function DjParaBodasMasterPage() {
 
                     <div>
                       <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mb-1">
-                        <span className="flex items-center gap-1"><MapPin className="w-3 h-3 text-[#ecb613]" /> {locationText}</span>
+                        <span className="flex items-center gap-1"><MapPin className="w-3 h-3 text-[#FFEEC8]" /> {locationText}</span>
                         <span className="flex items-center gap-1 text-amber-300 font-bold"><Star className="w-3 h-3 fill-amber-300" /> {rating}</span>
                       </div>
                       <h3 className="text-base font-bold font-mono text-white truncate">{dj.name}</h3>
@@ -413,14 +413,14 @@ export default async function DjParaBodasMasterPage() {
                   <div className="pt-3 border-t border-white/5 flex items-center justify-between gap-2">
                     <div className="font-mono">
                       <span className="text-[10px] text-zinc-500 block">TARIFA DESDE</span>
-                      <span className="text-sm font-bold text-[#ecb613]">{dj.basePrice ? `${dj.basePrice} €` : '450 €'}</span>
+                      <span className="text-sm font-bold text-[#FFEEC8]">{dj.basePrice ? `${dj.basePrice} €` : '450 €'}</span>
                     </div>
 
                     <a
                       href={`https://wa.me/34693693048?text=${encodeURIComponent(`Hola Edwin, deseo contratar al DJ ${dj.name} (${locationText}) para una boda.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-[#ecb613] hover:bg-[#d8a510] text-black font-mono font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-mono font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       Pedir Fecha

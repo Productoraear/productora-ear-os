@@ -97,10 +97,10 @@ Sede: Calle Tórtola 5, Encinasola (Toledo) • Cobertura Nacional
   };
 
   return (
-    <div className="rounded-[2.5rem] bg-[#09090d] border border-[#ecb613]/20 p-6 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.85)] relative overflow-hidden">
+    <div className="rounded-[2.5rem] bg-[#09090d] border border-[#FFEEC8]/20 p-6 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.85)] relative overflow-hidden">
       {/* Halo de fondo */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#3b82f6]/10 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#ecb613]/10 blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#FFEEC8]/10 blur-[110px] rounded-full pointer-events-none" />
 
       {/* CABECERA */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-6 mb-8">
@@ -123,7 +123,7 @@ Sede: Calle Tórtola 5, Encinasola (Toledo) • Cobertura Nacional
           </div>
         </div>
 
-        <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 text-xs font-mono text-[#ecb613]">
+        <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 text-xs font-mono text-[#FFEEC8]">
           <ShieldCheck size={14} />
           <span>LÍMITE MENOR &lt; 15.000 €</span>
         </div>
@@ -204,7 +204,7 @@ Sede: Calle Tórtola 5, Encinasola (Toledo) • Cobertura Nacional
           >
             <div className="flex flex-wrap items-center justify-between gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
               <div className="flex items-center gap-3">
-                <FileText size={20} className="text-[#ecb613]" />
+                <FileText size={20} className="text-[#FFEEC8]" />
                 <div>
                   <span className="text-xs font-bold text-white block">Expediente Art. 118 LCSP Listo para Presentación</span>
                   <span className="text-[10px] font-mono text-white/40">Oferta: {ofertaSugerida.toLocaleString('es-ES')} € + IVA ({totalConIVA.toLocaleString('es-ES')} € Total)</span>
@@ -222,7 +222,7 @@ Sede: Calle Tórtola 5, Encinasola (Toledo) • Cobertura Nacional
 
                 <button
                   onClick={handleDownload}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-mono font-bold transition-all flex items-center gap-1.5 shadow-lg"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-mono font-bold transition-all flex items-center gap-1.5 shadow-lg"
                 >
                   <Download size={14} />
                   <span>Descargar Memoria (.txt)</span>

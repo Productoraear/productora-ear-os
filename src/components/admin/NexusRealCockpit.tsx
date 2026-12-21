@@ -67,7 +67,7 @@ export function NexusRealCockpit(): React.JSX.Element {
         aria-label="Cargando telemetría del ecosistema"
       >
         <Activity
-          className="w-8 h-8 text-[#ecb613] mx-auto mb-4 animate-spin"
+          className="w-8 h-8 text-[#FFEEC8] mx-auto mb-4 animate-spin"
           aria-hidden="true"
           focusable="false"
         />
@@ -87,13 +87,13 @@ export function NexusRealCockpit(): React.JSX.Element {
 
   return (
     <section
-      className="bg-[#0a0a0c] border border-[#ecb613]/30 rounded-3xl p-6 md:p-8 text-white space-y-8 shadow-[0_0_50px_rgba(236,182,19,0.08)] relative overflow-hidden"
+      className="bg-[#0a0a0c] border border-[#FFEEC8]/30 rounded-3xl p-6 md:p-8 text-white space-y-8 shadow-[0_0_50px_rgba(236,182,19,0.08)] relative overflow-hidden"
       role="region"
       aria-label="Cockpit de telemetría operativa del ecosistema EAR"
     >
       {/* GLOW DECORATIVO */}
       <div
-        className="absolute top-0 right-0 w-80 h-80 bg-[#ecb613]/5 rounded-full blur-[100px] pointer-events-none"
+        className="absolute top-0 right-0 w-80 h-80 bg-[#FFEEC8]/5 rounded-full blur-[100px] pointer-events-none"
         aria-hidden="true"
       />
 
@@ -106,7 +106,7 @@ export function NexusRealCockpit(): React.JSX.Element {
               aria-hidden="true"
             />
             <span
-              className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest"
+              className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest"
               role="status"
               aria-live="polite"
             >
@@ -134,7 +134,7 @@ export function NexusRealCockpit(): React.JSX.Element {
           }
           aria-busy={isRefreshing}
           aria-controls="nexus-cockpit-metrics"
-          className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-xl text-xs font-mono text-slate-300 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
+          className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-xl text-xs font-mono text-slate-300 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -163,7 +163,7 @@ export function NexusRealCockpit(): React.JSX.Element {
               Materia Oscura Ingestada
             </span>
             <Database
-              className="w-4 h-4 text-[#ecb613]"
+              className="w-4 h-4 text-[#FFEEC8]"
               aria-hidden="true"
               focusable="false"
             />
@@ -264,7 +264,7 @@ export function NexusRealCockpit(): React.JSX.Element {
         <Link
           href="/blog/b2g"
           aria-label="Abrir Generador B2G Artículo 118: dossier ODS 2030 con regla del 95 por ciento"
-          className="p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
+          className="p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
         >
           <div>
             <span className="text-xs font-bold text-white block">
@@ -275,7 +275,7 @@ export function NexusRealCockpit(): React.JSX.Element {
             </span>
           </div>
           <ArrowUpRight
-            className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             aria-hidden="true"
             focusable="false"
           />
@@ -284,7 +284,7 @@ export function NexusRealCockpit(): React.JSX.Element {
         <Link
           href="/academia"
           aria-label="Abrir Campus LMS para Artistas: certificación y rider audit con IA"
-          className="p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
+          className="p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
         >
           <div>
             <span className="text-xs font-bold text-white block">
@@ -295,7 +295,7 @@ export function NexusRealCockpit(): React.JSX.Element {
             </span>
           </div>
           <ArrowUpRight
-            className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             aria-hidden="true"
             focusable="false"
           />
@@ -304,10 +304,10 @@ export function NexusRealCockpit(): React.JSX.Element {
         <Link
           href="/login?from=/admin/nexus"
           aria-label="Abrir Gateway de Identidad Soberana: gestión de perfiles y reclamaciones"
-          className="p-4 bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
+          className="p-4 bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 rounded-2xl flex items-center justify-between group transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
         >
           <div>
-            <span className="text-xs font-bold text-[#ecb613] block">
+            <span className="text-xs font-bold text-[#FFEEC8] block">
               Gateway de Identidad Soberana
             </span>
             <span className="text-[10px] text-slate-400">
@@ -315,7 +315,7 @@ export function NexusRealCockpit(): React.JSX.Element {
             </span>
           </div>
           <ArrowUpRight
-            className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             aria-hidden="true"
             focusable="false"
           />

@@ -133,17 +133,17 @@ function ArtistProfileContent(): ReactNode {
 
 export default function ArtistProfilePage(): ReactNode {
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-24 pb-20 font-sans">
+    <main className="min-h-screen bg-[#080807] text-white pt-24 pb-20 font-sans">
       <div className="max-w-4xl mx-auto px-6 space-y-12">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+          <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
             Perfil Artístico
           </span>
           <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
             Identity OS
           </span>
           <ShieldCheck
-            className="w-3.5 h-3.5 text-[#ecb613]/60 ml-auto"
+            className="w-3.5 h-3.5 text-[#FFEEC8]/60 ml-auto"
             aria-hidden="true"
           />
         </div>

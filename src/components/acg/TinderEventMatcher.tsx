@@ -79,13 +79,13 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
       {/* Tarjeta principal swipe */}
       <div className="lg:col-span-7 flex items-start justify-center">
         <div
-          className="relative w-full max-w-md rounded-3xl bg-[#050507] border border-[#D94F4F]/30 overflow-hidden shadow-[0_30px_80px_rgba(255,43,68,0.15)]"
+          className="relative w-full max-w-md rounded-3xl bg-[#050507] border border-[#E5412D]/30 overflow-hidden shadow-[0_30px_80px_rgba(255,43,68,0.15)]"
           role="article"
           aria-labelledby="tinder-artist-name"
           aria-describedby="tinder-artist-tagline"
         >
           <div
-            className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#D94F4F] to-transparent"
+            className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#E5412D] to-transparent"
             aria-hidden="true"
           />
 
@@ -98,12 +98,12 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
                 >
                   {selectedArtist.name}
                 </p>
-                <p className="font-mono text-xs text-[#D94F4F] font-bold uppercase tracking-widest">
+                <p className="font-mono text-xs text-[#E5412D] font-bold uppercase tracking-widest">
                   {selectedArtist.formatLabel}
                 </p>
               </div>
               <span
-                className="px-3 py-1 bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#D94F4F] rounded-full font-mono text-xs font-bold"
+                className="px-3 py-1 bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D] rounded-full font-mono text-xs font-bold"
                 aria-label={`Precio base ${selectedArtist.basePriceEur} euros`}
               >
                 {selectedArtist.basePriceEur} €
@@ -152,7 +152,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
               <button
                 type="button"
                 onClick={toggleAudio}
-                className="w-11 h-11 rounded-xl bg-[#D94F4F] text-white flex items-center justify-center hover:shadow-[0_0_25px_rgba(255,43,68,0.5)] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
+                className="w-11 h-11 rounded-xl bg-[#E5412D] text-white flex items-center justify-center hover:shadow-[0_0_25px_rgba(255,43,68,0.5)] transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0d]"
                 aria-label={isPlaying ? 'Pausar fragmento de audio' : 'Reproducir fragmento de audio'}
                 aria-pressed={isPlaying}
               >
@@ -160,7 +160,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
               </button>
               <div className="flex-1 min-w-0">
                 <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest flex items-center gap-1.5">
-                  <Volume2 size={12} className="text-[#D94F4F]" aria-hidden="true" /> Fragmento en caliente
+                  <Volume2 size={12} className="text-[#E5412D]" aria-hidden="true" /> Fragmento en caliente
                 </p>
                 <p className="font-mono text-xs text-white/70 truncate">Edwin Agudelo · Podcast Cumpleaños</p>
               </div>
@@ -175,7 +175,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
 
             {/* Aviso de compatibilidad acústica */}
             <div
-              className={`p-3 rounded-xl border flex items-start gap-2 ${isArtistCompatible ? 'border-emerald-500/30 bg-emerald-950/20' : 'border-[#D94F4F]/40 bg-[#D94F4F]/5'}`}
+              className={`p-3 rounded-xl border flex items-start gap-2 ${isArtistCompatible ? 'border-emerald-500/30 bg-emerald-950/20' : 'border-[#E5412D]/40 bg-[#E5412D]/5'}`}
               role="status"
               aria-live="polite"
               aria-label="Aviso de compatibilidad acústica"
@@ -183,7 +183,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
               <Info
                 size={15}
                 aria-hidden="true"
-                className={isArtistCompatible ? 'text-emerald-400 shrink-0 mt-0.5' : 'text-[#D94F4F] shrink-0 mt-0.5'}
+                className={isArtistCompatible ? 'text-emerald-400 shrink-0 mt-0.5' : 'text-[#E5412D] shrink-0 mt-0.5'}
               />
               <p className="font-mono text-[11px] leading-relaxed text-white/70">
                 {isArtistCompatible
@@ -209,7 +209,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
               <button
                 type="button"
                 onClick={handleLike}
-                className="w-16 h-16 rounded-full bg-[#D94F4F] text-white hover:shadow-[0_0_40px_rgba(255,43,68,0.6)] transition-all flex items-center justify-center scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
+                className="w-16 h-16 rounded-full bg-[#E5412D] text-white hover:shadow-[0_0_40px_rgba(255,43,68,0.6)] transition-all flex items-center justify-center scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
                 aria-label={`Seleccionar artista ${selectedArtist.name}`}
               >
                 <Heart size={28} aria-hidden="true" />
@@ -227,7 +227,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
           aria-labelledby="tinder-context-heading"
         >
           <div className="flex items-center gap-2 mb-4">
-            <Sparkles size={15} className="text-[#D94F4F]" aria-hidden="true" />
+            <Sparkles size={15} className="text-[#E5412D]" aria-hidden="true" />
             <span
               id="tinder-context-heading"
               className="font-mono text-[10px] text-white/40 uppercase tracking-widest"
@@ -237,7 +237,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
           </div>
           <p className="font-body text-sm text-white/60 leading-relaxed mb-4">
             Selecciona el formato que mejor sintonice con tu finca y aforo. Al darle
-            <span className="text-[#D94F4F] font-bold"> like</span> se activa el pago directo transparente y las fechas recomendadas.
+            <span className="text-[#E5412D] font-bold"> like</span> se activa el pago directo transparente y las fechas recomendadas.
           </p>
           <div
             className="space-y-2"
@@ -258,8 +258,8 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
                   aria-selected={active}
                   aria-pressed={active}
                   aria-label={`Seleccionar ${offer.name} (${offer.formatLabel})${liked ? ', ya marcado como favorito' : ''}`}
-                  className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] ${active
-                    ? 'border-[#D94F4F]/50 bg-[#D94F4F]/10'
+                  className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507] ${active
+                    ? 'border-[#E5412D]/50 bg-[#E5412D]/10'
                     : 'border-white/10 bg-black/30 hover:border-white/30'
                     }`}
                 >
@@ -268,7 +268,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
                     <span className="block font-mono text-[10px] text-white/40 uppercase">{offer.formatLabel}</span>
                   </div>
                   <span
-                    className={`font-mono text-sm font-bold ${active ? 'text-[#D94F4F]' : 'text-white/50'}`}
+                    className={`font-mono text-sm font-bold ${active ? 'text-[#E5412D]' : 'text-white/50'}`}
                     aria-hidden="true"
                   >
                     {liked ? '❤' : `${offer.basePriceEur} €`}
@@ -309,7 +309,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
             </div>
             <div className="flex justify-between">
               <span className="text-white/50">Etapa</span>
-              <span className="text-[#D94F4F]" aria-label={`Etapa actual: ${currentStepLabel}`}>
+              <span className="text-[#E5412D]" aria-label={`Etapa actual: ${currentStepLabel}`}>
                 {currentStepLabel}
               </span>
             </div>
@@ -319,7 +319,7 @@ export default function TinderEventMatcher({ state, dispatch }: TinderEventMatch
         <button
           type="button"
           onClick={() => dispatch({ type: 'GO_NEXT' })}
-          className="w-full py-4 rounded-xl bg-[#D94F4F] text-white font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(255,43,68,0.5)] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F4F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
+          className="w-full py-4 rounded-xl bg-[#E5412D] text-white font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(255,43,68,0.5)] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
           aria-label="Confirmar match y avanzar al siguiente paso"
         >
           Confirmar match · Siguiente

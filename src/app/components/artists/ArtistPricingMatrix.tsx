@@ -39,19 +39,19 @@ export const ArtistPricingMatrix: React.FC = () => {
             key={i} 
             className={`bg-[#0b0b0b] border rounded-[2.5rem] p-8 flex flex-col justify-between relative overflow-hidden transition-all ${
               tier.featured 
-                ? 'border-[#ecb613]/40 shadow-2xl shadow-[#ecb613]/5' 
+                ? 'border-[#FFEEC8]/40 shadow-2xl shadow-[#FFEEC8]/5' 
                 : 'border-white/5 hover:border-white/10'
             }`}
           >
             {tier.featured && (
-              <div className="absolute top-4 right-4 bg-[#ecb613]/10 border border-[#ecb613]/20 px-3 py-1 rounded-full text-[8px] font-black uppercase text-[#ecb613] tracking-widest">
+              <div className="absolute top-4 right-4 bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-3 py-1 rounded-full text-[8px] font-black uppercase text-[#FFEEC8] tracking-widest">
                 Recomendado
               </div>
             )}
 
             <div className="space-y-6">
               <div>
-                <span className="text-[9px] font-black uppercase tracking-widest text-[#ecb613]/80 font-mono block mb-1">
+                <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]/80 font-mono block mb-1">
                   {tier.duration}
                 </span>
                 <h4 className="text-xl font-black uppercase text-white tracking-tight">{tier.name}</h4>
@@ -65,7 +65,7 @@ export const ArtistPricingMatrix: React.FC = () => {
               <ul className="space-y-3 pt-6 border-t border-white/5">
                 {tier.features.map((f, idx) => (
                   <li key={idx} className="flex gap-2.5 items-start text-xs text-white/70 leading-relaxed">
-                    <Check size={14} className="text-[#ecb613] shrink-0 mt-0.5" />
+                    <Check size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -77,7 +77,7 @@ export const ArtistPricingMatrix: React.FC = () => {
                 href={`/cotizador?items=cuarteto-gala&service=${encodeURIComponent(tier.name)}`}
                 className={`w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 min-h-[44px] transition-all ${
                   tier.featured
-                    ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 active:scale-95'
+                    ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 active:scale-95'
                     : 'bg-white/10 text-white hover:bg-white/20 active:scale-95'
                 }`}
               >
@@ -85,7 +85,7 @@ export const ArtistPricingMatrix: React.FC = () => {
               </a>
               <a
                 href="/artistas/edwin-agudelo"
-                className="w-full py-2.5 text-center text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-[#ecb613] min-h-[44px] flex items-center justify-center transition-colors"
+                className="w-full py-2.5 text-center text-[10px] font-mono uppercase tracking-widest text-zinc-400 hover:text-[#FFEEC8] min-h-[44px] flex items-center justify-center transition-colors"
               >
                 Ver Ficha de Edwin Agudelo →
               </a>

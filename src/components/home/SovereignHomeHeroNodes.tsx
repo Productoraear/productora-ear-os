@@ -145,7 +145,7 @@ const SOVEREIGN_NODES: SovereignNode[] = [
     name: 'artistas-europa.com',
     domain: 'artistas-europa.com',
     badge: 'Directorio Global S-Class',
-    color: '#ecb613', // Gold
+    color: '#FFEEC8', // Gold
     accentBg: 'rgba(236, 182, 19, 0.1)',
     borderColor: 'rgba(236, 182, 19, 0.3)',
     glowColor: 'rgba(236, 182, 19, 0.25)',
@@ -396,7 +396,7 @@ export function SovereignHomeHeroNodes() {
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs font-mono tracking-wider uppercase transition-all shadow-lg hover:scale-105 active:scale-95"
               style={{
                 backgroundColor: activeNode.color,
-                color: '#030305',
+                color: '#080807',
               }}
             >
               <span>Abrir Vertical Completa</span>

@@ -179,7 +179,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
   );
 
   return (
-    <div className="min-h-screen bg-[#030305] space-y-6 max-w-7xl mx-auto pb-16 font-sans">
+    <div className="min-h-screen bg-[#080807] space-y-6 max-w-7xl mx-auto pb-16 font-sans">
 
       {/* ===================================================================== */}
       {/* 1. HEADER DE PÁGINA (ESTILO CATMÍN TEMPLATE 21ST.DEV)                 */}
@@ -189,7 +189,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
           <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
             <span>Admin</span>
             <span>/</span>
-            <span className="text-[#ecb613] font-bold">Dashboard S-Class</span>
+            <span className="text-[#FFEEC8] font-bold">Dashboard S-Class</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-syne uppercase mt-1">
             Omni-Cockpit Soberano
@@ -199,15 +199,15 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
         <div className="flex items-center gap-2.5">
           <button
             onClick={handleRefresh}
-            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#ecb613]/50 transition-all"
+            className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-all"
             title="Refrescar Telemetría"
           >
-            <RefreshCcw className={`w-4 h-4 text-[#ecb613] ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCcw className={`w-4 h-4 text-[#FFEEC8] ${refreshing ? 'animate-spin' : ''}`} />
           </button>
 
           <Link
             href="/admin/simulador"
-            className="py-2 px-4 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-extrabold text-xs font-mono uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all"
+            className="py-2 px-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-extrabold text-xs font-mono uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/20 transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Abrir Simulador 21st</span>
@@ -219,11 +219,11 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
       {data.dataMode === 'DB_OFFLINE' && (
         <div
           role="status"
-          className="rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-4 py-3 flex items-start gap-3"
+          className="rounded-2xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-3 flex items-start gap-3"
         >
-          <Shield className="w-4 h-4 text-[#D94F4F] shrink-0 mt-0.5" />
+          <Shield className="w-4 h-4 text-[#E5412D] shrink-0 mt-0.5" />
           <div className="text-xs">
-            <p className="font-bold text-[#D94F4F] uppercase font-mono tracking-wider">
+            <p className="font-bold text-[#E5412D] uppercase font-mono tracking-wider">
               Sin datos de tesorería · PostgreSQL no responde
             </p>
             <p className="text-zinc-300 mt-1">
@@ -231,7 +231,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
               este panel solo enseña dinero que existe en la base de datos.
             </p>
             {data.dbFailure && (
-              <p className="mt-1.5 font-mono text-[11px] text-[#D94F4F]/90 break-words">
+              <p className="mt-1.5 font-mono text-[11px] text-[#E5412D]/90 break-words">
                 {data.dbFailure.kind} · code={data.dbFailure.code} → {data.dbFailure.action}
               </p>
             )}
@@ -245,7 +245,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
         {/* Card 1: Total Revenue (Facturación Bruta) */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all flex flex-col justify-between">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium text-zinc-400">Facturación Bruta (Split)</span>
@@ -266,12 +266,12 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
         </div>
 
         {/* Card 2: Bóveda SSOT Proveedores (New Customers) */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all flex flex-col justify-between">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium text-zinc-400">Bóveda SSOT Proveedores</span>
-              <div className="w-8 h-8 rounded-lg bg-[#ecb613]/10 flex items-center justify-center">
-                <Users className="w-4 h-4 text-[#ecb613]" />
+              <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 flex items-center justify-center">
+                <Users className="w-4 h-4 text-[#FFEEC8]" />
               </div>
             </div>
             <div className="text-2xl font-bold font-mono text-white">{GRAND_TOTAL_FORMATTED}</div>
@@ -283,7 +283,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
         </div>
 
         {/* Card 3: Depósitos Stripe Price-Lock (Active Accounts) */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all flex flex-col justify-between">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium text-zinc-400">Price-Lock Inmutable</span>
@@ -304,7 +304,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
         </div>
 
         {/* Card 4: Licitaciones Menores B2G (Growth Rate) */}
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all flex flex-col justify-between">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between pb-2">
               <span className="text-xs font-medium text-zinc-400">Licitaciones Menores B2G</span>
@@ -339,7 +339,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
           onClick={() => setActiveCommandTab('RADAR')}
           className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 ${
             activeCommandTab === 'RADAR'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25 scale-[1.02]'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25 scale-[1.02]'
               : 'text-zinc-400 hover:text-white hover:bg-zinc-900/80'
           }`}
         >
@@ -351,7 +351,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
           onClick={() => setActiveCommandTab('MANAGED')}
           className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 ${
             activeCommandTab === 'MANAGED'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25 scale-[1.02]'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25 scale-[1.02]'
               : 'text-zinc-400 hover:text-white hover:bg-zinc-900/80'
           }`}
         >
@@ -442,7 +442,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
                   {[25, 45, 30, 65, 50, 85, 95].map((val, i) => (
                     <div
                       key={i}
-                      className="w-1/12 bg-[#ecb613]/20 hover:bg-[#ecb613]/60 transition-all rounded-t-sm"
+                      className="w-1/12 bg-[#FFEEC8]/20 hover:bg-[#FFEEC8]/60 transition-all rounded-t-sm"
                       style={{ height: `${data.totalTransactions > 0 && isDbLive ? val : 2}%` }}
                     />
                   ))}
@@ -472,7 +472,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
               <div>
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-sm font-bold text-white font-syne uppercase">Split 80/10/10 Overview</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">
                     SSOT EN VIVO
                   </span>
                 </div>
@@ -482,7 +482,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
                 </div>
 
                 <div className="w-full bg-zinc-900 rounded-full h-2 mt-2 overflow-hidden">
-                  <div className="bg-[#ecb613] h-full rounded-full transition-all duration-500" style={{ width: `${splitPercent}%` }} />
+                  <div className="bg-[#FFEEC8] h-full rounded-full transition-all duration-500" style={{ width: `${splitPercent}%` }} />
                 </div>
                 <p className="text-[11px] text-zinc-500 text-right mt-1">{splitPercent}% del volumen ejecutado</p>
 
@@ -499,11 +499,11 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs font-mono">
-                      <span className="text-[#ecb613] font-medium">10% Infraestructura EAR OS</span>
+                      <span className="text-[#FFEEC8] font-medium">10% Infraestructura EAR OS</span>
                       <span className="text-white">{formatCurrency(data.earOsFee)}</span>
                     </div>
                     <div className="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
-                      <div className="bg-[#ecb613] h-full rounded-full" style={{ width: `${data.totalRevenue > 0 ? 10 : 0}%` }} />
+                      <div className="bg-[#FFEEC8] h-full rounded-full" style={{ width: `${data.totalRevenue > 0 ? 10 : 0}%` }} />
                     </div>
                   </div>
 
@@ -554,7 +554,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
 
                 <div className="flex items-center justify-between p-2.5 rounded-xl hover:bg-zinc-900/60 transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-[#ecb613]/10 text-[#ecb613]">
+                    <div className="p-2 rounded-lg bg-[#FFEEC8]/10 text-[#FFEEC8]">
                       <QrCode className="w-4 h-4" />
                     </div>
                     <div>
@@ -639,7 +639,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
               <div className="p-4 border-t border-zinc-900">
                 <Link
                   href="/admin/tesoreria"
-                  className="w-full py-2 flex items-center justify-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-[#ecb613] bg-zinc-950/60 border border-zinc-800/80 rounded-xl transition-colors"
+                  className="w-full py-2 flex items-center justify-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-[#FFEEC8] bg-zinc-950/60 border border-zinc-800/80 rounded-xl transition-colors"
                 >
                   <span>Ver Ledger de Tesorería en Tiempo Real</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -671,8 +671,8 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 shadow-sm space-y-5 animate-fadeIn">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-widest">
-                <Compass className="w-4 h-4 text-[#ecb613]" />
+              <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">
+                <Compass className="w-4 h-4 text-[#FFEEC8]" />
                 Catálogo de Módulos // {ADMIN_DIRECTORY_TOTALS.adminModules} módulos +{' '}
                 {ADMIN_DIRECTORY_TOTALS.publicShortcuts} atajos · auditado
               </div>
@@ -688,7 +688,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
                 placeholder="Buscar módulo o ruta..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+                className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
               />
             </div>
           </div>
@@ -699,7 +699,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1 rounded-lg text-xs font-mono transition-all ${selectedCategory === cat.id
-                  ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-[#FFEEC8]/20'
                   : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'
                   }`}
               >
@@ -715,24 +715,24 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
                 <Link
                   key={idx}
                   href={route.url}
-                  className="p-4 rounded-xl bg-zinc-950/60 border border-zinc-900 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between group"
+                  className="p-4 rounded-xl bg-zinc-950/60 border border-zinc-900 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-zinc-900 flex items-center justify-center border border-zinc-800 group-hover:border-[#ecb613]/40 transition-colors">
-                          <Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#ecb613] transition-colors" />
+                        <div className="w-7 h-7 rounded-lg bg-zinc-900 flex items-center justify-center border border-zinc-800 group-hover:border-[#FFEEC8]/40 transition-colors">
+                          <Icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FFEEC8] transition-colors" />
                         </div>
                         <span className="text-[10px] font-mono text-zinc-500 uppercase">
                           {route.category.split("&")[0]}
                         </span>
                       </div>
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800 group-hover:border-[#ecb613]/30 group-hover:text-[#ecb613] transition-colors">
+                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800 group-hover:border-[#FFEEC8]/30 group-hover:text-[#FFEEC8] transition-colors">
                         {route.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-xs font-bold text-white group-hover:text-[#ecb613] transition-colors">
+                    <h3 className="text-xs font-bold text-white group-hover:text-[#FFEEC8] transition-colors">
                       {route.name}
                     </h3>
                     <p className="text-[11px] text-zinc-400 mt-1 font-light line-clamp-2">
@@ -742,7 +742,7 @@ export default function AdminDashboardClient({ data }: { data: AdminDashboardDat
 
                   <div className="pt-2 mt-3 border-t border-zinc-900 flex items-center justify-between text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300">
                     <span className="truncate">{route.url}</span>
-                    <ArrowUpRight className="w-3 h-3 text-zinc-600 group-hover:text-[#ecb613] transition-colors" />
+                    <ArrowUpRight className="w-3 h-3 text-zinc-600 group-hover:text-[#FFEEC8] transition-colors" />
                   </div>
                 </Link>
               );

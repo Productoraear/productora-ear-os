@@ -220,7 +220,7 @@ export default function AdminSimulatorCatminPage() {
             <span>/</span>
             <span>Núcleo</span>
             <span>/</span>
-            <span className="text-[#ecb613] font-bold">Mapa &amp; Simulador S-Class</span>
+            <span className="text-[#FFEEC8] font-bold">Mapa &amp; Simulador S-Class</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-syne uppercase mt-1">
             Academia &amp; Simulador de Ventas
@@ -231,7 +231,7 @@ export default function AdminSimulatorCatminPage() {
           <button
             type="button"
             onClick={handleTriggerStripe}
-            className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-extrabold text-xs font-mono flex items-center gap-2 shadow-md shadow-[#ecb613]/20 transition-all"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-extrabold text-xs font-mono flex items-center gap-2 shadow-md shadow-[#FFEEC8]/20 transition-all"
           >
             <CreditCard className="w-4 h-4" />
             <span>Stripe Price-Lock ({DEPOSITO_STRIPE_EUR.toFixed(0)} €)</span>
@@ -253,7 +253,7 @@ export default function AdminSimulatorCatminPage() {
             className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-mono text-zinc-200 flex items-center gap-2 transition-all"
           >
             <span>Modo Standalone 21st</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#ecb613]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#FFEEC8]" />
           </a>
         </div>
       </div>
@@ -263,7 +263,7 @@ export default function AdminSimulatorCatminPage() {
       {/* ===================================================================== */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 font-mono">
         
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Tarifa Base Solista</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
@@ -280,7 +280,7 @@ export default function AdminSimulatorCatminPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Logística Méntrida Km 0</span>
             <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
@@ -299,24 +299,24 @@ export default function AdminSimulatorCatminPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Price-Lock Inmutable</span>
-            <div className="w-8 h-8 rounded-lg bg-[#ecb613]/10 flex items-center justify-center">
-              <Lock className="w-4 h-4 text-[#ecb613]" />
+            <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 flex items-center justify-center">
+              <Lock className="w-4 h-4 text-[#FFEEC8]" />
             </div>
           </div>
           <div className="text-2xl font-bold font-mono text-white">
             {DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €
           </div>
           <p className="text-[11px] text-zinc-400 mt-1">Stripe con hash SHA-256</p>
-          <div className="mt-2 flex items-center text-xs font-mono text-[#ecb613] font-medium">
+          <div className="mt-2 flex items-center text-xs font-mono text-[#FFEEC8] font-medium">
             <TrendingUp className="mr-1 h-3.5 w-3.5" />
             Cierre en 48 Horas
           </div>
         </div>
 
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#ecb613]/50 transition-all">
+        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 shadow-sm hover:border-[#FFEEC8]/50 transition-all">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-medium text-zinc-400">Tope Licitación Menor</span>
             <div className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center">
@@ -343,7 +343,7 @@ export default function AdminSimulatorCatminPage() {
         {/* Controles del Simulador (Span 7) */}
         <div className="lg:col-span-7 rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 space-y-6 shadow-sm">
           <div>
-            <span className="text-xs uppercase font-bold text-[#ecb613] tracking-wider">
+            <span className="text-xs uppercase font-bold text-[#FFEEC8] tracking-wider">
               PASO 1
             </span>
             <h3 className="text-lg font-bold font-syne text-white uppercase mt-0.5">
@@ -358,7 +358,7 @@ export default function AdminSimulatorCatminPage() {
                 onClick={() => setSelectedPack(pack)}
                 className={`p-3.5 rounded-xl text-left font-mono transition-all border ${
                   selectedPack.id === pack.id
-                    ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold shadow-md shadow-[#ecb613]/20'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold shadow-md shadow-[#FFEEC8]/20'
                     : 'bg-zinc-950 text-white border-zinc-900 hover:border-zinc-700'
                 }`}
               >
@@ -377,7 +377,7 @@ export default function AdminSimulatorCatminPage() {
           <div className="space-y-2 pt-4 border-t border-zinc-900">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-zinc-300 font-bold">Distancia desde Méntrida Km 0:</span>
-              <span className="text-xl font-black text-[#ecb613]">{distanceKm} km</span>
+              <span className="text-xl font-black text-[#FFEEC8]">{distanceKm} km</span>
             </div>
             <input
               type="range"
@@ -386,7 +386,7 @@ export default function AdminSimulatorCatminPage() {
               step="5"
               value={distanceKm}
               onChange={(e) => setDistanceKm(parseInt(e.target.value))}
-              className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+              className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>0-{baseKmFree} km: 0 € (Exento)</span>
@@ -402,7 +402,7 @@ export default function AdminSimulatorCatminPage() {
                 type="checkbox"
                 checked={isLateNight}
                 onChange={(e) => setIsLateNight(e.target.checked)}
-                className="w-4 h-4 rounded text-[#ecb613] accent-[#ecb613]"
+                className="w-4 h-4 rounded text-[#FFEEC8] accent-[#FFEEC8]"
               />
               <div>
                 <div className="text-xs font-bold text-white">Fin después de las 0{HORA_FIN_HOTEL}:00 AM</div>
@@ -415,7 +415,7 @@ export default function AdminSimulatorCatminPage() {
                 type="checkbox"
                 checked={extraVimume}
                 onChange={(e) => setExtraVimume(e.target.checked)}
-                className="w-4 h-4 rounded text-[#ecb613] accent-[#ecb613]"
+                className="w-4 h-4 rounded text-[#FFEEC8] accent-[#FFEEC8]"
               />
               <div>
                 <div className="text-xs font-bold text-white">Addon VIMUME Solidario</div>
@@ -426,10 +426,10 @@ export default function AdminSimulatorCatminPage() {
         </div>
 
         {/* Desglose de Liquidación S-Class (Span 5) */}
-        <div className="lg:col-span-5 rounded-2xl border border-[#ecb613]/40 bg-[#080811] p-6 space-y-5 shadow-xl">
+        <div className="lg:col-span-5 rounded-2xl border border-[#FFEEC8]/40 bg-[#080811] p-6 space-y-5 shadow-xl">
           <div className="flex justify-between items-center border-b border-white/10 pb-4">
             <div>
-              <span className="text-[10px] uppercase text-[#ecb613] font-bold tracking-wider">
+              <span className="text-[10px] uppercase text-[#FFEEC8] font-bold tracking-wider">
                 LIQUIDACIÓN OFICIAL
               </span>
               <h3 className="text-xl font-bold font-syne text-white uppercase">
@@ -438,7 +438,7 @@ export default function AdminSimulatorCatminPage() {
             </div>
             <div className="text-right">
               <span className="text-xs text-zinc-400 block">TOTAL ESTIMADO</span>
-              <span className="text-3xl font-black text-[#ecb613]">
+              <span className="text-3xl font-black text-[#FFEEC8]">
                 {totalEventCost.toFixed(2)} €
               </span>
             </div>
@@ -466,7 +466,7 @@ export default function AdminSimulatorCatminPage() {
                 <span>{vimumeAddon.toFixed(2)} €</span>
               </div>
             )}
-            <div className="flex justify-between text-[#ecb613] pt-2 border-t border-white/10 font-bold">
+            <div className="flex justify-between text-[#FFEEC8] pt-2 border-t border-white/10 font-bold">
               <span>Señal Stripe Price-Lock (SHA-256):</span>
               <span>{DEPOSITO_STRIPE_EUR.toFixed(2).replace('.', ',')} €</span>
             </div>
@@ -481,7 +481,7 @@ export default function AdminSimulatorCatminPage() {
               <span>{artistPct}% Artista Ejecutor (Edwin Agudelo):</span>
               <span className="font-bold">{artistFee.toFixed(2)} €</span>
             </div>
-            <div className="flex justify-between text-xs text-[#ecb613]">
+            <div className="flex justify-between text-xs text-[#FFEEC8]">
               <span>{earOsPct}% Plataforma EAR OS:</span>
               <span className="font-bold">{earFee.toFixed(2)} €</span>
             </div>
@@ -511,7 +511,7 @@ export default function AdminSimulatorCatminPage() {
               onClick={handleTriggerStripe}
               className="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all"
             >
-              <CreditCard className="w-4 h-4 text-[#ecb613]" />
+              <CreditCard className="w-4 h-4 text-[#FFEEC8]" />
               <span>Generar Checkout Stripe {DEPOSITO_STRIPE_EUR.toFixed(0)}€</span>
             </button>
           </div>
@@ -549,7 +549,7 @@ export default function AdminSimulatorCatminPage() {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -574,7 +574,7 @@ export default function AdminSimulatorCatminPage() {
                   target={activeResult.artifactKind !== 'pdf' ? '_blank' : undefined}
                   download={activeResult.artifactKind === 'pdf' ? activeResult.filename : undefined}
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   {activeResult.artifactKind === 'pdf' ? <Download className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
                   <span>Abrir / Descargar</span>
@@ -590,7 +590,7 @@ export default function AdminSimulatorCatminPage() {
       {/* ===================================================================== */}
       <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 space-y-4 shadow-sm font-mono">
         <div>
-          <span className="text-xs text-[#ecb613] uppercase tracking-widest">
+          <span className="text-xs text-[#FFEEC8] uppercase tracking-widest">
             ARQUITECTURA DE MARCA
           </span>
           <h2 className="text-xl font-bold font-syne text-white uppercase mt-1">
@@ -599,9 +599,9 @@ export default function AdminSimulatorCatminPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-900 hover:border-[#ecb613]/50 transition-all">
+          <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-900 hover:border-[#FFEEC8]/50 transition-all">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-bold text-[#ecb613]">CORE HUB</span>
+              <span className="text-xs font-bold text-[#FFEEC8]">CORE HUB</span>
               <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
             </div>
             <h3 className="text-sm font-bold text-white">productoraear.com</h3>

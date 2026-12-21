@@ -15,7 +15,7 @@ import type {
   AcousticWorkerOutbound,
 } from '@/components/sclass/acousticDispersion.worker';
 
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 const MAX_DPR = 2;
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -578,27 +578,27 @@ export default function AcousticSpatialSim({ maxPax = 500 }: AcousticSpatialSimP
         value={pax}
         onChange={e => setPax(Number(e.target.value))}
         aria-label="Número de invitados"
-        className="w-full h-2 appearance-none rounded-full bg-white/10 accent-[#ecb613] cursor-pointer"
+        className="w-full h-2 appearance-none rounded-full bg-white/10 accent-[#FFEEC8] cursor-pointer"
       />
 
       <div className="grid grid-cols-3 gap-3 mt-6 font-mono">
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Potencia RMS</p>
           <p className="text-lg md:text-xl text-white font-bold mt-1">
             {profile.wattsRms.toLocaleString('es-ES')} <span className="text-white/40 text-sm">W</span>
           </p>
           <p className="text-[10px] text-white/40 mt-1">{WATTS_PER_PAX} W/pax calibrados</p>
         </div>
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">SPL estimado</p>
           <p className="text-lg md:text-xl text-white font-bold mt-1">
             {profile.estimatedSplDb} <span className="text-white/40 text-sm">dB</span>
           </p>
           <p className="text-[10px] text-white/40 mt-1">límite municipal</p>
         </div>
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Cumplimiento</p>
-          <p className="text-lg md:text-xl font-bold mt-1" style={{ color: profile.isSplCompliant ? '#ecb613' : '#D94F4F' }}>
+          <p className="text-lg md:text-xl font-bold mt-1" style={{ color: profile.isSplCompliant ? '#FFEEC8' : '#E5412D' }}>
             {profile.isSplCompliant ? 'OK' : 'Riesgo'}
           </p>
           <p className="text-[10px] text-white/40 mt-1">≤ {SPL_LIMIT_DB} dB SPL</p>
@@ -616,8 +616,8 @@ export default function AcousticSpatialSim({ maxPax = 500 }: AcousticSpatialSimP
           aria-pressed={isAudioPlaying}
           className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer shrink-0 ${
             isAudioPlaying
-              ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-lg shadow-[#ecb613]/20'
-              : 'bg-[#030305] text-white border-white/15 hover:border-[#ecb613]/60 hover:text-[#ecb613]'
+              ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/20'
+              : 'bg-[#080807] text-white border-white/15 hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]'
           }`}
         >
           {isAudioPlaying ? <Square className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
@@ -630,7 +630,7 @@ export default function AcousticSpatialSim({ maxPax = 500 }: AcousticSpatialSimP
         ref={canvasHostRef}
         role="img"
         aria-label="Onda senoidal y dispersión acústica en tiempo real"
-        className="mt-6 rounded-xl bg-[#030305] border border-white/10 overflow-hidden h-28 relative"
+        className="mt-6 rounded-xl bg-[#080807] border border-white/10 overflow-hidden h-28 relative"
       />
     </section>
   );

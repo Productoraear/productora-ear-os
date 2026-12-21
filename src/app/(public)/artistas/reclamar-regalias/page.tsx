@@ -154,7 +154,7 @@ export default function ReclamarRegaliasPage() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-zinc-100 font-sans selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-zinc-100 font-sans selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -184,26 +184,26 @@ export default function ReclamarRegaliasPage() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
         {/* Glows de fondo */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-[#ecb613]/10 via-cyan-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-[#FFEEC8]/10 via-cyan-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="text-center max-w-4xl mx-auto space-y-6 relative z-10">
           
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
             <ScaleIcon className="w-4 h-4" />
             Infraestructura FinTech & Recuperación Legal de Regalías
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-syne leading-[1.1]">
-            Tu música suena en salas y eventos. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-300 to-yellow-500">Certificación Forense de Ejecución Pública (Art. 108 TRLPI).</span>
+            Tu música suena en salas y eventos. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-yellow-500">Certificación Forense de Ejecución Pública (Art. 108 TRLPI).</span>
           </h1>
 
           <p className="text-base sm:text-xl text-zinc-400 font-normal max-w-3xl mx-auto leading-relaxed">
             Instala el conector silencioso <strong className="text-zinc-200">Cue Bridge de 1-Clic</strong> o sube el historial de tu controladora (<strong className="text-zinc-200">VirtualDJ, Pioneer, Serato, Traktor, Denon</strong>). Genera un justificante de repertorio para entidades de gestión colectiva (SGAE / AIE) con sellado criptográfico conforme al Art. 108 del TRLPI (RDL 1/1996).
           </p>
 
-          <div role="note" aria-label="Descargo de responsabilidad oficial" className="max-w-3xl mx-auto rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/40 backdrop-blur-md p-5 text-left transition-all duration-300 ease-out hover:border-[#ecb613]/70">
+          <div role="note" aria-label="Descargo de responsabilidad oficial" className="max-w-3xl mx-auto rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/40 backdrop-blur-md p-5 text-left transition-all duration-300 ease-out hover:border-[#FFEEC8]/70">
             <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-              <strong className="text-[#ecb613] font-mono uppercase tracking-wider">Descargo de Responsabilidad Oficial: </strong>
+              <strong className="text-[#FFEEC8] font-mono uppercase tracking-wider">Descargo de Responsabilidad Oficial: </strong>
               EAR OS es una plataforma tecnológica independiente de auditoría acústica y certificación de ejecuciones. No constituye entidad de gestión colectiva de derechos ni sustituye la liquidación legal obligatoria.
             </p>
           </div>
@@ -212,7 +212,7 @@ export default function ReclamarRegaliasPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
               href="/artistas/dashboard"
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-extrabold text-sm font-mono uppercase tracking-wider rounded-xl shadow-xl shadow-[#ecb613]/25 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-extrabold text-sm font-mono uppercase tracking-wider rounded-xl shadow-xl shadow-[#FFEEC8]/25 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
             >
               <SparklesIcon className="w-5 h-5" />
               <span>Auditar Mi Último Bolo Gratis</span>
@@ -231,7 +231,7 @@ export default function ReclamarRegaliasPage() {
               href="/api/tools/qr-cue-bridge"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-4 bg-zinc-900/80 hover:bg-zinc-800 text-[#ecb613] border border-[#ecb613]/30 font-bold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-5 py-4 bg-zinc-900/80 hover:bg-zinc-800 text-[#FFEEC8] border border-[#FFEEC8]/30 font-bold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2"
             >
               <ShieldCheckIcon className="w-4 h-4" />
               <span>Ver QR para Cabina</span>
@@ -255,7 +255,7 @@ export default function ReclamarRegaliasPage() {
             <div className="h-8 w-px bg-white/10 hidden sm:block" />
             <div className="text-left">
               <div className="text-xs font-mono text-zinc-400 uppercase">Tiempo de Respuesta</div>
-              <div className="text-xl font-black text-[#ecb613] font-mono">&lt; 30 Segundos</div>
+              <div className="text-xl font-black text-[#FFEEC8] font-mono">&lt; 30 Segundos</div>
             </div>
           </div>
         </div>
@@ -265,11 +265,11 @@ export default function ReclamarRegaliasPage() {
           2. LEAD MAGNET FRICCIÓN CERO: AUDITORÍA DE ÚLTIMO BOLO
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-24 relative z-10">
-        <div className="bg-gradient-to-b from-zinc-900/90 to-black p-6 sm:p-10 rounded-3xl border border-[#ecb613]/40 shadow-2xl backdrop-blur-2xl space-y-8">
+        <div className="bg-gradient-to-b from-zinc-900/90 to-black p-6 sm:p-10 rounded-3xl border border-[#FFEEC8]/40 shadow-2xl backdrop-blur-2xl space-y-8">
           
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ecb613] font-bold uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] font-bold uppercase tracking-wider mb-1">
                 <SparklesIcon className="w-4 h-4" /> Gancho Fricción Cero
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white font-syne">
@@ -291,7 +291,7 @@ export default function ReclamarRegaliasPage() {
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isAuditing}
-                className="px-6 py-3.5 bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/25 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-6 py-3.5 bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/25 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <ArrowUpTrayIcon className="w-4 h-4" />
                 {isAuditing ? "Auditoría en Curso..." : "Cargar Historial DJ"}
@@ -330,7 +330,7 @@ export default function ReclamarRegaliasPage() {
                       <span>Expediente de Ejecución Emitido: {certificate.certificateId}</span>
                     </div>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
-                      Firma: <code className="text-[#ecb613]">{certificate.sha256Proof}</code>
+                      Firma: <code className="text-[#FFEEC8]">{certificate.sha256Proof}</code>
                     </p>
                   </div>
 
@@ -349,9 +349,9 @@ export default function ReclamarRegaliasPage() {
           {!cueReport && (
             <div 
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-white/10 hover:border-[#ecb613]/50 p-10 rounded-2xl text-center cursor-pointer transition-colors group"
+              className="border-2 border-dashed border-white/10 hover:border-[#FFEEC8]/50 p-10 rounded-2xl text-center cursor-pointer transition-colors group"
             >
-              <ArrowUpTrayIcon className="w-10 h-10 text-zinc-600 group-hover:text-[#ecb613] mx-auto mb-3 transition-colors" />
+              <ArrowUpTrayIcon className="w-10 h-10 text-zinc-600 group-hover:text-[#FFEEC8] mx-auto mb-3 transition-colors" />
               <div className="font-bold text-white text-base">Haz clic aquí para seleccionar o arrastra tu archivo de sesión</div>
               <div className="text-xs text-zinc-500 mt-1">Compatible con Rekordbox (XML/TXT), Serato (CSV), Traktor (NML), VirtualDJ (M3U)</div>
             </div>
@@ -365,7 +365,7 @@ export default function ReclamarRegaliasPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
-            Monetización & Blindaje <span className="text-[#ecb613]">S-Class</span>
+            Monetización & Blindaje <span className="text-[#FFEEC8]">S-Class</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base">
             Elige el plan adaptado a tu actividad: documenta tus ejecuciones como artista o conserva evidencia técnica auditable de la música emitida en tu establecimiento.
@@ -376,7 +376,7 @@ export default function ReclamarRegaliasPage() {
             <button
               onClick={() => setBillingCycle("monthly")}
               className={`px-4 py-2 rounded-lg font-bold transition-all cursor-pointer ${
-                billingCycle === "monthly" ? "bg-[#ecb613] text-black" : "text-zinc-400 hover:text-white"
+                billingCycle === "monthly" ? "bg-[#FFEEC8] text-black" : "text-zinc-400 hover:text-white"
               }`}
             >
               Mensual
@@ -384,7 +384,7 @@ export default function ReclamarRegaliasPage() {
             <button
               onClick={() => setBillingCycle("yearly")}
               className={`px-4 py-2 rounded-lg font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                billingCycle === "yearly" ? "bg-[#ecb613] text-black" : "text-zinc-400 hover:text-white"
+                billingCycle === "yearly" ? "bg-[#FFEEC8] text-black" : "text-zinc-400 hover:text-white"
               }`}
             >
               <span>Anual</span>
@@ -398,7 +398,7 @@ export default function ReclamarRegaliasPage() {
           
           {/* Box 1: Datos del Artista / DJ */}
           <div className="bg-zinc-900/60 border border-white/10 p-6 rounded-3xl backdrop-blur-md space-y-4">
-            <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
+            <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
               <MusicalNoteIcon className="w-4 h-4" /> 1. Datos para Reclamación de Autor
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
@@ -409,7 +409,7 @@ export default function ReclamarRegaliasPage() {
                   value={artistData.artisticName}
                   onChange={(e) => setArtistData({ ...artistData, artisticName: e.target.value })}
                   placeholder="Ej: DJ Edwin Agudelo"
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#ecb613] outline-none"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#FFEEC8] outline-none"
                 />
               </div>
               <div>
@@ -419,7 +419,7 @@ export default function ReclamarRegaliasPage() {
                   value={artistData.nifDni}
                   onChange={(e) => setArtistData({ ...artistData, nifDni: e.target.value })}
                   placeholder="71758247K"
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#ecb613] outline-none"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#FFEEC8] outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -429,7 +429,7 @@ export default function ReclamarRegaliasPage() {
                   value={artistData.email}
                   onChange={(e) => setArtistData({ ...artistData, email: e.target.value })}
                   placeholder="booking@productoraear.com"
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#ecb613] outline-none"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-white focus:border-[#FFEEC8] outline-none"
                 />
               </div>
             </div>
@@ -479,9 +479,9 @@ export default function ReclamarRegaliasPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* TIER 1: ARTISTA PRO (10 €/mes) */}
-          <div className="bg-gradient-to-b from-zinc-900 to-black p-8 rounded-3xl border border-[#ecb613]/40 shadow-2xl flex flex-col justify-between relative overflow-hidden group">
+          <div className="bg-gradient-to-b from-zinc-900 to-black p-8 rounded-3xl border border-[#FFEEC8]/40 shadow-2xl flex flex-col justify-between relative overflow-hidden group">
             <div className="space-y-4">
-              <div className="inline-block px-3 py-1 rounded-full bg-[#ecb613]/10 text-[#ecb613] text-xs font-mono font-bold uppercase">
+              <div className="inline-block px-3 py-1 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                 Para DJs & Creadores
               </div>
               <h3 className="text-2xl font-bold text-white font-syne">El Vengador de Regalías</h3>
@@ -493,20 +493,20 @@ export default function ReclamarRegaliasPage() {
                   {billingCycle === "yearly" ? "99 €" : "10 €"}
                 </span>
                 <span className="text-xs text-zinc-400 font-mono"> / {billingCycle === "yearly" ? "año" : "mes"}</span>
-                <div className="text-[11px] text-[#ecb613] font-mono mt-1">Descontable del primer reparto de regalías</div>
+                <div className="text-[11px] text-[#FFEEC8] font-mono mt-1">Descontable del primer reparto de regalías</div>
               </div>
 
               <ul className="space-y-2.5 text-xs text-zinc-300 font-mono pt-4">
                 <li className="flex items-center gap-2">
-                  <CheckBadgeIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
+                  <CheckBadgeIcon className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                   <span>Universal Cue Bridge Ilimitado</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckBadgeIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
+                  <CheckBadgeIcon className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                   <span>Firma criptográfica por sesión</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckBadgeIcon className="w-4 h-4 text-[#ecb613] shrink-0" />
+                  <CheckBadgeIcon className="w-4 h-4 text-[#FFEEC8] shrink-0" />
                   <span>100% Retención de tus cachés</span>
                 </li>
               </ul>
@@ -515,7 +515,7 @@ export default function ReclamarRegaliasPage() {
             <button
               onClick={handleArtistTrackerCheckout}
               disabled={billingLoading === "ARTIST_PRO"}
-              className="mt-8 w-full py-4 bg-[#ecb613] hover:bg-[#d4a855] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 active:scale-95 transition-all cursor-pointer"
+              className="mt-8 w-full py-4 bg-[#FFEEC8] hover:bg-[#BDBAB3] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/20 active:scale-95 transition-all cursor-pointer"
             >
               {billingLoading === "ARTIST_PRO" ? "Conectando Stripe..." : "Activar Trazabilidad (10 €/mes)"}
             </button>
@@ -619,7 +619,7 @@ export default function ReclamarRegaliasPage() {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-24 space-y-12">
         <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8 backdrop-blur-md">
           <h3 className="text-xl font-bold text-white font-syne mb-4 flex items-center gap-2">
-            <LockClosedIcon className="w-5 h-5 text-[#ecb613]" />
+            <LockClosedIcon className="w-5 h-5 text-[#FFEEC8]" />
             ¿Qué Valor Probatorio Aporta el Expediente? (Art. 108 TRLPI)
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">

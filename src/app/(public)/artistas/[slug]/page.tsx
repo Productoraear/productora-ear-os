@@ -235,7 +235,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-asin={asin}
         data-ear-entity-name={p.name}
         data-ear-category="Solista"
-        className="min-h-screen bg-[#030305] text-white pt-28 pb-24 font-sans selection:bg-[#ecb613]/30"
+        className="min-h-screen bg-[#080807] text-white pt-28 pb-24 font-sans selection:bg-[#FFEEC8]/30"
       >
         <script
           type="application/ld+json"
@@ -255,7 +255,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           <header className="p-6 sm:p-8 rounded-none bg-[#11110F] border border-[#2B2A26] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="px-3 py-1 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] font-bold">
                   ID Oficial: {p.id} · En Red desde {p.inBodasNetSince}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold">
@@ -265,7 +265,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   {p.headquarters.street}, {p.headquarters.postalCode} {p.headquarters.city} ({p.headquarters.province})
                 </span>
               </div>
-              <span className="font-mono text-xs text-[#ecb613]">
+              <span className="font-mono text-xs text-[#FFEEC8]">
                 {p.headquarters.logisticsHub}
               </span>
             </div>
@@ -279,13 +279,13 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
             {/* Navegación rápida de las 13 secciones */}
             <div className="pt-3 border-t border-white/10 flex flex-wrap gap-2 text-xs font-mono">
-              <a href="#formatos" className="px-3 py-1.5 rounded-xl bg-[#ecb613] text-black font-bold">1. 5 Formatos & Pack Boda</a>
+              <a href="#formatos" className="px-3 py-1.5 rounded-xl bg-[#FFEEC8] text-black font-bold">1. 5 Formatos & Pack Boda</a>
               <a href="#promociones" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">2. 12 Promociones</a>
               <a href="#repertorio" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">3. Repertorio & Estilos</a>
               <a href="#videos" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">4. 38 Vídeos en Vivo</a>
               <a href="#faqs" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">5. 23 Preguntas Frecuentes</a>
               <a href="#opiniones" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white">6. 4 Opiniones Verificadas</a>
-              <a href="#panel-360" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#ecb613]">7. Calendario & Reserva 100 €</a>
+              <a href="#panel-360" className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFEEC8]">7. Calendario & Reserva 100 €</a>
             </div>
           </header>
 
@@ -300,7 +300,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-serif uppercase text-[30px] leading-[1] tracking-[-0.025em] text-[#FFFBF2]">{fmt.name}</h3>
-                      <span className="px-3 py-1 rounded-xl bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] font-mono text-sm font-bold shrink-0">
+                      <span className="px-3 py-1 rounded-xl bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] font-mono text-sm font-bold shrink-0">
                         Desde {fmt.basePriceEur} €
                       </span>
                     </div>
@@ -311,7 +311,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     <ul className="space-y-1 pt-2">
                       {fmt.includes.map((inc, idx) => (
                         <li key={idx} className="text-xs text-zinc-300 flex items-start gap-2">
-                          <CheckCircle2 size={14} className="text-[#ecb613] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                           <span>{inc}</span>
                         </li>
                       ))}
@@ -331,7 +331,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               {p.promotions12.map((promo) => (
                 <div key={promo.id} className="p-5 rounded-2xl bg-[#050507] border border-white/10 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-[#ecb613]/15 text-[#ecb613] font-bold">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold">
                       {promo.type}
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-400">{promo.valueLabel}</span>
@@ -347,13 +347,13 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           <section id="repertorio" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 p-6 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
               <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
-                <Music size={20} className="text-[#ecb613]" />
+                <Music size={20} className="text-[#FFEEC8]" />
                 <span>Repertorio Emblemático (Incluye "Algún día mamá" inédita)</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {p.repertoireHighlights.map((song, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2.5 text-xs text-zinc-200">
-                    <CheckCircle2 size={14} className="text-[#ecb613] shrink-0" />
+                    <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0" />
                     <span>{song}</span>
                   </div>
                 ))}
@@ -372,7 +372,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                 ))}
               </div>
               <div className="pt-3 border-t border-white/10 space-y-2 text-xs">
-                <div className="font-mono text-[#ecb613] uppercase font-bold">Equipo Directivo</div>
+                <div className="font-mono text-[#FFEEC8] uppercase font-bold">Equipo Directivo</div>
                 {p.team.map((member, idx) => (
                   <div key={idx} className="text-zinc-300">
                     <strong className="text-white">{member.name}:</strong> {member.role}
@@ -413,7 +413,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {p.faqs23.map((faq, idx) => (
                 <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
-                  <h3 className="text-xs sm:text-sm font-bold text-[#ecb613] font-syne">{faq.q}</h3>
+                  <h3 className="text-xs sm:text-sm font-bold text-[#FFEEC8] font-syne">{faq.q}</h3>
                   <p className="text-xs text-zinc-300 leading-relaxed">{faq.a}</p>
                 </div>
               ))}
@@ -430,13 +430,13 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                 <div key={rev.id} className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white text-sm">{rev.author}</span>
-                    <span className="text-xs font-mono text-[#ecb613]">★ {rev.rating.toFixed(1)} · Enviada el {rev.sentDate}</span>
+                    <span className="text-xs font-mono text-[#FFEEC8]">★ {rev.rating.toFixed(1)} · Enviada el {rev.sentDate}</span>
                   </div>
                   <div className="text-xs font-bold text-zinc-200">{rev.title}</div>
                   <p className="text-xs text-zinc-400 leading-relaxed">{rev.comment}</p>
                   {rev.reply && (
                     <div className="p-3 rounded-xl bg-black/50 border border-white/5 text-[11px] text-zinc-300">
-                      <strong className="text-[#ecb613]">Respuesta de Edwin Agudelo:</strong> {rev.reply}
+                      <strong className="text-[#FFEEC8]">Respuesta de Edwin Agudelo:</strong> {rev.reply}
                     </div>
                   )}
                 </div>
@@ -510,7 +510,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-asin={asin}
         data-ear-entity-name={variant.title}
         data-ear-category={variant.showTypeName || 'Artistas'}
-        className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24 font-sans selection:bg-[#ecb613]/30"
+        className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24 font-sans selection:bg-[#FFEEC8]/30"
       >
         <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-16">
           <SceneRule
@@ -526,11 +526,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           {/* HEADER / HERO DE ARTISTA (EXACTAMENTE UN H1) */}
           <header className="space-y-6 text-center max-w-4xl mx-auto">
             <div className="flex flex-wrap justify-center items-center gap-3">
-              <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#FFEEC8] border border-[#ecb613]/30 font-mono flex items-center gap-1.5">
+              <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 font-mono flex items-center gap-1.5">
                 <Sparkles size={12} /> Artista verificado
               </span>
               <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 uppercase">
-                <MapPin size={12} className="inline mr-1 text-[#ecb613]" />
+                <MapPin size={12} className="inline mr-1 text-[#FFEEC8]" />
                 {variant.city}
               </span>
               <span className="px-3.5 py-1 rounded-[2px] text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
@@ -569,7 +569,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   </div>
                   <div className="p-4 bg-black/40 rounded-2xl border border-white/5 space-y-1">
                     <span className="text-[10px] font-mono text-zinc-500 uppercase block">Sonido & Presión</span>
-                    <span className="text-sm font-bold text-[#ecb613]">12 sonido calibrado · Bose F1 / L-Acoustics</span>
+                    <span className="text-sm font-bold text-[#FFEEC8]">12 sonido calibrado · Bose F1 / L-Acoustics</span>
                   </div>
                   <div className="p-4 bg-black/40 rounded-2xl border border-white/5 space-y-1">
                     <span className="text-[10px] font-mono text-zinc-500 uppercase block">Seguro de Actuación</span>
@@ -585,7 +585,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               {/* Logística Local */}
               <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-4">
                 <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
-                  <MapPin className="text-[#ecb613]" size={20} />
+                  <MapPin className="text-[#FFEEC8]" size={20} />
                   Logística y Desplazamiento en {variant.city}
                 </h2>
                 <p className="text-sm text-zinc-300 leading-relaxed">
@@ -596,13 +596,13 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               {/* Repertorio Sugerido */}
               <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-4">
                 <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
-                  <Music className="text-[#ecb613]" size={20} />
+                  <Music className="text-[#FFEEC8]" size={20} />
                   Repertorio Destacado de Gala
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {variant.suggestedRepertoire.map((tema, i) => (
                     <div key={i} className="p-3.5 bg-black/40 rounded-xl border border-white/5 flex items-center gap-3">
-                      <CheckCircle2 size={16} className="text-[#ecb613] shrink-0" />
+                      <CheckCircle2 size={16} className="text-[#FFEEC8] shrink-0" />
                       <span className="text-sm text-zinc-200 font-medium">"{tema}"</span>
                     </div>
                   ))}
@@ -613,14 +613,14 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
             {/* COLUMNA DERECHA: TARJETA DE RESERVA Y STRIPE */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
-              <div className="p-8 rounded-3xl bg-gradient-to-b from-[#141418] to-[#09090d] border border-[#ecb613]/40 shadow-[0_0_50px_rgba(236,182,19,0.15)] space-y-6">
+              <div className="p-8 rounded-3xl bg-gradient-to-b from-[#141418] to-[#09090d] border border-[#FFEEC8]/40 shadow-[0_0_50px_rgba(236,182,19,0.15)] space-y-6">
 
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
                     {catalogPrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
                   </span>
                   <div className="p-4 bg-black/60 rounded-2xl border border-white/10 text-center">
-                    <span className={`font-black font-syne text-[#ecb613] tracking-tight ${catalogPrice === null ? 'text-base' : 'text-3xl sm:text-4xl'}`}>
+                    <span className={`font-black font-syne text-[#FFEEC8] tracking-tight ${catalogPrice === null ? 'text-base' : 'text-3xl sm:text-4xl'}`}>
                       {variantPriceLabel}
                     </span>
                     <span className="text-[10px] text-zinc-500 block mt-1">IVA no incluido · Tarifa cerrada</span>
@@ -630,7 +630,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                 <div className="space-y-3 pt-2">
                   <Link
                     href={`/calendario/artista/${encodeURIComponent(slug)}?intent=bloquear`}
-                    className="w-full py-4 bg-[#ecb613] text-black font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-white transition-all text-center block shadow-lg shadow-[#ecb613]/10"
+                    className="w-full py-4 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.2em] text-xs rounded-2xl hover:bg-white transition-all text-center block shadow-lg shadow-[#FFEEC8]/10"
                   >
                     Ver agenda y bloquear fecha
                   </Link>
@@ -641,7 +641,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     rel="noreferrer"
                     className="w-full py-3.5 bg-white/5 border border-white/10 text-white hover:bg-white/10 font-bold uppercase tracking-wider text-xs rounded-2xl transition-all text-center flex items-center justify-center gap-2"
                   >
-                    <Phone size={14} className="text-[#ecb613]" /> Consultar por WhatsApp
+                    <Phone size={14} className="text-[#FFEEC8]" /> Consultar por WhatsApp
                   </a>
                 </div>
 
@@ -664,11 +664,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           {/* PANEL 360 INTERACTIVO */}
           <section className="pt-8 border-t border-white/10 space-y-4">
             <div className="text-center space-y-1">
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-[0.25em] font-bold">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-[0.25em] font-bold">
                 PANEL 360° S-CLASS · CONFIGURACIÓN Y RESERVA
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
-                Panel Transaccional <span className="text-[#ecb613]">360°</span>
+                Panel Transaccional <span className="text-[#FFEEC8]">360°</span>
               </h2>
             </div>
             <ArtistPanel360
@@ -712,11 +712,11 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-asin={asin}
         data-ear-entity-name={artistName}
         data-ear-category="Artistas"
-        className="min-h-screen bg-[#050505] text-white pt-32 pb-24 font-sans selection:bg-[#ecb613]/30"
+        className="min-h-screen bg-[#050505] text-white pt-32 pb-24 font-sans selection:bg-[#FFEEC8]/30"
       >
         <div className="max-w-4xl mx-auto px-6 space-y-8">
           <header className="space-y-4">
-            <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/30 uppercase">
+            <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 uppercase">
               Artista Homologado EAR
             </span>
             <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
@@ -734,7 +734,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             </div>
             <Link
               href={`/checkout/presupuesto?artista=${slug}`}
-              className="px-8 py-4 bg-[#FFEEC8] text-[#080807] font-mono font-bold uppercase text-xs rounded-[2px] hover:bg-[#ecb613] transition-all"
+              className="px-8 py-4 bg-[#FFEEC8] text-[#080807] font-mono font-bold uppercase text-xs rounded-[2px] hover:bg-[#FFEEC8] transition-all"
             >
               Pedir Presupuesto
             </Link>
@@ -809,7 +809,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         data-ear-asin={asin}
         data-ear-entity-name={title}
         data-ear-category={category}
-        className="min-h-screen bg-[#050505] text-white pt-20 pb-12 font-sans selection:bg-[#ecb613]/30"
+        className="min-h-screen bg-[#050505] text-white pt-20 pb-12 font-sans selection:bg-[#FFEEC8]/30"
       >
         <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-6 pt-8">
           <SceneRule
@@ -851,7 +851,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
                   <span className="px-2.5 py-0.5 rounded-full text-zinc-300 bg-white/5 border border-white/10 uppercase">
-                    <MapPin size={11} className="inline mr-1 text-[#ecb613]" />
+                    <MapPin size={11} className="inline mr-1 text-[#FFEEC8]" />
                     {province}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
@@ -877,7 +877,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <div className="grid grid-cols-2 gap-2 font-mono text-[11px] pt-2 border-t border-white/10">
                 <div className="p-2.5 bg-black/50 rounded-xl border border-white/5">
                   <span className="text-[9px] text-zinc-500 uppercase block">Sonorización</span>
-                  <span className="font-bold text-[#ecb613]">12 sonido calibrado · Bose F1 / S1 Pro</span>
+                  <span className="font-bold text-[#FFEEC8]">12 sonido calibrado · Bose F1 / S1 Pro</span>
                 </div>
                 <div className="p-2.5 bg-black/50 rounded-xl border border-white/5">
                   <span className="text-[9px] text-zinc-500 uppercase block">Microfonía</span>
@@ -891,7 +891,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   <span className="text-[9px] text-zinc-400 uppercase tracking-widest block">
                     {dataLakePrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
                   </span>
-                  <span className={`font-black font-syne text-[#ecb613] ${dataLakePrice === null ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl'}`}>
+                  <span className={`font-black font-syne text-[#FFEEC8] ${dataLakePrice === null ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl'}`}>
                     {priceLabel}
                   </span>
                 </div>
@@ -903,12 +903,12 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     rel="noreferrer"
                     className="flex-1 sm:flex-initial px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold uppercase text-xs rounded-xl transition-all flex items-center justify-center gap-1.5"
                   >
-                    <Phone size={13} className="text-[#ecb613]" /> WhatsApp
+                    <Phone size={13} className="text-[#FFEEC8]" /> WhatsApp
                   </a>
 
                   <a
                     href="#contratacion-spec-sheet"
-                    className="flex-1 sm:flex-initial px-5 py-3 bg-[#ecb613] text-black font-black uppercase text-xs rounded-xl hover:bg-white transition-all text-center shadow-lg shadow-[#ecb613]/10"
+                    className="flex-1 sm:flex-initial px-5 py-3 bg-[#FFEEC8] text-black font-black uppercase text-xs rounded-xl hover:bg-white transition-all text-center shadow-lg shadow-[#FFEEC8]/10"
                   >
                     Reserva 100€
                   </a>
@@ -954,7 +954,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
       className="min-h-screen bg-[#050505] text-white pt-32 pb-24 font-sans flex flex-col items-center justify-center px-6"
     >
       <div className="max-w-lg text-center space-y-6">
-        <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/30 uppercase">
+        <span className="px-3.5 py-1 rounded-full text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 uppercase">
           Bóveda de Artistas EAR
         </span>
         <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
@@ -965,7 +965,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
         </p>
         <Link
           href="/artistas"
-          className="inline-block px-6 py-3 bg-white/10 hover:bg-[#ecb613] hover:text-black text-white font-bold text-xs uppercase rounded-xl transition-all font-mono"
+          className="inline-block px-6 py-3 bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white font-bold text-xs uppercase rounded-xl transition-all font-mono"
         >
           Volver al Catálogo de Artistas
         </Link>

@@ -226,9 +226,9 @@ export default function ArrocesSotaPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white font-sans selection:bg-[#ecb613] selection:text-black pb-28 pt-24">
+    <main className="min-h-screen bg-[#080807] text-white font-sans selection:bg-[#FFEEC8] selection:text-black pb-28 pt-24">
       {/* Background Glow */}
-      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-[#ecb613]/12 to-transparent blur-[160px] pointer-events-none rounded-full" />
+      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-[#FFEEC8]/12 to-transparent blur-[160px] pointer-events-none rounded-full" />
 
       {/* 📦 ETIQUETA SCHEMA.ORG JSON-LD — MASTER SHOWCOOKING & SHOW SOLISTA SSOT */}
       <script
@@ -255,8 +255,8 @@ export default function ArrocesSotaPage() {
       {/* 1. HERO SECTION SOTA: VAMPIRIZACIÓN DE 120GRAMOS ELEVADA A S-CLASS */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="px-4 sm:px-6 max-w-7xl mx-auto text-center relative z-10 mb-16">
-        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12] border border-[#ecb613]/40 shadow-[0_0_35px_rgba(236,182,19,0.2)] mb-5">
-          <Flame size={15} className="text-[#ecb613] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0d0d12] border border-[#FFEEC8]/40 shadow-[0_0_35px_rgba(236,182,19,0.2)] mb-5">
+          <Flame size={15} className="text-[#FFEEC8] animate-pulse" />
           <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase text-zinc-300">
             MAESTROS ARROCEROS // SHOWCOOKING DE AUTOR
           </span>
@@ -264,7 +264,7 @@ export default function ArrocesSotaPage() {
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight uppercase font-syne max-w-5xl mx-auto leading-[1.05] mb-6">
           Arroces Monumentales & <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffcf4d] to-[#ecb613]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffcf4d] to-[#FFEEC8]">
             Paellas Gigantes en Directo
           </span>
         </h1>
@@ -275,15 +275,15 @@ export default function ArrocesSotaPage() {
         </p>
 
         {/* 📸 HERO PANORAMIC BANNER AUTÉNTICO DE 120GRAMOS */}
-        <div className="relative w-full max-w-5xl mx-auto h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden mb-10 border border-[#ecb613]/30 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+        <div className="relative w-full max-w-5xl mx-auto h-64 sm:h-80 md:h-96 rounded-3xl overflow-hidden mb-10 border border-[#FFEEC8]/30 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
           <img
             src="https://21f8870982.clvaw-cdnwnd.com/7c86c07c489a1fcfbd405fc42f4a985b/200000067-d7412d7415/72334_120gramos_Hero%20%281%29.webp?ph=21f8870982"
             alt="Arroces monumentales y paellas gigantes en directo"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-black/20 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-black/20 to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#ecb613]/50 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FFEEC8]/50 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
               SHOWCOOKING MONUMENTAL EN VIVO
             </span>
             <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-zinc-300 text-xs font-mono">
@@ -295,21 +295,21 @@ export default function ArrocesSotaPage() {
         {/* Telemetría y Sellos de Garantía */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-10">
           <div className="p-3.5 rounded-2xl bg-[#09090d] border border-white/5 text-left">
-            <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold mb-1">
+            <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold mb-1">
               <UtensilsCrossed size={14} /> CAPACIDAD REAL
             </div>
             <div className="text-xl font-black text-white">30 a 2.000 pax</div>
             <div className="text-[11px] text-zinc-500">Paellas hasta 2.5m Ø</div>
           </div>
           <div className="p-3.5 rounded-2xl bg-[#09090d] border border-white/5 text-left">
-            <div className="flex items-center gap-2 text-[#AAD6CD] text-xs font-mono font-bold mb-1">
+            <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold mb-1">
               <Volume2 size={14} /> SONIDO BOSE
             </div>
             <div className="text-xl font-black text-white">&lt; 75 dB SPL</div>
             <div className="text-[11px] text-zinc-500">Música ambiental cortesía</div>
           </div>
           <div className="p-3.5 rounded-2xl bg-[#09090d] border border-white/5 text-left">
-            <div className="flex items-center gap-2 text-[#258DCD] text-xs font-mono font-bold mb-1">
+            <div className="flex items-center gap-2 text-[#BDBAB3] text-xs font-mono font-bold mb-1">
               <ShieldCheck size={14} /> HIGIENE Y REGISTRO
             </div>
             <div className="text-xl font-black text-white">RGSEAA APPCC</div>
@@ -328,7 +328,7 @@ export default function ArrocesSotaPage() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href="#cotizador"
-            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#ffcf4d] text-black font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)] flex items-center gap-2"
+            className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#ffcf4d] text-black font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)] flex items-center gap-2"
           >
             <span>Configurar y Cotizar en Directo</span>
             <ArrowRight size={14} />
@@ -337,9 +337,9 @@ export default function ArrocesSotaPage() {
             href="https://buy.stripe.com/5kQ5kF2Ryh03fCT3Et4Vy0f"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#ecb613]/50 text-white font-black text-xs uppercase tracking-widest transition-all flex items-center gap-2"
+            className="px-8 py-4 rounded-xl bg-[#0e0e14] border border-white/10 hover:border-[#FFEEC8]/50 text-white font-black text-xs uppercase tracking-widest transition-all flex items-center gap-2"
           >
-            <Lock size={14} className="text-[#ecb613]" />
+            <Lock size={14} className="text-[#FFEEC8]" />
             <span>Bloqueo Fecha 100€ Stripe</span>
           </a>
         </div>
@@ -350,7 +350,7 @@ export default function ArrocesSotaPage() {
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="px-4 sm:px-6 max-w-7xl mx-auto mb-20">
         <div className="text-center mb-10">
-          <div className="text-xs font-mono text-[#ecb613] tracking-widest uppercase mb-2">
+          <div className="text-xs font-mono text-[#FFEEC8] tracking-widest uppercase mb-2">
             ARQUITECTURA DE SERVICIO SOBERANO
           </div>
           <h2 className="text-3xl sm:text-4xl font-black uppercase font-syne">
@@ -364,16 +364,16 @@ export default function ArrocesSotaPage() {
             onClick={() => setMode('SHOWCOOKING')}
             className={`cursor-pointer p-8 rounded-3xl border transition-all duration-300 relative overflow-hidden ${
               mode === 'SHOWCOOKING' 
-                ? 'bg-gradient-to-b from-[#121008] to-[#08080c] border-[#ecb613] shadow-[0_0_40px_rgba(236,182,19,0.15)]' 
+                ? 'bg-gradient-to-b from-[#121008] to-[#08080c] border-[#FFEEC8] shadow-[0_0_40px_rgba(236,182,19,0.15)]' 
                 : 'bg-[#08080c] border-white/10 hover:border-white/20'
             }`}
           >
             <div className="flex items-center justify-between mb-4">
-              <span className="px-3 py-1 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-bold tracking-wider uppercase">
+              <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-bold tracking-wider uppercase">
                 MODALIDAD A // MÁXIMA EXPERIENCIA
               </span>
               <div className={`w-6 h-6 rounded-full border flex items-center justify-center ${
-                mode === 'SHOWCOOKING' ? 'border-[#ecb613] bg-[#ecb613] text-black' : 'border-white/20'
+                mode === 'SHOWCOOKING' ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black' : 'border-white/20'
               }`}>
                 {mode === 'SHOWCOOKING' && <Check size={14} strokeWidth={3} />}
               </div>
@@ -387,7 +387,7 @@ export default function ArrocesSotaPage() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-              <span className="absolute bottom-2.5 left-3 text-[10px] font-mono text-[#ecb613] bg-black/80 px-2 py-0.5 rounded border border-[#ecb613]/30">
+              <span className="absolute bottom-2.5 left-3 text-[10px] font-mono text-[#FFEEC8] bg-black/80 px-2 py-0.5 rounded border border-[#FFEEC8]/30">
                 PUESTO GASTRONÓMICO DE GALA
               </span>
             </div>
@@ -402,26 +402,26 @@ export default function ArrocesSotaPage() {
 
             <ul className="space-y-2.5 text-xs text-zinc-300 mb-6">
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0" />
                 <span>Maestros arroceros uniformados con protocolo de emplatado continuo</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0" />
                 <span>Sonorización acústica ambiental Bose S1 Pro / F1 incluida (&lt; 75 dB)</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0" />
                 <span>Desde 30 hasta 2.000 comensales sin retrasos ni esperas</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#FFEEC8] shrink-0" />
                 <span>Punto de socarrat caramelizado controlado comensal a comensal</span>
               </li>
             </ul>
 
             <div className="pt-4 border-t border-white/5 flex items-center justify-between">
               <span className="text-xs text-zinc-400">Puesta en escena:</span>
-              <span className="text-sm font-mono font-bold text-[#ecb613]">+180 € montaje total</span>
+              <span className="text-sm font-mono font-bold text-[#FFEEC8]">+180 € montaje total</span>
             </div>
           </div>
 
@@ -430,16 +430,16 @@ export default function ArrocesSotaPage() {
             onClick={() => setMode('DELIVERY')}
             className={`cursor-pointer p-8 rounded-3xl border transition-all duration-300 relative overflow-hidden ${
               mode === 'DELIVERY' 
-                ? 'bg-gradient-to-b from-[#121008] to-[#08080c] border-[#ecb613] shadow-[0_0_40px_rgba(236,182,19,0.15)]' 
+                ? 'bg-gradient-to-b from-[#121008] to-[#08080c] border-[#FFEEC8] shadow-[0_0_40px_rgba(236,182,19,0.15)]' 
                 : 'bg-[#08080c] border-white/10 hover:border-white/20'
             }`}
           >
             <div className="flex items-center justify-between mb-4">
-              <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/40 text-[#258DCD] text-[10px] font-mono font-bold tracking-wider uppercase">
+              <span className="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/40 text-[#BDBAB3] text-[10px] font-mono font-bold tracking-wider uppercase">
                 MODALIDAD B // ENTREGA CALIENTE
               </span>
               <div className={`w-6 h-6 rounded-full border flex items-center justify-center ${
-                mode === 'DELIVERY' ? 'border-[#ecb613] bg-[#ecb613] text-black' : 'border-white/20'
+                mode === 'DELIVERY' ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black' : 'border-white/20'
               }`}>
                 {mode === 'DELIVERY' && <Check size={14} strokeWidth={3} />}
               </div>
@@ -453,7 +453,7 @@ export default function ArrocesSotaPage() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-              <span className="absolute bottom-2.5 left-3 text-[10px] font-mono text-[#258DCD] bg-black/80 px-2 py-0.5 rounded border border-blue-500/30">
+              <span className="absolute bottom-2.5 left-3 text-[10px] font-mono text-[#BDBAB3] bg-black/80 px-2 py-0.5 rounded border border-blue-500/30">
                 PAELLERA CALIENTE SIN FIANZA
               </span>
             </div>
@@ -468,26 +468,26 @@ export default function ArrocesSotaPage() {
 
             <ul className="space-y-2.5 text-xs text-zinc-300 mb-6">
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#258DCD] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#BDBAB3] shrink-0" />
                 <span>Arroz recién terminado transportado en funda térmica aislante</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#258DCD] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#BDBAB3] shrink-0" />
                 <span>Sin fianzas bancarias ni retenciones molestas en tarjeta</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#258DCD] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#BDBAB3] shrink-0" />
                 <span>Recogida del recipiente entre las 16:00 y las 18:00 (o al día siguiente)</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[#258DCD] shrink-0" />
+                <CheckCircle2 size={14} className="text-[#BDBAB3] shrink-0" />
                 <span>Ideal para celebraciones familiares íntimas o bodas second-day</span>
               </li>
             </ul>
 
             <div className="pt-4 border-t border-white/5 flex items-center justify-between">
               <span className="text-xs text-zinc-400">Puesta en escena:</span>
-              <span className="text-sm font-mono font-bold text-[#258DCD]">0 € (Sin coste de montaje)</span>
+              <span className="text-sm font-mono font-bold text-[#BDBAB3]">0 € (Sin coste de montaje)</span>
             </div>
           </div>
         </div>
@@ -499,7 +499,7 @@ export default function ArrocesSotaPage() {
       <section className="px-4 sm:px-6 max-w-7xl mx-auto mb-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="text-xs font-mono text-[#ecb613] tracking-widest uppercase mb-2">
+            <div className="text-xs font-mono text-[#FFEEC8] tracking-widest uppercase mb-2">
               CATÁLOGO GASTRONÓMICO
             </div>
             <h2 className="text-3xl sm:text-4xl font-black uppercase font-syne">
@@ -521,7 +521,7 @@ export default function ArrocesSotaPage() {
                 onClick={() => setSelectedDish(dish)}
                 className={`cursor-pointer rounded-3xl border transition-all duration-300 flex flex-col justify-between overflow-hidden group ${
                   isSelected 
-                    ? 'bg-[#121008] border-[#ecb613] shadow-[0_0_35px_rgba(236,182,19,0.2)] ring-1 ring-[#ecb613]' 
+                    ? 'bg-[#121008] border-[#FFEEC8] shadow-[0_0_35px_rgba(236,182,19,0.2)] ring-1 ring-[#FFEEC8]' 
                     : 'bg-[#09090e] border-white/5 hover:border-white/20'
                 }`}
               >
@@ -535,19 +535,19 @@ export default function ArrocesSotaPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09090e] via-black/20 to-transparent pointer-events-none" />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/40 shadow-lg">
+                    <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/40 shadow-lg">
                       {dish.badge}
                     </span>
                   </div>
                   <div className="absolute top-3 right-3 flex items-center gap-1 text-[11px] text-white font-mono px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10">
-                    <Star size={11} className="text-[#ecb613] fill-[#ecb613]" />
+                    <Star size={11} className="text-[#FFEEC8] fill-[#FFEEC8]" />
                     <span>{dish.rating} ({dish.reviews})</span>
                   </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-bold uppercase font-syne mb-1 text-white group-hover:text-[#ecb613] transition-colors">
+                    <h3 className="text-xl font-bold uppercase font-syne mb-1 text-white group-hover:text-[#FFEEC8] transition-colors">
                       {dish.title}
                     </h3>
                   <p className="text-xs text-zinc-400 mb-4 line-clamp-2">
@@ -567,14 +567,14 @@ export default function ArrocesSotaPage() {
 
                   <div className="text-[11px] text-zinc-400 mb-4">
                     <span className="text-zinc-500 font-mono">Socarrat: </span>
-                    <span className="text-[#AAD6CD] font-medium">{dish.socarratLevel}</span>
+                    <span className="text-[#FFEEC8] font-medium">{dish.socarratLevel}</span>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] text-zinc-500 uppercase font-mono">Precio Ración</div>
-                    <div className="text-2xl font-black font-mono text-[#ecb613]">
+                    <div className="text-2xl font-black font-mono text-[#FFEEC8]">
                       {dish.pricePerPax.toFixed(2)} €
                     </div>
                   </div>
@@ -582,7 +582,7 @@ export default function ArrocesSotaPage() {
                     type="button"
                     className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                       isSelected 
-                        ? 'bg-[#ecb613] text-black shadow-[0_0_15px_rgba(236,182,19,0.4)]' 
+                        ? 'bg-[#FFEEC8] text-black shadow-[0_0_15px_rgba(236,182,19,0.4)]' 
                         : 'bg-white/10 text-white hover:bg-white/20'
                     }`}
                   >
@@ -600,12 +600,12 @@ export default function ArrocesSotaPage() {
       {/* 4. COTIZADOR Y SIMULADOR REACTIVO S-CLASS (ID: cotizador) */}
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section id="cotizador" className="px-4 sm:px-6 max-w-7xl mx-auto mb-20 scroll-mt-28">
-        <div className="bg-[#09090d] border border-[#ecb613]/30 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
+        <div className="bg-[#09090d] border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-10 shadow-[0_0_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
           {/* Subtle gold watermark */}
-          <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-3xl mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold tracking-widest uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold tracking-widest uppercase mb-3">
               SIMULADOR DE PRESUPUESTO EN TIEMPO REAL
             </div>
             <h2 className="text-3xl sm:text-4xl font-black uppercase font-syne">
@@ -621,20 +621,20 @@ export default function ArrocesSotaPage() {
             {/* Controles del Cotizador (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
               {/* Arroz Seleccionado con Fotografía */}
-              <div className="p-4 rounded-2xl bg-black/40 border border-[#ecb613]/30 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-black/40 border border-[#FFEEC8]/30 flex items-center gap-4">
                 <img 
                   src={selectedDish.image} 
                   alt={selectedDish.title} 
-                  className="w-20 h-20 rounded-xl object-cover border border-[#ecb613]/40 shrink-0" 
+                  className="w-20 h-20 rounded-xl object-cover border border-[#FFEEC8]/40 shrink-0" 
                 />
                 <div className="flex-1 min-w-0">
-                  <div className="text-[10px] text-[#ecb613] font-mono font-bold uppercase mb-0.5 tracking-wider">PLATO SELECCIONADO:</div>
+                  <div className="text-[10px] text-[#FFEEC8] font-mono font-bold uppercase mb-0.5 tracking-wider">PLATO SELECCIONADO:</div>
                   <div className="text-base sm:text-lg font-bold text-white font-syne truncate">{selectedDish.title}</div>
                   <div className="text-xs text-zinc-400 truncate">{selectedDish.subtitle}</div>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-[10px] text-zinc-500 font-mono uppercase">RACIÓN BASE</div>
-                  <div className="text-base sm:text-lg font-mono font-black text-[#ecb613]">{selectedDish.pricePerPax.toFixed(2)} €/pax</div>
+                  <div className="text-base sm:text-lg font-mono font-black text-[#FFEEC8]">{selectedDish.pricePerPax.toFixed(2)} €/pax</div>
                 </div>
               </div>
 
@@ -651,7 +651,7 @@ export default function ArrocesSotaPage() {
                   step="5"
                   value={pax}
                   onChange={(e) => setPax(parseInt(e.target.value))}
-                  className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                  className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                 />
                 <div className="flex justify-between text-[10px] text-zinc-500 font-mono mt-1">
                   <span>20 pax (Íntimo)</span>
@@ -665,7 +665,7 @@ export default function ArrocesSotaPage() {
               <div className="p-4 rounded-2xl bg-black/40 border border-white/10">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs text-zinc-400 font-mono">DISTANCIA DESDE COCINA CENTRAL (MADRID / ZONA CENTRO):</span>
-                  <span className="text-base font-mono font-bold text-[#AAD6CD]">{distanceKm} km</span>
+                  <span className="text-base font-mono font-bold text-[#FFEEC8]">{distanceKm} km</span>
                 </div>
                 <input 
                   type="range" 
@@ -674,7 +674,7 @@ export default function ArrocesSotaPage() {
                   step="5"
                   value={distanceKm}
                   onChange={(e) => setDistanceKm(parseInt(e.target.value))}
-                  className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#AAD6CD]"
+                  className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
                 />
                 <div className="flex justify-between text-[10px] text-zinc-500 font-mono mt-1">
                   <span>0 - 30 km (Radio Base Gratuito - 0 €)</span>
@@ -694,38 +694,38 @@ export default function ArrocesSotaPage() {
                 <div 
                   onClick={() => setAddJamon(!addJamon)}
                   className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
-                    addJamon ? 'bg-[#121008] border-[#ecb613]' : 'bg-black/30 border-white/5 hover:border-white/10'
+                    addJamon ? 'bg-[#121008] border-[#FFEEC8]' : 'bg-black/30 border-white/5 hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-5 h-5 rounded-lg border flex items-center justify-center ${
-                      addJamon ? 'bg-[#ecb613] border-[#ecb613] text-black' : 'border-zinc-700'
+                      addJamon ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black' : 'border-zinc-700'
                     }`}>
                       {addJamon && <Check size={12} strokeWidth={3} />}
                     </div>
                     <img
                       src="https://21f8870982.clvaw-cdnwnd.com/7c86c07c489a1fcfbd405fc42f4a985b/200000073-559c2559c5/700/Jamon_Iberico_Pepe-Cro%5B18555%5D.webp?ph=21f8870982"
                       alt="Cortador Jamón Ibérico"
-                      className="w-12 h-12 rounded-xl object-cover border border-[#ecb613]/30 shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover border border-[#FFEEC8]/30 shrink-0"
                     />
                     <div>
                       <div className="text-xs font-bold text-white">Cortador Profesional de Jamón Ibérico de Bellota</div>
                       <div className="text-[11px] text-zinc-400">Pieza 100% Bellota D.O. Guijuelo / Jabugo + Maestro Cortador 2h</div>
                     </div>
                   </div>
-                  <div className="text-xs font-mono font-bold text-[#ecb613]">+350 €</div>
+                  <div className="text-xs font-mono font-bold text-[#FFEEC8]">+350 €</div>
                 </div>
 
                 {/* Extra 2: Barra All-i-Oli */}
                 <div 
                   onClick={() => setAddAllioliBar(!addAllioliBar)}
                   className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
-                    addAllioliBar ? 'bg-[#121008] border-[#ecb613]' : 'bg-black/30 border-white/5 hover:border-white/10'
+                    addAllioliBar ? 'bg-[#121008] border-[#FFEEC8]' : 'bg-black/30 border-white/5 hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-5 h-5 rounded-lg border flex items-center justify-center ${
-                      addAllioliBar ? 'bg-[#ecb613] border-[#ecb613] text-black' : 'border-zinc-700'
+                      addAllioliBar ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black' : 'border-zinc-700'
                     }`}>
                       {addAllioliBar && <Check size={12} strokeWidth={3} />}
                     </div>
@@ -734,19 +734,19 @@ export default function ArrocesSotaPage() {
                       <div className="text-[11px] text-zinc-400">All-i-oli tradicional de mortero, Ajo negro fermentado y Trufa</div>
                     </div>
                   </div>
-                  <div className="text-xs font-mono font-bold text-[#ecb613]">+1,50 €/pax</div>
+                  <div className="text-xs font-mono font-bold text-[#FFEEC8]">+1,50 €/pax</div>
                 </div>
 
                 {/* Extra 3: Bodega */}
                 <div 
                   onClick={() => setAddWineBar(!addWineBar)}
                   className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition-all ${
-                    addWineBar ? 'bg-[#121008] border-[#ecb613]' : 'bg-black/30 border-white/5 hover:border-white/10'
+                    addWineBar ? 'bg-[#121008] border-[#FFEEC8]' : 'bg-black/30 border-white/5 hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-5 h-5 rounded-lg border flex items-center justify-center ${
-                      addWineBar ? 'bg-[#ecb613] border-[#ecb613] text-black' : 'border-zinc-700'
+                      addWineBar ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black' : 'border-zinc-700'
                     }`}>
                       {addWineBar && <Check size={12} strokeWidth={3} />}
                     </div>
@@ -755,7 +755,7 @@ export default function ArrocesSotaPage() {
                       <div className="text-[11px] text-zinc-400">Blanco Malvar, Tinto Garnacha de San Martín y Cava Brut Nature</div>
                     </div>
                   </div>
-                  <div className="text-xs font-mono font-bold text-[#ecb613]">+6,50 €/pax</div>
+                  <div className="text-xs font-mono font-bold text-[#FFEEC8]">+6,50 €/pax</div>
                 </div>
               </div>
             </div>
@@ -779,7 +779,7 @@ export default function ArrocesSotaPage() {
                   {mode === 'SHOWCOOKING' && (
                     <div className="flex justify-between">
                       <span className="text-zinc-400">Showcooking en directo (Puesto + Leña/Gas):</span>
-                      <span className="font-mono font-bold text-[#ecb613]">180,00 €</span>
+                      <span className="font-mono font-bold text-[#FFEEC8]">180,00 €</span>
                     </div>
                   )}
 
@@ -827,7 +827,7 @@ export default function ArrocesSotaPage() {
                 <div className="pt-4 border-t border-white/10 mb-6">
                   <div className="text-xs text-zinc-400 uppercase font-mono mb-1">TOTAL PRESUPUESTO ESTIMADO:</div>
                   <div className="flex items-baseline justify-between">
-                    <div className="text-4xl font-black font-mono text-[#ecb613]">
+                    <div className="text-4xl font-black font-mono text-[#FFEEC8]">
                       {grandTotal} <span className="text-2xl">€</span>
                     </div>
                     <div className="text-xs font-mono text-zinc-400">
@@ -843,7 +843,7 @@ export default function ArrocesSotaPage() {
                   href="https://buy.stripe.com/5kQ5kF2Ryh03fCT3Et4Vy0f"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#ecb613] via-[#ffcf4d] to-[#ecb613] text-black font-black text-xs uppercase tracking-widest text-center hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.35)]"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FFEEC8] via-[#ffcf4d] to-[#FFEEC8] text-black font-black text-xs uppercase tracking-widest text-center hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.35)]"
                 >
                   <Lock size={14} />
                   <span>Bloquear Fecha con Depósito ({DEPOSITO_STRIPE_EUR},00 €)</span>
@@ -851,9 +851,9 @@ export default function ArrocesSotaPage() {
 
                 <Link
                   href="/reservar/solista"
-                  className="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/50 text-white font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFEEC8]/50 text-white font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2"
                 >
-                  <Music size={14} className="text-[#ecb613]" />
+                  <Music size={14} className="text-[#FFEEC8]" />
                   <span>Maridaje con Show Solista Edwin Agudelo ({TARIFA_BASE_SOLISTA_EUR} €)</span>
                 </Link>
 
@@ -884,7 +884,7 @@ export default function ArrocesSotaPage() {
       <section className="px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="bg-[#08080c] border border-white/10 rounded-3xl p-8 sm:p-12">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="text-xs font-mono text-[#AAD6CD] tracking-widest uppercase mb-2">
+            <div className="text-xs font-mono text-[#FFEEC8] tracking-widest uppercase mb-2">
               COMPLIANCE Y SEGURIDAD ALIMENTARIA
             </div>
             <h2 className="text-2xl sm:text-3xl font-black uppercase font-syne">
@@ -894,7 +894,7 @@ export default function ArrocesSotaPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             <div className="p-6 rounded-2xl bg-[#0d0d14] border border-white/5">
-              <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center mb-4">
                 <Shield size={20} />
               </div>
               <h3 className="text-base font-bold uppercase font-syne mb-2">
@@ -907,7 +907,7 @@ export default function ArrocesSotaPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-[#0d0d14] border border-white/5">
-              <div className="w-10 h-10 rounded-xl bg-[#258DCD]/10 text-[#258DCD] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-[#BDBAB3]/10 text-[#BDBAB3] flex items-center justify-center mb-4">
                 <Award size={20} />
               </div>
               <h3 className="text-base font-bold uppercase font-syne mb-2">
@@ -920,7 +920,7 @@ export default function ArrocesSotaPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-[#0d0d14] border border-white/5">
-              <div className="w-10 h-10 rounded-xl bg-[#AAD6CD]/10 text-[#AAD6CD] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center mb-4">
                 <Volume2 size={20} />
               </div>
               <h3 className="text-base font-bold uppercase font-syne mb-2">

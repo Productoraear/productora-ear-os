@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { Heart, Sparkles, ShieldCheck, Lock, Loader2, ArrowRight, Gift } from 'lucide-react';
@@ -121,7 +121,7 @@ export function DonationPricer({ defaultAmount = 25, className = '' }: DonationP
       <div className="space-y-1.5">
         <label className="text-[10px] font-mono uppercase text-slate-400 flex items-center justify-between">
           <span>O INTRODUCE OTRA CANTIDAD LIBRE</span>
-          <span className="text-[#ecb613] font-bold">Mínimo 1 €</span>
+          <span className="text-[#FFEEC8] font-bold">Mínimo 1 €</span>
         </label>
         <div className="relative">
           <input
@@ -155,7 +155,7 @@ export function DonationPricer({ defaultAmount = 25, className = '' }: DonationP
           type="button"
           onClick={handleCheckout}
           disabled={loading}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-[#ecb613] hover:opacity-95 text-white font-mono font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-pink-600/25 transition-all cursor-pointer active:scale-[0.98]"
+          className="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-600 via-rose-500 to-[#FFEEC8] hover:opacity-95 text-white font-mono font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-pink-600/25 transition-all cursor-pointer active:scale-[0.98]"
         >
           {loading ? (
             <>

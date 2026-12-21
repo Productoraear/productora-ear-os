@@ -55,7 +55,7 @@ export function WeddingTaxonomyExplorer() {
       {/* Encabezado + selector de provincia */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
-          <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
             Taxonomía Canónica de Gremios · pSEO
           </span>
           <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne leading-[1.1] text-balance">
@@ -67,7 +67,7 @@ export function WeddingTaxonomyExplorer() {
           </p>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#ecb613]/40 min-w-[200px]">
+        <label className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#FFEEC8]/40 min-w-[200px]">
           <span className="text-[10px] font-mono font-black uppercase tracking-widest text-white/40">Provincia</span>
           <input
             type="text"
@@ -91,8 +91,8 @@ export function WeddingTaxonomyExplorer() {
               aria-pressed={active}
               className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-xs font-black uppercase tracking-wider transition-all duration-300 ease-out cursor-pointer ${
                 active
-                  ? 'bg-[#ecb613] text-black border-transparent shadow-[0_0_25px_rgba(236,182,19,0.35)]'
-                  : 'bg-white/[0.03] text-white/60 border-white/10 hover:border-[#ecb613]/50 hover:text-white'
+                  ? 'bg-[#FFEEC8] text-black border-transparent shadow-[0_0_25px_rgba(236,182,19,0.35)]'
+                  : 'bg-white/[0.03] text-white/60 border-white/10 hover:border-[#FFEEC8]/50 hover:text-white'
               }`}
             >
               <span aria-hidden>{gremio.emoji}</span>

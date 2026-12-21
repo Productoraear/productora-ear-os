@@ -23,10 +23,10 @@ export const ArtistCarousel: React.FC<ArtistCarouselProps> = ({ releases }) => {
 
   return (
     <div className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-8 md:p-12 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/5 blur-[80px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/5 blur-[80px] rounded-full pointer-events-none" />
 
       <div className="flex justify-between items-center mb-8">
-        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#ecb613] flex items-center gap-2">
+        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#FFEEC8] flex items-center gap-2">
           <Disc className="animate-spin" size={16} /> Destacados de Discografía
         </span>
         <div className="flex gap-2">
@@ -45,12 +45,12 @@ export const ArtistCarousel: React.FC<ArtistCarouselProps> = ({ releases }) => {
             <Disc size={260} />
           </div>
           <div>
-            <span className="px-4 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/20 rounded-full text-[#ecb613] text-[9px] font-black uppercase tracking-widest">
+            <span className="px-4 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 rounded-full text-[#FFEEC8] text-[9px] font-black uppercase tracking-widest">
               {activeRelease.format}
             </span>
           </div>
           <div>
-            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne group-hover:text-[#ecb613] transition-colors">
+            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
               {activeRelease.title}
             </h3>
             <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-2">
@@ -76,7 +76,7 @@ export const ArtistCarousel: React.FC<ArtistCarouselProps> = ({ releases }) => {
             </div>
           </div>
 
-          <button className="w-full bg-[#ecb613] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#ecb613]/5">
+          <button className="w-full bg-[#FFEEC8] text-black font-black uppercase tracking-[0.25em] text-xs py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all shadow-xl shadow-[#FFEEC8]/5">
             <Play size={14} fill="black" /> Escuchar Mix Promocional
           </button>
         </div>

@@ -218,7 +218,7 @@ export function LiveBookingsRadar({
                 );
             case 'ACCEPTED_BY_PROVIDER':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#ecb613]/15 text-[#ecb613] border border-[#ecb613]/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#FFEEC8]/15 text-[#FFEEC8] border border-[#FFEEC8]/30">
                         <CheckCircle2 size={11} />
                         <span>Aceptada · Pendiente Fianza</span>
                     </span>
@@ -266,14 +266,14 @@ export function LiveBookingsRadar({
                     </span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#09090d]/90 border border-[#ecb613]/30 backdrop-blur-md">
+                <div className="p-4 rounded-2xl bg-[#09090d]/90 border border-[#FFEEC8]/30 backdrop-blur-md">
                     <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613] block">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8] block">
                             Aceptadas por Artista
                         </span>
-                        <CheckCircle2 size={14} className="text-[#ecb613]" />
+                        <CheckCircle2 size={14} className="text-[#FFEEC8]" />
                     </div>
-                    <span className="text-2xl font-black font-syne text-[#ecb613] mt-1 block">
+                    <span className="text-2xl font-black font-syne text-[#FFEEC8] mt-1 block">
                         {stats.confirmadas}
                     </span>
                 </div>
@@ -327,7 +327,7 @@ export function LiveBookingsRadar({
                         className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-white transition-colors cursor-pointer"
                         title="Exportar registros a CSV"
                     >
-                        <Download size={13} className="text-[#ecb613]" />
+                        <Download size={13} className="text-[#FFEEC8]" />
                         <span className="hidden md:inline">CSV</span>
                     </button>
                 </div>
@@ -367,7 +367,7 @@ export function LiveBookingsRadar({
                                                     {item.requestId}
                                                 </span>
                                                 <div className="flex items-center gap-1 text-[11px] text-zinc-400">
-                                                    <Calendar size={11} className="text-[#ecb613]" />
+                                                    <Calendar size={11} className="text-[#FFEEC8]" />
                                                     <span>{item.eventDate}</span>
                                                 </div>
                                             </td>
@@ -385,7 +385,7 @@ export function LiveBookingsRadar({
 
                                             {/* Proveedor / Show */}
                                             <td className="p-4 space-y-1">
-                                                <span className="font-bold text-[#AAD6CD] block truncate max-w-[200px]">
+                                                <span className="font-bold text-[#FFEEC8] block truncate max-w-[200px]">
                                                     {item.providerName}
                                                 </span>
                                                 <span className="text-[10px] text-zinc-500 block">
@@ -398,7 +398,7 @@ export function LiveBookingsRadar({
                                                 <span className="font-bold text-white block">
                                                     {item.budgetEur},00 €
                                                 </span>
-                                                <span className="text-[10px] text-[#ecb613] block">
+                                                <span className="text-[10px] text-[#FFEEC8] block">
                                                     Neto Artista (80%): {netoArtista} €
                                                 </span>
                                             </td>

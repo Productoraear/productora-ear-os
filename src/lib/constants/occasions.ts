@@ -26,8 +26,8 @@ export const OCCASIONS_MAP: Record<string, OccasionConfig> = {
     seoDescription: 'Orquestación de bodas exclusivas. Mariachis de gala, solistas premium y sistemas de impacto sónico diseñados por Edwin Agudelo.',
     schemaType: 'Event',
     canonicalPath: '/ocasiones/bodas',
-    accentColor: '#d4a855',
-    gradient: 'from-[#d4a855]/20'
+    accentColor: '#BDBAB3',
+    gradient: 'from-[#BDBAB3]/20'
   },
   'corporativo': {
     slug: 'corporativo',

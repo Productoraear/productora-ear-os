@@ -37,14 +37,14 @@ export default function VimumePrensaPage() {
   const hoursOfTherapy = centers * months * 8;
 
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black font-sans">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
       <div className="max-w-6xl mx-auto space-y-12">
         
         {/* Navigation Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
           <Link 
             href="/vimume" 
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] hover:text-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] hover:text-amber-300 transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Volver al Hub VIMUME</span>
@@ -58,14 +58,14 @@ export default function VimumePrensaPage() {
 
         {/* Header Editorial */}
         <header className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
             <Newspaper size={14} />
             <span>SALA DE PRENSA &amp; COMUNICACIÓN INSTITUCIONAL // DOSSIER 2026</span>
           </div>
 
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
             Neurociencia, Memoria Viva <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-rose-300 to-pink-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-rose-300 to-pink-500">
               &amp; Trazabilidad SROI Cuantificada
             </span>
           </h1>
@@ -75,9 +75,9 @@ export default function VimumePrensaPage() {
         </header>
 
         {/* SIMULADOR INTERACTIVO SROI */}
-        <section className="rounded-[2.5rem] bg-[#09090d] border border-[#ecb613]/30 p-6 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.85)] relative overflow-hidden space-y-8">
+        <section className="rounded-[2.5rem] bg-[#09090d] border border-[#FFEEC8]/30 p-6 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.85)] relative overflow-hidden space-y-8">
           <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/10 blur-[130px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#ecb613]/10 blur-[110px] rounded-full pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#FFEEC8]/10 blur-[110px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex items-center gap-3">
@@ -93,7 +93,7 @@ export default function VimumePrensaPage() {
                 </h2>
               </div>
             </div>
-            <div className="px-4 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#ecb613]">
+            <div className="px-4 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-[#FFEEC8]">
               Algoritmo de Retorno: 4.85 € por cada 1 € invertido
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function VimumePrensaPage() {
                   max="50"
                   value={centers}
                   onChange={(e) => setCenters(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] bg-neutral-800 h-2 rounded-lg cursor-pointer"
+                  className="w-full accent-[#FFEEC8] bg-neutral-800 h-2 rounded-lg cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] font-mono text-white/30">
                   <span>1 Centro (Piloto Local)</span>
@@ -124,7 +124,7 @@ export default function VimumePrensaPage() {
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-mono text-white/60 uppercase">Duración del Programa</span>
-                  <span className="font-mono font-bold text-[#ecb613] text-sm">{months} Meses</span>
+                  <span className="font-mono font-bold text-[#FFEEC8] text-sm">{months} Meses</span>
                 </div>
                 <input
                   type="range"
@@ -133,7 +133,7 @@ export default function VimumePrensaPage() {
                   step="3"
                   value={months}
                   onChange={(e) => setMonths(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] bg-neutral-800 h-2 rounded-lg cursor-pointer"
+                  className="w-full accent-[#FFEEC8] bg-neutral-800 h-2 rounded-lg cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] font-mono text-white/30">
                   <span>3 Meses (Trimestral)</span>
@@ -151,7 +151,7 @@ export default function VimumePrensaPage() {
             </div>
 
             {/* Tarjeta de Resultados Monetizados */}
-            <div className="bg-black/80 border border-[#ecb613]/30 p-8 rounded-3xl space-y-6 shadow-2xl relative">
+            <div className="bg-black/80 border border-[#FFEEC8]/30 p-8 rounded-3xl space-y-6 shadow-2xl relative">
               <div className="flex justify-between items-baseline border-b border-white/10 pb-4">
                 <div>
                   <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">
@@ -176,7 +176,7 @@ export default function VimumePrensaPage() {
 
                 <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
                   <span className="text-[10px] font-mono text-white/40 uppercase block">Horas de Terapia</span>
-                  <p className="text-2xl font-black text-[#ecb613] font-mono">{hoursOfTherapy} h</p>
+                  <p className="text-2xl font-black text-[#FFEEC8] font-mono">{hoursOfTherapy} h</p>
                   <span className="text-[10px] text-white/40">Sesiones clínicas 40Hz</span>
                 </div>
               </div>
@@ -193,9 +193,9 @@ export default function VimumePrensaPage() {
 
         {/* MEDIA KIT, WHITEPAPER Y ATENCIÓN A MEDIOS */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/[0.02] border border-white/10 p-8 rounded-3xl flex flex-col justify-between space-y-6 hover:border-[#ecb613]/40 transition-all">
+          <div className="bg-white/[0.02] border border-white/10 p-8 rounded-3xl flex flex-col justify-between space-y-6 hover:border-[#FFEEC8]/40 transition-all">
             <div className="space-y-3">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold block">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold block">
                 DOSSIER DE PRENSA 2026
               </span>
               <h3 className="text-xl font-bold text-white font-syne">Kit de Medios 4K HDR</h3>
@@ -231,9 +231,9 @@ export default function VimumePrensaPage() {
             </Link>
           </div>
 
-          <div className="bg-gradient-to-b from-[#181206] to-black border border-[#ecb613]/30 p-8 rounded-3xl flex flex-col justify-between space-y-6 shadow-xl">
+          <div className="bg-gradient-to-b from-[#181206] to-black border border-[#FFEEC8]/30 p-8 rounded-3xl flex flex-col justify-between space-y-6 shadow-xl">
             <div className="space-y-3">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold block">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold block">
                 GABINETE &amp; ACREDITACIÓN
               </span>
               <h3 className="text-xl font-bold text-white font-syne">Entrevistas &amp; Cobertura</h3>
@@ -245,7 +245,7 @@ export default function VimumePrensaPage() {
               href="https://wa.me/34679286157?text=Hola,%20soy%20periodista%20y%20me%20gustaria%20acreditarme%20para%20cubrir%20VIMUME"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 bg-[#ecb613] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-all rounded-xl flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)]"
+              className="w-full py-3.5 bg-[#FFEEC8] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-all rounded-xl flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(236,182,19,0.3)]"
             >
               <Phone size={14} />
               <span>Contactar Gabinete Prensa</span>
@@ -262,7 +262,7 @@ export default function VimumePrensaPage() {
             <span>•</span>
             <a href="mailto:productoraear@gmail.com" className="hover:text-white transition-colors">productoraear@gmail.com</a>
           </div>
-          <div className="font-mono text-[10px] text-[#ecb613]">
+          <div className="font-mono text-[10px] text-[#FFEEC8]">
             EAR OS V2 // VIMUME PRESS ROOM v2.0 — 100% OPERATIVO
           </div>
         </footer>

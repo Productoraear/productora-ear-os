@@ -136,7 +136,7 @@ function LoginCard(): ReactElement {
   }, [router, syncSession]);
 
   return (
-    <div className="relative min-h-dvh w-full overflow-x-hidden bg-[#030305] flex items-center justify-center px-4 py-16">
+    <div className="relative min-h-dvh w-full overflow-x-hidden bg-[#080807] flex items-center justify-center px-4 py-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(236,182,19,0.12),transparent_65%)]"
@@ -144,14 +144,14 @@ function LoginCard(): ReactElement {
 
       <section className="relative w-full max-w-md rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-8 shadow-[0_0_80px_rgba(0,0,0,0.65)]">
         <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
             <ShieldCheck className="h-6 w-6" />
           </span>
           <div className="min-w-0">
             <h1 className="font-display text-2xl font-black leading-tight text-white">
               Acceso Soberano
             </h1>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613]/80">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]/80">
               EAR OS · Single Sign-On Unificado
             </p>
           </div>
@@ -167,14 +167,14 @@ function LoginCard(): ReactElement {
               role="status"
               className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-mono text-[11px] text-zinc-300"
             >
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#ecb613]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#FFEEC8]" />
               Verificando credenciales y sincronizando perfil RBAC…
             </p>
           )}
           {error && (
             <div
               role="alert"
-              className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-4 py-3 font-inter text-xs leading-relaxed text-[#D94F4F]"
+              className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 px-4 py-3 font-inter text-xs leading-relaxed text-[#E5412D]"
             >
               {error}
             </div>
@@ -186,7 +186,7 @@ function LoginCard(): ReactElement {
           onClick={handleGoogle}
           disabled={pending}
           aria-busy={pending}
-          className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#ecb613] px-5 py-3.5 font-display text-sm font-black uppercase tracking-wide text-black transition-all duration-300 ease-out hover:bg-[#f6ca3c] hover:shadow-[0_0_30px_rgba(236,182,19,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#FFEEC8] px-5 py-3.5 font-display text-sm font-black uppercase tracking-wide text-black transition-all duration-300 ease-out hover:bg-[#f6ca3c] hover:shadow-[0_0_30px_rgba(236,182,19,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {pending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -203,22 +203,22 @@ function LoginCard(): ReactElement {
             href={WHATSAPP_SUPPORT}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-[#ecb613]/10 hover:text-white"
+            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#FFEEC8]/10 hover:text-white"
           >
-            <MessageCircle className="h-4 w-4 text-[#ecb613]" />
+            <MessageCircle className="h-4 w-4 text-[#FFEEC8]" />
             ¿Sin acceso? Centralita de soporte
           </a>
 
           <Link
             href="/login/respaldo"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-[#ecb613]/10 hover:text-white"
+            className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 font-inter text-xs text-zinc-300 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#FFEEC8]/10 hover:text-white"
           >
-            <KeyRound className="h-4 w-4 text-[#ecb613]" />
+            <KeyRound className="h-4 w-4 text-[#FFEEC8]" />
             Acceso de emergencia (contraseña · 2FA · recuperación)
           </Link>
 
           <div className="flex items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 font-inter text-xs leading-relaxed text-amber-300">
-            <Sparkles className="h-4 w-4 shrink-0 text-[#ecb613]" />
+            <Sparkles className="h-4 w-4 shrink-0 text-[#FFEEC8]" />
             <span>
               El desbloqueo por enlace fue retirado del portal público: emite cookies de
               administrador sin verificar la firma. Pasarela correcta en{' '}
@@ -236,7 +236,7 @@ function LoginCard(): ReactElement {
         <p className="mt-5 text-center font-inter text-[11px] text-zinc-500">
           <Link
             href="/"
-            className="underline decoration-white/20 underline-offset-4 transition-colors duration-300 hover:text-[#ecb613] hover:decoration-[#ecb613]/60"
+            className="underline decoration-white/20 underline-offset-4 transition-colors duration-300 hover:text-[#FFEEC8] hover:decoration-[#FFEEC8]/60"
           >
             Volver a la portada pública
           </Link>
@@ -248,7 +248,7 @@ function LoginCard(): ReactElement {
 
 function LoginFallback(): ReactElement {
   return (
-    <div className="min-h-dvh w-full overflow-x-hidden bg-[#030305] flex items-center justify-center px-4 py-16">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-[#080807] flex items-center justify-center px-4 py-16">
       <div className="h-[520px] w-full max-w-md animate-pulse rounded-3xl bg-[#09090d]/80 border border-white/10" />
     </div>
   );

@@ -132,8 +132,8 @@ export default function BudgetPage() {
 
   if (loading || !budget) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#030305]">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#ecb613]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#080807]">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#FFEEC8]" />
       </div>
     );
   }
@@ -142,13 +142,13 @@ export default function BudgetPage() {
   const isOverBudget = totalSpent > budget.totalBudget && budget.totalBudget > 0;
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white pt-24 pb-28 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#080807] text-white pt-24 pb-28 px-4 sm:px-6 lg:px-8 font-sans selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Banner de Salto a la Calculadora S-Class */}
-        <div className="p-4 rounded-2xl bg-[#09090d] border border-[#ecb613]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-[#09090d] border border-[#FFEEC8]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-[#ecb613]/10 text-[#ecb613] font-mono text-sm">🔒/🔓</span>
+            <span className="p-2 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] font-mono text-sm">🔒/🔓</span>
             <div>
               <p className="text-xs font-bold text-white font-syne uppercase">Cotizador Multi-Partida con Candados 🔒/🔓</p>
               <p className="text-[11px] font-mono text-white/50">¿Deseas distribuir presupuesto dinámicamente con candados y packs oficiales EAR?</p>
@@ -156,7 +156,7 @@ export default function BudgetPage() {
           </div>
           <a
             href="/calculadora"
-            className="px-4 py-2 bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-mono font-black uppercase rounded-xl transition-all shadow-md shadow-[#ecb613]/20 shrink-0"
+            className="px-4 py-2 bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-mono font-black uppercase rounded-xl transition-all shadow-md shadow-[#FFEEC8]/20 shrink-0"
           >
             Abrir Cotizador S-Class →
           </a>
@@ -165,11 +165,11 @@ export default function BudgetPage() {
         {/* Cabecera Principal */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09090d] border border-white/10 shadow-2xl">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase mb-2">
               <Sparkles size={13} /> GESTIÓN FINANCIERA & CRUCE DE PROVEEDORES
             </div>
             <h1 className="text-3xl lg:text-4xl font-black uppercase tracking-tight text-white font-syne">
-              Control de Presupuesto <span className="text-[#ecb613] italic">Nupcial</span>
+              Control de Presupuesto <span className="text-[#FFEEC8] italic">Nupcial</span>
             </h1>
             <p className="text-xs font-mono text-white/50 mt-1">
               Seguimiento transparente de costes, depósitos Hold 100 € y liquidaciones 80/10/10.
@@ -179,18 +179,18 @@ export default function BudgetPage() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Modal de edición rápida del presupuesto objetivo */}
             {isEditingTotal ? (
-              <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-[#ecb613]/40">
+              <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-[#FFEEC8]/40">
                 <input
                   type="number"
                   value={newTotalBudget}
                   onChange={(e) => setNewTotalBudget(e.target.value)}
                   placeholder="Presupuesto Total (€)"
-                  className="w-36 px-3 py-1.5 bg-black/60 border border-white/10 rounded-xl text-xs font-jetbrains text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-36 px-3 py-1.5 bg-black/60 border border-white/10 rounded-xl text-xs font-jetbrains text-white focus:outline-none focus:border-[#FFEEC8]"
                   autoFocus
                 />
                 <button
                   onClick={handleUpdateTotalBudget}
-                  className="p-2 bg-[#ecb613] hover:bg-amber-400 text-black rounded-xl font-bold transition-all"
+                  className="p-2 bg-[#FFEEC8] hover:bg-amber-400 text-black rounded-xl font-bold transition-all"
                   title="Guardar"
                 >
                   <Check size={14} />
@@ -208,7 +208,7 @@ export default function BudgetPage() {
                 onClick={() => setIsEditingTotal(true)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-xs font-mono text-white/80 hover:text-white transition-all"
               >
-                <Edit3 size={14} className="text-[#ecb613]" />
+                <Edit3 size={14} className="text-[#FFEEC8]" />
                 Fijar Presupuesto Total
               </button>
             )}
@@ -226,7 +226,7 @@ export default function BudgetPage() {
                 setSelectedCategoryId(undefined);
                 setIsExpenseModalOpen(true);
               }}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black font-black text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 transition-all transform hover:scale-[1.02]"
+              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-500 hover:to-amber-400 text-black font-black text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/20 transition-all transform hover:scale-[1.02]"
             >
               <Plus size={15} />
               Nuevo Gasto
@@ -284,7 +284,7 @@ export default function BudgetPage() {
         {/* Modal Elegante S-Class de Edición de Estimación (Erradicación de prompt()) */}
         {editingCategory && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="w-full max-w-md p-6 rounded-3xl bg-[#09090d] border border-[#ecb613]/30 shadow-2xl space-y-4">
+            <div className="w-full max-w-md p-6 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 shadow-2xl space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold font-syne text-white uppercase">
                   Fijar Presupuesto Estimado
@@ -297,7 +297,7 @@ export default function BudgetPage() {
                 </button>
               </div>
               <p className="text-xs font-mono text-white/60">
-                Partida: <span className="text-[#ecb613] font-bold">{editingCategory.name}</span>
+                Partida: <span className="text-[#FFEEC8] font-bold">{editingCategory.name}</span>
               </p>
               <div>
                 <label className="block text-[11px] font-mono uppercase text-white/50 mb-1">
@@ -308,7 +308,7 @@ export default function BudgetPage() {
                   value={editEstimateValue}
                   onChange={(e) => setEditEstimateValue(e.target.value)}
                   placeholder="Ej. 1500"
-                  className="w-full px-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-sm font-jetbrains text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full px-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-sm font-jetbrains text-white focus:outline-none focus:border-[#FFEEC8]"
                   autoFocus
                 />
               </div>
@@ -323,7 +323,7 @@ export default function BudgetPage() {
                 <button
                   type="button"
                   onClick={handleSaveCategoryEstimate}
-                  className="px-4 py-2 text-xs font-mono font-bold text-black bg-[#ecb613] hover:bg-amber-400 rounded-xl transition-all shadow-md shadow-[#ecb613]/20"
+                  className="px-4 py-2 text-xs font-mono font-bold text-black bg-[#FFEEC8] hover:bg-amber-400 rounded-xl transition-all shadow-md shadow-[#FFEEC8]/20"
                 >
                   Guardar Estimación
                 </button>

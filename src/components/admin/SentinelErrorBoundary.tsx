@@ -16,7 +16,7 @@ export function SentinelRadarSkeleton(): ReactElement {
                 <div className="h-4 w-48 rounded bg-zinc-800/70" />
                 <div className="h-4 w-24 rounded bg-zinc-800/70" />
             </div>
-            <div className="relative mx-auto aspect-square w-full max-w-md rounded-full border border-zinc-800/60 bg-[#030305]">
+            <div className="relative mx-auto aspect-square w-full max-w-md rounded-full border border-zinc-800/60 bg-[#080807]">
                 <div className="absolute inset-6 rounded-full border border-zinc-800/40" />
                 <div className="absolute inset-12 rounded-full border border-zinc-800/30" />
                 <div className="absolute inset-20 rounded-full border border-zinc-800/20" />

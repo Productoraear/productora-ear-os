@@ -131,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setLanguage('es')}
             className={`px-2 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
               language === 'es'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setLanguage('en')}
             className={`px-2 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
               language === 'en'
-                ? 'bg-[#ecb613] text-black shadow-md'
+                ? 'bg-[#FFEEC8] text-black shadow-md'
                 : 'text-white/60 hover:text-white'
             }`}
           >

@@ -96,7 +96,7 @@ export function LiveSonometryGuard({
         <div className="w-full rounded-3xl bg-[#09090d] border border-emerald-500/30 p-6 md:p-8 relative overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.85)]">
           {/* Background Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#258DCD]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#BDBAB3]/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Header del Sonómetro */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-white/10 relative z-10">
@@ -139,7 +139,7 @@ export function LiveSonometryGuard({
                 Presión Sonora Instantánea (RMS)
               </span>
               <div className="flex items-baseline gap-2 my-2">
-                <span className={`text-6xl font-black font-mono tracking-tight transition-colors ${isWarning ? 'text-rose-400' : isOptimal ? 'text-emerald-400' : 'text-[#258DCD]'
+                <span className={`text-6xl font-black font-mono tracking-tight transition-colors ${isWarning ? 'text-rose-400' : isOptimal ? 'text-emerald-400' : 'text-[#BDBAB3]'
                   }`}>
                   {currentDb.toFixed(1)}
                 </span>
@@ -148,7 +148,7 @@ export function LiveSonometryGuard({
 
               <div className="w-full bg-gray-800 h-3 rounded-full overflow-hidden mt-3 p-0.5 border border-white/10">
                 <div
-                  className={`h-full rounded-full transition-all duration-300 ${isWarning ? 'bg-rose-500' : 'bg-gradient-to-r from-emerald-500 to-[#258DCD]'
+                  className={`h-full rounded-full transition-all duration-300 ${isWarning ? 'bg-rose-500' : 'bg-gradient-to-r from-emerald-500 to-[#BDBAB3]'
                     }`}
                   style={{ width: `${Math.min(100, (currentDb / 100) * 100)}%` }}
                 />

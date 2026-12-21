@@ -167,7 +167,7 @@ function PackCard({ pack, providerSlug, providerName }: { pack: PackItem, provid
         {/* Header */}
         <div className="space-y-4">
           <div className="flex justify-between items-start">
-            <span className={`text-[10px] px-3 py-1 rounded-full font-mono uppercase tracking-widest font-bold border ${pack.isPremium ? 'text-[#ecb613] bg-[#ecb613]/10 border-[#ecb613]/30 shadow-[0_0_15px_rgba(236,182,19,0.2)]' : 'text-neutral-400 bg-white/5 border-white/10'
+            <span className={`text-[10px] px-3 py-1 rounded-full font-mono uppercase tracking-widest font-bold border ${pack.isPremium ? 'text-[#FFEEC8] bg-[#FFEEC8]/10 border-[#FFEEC8]/30 shadow-[0_0_15px_rgba(236,182,19,0.2)]' : 'text-neutral-400 bg-white/5 border-white/10'
               }`}>
               {pack.category}
             </span>
@@ -175,7 +175,7 @@ function PackCard({ pack, providerSlug, providerName }: { pack: PackItem, provid
               <motion.span
                 animate={{ rotate: [0, 15, -15, 0] }}
                 transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                className="p-1.5 bg-gradient-to-tr from-[#ecb613] to-amber-300 text-black rounded-lg shadow-lg"
+                className="p-1.5 bg-gradient-to-tr from-[#FFEEC8] to-amber-300 text-black rounded-lg shadow-lg"
               >
                 <Zap size={14} className="fill-black" />
               </motion.span>
@@ -206,7 +206,7 @@ function PackCard({ pack, providerSlug, providerName }: { pack: PackItem, provid
                 className={`flex items-start gap-3 text-sm ${isCustom ? 'text-white font-medium' : 'text-neutral-400 font-light'}`}
               >
                 {!isCustom && (
-                  <CheckCircle2 size={16} className={pack.isPremium ? 'text-[#ecb613] shrink-0 mt-0.5' : 'text-neutral-600 shrink-0 mt-0.5'} />
+                  <CheckCircle2 size={16} className={pack.isPremium ? 'text-[#FFEEC8] shrink-0 mt-0.5' : 'text-neutral-600 shrink-0 mt-0.5'} />
                 )}
                 <span className="leading-relaxed">{typeof feat === 'string' ? feat : (feat as any).name || (feat as any).title || JSON.stringify(feat)}</span>
               </motion.li>
@@ -224,7 +224,7 @@ function PackCard({ pack, providerSlug, providerName }: { pack: PackItem, provid
               }`}
           >
             {pack.isPremium && (
-              <div className="absolute inset-0 bg-gradient-to-r from-[#ecb613] via-yellow-400 to-[#ecb613] group-hover:scale-[1.05] transition-transform duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FFEEC8] via-yellow-400 to-[#FFEEC8] group-hover:scale-[1.05] transition-transform duration-500" />
             )}
             <span className="relative z-10 flex items-center gap-2">
               Solicitar Reserva

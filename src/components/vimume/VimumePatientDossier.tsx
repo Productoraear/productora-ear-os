@@ -55,14 +55,14 @@ const PatientDossierFallback: React.FC = () => (
 );
 
 const MILESTONE_META: Record<ClinicalMilestoneType, { label: string; icon: LucideIcon; accent: string }> = {
-  SPEECH_RECOVERY: { label: 'Habla Recuperada', icon: Brain, accent: '#ecb613' },
+  SPEECH_RECOVERY: { label: 'Habla Recuperada', icon: Brain, accent: '#FFEEC8' },
   CMAI_REDUCTION: { label: 'Reducción Agitación', icon: TrendingDown, accent: '#8b5cf6' },
   PSYCHOTROPIC_DESCALATION: { label: 'Desescalada Fármacos', icon: ShieldCheck, accent: '#10B981' },
-  MOTOR_REACTIVATION: { label: 'Reactivación Motora', icon: Activity, accent: '#ecb613' },
-  SOCIAL_RECONNECTION: { label: 'Reconexión Social', icon: HeartPulse, accent: '#D94F4F' },
-  SLEEP_REGULATION: { label: 'Regulación del Sueño', icon: CalendarClock, accent: '#AAD6CD' },
-  EMOTIONAL_WELLBEING: { label: 'Bienestar Emocional', icon: HeartPulse, accent: '#ecb613' },
-  COGNITIVE_STIMULATION: { label: 'Estimulación Cognitiva', icon: Brain, accent: '#ecb613' }
+  MOTOR_REACTIVATION: { label: 'Reactivación Motora', icon: Activity, accent: '#FFEEC8' },
+  SOCIAL_RECONNECTION: { label: 'Reconexión Social', icon: HeartPulse, accent: '#E5412D' },
+  SLEEP_REGULATION: { label: 'Regulación del Sueño', icon: CalendarClock, accent: '#FFEEC8' },
+  EMOTIONAL_WELLBEING: { label: 'Bienestar Emocional', icon: HeartPulse, accent: '#FFEEC8' },
+  COGNITIVE_STIMULATION: { label: 'Estimulación Cognitiva', icon: Brain, accent: '#FFEEC8' }
 };
 
 /**
@@ -82,7 +82,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
   return (
     <PatientDossierErrorBoundary fallback={<PatientDossierFallback />}>
       <Suspense fallback={<PatientDossierFallback />}>
-        <div className={`relative overflow-hidden rounded-3xl border border-[#8b5cf6]/25 bg-[#030305] p-6 text-white ${className}`}>
+        <div className={`relative overflow-hidden rounded-3xl border border-[#8b5cf6]/25 bg-[#080807] p-6 text-white ${className}`}>
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#8b5cf6]/10 blur-[120px] pointer-events-none" />
       <div className="relative z-10 space-y-6">
         {/* Cabecera del paciente */}
@@ -105,18 +105,18 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
           <div className="flex items-center gap-3">
             <div className="text-right">
               <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">Estadio</p>
-              <p className="text-sm font-mono font-bold text-[#ecb613]">{patient.stage.replace(/_/g, ' ')}</p>
+              <p className="text-sm font-mono font-bold text-[#FFEEC8]">{patient.stage.replace(/_/g, ' ')}</p>
             </div>
-            <div className="w-14 h-14 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/40 flex items-center justify-center">
-              <span className="font-mono font-black text-[#ecb613]">{analytics.treatmentProgressPercent}%</span>
+            <div className="w-14 h-14 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 flex items-center justify-center">
+              <span className="font-mono font-black text-[#FFEEC8]">{analytics.treatmentProgressPercent}%</span>
             </div>
           </div>
         </div>
 
         {/* Dashboard de progreso */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <MetricCard label="CMAI Basal" value={String(analytics.baselineCmai)} suffix="/100" accent="#ecb613" icon={Activity} />
-          <MetricCard label="CMAI Actual" value={String(analytics.currentCmai)} suffix="/100" accent="#ecb613" icon={TrendingDown} />
+          <MetricCard label="CMAI Basal" value={String(analytics.baselineCmai)} suffix="/100" accent="#FFEEC8" icon={Activity} />
+          <MetricCard label="CMAI Actual" value={String(analytics.currentCmai)} suffix="/100" accent="#FFEEC8" icon={TrendingDown} />
           <MetricCard label="Reducción Agitación" value={`${analytics.cmaiDeltaPercent}%`} accent="#10B981" icon={ShieldCheck} />
           <MetricCard label="Retorno SROI" value={`${analytics.sroiReturn}x`} accent="#8b5cf6" icon={HeartPulse} />
         </div>
@@ -124,7 +124,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
         {/* Timeline de hitos */}
         <div>
           <h4 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-zinc-300 font-bold mb-3">
-            <Trophy className="w-4 h-4 text-[#ecb613]" />
+            <Trophy className="w-4 h-4 text-[#FFEEC8]" />
             Hitos Clínicos Mayores
           </h4>
           {patient.milestones.length === 0 ? (
@@ -158,18 +158,18 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
         {/* Banda Sonora Vital */}
         <div>
           <h4 className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-zinc-300 font-bold mb-3">
-            <Music4 className="w-4 h-4 text-[#ecb613]" />
+            <Music4 className="w-4 h-4 text-[#FFEEC8]" />
             Banda Sonora Vital™ · {VIMUME_SENIOR_SSOT.VITAL_SOUNDTRACK_TRACKS} temas · {VIMUME_SENIOR_SSOT.VITAL_SOUNDTRACK_AGE_RANGE} años
           </h4>
 
           {activeTrack ? (
-            <div className="rounded-2xl bg-gradient-to-b from-[#0b0b14] to-[#030305] border border-[#ecb613]/20 p-4 space-y-3">
+            <div className="rounded-2xl bg-gradient-to-b from-[#0b0b14] to-[#080807] border border-[#FFEEC8]/20 p-4 space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-bold text-white font-sans">{activeTrack.title}</p>
                   <p className="text-[11px] text-zinc-400 font-sans">{activeTrack.artist} · {activeTrack.genre}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold">
                   {activeTrack.frequencyHz} Hz · {activeTrack.bpm} BPM
                 </span>
               </div>
@@ -179,7 +179,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
                   Tu navegador no soporta el elemento de audio.
                 </audio>
               ) : (
-                <p className="text-[11px] font-mono text-[#ecb613]">
+                <p className="text-[11px] font-mono text-[#FFEEC8]">
                   Pista biográfica pendiente de activo de audio (catálogo maestro VIMUME).
                 </p>
               )}
@@ -193,7 +193,7 @@ export default function VimumePatientDossier({ patient, className = '' }: Vimume
                     title={track.title}
                     className={`px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-colors ${
                       track.id === selectedTrack
-                        ? 'bg-[#ecb613]/20 border border-[#ecb613]/50 text-white'
+                        ? 'bg-[#FFEEC8]/20 border border-[#FFEEC8]/50 text-white'
                         : 'bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-white'
                     }`}
                   >

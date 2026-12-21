@@ -260,29 +260,29 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
   const heroCopy = buildOccasionHeroCopy(occasion, provinceName, quote);
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Breadcrumb 5 niveles */}
         <nav aria-label="Miga de pan" className="flex items-center flex-wrap gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/" className="hover:text-[#ecb613] transition-colors">Inicio</Link>
+          <Link href="/" className="hover:text-[#FFEEC8] transition-colors">Inicio</Link>
           <span aria-hidden>/</span>
-          <Link href={node.level1Vertical.href} className="hover:text-[#ecb613] transition-colors">{node.level1Vertical.label}</Link>
+          <Link href={node.level1Vertical.href} className="hover:text-[#FFEEC8] transition-colors">{node.level1Vertical.label}</Link>
           <span aria-hidden>/</span>
-          <Link href={node.level2MacroGremio.href} className="hover:text-[#ecb613] transition-colors">{node.level2MacroGremio.label}</Link>
+          <Link href={node.level2MacroGremio.href} className="hover:text-[#FFEEC8] transition-colors">{node.level2MacroGremio.label}</Link>
           <span aria-hidden>/</span>
-          <Link href={node.level3Subcategory.href} className="hover:text-[#ecb613] transition-colors">{node.level3Subcategory.label}</Link>
+          <Link href={node.level3Subcategory.href} className="hover:text-[#FFEEC8] transition-colors">{node.level3Subcategory.label}</Link>
           <span aria-hidden>/</span>
-          <Link href={node.level4Territory.href} className="hover:text-[#ecb613] transition-colors">{provinceName}</Link>
+          <Link href={node.level4Territory.href} className="hover:text-[#FFEEC8] transition-colors">{provinceName}</Link>
           <span aria-hidden>/</span>
-          <span className="text-[#ecb613] font-bold" aria-current="page">{artist.name}</span>
+          <span className="text-[#FFEEC8] font-bold" aria-current="page">{artist.name}</span>
         </nav>
 
         {/* HERO */}
         <header className="space-y-6 max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] rounded-full text-xs font-mono uppercase font-bold tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] rounded-full text-xs font-mono uppercase font-bold tracking-wider">
             {occasion === 'ayuntamientos' || occasion === 'fiestas-patronales' ? (
               <Landmark size={14} aria-hidden="true" />
             ) : occasion === 'residencias-vimume' ? (
@@ -297,7 +297,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
 
           <h1 className="text-4xl sm:text-6xl font-black font-syne tracking-tight text-white uppercase leading-none">
             {artist.name}{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-amber-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-400">
               en {provinceName}
             </span>
           </h1>
@@ -309,7 +309,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4">
               <span className="text-xs font-mono text-zinc-500 uppercase block">Tarifa Base</span>
-              <span className="text-2xl font-black font-syne text-[#ecb613]">Desde {quote.baseEur} €</span>
+              <span className="text-2xl font-black font-syne text-[#FFEEC8]">Desde {quote.baseEur} €</span>
             </div>
             <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4">
               <span className="text-xs font-mono text-zinc-500 uppercase block">Desplazamiento</span>
@@ -328,9 +328,9 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
 
 
         {/* COTIZACIÓN DE DESPLAZAMIENTO DESDE MÉNTRIDA */}
-        <section className="rounded-3xl bg-gradient-to-br from-amber-500/10 via-black to-[#09090d] border border-[#ecb613]/30 p-8 sm:p-12 space-y-8 shadow-2xl shadow-amber-500/10">
+        <section className="rounded-3xl bg-gradient-to-br from-amber-500/10 via-black to-[#09090d] border border-[#FFEEC8]/30 p-8 sm:p-12 space-y-8 shadow-2xl shadow-amber-500/10">
           <div className="space-y-2">
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
               // Motor Geodésico de Desplazamiento
             </span>
             <h2 className="text-3xl sm:text-4xl font-black font-syne text-white uppercase">
@@ -344,14 +344,14 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase">
-                <MapPin size={13} className="text-[#ecb613]" aria-hidden="true" /> Distancia geodésica
+                <MapPin size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Distancia geodésica
               </div>
               <p className="text-3xl font-black font-syne text-white">{quote.distanceKm} km</p>
               <p className="text-[11px] text-zinc-500">franquicia de {quote.franchiseKm} km incluidos · {quote.billableKm} km facturables a {quote.kmRateEur.toFixed(2).replace('.', ',')} €/km</p>
             </div>
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase">
-                <Route size={13} className="text-[#ecb613]" aria-hidden="true" /> Logística + Hotel
+                <Route size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Logística + Hotel
               </div>
               <p className="text-3xl font-black font-syne text-white">{quote.logisticsEur.toFixed(2).replace('.', ',')} €</p>
               <p className="text-[11px] text-zinc-500">
@@ -360,9 +360,9 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
             </div>
             <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase">
-                <BadgeEuro size={13} className="text-[#ecb613]" aria-hidden="true" /> Total evento
+                <BadgeEuro size={13} className="text-[#FFEEC8]" aria-hidden="true" /> Total evento
               </div>
-              <p className="text-3xl font-black font-syne text-[#ecb613]">{quote.totalEur.toFixed(2).replace('.', ',')} €</p>
+              <p className="text-3xl font-black font-syne text-[#FFEEC8]">{quote.totalEur.toFixed(2).replace('.', ',')} €</p>
               <p className="text-[11px] text-zinc-500">{quote.baseEur} € base + {quote.travelEur.toFixed(2).replace('.', ',')} € viaje + {quote.hotelEur.toFixed(2).replace('.', ',')} € hotel</p>
             </div>
           </div>
@@ -373,7 +373,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
               Bloqueo con {quote.depositEur} € · resto {quote.pendingEur.toFixed(2).replace('.', ',')} €
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10">
-              <Hotel size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <Hotel size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Split {quote.split80.toFixed(2).replace('.', ',')} € / {quote.splitEarOs10.toFixed(2).replace('.', ',')} € / {quote.splitVimume10.toFixed(2).replace('.', ',')} €
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10">
@@ -396,7 +396,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
 
         {/* FORMATOS CANÓNICOS */}
         <section className="space-y-4">
-          <span className="text-xs font-mono text-[#ecb613] uppercase tracking-[0.3em] font-bold">
+          <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-[0.3em] font-bold">
             // Formatos Canónicos de Contratación
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -404,7 +404,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
               <div key={format.id} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
                 <p className="text-xs font-mono text-zinc-500 uppercase">{format.members} músico{format.members === 1 ? '' : 's'}</p>
                 <h3 className="text-base font-bold font-syne text-white">{format.name}</h3>
-                <p className="text-2xl font-black font-syne text-[#ecb613]">{format.basePrice} €</p>
+                <p className="text-2xl font-black font-syne text-[#FFEEC8]">{format.basePrice} €</p>
                 <p className="text-[11px] text-zinc-500 leading-relaxed">{format.recommendedFor}</p>
               </div>
             ))}

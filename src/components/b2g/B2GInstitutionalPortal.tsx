@@ -154,28 +154,28 @@ export default function B2GInstitutionalPortal() {
   };
 
   return (
-    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#080807] text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807] font-sans">
+    <div className="relative min-h-screen w-full max-w-full overflow-x-hidden bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] font-sans">
 
       {/* ── TOPBAR INSTITUCIONAL ── */}
       <aside aria-label="Gobernanza B2G" className="w-full border-b border-white/10 bg-[#09090d]/90 backdrop-blur-md px-4 sm:px-6 py-2 text-xs text-white/60 font-mono">
         <div className="mx-auto flex max-w-[1440px] px-5 md:px-12 lg:px-16 flex-wrap items-center justify-between gap-3 text-[11px]">
           <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#AAD6CD] animate-pulse shrink-0" />
-            <span className="text-[#ecb613] font-bold uppercase tracking-wider truncate">Nodo Instituciones · B2G Sovereign Hub</span>
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#FFEEC8] animate-pulse shrink-0" />
+            <span className="text-[#FFEEC8] font-bold uppercase tracking-wider truncate">Nodo Instituciones · B2G Sovereign Hub</span>
             <span className="text-white/20 hidden sm:inline">•</span>
             <span className="hidden sm:inline">Cumplimiento Estricto Art. 118 LCSP</span>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-[10px] sm:text-[11px]">
             <span>Techo Menor: <strong className="text-white">14.990,00 €</strong></span>
             <span>Ajuste Seguro: <strong className="text-emerald-400">14.250,00 €</strong></span>
-            <span>FACe: <strong className="text-[#AAD6CD]">DIR3 v3.2.2</strong></span>
+            <span>FACe: <strong className="text-[#FFEEC8]">DIR3 v3.2.2</strong></span>
           </div>
         </div>
       </aside>
 
       {/* ── HERO ARISTOCRÁTICO B2G ── */}
       <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-[#2B2A26]">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[850px] max-w-full bg-gradient-radial from-[#258DCD]/10 via-[#ecb613]/5 to-transparent blur-[130px]" />
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[850px] max-w-full bg-gradient-radial from-[#BDBAB3]/10 via-[#FFEEC8]/5 to-transparent blur-[130px]" />
 
         <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-6">
           <SceneRule
@@ -187,7 +187,7 @@ export default function B2GInstitutionalPortal() {
               ctaHref: '/presupuesto',
             }}
           />
-          <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#AAD6CD]/30 bg-[#AAD6CD]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#AAD6CD]">
+          <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
             <Landmark size={12} className="shrink-0" aria-hidden="true" />
             <span>Contratación Pública Institucional · Art. 118 LCSP</span>
           </div>
@@ -209,7 +209,7 @@ export default function B2GInstitutionalPortal() {
             <div className="lg:col-span-4 rounded-none border border-[#2B2A26] bg-[#11110F] p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-xs">
                 <span className="text-white/60">Garantía Antifraude</span>
-                <span className="rounded-full bg-[#AAD6CD] px-2 py-0.5 text-[9px] font-black text-black uppercase">Art. 118.3</span>
+                <span className="rounded-full bg-[#FFEEC8] px-2 py-0.5 text-[9px] font-black text-black uppercase">Art. 118.3</span>
               </div>
               <div className="space-y-2 font-mono text-xs">
                 <div className="flex justify-between">
@@ -222,7 +222,7 @@ export default function B2GInstitutionalPortal() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-white/50">Cobro Estimado:</span>
-                  <span className="text-[#ecb613] font-bold">&le; 30 días (FACe)</span>
+                  <span className="text-[#FFEEC8] font-bold">&le; 30 días (FACe)</span>
                 </div>
               </div>
               <p className="text-[11px] font-mono text-white/40 border-t border-white/10 pt-3">
@@ -241,7 +241,7 @@ export default function B2GInstitutionalPortal() {
               onClick={() => setActiveTab('SIMULADOR_LCSP')}
               aria-pressed={activeTab === 'SIMULADOR_LCSP'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'SIMULADOR_LCSP'
-                ? 'bg-[#AAD6CD] text-black shadow-lg shadow-[#AAD6CD]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
             >
@@ -253,7 +253,7 @@ export default function B2GInstitutionalPortal() {
               onClick={() => setActiveTab('SERVICIOS_360')}
               aria-pressed={activeTab === 'SERVICIOS_360'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'SERVICIOS_360'
-                ? 'bg-[#AAD6CD] text-black shadow-lg shadow-[#AAD6CD]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
             >
@@ -265,7 +265,7 @@ export default function B2GInstitutionalPortal() {
               onClick={() => setActiveTab('MARCO_LEGAL_ODS')}
               aria-pressed={activeTab === 'MARCO_LEGAL_ODS'}
               className={`flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'MARCO_LEGAL_ODS'
-                ? 'bg-[#AAD6CD] text-black shadow-lg shadow-[#AAD6CD]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
             >
@@ -277,9 +277,9 @@ export default function B2GInstitutionalPortal() {
           <div className="hidden md:flex items-center gap-3">
             <a
               href={`tel:${CENTRALITA.display}`}
-              className="text-xs font-mono text-white/50 hover:text-[#AAD6CD] flex items-center gap-1.5"
+              className="text-xs font-mono text-white/50 hover:text-[#FFEEC8] flex items-center gap-1.5"
             >
-              <Phone size={12} className="text-[#AAD6CD]" aria-hidden="true" />
+              <Phone size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               <span>Gabinete Técnico B2G: {CENTRALITA.display}</span>
             </a>
           </div>
@@ -296,7 +296,7 @@ export default function B2GInstitutionalPortal() {
           <div className="space-y-10">
 
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#AAD6CD] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 Empaquetador de Expedientes Telemáticos
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -313,7 +313,7 @@ export default function B2GInstitutionalPortal() {
               <div className="lg:col-span-7 space-y-4">
                 <div className="rounded-2xl border border-white/10 bg-[#09090d] p-4 flex items-center justify-between font-mono text-xs">
                   <span className="text-white/70 uppercase">Servicios Técnicos Disponibles</span>
-                  <span className="text-[#AAD6CD]">{selectedItems.length} servicios seleccionados</span>
+                  <span className="text-[#FFEEC8]">{selectedItems.length} servicios seleccionados</span>
                 </div>
 
                 <div className="space-y-4">
@@ -321,17 +321,17 @@ export default function B2GInstitutionalPortal() {
                     <div
                       key={item.id}
                       className={`rounded-2xl border p-5 transition-all ${item.quantity > 0
-                        ? 'border-[#AAD6CD]/50 bg-[#09090d]'
+                        ? 'border-[#FFEEC8]/50 bg-[#09090d]'
                         : 'border-white/10 bg-black/40 opacity-70'
                         }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="space-y-1 max-w-md">
                           <div className="flex items-center gap-2">
-                            <span className="rounded-full bg-white/5 border border-white/10 px-2 py-0.5 font-mono text-[9px] uppercase text-[#AAD6CD]">
+                            <span className="rounded-full bg-white/5 border border-white/10 px-2 py-0.5 font-mono text-[9px] uppercase text-[#FFEEC8]">
                               {item.category}
                             </span>
-                            <span className="font-mono text-xs font-bold text-[#ecb613]">
+                            <span className="font-mono text-xs font-bold text-[#FFEEC8]">
                               {item.unitPrice.toLocaleString('es-ES')} € / ud.
                             </span>
                           </div>
@@ -359,7 +359,7 @@ export default function B2GInstitutionalPortal() {
                           <button
                             onClick={() => handleUpdateQuantity(item.id, 1)}
                             aria-label={`Aumentar cantidad de ${item.name}`}
-                            className="h-9 w-9 rounded-xl bg-[#AAD6CD] flex items-center justify-center text-black font-mono font-bold hover:bg-white cursor-pointer"
+                            className="h-9 w-9 rounded-xl bg-[#FFEEC8] flex items-center justify-center text-black font-mono font-bold hover:bg-white cursor-pointer"
                           >
                             +
                           </button>
@@ -396,7 +396,7 @@ export default function B2GInstitutionalPortal() {
                         onChange={(e) => setEntidad(e.target.value)}
                         aria-label="Entidad contratante"
                         placeholder="Ej: Ayuntamiento de Toledo"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#AAD6CD] outline-none"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none"
                       />
                     </div>
                     <div>
@@ -407,7 +407,7 @@ export default function B2GInstitutionalPortal() {
                         onChange={(e) => setCif(e.target.value)}
                         aria-label="CIF de la entidad pública"
                         placeholder="P-4516800E"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#AAD6CD] outline-none font-mono"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:border-[#FFEEC8] outline-none font-mono"
                       />
                     </div>
                   </div>
@@ -421,7 +421,7 @@ export default function B2GInstitutionalPortal() {
                         onChange={(e) => setDir3({ ...dir3, oficinaContable: e.target.value })}
                         aria-label="Oficina contable DIR3"
                         placeholder="L01451688"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#AAD6CD] outline-none font-mono uppercase"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FFEEC8] outline-none font-mono uppercase"
                       />
                       <span className="text-[10px] font-mono text-white/40 mt-1 block">9 caracteres (ej: L01451688)</span>
                     </div>
@@ -434,7 +434,7 @@ export default function B2GInstitutionalPortal() {
                         onChange={(e) => setDir3({ ...dir3, organoGestor: e.target.value })}
                         aria-label="Órgano gestor DIR3"
                         placeholder="L01451688"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#AAD6CD] outline-none font-mono uppercase"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FFEEC8] outline-none font-mono uppercase"
                       />
                       <span className="text-[10px] font-mono text-white/40 mt-1 block">Concejalía / Área</span>
                     </div>
@@ -447,7 +447,7 @@ export default function B2GInstitutionalPortal() {
                         onChange={(e) => setDir3({ ...dir3, unidadTramitadora: e.target.value })}
                         aria-label="Unidad tramitadora DIR3"
                         placeholder="L01451688"
-                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#AAD6CD] outline-none font-mono uppercase"
+                        className="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:border-[#FFEEC8] outline-none font-mono uppercase"
                       />
                       <span className="text-[10px] font-mono text-white/40 mt-1 block">Servicio Gestor</span>
                     </div>
@@ -461,7 +461,7 @@ export default function B2GInstitutionalPortal() {
 
                 <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-6">
                   <div>
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#AAD6CD] font-bold">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8] font-bold">
                       Control Presupuestario Art. 118 LCSP
                     </span>
                     <h3 className="font-syne text-2xl font-black uppercase text-white mt-1">
@@ -502,7 +502,7 @@ export default function B2GInstitutionalPortal() {
                       <span>IVA Aplicable (21%):</span>
                       <strong className="text-white">{vat21.toFixed(2)} €</strong>
                     </div>
-                    <div className="flex justify-between text-base font-bold text-[#AAD6CD] border-t border-white/10 pt-2">
+                    <div className="flex justify-between text-base font-bold text-[#FFEEC8] border-t border-white/10 pt-2">
                       <span>Importe Total Licitado:</span>
                       <span>{totalLicitacion.toFixed(2)} €</span>
                     </div>
@@ -513,7 +513,7 @@ export default function B2GInstitutionalPortal() {
                     onClick={handleGenerateExpediente}
                     disabled={isProcessing}
                     aria-label="Generar memoria y factura electrónica"
-                    className="w-full py-3.5 rounded-xl bg-[#AAD6CD] text-black font-bold font-mono text-xs flex items-center justify-center gap-2 hover:bg-white transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs flex items-center justify-center gap-2 hover:bg-white transition-all cursor-pointer disabled:opacity-50"
                   >
                     <FileText size={16} aria-hidden="true" />
                     <span>{isProcessing ? 'Procesando con FACe...' : 'Generar Memoria & Facturae XML'}</span>
@@ -525,18 +525,18 @@ export default function B2GInstitutionalPortal() {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="rounded-3xl border border-[#AAD6CD]/40 bg-black p-6 space-y-4 font-mono text-xs"
+                    className="rounded-3xl border border-[#FFEEC8]/40 bg-black p-6 space-y-4 font-mono text-xs"
                   >
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div>
-                        <span className="text-[#AAD6CD] font-bold block">Expediente {generatedProposal.expedienteRef}</span>
+                        <span className="text-[#FFEEC8] font-bold block">Expediente {generatedProposal.expedienteRef}</span>
                         <span className="text-white/40 text-[10px]">Facturae XML v3.2.2 Listo para FACe</span>
                       </div>
                       <button
                         onClick={handleCopyXml}
                         disabled={!facturaeXml}
                         aria-label="Copiar XML de factura electrónica"
-                        className="px-4 py-2 rounded-xl bg-[#AAD6CD] text-black font-mono text-xs font-bold flex items-center gap-2 hover:bg-white transition-all cursor-pointer disabled:opacity-50"
+                        className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold flex items-center gap-2 hover:bg-white transition-all cursor-pointer disabled:opacity-50"
                       >
                         {copiedXml ? <Check size={12} className="text-emerald-400" aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
                         <span>{copiedXml ? 'Copiado' : 'Copiar XML'}</span>
@@ -552,7 +552,7 @@ export default function B2GInstitutionalPortal() {
                       </div>
 
                       <div className="border-t border-white/10 pt-2 text-[10px] text-white/50">
-                        <strong className="text-[#AAD6CD] block">Alineación ODS 2030 Verificada:</strong>
+                        <strong className="text-[#FFEEC8] block">Alineación ODS 2030 Verificada:</strong>
                         <ul className="list-disc list-inside mt-1 space-y-0.5">
                           {generatedProposal.odsAlineados.map((ods, i) => (
                             <li key={i}>{ods}</li>
@@ -581,7 +581,7 @@ export default function B2GInstitutionalPortal() {
         {activeTab === 'SERVICIOS_360' && (
           <div className="space-y-10">
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#AAD6CD] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 Cartera de Soluciones Públicas Homologadas
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -595,13 +595,13 @@ export default function B2GInstitutionalPortal() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               {/* CARD 1: FIESTAS PATRONALES */}
-              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#AAD6CD]/40 transition-all flex flex-col justify-between">
+              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#ecb613]">
+                    <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#FFEEC8]">
                       Cultura & Festejos
                     </span>
-                    <Volume2 size={20} className="text-[#AAD6CD]" aria-hidden="true" />
+                    <Volume2 size={20} className="text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                   <h3 className="font-syne text-2xl font-bold uppercase text-white">
                     Fiestas Patronales & Macroconciertos
@@ -617,18 +617,18 @@ export default function B2GInstitutionalPortal() {
                 </div>
                 <div className="border-t border-white/10 pt-4 flex justify-between items-center font-mono text-xs">
                   <span className="text-white/50">Desde 6.500 € + IVA</span>
-                  <span className="text-[#AAD6CD]">Techo 14.250 €</span>
+                  <span className="text-[#FFEEC8]">Techo 14.250 €</span>
                 </div>
               </div>
 
               {/* CARD 2: PANTALLAS LED P2.6 */}
-              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#AAD6CD]/40 transition-all flex flex-col justify-between">
+              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#AAD6CD]">
+                    <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#FFEEC8]">
                       Infraestructura Visual
                     </span>
-                    <Tv size={20} className="text-[#AAD6CD]" aria-hidden="true" />
+                    <Tv size={20} className="text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                   <h3 className="font-syne text-2xl font-bold uppercase text-white">
                     Pantallas LED P2.6 Outdoor (&gt; 5.500 nits)
@@ -644,18 +644,18 @@ export default function B2GInstitutionalPortal() {
                 </div>
                 <div className="border-t border-white/10 pt-4 flex justify-between items-center font-mono text-xs">
                   <span className="text-white/50">Desde 2.800 € + IVA</span>
-                  <span className="text-[#AAD6CD]">Escalable</span>
+                  <span className="text-[#FFEEC8]">Escalable</span>
                 </div>
               </div>
 
               {/* CARD 3: PROTOCOLO DE ESTADO */}
-              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#AAD6CD]/40 transition-all flex flex-col justify-between">
+              <div className="rounded-3xl border border-white/10 bg-[#09090d] p-8 space-y-4 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-sky-400">
                       Gabinete & Protocolo
                     </span>
-                    <Radio size={20} className="text-[#AAD6CD]" aria-hidden="true" />
+                    <Radio size={20} className="text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                   <h3 className="font-syne text-2xl font-bold uppercase text-white">
                     Protocolo de Estado & Audio Encriptado
@@ -671,18 +671,18 @@ export default function B2GInstitutionalPortal() {
                 </div>
                 <div className="border-t border-white/10 pt-4 flex justify-between items-center font-mono text-xs">
                   <span className="text-white/50">Desde 4.800 € + IVA</span>
-                  <span className="text-[#AAD6CD]">Techo 14.250 €</span>
+                  <span className="text-[#FFEEC8]">Techo 14.250 €</span>
                 </div>
               </div>
 
               {/* CARD 4: PROYECTO VIMUME */}
-              <div className="rounded-3xl border border-[#AAD6CD]/40 bg-gradient-to-br from-[#09090d] to-[#081226] p-8 space-y-4 flex flex-col justify-between">
+              <div className="rounded-3xl border border-[#FFEEC8]/40 bg-gradient-to-br from-[#09090d] to-[#081226] p-8 space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-[#AAD6CD]/20 border border-[#AAD6CD]/40 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#AAD6CD]">
+                    <span className="rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#FFEEC8]">
                       Bienestar Social & ODS 2030
                     </span>
-                    <Activity size={20} className="text-[#AAD6CD]" aria-hidden="true" />
+                    <Activity size={20} className="text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                   <h3 className="font-syne text-2xl font-bold uppercase text-white">
                     Plan VIMUME Neuroacústica Senior
@@ -693,12 +693,12 @@ export default function B2GInstitutionalPortal() {
                   <div className="border-t border-white/10 pt-3 space-y-1.5 font-mono text-xs text-white/60">
                     <div className="flex justify-between"><span>Presión Sonora:</span><strong className="text-white">&lt; 75 dB SPL controlado</strong></div>
                     <div className="flex justify-between"><span>Retorno Social:</span><strong className="text-emerald-400">4.85 € por cada 1 € invertido</strong></div>
-                    <div className="flex justify-between"><span>Metas ODS:</span><strong className="text-[#AAD6CD]">ODS 3, 10 y 11</strong></div>
+                    <div className="flex justify-between"><span>Metas ODS:</span><strong className="text-[#FFEEC8]">ODS 3, 10 y 11</strong></div>
                   </div>
                 </div>
                 <div className="border-t border-white/10 pt-4 flex justify-between items-center font-mono text-xs">
                   <span className="text-white/50">Piloto 4.200 € • Anual 14.250 €</span>
-                  <Link href="/vimume" className="text-[#AAD6CD] hover:underline font-bold">Ver Dossier Clínico</Link>
+                  <Link href="/vimume" className="text-[#FFEEC8] hover:underline font-bold">Ver Dossier Clínico</Link>
                 </div>
               </div>
 
@@ -712,7 +712,7 @@ export default function B2GInstitutionalPortal() {
         {activeTab === 'MARCO_LEGAL_ODS' && (
           <div className="space-y-10">
             <div className="max-w-3xl space-y-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#AAD6CD] font-bold">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 Seguridad Jurídica & Cumplimiento Normativo
               </span>
               <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
@@ -725,7 +725,7 @@ export default function B2GInstitutionalPortal() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-3">
-                <Scale className="text-[#AAD6CD]" size={28} aria-hidden="true" />
+                <Scale className="text-[#FFEEC8]" size={28} aria-hidden="true" />
                 <h3 className="font-syne text-lg font-bold uppercase text-white">Art. 118 LCSP</h3>
                 <p className="text-xs text-white/60 leading-relaxed">
                   Los contratos de servicios de valor estimado inferior a 15.000 € únicamente requieren informe de necesidad y aprobación del gasto. Nuestro ajuste preventivo a 14.250 € blinda el expediente frente a auditorías del Tribunal de Cuentas.
@@ -733,7 +733,7 @@ export default function B2GInstitutionalPortal() {
               </div>
 
               <div className="rounded-3xl border border-white/10 bg-[#09090d] p-6 space-y-3">
-                <FileText className="text-[#ecb613]" size={28} aria-hidden="true" />
+                <FileText className="text-[#FFEEC8]" size={28} aria-hidden="true" />
                 <h3 className="font-syne text-lg font-bold uppercase text-white">Facturae & FACe</h3>
                 <p className="text-xs text-white/60 leading-relaxed">
                   Emisión telemática automática con esquema XML v3.2.2 y firma electrónica reconocida. Vinculación estricta a los códigos DIR3 del consistorio para ingreso en cuenta en &le; 30 días hábiles.
@@ -761,15 +761,15 @@ export default function B2GInstitutionalPortal() {
             <p>Sede Logística Central: Méntrida (Toledo) • Licitación Ágil y Conforme a la LCSP.</p>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/vimume" className="text-[#AAD6CD] hover:underline">
+            <Link href="/vimume" className="text-[#FFEEC8] hover:underline">
               Proyecto VIMUME
             </Link>
             <span>•</span>
-            <Link href="/artistas" className="text-white hover:text-[#AAD6CD]">
+            <Link href="/artistas" className="text-white hover:text-[#FFEEC8]">
               Roster Artístico
             </Link>
             <span>•</span>
-            <a href="tel:+34693693048" className="text-[#AAD6CD]">
+            <a href="tel:+34693693048" className="text-[#FFEEC8]">
               +34 693 693 048
             </a>
           </div>

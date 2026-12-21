@@ -204,7 +204,7 @@ export default function HomeSevenAccesses(): React.JSX.Element {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040407] via-[#040407]/70 to-[#040407]/45"
           />
           <div className="relative z-10 mx-auto max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#ecb613]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFEEC8]">
               Productora EAR · Contratación Directa (52 Provincias)
             </p>
             <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -226,7 +226,7 @@ export default function HomeSevenAccesses(): React.JSX.Element {
               <Link
                 key={access.id}
                 href={PORTAL_ROUTE[access.id]}
-                className="group flex min-h-[44px] flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 contain-layout transition-colors hover:border-[#ecb613]/60 sm:p-6"
+                className="group flex min-h-[44px] flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 contain-layout transition-colors hover:border-[#FFEEC8]/60 sm:p-6"
               >
                 <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                   <img
@@ -248,7 +248,7 @@ export default function HomeSevenAccesses(): React.JSX.Element {
                 </div>
 
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#ecb613]/25 bg-[#ecb613]/10 text-[#ecb613]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FFEEC8]/25 bg-[#FFEEC8]/10 text-[#FFEEC8]">
                     <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
@@ -263,7 +263,7 @@ export default function HomeSevenAccesses(): React.JSX.Element {
                   <p className="text-sm leading-relaxed text-zinc-300">{access.description}</p>
                 </div>
 
-                <span className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-[#ecb613] transition-colors group-hover:bg-[#ecb613] group-hover:text-black">
+                <span className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-[#FFEEC8] transition-colors group-hover:bg-[#FFEEC8] group-hover:text-black">
                   Entrar a {HOME_ACT_VERTICAL_LABELS[access.id]}
                 </span>
               </Link>
@@ -278,7 +278,7 @@ export default function HomeSevenAccesses(): React.JSX.Element {
           </p>
           <a
             href="https://wa.me/34693693048"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#ecb613] px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-amber-300"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-amber-300"
           >
             Centralita {CENTRALITA_EAR_OS}
           </a>

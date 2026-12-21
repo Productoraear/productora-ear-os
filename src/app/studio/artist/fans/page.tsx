@@ -15,7 +15,7 @@
  *      cualquier acción de contacto. Ninguna tabla de edad/género inventada.
  *   4. CERO INVENTIVA: país y ciudad proceden de las columnas reales. Los
  *      campos que el modelo no captura se declaran ausentes, no se estiman.
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import type { ReactNode } from 'react';
@@ -65,9 +65,9 @@ const PAGE_TAKE = 50;
 /** Ruta de esta vista (objetivo de filtros y de las server actions). */
 const FANS_PATH = '/studio/artist/fans';
 
-/** Clase de input canónica del panel (fondo #030305, un acento #ecb613). */
+/** Clase de input canónica del panel (fondo #080807, un acento #FFEEC8). */
 const FIELD_CLASS =
-  'w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#ecb613]/50';
+  'w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#FFEEC8]/50';
 
 /** Orígenes del departamento (SSOT de fan-crud, sin inventar plataformas). */
 const SOURCE_OPTIONS: readonly string[] = FAN_SOURCES;
@@ -284,7 +284,7 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">
           Audiencia y Fans
         </h1>
@@ -346,13 +346,13 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
               <input
                 type="checkbox"
                 name="consentGranted"
-                className="h-4 w-4 accent-[#ecb613]"
+                className="h-4 w-4 accent-[#FFEEC8]"
               />
               Tengo consentimiento RGPD explícito para enviarle información (opt-in).
             </label>
             <button
               type="submit"
-              className="col-span-2 mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933] md:col-span-3"
+              className="col-span-2 mt-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933] md:col-span-3"
             >
               <Plus size={13} aria-hidden="true" /> Dar de alta
             </button>
@@ -373,7 +373,7 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
             >
               <UploadCloud size={13} aria-hidden="true" /> Importar filas
             </button>
@@ -382,7 +382,7 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
       </div>
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin contactos registrados ni capturas en la ventana: no se generan
           cifras de audiencia. Cuando lleguen filas reales (importación CSV,
           web o altas de directo) el desglose aparecerá aquí (source=demo).
@@ -465,7 +465,7 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
                         </span>
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.04]">
                           <div
-                            className="h-full rounded-full bg-[#ecb613]/70"
+                            className="h-full rounded-full bg-[#FFEEC8]/70"
                             style={{
                               width: `${Math.max(
                                 2,
@@ -531,7 +531,7 @@ async function FansSection({ filter, meta }: { filter: FansFilter; meta: PageMet
                       </span>
                       <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.04]">
                         <div
-                          className="h-full rounded-full bg-[#ecb613]/70"
+                          className="h-full rounded-full bg-[#FFEEC8]/70"
                           style={{
                             width: `${Math.max(
                               2,
@@ -619,7 +619,7 @@ function Card({ icon, children }: { icon?: ReactNode; children: ReactNode }) {
   return (
     <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-5">
       {icon !== undefined && (
-        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#ecb613]">
+        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#FFEEC8]">
           {icon}
         </div>
       )}
@@ -642,7 +642,7 @@ function SectionCard({
   return (
     <section className="overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02]">
       <header className="flex items-center gap-2.5 border-b border-white/5 px-5 py-4">
-        <span className="text-[#ecb613]">{icon}</span>
+        <span className="text-[#FFEEC8]">{icon}</span>
         <h3 className="text-xs font-black uppercase tracking-wider">{title}</h3>
       </header>
       <div className="p-5">{children}</div>
@@ -864,7 +864,7 @@ function FanRow({ contact }: { contact: FanContactView }) {
               </select>
               <button
                 type="submit"
-                className="col-span-2 rounded-lg bg-[#ecb613] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+                className="col-span-2 rounded-lg bg-[#FFEEC8] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
               >
                 Guardar cambios
               </button>
@@ -908,7 +908,7 @@ function StatusBadge({ source }: { source: FansSource }) {
   }
   if (source === 'demo') {
     return (
-      <span className="rounded-full border border-[#ecb613]/25 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#ecb613]">
+      <span className="rounded-full border border-[#FFEEC8]/25 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#FFEEC8]">
         source: demo
       </span>
     );

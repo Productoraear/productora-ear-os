@@ -140,7 +140,7 @@ export default function RootLayout({
     >
       <head />
       <body
-        className={`antialiased bg-[#030305] text-[#F4F1EA] selection:bg-[#ecb613] selection:text-[#080807] font-sans ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${montserrat.variable} ${syne.variable}`}
+        className={`antialiased bg-[#080807] text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-[#080807] font-sans ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${montserrat.variable} ${syne.variable}`}
         suppressHydrationWarning
       >
         <VimumeThemeInjector />

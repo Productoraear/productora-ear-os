@@ -52,14 +52,14 @@ import {
  */
 
 const ICONS: Readonly<Record<EdwinShowcaseIconKey, React.ReactNode>> = Object.freeze({
-  cake: <Cake size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  heart: <Heart size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  sparkles: <Sparkles size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  users: <Users size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  award: <Award size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  video: <Video size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  music: <Music2 size={22} className="text-[#ecb613]" aria-hidden="true" />,
-  solista: <Mic2 size={22} className="text-[#ecb613]" aria-hidden="true" />,
+  cake: <Cake size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  heart: <Heart size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  sparkles: <Sparkles size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  users: <Users size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  award: <Award size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  video: <Video size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  music: <Music2 size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
+  solista: <Mic2 size={22} className="text-[#FFEEC8]" aria-hidden="true" />,
 });
 
 const WHATSAPP_ESCAPARATE: string = `${CENTRALITA.whatsapp}?text=${encodeURIComponent(
@@ -67,14 +67,14 @@ const WHATSAPP_ESCAPARATE: string = `${CENTRALITA.whatsapp}?text=${encodeURIComp
 )}`;
 
 const CARD_CLASS: string =
-  'group relative flex h-full flex-col justify-between rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:bg-[#0d0d12] hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]';
+  'group relative flex h-full flex-col justify-between rounded-3xl bg-[#07070a]/90 border border-white/10 backdrop-blur-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FFEEC8]/40 hover:bg-[#0d0d12] hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]';
 
 
 /* 1 · Cabecera del escaparate */
 function EscaparateHeader(): React.JSX.Element {
   return (
     <header className="mx-auto max-w-3xl space-y-4 text-center">
-      <span className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+      <span className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
         <Sparkles size={13} aria-hidden="true" />
         Escaparate oficial · {EDWIN_SHOWCASE_VERTICALS.length} verticales
       </span>
@@ -82,7 +82,7 @@ function EscaparateHeader(): React.JSX.Element {
         id="escaparate-edwin-title"
         className="font-syne text-3xl font-black uppercase tracking-tight text-white sm:text-4xl md:text-5xl"
       >
-        Todo lo que Edwin Agudelo <span className="italic text-[#ecb613]">pone en escena</span>
+        Todo lo que Edwin Agudelo <span className="italic text-[#FFEEC8]">pone en escena</span>
       </h2>
       <p className="text-sm font-light leading-relaxed text-zinc-400 md:text-base">
         Serenatas, bodas, quince años, canción de autor, vídeo dedicado y espectáculo ecuestre.
@@ -104,7 +104,7 @@ function EscaparateVerticales(): React.JSX.Element {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-transform duration-300 ease-out group-hover:scale-110">
                 {ICONS[vertical.iconKey]}
               </span>
-              <span className="rounded-full border border-[#ecb613]/20 bg-[#ecb613]/10 px-2.5 py-1 font-mono text-[8px] font-black uppercase tracking-widest text-[#ecb613]">
+              <span className="rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 px-2.5 py-1 font-mono text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]">
                 {vertical.badge}
               </span>
             </div>
@@ -113,7 +113,7 @@ function EscaparateVerticales(): React.JSX.Element {
               <h3 className="font-syne text-xl font-black uppercase leading-tight tracking-tight text-white">
                 {vertical.title}
               </h3>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#ecb613]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FFEEC8]">
                 {vertical.priceLabel}
               </p>
             </div>
@@ -123,7 +123,7 @@ function EscaparateVerticales(): React.JSX.Element {
             <ul className="space-y-2 border-t border-white/5 pt-4">
               {vertical.includes.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[11px] text-zinc-300">
-                  <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                  <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -134,7 +134,7 @@ function EscaparateVerticales(): React.JSX.Element {
                 <span className="block font-mono text-[8px] font-bold uppercase tracking-widest text-zinc-500">
                   Repertorio & estilo
                 </span>
-                <span className="mt-1 block font-mono text-[10px] italic text-[#ecb613]">
+                <span className="mt-1 block font-mono text-[10px] italic text-[#FFEEC8]">
                   {vertical.repertoire}
                 </span>
               </div>
@@ -144,7 +144,7 @@ function EscaparateVerticales(): React.JSX.Element {
           <div className="mt-6 border-t border-white/5 pt-4">
             <Link
               href={vertical.href}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span>{vertical.ctaLabel}</span>
               <ArrowRight size={13} className="transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
@@ -160,20 +160,20 @@ function EscaparateVentajas(): React.JSX.Element {
   return (
     <div className="space-y-8">
       <div className="mx-auto max-w-2xl space-y-2 text-center">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
           Por qué se contrata a Edwin
         </span>
         <h3 className="font-syne text-2xl font-black uppercase tracking-tight text-white md:text-3xl">
-          Cuatro garantías que <span className="text-[#ecb613]">no se negocian</span>
+          Cuatro garantías que <span className="text-[#FFEEC8]">no se negocian</span>
         </h3>
       </div>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
         {EDWIN_SHOWCASE_ADVANTAGES.map((advantage, index) => (
           <article
             key={advantage.id}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] [contain:layout_paint_style]"
+            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FFEEC8]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] [contain:layout_paint_style]"
           >
-            <span className="font-mono text-[10px] font-black tracking-[0.3em] text-[#ecb613]/60">
+            <span className="font-mono text-[10px] font-black tracking-[0.3em] text-[#FFEEC8]/60">
               0{index + 1}
             </span>
             <h4 className="mt-3 font-syne text-sm font-black uppercase leading-snug tracking-tight text-white">
@@ -192,18 +192,18 @@ function EscaparatePacks(): React.JSX.Element {
   return (
     <div className="space-y-8">
       <div className="mx-auto max-w-2xl space-y-2 text-center">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
           Qué incluye exactamente
         </span>
         <h3 className="font-syne text-2xl font-black uppercase tracking-tight text-white md:text-3xl">
-          Dos formas de <span className="text-[#ecb613]">entrar en la fiesta</span>
+          Dos formas de <span className="text-[#FFEEC8]">entrar en la fiesta</span>
         </h3>
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {EDWIN_SHOWCASE_PACKS.map((pack) => (
           <article
             key={pack.id}
-            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] sm:p-8 [contain:layout_paint_style]"
+            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.4)] sm:p-8 [contain:layout_paint_style]"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -214,14 +214,14 @@ function EscaparatePacks(): React.JSX.Element {
                   {pack.subtitle}
                 </p>
               </div>
-              <span className="rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-[#ecb613]">
+              <span className="rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-[#FFEEC8]">
                 {pack.priceLabel}
               </span>
             </div>
             <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-white/5 pt-5 sm:grid-cols-2">
               {pack.includes.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[11px] text-zinc-300">
-                  <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                  <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -237,11 +237,11 @@ function EscaparateEscalones(): React.JSX.Element {
   return (
     <div className="space-y-8">
       <div className="mx-auto max-w-2xl space-y-2 text-center">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
           Escalones de formato
         </span>
         <h3 className="font-syne text-2xl font-black uppercase tracking-tight text-white md:text-3xl">
-          Del solista al <span className="text-[#ecb613]">Mariachi Monumental</span>
+          Del solista al <span className="text-[#FFEEC8]">Mariachi Monumental</span>
         </h3>
         <p className="text-xs font-light leading-relaxed text-zinc-400">
           Tarifas certificadas en el configurador con precio cerrado garantizado. La base solista sellada
@@ -253,7 +253,7 @@ function EscaparateEscalones(): React.JSX.Element {
         {EDWIN_SHOWCASE_TIERS.map((tier) => (
           <article
             key={tier.id}
-            className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]"
+            className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FFEEC8]/40 hover:shadow-[0_18px_45px_-18px_rgba(236,182,19,0.45)] [contain:layout_paint_style]"
           >
             <div className="space-y-2">
               <span className="font-mono text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500">
@@ -266,7 +266,7 @@ function EscaparateEscalones(): React.JSX.Element {
             </div>
             <Link
               href="/reservar/solista"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <span>Ver precio certificado</span>
               <ArrowRight size={13} aria-hidden="true" />
@@ -301,8 +301,8 @@ function EscaparateCondiciones(): React.JSX.Element {
   return (
     <div className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl sm:p-8 [contain:layout_paint_style]">
       <div className="flex flex-wrap items-center gap-2">
-        <Lock size={14} className="text-[#ecb613]" aria-hidden="true" />
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+        <Lock size={14} className="text-[#FFEEC8]" aria-hidden="true" />
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
           Condiciones verificadas por el motor
         </span>
       </div>
@@ -325,11 +325,11 @@ function EscaparateOficina(): React.JSX.Element {
     <div className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 backdrop-blur-2xl sm:p-8 [contain:layout_paint_style]">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-4 lg:max-w-xl">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
             Oficina de representación
           </span>
           <h3 className="font-syne text-2xl font-black uppercase leading-tight tracking-tight text-white md:text-3xl">
-            Un solo canal. <span className="text-[#ecb613]">Cero leads perdidos.</span>
+            Un solo canal. <span className="text-[#FFEEC8]">Cero leads perdidos.</span>
           </h3>
           <p className="text-xs font-light leading-relaxed text-zinc-400">
             Toda solicitud —particular, finca, empresa o institución— entra por la misma
@@ -340,9 +340,9 @@ function EscaparateOficina(): React.JSX.Element {
             {EDWIN_SHOWCASE_OFFICE.map((role) => (
               <li
                 key={role.id}
-                className="rounded-2xl border border-white/10 bg-white/5 p-4 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-white/[0.07]"
+                className="rounded-2xl border border-white/10 bg-white/5 p-4 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-white/[0.07]"
               >
-                <span className="block font-mono text-[9px] font-bold uppercase tracking-widest text-[#ecb613]">
+                <span className="block font-mono text-[9px] font-bold uppercase tracking-widest text-[#FFEEC8]">
                   {role.role}
                 </span>
                 <span className="mt-1 block font-syne text-sm font-black uppercase tracking-tight text-white">
@@ -356,7 +356,7 @@ function EscaparateOficina(): React.JSX.Element {
         <div className="flex w-full flex-col gap-3 lg:w-80">
           <a
             href={CENTRALITA.tel}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-3.5 font-mono text-[11px] font-black uppercase tracking-wider text-black transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#f5c93a] hover:shadow-[0_18px_45px_-12px_rgba(236,182,19,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-5 py-3.5 font-mono text-[11px] font-black uppercase tracking-wider text-black transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#f5c93a] hover:shadow-[0_18px_45px_-12px_rgba(236,182,19,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
           >
             <Phone size={14} aria-hidden="true" />
             {CENTRALITA.display}
@@ -365,9 +365,9 @@ function EscaparateOficina(): React.JSX.Element {
             href={WHATSAPP_ESCAPARATE}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 font-mono text-[11px] font-black uppercase tracking-wider text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#ecb613]/60 hover:bg-[#0d0d12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 font-mono text-[11px] font-black uppercase tracking-wider text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#FFEEC8]/60 hover:bg-[#0d0d12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
           >
-            <MessageCircle size={14} className="text-[#ecb613]" aria-hidden="true" />
+            <MessageCircle size={14} className="text-[#FFEEC8]" aria-hidden="true" />
             WhatsApp directo
           </a>
           <p className="flex items-start gap-1.5 font-mono text-[9px] uppercase leading-relaxed tracking-wider text-zinc-500">
@@ -386,7 +386,7 @@ function EscaparateRepertorio(): React.JSX.Element {
     <section aria-labelledby="escaparate-repertorio-title" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
             <Music2 size={13} aria-hidden="true" />
             Archivo histórico · El Mundo del Mariachi
           </span>
@@ -404,7 +404,7 @@ function EscaparateRepertorio(): React.JSX.Element {
         </div>
         <Link
           href="/mariachis#mundo-del-mariachi"
-          className="inline-flex items-center gap-2 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 px-5 py-3 font-mono text-[10px] font-black uppercase tracking-wider text-[#ecb613] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="inline-flex items-center gap-2 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-5 py-3 font-mono text-[10px] font-black uppercase tracking-wider text-[#FFEEC8] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#FFEEC8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           Ver archivo completo
           <ArrowRight size={13} aria-hidden="true" />
@@ -415,7 +415,7 @@ function EscaparateRepertorio(): React.JSX.Element {
         {MUNDO_DEL_MARIACHI_REPERTOIRE.slice(0, 12).map((song) => (
           <li
             key={song.id}
-            className="rounded-2xl border border-white/10 bg-[#07070a]/90 p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#ecb613]/40 [contain:layout_paint_style]"
+            className="rounded-2xl border border-white/10 bg-[#07070a]/90 p-3 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#FFEEC8]/40 [contain:layout_paint_style]"
           >
             <span className="block truncate font-syne text-xs font-bold text-white">{song.title}</span>
             <span className="block truncate font-mono text-[9px] uppercase tracking-wider text-zinc-500">
@@ -429,12 +429,12 @@ function EscaparateRepertorio(): React.JSX.Element {
         {MUNDO_DEL_MARIACHI_CHAPTERS.map((chapter) => (
           <article
             key={chapter.id}
-            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-5 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#ecb613]/30 [contain:layout_paint_style]"
+            className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-5 backdrop-blur-2xl transition-all duration-300 ease-out hover:border-[#FFEEC8]/30 [contain:layout_paint_style]"
           >
             <h4 className="font-syne text-sm font-black uppercase tracking-tight text-white">
               {chapter.title}
             </h4>
-            <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-[#ecb613]">
+            <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]">
               {chapter.tagline}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-zinc-400">{chapter.body[0]}</p>
@@ -454,7 +454,7 @@ export function EdwinEscaparateSClass(): React.JSX.Element {
     <section
       id="escaparate"
       aria-labelledby="escaparate-edwin-title"
-      className="relative w-full max-w-full overflow-x-hidden bg-[#030305] py-20 [contain:layout_paint_style]"
+      className="relative w-full max-w-full overflow-x-hidden bg-[#080807] py-20 [contain:layout_paint_style]"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(236,182,19,0.10),transparent_70%)]"

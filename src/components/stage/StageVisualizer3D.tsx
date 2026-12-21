@@ -26,39 +26,39 @@ interface MusicianNode {
 
 const MUSICIANS_CONFIG: Record<StageFormatType, MusicianNode[]> = {
   solista: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal / Tenor Lírico', x: 50, y: 55, iconColor: '#ecb613' }
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal / Tenor Lírico', x: 50, y: 55, iconColor: '#FFEEC8' }
   ],
   duo: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 40, y: 55, iconColor: '#ecb613' },
-    { id: 'm2', name: 'Vihuela / Guitarra', role: 'Armonía & Coros', x: 60, y: 55, iconColor: '#AAD6CD' }
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 40, y: 55, iconColor: '#FFEEC8' },
+    { id: 'm2', name: 'Vihuela / Guitarra', role: 'Armonía & Coros', x: 60, y: 55, iconColor: '#FFEEC8' }
   ],
   trio: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 50, iconColor: '#ecb613' },
-    { id: 'm2', name: 'Vihuela', role: 'Armonía Lírica', x: 30, y: 60, iconColor: '#AAD6CD' },
-    { id: 'm3', name: 'Guitarrón', role: 'Bajo Acústico', x: 70, y: 60, iconColor: '#258DCD' }
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 50, iconColor: '#FFEEC8' },
+    { id: 'm2', name: 'Vihuela', role: 'Armonía Lírica', x: 30, y: 60, iconColor: '#FFEEC8' },
+    { id: 'm3', name: 'Guitarrón', role: 'Bajo Acústico', x: 70, y: 60, iconColor: '#BDBAB3' }
   ],
   cuarteto: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 48, iconColor: '#ecb613' },
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 48, iconColor: '#FFEEC8' },
     { id: 'm2', name: 'Trompeta 1', role: 'Melodía / Bronce', x: 22, y: 62, iconColor: '#FF455B' },
-    { id: 'm3', name: 'Vihuela', role: 'Armonía', x: 42, y: 62, iconColor: '#AAD6CD' },
-    { id: 'm4', name: 'Guitarrón', role: 'Bajo Acústico', x: 78, y: 62, iconColor: '#258DCD' }
+    { id: 'm3', name: 'Vihuela', role: 'Armonía', x: 42, y: 62, iconColor: '#FFEEC8' },
+    { id: 'm4', name: 'Guitarrón', role: 'Bajo Acústico', x: 78, y: 62, iconColor: '#BDBAB3' }
   ],
   quinteto: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 45, iconColor: '#ecb613' },
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 45, iconColor: '#FFEEC8' },
     { id: 'm2', name: 'Trompeta 1', role: 'Bronce Solista', x: 18, y: 60, iconColor: '#FF455B' },
     { id: 'm3', name: 'Trompeta 2', role: 'Segunda Trompeta', x: 34, y: 62, iconColor: '#FF455B' },
-    { id: 'm4', name: 'Vihuela', role: 'Armonía Rítmica', x: 66, y: 62, iconColor: '#AAD6CD' },
-    { id: 'm5', name: 'Guitarrón', role: 'Bajo & Tiempo', x: 82, y: 60, iconColor: '#258DCD' }
+    { id: 'm4', name: 'Vihuela', role: 'Armonía Rítmica', x: 66, y: 62, iconColor: '#FFEEC8' },
+    { id: 'm5', name: 'Guitarrón', role: 'Bajo & Tiempo', x: 82, y: 60, iconColor: '#BDBAB3' }
   ],
   imperial: [
-    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 42, iconColor: '#ecb613' },
+    { id: 'm1', name: 'Edwin Agudelo', role: 'Voz Principal', x: 50, y: 42, iconColor: '#FFEEC8' },
     { id: 'm2', name: 'Trompeta 1', role: 'Bronce Principal', x: 14, y: 55, iconColor: '#FF455B' },
     { id: 'm3', name: 'Trompeta 2', role: 'Bronce Armónico', x: 26, y: 58, iconColor: '#FF455B' },
     { id: 'm4', name: 'Violín 1', role: 'Cuerda Clásica', x: 38, y: 62, iconColor: '#a855f7' },
     { id: 'm5', name: 'Violín 2', role: 'Cuerda Armónica', x: 62, y: 62, iconColor: '#a855f7' },
-    { id: 'm6', name: 'Vihuela', role: 'Ritmo & Voz', x: 74, y: 58, iconColor: '#AAD6CD' },
-    { id: 'm7', name: 'Guitarra', role: 'Acompañamiento', x: 86, y: 55, iconColor: '#AAD6CD' },
-    { id: 'm8', name: 'Guitarrón', role: 'Bajo Imperial', x: 50, y: 72, iconColor: '#258DCD' }
+    { id: 'm6', name: 'Vihuela', role: 'Ritmo & Voz', x: 74, y: 58, iconColor: '#FFEEC8' },
+    { id: 'm7', name: 'Guitarra', role: 'Acompañamiento', x: 86, y: 55, iconColor: '#FFEEC8' },
+    { id: 'm8', name: 'Guitarrón', role: 'Bajo Imperial', x: 50, y: 72, iconColor: '#BDBAB3' }
   ]
 };
 
@@ -76,15 +76,15 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
   const maxDb = isVimume || venueType === 'RESIDENCIA_MAYORES' ? 74 : 92;
 
   return (
-    <div className="w-full rounded-2xl bg-[#09090d] border border-[#258DCD]/30 p-4 md:p-6 relative overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
+    <div className="w-full rounded-2xl bg-[#09090d] border border-[#BDBAB3]/30 p-4 md:p-6 relative overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
       {/* Luces Cenitales y Glow Ambiental */}
-      <div className="absolute top-0 left-1/4 w-48 h-48 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-0 right-1/4 w-48 h-48 bg-[#258DCD]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-48 h-48 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-48 h-48 bg-[#BDBAB3]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header del Visualizador */}
       <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-white/10 relative z-10">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+          <div className="p-2 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
             <Sparkles className="w-4 h-4 animate-pulse" />
           </div>
           <div>
@@ -92,7 +92,7 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
               Visualizador de Escenario & Rider Acústico 3D
             </h4>
             <p className="text-[11px] text-gray-400">
-              Formación en vivo: <span className="text-[#ecb613] font-mono capitalize">{format}</span> ({musicians.length} {musicians.length === 1 ? 'músico' : 'músicos'})
+              Formación en vivo: <span className="text-[#FFEEC8] font-mono capitalize">{format}</span> ({musicians.length} {musicians.length === 1 ? 'músico' : 'músicos'})
             </p>
           </div>
         </div>
@@ -118,14 +118,14 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
         <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="stageGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ecb613" stopOpacity="0.3" />
+              <stop offset="0%" stopColor="#FFEEC8" stopOpacity="0.3" />
               <stop offset="100%" stopColor="#000000" stopOpacity="0" />
             </radialGradient>
           </defs>
           <ellipse cx="50%" cy="60%" rx="42%" ry="28%" fill="url(#stageGrad)" />
-          <line x1="10%" y1="90%" x2="40%" y2="40%" stroke="#258DCD" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="90%" y1="90%" x2="60%" y2="40%" stroke="#258DCD" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="50%" y1="90%" x2="50%" y2="35%" stroke="#ecb613" strokeWidth="1" strokeDasharray="2 4" />
+          <line x1="10%" y1="90%" x2="40%" y2="40%" stroke="#BDBAB3" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="90%" y1="90%" x2="60%" y2="40%" stroke="#BDBAB3" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="50%" y1="90%" x2="50%" y2="35%" stroke="#FFEEC8" strokeWidth="1" strokeDasharray="2 4" />
         </svg>
 
         {/* Altavoz Bose Izquierdo */}
@@ -133,16 +133,16 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
           <motion.div
             animate={{ scale: [1, 1.05, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="w-7 h-16 bg-[#1a1a24] border border-[#258DCD] rounded-md flex flex-col items-center justify-around p-1 shadow-[0_0_15px_rgba(37,141,205,0.4)]"
+            className="w-7 h-16 bg-[#1a1a24] border border-[#BDBAB3] rounded-md flex flex-col items-center justify-around p-1 shadow-[0_0_15px_rgba(37,141,205,0.4)]"
           >
-            <div className="w-4 h-4 rounded-full bg-[#258DCD]/30 border border-[#258DCD] flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD]" />
+            <div className="w-4 h-4 rounded-full bg-[#BDBAB3]/30 border border-[#BDBAB3] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3]" />
             </div>
-            <div className="w-4 h-4 rounded-full bg-[#258DCD]/30 border border-[#258DCD] flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD]" />
+            <div className="w-4 h-4 rounded-full bg-[#BDBAB3]/30 border border-[#BDBAB3] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3]" />
             </div>
           </motion.div>
-          <span className="text-[9px] font-mono text-[#258DCD] mt-1 font-semibold">
+          <span className="text-[9px] font-mono text-[#BDBAB3] mt-1 font-semibold">
             {isLargeArray ? 'Bose F1 (L)' : 'Bose S1 (L)'}
           </span>
         </div>
@@ -152,16 +152,16 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
           <motion.div
             animate={{ scale: [1, 1.05, 1] }}
             transition={{ duration: 2, repeat: Infinity, delay: 0.2 }}
-            className="w-7 h-16 bg-[#1a1a24] border border-[#258DCD] rounded-md flex flex-col items-center justify-around p-1 shadow-[0_0_15px_rgba(37,141,205,0.4)]"
+            className="w-7 h-16 bg-[#1a1a24] border border-[#BDBAB3] rounded-md flex flex-col items-center justify-around p-1 shadow-[0_0_15px_rgba(37,141,205,0.4)]"
           >
-            <div className="w-4 h-4 rounded-full bg-[#258DCD]/30 border border-[#258DCD] flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD]" />
+            <div className="w-4 h-4 rounded-full bg-[#BDBAB3]/30 border border-[#BDBAB3] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3]" />
             </div>
-            <div className="w-4 h-4 rounded-full bg-[#258DCD]/30 border border-[#258DCD] flex items-center justify-center">
-              <div className="w-1.5 h-1.5 rounded-full bg-[#258DCD]" />
+            <div className="w-4 h-4 rounded-full bg-[#BDBAB3]/30 border border-[#BDBAB3] flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3]" />
             </div>
           </motion.div>
-          <span className="text-[9px] font-mono text-[#258DCD] mt-1 font-semibold">
+          <span className="text-[9px] font-mono text-[#BDBAB3] mt-1 font-semibold">
             {isLargeArray ? 'Bose F1 (R)' : 'Bose S1 (R)'}
           </span>
         </div>
@@ -191,7 +191,7 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
 
             {/* Tooltip / Label */}
             <div className="mt-1.5 px-2 py-0.5 rounded bg-black/90 border border-white/20 text-[9px] font-mono text-white text-center whitespace-nowrap opacity-90 group-hover:opacity-100 transition-opacity">
-              <span className="font-bold text-[#ecb613]">
+              <span className="font-bold text-[#FFEEC8]">
                 {isExternal && m.name.includes('Edwin Agudelo') ? 'Voz Principal' : m.name}
               </span>
               <span className="text-gray-400 block text-[8px]">{m.role}</span>
@@ -214,7 +214,7 @@ export const StageVisualizer3D: React.FC<StageVisualizer3DProps> = React.memo(({
         </div>
         <div className="p-2 rounded-lg bg-black/40 border border-white/5">
           <span className="text-[10px] text-gray-400 block">Sistema PA Principal</span>
-          <span className="text-xs font-semibold text-[#258DCD] font-mono">
+          <span className="text-xs font-semibold text-[#BDBAB3] font-mono">
             {isLargeArray ? 'Line Array Bose F1 812' : 'Compact Bose S1 Pro'}
           </span>
         </div>

@@ -48,10 +48,10 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
     <div
       className={`bg-[#09090d] rounded-2xl border transition-all duration-300 overflow-hidden group shadow-lg ${
         isOverBudget
-          ? 'border-[#D94F4F]/40 bg-[#D94F4F]/10'
+          ? 'border-[#E5412D]/40 bg-[#E5412D]/10'
           : isNearBudget
             ? 'border-yellow-500/30'
-            : 'border-white/10 hover:border-[#ecb613]/40'
+            : 'border-white/10 hover:border-[#FFEEC8]/40'
       }`}
     >
       <div
@@ -61,7 +61,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
         aria-expanded={isExpanded}
         aria-controls={panelId}
         aria-label={`${category.name}: ${finalCostFormatted} de ${estimatedCostFormatted}. ${budgetStatusLabel}. Pulsa para ${isExpanded ? 'contraer' : 'expandir'} detalles.`}
-        className="p-5 cursor-pointer hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 rounded-2xl"
+        className="p-5 cursor-pointer hover:bg-white/[0.02] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 rounded-2xl"
         onClick={toggleExpanded}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -81,7 +81,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
               <span aria-hidden="true">{category.icon || '📦'}</span>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white font-syne uppercase tracking-wide group-hover:text-[#ecb613] transition-colors">
+              <h3 className="text-sm font-bold text-white font-syne uppercase tracking-wide group-hover:text-[#FFEEC8] transition-colors">
                 {category.name}
               </h3>
               <p className="text-xs font-mono text-white/50 mt-0.5">
@@ -102,7 +102,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
               type="button"
               onClick={() => onAddExpense(category.id)}
               aria-label={`Añadir gasto a la categoría ${category.name}`}
-              className="p-2 bg-[#ecb613] hover:bg-[#d9a60e] text-black rounded-lg font-bold transition-transform hover:scale-105 shadow-md shadow-[#ecb613]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+              className="p-2 bg-[#FFEEC8] hover:bg-[#d9a60e] text-black rounded-lg font-bold transition-transform hover:scale-105 shadow-md shadow-[#FFEEC8]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
               title="Añadir Gasto"
             >
               <Plus size={15} aria-hidden="true" />
@@ -111,7 +111,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
               type="button"
               onClick={() => onEditCategory(category)}
               aria-label={`Editar estimación de la categoría ${category.name}`}
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60"
+              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60"
               title="Editar Estimación"
             >
               <Edit2 size={14} aria-hidden="true" />
@@ -138,7 +138,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
             <span className="text-white/40">
               {category.estimatedCost > 0 ? `${percentage.toFixed(0)}% utilizado` : 'Presupuesto dinámico'}
             </span>
-            <span className={`font-bold font-jetbrains ${isOverBudget ? 'text-[#D94F4F]' : 'text-[#ecb613]'}`}>
+            <span className={`font-bold font-jetbrains ${isOverBudget ? 'text-[#E5412D]' : 'text-[#FFEEC8]'}`}>
               {category.estimatedCost > 0 ? `${remainingFormatted} disp.` : `${expensesCount} gastos`}
             </span>
           </div>
@@ -158,10 +158,10 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 isOverBudget
-                  ? 'bg-[#D94F4F] shadow-[0_0_8px_rgba(255,43,68,0.5)]'
+                  ? 'bg-[#E5412D] shadow-[0_0_8px_rgba(255,43,68,0.5)]'
                   : isNearBudget
-                    ? 'bg-[#ecb613]'
-                    : 'bg-gradient-to-r from-[#ecb613] to-amber-500 shadow-[0_0_8px_rgba(236,182,19,0.3)]'
+                    ? 'bg-[#FFEEC8]'
+                    : 'bg-gradient-to-r from-[#FFEEC8] to-amber-500 shadow-[0_0_8px_rgba(236,182,19,0.3)]'
               }`}
               style={{ width: `${Math.min(percentage, 100)}%` }}
             />
@@ -200,7 +200,7 @@ export default function CategoryCard({ category, onAddExpense, onEditCategory, o
                       {expense.notes ? ` • ${expense.notes}` : ''}
                     </p>
                   </div>
-                  <p className="text-xs font-bold font-jetbrains text-[#ecb613] shrink-0">
+                  <p className="text-xs font-bold font-jetbrains text-[#FFEEC8] shrink-0">
                     {currencyFormatter.format(expense.amount)}
                   </p>
                 </li>

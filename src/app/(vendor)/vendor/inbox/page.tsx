@@ -46,8 +46,8 @@ const FILTERS: { key: StatusFilter; label: string }[] = [
 ];
 
 const STATUS_BADGE: Record<VendorBookingStatus, { label: string; cls: string }> = {
-  PENDING: { label: 'Pendiente', cls: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]' },
-  ACCEPTED: { label: 'Aceptada', cls: 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613]' },
+  PENDING: { label: 'Pendiente', cls: 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-[#FFEEC8]' },
+  ACCEPTED: { label: 'Aceptada', cls: 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-[#FFEEC8]' },
   DECLINED: { label: 'Declinada', cls: 'bg-zinc-800 border-white/10 text-zinc-400' },
   INSTA_BOOKED: { label: 'Reservada 100€', cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
   ESCALATED: { label: 'Escalada', cls: 'bg-rose-500/10 border-rose-500/30 text-rose-300' },
@@ -153,7 +153,7 @@ export default function VendorInboxPage() {
   return (
     <div className="space-y-6">
       <header className="border-b border-white/10 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[10px] font-mono text-[#ecb613] font-bold uppercase mb-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase mb-2">
           <Inbox size={12} />
           <span>CRM · Chat en vivo</span>
         </div>
@@ -186,7 +186,7 @@ export default function VendorInboxPage() {
                   onClick={() => setFilter(item.key)}
                   className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold transition-all border ${
                     filter === item.key
-                      ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
+                      ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/40 text-[#FFEEC8]'
                       : 'bg-black/40 border-white/10 text-zinc-400 hover:border-white/20'
                   }`}
                 >
@@ -208,7 +208,7 @@ export default function VendorInboxPage() {
                     onClick={() => setSelectedId(lead.id)}
                     className={`w-full text-left p-3 rounded-2xl border transition-all ${
                       selectedId === lead.id
-                        ? 'bg-[#ecb613]/10 border-[#ecb613]/40'
+                        ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40'
                         : 'bg-black/40 border-white/10 hover:border-white/20'
                     }`}
                   >
@@ -260,7 +260,7 @@ export default function VendorInboxPage() {
                         <button
                           type="button"
                           onClick={() => handleRespond(selected.id, 'ACCEPTED')}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/30 text-[#ecb613] font-mono text-[11px] font-bold transition-all"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[11px] font-bold transition-all"
                         >
                           <Check size={12} />
                           Aceptar
@@ -301,7 +301,7 @@ export default function VendorInboxPage() {
                         <div
                           className={`max-w-[80%] px-4 py-2.5 rounded-2xl text-sm ${
                             message.sender === 'VENDOR'
-                              ? 'bg-[#ecb613]/15 border border-[#ecb613]/30 text-white'
+                              ? 'bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 text-white'
                               : 'bg-black/40 border border-white/10 text-zinc-200'
                           }`}
                         >
@@ -328,12 +328,12 @@ export default function VendorInboxPage() {
                       onChange={(event) => setDraft(event.target.value)}
                       placeholder="Escribe un mensaje al cliente..."
                       rows={2}
-                      className="flex-1 bg-black/50 border border-white/10 rounded-2xl p-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613] font-sans resize-none"
+                      className="flex-1 bg-black/50 border border-white/10 rounded-2xl p-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8] font-sans resize-none"
                     />
                     <button
                       type="submit"
                       disabled={sending || !draft.trim()}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#ecb613] text-black font-mono text-xs font-bold hover:bg-[#f4c63a] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#FFEEC8] text-black font-mono text-xs font-bold hover:bg-[#f4c63a] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Send size={14} />
                       Enviar

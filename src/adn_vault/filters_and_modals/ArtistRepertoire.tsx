@@ -55,7 +55,7 @@ export const ArtistRepertoire: React.FC = () => {
           <div key={i} className="bg-[#0b0b0b] border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-white/10 transition-colors group">
             <div className="space-y-4">
               <div className="flex justify-between items-start">
-                <div className="p-3 bg-white/5 rounded-xl text-white group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
+                <div className="p-3 bg-white/5 rounded-xl text-white group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
                   <Music size={16} />
                 </div>
                 <span className="text-[10px] font-mono text-white/30 font-bold">{song.duration}</span>
@@ -70,7 +70,7 @@ export const ArtistRepertoire: React.FC = () => {
               <span className="px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest bg-white/5 text-white/60 border border-white/10">
                 {song.category}
               </span>
-              <button className="p-3 bg-white/5 hover:bg-[#ecb613] text-white hover:text-black rounded-xl transition-all">
+              <button className="p-3 bg-white/5 hover:bg-[#FFEEC8] text-white hover:text-black rounded-xl transition-all">
                 <Play size={12} fill="currentColor" />
               </button>
             </div>

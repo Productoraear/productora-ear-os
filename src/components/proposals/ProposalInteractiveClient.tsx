@@ -275,9 +275,9 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
   ];
 
   return (
-    <div className="w-full min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
+    <div className="w-full min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
       {/* Barra superior de navegación y acciones rápidas */}
-      <nav className="no-imprimir sticky top-0 z-40 border-b border-[#ecb613]/20 bg-[#050507]/95 backdrop-blur-md px-4 py-3">
+      <nav className="no-imprimir sticky top-0 z-40 border-b border-[#FFEEC8]/20 bg-[#050507]/95 backdrop-blur-md px-4 py-3">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
@@ -289,15 +289,15 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsQuestionModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg border border-white/10 hover:border-[#ecb613]/50 text-neutral-300 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-white/10 hover:border-[#FFEEC8]/50 text-neutral-300 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-[#ecb613]" />
+              <HelpCircle className="w-3.5 h-3.5 text-[#FFEEC8]" />
               <span className="hidden sm:inline">¿Dudas?</span>
             </button>
 
             <button
               onClick={() => window.print()}
-              className="p-1.5 rounded-lg border border-white/10 hover:border-[#ecb613]/50 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg border border-white/10 hover:border-[#FFEEC8]/50 text-neutral-300 hover:text-white transition-colors cursor-pointer"
               title="Descargar o Imprimir PDF"
             >
               <Printer className="w-4 h-4" />
@@ -306,7 +306,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
             {propuesta.estado !== 'ganado' ? (
               <button
                 onClick={() => setIsSigningOpen(true)}
-                className="px-4 py-1.5 rounded-lg bg-[#ecb613] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] transition-all shadow-md shadow-[#ecb613]/20 cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#FFEEC8] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] transition-all shadow-md shadow-[#FFEEC8]/20 cursor-pointer"
               >
                 Firmar Propuesta
               </button>
@@ -326,7 +326,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
         <header data-seccion="cabecera" className="border-b border-white/10 pb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <span className="text-xs font-mono font-semibold tracking-widest text-[#ecb613] uppercase">
+              <span className="text-xs font-mono font-semibold tracking-widest text-[#FFEEC8] uppercase">
                 Productora EAR · Infraestructura Audiovisual S-Class
               </span>
               <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold text-white font-syne tracking-tight">
@@ -339,20 +339,20 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
 
             <div className="bg-[#08080c] border border-white/10 rounded-xl p-4 text-xs space-y-1.5 flex-shrink-0">
               <div className="flex items-center gap-2 text-neutral-300">
-                <Calendar className="w-4 h-4 text-[#ecb613]" />
+                <Calendar className="w-4 h-4 text-[#FFEEC8]" />
                 <span>Fecha evento: <strong className="text-white">{propuesta.cliente.fechaEvento}</strong></span>
               </div>
               <div className="flex items-center gap-2 text-neutral-300">
-                <MapPin className="w-4 h-4 text-[#ecb613]" />
+                <MapPin className="w-4 h-4 text-[#FFEEC8]" />
                 <span>Espacio: <strong className="text-white">{propuesta.cliente.fincaOEspacio}</strong></span>
               </div>
               <div className="flex items-center gap-2 text-neutral-300">
-                <Users className="w-4 h-4 text-[#ecb613]" />
+                <Users className="w-4 h-4 text-[#FFEEC8]" />
                 <span>Aforo estimado: <strong className="text-white">{propuesta.cliente.paxEstimado} pax</strong></span>
               </div>
               {propuesta.cliente.cateringNombre && (
                 <div className="flex items-center gap-2 text-neutral-300">
-                  <Utensils className="w-4 h-4 text-[#ecb613]" />
+                  <Utensils className="w-4 h-4 text-[#FFEEC8]" />
                   <span>Catering: <strong className="text-white">{propuesta.cliente.cateringNombre}</strong></span>
                 </div>
               )}
@@ -361,8 +361,8 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
         </header>
 
         {/* Resumen de Calidad & Rider Acústico Bose F1 */}
-        <section data-seccion="resumen" className="mt-8 rounded-2xl border border-[#ecb613]/20 bg-[#060609] p-6">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#ecb613] uppercase tracking-wider font-mono">
+        <section data-seccion="resumen" className="mt-8 rounded-2xl border border-[#FFEEC8]/20 bg-[#060609] p-6">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#FFEEC8] uppercase tracking-wider font-mono">
             <Sparkles className="w-4 h-4" />
             Garantía Acústica S-Class & Operador Técnico Certificado
           </div>
@@ -374,7 +374,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
         {/* Notas y Bocetos de Montaje Adjuntos si existen */}
         {propuesta.imagenesAdjuntas && propuesta.imagenesAdjuntas.length > 0 && (
           <section className="mt-8 rounded-2xl border border-white/10 bg-[#07070a] p-6">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ecb613] font-bold">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#FFEEC8] font-bold">
               <ImageIcon className="w-4 h-4" />
               Documentación Gráfica & Notas de Campo Adjuntas
             </div>
@@ -404,7 +404,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar servicio (ej. violín, bose, chispas, perimetral, hora extra, mariachi...)"
-                className="w-full pl-9 pr-4 py-2 rounded-xl border border-white/10 bg-[#07070b] text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#ecb613]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border border-white/10 bg-[#07070b] text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#FFEEC8]"
               />
               {searchQuery && (
                 <button
@@ -423,7 +423,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                   key={cap}
                   onClick={() => setSelectedCapituloFilter(cap)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${selectedCapituloFilter === cap
-                      ? 'bg-[#ecb613] text-black font-bold'
+                      ? 'bg-[#FFEEC8] text-black font-bold'
                       : 'bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white border border-white/5'
                     }`}
                 >
@@ -472,7 +472,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                   </div>
 
                   <button className="text-neutral-400 hover:text-white p-1">
-                    {isOpen ? <ChevronUp className="w-5 h-5 text-[#ecb613]" /> : <ChevronDown className="w-5 h-5" />}
+                    {isOpen ? <ChevronUp className="w-5 h-5 text-[#FFEEC8]" /> : <ChevronDown className="w-5 h-5" />}
                   </button>
                 </div>
 
@@ -495,7 +495,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                             onClick={() => isOpcional && handleToggleOption(linea.id, isSelected)}
                             className={`p-4 rounded-xl border transition-all ${isOpcional
                                 ? isSelected
-                                  ? 'border-[#ecb613] bg-[#ecb613]/5 cursor-pointer shadow-md shadow-[#ecb613]/5'
+                                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/5 cursor-pointer shadow-md shadow-[#FFEEC8]/5'
                                   : 'border-white/10 bg-[#09090d]/60 hover:border-white/25 opacity-75 cursor-pointer'
                                 : 'border-white/10 bg-[#09090d]'
                               }`}
@@ -505,7 +505,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                                 {isOpcional ? (
                                   <div
                                     className={`w-5 h-5 mt-0.5 rounded-md flex items-center justify-center border transition-colors flex-shrink-0 ${isSelected
-                                        ? 'bg-[#ecb613] border-[#ecb613] text-black'
+                                        ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black'
                                         : 'border-neutral-500 bg-transparent'
                                       }`}
                                   >
@@ -517,11 +517,11 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
 
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/5 text-[#ecb613] border border-white/10">
+                                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-white/5 text-[#FFEEC8] border border-white/10">
                                       {linea.capitulo}
                                     </span>
                                     {isOpcional && (
-                                      <span className="text-[10px] font-mono uppercase text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded">
+                                      <span className="text-[10px] font-mono uppercase text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded">
                                         OPCIONAL CONFIGURABLE
                                       </span>
                                     )}
@@ -546,7 +546,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                                   {linea.proveedorNombre && (
                                     <div className="mt-2 flex flex-wrap items-center gap-2 p-2 rounded-lg bg-black/60 border border-white/10">
                                       <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-200">
-                                        <span className="text-[#ecb613]">✦</span>
+                                        <span className="text-[#FFEEC8]">✦</span>
                                         <span>{linea.proveedorNombre}</span>
                                       </div>
                                       {linea.proveedorRating && (
@@ -569,7 +569,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                                     <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono text-neutral-400 bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
                                       {Object.entries(linea.detallesTecnicos).map(([key, val]) => (
                                         <div key={key} className="flex items-center gap-1.5 min-w-0">
-                                          <span className="text-[#ecb613]/70 font-semibold">•</span>
+                                          <span className="text-[#FFEEC8]/70 font-semibold">•</span>
                                           <span className="capitalize text-neutral-300 truncate">{key.replace(/([A-Z])/g, ' $1')}:</span>
                                           <span className="text-neutral-400 truncate">{String(val)}</span>
                                         </div>
@@ -598,7 +598,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                                 ) : (
                                   <div>
                                     <span
-                                      className={`text-sm sm:text-base font-bold font-mono block ${isOpcional && !isSelected ? 'text-neutral-400' : 'text-[#ecb613]'
+                                      className={`text-sm sm:text-base font-bold font-mono block ${isOpcional && !isSelected ? 'text-neutral-400' : 'text-[#FFEEC8]'
                                         }`}
                                     >
                                       {isOpcional ? `+${formatoEuros(linea.totalCéntimos)}` : formatoEuros(linea.totalCéntimos)}
@@ -628,11 +628,11 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
         </div>
 
         {/* Desglose total y pago directo transparente */}
-        <section data-seccion="total" className="mt-12 rounded-2xl border border-[#ecb613]/30 bg-[#08080d] p-6 sm:p-8">
+        <section data-seccion="total" className="mt-12 rounded-2xl border border-[#FFEEC8]/30 bg-[#08080d] p-6 sm:p-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             {/* pago directo transparente Badge */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ecb613] font-bold">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#FFEEC8] font-bold">
                 <HeartHandshake className="w-4 h-4 text-emerald-400" />
                 pago directo transparente & Retorno Social VIMUME
               </div>
@@ -660,7 +660,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                 <span className="text-sm font-bold uppercase tracking-wider text-neutral-200">
                   Total Presupuesto:
                 </span>
-                <span className="text-2xl sm:text-3xl font-extrabold text-[#ecb613] font-mono">
+                <span className="text-2xl sm:text-3xl font-extrabold text-[#FFEEC8] font-mono">
                   {formatoEuros(totales.totalCéntimos)}
                 </span>
               </div>
@@ -686,7 +686,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                   onClick={() => setIsSigningOpen(true)}
                   className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
-                  <FileCheck2 className="w-4 h-4 text-[#ecb613]" />
+                  <FileCheck2 className="w-4 h-4 text-[#FFEEC8]" />
                   1. Firmar Digitalmente
                 </button>
               ) : (
@@ -698,7 +698,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
 
               <button
                 onClick={handleStripeCheckout}
-                className="px-6 py-3 rounded-xl bg-[#ecb613] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-[#FFEEC8] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
               >
                 <CreditCard className="w-4 h-4" />
                 Bloquear Fecha (100 € Stripe)
@@ -723,7 +723,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
             <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#09090d] p-6 shadow-2xl">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-[#ecb613]" />
+                  <HelpCircle className="w-5 h-5 text-[#FFEEC8]" />
                   <h3 className="text-base font-bold text-white font-syne">
                     ¿Tienes Dudas o Quieres Ajustar Algo?
                   </h3>
@@ -745,7 +745,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                 onChange={(e) => setQuestionText(e.target.value)}
                 placeholder="Ejemplo: ¿Podemos cambiar la hora de inicio del cóctel? ¿Tenéis opción de saxofonista para la barra libre?"
                 rows={4}
-                className="mt-3 w-full rounded-xl border border-white/10 bg-[#050508] p-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#ecb613]"
+                className="mt-3 w-full rounded-xl border border-white/10 bg-[#050508] p-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#FFEEC8]"
               />
 
               {questionSentSuccess ? (
@@ -765,7 +765,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
                     onClick={handleSendQuestion}
                     disabled={!questionText.trim() || sendingQuestion}
                     className={`px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 ${questionText.trim() && !sendingQuestion
-                        ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f] cursor-pointer'
+                        ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f] cursor-pointer'
                         : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'
                       }`}
                   >

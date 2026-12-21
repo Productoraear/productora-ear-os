@@ -192,7 +192,7 @@ export default function VenueExperienceHub({
                                 onClick={() => selectAudiencia(tab.id)}
                                 className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-out sm:w-auto ${
                                     isActive
-                                        ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                                        ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                                         : 'text-gray-400 hover:text-white hover:bg-white/[0.06]'
                                 }`}
                             >
@@ -213,7 +213,7 @@ export default function VenueExperienceHub({
                                     onClick={() => selectEvento(tab.id)}
                                     className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-300 ease-out border ${
                                         isActive
-                                            ? 'bg-white/10 text-[#ecb613] border-[#ecb613]/40'
+                                            ? 'bg-white/10 text-[#FFEEC8] border-[#FFEEC8]/40'
                                             : 'text-gray-500 hover:text-gray-300 border-white/10'
                                     }`}
                                 >
@@ -237,7 +237,7 @@ export default function VenueExperienceHub({
                                     key={`${audiencia}-${index}`}
                                     className="flex items-start gap-2 text-xs text-gray-400"
                                 >
-                                    <Flame className="w-3.5 h-3.5 text-[#ecb613] shrink-0 mt-0.5" />
+                                    <Flame className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0 mt-0.5" />
                                     <span className="min-w-0">{bullet}</span>
                                 </li>
                             ))}
@@ -249,7 +249,7 @@ export default function VenueExperienceHub({
                         href={copy.ctaPrimaryHref}
                         target={isExternalPrimary ? '_blank' : undefined}
                         rel={isExternalPrimary ? 'noopener noreferrer' : undefined}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-5 py-3 text-center text-sm font-extrabold text-black transition-all hover:brightness-110"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFEEC8] via-[#f7cb45] to-[#FFEEC8] px-5 py-3 text-center text-sm font-extrabold text-black transition-all hover:brightness-110"
                     >
                         <CalendarCheck className="w-4 h-4 shrink-0" />
                         <span className="min-w-0">{copy.ctaPrimaryLabel}</span>

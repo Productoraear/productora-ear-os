@@ -137,7 +137,7 @@ export default function RoadmapPage() {
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div {...fadeIn} className="lg:text-right space-y-6 order-2 lg:order-1">
               <span className="text-6xl md:text-9xl font-black italic text-black/[0.03] uppercase">Mes 03</span>
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-none">Lanzamiento <br /><span className="text-[#ecb613]">Oficial</span></h2>
+              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-none">Lanzamiento <br /><span className="text-[#FFEEC8]">Oficial</span></h2>
               <p className="text-[#1a1a1a]/40 italic text-xl">Escalado comercial y activación masiva del protocolo.</p>
             </motion.div>
             <motion.div {...fadeIn} transition={{ delay: 0.2 }} className="p-16 bg-white border border-black/5 rounded-[4rem] space-y-10 order-1 lg:order-2 shadow-2xl shadow-black/[0.02]">
@@ -151,7 +151,7 @@ export default function RoadmapPage() {
                   <div key={i} className="space-y-4">
                     <div className="flex items-center gap-4">
                       <div className="p-3 bg-black/5 rounded-2xl">
-                        <task.icon size={22} className="text-[#ecb613]" />
+                        <task.icon size={22} className="text-[#FFEEC8]" />
                       </div>
                       <h4 className="font-black uppercase tracking-tighter text-base">{task.title}</h4>
                     </div>

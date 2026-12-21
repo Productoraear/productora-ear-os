@@ -131,9 +131,9 @@ class SectionErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <button
             type="button"
             onClick={this.handleReset}
-            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 hover:text-white hover:border-[#ecb613]/50 flex items-center gap-2 transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 flex items-center gap-2 transition-colors"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#ecb613]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>Reintentar</span>
           </button>
         </div>
@@ -229,11 +229,11 @@ export default function AdminCultDirectoryPage(): ReactNode {
             <span>/</span>
             <span>Expansión &amp; Ventas</span>
             <span>/</span>
-            <span className="text-[#ecb613]">Directorio &amp; IA</span>
+            <span className="text-[#FFEEC8]">Directorio &amp; IA</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-syne uppercase tracking-tight text-white flex items-center gap-3">
             Directorio &amp; Pipeline IA S-Class
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">
               Cult UI v1.2
             </span>
           </h1>
@@ -246,10 +246,10 @@ export default function AdminCultDirectoryPage(): ReactNode {
           <Link
             href="/proveedores"
             target="_blank"
-            className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#ecb613]/50 flex items-center gap-2 transition-colors"
+            className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 flex items-center gap-2 transition-colors"
           >
             <span>Ver Directorio Público</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#ecb613]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#FFEEC8]" />
           </Link>
           <div className="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400 font-bold flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -284,7 +284,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
               <span className="text-xs text-zinc-500 uppercase tracking-wider block">
                 Red Fincas S-Class
               </span>
-              <div className="text-2xl font-bold text-[#ecb613] mt-1">
+              <div className="text-2xl font-bold text-[#FFEEC8] mt-1">
                 {SCLASS_12_FINCAS_HOMOLOGADAS.length} Fincas
               </div>
               <span className="text-[10px] text-zinc-400">CETAC 32A / 16A Auditado</span>
@@ -342,7 +342,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
           onClick={() => setActiveTab('pipeline')}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeTab === 'pipeline'
-              ? 'bg-[#ecb613] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
+              ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -355,7 +355,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
           onClick={() => setActiveTab('fincas')}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeTab === 'fincas'
-              ? 'bg-[#ecb613] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
+              ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -368,7 +368,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
           onClick={() => setActiveTab('otzarreta')}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeTab === 'otzarreta'
-              ? 'bg-[#ecb613] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
+              ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
           }`}
         >
@@ -421,10 +421,10 @@ export default function AdminCultDirectoryPage(): ReactNode {
                         <td className="p-4 text-zinc-400">{finca.provincia} ({finca.location})</td>
                         <td className="p-4">{finca.capacidadMaxPax} pax</td>
                         <td className="p-4 text-emerald-400">{finca.tomaElectrica}</td>
-                        <td className="p-4 text-[#ecb613]">&lt; {finca.limiteAcustico.exteriorDBA} dBA</td>
+                        <td className="p-4 text-[#FFEEC8]">&lt; {finca.limiteAcustico.exteriorDBA} dBA</td>
                         <td className="p-4 text-cyan-300">{(finca.polizaRC.coberturaEuros / 1000).toFixed(0)}k €</td>
                         <td className="p-4">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">
                             {finca.estadoHomologacion === 'CERTIFICADA_GOLD_MASTER' ? 'GOLD MASTER' : 'HOMOLOGADA'}
                           </span>
                         </td>
@@ -482,7 +482,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
             <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
               <span className="text-zinc-500 text-[10px] uppercase block">Aparcamiento Privado</span>
               <div className="text-xl font-bold text-white flex items-center gap-2">
-                <Car className="w-4 h-4 text-[#ecb613]" />
+                <Car className="w-4 h-4 text-[#FFEEC8]" />
                 <span>{otzarretaContext.parkingSpaces} plazas</span>
               </div>
               <span className="text-[10px] text-zinc-400">Gratuitas y vigiladas en Caserío</span>
@@ -520,11 +520,11 @@ export default function AdminCultDirectoryPage(): ReactNode {
               {EZKERTZA_BERRIA_WEDDING_MENUS.map((menu) => (
                 <div
                   key={menu.name}
-                  className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 hover:border-[#ecb613]/40 transition-colors space-y-2"
+                  className="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-850 hover:border-[#FFEEC8]/40 transition-colors space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-white text-xs">{menu.name}</span>
-                    <span className="font-extrabold text-[#ecb613] text-sm">
+                    <span className="font-extrabold text-[#FFEEC8] text-sm">
                       {formatEzkertzaBerriaMenuPrice(menu.priceEur)} + IVA
                     </span>
                   </div>
@@ -566,7 +566,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -589,7 +589,7 @@ export default function AdminCultDirectoryPage(): ReactNode {
                 <a
                   href={activeResult.downloadUrl}
                   download={activeResult.filename}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Descargar</span>

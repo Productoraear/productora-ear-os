@@ -159,7 +159,7 @@ export default function DirectoryPanel({ enabled, context, onSelectContext }: Di
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Buscar por nombre, categoría o provincia"
         aria-label="Buscar en clientes y proveedores"
-        className="min-h-[44px] w-full rounded-lg border border-white/10 bg-[#050508] px-3 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#ecb613]/60 focus:outline-none"
+        className="min-h-[44px] w-full rounded-lg border border-white/10 bg-[#050508] px-3 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#FFEEC8]/60 focus:outline-none"
       />
 
       <div className="flex flex-col gap-1.5">
@@ -193,15 +193,15 @@ export default function DirectoryPanel({ enabled, context, onSelectContext }: Di
         )}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.06] p-2.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] p-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-wide text-[#ecb613]">Centralita oficial</p>
+          <p className="text-[10px] uppercase tracking-wide text-[#FFEEC8]">Centralita oficial</p>
           <p className="text-sm font-bold text-white">{CENTRALITA_LABEL}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
             href={`tel:${CENTRALITA_TEL}`}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#ecb613] px-3 text-[11px] font-bold text-black hover:bg-[#d8a40f]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#FFEEC8] px-3 text-[11px] font-bold text-black hover:bg-[#d8a40f]"
           >
             Llamar
           </a>

@@ -282,7 +282,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
         return { text: line, className: 'text-zinc-500' };
       }
       if (/^[A-Z_]+:/.test(trimmed)) {
-        return { text: line, className: 'text-[#ecb613]' };
+        return { text: line, className: 'text-[#FFEEC8]' };
       }
       if (/-\s*STEP_\d+:/.test(line)) {
         return { text: line, className: 'text-cyan-300' };
@@ -352,14 +352,14 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] space-y-6 max-w-7xl mx-auto font-sans">
+    <div className="min-h-screen bg-[#080807] space-y-6 max-w-7xl mx-auto font-sans">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
         <Link href="/admin" className="hover:text-zinc-300 transition-colors">Admin</Link>
         <span>/</span>
         <span>IA &amp; GPU</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Oráculo &amp; Compilador Maestro</span>
+        <span className="text-[#FFEEC8]">Oráculo &amp; Compilador Maestro</span>
       </div>
 
       {/* Header S-Class */}
@@ -369,7 +369,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
             COMPILADOR MAESTRO &amp; ORÁCULO CUÁNTICO S-CLASS
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Bóveda de Crecimiento &bull; <span className="text-[#ecb613]">tasks_queue.json</span> &bull; Doctrina Inmutable Exit Code 0
+            Bóveda de Crecimiento &bull; <span className="text-[#FFEEC8]">tasks_queue.json</span> &bull; Doctrina Inmutable Exit Code 0
           </p>
         </div>
 
@@ -378,7 +378,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
             <Cpu className="w-3.5 h-3.5" />
             <span>AMD RX 7900 XTX (24GB)</span>
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-xs font-mono text-[#ecb613] font-bold">
+          <div className="px-3.5 py-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-xs font-mono text-[#FFEEC8] font-bold">
             Exit Code 0
           </div>
         </div>
@@ -389,7 +389,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" />
               <span>Prisma Cognitivo del Oráculo</span>
             </div>
             <h3 className="text-lg font-bold font-['Syne'] text-white">
@@ -407,7 +407,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 setOracleResult(null);
               }}
               className={`px-4 py-2.5 rounded-lg text-xs font-mono font-bold flex items-center gap-2 transition ${oraclePersona === 'CEO'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
                 }`}
             >
@@ -435,7 +435,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 mt-4 border-t border-zinc-800/60">
           {activeDoctrine.principios.slice(0, 3).map((p, idx) => (
             <div key={idx} className="p-2.5 rounded-lg bg-zinc-950/60 border border-zinc-800/60 text-[11px] font-mono text-zinc-300 flex items-start gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0 mt-0.5" />
               <span className="line-clamp-2">{p}</span>
             </div>
           ))}
@@ -449,14 +449,14 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
           <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <label className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" /> Visión del Negocio
+                <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" /> Visión del Negocio
               </label>
               <div className="flex items-center gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
                 {(['QUIRURGICO', 'OMEGA_FULLSTACK'] as const).map(m => (
                   <button
                     key={m}
                     onClick={() => setMode(m)}
-                    className={'px-2.5 py-1 text-[10px] font-mono rounded-md transition ' + (mode === m ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white')}
+                    className={'px-2.5 py-1 text-[10px] font-mono rounded-md transition ' + (mode === m ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white')}
                   >
                     {m === 'QUIRURGICO' ? 'Quirúrgico' : 'Omega Full-Stack'}
                   </button>
@@ -471,7 +471,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   <button
                     key={e}
                     onClick={() => setEngine(e)}
-                    className={'px-2.5 py-1 text-[10px] font-mono rounded-md transition flex items-center gap-1 ' + (engine === e ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-400 hover:text-white')}
+                    className={'px-2.5 py-1 text-[10px] font-mono rounded-md transition flex items-center gap-1 ' + (engine === e ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-400 hover:text-white')}
                   >
                     {e === 'OLLAMA' ? <Cpu className="w-3 h-3" /> : <Cloud className="w-3 h-3" />}
                     {e === 'OLLAMA' ? 'Ollama Local' : 'Cloud Edge'}
@@ -512,7 +512,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   </div>
                   <div className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-center">
                     <div className="text-[10px] font-mono text-zinc-500">Iteración</div>
-                    <div className="text-sm font-mono text-[#ecb613] font-bold">
+                    <div className="text-sm font-mono text-[#FFEEC8] font-bold">
                       {lastLatency !== null ? (lastLatency + ' ms') : '—'}
                     </div>
                   </div>
@@ -549,12 +549,12 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
 
                 <div className="flex items-center justify-between gap-2 pt-1 border-t border-zinc-800">
                   <div className="flex items-center gap-2">
-                    <BrainCircuit className="w-3.5 h-3.5 text-[#ecb613]" />
+                    <BrainCircuit className="w-3.5 h-3.5 text-[#FFEEC8]" />
                     <span className="text-[10px] font-mono text-zinc-400">Forja el Prompt Maestro (nivel frontera)</span>
                   </div>
                   <button
                     onClick={() => setForgeEnabled(v => !v)}
-                    className={'relative w-9 h-5 rounded-full transition ' + (forgeEnabled ? 'bg-[#ecb613]' : 'bg-zinc-700')}
+                    className={'relative w-9 h-5 rounded-full transition ' + (forgeEnabled ? 'bg-[#FFEEC8]' : 'bg-zinc-700')}
                     title={forgeEnabled ? 'Forja activada' : 'Forja desactivada'}
                   >
                     <span className={'absolute top-0.5 w-4 h-4 rounded-full bg-black transition ' + (forgeEnabled ? 'left-4' : 'left-0.5')} />
@@ -574,27 +574,27 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
 
 
             {/* 🧭 SELECTORES DE LA GUÍA MAESTRA · SSOT: src/lib/compiler/master-guide.ts */}
-            <div className="p-4 rounded-2xl bg-zinc-950/80 border border-[#ecb613]/25 space-y-3.5">
+            <div className="p-4 rounded-2xl bg-zinc-950/80 border border-[#FFEEC8]/25 space-y-3.5">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#ecb613] font-bold flex items-center gap-1.5">
-                  <Crown className="w-3.5 h-3.5 text-[#ecb613]" /> Guía Maestra S-Class (Control 100% Autónomo CEO)
+                <span className="text-[#FFEEC8] font-bold flex items-center gap-1.5">
+                  <Crown className="w-3.5 h-3.5 text-[#FFEEC8]" /> Guía Maestra S-Class (Control 100% Autónomo CEO)
                 </span>
                 <span className="text-[10px] text-zinc-500 font-mono">Doctrina Exit Code 0</span>
               </div>
 
               {/* Galería de Plantillas Ejecutivas 1-Clic */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-mono uppercase tracking-wider text-[#ecb613]">⚡ Plantillas Ejecutivas de 1 Clic (Carga Automática)</label>
+                <label className="text-[10px] font-mono uppercase tracking-wider text-[#FFEEC8]">⚡ Plantillas Ejecutivas de 1 Clic (Carga Automática)</label>
                 <div className="grid grid-cols-2 gap-1.5 max-h-40 overflow-y-auto pr-1">
                   {MASTER_EXECUTIVE_TEMPLATES.map(tpl => (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => handleApplyTemplate(tpl)}
-                      className="p-2 rounded-xl text-left border bg-black/50 border-zinc-800 hover:border-[#ecb613]/60 text-zinc-300 hover:text-white text-[11px] font-mono transition"
+                      className="p-2 rounded-xl text-left border bg-black/50 border-zinc-800 hover:border-[#FFEEC8]/60 text-zinc-300 hover:text-white text-[11px] font-mono transition"
                     >
                       <div className="font-bold truncate text-white">{tpl.title}</div>
-                      <div className="text-[9px] text-[#ecb613] truncate">{tpl.badge}</div>
+                      <div className="text-[9px] text-[#FFEEC8] truncate">{tpl.badge}</div>
                     </button>
                   ))}
                 </div>
@@ -609,7 +609,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedDomain(item.id)}
-                      className={'p-2 rounded-xl text-left border text-xs font-mono transition ' + (selectedDomain === item.id ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
+                      className={'p-2 rounded-xl text-left border text-xs font-mono transition ' + (selectedDomain === item.id ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
                     >
                       <div className="truncate">{item.label}</div>
                       <div className="text-[9px] text-zinc-500 truncate">{item.hint}</div>
@@ -645,7 +645,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedObjective(item.id)}
-                      className={'p-2 rounded-xl text-left border text-xs font-mono transition ' + (selectedObjective === item.id ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
+                      className={'p-2 rounded-xl text-left border text-xs font-mono transition ' + (selectedObjective === item.id ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
                     >
                       <div className="truncate">{item.label}</div>
                       <div className="text-[9px] text-zinc-500 truncate">{item.hint}</div>
@@ -681,7 +681,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                       key={item.id}
                       type="button"
                       onClick={() => setSelectedTargetAgent(item.id)}
-                      className={'p-2 rounded-xl text-center border text-xs font-mono transition ' + (selectedTargetAgent === item.id ? 'bg-[#D94F4F]/15 border-[#D94F4F] text-[#D94F4F] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
+                      className={'p-2 rounded-xl text-center border text-xs font-mono transition ' + (selectedTargetAgent === item.id ? 'bg-[#E5412D]/15 border-[#E5412D] text-[#E5412D] font-bold' : 'bg-black/40 border-zinc-800/80 text-zinc-400 hover:text-white')}
                     >
                       <div className="truncate">{item.label}</div>
                       <div className="text-[9px] text-zinc-500 truncate">{item.hint}</div>
@@ -722,7 +722,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   : "Ejemplo: Negociar con una pareja indecisa que pide rebajar el caché de 350 € sin devaluar la solvencia de Edwin Agudelo..."
               }
               rows={7}
-              className="w-full p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613] transition resize-none"
+              className="w-full p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8] transition resize-none"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -730,7 +730,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 <button
                   onClick={toggleVoice}
                   disabled={isCompiling}
-                  className={'px-3 py-2 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50 ' + (isListening ? 'bg-[#D94F4F]/15 border-[#D94F4F]/50 text-[#D94F4F]' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50')}
+                  className={'px-3 py-2 rounded-xl border text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50 ' + (isListening ? 'bg-[#E5412D]/15 border-[#E5412D]/50 text-[#E5412D]' : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white hover:border-[#FFEEC8]/50')}
                 >
                   {isListening ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                   {isListening ? 'Detener' : 'Voz'}
@@ -739,7 +739,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 <button
                   onClick={handleRefineWithOracle}
                   disabled={!prompt.trim() || isCompiling}
-                  className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-[#ecb613] text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-40"
+                  className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-[#FFEEC8] text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-40"
                   title="Amplificar con los principios de la Bóveda de Crecimiento"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -750,7 +750,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
               <button
                 onClick={handleCompile}
                 disabled={isCompiling || !prompt.trim()}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-500 text-black font-bold text-xs font-mono flex items-center gap-2 transition disabled:opacity-50 shadow-lg shadow-[#ecb613]/20"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black font-bold text-xs font-mono flex items-center gap-2 transition disabled:opacity-50 shadow-lg shadow-[#FFEEC8]/20"
               >
                 <Zap className={'w-4 h-4 ' + (isCompiling ? 'animate-spin' : '')} />
                 {isCompiling ? 'Compilando...' : 'Compilar a DAG'}
@@ -760,9 +760,9 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
 
           {/* Oracle Insight Preview Card */}
           {oracleResult && (
-            <div className="p-4 rounded-2xl bg-[#090910] border border-[#ecb613]/30 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#090910] border border-[#FFEEC8]/30 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#ecb613] font-bold flex items-center gap-1.5">
+                <span className="text-[#FFEEC8] font-bold flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5" /> Directivas del Oráculo ({oracleResult.persona})
                 </span>
                 <span className="text-[10px] text-zinc-500">Regla 10 Activa</span>
@@ -774,7 +774,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
 
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {oracleResult.tacticalLevers.map((lever, i) => (
-                  <span key={i} className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+                  <span key={i} className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
                     &bull; {lever}
                   </span>
                 ))}
@@ -784,7 +784,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
 
           <div className="p-4 rounded-xl bg-zinc-900/30 border border-zinc-800/50 text-xs font-mono text-zinc-400 flex flex-col gap-2">
             <div className="flex items-center gap-1.5 text-zinc-300 font-bold">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#ecb613]" /> Blindaje Zero-Alucinación
+              <ShieldAlert className="w-3.5 h-3.5 text-[#FFEEC8]" /> Blindaje Zero-Alucinación
             </div>
             <p className="text-[11px] text-zinc-500">
               Validación inmutable: SSOT Méntrida, 350 € Solista, Split 80/10/10, Depósito Stripe 100 € SHA-256 y Exit Code 0.
@@ -795,7 +795,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
         {/* Right Column: Compiled Manifest DAG & Editable Studio */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {compileError && (
-            <div className="p-4 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/40 text-xs font-mono text-[#D94F4F]">
+            <div className="p-4 rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/40 text-xs font-mono text-[#E5412D]">
               {compileError}
             </div>
           )}
@@ -807,11 +807,11 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
           )}
 
           {/* Forged Master Prompt Studio (Edición Palabra por Palabra) */}
-          <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/30 backdrop-blur-md space-y-3">
+          <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/30 backdrop-blur-md space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2">
               <div className="flex items-center gap-2">
-                <BrainCircuit className="w-4 h-4 text-[#ecb613]" />
-                <span className="text-xs font-mono uppercase text-[#ecb613] font-bold">
+                <BrainCircuit className="w-4 h-4 text-[#FFEEC8]" />
+                <span className="text-xs font-mono uppercase text-[#FFEEC8] font-bold">
                   Estudio de Prompt Maestro (Editable Bit a Bit / Palabra por Palabra)
                 </span>
               </div>
@@ -843,13 +843,13 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 { label: '+ Split 80/10/10 Céntimos', snippet: '\n- [REGLA SPLIT]: Calcular reparto 80% Artista / 10% EAR OS / 10% VIMUME en céntimos enteros (integer cents).' },
                 { label: '+ Acústica Ley 37/2003', snippet: '\n- [REGLA ACÚSTICA]: Garantizar < 75 dB SPL (salud pública) y 12 W/pax con limitador homologado.' },
                 { label: '+ Techo B2G 14.250€', snippet: '\n- [REGLA B2G]: Contrato menor Art. 118 LCSP con tope preventivo en 14.250,00 € y SROI 4.85x.' },
-                { label: '+ Cero Emojis / UNSLOP', snippet: '\n- [UNSLOP OLED]: Fondo #030305, un solo acento (#ecb613), iconos Lucide strokeWidth 1.5, cero emojis.' },
+                { label: '+ Cero Emojis / UNSLOP', snippet: '\n- [UNSLOP OLED]: Fondo #080807, un solo acento (#FFEEC8), iconos Lucide strokeWidth 1.5, cero emojis.' },
               ].map((blk) => (
                 <button
                   key={blk.label}
                   type="button"
                   onClick={() => setMasterPrompt(prev => (prev || prompt || '') + blk.snippet)}
-                  className="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#ecb613]/50 text-[10px] font-mono text-zinc-300 transition"
+                  className="px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-[#FFEEC8]/50 text-[10px] font-mono text-zinc-300 transition"
                 >
                   {blk.label}
                 </button>
@@ -862,10 +862,10 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 onChange={e => setMasterPrompt(e.target.value)}
                 placeholder="Aquí aparecerá el Prompt Maestro al pulsar 'Compilar a DAG', o puedes escribir/pegar y modificar cualquier palabra, frase o bloque directamente aquí antes de copiarlo o inyectarlo a la cola..."
                 rows={14}
-                className="w-full p-4 rounded-xl bg-black border border-[#ecb613]/30 text-xs font-mono leading-relaxed text-zinc-200 focus:outline-none focus:border-[#ecb613] resize-y"
+                className="w-full p-4 rounded-xl bg-black border border-[#FFEEC8]/30 text-xs font-mono leading-relaxed text-zinc-200 focus:outline-none focus:border-[#FFEEC8] resize-y"
               />
             ) : (
-              <pre className="p-4 rounded-xl bg-black border border-[#ecb613]/20 text-[11px] font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap text-zinc-300 max-h-96">
+              <pre className="p-4 rounded-xl bg-black border border-[#FFEEC8]/20 text-[11px] font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap text-zinc-300 max-h-96">
                 {masterPrompt || 'Pulsa "Compilar a DAG" o activa "Editar Texto Libre" para redactar tu propio Prompt Maestro.'}
               </pre>
             )}
@@ -887,7 +887,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   value={editableTitle}
                   onChange={e => setEditableTitle(e.target.value)}
                   placeholder="Ej: B0.Omega: Unificar fichas y cotizador..."
-                  className="mt-1 w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                  className="mt-1 w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
               <div>
@@ -897,7 +897,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   value={editableValidation}
                   onChange={e => setEditableValidation(e.target.value)}
                   placeholder="npx tsc --noEmit -> Exit Code 0"
-                  className="mt-1 w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-emerald-400 focus:outline-none focus:border-[#ecb613]"
+                  className="mt-1 w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-emerald-400 focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
             </div>
@@ -909,7 +909,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   onChange={e => setEditableFiles(e.target.value)}
                   rows={3}
                   placeholder={'src/app/(admin)/admin/page.tsx\nsrc/components/hubs/SovereignIntentHubView.tsx'}
-                  className="mt-1 w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-cyan-300 focus:outline-none focus:border-[#ecb613]"
+                  className="mt-1 w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-cyan-300 focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
               <div>
@@ -919,7 +919,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   onChange={e => setEditableAction(e.target.value)}
                   rows={3}
                   placeholder="Describe exactamente qué cambio quieres que ejecute el obrero..."
-                  className="mt-1 w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#ecb613]"
+                  className="mt-1 w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-200 focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
             </div>
@@ -928,7 +928,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
           <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md flex flex-col flex-1 min-h-[380px]">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800 mb-4">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#ecb613]" />
+                <Code2 className="w-4 h-4 text-[#FFEEC8]" />
                 <span className="text-xs font-mono uppercase text-zinc-300">Manifiesto DAG YAML · servidor propio</span>
               </div>
               <div className="flex items-center gap-2">
@@ -948,7 +948,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copiado' : 'Copiar DAG'}</span>
                 </button>
-                <button onClick={handleInjectQueue} disabled={isInjecting} className="px-3 py-1.5 rounded-lg bg-[#ecb613]/20 hover:bg-[#ecb613]/30 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50">
+                <button onClick={handleInjectQueue} disabled={isInjecting} className="px-3 py-1.5 rounded-lg bg-[#FFEEC8]/20 hover:bg-[#FFEEC8]/30 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono flex items-center gap-1.5 transition disabled:opacity-50">
                   {injected ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Send className="w-3.5 h-3.5" />}
                   <span>{isInjecting ? 'Inyectando...' : injected ? 'En Cola (Re-inyectar)' : 'Inyectar a tasks_queue.json'}</span>
                 </button>
@@ -960,7 +960,7 @@ export function OmegaHybridCompilerPanel(): React.JSX.Element {
                 onChange={e => setEditableYaml(e.target.value)}
                 rows={14}
                 placeholder="Puedes editar cada línea del YAML aquí..."
-                className="flex-1 w-full p-4 rounded-xl bg-black border border-[#ecb613]/30 text-[11px] font-mono leading-relaxed text-zinc-200 focus:outline-none focus:border-[#ecb613]"
+                className="flex-1 w-full p-4 rounded-xl bg-black border border-[#FFEEC8]/30 text-[11px] font-mono leading-relaxed text-zinc-200 focus:outline-none focus:border-[#FFEEC8]"
               />
             ) : compiledData || editableYaml ? (
               <pre className="flex-1 p-4 rounded-xl bg-black border border-zinc-800 text-[11px] font-mono leading-relaxed overflow-x-auto selection:bg-emerald-950 selection:text-white max-h-96">

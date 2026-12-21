@@ -52,20 +52,20 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="w-full max-w-4xl bg-[#09090d] border border-[#ecb613]/30 rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col max-h-[90vh] my-auto"
+          className="w-full max-w-4xl bg-[#09090d] border border-[#FFEEC8]/30 rounded-[2.5rem] shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col max-h-[90vh] my-auto"
         >
           {/* HEADER DEL MODAL */}
           <div className="p-6 sm:p-8 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-black via-[#0e0e14] to-black">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                 <SlidersHorizontal size={22} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-[#ecb613]">
+                  <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-[#FFEEC8]">
                     Ingeniería de Escenarios S-Class
                   </span>
-                  <span className="text-[8px] font-mono bg-[#ecb613]/20 text-[#ecb613] px-2 py-0.5 rounded-full border border-[#ecb613]/30">
+                  <span className="text-[8px] font-mono bg-[#FFEEC8]/20 text-[#FFEEC8] px-2 py-0.5 rounded-full border border-[#FFEEC8]/30">
                     {activeCount} Filtros Activos
                   </span>
                 </div>
@@ -98,7 +98,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${
                   activeTab === tab.id
-                    ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+                    ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
                     : 'bg-white/5 text-white/60 hover:text-white border border-white/5'
                 }`}
               >
@@ -115,7 +115,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
             {activeTab === 'space' && (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Tipo de Recinto / Escenario
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -131,7 +131,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                         onClick={() => updateSection('space', { venueType: opt.id as any })}
                         className={`p-4 rounded-2xl border cursor-pointer transition-all space-y-1 ${
                           filters.space.venueType === opt.id
-                            ? 'bg-[#ecb613]/15 border-[#ecb613] text-white shadow-md'
+                            ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white shadow-md'
                             : 'bg-white/5 border-white/5 hover:border-white/20 text-white/70'
                         }`}
                       >
@@ -144,13 +144,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/5">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Condición Acústica del Recinto
                     </label>
                     <select
                       value={filters.space.ceilingAcoustics}
                       onChange={e => updateSection('space', { ceilingAcoustics: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="acustica-controlada">Acústica Controlada (Baja reverberación)</option>
                       <option value="reverberacion-alta">Reverberación Alta (Cristal, Piedra, Mármol)</option>
@@ -159,13 +159,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Restricciones de Ruido (OPCAT)
                     </label>
                     <select
                       value={filters.space.noiseRestriction}
                       onChange={e => updateSection('space', { noiseRestriction: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="sin-limitador">Sin Limitador Acústico (Potencia libre)</option>
                       <option value="limitador-opcat">Con Limitador Municipal Homologado (85-90 dBA)</option>
@@ -180,7 +180,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
             {activeTab === 'electrical' && (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Alimentación Eléctrica Disponible
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -194,7 +194,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                         onClick={() => updateSection('electrical', { powerSupply: opt.id as any })}
                         className={`p-4 rounded-2xl border cursor-pointer transition-all space-y-1 ${
                           filters.electrical.powerSupply === opt.id
-                            ? 'bg-[#ecb613]/15 border-[#ecb613] text-white shadow-md'
+                            ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white shadow-md'
                             : 'bg-white/5 border-white/5 hover:border-white/20 text-white/70'
                         }`}
                       >
@@ -207,13 +207,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/5">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Acceso al Escenario / Carga
                     </label>
                     <select
                       value={filters.electrical.stageAccess}
                       onChange={e => updateSection('electrical', { stageAccess: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="pie-calle">Carga y descarga a pie de calle (0 €)</option>
                       <option value="montacargas-ascensor">Montacargas o Ascensor disponible (0 €)</option>
@@ -222,13 +222,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Distancia de Tirada de Cableado FOH
                     </label>
                     <select
                       value={filters.electrical.cableDistance}
                       onChange={e => updateSection('electrical', { cableDistance: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="menor-15m">&lt; 15 metros de distancia</option>
                       <option value="15-50m">15 a 50 metros (Tirada estándar)</option>
@@ -243,7 +243,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
             {activeTab === 'rider' && (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Nivel de Iluminación Espectacular
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -258,7 +258,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                         onClick={() => updateSection('rider', { lightingTier: opt.id as any })}
                         className={`p-4 rounded-2xl border cursor-pointer transition-all space-y-1 ${
                           filters.rider.lightingTier === opt.id
-                            ? 'bg-[#ecb613]/15 border-[#ecb613] text-white shadow-md'
+                            ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white shadow-md'
                             : 'bg-white/5 border-white/5 hover:border-white/20 text-white/70'
                         }`}
                       >
@@ -270,7 +270,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                 </div>
 
                 <div className="space-y-2 pt-4 border-t border-white/5">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Microfonía Adicional & Grabación
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -285,14 +285,14 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                           key={item.id}
                           onClick={() => updateSection('rider', { soundMicrophony: toggleArrayItem(filters.rider.soundMicrophony, item.id) })}
                           className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
-                            active ? 'bg-[#ecb613]/15 border-[#ecb613] text-white' : 'bg-white/5 border-white/5 text-white/70'
+                            active ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white' : 'bg-white/5 border-white/5 text-white/70'
                           }`}
                         >
                           <div>
                             <div className="font-bold text-white text-xs">{item.name}</div>
                             <div className="text-[10px] text-white/50">{item.desc}</div>
                           </div>
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${active ? 'bg-[#ecb613] text-black font-bold' : 'border border-white/20'}`}>
+                          <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${active ? 'bg-[#FFEEC8] text-black font-bold' : 'border border-white/20'}`}>
                             {active ? '✓' : ''}
                           </div>
                         </div>
@@ -307,7 +307,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
             {activeTab === 'protocol' && (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Momentos del Evento a Cubrir
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -324,14 +324,14 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                           key={moment.id}
                           onClick={() => updateSection('protocol', { performanceMoments: toggleArrayItem(filters.protocol.performanceMoments, moment.id) })}
                           className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
-                            isSel ? 'bg-[#ecb613]/15 border-[#ecb613] text-white' : 'bg-white/5 border-white/5 text-white/70'
+                            isSel ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white' : 'bg-white/5 border-white/5 text-white/70'
                           }`}
                         >
                           <div>
                             <div className="font-bold text-white text-xs">{moment.name}</div>
                             <div className="text-[10px] text-white/50">{moment.desc}</div>
                           </div>
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${isSel ? 'bg-[#ecb613] text-black font-bold' : 'border border-white/20'}`}>
+                          <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${isSel ? 'bg-[#FFEEC8] text-black font-bold' : 'border border-white/20'}`}>
                             {isSel ? '✓' : ''}
                           </div>
                         </div>
@@ -341,13 +341,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                 </div>
 
                 <div className="pt-4 border-t border-white/5 space-y-2">
-                  <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Nivel de Ensayo y Chequeo Técnico
                   </label>
                   <select
                     value={filters.protocol.rehearsalLevel}
                     onChange={e => updateSection('protocol', { rehearsalLevel: e.target.value as any })}
-                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                   >
                     <option value="prueba-t120">Prueba de sonido T-120 min antes del evento (Incluida S-Class)</option>
                     <option value="ensayo-dia-previo">Ensayo presencial con novios/dirección el día previo (+180 €)</option>
@@ -369,7 +369,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                       type="checkbox"
                       checked={filters.logistics.accommodationRequired}
                       onChange={e => updateSection('logistics', { accommodationRequired: e.target.checked })}
-                      className="w-5 h-5 accent-[#ecb613] cursor-pointer"
+                      className="w-5 h-5 accent-[#FFEEC8] cursor-pointer"
                     />
                   </div>
 
@@ -396,13 +396,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Régimen de Facturación
                     </label>
                     <select
                       value={filters.compliance.billingType}
                       onChange={e => updateSection('compliance', { billingType: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="particular-iva">Particular (Factura con IVA 21% desglosado)</option>
                       <option value="empresa-b2b">Empresa / B2B (Deducción fiscal e IRPF)</option>
@@ -411,13 +411,13 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <label className="text-[10px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Cobertura de Seguro y Prevención
                     </label>
                     <select
                       value={filters.compliance.safetyInsurance}
                       onChange={e => updateSection('compliance', { safetyInsurance: e.target.value as any })}
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#ecb613]"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-white font-mono outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="rc-estandar-1m">Póliza RC 1.000.000 € (Incluida en todos los eventos)</option>
                       <option value="rc-ampliada-2m">Póliza RC Ampliada 2.000.000 € (+80 €)</option>
@@ -435,7 +435,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-mono text-white/50 uppercase">Suplemento Ultra-Filtros:</span>
-                <span className="text-base font-black text-[#ecb613] font-mono">+{surchargeAmount} €</span>
+                <span className="text-base font-black text-[#FFEEC8] font-mono">+{surchargeAmount} €</span>
               </div>
               <div className="text-[10px] text-white/40 font-mono">
                 {riderSpecs.length} prescripciones inyectadas al Rider Técnico
@@ -453,7 +453,7 @@ export const AirbnbUltraFiltersModal: React.FC<AirbnbUltraFiltersModalProps> = (
 
               <button
                 onClick={onClose}
-                className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/25"
+                className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/25"
               >
                 <span>Aplicar al Presupuesto</span>
                 <ArrowRight size={14} />

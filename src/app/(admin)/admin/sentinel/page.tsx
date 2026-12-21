@@ -113,7 +113,7 @@ export default function SentinelPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white space-y-6 max-w-7xl mx-auto p-6 sm:p-10 font-sans">
+    <div className="min-h-screen bg-[#080807] text-white space-y-6 max-w-7xl mx-auto p-6 sm:p-10 font-sans">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
         <Link href="/admin" className="hover:text-zinc-300 transition-colors">
@@ -122,7 +122,7 @@ export default function SentinelPage() {
         <span>/</span>
         <span>SRE &amp; Gobernanza</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Consola Sentinel ZTM</span>
+        <span className="text-[#FFEEC8]">Consola Sentinel ZTM</span>
       </div>
 
       {/* Header */}
@@ -163,10 +163,10 @@ export default function SentinelPage() {
       </div>
 
       {/* Monitor en caliente del Centinela SSOT */}
-      <div className="rounded-3xl bg-[#09090d]/90 border border-[#ecb613]/30 p-6 space-y-4 font-mono shadow-xl">
+      <div className="rounded-3xl bg-[#09090d]/90 border border-[#FFEEC8]/30 p-6 space-y-4 font-mono shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-[#ecb613]" />
+            <Lock className="w-4 h-4 text-[#FFEEC8]" />
             <span className="text-xs font-bold text-white uppercase tracking-wider">
               Centinela Criptográfico SSOT (Zona Cero)
             </span>
@@ -179,7 +179,7 @@ export default function SentinelPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
             <span className="text-zinc-500 text-[10px] block">HASH CANÓNICO CONSTITUCIONAL</span>
-            <span className="text-[#ecb613] text-[11px] break-all block">{SENTINEL_HASH_SSOT}</span>
+            <span className="text-[#FFEEC8] text-[11px] break-all block">{SENTINEL_HASH_SSOT}</span>
           </div>
           <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1">
             <span className="text-zinc-500 text-[10px] block">ARCHIVO BLINDADO EN DISCO</span>
@@ -208,7 +208,7 @@ export default function SentinelPage() {
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-[#ecb613]">{gate.gateId}</span>
+                  <span className="text-[10px] font-bold text-[#FFEEC8]">{gate.gateId}</span>
                   <span className="font-bold text-white text-[11px]">{gate.name}</span>
                 </div>
                 <div className="text-[10px] text-zinc-500 truncate mt-0.5">{gate.runner}</div>
@@ -252,7 +252,7 @@ export default function SentinelPage() {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -275,7 +275,7 @@ export default function SentinelPage() {
                 <a
                   href={activeResult.downloadUrl}
                   download={activeResult.filename}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Descargar</span>

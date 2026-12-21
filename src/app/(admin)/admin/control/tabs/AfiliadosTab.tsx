@@ -296,8 +296,8 @@ function NoticeBanner({ notice, onDismiss }: { notice: Notice; onDismiss: () => 
         <div
             className={`mb-5 flex flex-wrap items-start justify-between gap-3 rounded-2xl border p-4 text-sm ${
                 ok
-                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
-                    : 'border-[#D94F4F]/30 bg-[#D94F4F]/10 text-[#D94F4F]'
+                    ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
+                    : 'border-[#E5412D]/30 bg-[#E5412D]/10 text-[#E5412D]'
             }`}
         >
             <div className="min-w-0">
@@ -336,7 +336,7 @@ function ActiveBadge({ active }: { active: boolean }) {
         <span
             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs ${
                 active
-                    ? 'border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]'
+                    ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]'
                     : 'border-white/15 bg-white/5 text-white/45'
             }`}
         >
@@ -365,10 +365,10 @@ function CopyButton({
             disabled={disabled}
             aria-label={`${label}: ${value}`}
             title={copied ? 'Copiado' : `Copiar ${value}`}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-white/50 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
         >
             {copied ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
             ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -554,7 +554,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
             <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                     <h2 className="text-lg font-semibold text-white">Red de afiliados</h2>
-                    <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/15 px-2.5 py-0.5 text-xs text-[#ecb613]">
+                    <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-xs text-[#FFEEC8]">
                         {listingFailed || loading ? '—' : total}
                     </span>
                     {status === 'success' && visible.length !== rows.length ? (
@@ -564,7 +564,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                 <button
                     type="button"
                     onClick={() => void reload()}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:text-[#ecb613]"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8]"
                 >
                     <RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} aria-hidden="true" />
                     Refrescar
@@ -593,7 +593,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                 <div className="grid gap-3 md:grid-cols-3">
                     <div className="flex flex-col gap-1.5">
                         <label htmlFor="afiliado-email" className="text-xs font-medium text-white/70">
-                            Email <span className="text-[#ecb613]">*</span>
+                            Email <span className="text-[#FFEEC8]">*</span>
                         </label>
                         <input
                             id="afiliado-email"
@@ -605,7 +605,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.email}
                             onChange={(event) => setField('email', event.target.value)}
                             placeholder="afiliado@empresa.com"
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -622,7 +622,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.name}
                             onChange={(event) => setField('name', event.target.value)}
                             placeholder="Ej. Marta Ruiz"
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -639,7 +639,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.companyName}
                             onChange={(event) => setField('companyName', event.target.value)}
                             placeholder="Ej. Bodas del Tajo S.L."
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
                 </div>
@@ -657,7 +657,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.cifNif}
                             onChange={(event) => setField('cifNif', event.target.value)}
                             placeholder="B12345678"
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -674,7 +674,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                             value={form.phone}
                             onChange={(event) => setField('phone', event.target.value)}
                             placeholder="+34 6XX XXX XXX"
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[#FFEEC8]/60 focus:outline-none"
                         />
                     </div>
 
@@ -691,7 +691,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                 if (!isAffiliateTier(next)) return;
                                 setForm((prev) => ({ ...prev, tier: next }));
                             }}
-                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#ecb613]/60 focus:outline-none"
+                            className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white focus:border-[#FFEEC8]/60 focus:outline-none"
                         >
                             {AFFILIATE_TIERS.map((tier) => (
                                 <option key={tier} value={tier}>
@@ -703,7 +703,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                 </div>
 
                 {formError !== null ? (
-                    <p role="alert" className="mt-3 text-xs font-medium text-[#D94F4F]">
+                    <p role="alert" className="mt-3 text-xs font-medium text-[#E5412D]">
                         {formError}
                     </p>
                 ) : null}
@@ -712,7 +712,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                     <button
                         type="submit"
                         disabled={busy}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 text-sm font-semibold text-[#ecb613] transition-all duration-300 ease-out hover:bg-[#ecb613]/25 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-sm font-semibold text-[#FFEEC8] transition-all duration-300 ease-out hover:bg-[#FFEEC8]/25 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                         {busy ? (
                             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -744,7 +744,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
             ) : listingFailed && error !== null ? (
                 <div
                     role="alert"
-                    className="rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#D94F4F]"
+                    className="rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#E5412D]"
                 >
                     <p className="font-semibold">
                         Error {error.status !== 0 ? `HTTP ${error.status}` : 'de red'} · {error.code}
@@ -797,7 +797,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                     >
                                         <td className="px-3 py-3">
                                             <div className="flex items-center gap-2">
-                                                <span className="font-mono text-xs text-[#ecb613]">
+                                                <span className="font-mono text-xs text-[#FFEEC8]">
                                                     {row.affiliateCode}
                                                 </span>
                                                 <CopyButton
@@ -828,7 +828,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                                     if (!isAffiliateTier(next)) return;
                                                     void handleTierChange(row, next);
                                                 }}
-                                                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white focus:border-[#ecb613]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                                                className="rounded-lg border border-white/10 bg-black/40 px-2 py-1 text-xs text-white focus:border-[#FFEEC8]/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40"
                                             >
                                                 {isAffiliateTier(row.tier) ? null : (
                                                     <option value={row.tier}>
@@ -861,7 +861,7 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                                         KYC {row.kycStatus}
                                                     </span>
                                                     {row.isHomologated ? (
-                                                        <span className="rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-2 py-0.5 text-[11px] text-[#ecb613]">
+                                                        <span className="rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 text-[11px] text-[#FFEEC8]">
                                                             HOMOLOGADO
                                                         </span>
                                                     ) : null}
@@ -872,8 +872,8 @@ export function AfiliadosTab({ query = '' }: { query?: string }): ReactElement {
                                                     disabled={busy}
                                                     className={`rounded-full border px-3 py-1 text-xs transition-all duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-40 ${
                                                         row.isActive
-                                                            ? 'border-[#D94F4F]/40 bg-[#D94F4F]/10 text-[#D94F4F] hover:bg-[#D94F4F]/20'
-                                                            : 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613]/20'
+                                                            ? 'border-[#E5412D]/40 bg-[#E5412D]/10 text-[#E5412D] hover:bg-[#E5412D]/20'
+                                                            : 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] hover:bg-[#FFEEC8]/20'
                                                     }`}
                                                 >
                                                     {row.isActive ? 'Suspender' : 'Activar'}

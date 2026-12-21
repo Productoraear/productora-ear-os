@@ -105,7 +105,7 @@ export default function MariachiViewSwitcher({
             onClick={() => selectView("catalog")}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-mono uppercase tracking-[0.2em] transition-colors duration-300 ease-out ${
               view === "catalog"
-                ? "bg-[#ecb613] text-[#030305] font-bold"
+                ? "bg-[#FFEEC8] text-[#080807] font-bold"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
@@ -122,7 +122,7 @@ export default function MariachiViewSwitcher({
             onClick={() => selectView("discovery")}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-mono uppercase tracking-[0.2em] transition-colors duration-300 ease-out ${
               view === "discovery"
-                ? "bg-[#ecb613] text-[#030305] font-bold"
+                ? "bg-[#FFEEC8] text-[#080807] font-bold"
                 : "text-zinc-400 hover:text-white"
             }`}
           >

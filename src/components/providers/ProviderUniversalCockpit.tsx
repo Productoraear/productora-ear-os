@@ -18,8 +18,8 @@
  *   7. Doctrina de Contact-Gate y CTA a Centralita (+34 693 693 048).
  *
  * Directiva UNSLOP:
- *   · Fondo OLED #030305 / #07070a.
- *   · Acento único Oro #ecb613.
+ *   · Fondo OLED #080807 / #07070a.
+ *   · Acento único Oro #FFEEC8.
  *   · Cero emojis en interfaz: iconos SVG puros de lucide-react.
  *   · Cero desbordamiento de viewport (w-full max-w-full overflow-x-hidden).
  * ════════════════════════════════════════════════════════════════════════════
@@ -688,15 +688,15 @@ export function ProviderUniversalCockpit({
   }
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
+    <div className="w-full max-w-full overflow-x-hidden min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-32 space-y-8">
 
         {/* 1. CABECERA INSTITUCIONAL S-CLASS */}
         <header className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 md:p-8 backdrop-blur-2xl shadow-2xl space-y-6 [contain:layout_paint_style]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.2em] font-bold">
-                <Sparkles size={12} className="text-[#ecb613]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.2em] font-bold">
+                <Sparkles size={12} className="text-[#FFEEC8]" />
                 TRASLADO SOBERANO DE ESCAPARATE · CENTRO DE MANDO SOBERANO
               </div>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-syne">
@@ -711,20 +711,20 @@ export function ProviderUniversalCockpit({
               <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono">
                 <span className="h-2 w-2 rounded-full bg-[#57d99a] animate-pulse" />
                 <span className="text-zinc-400">Nivel:</span>
-                <span className="text-[#ecb613] font-bold uppercase">{membershipTier}</span>
+                <span className="text-[#FFEEC8] font-bold uppercase">{membershipTier}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsDossierView(true)}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer"
               >
-                <Printer size={14} className="text-[#ecb613]" />
+                <Printer size={14} className="text-[#FFEEC8]" />
                 <span>Dossier A4</span>
               </button>
               <button
                 type="button"
                 onClick={() => setIsOnboardingOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-[#ecb613]/20 hover:from-amber-500/30 hover:to-[#ecb613]/30 text-[#ecb613] border border-[#ecb613]/40 text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(236,182,19,0.15)]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-[#FFEEC8]/20 hover:from-amber-500/30 hover:to-[#FFEEC8]/30 text-[#FFEEC8] border border-[#FFEEC8]/40 text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(236,182,19,0.15)]"
               >
                 <UserPlus size={14} />
                 <span>Traslado Soberano (1-Clic)</span>
@@ -735,12 +735,12 @@ export function ProviderUniversalCockpit({
                 providerName={businessName}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-mono uppercase tracking-wider transition-all"
               >
-                <PhoneCall size={14} className="text-[#ecb613]" />
+                <PhoneCall size={14} className="text-[#FFEEC8]" />
                 <span>Centralita {CENTRALITA_EAR_OS}</span>
               </SovereignWhatsAppButton>
               <Link
                 href={`/proveedores/${providerSlug}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
               >
                 <span>Ficha Pública</span>
                 <ExternalLink size={13} />
@@ -752,7 +752,7 @@ export function ProviderUniversalCockpit({
           <div className="border-t border-white/10 pt-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Globe size={15} className="text-[#ecb613]" />
+                <Globe size={15} className="text-[#FFEEC8]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
                   Importar Escaparate Bodas.net por URL
                 </span>
@@ -777,13 +777,13 @@ export function ProviderUniversalCockpit({
                   }}
                   placeholder="https://www.bodas.net/..."
                   aria-label="URL del escaparate en Bodas.net"
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs text-white placeholder:text-zinc-500 font-mono focus:outline-none focus:border-[#ecb613]"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/70 border border-white/15 text-xs text-white placeholder:text-zinc-500 font-mono focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isImportingUrl || importUrl.trim().length === 0}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
               >
                 {isImportingUrl ? (
                   <RefreshCw size={14} className="animate-spin" />
@@ -797,7 +797,7 @@ export function ProviderUniversalCockpit({
             {importError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 p-3 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 text-xs font-mono text-[#D94F4F]"
+                className="flex items-start gap-2.5 p-3 rounded-xl border border-[#E5412D]/40 bg-[#E5412D]/10 text-xs font-mono text-[#E5412D]"
               >
                 <AlertCircle size={15} className="shrink-0 mt-0.5" />
                 <span>{importError}</span>
@@ -805,7 +805,7 @@ export function ProviderUniversalCockpit({
             )}
 
             {importedPreview && (
-              <div className="rounded-2xl border border-[#ecb613]/40 bg-black/70 p-4 sm:p-5 space-y-4">
+              <div className="rounded-2xl border border-[#FFEEC8]/40 bg-black/70 p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -813,7 +813,7 @@ export function ProviderUniversalCockpit({
                         <CheckCircle2 size={11} />
                         Ficha Extraída · Lista para Guardar
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/40 text-[#ecb613] text-[10px] font-mono font-bold uppercase">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase">
                         {CATEGORY_METADATA[selectedCategory].label}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-[10px] font-mono">
@@ -835,7 +835,7 @@ export function ProviderUniversalCockpit({
                       type="button"
                       onClick={() => void handleSaveFields()}
                       disabled={!hasUnsavedChanges || isSaving}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {isSaving ? <RefreshCw size={13} className="animate-spin" /> : <Save size={13} />}
                       <span>{isSaving ? 'Guardando...' : 'Guardar en PostgreSQL'}</span>
@@ -845,7 +845,7 @@ export function ProviderUniversalCockpit({
                       onClick={() => setActiveTab('campos')}
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-mono uppercase tracking-wider transition-all"
                     >
-                      <Layers size={13} className="text-[#ecb613]" />
+                      <Layers size={13} className="text-[#FFEEC8]" />
                       <span>Revisar Campos</span>
                     </button>
                     <button
@@ -863,7 +863,7 @@ export function ProviderUniversalCockpit({
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
                   {(importedPreview.metadata.city || importedPreview.metadata.address) && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
-                      <MapPin size={12} className="text-[#ecb613]" />
+                      <MapPin size={12} className="text-[#FFEEC8]" />
                       {[importedPreview.metadata.city, importedPreview.metadata.address]
                         .filter(Boolean)
                         .join(' · ')}
@@ -871,7 +871,7 @@ export function ProviderUniversalCockpit({
                   )}
                   {importedPreview.capacityMax !== null && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
-                      <Users size={12} className="text-[#ecb613]" />
+                      <Users size={12} className="text-[#FFEEC8]" />
                       Hasta {importedPreview.capacityMax} pax
                     </span>
                   )}
@@ -883,7 +883,7 @@ export function ProviderUniversalCockpit({
                   )}
                   {importedPreview.metadata.ratingValue !== null && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
-                      <Star size={12} className="text-[#ecb613]" />
+                      <Star size={12} className="text-[#FFEEC8]" />
                       {importedPreview.metadata.ratingValue.toFixed(1)}
                       {importedPreview.metadata.reviewCount !== null
                         ? ` (${importedPreview.metadata.reviewCount} opiniones)`
@@ -892,7 +892,7 @@ export function ProviderUniversalCockpit({
                   )}
                   {importedPreview.metadata.maskedPhone && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300">
-                      <PhoneCall size={12} className="text-[#ecb613]" />
+                      <PhoneCall size={12} className="text-[#FFEEC8]" />
                       {importedPreview.metadata.maskedPhone}
                     </span>
                   )}
@@ -908,7 +908,7 @@ export function ProviderUniversalCockpit({
                       href={importedPreview.metadata.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#ecb613] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFEEC8] transition-colors"
                     >
                       <ExternalLink size={12} />
                       <span>Ver origen</span>
@@ -921,11 +921,11 @@ export function ProviderUniversalCockpit({
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-400">
                       <span className="inline-flex items-center gap-1.5">
-                        <ImageIcon size={12} className="text-[#ecb613]" />
+                        <ImageIcon size={12} className="text-[#FFEEC8]" />
                         Galería Extraída ({importedPreview.galleryUrls.length} imágenes)
                       </span>
                       {importedPreview.galleryUrls.length > 6 && (
-                        <span className="text-[#ecb613]">
+                        <span className="text-[#FFEEC8]">
                           +{importedPreview.galleryUrls.length - 6} fotos adicionales
                         </span>
                       )}
@@ -948,7 +948,7 @@ export function ProviderUniversalCockpit({
                             type="button"
                             onClick={() => handleRemovePreviewPhoto(idx)}
                             aria-label={`Quitar foto ${idx + 1} de la galería`}
-                            className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-black/80 text-zinc-200 hover:bg-[#D94F4F] hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
+                            className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-black/80 text-zinc-200 hover:bg-[#E5412D] hover:text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
                           >
                             <X size={11} />
                           </button>
@@ -965,7 +965,7 @@ export function ProviderUniversalCockpit({
           <div className="border-t border-white/10 pt-6 space-y-3">
             <div className="flex items-center justify-between text-xs font-mono text-zinc-400 uppercase tracking-wider">
               <span>Gremio y Especialidad (8 Categorías de Catálogo)</span>
-              <span className="text-[#ecb613] font-bold">380 Campos Tipados</span>
+              <span className="text-[#FFEEC8] font-bold">380 Campos Tipados</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
               {(Object.keys(CATEGORY_METADATA) as ProviderProfileCategory[]).map((catKey) => {
@@ -981,11 +981,11 @@ export function ProviderUniversalCockpit({
                     }}
                     className={`flex flex-col items-center justify-center text-center p-2.5 rounded-xl border text-xs font-mono transition-all ${
                       isSelected
-                        ? 'border-[#ecb613] bg-[#ecb613]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-white shadow-[0_0_15px_rgba(236,182,19,0.2)]'
                         : 'border-white/10 bg-black/40 text-zinc-400 hover:border-white/25 hover:text-white'
                     }`}
                   >
-                    <IconComponent size={16} className={isSelected ? 'text-[#ecb613]' : 'text-zinc-500'} />
+                    <IconComponent size={16} className={isSelected ? 'text-[#FFEEC8]' : 'text-zinc-500'} />
                     <span className="mt-1 text-[10px] uppercase font-bold tracking-tight line-clamp-1">
                       {meta.label.split('/')[0].trim()}
                     </span>
@@ -1039,8 +1039,8 @@ export function ProviderUniversalCockpit({
                       saveBanner.kind === 'success'
                         ? 'bg-[#57d99a]/15 border-[#57d99a]/40 text-[#57d99a]'
                         : saveBanner.kind === 'info'
-                        ? 'bg-[#ecb613]/15 border-[#ecb613]/40 text-[#ecb613]'
-                        : 'bg-[#D94F4F]/15 border-[#D94F4F]/40 text-[#D94F4F]'
+                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/40 text-[#FFEEC8]'
+                        : 'bg-[#E5412D]/15 border-[#E5412D]/40 text-[#E5412D]'
                     }`}
                   >
                     {saveBanner.kind === 'error' ? (
@@ -1058,8 +1058,8 @@ export function ProviderUniversalCockpit({
                           saveBanner.kind === 'success'
                             ? 'text-[#57d99a]'
                             : saveBanner.kind === 'info'
-                            ? 'text-[#ecb613]'
-                            : 'text-[#D94F4F]'
+                            ? 'text-[#FFEEC8]'
+                            : 'text-[#E5412D]'
                         }`}
                       >
                         {saveBanner.title}
@@ -1094,7 +1094,7 @@ export function ProviderUniversalCockpit({
                   {saveBanner.persistedKeys.slice(0, 5).map((key) => (
                     <span
                       key={key}
-                      className="px-2 py-0.5 rounded-md bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono"
+                      className="px-2 py-0.5 rounded-md bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono"
                     >
                       {key}
                     </span>
@@ -1117,7 +1117,7 @@ export function ProviderUniversalCockpit({
                   background:
                     saveBanner.kind === 'success'
                       ? 'linear-gradient(90deg, #57d99a, #2f8f63)'
-                      : 'linear-gradient(90deg, #ecb613, #f7cb45)',
+                      : 'linear-gradient(90deg, #FFEEC8, #f7cb45)',
                 }}
               />
             )}
@@ -1172,7 +1172,7 @@ export function ProviderUniversalCockpit({
                   onClick={() => handleHitlChange(preset)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase font-bold border transition-all ${
                     hitlThreshold === preset
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-[0_0_10px_rgba(236,182,19,0.4)]'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-[0_0_10px_rgba(236,182,19,0.4)]'
                       : 'bg-white/5 text-zinc-400 border-white/10 hover:text-white hover:bg-white/10'
                   }`}
                 >
@@ -1190,7 +1190,7 @@ export function ProviderUniversalCockpit({
               step={1}
               value={hitlThreshold}
               onChange={(e) => handleHitlChange(Number(e.target.value))}
-              className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+              className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>5% · HITL Total (Litigios, B2G &gt;5k€)</span>
@@ -1222,7 +1222,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('embudo')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'embudo'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1235,7 +1235,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('multimedia')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'multimedia'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1248,7 +1248,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('reputacion')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'reputacion'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1261,7 +1261,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('wallet_roi')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'wallet_roi'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1274,7 +1274,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('cockpit')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${
                 activeTab === 'cockpit'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1287,14 +1287,14 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('campos')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 relative ${
                 activeTab === 'campos'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
               <Layers size={14} />
               <span>Ficha 380 Campos</span>
               {hasUnsavedChanges && (
-                <span className="ml-1 px-1.5 py-0.2 bg-[#D94F4F] text-white text-[9px] rounded-full font-bold">
+                <span className="ml-1 px-1.5 py-0.2 bg-[#E5412D] text-white text-[9px] rounded-full font-bold">
                   {dirtyKeys.length > 0 ? dirtyKeys.length : 'CAT'}
                 </span>
               )}
@@ -1306,7 +1306,7 @@ export function ProviderUniversalCockpit({
                 onClick={() => setActiveTab('seating')}
                 className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                   activeTab === 'seating'
-                    ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                    ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -1320,7 +1320,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('agenda')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'agenda'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1333,7 +1333,7 @@ export function ProviderUniversalCockpit({
               onClick={() => setActiveTab('capacidades')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'capacidades'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -1361,7 +1361,7 @@ export function ProviderUniversalCockpit({
               {/* Tarjeta 1: Paridad 380 Campos */}
               <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                  <div className="p-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                     <Layers size={18} />
                   </div>
                   <span className="font-mono text-xs text-[#57d99a] font-bold">100% Taxonómico</span>
@@ -1372,17 +1372,17 @@ export function ProviderUniversalCockpit({
                 </p>
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-500">Campos en catálogo:</span>
-                  <span className="text-[#ecb613] font-bold">{fieldSet.length} campos</span>
+                  <span className="text-[#FFEEC8] font-bold">{fieldSet.length} campos</span>
                 </div>
               </div>
 
               {/* Tarjeta 2: Mediación Soberana & Cobro */}
               <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                  <div className="p-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                     <DollarSign size={18} />
                   </div>
-                  <span className="font-mono text-xs text-[#ecb613] font-bold">0% Comisión Pro</span>
+                  <span className="font-mono text-xs text-[#FFEEC8] font-bold">0% Comisión Pro</span>
                 </div>
                 <h3 className="text-lg font-bold text-white font-syne uppercase">Garantía Financiera</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
@@ -1390,7 +1390,7 @@ export function ProviderUniversalCockpit({
                 </p>
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-500">Depósito Reserva Garantizada:</span>
-                  <span className="text-[#ecb613] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
+                  <span className="text-[#FFEEC8] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
                 </div>
               </div>
 
@@ -1408,7 +1408,7 @@ export function ProviderUniversalCockpit({
                 </p>
                 <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-500">Contacto protegido:</span>
-                  <span className="text-[#ecb613] font-bold">{CENTRALITA_EAR_OS}</span>
+                  <span className="text-[#FFEEC8] font-bold">{CENTRALITA_EAR_OS}</span>
                 </div>
               </div>
             </div>
@@ -1417,7 +1417,7 @@ export function ProviderUniversalCockpit({
             {isVenueOrCatering && (
               <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-[#07070a] to-[#141209] backdrop-blur-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 [contain:layout_paint_style]">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#ecb613] uppercase font-bold tracking-widest">
+                  <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#FFEEC8] uppercase font-bold tracking-widest">
                     <UtensilsCrossed size={12} />
                     Integración Pulpetti de Sala & Banquetes
                   </div>
@@ -1431,7 +1431,7 @@ export function ProviderUniversalCockpit({
                 <button
                   type="button"
                   onClick={() => setActiveTab('seating')}
-                  className="shrink-0 px-6 py-3 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
+                  className="shrink-0 px-6 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all"
                 >
                   Abrir Seating Planner
                 </button>
@@ -1452,13 +1452,13 @@ export function ProviderUniversalCockpit({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar entre los 380 campos..."
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
                 />
               </div>
 
               <div className="flex items-center gap-3">
                 {hasUnsavedChanges && (
-                  <span className="text-xs font-mono text-[#D94F4F] font-bold">
+                  <span className="text-xs font-mono text-[#E5412D] font-bold">
                     {dirtyKeys.length > 0
                       ? `${dirtyKeys.length} ${dirtyKeys.length === 1 ? 'campo' : 'campos'} sin guardar`
                       : 'Cambio de categoría pendiente'}
@@ -1468,7 +1468,7 @@ export function ProviderUniversalCockpit({
                   type="button"
                   onClick={() => void handleSaveFields()}
                   disabled={!hasUnsavedChanges || isSaving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#ffd24d] text-black font-bold text-xs font-mono uppercase tracking-wider transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isSaving ? <RefreshCw size={13} className="animate-spin" /> : <Save size={13} />}
                   <span>{isSaving ? 'Guardando en BD...' : 'Guardar Ficha'}</span>
@@ -1494,14 +1494,14 @@ export function ProviderUniversalCockpit({
                       onClick={() => setActiveGroupId(group.id)}
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs font-mono transition-all ${
                         isCurrent
-                          ? 'bg-[#ecb613]/15 border border-[#ecb613]/40 text-white font-bold'
+                          ? 'bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-white font-bold'
                           : 'text-zinc-400 hover:bg-white/5 hover:text-white border border-transparent'
                       }`}
                     >
                       <span className="truncate">{group.label}</span>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {groupDirtyCount > 0 && (
-                          <span className="px-1.5 py-0.2 rounded-full bg-[#D94F4F] text-white text-[8px] font-bold">
+                          <span className="px-1.5 py-0.2 rounded-full bg-[#E5412D] text-white text-[8px] font-bold">
                             {groupDirtyCount}
                           </span>
                         )}
@@ -1537,7 +1537,7 @@ export function ProviderUniversalCockpit({
                         key={fieldDef.key}
                         className={`p-4 rounded-xl border transition-all ${
                           isDirty
-                            ? 'border-[#ecb613]/50 bg-[#ecb613]/5'
+                            ? 'border-[#FFEEC8]/50 bg-[#FFEEC8]/5'
                             : 'border-white/5 bg-black/40 hover:border-white/15'
                         }`}
                       >
@@ -1548,7 +1548,7 @@ export function ProviderUniversalCockpit({
                           >
                             <span>{fieldDef.label}</span>
                             {fieldDef.sensitive && (
-                              <span title="Dato sensible protegido por Contact-Gate" className="text-[#D94F4F]">
+                              <span title="Dato sensible protegido por Contact-Gate" className="text-[#E5412D]">
                                 <Lock size={11} />
                               </span>
                             )}
@@ -1595,14 +1595,14 @@ export function ProviderUniversalCockpit({
                             onChange={(e) => handleFieldChange(fieldDef.key, e.target.value)}
                             rows={3}
                             placeholder={fieldDef.type === 'list' ? 'Un valor por línea...' : 'Describa el detalle...'}
-                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white placeholder:text-zinc-700 font-mono focus:outline-none focus:border-[#ecb613]"
+                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white placeholder:text-zinc-700 font-mono focus:outline-none focus:border-[#FFEEC8]"
                           />
                         ) : fieldDef.options && fieldDef.options.length > 0 ? (
                           <select
                             id={`field-${fieldDef.key}`}
                             value={currentValue}
                             onChange={(e) => handleFieldChange(fieldDef.key, e.target.value)}
-                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white font-mono focus:outline-none focus:border-[#ecb613]"
+                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white font-mono focus:outline-none focus:border-[#FFEEC8]"
                           >
                             <option value="">Seleccione una opción...</option>
                             {fieldDef.options.map((opt) => (
@@ -1618,7 +1618,7 @@ export function ProviderUniversalCockpit({
                             value={currentValue}
                             onChange={(e) => handleFieldChange(fieldDef.key, e.target.value)}
                             placeholder={fieldDef.label}
-                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white font-mono placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]"
+                            className="w-full p-2.5 rounded-lg bg-black/80 border border-white/10 text-xs text-white font-mono placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]"
                           />
                         )}
                       </div>
@@ -1636,7 +1636,7 @@ export function ProviderUniversalCockpit({
             {/* Presets para Eduardo Martínez */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl [contain:layout_paint_style]">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#ecb613] font-bold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFEEC8] font-bold">
                   Presets Canónicos · Eduardo Martínez
                 </span>
                 <p className="text-xs text-zinc-400">
@@ -1657,7 +1657,7 @@ export function ProviderUniversalCockpit({
                   }
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all ${
                     seatingPreset.key === 'ezkertza'
-                      ? 'border-[#ecb613] bg-[#ecb613]/20 text-white font-bold'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-white font-bold'
                       : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -1676,7 +1676,7 @@ export function ProviderUniversalCockpit({
                   }
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all ${
                     seatingPreset.key === 'otzarreta'
-                      ? 'border-[#ecb613] bg-[#ecb613]/20 text-white font-bold'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-white font-bold'
                       : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -1686,7 +1686,7 @@ export function ProviderUniversalCockpit({
             </div>
 
             {/* Montaje reactivo del SeatingPlanner */}
-            <div className="rounded-3xl border border-white/10 bg-[#030305] p-2 sm:p-4 overflow-hidden [contain:layout_paint_style]">
+            <div className="rounded-3xl border border-white/10 bg-[#080807] p-2 sm:p-4 overflow-hidden [contain:layout_paint_style]">
               <SeatingPlanner
                 key={`${seatingPreset.key}-${seatingPreset.pax}`}
                 initialPax={seatingPreset.pax}
@@ -1709,7 +1709,7 @@ export function ProviderUniversalCockpit({
               {/* Feed iCal bidireccional */}
               <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                  <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                     <Calendar size={18} />
                   </div>
                   <div>
@@ -1747,7 +1747,7 @@ export function ProviderUniversalCockpit({
                 <div className="space-y-3 pt-2 text-xs font-mono">
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/5">
                     <span className="text-zinc-400">Fianza Reserva Garantizada Estándar:</span>
-                    <span className="text-[#ecb613] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
+                    <span className="text-[#FFEEC8] font-bold">{DEPOSITO_STRIPE_EUR.toFixed(2)} €</span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/5">
                     <span className="text-zinc-400">Comisión Plan Pro / Fundadores:</span>
@@ -1768,12 +1768,12 @@ export function ProviderUniversalCockpit({
             {/* Política de Automatización y Handoff Humano */}
             <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
               <h3 className="text-base font-bold text-white font-syne uppercase flex items-center gap-2">
-                <ShieldCheck size={16} className="text-[#ecb613]" />
+                <ShieldCheck size={16} className="text-[#FFEEC8]" />
                 Límites de Automatización Agéntica (WhatsApp & Concierge)
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
-                <div className="p-3 rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 space-y-1">
-                  <span className="text-xs font-mono font-bold text-[#D94F4F]">5% (HITL Total)</span>
+                <div className="p-3 rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/5 space-y-1">
+                  <span className="text-xs font-mono font-bold text-[#E5412D]">5% (HITL Total)</span>
                   <p className="text-[11px] text-zinc-400">Litigios, cancelaciones y contratos B2G &gt; 5.000 €.</p>
                 </div>
                 <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-1">
@@ -1836,7 +1836,7 @@ export function ProviderUniversalCockpit({
 
                       {cap.fallbackPath && (
                         <div className="p-2.5 rounded-xl bg-black/60 border border-white/5 space-y-1">
-                          <span className="text-[9px] font-mono uppercase text-[#ecb613] font-bold">Vía Operativa:</span>
+                          <span className="text-[9px] font-mono uppercase text-[#FFEEC8] font-bold">Vía Operativa:</span>
                           <p className="text-[11px] text-zinc-300 font-mono">{cap.fallbackPath}</p>
                         </div>
                       )}

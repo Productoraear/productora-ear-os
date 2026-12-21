@@ -69,10 +69,10 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
       {/* 👰 TOP BODAS.NET HEADER & PACK BADGE */}
       <div className="space-y-1">
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#D94F4F]/20 border border-[#D94F4F]/40 text-[#D94F4F] text-[9px] font-black uppercase font-mono tracking-widest">
+          <span className="px-3 py-1 rounded-full bg-[#E5412D]/20 border border-[#E5412D]/40 text-[#E5412D] text-[9px] font-black uppercase font-mono tracking-widest">
             BODAS.NET S-CLASS ARCHITECT
           </span>
-          <span className="text-[10px] font-mono text-[#ecb613] font-bold">
+          <span className="text-[10px] font-mono text-[#FFEEC8] font-bold">
             {selectedMilestones.length} Hitos Asignados
           </span>
         </div>
@@ -87,7 +87,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
       {/* 👥 GUESTS & VENUE SUMMARY BAR */}
       <div className="grid grid-cols-2 gap-2 bg-[#111116] p-3 rounded-2xl border border-white/10 text-xs font-mono">
         <div className="flex items-center gap-2">
-          <Users size={14} className="text-[#ecb613]" />
+          <Users size={14} className="text-[#FFEEC8]" />
           <div>
             <span className="text-[9px] text-white/40 block">INVITADOS</span>
             <span className="font-bold text-white">{paxCount} personas</span>
@@ -111,7 +111,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
             <div
               key={milestone.id}
               className={`p-3.5 rounded-3xl border transition-all aura-glow-oled ${isAssigned
-                ? 'bg-gradient-to-r from-[#181822] to-[#101016] border-[#ecb613]/50 shadow-lg shadow-[#ecb613]/5'
+                ? 'bg-gradient-to-r from-[#181822] to-[#101016] border-[#FFEEC8]/50 shadow-lg shadow-[#FFEEC8]/5'
                 : 'bg-[#0d0d12] border-white/10 opacity-80'
                 }`}
             >
@@ -119,7 +119,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-mono font-bold text-[#ecb613]">
+                    <span className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center text-[10px] font-mono font-bold text-[#FFEEC8]">
                       {idx + 1}
                     </span>
                     <h4 className="text-xs font-black uppercase text-white tracking-wide">
@@ -150,7 +150,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
                       key={fmt.id}
                       onClick={() => toggleMilestone(milestone.id, fmt.id)}
                       className={`p-2 min-h-[48px] touch-manipulation rounded-xl border text-left text-[10px] transition-all flex items-center justify-between ${isSelected
-                        ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
                         : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
                         }`}
                     >
@@ -173,7 +173,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
       {/* 🎁 COMPLEMENTARY SERVICES ADD-ON */}
       <div className="p-3.5 rounded-3xl bg-[#111116] border border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <Sparkles size={16} className="text-[#ecb613]" />
+          <Sparkles size={16} className="text-[#FFEEC8]" />
           <div>
             <span className="text-xs font-bold text-white block">Photocall & Sombreros Charros</span>
             <span className="text-[10px] text-white/50">Sesión de fotos y atrezzo de gala (+80€)</span>
@@ -184,7 +184,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
             type="checkbox"
             checked={includePhotocall}
             onChange={(e) => setIncludePhotocall(e.target.checked)}
-            className="w-6 h-6 accent-[#ecb613] rounded cursor-pointer"
+            className="w-6 h-6 accent-[#FFEEC8] rounded cursor-pointer"
           />
         </label>
       </div>
@@ -205,7 +205,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
 
         <button
           onClick={handleWhatsAppExport}
-          className="py-3 px-4 rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all"
+          className="py-3 px-4 rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all"
         >
           <span>Exportar a WhatsApp</span>
           <ArrowRight size={14} />

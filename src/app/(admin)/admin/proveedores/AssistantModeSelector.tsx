@@ -157,7 +157,7 @@ export function AssistantModeSelector({ slug, label, onChanged }: SelectorProps)
   return (
     <div className="p-4 rounded-2xl bg-[#09090d]/80 border border-white/10 space-y-3 font-mono">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] text-[#ecb613] uppercase font-bold tracking-wider flex items-center gap-1.5">
+        <span className="text-[11px] text-[#FFEEC8] uppercase font-bold tracking-wider flex items-center gap-1.5">
           <Bot className="w-3.5 h-3.5" />
           Modo del asistente
           {label !== undefined && label.length > 0 ? ` · ${label}` : ''}
@@ -185,8 +185,8 @@ export function AssistantModeSelector({ slug, label, onChanged }: SelectorProps)
           onClick={() => void apply(false)}
           className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-40 flex items-center gap-1.5 ${
             agentEnabled === false
-              ? 'bg-[#ecb613]/20 border-[#ecb613]/40 text-[#ecb613]'
-              : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-[#ecb613]/40'
+              ? 'bg-[#FFEEC8]/20 border-[#FFEEC8]/40 text-[#FFEEC8]'
+              : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/40'
           }`}
         >
           <Bot className="w-3.5 h-3.5" />
@@ -205,7 +205,7 @@ export function AssistantModeSelector({ slug, label, onChanged }: SelectorProps)
 
       <div className="space-y-1">
         <p className="text-[11px] text-zinc-300 flex flex-wrap items-center gap-1.5">
-          <CheckCircle2 className="w-3.5 h-3.5 text-[#ecb613]" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" />
           Modo vigente: <strong className="text-white">{MODE_LABEL[effectiveMode]}</strong>
           {agentEnabled === null ? (
             <span className="text-zinc-500">(politica automatica por plan)</span>

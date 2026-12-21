@@ -120,10 +120,10 @@ export default function LabelDashboardPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613]/30 overflow-hidden font-sans pt-12 pb-24">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8]/30 overflow-hidden font-sans pt-12 pb-24">
       {/* Dynamic Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-[calc(var(--ear-dock-h)+0.75rem)] right-4 lg:bottom-8 lg:right-8 z-50 bg-[#ecb613] text-black px-6 py-4 rounded-xl font-black uppercase tracking-wider text-xs shadow-2xl flex items-center gap-3 animate-bounce">
+        <div className="fixed bottom-[calc(var(--ear-dock-h)+0.75rem)] right-4 lg:bottom-8 lg:right-8 z-50 bg-[#FFEEC8] text-black px-6 py-4 rounded-xl font-black uppercase tracking-wider text-xs shadow-2xl flex items-center gap-3 animate-bounce">
           <ShieldCheck size={16} /> {toastMessage}
         </div>
       )}
@@ -135,7 +135,7 @@ export default function LabelDashboardPage() {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/5 pb-8">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+              <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
                 Talent OS V2
               </span>
               <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -143,7 +143,7 @@ export default function LabelDashboardPage() {
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne flex items-center gap-3">
-              <Disc className="text-[#ecb613] animate-spin" size={36} /> Label & Management Workspace
+              <Disc className="text-[#FFEEC8] animate-spin" size={36} /> Label & Management Workspace
             </h1>
           </div>
 
@@ -160,7 +160,7 @@ export default function LabelDashboardPage() {
                     onClick={() => handleRoleChange(r)}
                     className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${
                       activeRole === r 
-                        ? 'bg-[#ecb613] text-black' 
+                        ? 'bg-[#FFEEC8] text-black' 
                         : 'bg-white/5 text-white/60 hover:text-white'
                     }`}
                   >
@@ -194,7 +194,7 @@ export default function LabelDashboardPage() {
                         }}
                         className={`w-full flex items-center justify-between p-5 rounded-2xl border transition-all text-left ${
                           isSelected 
-                            ? 'bg-white/5 border-[#ecb613]/40' 
+                            ? 'bg-white/5 border-[#FFEEC8]/40' 
                             : 'bg-white/[0.01] border-white/5 hover:bg-white/5'
                         }`}
                       >
@@ -206,7 +206,7 @@ export default function LabelDashboardPage() {
                             {artist.role} · {artist.homeBase}
                           </span>
                         </div>
-                        {isSelected && <div className="w-2 h-2 bg-[#ecb613] rounded-full" />}
+                        {isSelected && <div className="w-2 h-2 bg-[#FFEEC8] rounded-full" />}
                       </button>
                     );
                   })}
@@ -217,7 +217,7 @@ export default function LabelDashboardPage() {
             {/* INTERACTIVE JWT DATA VISOR */}
             <div className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 space-y-6">
               <h3 className="text-lg font-black uppercase tracking-tight text-white font-syne flex items-center gap-2">
-                <ShieldCheck className="text-[#ecb613]" size={18} /> Payload JWT (Custom Claims)
+                <ShieldCheck className="text-[#FFEEC8]" size={18} /> Payload JWT (Custom Claims)
               </h3>
               <div className="bg-black/60 rounded-2xl p-6 border border-white/5">
                 <pre className="text-[10px] font-mono text-white/60 overflow-x-auto leading-relaxed">

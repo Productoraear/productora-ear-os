@@ -58,7 +58,7 @@ export default function FleetPanel({ enabled }: { enabled: boolean }) {
           </button>
           <a
             href="/admin/flota"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 text-[11px] font-bold text-[#ecb613] hover:bg-[#ecb613]/20"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 text-[11px] font-bold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
           >
             Ver flota
           </a>

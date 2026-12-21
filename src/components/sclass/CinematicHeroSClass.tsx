@@ -40,7 +40,7 @@ const PROFILES: ProfileJourney[] = [
     ctaText: 'Ver Repertorio & Contratar',
     href: '/reservar/solista',
     icon: Mic,
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     bgImage: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Artista Insignia', value: 'Edwin Agudelo (Tenor)' },
@@ -88,7 +88,7 @@ const PROFILES: ProfileJourney[] = [
     ctaText: 'Catálogo Institucional B2G',
     href: '/ayuntamientos',
     icon: Landmark,
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     bgImage: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Régimen Jurídico', value: 'Art. 118 LCSP' },
@@ -104,7 +104,7 @@ const PROFILES: ProfileJourney[] = [
     ctaText: 'ViajeMusicalPorLaMemoria.com',
     href: '/vimume',
     icon: Heart,
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     bgImage: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1200&auto=format&fit=crop',
     stats: [
       { label: 'Deducción Fiscal', value: 'Hasta 80% Ley 49' },
@@ -133,19 +133,19 @@ export default function CinematicHeroSClass() {
   };
 
   return (
-    <section className="relative w-full min-h-[85vh] bg-[#030305] text-white flex flex-col justify-between overflow-hidden selection:bg-[#ecb613] selection:text-black pb-12">
+    <section className="relative w-full min-h-[85vh] bg-[#080807] text-white flex flex-col justify-between overflow-hidden selection:bg-[#FFEEC8] selection:text-black pb-12">
 
       {/* 👑 HERO COMERCIAL DE ALTA GAMA PRODUCTORA EAR */}
       <div className="pt-8 sm:pt-12 pb-6 px-4 z-20 flex flex-col items-center justify-center text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/70 border border-[#ecb613]/30 rounded-full backdrop-blur-2xl shadow-lg">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] animate-pulse" />
-          <span className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#ecb613]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-black/70 border border-[#FFEEC8]/30 rounded-full backdrop-blur-2xl shadow-lg">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] animate-pulse" />
+          <span className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#FFEEC8]">
             PRODUCCIÓN MUSICAL & ESPECTÁCULOS EN DIRECTO
           </span>
         </div>
 
         <h1 className="mt-4 text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-syne max-w-4xl leading-tight">
-          MÚSICA EN DIRECTO DE ALTA GALA // <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f5c538] via-[#ecb613] to-[#b38805] italic">EVENTOS INOLVIDABLES</span>
+          MÚSICA EN DIRECTO DE ALTA GALA // <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f5c538] via-[#FFEEC8] to-[#b38805] italic">EVENTOS INOLVIDABLES</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-200 font-sans font-normal max-w-2xl mt-3 leading-relaxed">
           Mariachis de gala, solistas líricos y producción técnica de alta fidelidad para bodas, celebraciones exclusivas y recepciones oficiales. Presupuesto garantizado con reserva inmediata.
@@ -156,16 +156,16 @@ export default function CinematicHeroSClass() {
           <button
             onClick={() => setIsSearchOpen(true)}
             aria-label="Abrir buscador global de proveedores y servicios"
-            className="w-full flex items-center gap-3 px-4 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 hover:border-[#ecb613]/50 backdrop-blur-xl transition-all duration-300 group text-left shadow-lg shadow-black/40"
+            className="w-full flex items-center gap-3 px-4 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 hover:border-[#FFEEC8]/50 backdrop-blur-xl transition-all duration-300 group text-left shadow-lg shadow-black/40"
           >
-            <Search className="w-5 h-5 text-[#ecb613] shrink-0" />
+            <Search className="w-5 h-5 text-[#FFEEC8] shrink-0" />
             <span className="flex-1 text-sm text-zinc-200 group-hover:text-white truncate">
               Busca fincas, mariachis, DJs, catering, sonido…
             </span>
             <span className="hidden sm:inline-flex items-center text-[10px] font-mono text-zinc-300 border border-white/15 rounded-md px-2 py-1">
               Ctrl&nbsp;K
             </span>
-            <span className="shrink-0 bg-[#ecb613] text-black font-bold text-xs px-4 py-2 rounded-full group-hover:brightness-110 transition-all">
+            <span className="shrink-0 bg-[#FFEEC8] text-black font-bold text-xs px-4 py-2 rounded-full group-hover:brightness-110 transition-all">
               Buscar
             </span>
           </button>
@@ -176,7 +176,7 @@ export default function CinematicHeroSClass() {
               <Link
                 key={c.href}
                 href={c.href}
-                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#ecb613] hover:text-black border border-white/10 hover:border-[#ecb613] text-xs font-semibold text-zinc-200 transition-all duration-300"
+                className="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#FFEEC8] hover:text-black border border-white/10 hover:border-[#FFEEC8] text-xs font-semibold text-zinc-200 transition-all duration-300"
               >
                 {c.label}
               </Link>

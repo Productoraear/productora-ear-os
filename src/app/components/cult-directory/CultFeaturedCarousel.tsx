@@ -28,7 +28,7 @@ export const CultFeaturedCarousel: React.FC<CultFeaturedCarouselProps> = ({
       {/* Header pill */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="p-1 rounded-md bg-[#ecb613]/10 text-[#ecb613]">
+          <span className="p-1 rounded-md bg-[#FFEEC8]/10 text-[#FFEEC8]">
             <Sparkles className="w-3.5 h-3.5" />
           </span>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
@@ -47,7 +47,7 @@ export const CultFeaturedCarousel: React.FC<CultFeaturedCarouselProps> = ({
             <div
               key={`${item.id}-feat-${idx}`}
               onClick={() => onOpenDetail(item)}
-              className="flex items-center gap-3.5 p-2.5 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 hover:border-[#ecb613]/50 transition-all cursor-pointer w-80 shrink-0 group cult-card-hover"
+              className="flex items-center gap-3.5 p-2.5 rounded-2xl bg-zinc-900/80 border border-zinc-800/80 hover:border-[#FFEEC8]/50 transition-all cursor-pointer w-80 shrink-0 group cult-card-hover"
             >
               {/* Thumbnail 1:1 */}
               <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-black shrink-0 border border-zinc-800">
@@ -58,29 +58,29 @@ export const CultFeaturedCarousel: React.FC<CultFeaturedCarouselProps> = ({
                   sizes="80px"
                   className="object-cover object-center group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-black/70 text-[#ecb613] backdrop-blur-xs">
+                <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-black/70 text-[#FFEEC8] backdrop-blur-xs">
                   ★ {item.rating.toFixed(1)}
                 </div>
               </div>
 
               {/* Information */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1 text-[10px] font-mono text-[#ecb613] font-bold">
+                <div className="flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8] font-bold">
                   <ShieldCheck className="w-3 h-3" />
                   <span className="truncate">{item.badge || 'S-CLASS'}</span>
                 </div>
-                <h4 className="font-syne font-bold text-xs text-white truncate group-hover:text-[#ecb613] transition-colors mt-0.5">
+                <h4 className="font-syne font-bold text-xs text-white truncate group-hover:text-[#FFEEC8] transition-colors mt-0.5">
                   {item.name}
                 </h4>
                 <div className="flex items-center gap-1 text-[10px] font-mono text-zinc-400 mt-0.5">
-                  <MapPin className="w-2.5 h-2.5 text-[#ecb613]" />
+                  <MapPin className="w-2.5 h-2.5 text-[#FFEEC8]" />
                   <span className="truncate">{item.province}</span>
                 </div>
                 <div className="flex items-center justify-between mt-1.5 pt-1 border-t border-zinc-800/60">
                   <span className="font-mono text-xs font-bold text-white">
                     {item.price}
                   </span>
-                  <span className="text-[10px] font-mono text-zinc-500 group-hover:text-[#ecb613] flex items-center gap-0.5">
+                  <span className="text-[10px] font-mono text-zinc-500 group-hover:text-[#FFEEC8] flex items-center gap-0.5">
                     Ver ficha <ArrowRight className="w-2.5 h-2.5" />
                   </span>
                 </div>

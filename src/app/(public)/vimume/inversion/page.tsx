@@ -141,7 +141,7 @@ export default function InversionVimumePage() {
         {[
           { title: "Foso Moral", tag: "Legitimidad Social", desc: "Nuestra ventaja competitiva nace de la autenticidad. Edwin Agudelo como fundador garantiza la integridad artística.", icon: ShieldCheck, color: "#3b82f6" },
           { title: "Maestría Artística", tag: "Excelencia Técnica", desc: "He emocionado a auditorios de miles; ahora uso esa capacidad para emocionar a quien más lo necesita.", icon: Fingerprint, color: "#2dd4bf" },
-          { title: "Sostenibilidad", tag: "Escalabilidad", desc: "Modelo diseñado para replicarse en red de centros con control de calidad centralizado.", icon: Target, color: "#ecb613" }
+          { title: "Sostenibilidad", tag: "Escalabilidad", desc: "Modelo diseñado para replicarse en red de centros con control de calidad centralizado.", icon: Target, color: "#FFEEC8" }
         ].map((item, i) => (
           <motion.div 
             key={i} 

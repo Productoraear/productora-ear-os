@@ -26,7 +26,7 @@ function EntryCard({ entry, variant }: { entry: ShowcaseEntry; variant: Vanguard
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl border border-white/10 bg-black/40 p-3">
-          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">
+          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
             <Gauge className="h-3.5 w-3.5" />
             Coste estimado: {entry.cost}
           </div>
@@ -36,7 +36,7 @@ function EntryCard({ entry, variant }: { entry: ShowcaseEntry; variant: Vanguard
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-black/40 p-3">
-          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ecb613]">
+          <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
             <Smartphone className="h-3.5 w-3.5" />
             Movil
           </div>
@@ -69,7 +69,7 @@ export default function ComponentsShowcaseClient() {
               aria-pressed={variant === key}
               className={`min-h-[36px] rounded-xl border px-3.5 font-mono text-xs font-bold transition-colors ${
                 variant === key
-                  ? 'border-[#ecb613] bg-[#ecb613] text-black'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black'
                   : 'border-white/10 bg-zinc-900/80 text-zinc-300 hover:text-white'
               }`}
             >

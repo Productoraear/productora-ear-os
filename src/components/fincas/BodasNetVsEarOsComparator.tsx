@@ -25,7 +25,7 @@ const BodasNetVsEarOsComparator: React.FC<BodasNetVsEarOsComparatorProps> = ({ r
       <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
         <Scale
           size={18}
-          className="text-[#ecb613]"
+          className="text-[#FFEEC8]"
           aria-hidden="true"
           focusable="false"
           role="img"
@@ -46,7 +46,7 @@ const BodasNetVsEarOsComparator: React.FC<BodasNetVsEarOsComparatorProps> = ({ r
       >
         <span role="columnheader">Concepto ejecutivo</span>
         <span className="text-center" role="columnheader">Bodas.net</span>
-        <span className="text-center text-[#ecb613]" role="columnheader">EAR OS</span>
+        <span className="text-center text-[#FFEEC8]" role="columnheader">EAR OS</span>
       </div>
 
       <div
@@ -106,13 +106,13 @@ const BodasNetVsEarOsComparator: React.FC<BodasNetVsEarOsComparatorProps> = ({ r
                   aria-label={`EAR OS: ${earOsValue}`}
                 >
                   {typeof row.earOs === 'number' ? (
-                    <span className="text-sm font-mono font-black text-[#ecb613]">{formatEuros(row.earOs)}</span>
+                    <span className="text-sm font-mono font-black text-[#FFEEC8]">{formatEuros(row.earOs)}</span>
                   ) : (
-                    <span className="text-xs font-body font-bold text-[#ecb613] leading-snug">{row.earOs}</span>
+                    <span className="text-xs font-body font-bold text-[#FFEEC8] leading-snug">{row.earOs}</span>
                   )}
                   <CheckCircle2
                     size={14}
-                    className="text-[#ecb613]"
+                    className="text-[#FFEEC8]"
                     aria-hidden="true"
                     focusable="false"
                     role="img"
@@ -133,19 +133,19 @@ const BodasNetVsEarOsComparator: React.FC<BodasNetVsEarOsComparatorProps> = ({ r
       </div>
 
       <div
-        className="px-6 py-4 bg-[#ecb613]/5 border-t border-[#ecb613]/20 flex items-start gap-3"
+        className="px-6 py-4 bg-[#FFEEC8]/5 border-t border-[#FFEEC8]/20 flex items-start gap-3"
         role="note"
         aria-label="Conclusión ejecutiva EAR OS"
       >
         <TrendingUp
           size={16}
-          className="text-[#ecb613] shrink-0 mt-0.5"
+          className="text-[#FFEEC8] shrink-0 mt-0.5"
           aria-hidden="true"
           focusable="false"
           role="img"
         />
         <p className="text-xs font-body text-white/70 leading-relaxed">
-          <strong className="text-[#ecb613]">EAR OS transforma el directorio en un motor de cierre real:</strong>{' '}
+          <strong className="text-[#FFEEC8]">EAR OS transforma el directorio en un motor de cierre real:</strong>{' '}
           depósito inmutable de {formatEurCopy(DEPOSITO_STRIPE_EUR)}, liquidación en 7 días hábiles y blindaje acústico certificado
           que elimina multas y quejas vecinales. Sin cuotas, sin leads fríos.
         </p>

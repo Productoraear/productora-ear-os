@@ -62,22 +62,22 @@ export default async function OccasionMusicaNivel4IndexPage({ params }: Props) {
   const quote = calculateDispatchQuote({ destination: levels.province });
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-36 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
         <nav aria-label="Miga de pan" className="flex items-center flex-wrap gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/" className="hover:text-[#ecb613] transition-colors">Inicio</Link>
+          <Link href="/" className="hover:text-[#FFEEC8] transition-colors">Inicio</Link>
           <span aria-hidden>/</span>
-          <Link href={`/${occasion}`} className="hover:text-[#ecb613] transition-colors">{profile.label}</Link>
+          <Link href={`/${occasion}`} className="hover:text-[#FFEEC8] transition-colors">{profile.label}</Link>
           <span aria-hidden>/</span>
-          <Link href={`/${occasion}/musica`} className="hover:text-[#ecb613] transition-colors">Música</Link>
+          <Link href={`/${occasion}/musica`} className="hover:text-[#FFEEC8] transition-colors">Música</Link>
           <span aria-hidden>/</span>
-          <span className="text-[#ecb613] font-bold" aria-current="page">{label} en {prov.name}</span>
+          <span className="text-[#FFEEC8] font-bold" aria-current="page">{label} en {prov.name}</span>
         </nav>
 
         <header className="space-y-3">
           <h1 className="text-3xl sm:text-5xl font-black font-syne tracking-tight text-white uppercase leading-none">
             {label} en{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-amber-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-400">
               {prov.name}
             </span>
           </h1>
@@ -91,13 +91,13 @@ export default async function OccasionMusicaNivel4IndexPage({ params }: Props) {
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             href={`/${occasion}/musica/${levels.genre}/${levels.province}/edwin-agudelo`}
-            className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#ecb613]/30 transition-all"
+            className="p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#FFEEC8]/30 transition-all"
           >
             <h2 className="text-xl font-bold font-syne text-white">Edwin Agudelo</h2>
             <p className="text-[11px] font-mono text-zinc-500 mt-1">
               Paciente Cero e78903 · {label} · {prov.name}
             </p>
-            <p className="text-2xl font-black font-syne text-[#ecb613] mt-3">Desde {quote.baseEur} €</p>
+            <p className="text-2xl font-black font-syne text-[#FFEEC8] mt-3">Desde {quote.baseEur} €</p>
             <p className="text-[11px] text-zinc-500 mt-1">Ver perfil con repertorio de 35 temas y reserva Stripe →</p>
           </Link>
         </section>

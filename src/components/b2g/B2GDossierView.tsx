@@ -117,14 +117,14 @@ export function B2GDossierView({
       <style>{PRINT_CSS}</style>
 
       <div className="b2g-no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#ecb613]">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
           Contratación menor · LCSP Art. 118
         </p>
         <button
           type="button"
           onClick={handlePrint}
           disabled={!expediente}
-          className="inline-flex items-center gap-2 rounded-3xl border border-[#ecb613]/40 bg-[#09090d]/80 px-6 py-3 text-sm font-semibold text-[#ecb613] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#ecb613]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-3xl border border-[#FFEEC8]/40 bg-[#09090d]/80 px-6 py-3 text-sm font-semibold text-[#FFEEC8] backdrop-blur-md transition-all duration-300 ease-out hover:scale-105 hover:bg-[#FFEEC8]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Printer className="h-4 w-4" aria-hidden="true" />
           Imprimir / Guardar en PDF
@@ -138,8 +138,8 @@ export function B2GDossierView({
       )}
 
       {error && !loading && (
-        <div role="alert" className="b2g-no-print rounded-3xl border border-[#D94F4F]/40 bg-[#09090d]/80 p-8 text-center backdrop-blur-md">
-          <p className="mb-4 text-[#D94F4F]">{error}</p>
+        <div role="alert" className="b2g-no-print rounded-3xl border border-[#E5412D]/40 bg-[#09090d]/80 p-8 text-center backdrop-blur-md">
+          <p className="mb-4 text-[#E5412D]">{error}</p>
           <button
             type="button"
             onClick={() => void load()}
@@ -157,7 +157,7 @@ export function B2GDossierView({
         >
           <header className="b2g-section mb-8 flex items-start justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex items-center gap-4">
-              <Landmark className="h-10 w-10 text-[#ecb613]" aria-hidden="true" />
+              <Landmark className="h-10 w-10 text-[#FFEEC8]" aria-hidden="true" />
               <div>
                 <h1 className="text-2xl font-bold tracking-tight">{expediente.municipio}</h1>
                 <p className="text-sm text-white/70">Expediente de Contratación Menor de Servicios</p>
@@ -172,7 +172,7 @@ export function B2GDossierView({
 
           <section className="b2g-section mb-8">
             <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-              <FileText className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+              <FileText className="h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
               Objeto del contrato
             </h2>
             <p className="text-white/85">{expediente.objeto}</p>
@@ -187,7 +187,7 @@ export function B2GDossierView({
                 <tr className="border-b border-white/10"><th scope="row" className="py-2 text-left font-normal text-white/70">Techo presupuestario</th><td className="py-2 text-right font-mono">{eur(expediente.desgloseEconomico.techoPresupuestario)}</td></tr>
                 <tr className="border-b border-white/10"><th scope="row" className="py-2 text-left font-normal text-white/70">Oferta base ({expediente.desgloseEconomico.porcentajeTecho} del techo)</th><td className="py-2 text-right font-mono">{eur(expediente.desgloseEconomico.ofertaBase)}</td></tr>
                 <tr className="border-b border-white/10"><th scope="row" className="py-2 text-left font-normal text-white/70">IVA 21%</th><td className="py-2 text-right font-mono">{eur(expediente.desgloseEconomico.iva21)}</td></tr>
-                <tr><th scope="row" className="py-2 text-left font-semibold">Total licitable</th><td className="py-2 text-right font-mono text-lg font-bold text-[#ecb613]">{eur(expediente.desgloseEconomico.totalLicitable)}</td></tr>
+                <tr><th scope="row" className="py-2 text-left font-semibold">Total licitable</th><td className="py-2 text-right font-mono text-lg font-bold text-[#FFEEC8]">{eur(expediente.desgloseEconomico.totalLicitable)}</td></tr>
               </tbody>
             </table>
           </section>
@@ -197,7 +197,7 @@ export function B2GDossierView({
             <ul className="space-y-2">
               {expediente.memoriasIncluidas.map((memoria) => (
                 <li key={memoria} className="flex items-start gap-2 text-sm text-white/85">
-                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
                   <span>{memoria}</span>
                 </li>
               ))}

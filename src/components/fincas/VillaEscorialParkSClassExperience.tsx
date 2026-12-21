@@ -216,7 +216,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
   );
 
   return (
-    <div className="w-full bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black font-sans pb-24 overflow-x-hidden">
+    <div className="w-full bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pb-24 overflow-x-hidden">
       {/* 👑 BREADCRUMB SOBERANO */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-2">
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
@@ -224,7 +224,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
           <span>/</span>
           <span className="text-zinc-400">Madrid</span>
           <span>/</span>
-          <span className="text-[#ecb613] font-bold">Villa Escorial Park (Posición nº 1 Nacional)</span>
+          <span className="text-[#FFEEC8] font-bold">Villa Escorial Park (Posición nº 1 Nacional)</span>
         </div>
       </div>
 
@@ -236,11 +236,11 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             alt={VILLA_ESCORIAL_HD_GALLERY[activePhotoIdx].title}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 brightness-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/65 to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/65 to-black/30" />
 
           {/* Badges de Prestigio */}
           <div className="relative z-10 flex flex-wrap items-center gap-2 mb-4">
-            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               FINCA HOMOLOGADA Nº 1 MADRID
             </span>
@@ -276,7 +276,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               </a>
               <a
                 href="mailto:productoraear@gmail.com"
-                className="px-3.5 py-1.5 rounded-xl bg-[#ecb613]/20 hover:bg-[#ecb613]/30 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold flex items-center gap-2 transition-colors"
+                className="px-3.5 py-1.5 rounded-xl bg-[#FFEEC8]/20 hover:bg-[#FFEEC8]/30 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold flex items-center gap-2 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
                 productoraear@gmail.com
@@ -288,7 +288,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
           <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-white/10 text-xs font-mono">
             <div className="bg-black/50 backdrop-blur-md p-3 rounded-xl border border-white/5">
               <span className="text-zinc-500 block text-[10px] uppercase">FIN DE SEMANA (VIE-DOM)</span>
-              <span className="text-xl sm:text-2xl font-bold text-[#ecb613]">4.500 €</span>
+              <span className="text-xl sm:text-2xl font-bold text-[#FFEEC8]">4.500 €</span>
               <span className="text-[10px] text-zinc-400 block">Viernes 14h - Domingo 14h</span>
             </div>
             <div className="bg-black/50 backdrop-blur-md p-3 rounded-xl border border-white/5">
@@ -314,7 +314,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               <button
                 key={i}
                 onClick={() => setActivePhotoIdx(i)}
-                className={`relative shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${activePhotoIdx === i ? 'border-[#ecb613] scale-105' : 'border-transparent opacity-60 hover:opacity-100'
+                className={`relative shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all ${activePhotoIdx === i ? 'border-[#FFEEC8] scale-105' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
               >
                 <img src={img.url} alt={img.title} className="w-full h-full object-cover" />
@@ -335,7 +335,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
         {/* Selector de Pestañas: Fin de Semana vs Todo el Año */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-8">
           <div>
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider font-bold block">
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider font-bold block">
               CALENDARIO EN VIVO SINCRONIZADO
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white mt-0.5">
@@ -348,7 +348,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               onClick={() => setActiveMode('WEEKEND')}
               aria-pressed={activeMode === 'WEEKEND'}
               className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 ${activeMode === 'WEEKEND'
-                  ? 'bg-[#ecb613] text-black shadow-md'
+                  ? 'bg-[#FFEEC8] text-black shadow-md'
                   : 'text-zinc-400 hover:text-white'
                 }`}
             >
@@ -359,7 +359,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               onClick={() => setActiveMode('CUSTOM')}
               aria-pressed={activeMode === 'CUSTOM'}
               className={`px-4 py-2.5 rounded-xl font-bold transition-all flex items-center gap-2 ${activeMode === 'CUSTOM'
-                  ? 'bg-[#ecb613] text-black shadow-md'
+                  ? 'bg-[#FFEEC8] text-black shadow-md'
                   : 'text-zinc-400 hover:text-white'
                 }`}
             >
@@ -375,12 +375,12 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center justify-between text-xs font-mono text-zinc-400 pb-1">
                 <span>Fines de Semana Disponibles (Próximos 9 meses)</span>
-                <span className="text-[#ecb613]">Viernes 14:00h ➔ Domingo 14:00h</span>
+                <span className="text-[#FFEEC8]">Viernes 14:00h ➔ Domingo 14:00h</span>
               </div>
 
               {loading ? (
                 <div className="py-20 text-center space-y-3 bg-[#050508] border border-white/5 rounded-2xl">
-                  <div className="w-8 h-8 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="w-8 h-8 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin mx-auto" />
                   <p className="text-xs font-mono text-zinc-400">Consultando fechas ocupadas en tiempo real...</p>
                 </div>
               ) : (
@@ -394,7 +394,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                         className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${!slot.isAvailable
                             ? 'border-white/5 bg-[#050507] opacity-40 cursor-not-allowed'
                             : isSelected
-                              ? 'border-[#ecb613] bg-[#ecb613]/10 shadow-lg shadow-[#ecb613]/10'
+                              ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-lg shadow-[#FFEEC8]/10'
                               : 'border-white/10 bg-[#08080c] hover:border-white/30 hover:bg-[#0c0c12]'
                           }`}
                       >
@@ -402,7 +402,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                           <div>
                             <span className="text-sm font-bold text-white block">{slot.label}</span>
                             <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1 mt-1">
-                              <Clock className="w-3 h-3 text-[#ecb613]" /> {slot.checkIn} - {slot.checkOut}
+                              <Clock className="w-3 h-3 text-[#FFEEC8]" /> {slot.checkIn} - {slot.checkOut}
                             </span>
                           </div>
                           <span
@@ -427,9 +427,9 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             </div>
 
             {/* Tarjeta Lateral de Contratación Fin de Semana */}
-            <div className="lg:col-span-4 bg-[#08080c] border border-[#ecb613]/30 rounded-3xl p-6 sm:p-7 space-y-6 shadow-2xl relative">
+            <div className="lg:col-span-4 bg-[#08080c] border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-7 space-y-6 shadow-2xl relative">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                   FIN DE SEMANA ÍNTEGRO
                 </span>
                 <h3 className="text-2xl font-bold font-mono text-white">4.500 €</h3>
@@ -452,7 +452,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   <span className="text-amber-400 font-bold">Domingo a las 14:00h</span>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[#ecb613] font-bold">Señal Reserva Garantizada:</span>
+                  <span className="text-[#FFEEC8] font-bold">Señal Reserva Garantizada:</span>
                   <span className="text-white font-bold text-sm">500 €</span>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 <button
                   onClick={() => setBookingModalOpen(true)}
                   disabled={!selectedSlot || !selectedSlot.isAvailable}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] disabled:opacity-40 text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] disabled:opacity-40 text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 transition-all cursor-pointer"
                 >
                   <Lock className="w-4 h-4" />
                   BLOQUEAR CON 500 € (STRIPE)
@@ -481,7 +481,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   href={toCentralitaTelHref()}
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <PhoneCall className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <PhoneCall className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   Llamar a Centralita ({CENTRALITA_EAR_OS})
                 </a>
 
@@ -489,7 +489,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   href="mailto:productoraear@gmail.com"
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <Mail className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   productoraear@gmail.com
                 </a>
               </div>
@@ -507,7 +507,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                     onClick={() => setCalendarMonthOffset((prev) => Math.max(0, prev - 1))}
                     disabled={calendarMonthOffset === 0}
                     aria-label="Mes anterior"
-                    className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 disabled:opacity-30 hover:border-[#ecb613] transition-colors"
+                    className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 disabled:opacity-30 hover:border-[#FFEEC8] transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -518,7 +518,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                     onClick={() => setCalendarMonthOffset((prev) => Math.min(11, prev + 1))}
                     disabled={calendarMonthOffset >= 11}
                     aria-label="Mes siguiente"
-                    className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 disabled:opacity-30 hover:border-[#ecb613] transition-colors"
+                    className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 disabled:opacity-30 hover:border-[#FFEEC8] transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -560,9 +560,9 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                       className={`relative aspect-square rounded-xl p-1 sm:p-2 border flex flex-col justify-between transition-all select-none ${!day.isAvailable
                           ? 'border-white/5 bg-[#050507] opacity-35 cursor-not-allowed text-zinc-600'
                           : isCheckIn || isCheckOut
-                            ? 'border-[#ecb613] bg-[#ecb613] text-black font-bold shadow-lg shadow-[#ecb613]/30 cursor-pointer z-10'
+                            ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black font-bold shadow-lg shadow-[#FFEEC8]/30 cursor-pointer z-10'
                             : isInRange
-                              ? 'border-[#ecb613]/50 bg-[#ecb613]/20 text-white cursor-pointer'
+                              ? 'border-[#FFEEC8]/50 bg-[#FFEEC8]/20 text-white cursor-pointer'
                               : 'border-white/5 bg-zinc-900/60 hover:border-white/30 hover:bg-zinc-800 cursor-pointer text-zinc-300'
                         }`}
                     >
@@ -577,14 +577,14 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
 
               <div className="text-[11px] font-mono text-zinc-500 pt-2 border-t border-white/5 flex items-center justify-between">
                 <span>Haz clic para seleccionar fecha de Entrada y de Salida</span>
-                <span className="text-[#ecb613]">Estancia mínima entre semana: 2 noches</span>
+                <span className="text-[#FFEEC8]">Estancia mínima entre semana: 2 noches</span>
               </div>
             </div>
 
             {/* Tarjeta Lateral de Estancia Anual Personalizada */}
             <div className="lg:col-span-4 bg-[#08080c] border border-white/10 rounded-3xl p-6 sm:p-7 space-y-6 shadow-2xl">
               <div>
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                   COTIZADOR EN TIEMPO REAL
                 </span>
                 <h3 className="text-2xl font-bold font-mono text-white mt-1">
@@ -615,7 +615,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                       <span className="text-white font-bold">{customCalculation.totalNights}</span>
                     </div>
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-[#ecb613] font-bold">Señal de Bloqueo:</span>
+                      <span className="text-[#FFEEC8] font-bold">Señal de Bloqueo:</span>
                       <span className="text-white font-bold text-sm">500 €</span>
                     </div>
                   </>
@@ -626,7 +626,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                 <button
                   onClick={() => setBookingModalOpen(true)}
                   disabled={!customCalculation || !customCalculation.isAvailable || customCalculation.totalNights < 2}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] disabled:opacity-40 text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] disabled:opacity-40 text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 transition-all cursor-pointer"
                 >
                   <Lock className="w-4 h-4" />
                   BLOQUEAR CON 500 € (STRIPE)
@@ -646,7 +646,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   href={toCentralitaTelHref()}
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <PhoneCall className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <PhoneCall className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   Llamar a Centralita ({CENTRALITA_EAR_OS})
                 </a>
 
@@ -654,7 +654,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   href="mailto:productoraear@gmail.com"
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-mono text-xs flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <Mail className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   productoraear@gmail.com
                 </a>
               </div>
@@ -664,7 +664,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
 
         {/* Banner de Producción Musical y Audiovisual */}
         <div className="mt-8 p-5 rounded-2xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-400 font-mono flex items-start gap-3">
-          <Sparkles className="w-5 h-5 text-[#ecb613] shrink-0 mt-0.5" />
+          <Sparkles className="w-5 h-5 text-[#FFEEC8] shrink-0 mt-0.5" />
           <div>
             <strong className="text-white block mb-0.5">COMPLEMENTOS DE PRODUCCIÓN EXCLUSIVA (DISPONIBLES TODO EL AÑO)</strong>
             Cualquier servicio complementario de sonido profesional Bose ShowMatch, iluminación arquitectónica exterior, actuación musical de Edwin Agudelo (Mariachi / Solista) o catering de alta gama se coordinará de manera personalizada y directa por WhatsApp con el artista.
@@ -695,7 +695,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
           </div>
 
           <div className="p-6 rounded-2xl bg-[#08080c] border border-white/10 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613]">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8]">
               <Home className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold font-mono text-white">9 Habitaciones (30 Huéspedes)</h3>
@@ -750,7 +750,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
         <div className="border-b border-white/10 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               EXPERIENCIA DIGITAL S-CLASS
             </div>
@@ -766,15 +766,15 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             href="https://my.matterport.com/show/?m=HiFvTbdbEHN"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-[#ecb613] text-xs font-mono font-bold text-white transition-all shadow-lg shrink-0 self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-[#FFEEC8] text-xs font-mono font-bold text-white transition-all shadow-lg shrink-0 self-start sm:self-auto cursor-pointer"
           >
-            <Maximize2 className="w-4 h-4 text-[#ecb613]" />
+            <Maximize2 className="w-4 h-4 text-[#FFEEC8]" />
             Abrir Pantalla Completa
           </a>
         </div>
 
         {/* Contenedor del visor Matterport 3D */}
-        <div className="relative w-full rounded-3xl overflow-hidden border border-[#ecb613]/30 bg-black shadow-2xl aspect-[16/9] min-h-[440px] sm:min-h-[580px]">
+        <div className="relative w-full rounded-3xl overflow-hidden border border-[#FFEEC8]/30 bg-black shadow-2xl aspect-[16/9] min-h-[440px] sm:min-h-[580px]">
           <iframe
             src="https://my.matterport.com/show/?m=HiFvTbdbEHN&play=1&qs=1&brand=0&title=0"
             title="Tour Virtual 3D Matterport - Villa Escorial Park"
@@ -799,7 +799,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
           </div>
           <button
             onClick={() => setLightboxOpen(true)}
-            className="text-xs font-mono text-[#ecb613] hover:underline flex items-center gap-1 font-bold"
+            className="text-xs font-mono text-[#FFEEC8] hover:underline flex items-center gap-1 font-bold"
           >
             Ver Pantalla Completa <ExternalLink className="w-3.5 h-3.5" />
           </button>
@@ -831,11 +831,11 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
 
       {/* 👑 DESPACHO DE ATENCIÓN DIRECTA Y ALQUILER TODO EL AÑO • PRODUCTORA EAR */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
-        <div className="rounded-3xl bg-gradient-to-b from-[#0e0e14] to-[#08080c] border border-[#ecb613]/30 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-gradient-to-b from-[#0e0e14] to-[#08080c] border border-[#FFEEC8]/30 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               DESPACHO OFICIAL DIRECTO • PRODUCTORA EAR
             </div>
@@ -874,9 +874,9 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
 
               <a
                 href="mailto:productoraear@gmail.com"
-                className="p-5 rounded-2xl bg-[#08080c] border border-[#ecb613]/30 hover:border-[#ecb613] flex items-center gap-4 transition-all group cursor-pointer"
+                className="p-5 rounded-2xl bg-[#08080c] border border-[#FFEEC8]/30 hover:border-[#FFEEC8] flex items-center gap-4 transition-all group cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/20 flex items-center justify-center text-[#ecb613] group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-110 transition-transform">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
@@ -886,7 +886,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   <span className="text-base font-bold font-mono text-white truncate block">
                     productoraear@gmail.com
                   </span>
-                  <span className="text-[10px] text-[#ecb613] font-mono block">
+                  <span className="text-[10px] text-[#FFEEC8] font-mono block">
                     Contratos, presupuestos & facturación
                   </span>
                 </div>
@@ -917,7 +917,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               <tr className="border-b border-white/10 bg-black/60">
                 <th className="p-4 sm:p-5 text-zinc-400 font-bold uppercase tracking-wider">Concepto</th>
                 <th className="p-4 sm:p-5 text-zinc-500 font-semibold uppercase">Portales Intermediarios (Airbnb / Vrbo)</th>
-                <th className="p-4 sm:p-5 text-[#ecb613] font-bold uppercase bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <th className="p-4 sm:p-5 text-[#FFEEC8] font-bold uppercase bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   Productora EAR (Canal Directo)
                 </th>
               </tr>
@@ -926,42 +926,42 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
               <tr>
                 <td className="p-4 sm:p-5 text-white font-semibold">Tarifa Fin de Semana (30 Pax)</td>
                 <td className="p-4 sm:p-5 text-zinc-400">4.500 €</td>
-                <td className="p-4 sm:p-5 text-white font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <td className="p-4 sm:p-5 text-white font-bold bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   4.500 € (Tarifa Oficial)
                 </td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 text-white font-semibold">Comisión de Servicio / Plataforma</td>
                 <td className="p-4 sm:p-5 text-rose-400 font-bold">+675 € a +950 € (15% - 20%)</td>
-                <td className="p-4 sm:p-5 text-emerald-400 font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <td className="p-4 sm:p-5 text-emerald-400 font-bold bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   0 € (0% Sin Comisiones)
                 </td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 text-white font-semibold">Bloqueo de Calendario</td>
                 <td className="p-4 sm:p-5 text-zinc-400">Cobro íntegro adelantado (100%)</td>
-                <td className="p-4 sm:p-5 text-[#ecb613] font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <td className="p-4 sm:p-5 text-[#FFEEC8] font-bold bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   Señal de 500 € Reserva Garantizada en Stripe
                 </td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 text-white font-semibold">Contacto y Visita Previa</td>
                 <td className="p-4 sm:p-5 text-zinc-400">Chat restringido (teléfonos bloqueados)</td>
-                <td className="p-4 sm:p-5 text-white font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <td className="p-4 sm:p-5 text-white font-bold bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   WhatsApp Directo (+34 693 693 048) & Visitas
                 </td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 text-white font-semibold">Sonido, Luces & Producción Musical</td>
                 <td className="p-4 sm:p-5 text-zinc-400">No disponible (gestión externa del cliente)</td>
-                <td className="p-4 sm:p-5 text-white font-bold bg-[#ecb613]/5 border-l border-r border-[#ecb613]/20">
+                <td className="p-4 sm:p-5 text-white font-bold bg-[#FFEEC8]/5 border-l border-r border-[#FFEEC8]/20">
                   Equipos Bose ShowMatch & Mariachis en directo
                 </td>
               </tr>
               <tr className="bg-white/[0.02]">
                 <td className="p-4 sm:p-5 text-white font-bold text-sm">TOTAL COSTE CLIENTE</td>
                 <td className="p-4 sm:p-5 text-rose-400 font-bold text-sm">5.175 € – 5.450 €</td>
-                <td className="p-4 sm:p-5 text-emerald-400 font-bold text-base bg-[#ecb613]/10 border-l border-r border-[#ecb613]/30">
+                <td className="p-4 sm:p-5 text-emerald-400 font-bold text-base bg-[#FFEEC8]/10 border-l border-r border-[#FFEEC8]/30">
                   4.500 € (Ahorro de hasta 950 €)
                 </td>
               </tr>
@@ -974,7 +974,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
         <div className="border-b border-white/10 pb-4 mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-            <HelpCircle className="w-3.5 h-3.5 text-[#ecb613]" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#FFEEC8]" />
             RESOLUCIÓN DE DUDAS
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white uppercase">
@@ -1027,7 +1027,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                     {faq.q}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#ecb613] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                    className={`w-4 h-4 text-[#FFEEC8] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
                       }`}
                     aria-hidden="true"
                   />
@@ -1046,7 +1046,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
       {/* 💳 MODAL DE RESERVA CON SEÑAL Reserva Garantizada DE 500 € */}
       {bookingModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#08080c] border border-[#ecb613]/50 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 relative shadow-2xl">
+          <div className="bg-[#08080c] border border-[#FFEEC8]/50 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 relative shadow-2xl">
             <button
               onClick={() => setBookingModalOpen(false)}
               className="absolute top-5 right-5 text-zinc-400 hover:text-white transition-colors"
@@ -1055,7 +1055,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
             </button>
 
             <div>
-              <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+              <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                 BLOQUEO DE FECHA EN VIVO
               </span>
               <h3 className="text-xl font-bold font-mono text-white mt-1">
@@ -1095,7 +1095,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ej: Laura Martínez"
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -1107,7 +1107,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="+34 600 000 000"
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -1119,14 +1119,14 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="laura@ejemplo.com"
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={bookingLoading}
-                className="w-full py-3.5 rounded-xl bg-[#ecb613] hover:bg-[#d8a510] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 transition-all cursor-pointer"
               >
                 {bookingLoading ? (
                   <span className="flex items-center gap-2">

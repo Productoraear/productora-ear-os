@@ -122,7 +122,7 @@ export const FinancialPanel = () => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/5 pb-10 gap-6">
                 <div>
                     <h3 className="text-5xl font-black uppercase italic tracking-tighter text-white leading-none">
-                        INTELIGENCIA <span className="text-[#d4af37]">FINANCIERA</span>
+                        INTELIGENCIA <span className="text-[#FFEEC8]">FINANCIERA</span>
                     </h3>
                     <p className="text-[10px] text-white/30 font-black uppercase tracking-[0.5em] mt-3 italic">
                         Flujo de Caja en Tiempo Real & Monitorización S-Class
@@ -132,14 +132,14 @@ export const FinancialPanel = () => {
                     <StatBox 
                         label="RECAUDACIÓN TOTAL" 
                         value={`€${stats.totalRevenue.toLocaleString()}`} 
-                        color="text-[#d4af37] shadow-[0_0_30px_rgba(212,175,55,0.2)]" 
+                        color="text-[#FFEEC8] shadow-[0_0_30px_rgba(212,175,55,0.2)]" 
                     />
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handleGenerateStripePayment}
                         disabled={isGenerating}
-                        className="flex items-center gap-3 bg-[#d4af37] text-black px-8 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] transition-all disabled:opacity-50"
+                        className="flex items-center gap-3 bg-[#FFEEC8] text-black px-8 py-4 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] transition-all disabled:opacity-50"
                     >
                         {isGenerating ? (
                             <Activity className="w-4 h-4 animate-spin" />
@@ -231,7 +231,7 @@ export const FinancialPanel = () => {
                                 <tbody className="divide-y divide-white/5">
                                     {orders.map((order, i) => (
                                         <tr key={i} className="group hover:bg-white/[0.03] transition-all">
-                                            <td className="py-6 font-mono text-[9px] text-white/40 group-hover:text-[#d4af37] transition-colors">
+                                            <td className="py-6 font-mono text-[9px] text-white/40 group-hover:text-[#FFEEC8] transition-colors">
                                                 {order.id.slice(-8).toUpperCase()}
                                             </td>
                                             <td className="py-6">
@@ -279,7 +279,7 @@ export const FinancialPanel = () => {
                     <BentoCard title="PULSO PASARELA" subtitle="Analítica Predictiva">
                         <div className="mt-6 space-y-4">
                             <LogEntry time="LIVE" type="CORE" msg="Handshake Bizum EXITOSO" color="text-emerald-400" />
-                            <LogEntry time="LIVE" type="DATA" msg="Webhook Stripe Sincronizado" color="text-[#d4af37]" />
+                            <LogEntry time="LIVE" type="DATA" msg="Webhook Stripe Sincronizado" color="text-[#FFEEC8]" />
                             <LogEntry time="ALERT" type="LOCK" msg="Prioridad Alta: Auditoría VIMUME" color="text-blue-500" />
                             <LogEntry time="SYS" type="SEC" msg="Cifrado Quantum-L VL Active" color="text-white/20" />
                         </div>

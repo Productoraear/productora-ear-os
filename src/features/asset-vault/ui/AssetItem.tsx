@@ -29,17 +29,17 @@ export const AssetItem: React.FC<AssetItemProps> = ({ asset }) => {
     <motion.div 
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      className="glass-panel p-6 rounded-3xl border border-white/5 bg-white/[0.01] hover:border-[#D4AF37]/30 transition-all group flex flex-col gap-6"
+      className="glass-panel p-6 rounded-3xl border border-white/5 bg-white/[0.01] hover:border-[#FFEEC8]/30 transition-all group flex flex-col gap-6"
     >
       <div className="flex justify-between items-start">
-        <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-white/40 group-hover:text-[#D4AF37] transition-colors">
+        <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-white/40 group-hover:text-[#FFEEC8] transition-colors">
           {asset.category === 'LEGAL' ? <FileText size={24} /> : <HardDrive size={24} />}
         </div>
         <LegalTrustShield status={asset.status} label={asset.category} />
       </div>
 
       <div>
-        <h5 className="text-sm font-black uppercase tracking-widest text-white mb-1 group-hover:text-[#D4AF37] transition-colors">
+        <h5 className="text-sm font-black uppercase tracking-widest text-white mb-1 group-hover:text-[#FFEEC8] transition-colors">
           {asset.name}
         </h5>
         <div className="flex items-center gap-3 text-[10px] font-bold text-white/20 uppercase tracking-widest">
@@ -52,7 +52,7 @@ export const AssetItem: React.FC<AssetItemProps> = ({ asset }) => {
       <div className="flex gap-3 pt-4 border-t border-white/5">
         <button 
           onClick={handleDownload}
-          className="flex-1 py-3 bg-white/5 hover:bg-[#D4AF37] hover:text-black rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+          className="flex-1 py-3 bg-white/5 hover:bg-[#FFEEC8] hover:text-black rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
         >
           {asset.isEncrypted ? <Lock size={12} /> : <Download size={12} />} Descargar
         </button>

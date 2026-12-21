@@ -195,7 +195,7 @@ export default function SovereignArtistCard({
     <article
       className={`relative overflow-hidden rounded-3xl border backdrop-blur-md transition-all duration-300 ease-out will-change-transform ${
         highlight
-          ? "border-[#D94F4F]/50 bg-[#09090d]/90 shadow-[0_0_60px_-18px_rgba(255,43,68,0.45)]"
+          ? "border-[#E5412D]/50 bg-[#09090d]/90 shadow-[0_0_60px_-18px_rgba(255,43,68,0.45)]"
           : "border-white/10 bg-[#09090d]/80"
       }`}
     >
@@ -207,7 +207,7 @@ export default function SovereignArtistCard({
 
       {/* Badge Roster Oficial ArtistasEuropa.com */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 px-5 py-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D94F4F]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5412D]">
           <Gem size={12} aria-hidden="true" />
           Roster Oficial ArtistasEuropa.com
         </span>
@@ -273,7 +273,7 @@ export default function SovereignArtistCard({
                 <motion.span
                   key={bar}
                   className={`w-1 rounded-full ${
-                    isPlaying ? "bg-[#D94F4F]" : "bg-white/20"
+                    isPlaying ? "bg-[#E5412D]" : "bg-white/20"
                   }`}
                   animate={
                     isPlaying
@@ -296,7 +296,7 @@ export default function SovereignArtistCard({
             {/* Barra de progreso */}
             <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-full bg-[#D94F4F] transition-[width] duration-200 ease-linear"
+                className="h-full rounded-full bg-[#E5412D] transition-[width] duration-200 ease-linear"
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>
@@ -359,7 +359,7 @@ export default function SovereignArtistCard({
           <p className="text-sm leading-relaxed text-white/60">
             <Sparkles
               size={14}
-              className="mr-1 inline text-[#D94F4F]"
+              className="mr-1 inline text-[#E5412D]"
               aria-hidden="true"
             />
             {artist.signature}
@@ -403,7 +403,7 @@ export default function SovereignArtistCard({
               className="grid w-full overflow-hidden rounded-lg text-center font-mono text-[11px] font-bold"
               style={splitBarStyle}
             >
-              <span className="bg-[#D94F4F]/80 py-1.5 text-white">
+              <span className="bg-[#E5412D]/80 py-1.5 text-white">
                 {SPLIT_ARTISTA_PCT}%
               </span>
               <span className="bg-amber-400/80 py-1.5 text-black">
@@ -478,7 +478,7 @@ export default function SovereignArtistCard({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-3 py-2 text-xs text-[#D94F4F]"
+                className="rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/10 px-3 py-2 text-xs text-[#E5412D]"
               >
                 No se pudo despachar el lead. Usa el enlace de WhatsApp directo.
               </motion.div>

@@ -48,7 +48,7 @@ const CATEGORIES_DATA: Record<MacroCategory, {
     icon: Heart,
     tagline: 'Emoción pura, estética impecable y 0 silencios incómodos',
     volumeBadge: '+45.000 búsquedas/mes',
-    gradient: 'from-amber-500/20 via-[#ecb613]/10 to-transparent',
+    gradient: 'from-amber-500/20 via-[#FFEEC8]/10 to-transparent',
     subEvents: [
       {
         id: 'boda-gala',
@@ -219,7 +219,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-widest flex items-center gap-2">
+            <div className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-widest flex items-center gap-2">
               <Zap size={12} />
               <span>Fase 1: Selecciona la Naturaleza de tu Evento</span>
             </div>
@@ -244,7 +244,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                   setSelectedSubEvent(cat.subEvents[0]);
                 }}
                 className={`p-6 rounded-3xl text-left border transition-all duration-300 relative overflow-hidden group ${isSelected
-                    ? 'border-[#ecb613] bg-[#09090d] shadow-xl shadow-amber-950/20 scale-[1.02]'
+                    ? 'border-[#FFEEC8] bg-[#09090d] shadow-xl shadow-amber-950/20 scale-[1.02]'
                     : 'border-white/10 bg-[#09090d]/60 hover:border-white/30 hover:bg-[#09090d]'
                   }`}
               >
@@ -253,7 +253,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                 <div className="space-y-4 relative z-10">
                   <div className="flex items-center justify-between">
                     <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${isSelected
-                        ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                         : 'bg-white/5 text-zinc-300 border-white/10 group-hover:text-white'
                       }`}>
                       <Icon size={22} />
@@ -268,7 +268,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                     <p className="text-xs text-zinc-400 font-light mt-1 line-clamp-2">{cat.tagline}</p>
                   </div>
 
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-[#ecb613] font-bold">
+                  <div className="flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8] font-bold">
                     <span>{isSelected ? 'Configurando' : 'Explorar'}</span>
                     <ChevronRight size={12} />
                   </div>
@@ -293,7 +293,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                 }`}
             >
               <span>{sub.name}</span>
-              <span className={`text-[9px] px-1.5 py-0.5 rounded-md ${isSubSelected ? 'bg-black text-[#ecb613]' : 'bg-white/10 text-zinc-400'
+              <span className={`text-[9px] px-1.5 py-0.5 rounded-md ${isSubSelected ? 'bg-black text-[#FFEEC8]' : 'bg-white/10 text-zinc-400'
                 }`}>
                 {sub.monthlySearches}
               </span>
@@ -317,7 +317,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
           {/* Diagnostic Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6 relative z-10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-[10px] font-mono text-[#ecb613] font-bold uppercase mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase mb-2">
                 <Sparkles size={12} />
                 <span>Auditoría de Riesgo Técnico & Calibración S-Class</span>
               </div>
@@ -328,7 +328,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
 
             <div className="text-right">
               <span className="text-[10px] font-mono text-zinc-400 block">Tarifa Oficial Verificada</span>
-              <span className="text-xl font-bold font-mono text-[#ecb613]">{selectedSubEvent.basePriceRange}</span>
+              <span className="text-xl font-bold font-mono text-[#FFEEC8]">{selectedSubEvent.basePriceRange}</span>
             </div>
           </div>
 
@@ -380,7 +380,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                   max="180"
                   value={daysUntilEvent}
                   onChange={(e) => setDaysUntilEvent(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] bg-zinc-800"
+                  className="w-full accent-[#FFEEC8] bg-zinc-800"
                 />
               </div>
 
@@ -388,7 +388,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-zinc-400 flex justify-between">
                   <span>Presupuesto Objetivo:</span>
-                  <span className="text-[#ecb613] font-bold">{estimatedBudget} €</span>
+                  <span className="text-[#FFEEC8] font-bold">{estimatedBudget} €</span>
                 </label>
                 <input
                   type="range"
@@ -397,7 +397,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                   step="50"
                   value={estimatedBudget}
                   onChange={(e) => setEstimatedBudget(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] bg-zinc-800"
+                  className="w-full accent-[#FFEEC8] bg-zinc-800"
                 />
               </div>
 
@@ -407,7 +407,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                 <select
                   value={province}
                   onChange={(e) => setProvince(e.target.value)}
-                  className="w-full bg-[#050505] border border-white/20 rounded-xl px-3 py-1.5 text-xs text-white font-mono focus:border-[#ecb613] outline-none"
+                  className="w-full bg-[#050505] border border-white/20 rounded-xl px-3 py-1.5 text-xs text-white font-mono focus:border-[#FFEEC8] outline-none"
                 >
                   <option value="Madrid">Madrid (Radio 50km sin coste)</option>
                   <option value="Toledo">Toledo (+0.35€/km)</option>
@@ -421,11 +421,11 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
           </div>
 
           {/* 🎯 FASE 3: Lead Capture / El Peaje de Valor & Stripe Lock */}
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-[#ecb613]/10 via-[#09090d] to-amber-950/20 border border-[#ecb613]/40 space-y-6">
+          <div className="p-8 rounded-3xl bg-gradient-to-r from-[#FFEEC8]/10 via-[#09090d] to-amber-950/20 border border-[#FFEEC8]/40 space-y-6">
             {!leadCaptured ? (
               <form onSubmit={handleLeadSubmit} className="space-y-4">
                 <div className="space-y-1 text-center sm:text-left">
-                  <div className="text-[10px] font-mono uppercase text-[#ecb613] font-bold tracking-widest flex items-center gap-1.5 justify-center sm:justify-start">
+                  <div className="text-[10px] font-mono uppercase text-[#FFEEC8] font-bold tracking-widest flex items-center gap-1.5 justify-center sm:justify-start">
                     <Lock size={12} />
                     <span>Fase 3: Bloqueo de Disponibilidad & Blueprint Cifrado</span>
                   </div>
@@ -444,11 +444,11 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     required
-                    className="flex-1 px-5 py-3.5 bg-[#050505] border border-white/20 rounded-2xl text-xs font-mono text-white placeholder-zinc-500 focus:border-[#ecb613] outline-none"
+                    className="flex-1 px-5 py-3.5 bg-[#050505] border border-white/20 rounded-2xl text-xs font-mono text-white placeholder-zinc-500 focus:border-[#FFEEC8] outline-none"
                   />
                   <button
                     type="submit"
-                    className="px-6 py-3.5 bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all shadow-xl shadow-amber-950/40 flex items-center justify-center gap-2 hover:scale-105"
+                    className="px-6 py-3.5 bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all shadow-xl shadow-amber-950/40 flex items-center justify-center gap-2 hover:scale-105"
                   >
                     <span>Generar Cotización y Bloquear</span>
                     <ArrowRight size={14} />

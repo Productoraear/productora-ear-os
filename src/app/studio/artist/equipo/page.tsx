@@ -11,7 +11,7 @@
  *   3. INVITACIONES: una invitación es un `TeamMember` con `isActive:false`
  *      (pendiente de activación). No se finge un envío real (AF-2).
  *   4. MUTACIONES: pasan por `actions.ts` (owner check + Zod fail-closed).
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -137,7 +137,7 @@ function CapabilityDot({ capability }: { capability: CareerCapability }) {
     <span
       aria-label={capability}
       className={`inline-block h-2 w-2 rounded-full ${
-        capability === 'MANAGE' ? 'bg-[#ecb613]' : 'bg-emerald-400/70'
+        capability === 'MANAGE' ? 'bg-[#FFEEC8]' : 'bg-emerald-400/70'
       }`}
     />
   );
@@ -148,7 +148,7 @@ async function TeamSection({ meta }: { meta: PageMeta }) {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Equipo</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista no
@@ -183,7 +183,7 @@ async function TeamSection({ meta }: { meta: PageMeta }) {
       )}
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin miembros declarados: el gestor de equipo no fabrica filas
           (source=demo). Da de alta a la primera persona con el formulario inferior.
         </div>
@@ -353,7 +353,7 @@ async function TeamSection({ meta }: { meta: PageMeta }) {
           <div className="flex flex-wrap items-center gap-2 md:col-span-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#ecb613] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
             >
               <UserPlus size={12} aria-hidden="true" />
               Añadir al equipo
@@ -429,7 +429,7 @@ async function TeamSection({ meta }: { meta: PageMeta }) {
                     <select
                       name="role"
                       aria-label={`Rol de ${row.name}`}
-                      className="w-auto rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold text-white/80 outline-none focus:border-[#ecb613]/50"
+                      className="w-auto rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold text-white/80 outline-none focus:border-[#FFEEC8]/50"
                       defaultValue={isCareerTeamRole(row.role) ? row.role : 'MANAGER'}
                     >
                       {CAREER_TEAM_ROLES.map((role) => (
@@ -440,7 +440,7 @@ async function TeamSection({ meta }: { meta: PageMeta }) {
                     </select>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white/70 transition hover:border-[#ecb613]/40 hover:text-[#ecb613]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-white/70 transition hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8]"
                     >
                       <KeyRound size={11} aria-hidden="true" />
                       Cambiar rol

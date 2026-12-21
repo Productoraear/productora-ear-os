@@ -118,14 +118,14 @@ export default function SourcingHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-zinc-100 font-sans space-y-6 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#080807] text-zinc-100 font-sans space-y-6 max-w-7xl mx-auto">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
         <Link href="/admin" className="hover:text-zinc-300 transition-colors">Admin</Link>
         <span>/</span>
         <span>Ventas</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Scala Leads & Sourcing</span>
+        <span className="text-[#FFEEC8]">Scala Leads & Sourcing</span>
       </div>
 
       {/* Header S-Class */}
@@ -135,7 +135,7 @@ export default function SourcingHubPage() {
             SCALA LEADS &amp; PROSPECCIÓN SENIOR
           </h1>
           <p className="text-xs font-mono text-zinc-400 mt-1">
-            Base Operativa Méntrida (Toledo) • <span className="text-[#ecb613]">{stats.total} Centros Senior</span> • Tarifa Solista Gala 350,00 € • Blindaje Acústico &lt; 75 dB SPL
+            Base Operativa Méntrida (Toledo) • <span className="text-[#FFEEC8]">{stats.total} Centros Senior</span> • Tarifa Solista Gala 350,00 € • Blindaje Acústico &lt; 75 dB SPL
           </p>
         </div>
 
@@ -144,7 +144,7 @@ export default function SourcingHubPage() {
             type="button"
             onClick={() => setActiveTab('LEADS')}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all ${activeTab === 'LEADS'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
               : 'bg-white/5 text-zinc-400 hover:text-white border border-white/10'
               }`}
           >
@@ -154,7 +154,7 @@ export default function SourcingHubPage() {
             type="button"
             onClick={() => setActiveTab('MATRIX')}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all ${activeTab === 'MATRIX'
-              ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20'
+              ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20'
               : 'bg-white/5 text-zinc-400 hover:text-white border border-white/10'
               }`}
           >
@@ -174,7 +174,7 @@ export default function SourcingHubPage() {
 
           {/* KPI Cards CATMÍN S-Class */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group flex flex-col justify-between">
+            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Total Centros Senior</span>
@@ -197,7 +197,7 @@ export default function SourcingHubPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group flex flex-col justify-between">
+            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Líneas Verificadas</span>
@@ -220,19 +220,19 @@ export default function SourcingHubPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group flex flex-col justify-between">
+            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Radio Km 0 (&lt;50 km)</span>
-                  <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#ecb613] group-hover:scale-105 transition-transform">
+                  <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#FFEEC8] group-hover:scale-105 transition-transform">
                     <MapPin className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold font-mono text-[#ecb613] mt-3">
+                <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFEEC8] mt-3">
                   {stats.ceroKm}
                 </div>
                 <div className="text-[10px] font-mono text-zinc-500 mt-1 flex items-center gap-1">
-                  <span className="text-[#ecb613]">Desplazamiento</span> 0,00 €
+                  <span className="text-[#FFEEC8]">Desplazamiento</span> 0,00 €
                 </div>
               </div>
               <div className="mt-4 pt-3 border-t border-white/5">
@@ -243,7 +243,7 @@ export default function SourcingHubPage() {
               </div>
             </div>
 
-            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#ecb613]/30 transition-all group flex flex-col justify-between">
+            <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-white/10 hover:border-[#FFEEC8]/30 transition-all group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Pipeline Cualificado</span>
@@ -268,10 +268,10 @@ export default function SourcingHubPage() {
           </div>
 
           {/* Guion de Telemarketing S-Class */}
-          <div className="rounded-2xl border border-[#ecb613]/30 bg-gradient-to-r from-amber-500/10 via-[#050508] to-[#050508] p-5 shadow-[0_0_30px_rgba(236,182,19,0.08)]">
+          <div className="rounded-2xl border border-[#FFEEC8]/30 bg-gradient-to-r from-amber-500/10 via-[#050508] to-[#050508] p-5 shadow-[0_0_30px_rgba(236,182,19,0.08)]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Sparkles className="w-5 h-5 text-[#ecb613]" />
+                <Sparkles className="w-5 h-5 text-[#FFEEC8]" />
                 <h2 className="text-sm font-bold font-mono tracking-wider uppercase text-white">
                   GUION TÁCTICO DE LLAMADA // VIMUME B2G DIRECTO
                 </h2>
@@ -280,7 +280,7 @@ export default function SourcingHubPage() {
                 type="button"
                 onClick={() => setShowPitch(!showPitch)}
                 aria-expanded={showPitch}
-                className="min-h-[44px] px-3 text-xs font-mono text-[#ecb613] flex items-center gap-1 hover:underline"
+                className="min-h-[44px] px-3 text-xs font-mono text-[#FFEEC8] flex items-center gap-1 hover:underline"
               >
                 {showPitch ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 {showPitch ? 'Minimizar Guion' : 'Ver Guion Completo'}
@@ -290,8 +290,8 @@ export default function SourcingHubPage() {
             {showPitch && (
               <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-xs text-zinc-300 font-sans">
                 <div className="space-y-2 bg-black/40 p-3.5 rounded-xl border border-white/5">
-                  <div className="font-mono font-bold text-[#ecb613] flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#ecb613]"></span> 1. APERTURA (15s)
+                  <div className="font-mono font-bold text-[#FFEEC8] flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#FFEEC8]"></span> 1. APERTURA (15s)
                   </div>
                   <p className="leading-relaxed">
                     "Buenos días, le llamo de Productora EAR en relación al proyecto cultural y de bienestar cognitivo <strong>VIMUME</strong>. ¿Podría hablar con la dirección o animación sociocultural?"
@@ -334,7 +334,7 @@ export default function SourcingHubPage() {
                   key={tab.id}
                   onClick={() => setActiveFilter(tab.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all whitespace-nowrap ${activeFilter === tab.id
-                    ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]'
+                    ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_15px_rgba(236,182,19,0.3)]'
                     : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
                     }`}
                 >
@@ -350,7 +350,7 @@ export default function SourcingHubPage() {
                 placeholder="Buscar por centro, municipio, teléfono..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
           </div>
@@ -375,7 +375,7 @@ export default function SourcingHubPage() {
                       <td className="px-5 py-4">
                         <div className="font-bold text-white text-sm">{lead.nombre}</div>
                         <div className="text-[11px] text-zinc-500 flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3 h-3 text-[#ecb613]" />
+                          <MapPin className="w-3 h-3 text-[#FFEEC8]" />
                           <span>{lead.direccion}</span>
                         </div>
                       </td>
@@ -476,7 +476,7 @@ export default function SourcingHubPage() {
                             href={`https://www.google.com/maps?q=${lead.coordenadas}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 hover:text-[#ecb613]"
+                            className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 hover:text-[#FFEEC8]"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>GPS</span>

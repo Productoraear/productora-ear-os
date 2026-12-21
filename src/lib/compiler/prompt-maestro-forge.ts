@@ -128,7 +128,7 @@ ESTÁNDARES TÉCNICOS OBLIGATORIOS:
 - Next.js 15 App Router: Server Components por defecto; "use client" solo si hay DOM reactivo.
 - Rutas dinámicas: const resolvedParams = await params; (Next.js 15).
 - TypeScript estricto: cero 'any' implícito. Todo tipado con precisión de cirujano.
-- Estética OLED: fondo #030305, oro #ecb613, rubí #D94F4F, cyan #ecb613. Prohibido w-screen y gradientes AI-slop.
+- Estética OLED: fondo #080807, oro #FFEEC8, rubí #E5412D, cyan #FFEEC8. Prohibido w-screen y gradientes AI-slop.
 - Defensa en profundidad: try/catch hermético y validación de entrada en cada server action / route.
 - Accesibilidad perfecta y micro-interacciones (transition-all duration-300 ease-out).
 
@@ -503,7 +503,7 @@ function buildCustomerJourneyForge(intent: string, mode: ForgeMode): ForgedMaste
         '',
         '## 🔒 RESTRICCIONES DURAS (SSOT — INMUTABLES)',
         ...SSOT_BUSINESS_RULES.map((r) => `- ${r}`),
-        '- Estética OLED: #030305, oro #ecb613, rubí #D94F4F, cyan #ecb613. Prohibido w-screen.',
+        '- Estética OLED: #080807, oro #FFEEC8, rubí #E5412D, cyan #FFEEC8. Prohibido w-screen.',
         '- Next.js 15: params async, Server Components por defecto.',
         '',
         '## 🧨 CASOS LÍMITE & FALLO ELEGANTE',
@@ -628,7 +628,7 @@ function buildDeterministicForge(intent: string, mode: ForgeMode): ForgedMasterP
         '',
         '## 🔒 RESTRICCIONES DURAS (SSOT — INMUTABLES)',
         ...SSOT_BUSINESS_RULES.map((r) => `- ${r}`),
-        '- Estética OLED: #030305, oro #ecb613, rubí #D94F4F, cyan #ecb613. Prohibido w-screen.',
+        '- Estética OLED: #080807, oro #FFEEC8, rubí #E5412D, cyan #FFEEC8. Prohibido w-screen.',
         '- Next.js 15: params async, Server Components por defecto.',
         '',
         '## 🗂️ ARCHIVOS A TOCAR (con su propósito)',

@@ -33,10 +33,10 @@ export const MediaKitBento: React.FC = () => {
       {/* Sección B2G / Wiki */}
       <motion.div 
         whileHover={{ scale: 0.98 }}
-        className="md:col-span-4 bg-gradient-to-r from-[#D4AF37]/20 to-transparent p-10 rounded-[3rem] border border-[#D4AF37]/10 flex flex-col justify-center gap-4 cursor-pointer"
+        className="md:col-span-4 bg-gradient-to-r from-[#FFEEC8]/20 to-transparent p-10 rounded-[3rem] border border-[#FFEEC8]/10 flex flex-col justify-center gap-4 cursor-pointer"
       >
-        <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#D4AF37]">Portal B2G / Wiki Nupcial</span>
-        <h3 className="text-4xl font-black uppercase tracking-tighter text-white">Acceso a la Bóveda del <span className="text-[#D4AF37]">Conocimiento</span></h3>
+        <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#FFEEC8]">Portal B2G / Wiki Nupcial</span>
+        <h3 className="text-4xl font-black uppercase tracking-tighter text-white">Acceso a la Bóveda del <span className="text-[#FFEEC8]">Conocimiento</span></h3>
         <p className="text-white/40 text-sm max-w-2xl uppercase font-bold tracking-widest">
           Documentación técnica, protocolos de seguridad y certificaciones institucionales para promotores y ayuntamientos.
         </p>

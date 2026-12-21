@@ -15,7 +15,7 @@
  *      repartos de pista se leen de `Track.splitsJson` con `parseTrackSplits`
  *      y solo se muestran si suman 10 000 puntos base (`isSplitsComplete`).
  *   4. DINERO EN CÉNTIMOS ENTEROS: sin Float en ningún cálculo (INV-02).
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -284,7 +284,7 @@ async function FinanceSection() {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">
           Finanzas y Royalties
         </h1>
@@ -323,7 +323,7 @@ async function FinanceSection() {
       </header>
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin liquidaciones ni repartos declarados: no se fabrican cifras
           (source=demo).
         </div>
@@ -428,7 +428,7 @@ async function FinanceSection() {
                     <td className="py-3 pr-4 text-right text-white/70">
                       {formatCents(statement.netCents)}
                     </td>
-                    <td className="py-3 pr-4 text-right text-[#ecb613]">
+                    <td className="py-3 pr-4 text-right text-[#FFEEC8]">
                       {formatCents(statement.artistShareCents)}
                     </td>
                     <td className="py-3 text-right">
@@ -513,7 +513,7 @@ async function FinanceSection() {
                               >
                                 <span className="font-black text-white/80">{share.name}</span>
                                 <span className="text-white/30"> · {share.role}</span>
-                                <span className="ml-2 font-mono text-[#ecb613]">
+                                <span className="ml-2 font-mono text-[#FFEEC8]">
                                   {formatBpPercent(share.shareBp)}
                                 </span>
                                 <span className="ml-1 font-mono text-white/30">

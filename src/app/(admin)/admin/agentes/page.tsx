@@ -158,7 +158,7 @@ export default function AgentMonitorPage() {
         <span>/</span>
         <span>Gobernanza</span>
         <span>/</span>
-        <span className="text-[#ecb613]">Monitor de Agentes</span>
+        <span className="text-[#FFEEC8]">Monitor de Agentes</span>
       </div>
 
       {/* Header */}
@@ -207,7 +207,7 @@ export default function AgentMonitorPage() {
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-0.5 rounded-full border border-[#ecb613]/20">
+                <span className="text-[10px] font-bold text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-0.5 rounded-full border border-[#FFEEC8]/20">
                   {agent.role}
                 </span>
                 <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
@@ -284,7 +284,7 @@ export default function AgentMonitorPage() {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">
@@ -307,7 +307,7 @@ export default function AgentMonitorPage() {
                 <a
                   href={activeResult.downloadUrl}
                   download={activeResult.filename}
-                  className="px-4 py-2 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold text-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Descargar</span>

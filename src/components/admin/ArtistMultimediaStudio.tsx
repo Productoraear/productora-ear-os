@@ -159,9 +159,9 @@ export function ArtistMultimediaStudio({
   return (
     <div className="space-y-6 text-[#F4F1EA]">
       {/* CABECERA DE CONSOLA */}
-      <header className="flex flex-col gap-4 rounded-2xl border border-[#ecb613]/30 bg-[#07070B] p-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-4 rounded-2xl border border-[#FFEEC8]/30 bg-[#07070B] p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             Centro Gravitacional · Control Multimedia CEO
           </p>
           <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">
@@ -176,7 +176,7 @@ export function ArtistMultimediaStudio({
           <Link
             href={`/artistas/${config.slug}`}
             target="_blank"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613]/50 hover:text-[#ecb613]"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors hover:border-[#FFEEC8]/50 hover:text-[#FFEEC8]"
           >
             Ver ficha en vivo
             <ExternalLink className="h-3.5 w-3.5" />
@@ -185,7 +185,7 @@ export function ArtistMultimediaStudio({
             type="button"
             disabled={saving}
             onClick={handlePublish}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-5 py-2.5 text-xs font-bold text-[#030305] transition-colors hover:bg-[#f5c83b] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-bold text-[#080807] transition-colors hover:bg-[#f5c83b] disabled:opacity-60"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -223,7 +223,7 @@ export function ArtistMultimediaStudio({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors ${
                 active
-                  ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                   : 'border-white/10 bg-[#0A0A0F] text-zinc-400 hover:border-white/25 hover:text-[#F4F1EA]'
               }`}
             >
@@ -243,7 +243,7 @@ export function ArtistMultimediaStudio({
               className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#0A0A0F] p-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-[#ecb613]">
+                <span className="font-mono text-xs font-bold text-[#FFEEC8]">
                   {key}
                 </span>
                 <div className="flex items-center gap-1">
@@ -252,7 +252,7 @@ export function ArtistMultimediaStudio({
                     aria-label={`Subir ${key}`}
                     disabled={index === 0}
                     onClick={() => moveSlot(key, -1)}
-                    className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:border-[#ecb613]/50 disabled:opacity-30"
+                    className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:border-[#FFEEC8]/50 disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -261,7 +261,7 @@ export function ArtistMultimediaStudio({
                     aria-label={`Bajar ${key}`}
                     disabled={index === slotEntries.length - 1}
                     onClick={() => moveSlot(key, 1)}
-                    className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:border-[#ecb613]/50 disabled:opacity-30"
+                    className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:border-[#FFEEC8]/50 disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -270,7 +270,7 @@ export function ArtistMultimediaStudio({
                       type="checkbox"
                       checked={slot.visible}
                       onChange={(e) => updateSlot(key, { visible: e.target.checked })}
-                      className="accent-[#ecb613]"
+                      className="accent-[#FFEEC8]"
                     />
                     Visible
                   </label>
@@ -314,7 +314,7 @@ export function ArtistMultimediaStudio({
                         updateSlot(key, { afLockLabel: e.target.value })
                       }
                       placeholder="Etiqueta visor"
-                      className="rounded-lg border border-white/10 bg-black/50 px-2.5 py-1.5 font-mono text-[#ecb613]"
+                      className="rounded-lg border border-white/10 bg-black/50 px-2.5 py-1.5 font-mono text-[#FFEEC8]"
                     />
                   </div>
                 </div>
@@ -334,7 +334,7 @@ export function ArtistMultimediaStudio({
                 className="space-y-3 rounded-2xl border border-white/10 bg-[#0A0A0F] p-5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#ecb613]">
+                  <span className="font-mono text-xs font-bold text-[#FFEEC8]">
                     CAPÍTULO {chapter.id}
                   </span>
                   <label className="inline-flex items-center gap-2 text-xs text-zinc-300">
@@ -346,7 +346,7 @@ export function ArtistMultimediaStudio({
                         next[idx] = { ...chapter, visible: e.target.checked };
                         setConfig((prev) => ({ ...prev, chapters: next }));
                       }}
-                      className="accent-[#ecb613]"
+                      className="accent-[#FFEEC8]"
                     />
                     Visible en ficha
                   </label>
@@ -432,7 +432,7 @@ export function ArtistMultimediaStudio({
 
           {/* BLOQUES FLOTANTES */}
           <div className="rounded-2xl border border-white/10 bg-[#0A0A0F] p-5 space-y-3">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8]">
               Elementos Flotantes Editoriales
             </h2>
             {config.floatingElements.map((el, idx) => (
@@ -440,7 +440,7 @@ export function ArtistMultimediaStudio({
                 key={el.id}
                 className="grid gap-2 rounded-xl border border-white/10 bg-black/40 p-3 md:grid-cols-[140px_1fr_auto] md:items-center"
               >
-                <span className="font-mono text-xs text-[#ecb613]">{el.label}</span>
+                <span className="font-mono text-xs text-[#FFEEC8]">{el.label}</span>
                 <input
                   type="text"
                   maxLength={400}
@@ -461,7 +461,7 @@ export function ArtistMultimediaStudio({
                       next[idx] = { ...el, visible: e.target.checked };
                       setConfig((prev) => ({ ...prev, floatingElements: next }));
                     }}
-                    className="accent-[#ecb613]"
+                    className="accent-[#FFEEC8]"
                   />
                   Visible
                 </label>
@@ -494,7 +494,7 @@ export function ArtistMultimediaStudio({
             <button
               type="button"
               onClick={addVideo}
-              className="rounded-lg bg-[#ecb613] px-4 py-2 text-xs font-bold text-[#030305] hover:bg-[#f5c83b]"
+              className="rounded-lg bg-[#FFEEC8] px-4 py-2 text-xs font-bold text-[#080807] hover:bg-[#f5c83b]"
             >
               Añadir vídeo
             </button>
@@ -513,7 +513,7 @@ export function ArtistMultimediaStudio({
                     className="h-14 w-24 rounded-lg object-cover"
                   />
                   <div>
-                    <p className="font-mono text-xs text-[#ecb613]">
+                    <p className="font-mono text-xs text-[#FFEEC8]">
                       {video.youtubeId}
                     </p>
                     <p className="text-xs font-semibold text-[#F4F1EA]">
@@ -548,7 +548,7 @@ export function ArtistMultimediaStudio({
                         next[idx] = { ...video, enabled: e.target.checked };
                         setConfig((prev) => ({ ...prev, videos: next }));
                       }}
-                      className="accent-[#ecb613]"
+                      className="accent-[#FFEEC8]"
                     />
                     Activo
                   </label>
@@ -563,7 +563,7 @@ export function ArtistMultimediaStudio({
       {activeTab === 'epk' ? (
         <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0A0A0F] p-5">
           <div>
-            <label className="mb-1.5 block font-mono text-xs text-[#ecb613]">
+            <label className="mb-1.5 block font-mono text-xs text-[#FFEEC8]">
               URL Oficial Kit de Prensa (Google Drive)
             </label>
             <input
@@ -580,7 +580,7 @@ export function ArtistMultimediaStudio({
             <p className="font-semibold text-[#F4F1EA]">
               Destino de reserva bloqueado por política de catálogo:
             </p>
-            <p className="mt-1 font-mono text-[#ecb613]">
+            <p className="mt-1 font-mono text-[#FFEEC8]">
               /presupuesto?artista={config.slug}
             </p>
           </div>

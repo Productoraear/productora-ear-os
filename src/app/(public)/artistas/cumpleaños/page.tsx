@@ -75,7 +75,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
   const schema = generateEventSchema('cumpleaños', 'España');
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -85,7 +85,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
         {/* Hero */}
         <section className="space-y-6 text-center max-w-3xl mx-auto">
           <div className="flex justify-center items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 flex items-center gap-1.5 transition-all duration-300 hover:bg-[#ecb613]/15 hover:border-[#ecb613]/40 hover:shadow-[0_0_20px_-4px_rgba(236,182,19,0.4)]">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 flex items-center gap-1.5 transition-all duration-300 hover:bg-[#FFEEC8]/15 hover:border-[#FFEEC8]/40 hover:shadow-[0_0_20px_-4px_rgba(236,182,19,0.4)]">
               <Smile size={12} aria-hidden={true} /> Celebración Familiar
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -101,7 +101,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
           <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
             <a
               href="#reservar"
-              className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ecb613] text-[#030305] text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_30px_-6px_rgba(236,182,19,0.7)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFEEC8] text-[#080807] text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_30px_-6px_rgba(236,182,19,0.7)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <span className="relative z-10">Reservar serenata</span>
               <ArrowRight
@@ -112,12 +112,12 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
             </a>
             <a
               href="#datos-cumpleanos"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.03] border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-white/[0.06] hover:border-white/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/[0.03] border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-white/[0.06] hover:border-white/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <Phone
                 size={13}
                 aria-hidden={true}
-                className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+                className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
               />
               Ver detalles
             </a>
@@ -143,11 +143,11 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
               return (
                 <article
                   key={fact.label}
-                  className="group bg-[#0b0b0b] border border-white/5 rounded-3xl p-6 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/30 hover:bg-[#0d0d0d] hover:-translate-y-1 hover:shadow-[0_10px_40px_-12px_rgba(236,182,19,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group bg-[#0b0b0b] border border-white/5 rounded-3xl p-6 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30 hover:bg-[#0d0d0d] hover:-translate-y-1 hover:shadow-[0_10px_40px_-12px_rgba(236,182,19,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <Icon
                     size={22}
-                    className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
+                    className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:rotate-3 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
                     aria-hidden={true}
                   />
                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white/40 font-mono transition-colors duration-300 group-hover:text-white/60">
@@ -174,9 +174,9 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
             <p className="text-white/50 text-sm leading-relaxed">
               Estructura fija de cuatro fases que se ajusta al minuto con el anfitrión. Sin improvisaciones en la entrada: la sorpresa se cronometra con la tarta y las velas.
             </p>
-            <div className="group bg-white/5 border border-white/10 rounded-3xl p-6 space-y-3 transition-all duration-300 ease-out hover:bg-white/[0.07] hover:border-[#ecb613]/25 hover:shadow-[0_0_30px_-10px_rgba(236,182,19,0.3)] motion-reduce:transition-none">
+            <div className="group bg-white/5 border border-white/10 rounded-3xl p-6 space-y-3 transition-all duration-300 ease-out hover:bg-white/[0.07] hover:border-[#FFEEC8]/25 hover:shadow-[0_0_30px_-10px_rgba(236,182,19,0.3)] motion-reduce:transition-none">
               <Sparkles
-                className="text-[#ecb613] transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+                className="text-[#FFEEC8] transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
                 size={28}
                 aria-hidden={true}
               />
@@ -192,9 +192,9 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
             {SHOW_TIMELINE.map((item) => (
               <li
                 key={item.step}
-                className="group flex gap-5 bg-white/[0.02] border border-white/5 rounded-2xl p-5 transition-all duration-300 ease-out hover:bg-white/[0.04] hover:border-[#ecb613]/25 hover:translate-x-1 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-x-0"
+                className="group flex gap-5 bg-white/[0.02] border border-white/5 rounded-2xl p-5 transition-all duration-300 ease-out hover:bg-white/[0.04] hover:border-[#FFEEC8]/25 hover:translate-x-1 hover:shadow-[0_8px_30px_-12px_rgba(236,182,19,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-x-0"
               >
-                <span className="text-[#ecb613] font-mono text-xs font-black tracking-widest pt-1 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                <span className="text-[#FFEEC8] font-mono text-xs font-black tracking-widest pt-1 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   {item.step}
                 </span>
                 <div className="space-y-1.5">
@@ -216,7 +216,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
         {/* CTA final */}
         <section
           id="reservar"
-          className="group/cta relative overflow-hidden bg-gradient-to-br from-[#0b0b0b] via-[#0d0d0d] to-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 text-center space-y-6 transition-colors duration-500 hover:border-[#ecb613]/20"
+          className="group/cta relative overflow-hidden bg-gradient-to-br from-[#0b0b0b] via-[#0d0d0d] to-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 text-center space-y-6 transition-colors duration-500 hover:border-[#FFEEC8]/20"
         >
           <div
             aria-hidden={true}
@@ -236,7 +236,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
             <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
               <a
                 href="/contacto"
-                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#ecb613] text-[#030305] text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.8)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#FFEEC8] text-[#080807] text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.8)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 Solicitar presupuesto
                 <ArrowRight
@@ -247,12 +247,12 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
               </a>
               <a
                 href={CENTRALITA.tel}
-                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/[0.03] border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-white/[0.06] hover:border-white/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/[0.03] border border-white/10 text-white text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 ease-out hover:bg-white/[0.06] hover:border-white/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <Phone
                   size={13}
                   aria-hidden={true}
-                  className="text-[#ecb613] transition-transform duration-300 ease-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+                  className="text-[#FFEEC8] transition-transform duration-300 ease-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
                 />
                 Llamar ahora
               </a>

@@ -102,11 +102,11 @@ export default function AdminOperationsConsole() {
   const renderIcon = (cat: ScriptCategory) => {
     switch (cat) {
       case 'runtime_resilience':
-        return <Flame className="w-4 h-4 text-[#D94F4F]" />;
+        return <Flame className="w-4 h-4 text-[#E5412D]" />;
       case 'type_sanity':
-        return <ShieldCheck className="w-4 h-4 text-[#ecb613]" />;
+        return <ShieldCheck className="w-4 h-4 text-[#FFEEC8]" />;
       case 'database_seeds':
-        return <Database className="w-4 h-4 text-[#ecb613]" />;
+        return <Database className="w-4 h-4 text-[#FFEEC8]" />;
       case 'payments_webhooks':
         return <CreditCard className="w-4 h-4 text-emerald-400" />;
       case 'maintenance_housekeeping':
@@ -138,7 +138,7 @@ export default function AdminOperationsConsole() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+            <div className="p-2 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
               <Cpu className="w-5 h-5" />
             </div>
             <div>
@@ -244,7 +244,7 @@ export default function AdminOperationsConsole() {
                         ? 'bg-amber-500/20 text-amber-300 cursor-wait'
                         : script.isDangerous
                         ? 'bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-500/30'
-                        : 'bg-[#ecb613] hover:bg-amber-400 text-black shadow-md'
+                        : 'bg-[#FFEEC8] hover:bg-amber-400 text-black shadow-md'
                     }`}
                   >
                     {isRunning ? (
@@ -270,7 +270,7 @@ export default function AdminOperationsConsole() {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-            <Terminal className="w-4 h-4 text-[#ecb613]" />
+            <Terminal className="w-4 h-4 text-[#FFEEC8]" />
             <span>Salida de Consola en Tiempo Real</span>
             {lastExecution && (
               <span
@@ -306,7 +306,7 @@ export default function AdminOperationsConsole() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-black border border-white/10 font-mono text-xs text-zinc-300 h-64 overflow-y-auto whitespace-pre-wrap selection:bg-[#ecb613] selection:text-black">
+        <div className="p-4 rounded-xl bg-black border border-white/10 font-mono text-xs text-zinc-300 h-64 overflow-y-auto whitespace-pre-wrap selection:bg-[#FFEEC8] selection:text-black">
           {consoleOutput}
         </div>
       </div>

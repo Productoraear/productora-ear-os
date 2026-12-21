@@ -505,11 +505,11 @@ function BookingAcceptContent() {
         : '/seating-planner';
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white pt-24 pb-20 px-4 md:px-8 flex items-center justify-center selection:bg-[#ecb613] selection:text-black">
+        <main className="min-h-screen bg-[#080807] text-white pt-24 pb-20 px-4 md:px-8 flex items-center justify-center selection:bg-[#FFEEC8] selection:text-black">
             <div className="w-full max-w-xl space-y-6">
                 <div className="text-center space-y-2">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-widest">
-                        <Sparkles size={13} className="text-[#ecb613]" />
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-widest">
+                        <Sparkles size={13} className="text-[#FFEEC8]" />
                         <span>Confirmación de Disponibilidad</span>
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white">
@@ -522,7 +522,7 @@ function BookingAcceptContent() {
 
                 {state.loading && (
                     <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 text-center space-y-4 backdrop-blur-md">
-                        <div className="w-10 h-10 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
+                        <div className="w-10 h-10 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin mx-auto" />
                         <p className="text-xs font-mono text-zinc-400">
                             Verificando firma criptográfica HMAC SHA-256...
                         </p>
@@ -543,7 +543,7 @@ function BookingAcceptContent() {
                                 href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs font-mono text-white hover:bg-white/10 transition-colors"
                             >
-                                <PhoneCall size={14} className="text-[#ecb613]" />
+                                <PhoneCall size={14} className="text-[#FFEEC8]" />
                                 <span>Centralita Oficial ({CENTRALITA_EAR_OS})</span>
                             </a>
                         </div>
@@ -552,19 +552,19 @@ function BookingAcceptContent() {
 
                 {!state.loading && state.valid && !acceptResult?.success && !rejectResult?.success && (
                     <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 sm:p-8 space-y-6 backdrop-blur-md shadow-[0_0_25px_rgba(236,182,19,0.12)]">
-                        <div className="p-4 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-between">
+                        <div className="p-4 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <Clock size={18} className="text-[#ecb613] animate-pulse" />
+                                <Clock size={18} className="text-[#FFEEC8] animate-pulse" />
                                 <div>
                                     <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">
                                         Ventana SLA Restante
                                     </span>
-                                    <span className="text-lg font-mono font-black text-[#ecb613]">
+                                    <span className="text-lg font-mono font-black text-[#FFEEC8]">
                                         {formatTimeRemaining(timeLeftMs)}
                                     </span>
                                 </div>
                             </div>
-                            <span className="text-[9px] font-mono px-2 py-1 rounded bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/40 uppercase font-bold">
+                            <span className="text-[9px] font-mono px-2 py-1 rounded bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/40 uppercase font-bold">
                                 SLA {slaHours} Horas
                             </span>
                         </div>
@@ -576,7 +576,7 @@ function BookingAcceptContent() {
                             <div className="p-4 sm:p-5 rounded-2xl bg-black/50 border border-white/10 space-y-3 text-sm">
                                 <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-white/5">
                                     <span className="text-zinc-400 text-xs flex items-center gap-1.5">
-                                        <Calendar size={14} className="text-[#ecb613]" /> Fecha y hora
+                                        <Calendar size={14} className="text-[#FFEEC8]" /> Fecha y hora
                                     </span>
                                     <span className="font-semibold text-white text-right capitalize">
                                         {formatDisplayDate(proposal?.eventDate)}
@@ -604,7 +604,7 @@ function BookingAcceptContent() {
 
                                 <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-white/5">
                                     <span className="text-zinc-400 text-xs flex items-center gap-1.5">
-                                        <Users size={14} className="text-[#ecb613]" /> Comensales
+                                        <Users size={14} className="text-[#FFEEC8]" /> Comensales
                                     </span>
                                     <span className="font-semibold text-white text-right">
                                         {proposal
@@ -615,7 +615,7 @@ function BookingAcceptContent() {
 
                                 <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-white/5">
                                     <span className="text-zinc-400 text-xs flex items-center gap-1.5">
-                                        <Utensils size={14} className="text-[#ecb613]" /> Menú elegido
+                                        <Utensils size={14} className="text-[#FFEEC8]" /> Menú elegido
                                     </span>
                                     <span className="font-semibold text-white text-right">
                                         {proposal?.menuName || 'A la carta / Por definir'}
@@ -642,7 +642,7 @@ function BookingAcceptContent() {
 
                                 <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-white/5">
                                     <span className="text-zinc-400 text-xs">Total estimado</span>
-                                    <span className="text-base font-black text-[#ecb613]">
+                                    <span className="text-base font-black text-[#FFEEC8]">
                                         {estimatedTotalEur !== null ? formatEur(estimatedTotalEur) : 'Por confirmar'}
                                     </span>
                                 </div>
@@ -666,13 +666,13 @@ function BookingAcceptContent() {
                                 {showSeatingPlannerLink && (
                                     <div className="pt-2.5 border-t border-white/5 flex items-center justify-between gap-3">
                                         <span className="text-zinc-400 text-xs flex items-center gap-1.5">
-                                            <LayoutGrid size={14} className="text-[#ecb613]" /> Plano de mesas
+                                            <LayoutGrid size={14} className="text-[#FFEEC8]" /> Plano de mesas
                                         </span>
                                         <a
                                             href={seatingPlannerHref}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[#ecb613] text-xs font-semibold transition-colors"
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-semibold transition-colors"
                                         >
                                             <span>Ver / Editar Plano de Mesas</span>
                                             <ExternalLink size={12} />
@@ -688,7 +688,7 @@ function BookingAcceptContent() {
                                     type="checkbox"
                                     checked={usePreSignature}
                                     onChange={(e) => handleTogglePreSignature(e.target.checked)}
-                                    className="mt-0.5 w-4 h-4 rounded border-white/20 bg-black text-[#ecb613] focus:ring-[#ecb613]"
+                                    className="mt-0.5 w-4 h-4 rounded border-white/20 bg-black text-[#FFEEC8] focus:ring-[#FFEEC8]"
                                 />
                                 <span className="text-xs text-zinc-300 leading-relaxed">
                                     Usar/guardar mi firma como pre-firma autorizada para próximas reservas
@@ -731,7 +731,7 @@ function BookingAcceptContent() {
 
                         <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-zinc-400 space-y-1">
                             <div className="flex items-center gap-1.5 text-white font-semibold">
-                                <ShieldCheck size={14} className="text-[#ecb613]" />
+                                <ShieldCheck size={14} className="text-[#FFEEC8]" />
                                 <span>Bloqueo inmediato de agenda al confirmar</span>
                             </div>
                             <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -750,7 +750,7 @@ function BookingAcceptContent() {
                                 type="button"
                                 onClick={handleAcceptBooking}
                                 disabled={isPending || timeLeftMs <= 0}
-                                className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-amber-400 to-[#ecb613] hover:brightness-110 text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-lg shadow-[#ecb613]/20"
+                                className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-400 to-[#FFEEC8] hover:brightness-110 text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-lg shadow-[#FFEEC8]/20"
                             >
                                 <Lock size={16} />
                                 <span>Aceptar Reserva y Enviar Enlace de Fianza (1 Clic)</span>
@@ -796,14 +796,14 @@ function BookingAcceptContent() {
                                 <span className="text-[11px] text-zinc-400 uppercase tracking-wider block">
                                     Enlace de Fianza Deducible ({(acceptResult.depositAmountEur ?? fianzaDeducibleEur).toFixed(0)} €)
                                 </span>
-                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#ecb613] break-all">
+                                <div className="p-3 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-[#FFEEC8] break-all">
                                     {acceptResult.checkoutUrl}
                                 </div>
                                 <div className="flex flex-col sm:flex-row gap-2.5">
                                     <button
                                         type="button"
                                         onClick={() => void handleCopyCheckoutLink(acceptResult.checkoutUrl as string)}
-                                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                                     >
                                         {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                                         <span>{copiedLink ? 'Enlace copiado' : 'Copiar enlace en 1 clic'}</span>
@@ -870,8 +870,8 @@ export default function BookingAcceptPage() {
     return (
         <Suspense
             fallback={
-                <main className="min-h-screen bg-[#030305] text-white flex items-center justify-center p-4">
-                    <div className="w-8 h-8 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin" />
+                <main className="min-h-screen bg-[#080807] text-white flex items-center justify-center p-4">
+                    <div className="w-8 h-8 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin" />
                 </main>
             }
         >

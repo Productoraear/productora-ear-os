@@ -95,7 +95,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
           Alianzas con AFAs &amp; <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-300 to-[#ecb613]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-300 to-[#FFEEC8]">
             Talleres 100% Apadrinados
           </span>
         </h1>
@@ -252,7 +252,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
         <div className="lg:col-span-5 bg-[#0c0c0e] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
           <div className="space-y-6">
             <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-              <div className="p-2.5 rounded-xl bg-[#ecb613]/20 text-[#ecb613]">
+              <div className="p-2.5 rounded-xl bg-[#FFEEC8]/20 text-[#FFEEC8]">
                 <FileCheck size={20} />
               </div>
               <div>
@@ -271,7 +271,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
                   placeholder="Ej: AFA Madrid Norte"
                   value={entidadLegal}
                   onChange={(e) => setEntidadLegal(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613] placeholder:text-white/30"
+                  className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-white/30"
                 />
               </div>
 
@@ -285,7 +285,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
                     placeholder="G-12345678"
                     value={cifEntidad}
                     onChange={(e) => setCifEntidad(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613] placeholder:text-white/30"
+                    className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-white/30"
                   />
                 </div>
                 <div>
@@ -296,7 +296,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
                     type="text"
                     value={cargoRepresentante}
                     onChange={(e) => setCargoRepresentante(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -310,7 +310,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
                   placeholder="D. / Dña. Nombre y Apellidos"
                   value={representanteLegal}
                   onChange={(e) => setRepresentanteLegal(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#ecb613] placeholder:text-white/30"
+                  className="w-full px-3.5 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-white/30"
                 />
               </div>
             </div>
@@ -328,7 +328,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
             <button
               type="button"
               onClick={handleDownloadConvenio}
-              className="w-full py-3.5 bg-[#ecb613] hover:bg-white text-black font-bold rounded-xl text-xs uppercase tracking-widest font-mono flex items-center justify-center gap-2 transition shadow-lg shadow-[#ecb613]/20"
+              className="w-full py-3.5 bg-[#FFEEC8] hover:bg-white text-black font-bold rounded-xl text-xs uppercase tracking-widest font-mono flex items-center justify-center gap-2 transition shadow-lg shadow-[#FFEEC8]/20"
             >
               <Download size={14} />
               <span>Generar y Descargar Convenio (.TXT)</span>
@@ -355,7 +355,7 @@ Por la Entidad / AFA: ____________________       Por VIMUME / Productora EAR: __
         </div>
 
         <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
-          <div className="p-3 bg-[#ecb613]/20 text-[#ecb613] rounded-xl w-fit mb-4">
+          <div className="p-3 bg-[#FFEEC8]/20 text-[#FFEEC8] rounded-xl w-fit mb-4">
             <Sparkles size={24} />
           </div>
           <h3 className="text-lg font-bold text-white mb-2">Mapeo de Bandas Sonoras</h3>

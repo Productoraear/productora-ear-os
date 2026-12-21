@@ -88,7 +88,7 @@ const StageRow = memo(function StageRow({
       <div className="flex items-center gap-3">
         <Users
           size={18}
-          className="text-[#D94F4F]"
+          className="text-[#E5412D]"
           aria-hidden="true"
           focusable="false"
         />
@@ -117,7 +117,7 @@ const StageRow = memo(function StageRow({
 const StageConnector = memo(function StageConnector(): React.ReactElement {
   return (
     <li
-      className="flex justify-center text-[#D94F4F]/50"
+      className="flex justify-center text-[#E5412D]/50"
       aria-hidden="true"
       role="presentation"
     >
@@ -191,11 +191,11 @@ export default function VelocityFunnelCalculator(): React.ReactElement {
     <section
       aria-labelledby="velocity-funnel-title"
       aria-describedby="velocity-funnel-desc"
-      className="rounded-[2rem] border border-[#D94F4F]/20 bg-[#030305] p-6 md:p-8"
+      className="rounded-[2rem] border border-[#E5412D]/20 bg-[#080807] p-6 md:p-8"
     >
       <div className="mb-6 flex items-center gap-3">
         <div
-          className="rounded-xl border border-[#D94F4F]/30 bg-[#D94F4F]/5 p-2 text-[#D94F4F]"
+          className="rounded-xl border border-[#E5412D]/30 bg-[#E5412D]/5 p-2 text-[#E5412D]"
           aria-hidden="true"
         >
           <TrendingUp size={18} aria-hidden="true" focusable="false" />
@@ -219,7 +219,7 @@ export default function VelocityFunnelCalculator(): React.ReactElement {
           className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-white/50"
         >
           <span>Oyentes mensuales</span>
-          <span className="text-[#D94F4F]" aria-hidden="true">
+          <span className="text-[#E5412D]" aria-hidden="true">
             {formattedListeners}
           </span>
         </label>
@@ -231,7 +231,7 @@ export default function VelocityFunnelCalculator(): React.ReactElement {
           step={1000}
           value={monthlyListeners}
           onChange={handleChange}
-          className="w-full accent-[#D94F4F]"
+          className="w-full accent-[#E5412D]"
           aria-label="Oyentes mensuales"
           aria-valuemin={1000}
           aria-valuemax={250000}
@@ -266,13 +266,13 @@ export default function VelocityFunnelCalculator(): React.ReactElement {
         <MetricCard
           label="LTV por oyente"
           value={eur(projection.ltvPorOyente)}
-          accent="#ecb613"
+          accent="#FFEEC8"
           ariaLabel={`LTV por oyente: ${eur(projection.ltvPorOyente)}`}
         />
         <MetricCard
           label="Ingresos proyectados"
           value={eur(projection.ingresosProyectados)}
-          accent="#D94F4F"
+          accent="#E5412D"
           ariaLabel={`Ingresos proyectados: ${eur(projection.ingresosProyectados)}`}
         />
       </div>

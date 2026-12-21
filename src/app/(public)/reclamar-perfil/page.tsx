@@ -117,7 +117,7 @@ function ReclamarPerfilContent() {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center p-6">
         <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-[#ecb613] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-12 h-12 border-4 border-[#FFEEC8] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="font-mono text-xs text-zinc-400">Verificando Credenciales Criptográficas de la Red...</p>
         </div>
       </div>
@@ -153,11 +153,11 @@ function ReclamarPerfilContent() {
         
         {/* ENCABEZADO S-CLASS */}
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
             <ShieldCheck size={14} /> AUTENTICACIÓN SOBERANA B2B // TEMPORADA 2026
           </span>
           <h1 className="text-3xl sm:text-5xl font-black uppercase italic tracking-tight font-syne text-white">
-            Reclamación de <span className="text-[#ecb613]">Perfil Homologado</span>
+            Reclamación de <span className="text-[#FFEEC8]">Perfil Homologado</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto font-light">
             Toma el control oficial de tu ficha en el mayor directorio de eventos sin comisiones abusivas ni fuga de tráfico.
@@ -166,19 +166,19 @@ function ReclamarPerfilContent() {
 
         {/* SI TENEMOS PROVEEDOR VERIFICADO VÍA ID/TOKEN */}
         {vendorData ? (
-          <div className="bg-[#0b0b10] border border-[#ecb613]/40 rounded-[2.5rem] p-6 sm:p-10 space-y-8 shadow-[0_0_60px_rgba(236,182,19,0.12)]">
+          <div className="bg-[#0b0b10] border border-[#FFEEC8]/40 rounded-[2.5rem] p-6 sm:p-10 space-y-8 shadow-[0_0_60px_rgba(236,182,19,0.12)]">
             
             {/* CABECERA DE LA FICHA */}
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-white/10 pb-6">
               <div className="space-y-1">
-                <span className="text-[10px] text-[#ecb613] uppercase font-mono font-bold tracking-wider">
+                <span className="text-[10px] text-[#FFEEC8] uppercase font-mono font-bold tracking-wider">
                   Ficha Homologada • {vendorData.category}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
                   {vendorData.name}
                 </h2>
                 <p className="text-xs text-slate-400 flex items-center gap-1.5 font-mono">
-                  <MapPin size={12} className="text-[#ecb613]" /> {vendorData.city} ({vendorData.province}) • Tel:{' '}
+                  <MapPin size={12} className="text-[#FFEEC8]" /> {vendorData.city} ({vendorData.province}) • Tel:{' '}
                   {maskPhoneForDisplay(vendorData.phone)}
                 </p>
               </div>
@@ -195,7 +195,7 @@ function ReclamarPerfilContent() {
 
             {/* BENEFICIOS Y CONDICIONES INMUTABLES S-CLASS */}
             <div className="space-y-4">
-              <h3 className="text-xs font-mono font-bold text-[#ecb613] uppercase tracking-widest flex items-center gap-1.5">
+              <h3 className="text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-widest flex items-center gap-1.5">
                 <Sparkles size={14} /> CONDICIONES SOBERANAS DE HOMOLOGACIÓN S-CLASS
               </h3>
               
@@ -265,7 +265,7 @@ function ReclamarPerfilContent() {
                 <button
                   onClick={handleClaimActivation}
                   disabled={isCheckoutLoading}
-                  className="w-full py-4 bg-[#ecb613] hover:bg-[#d4a210] text-black font-mono font-black text-xs uppercase tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20 cursor-pointer active:scale-[0.99]"
+                  className="w-full py-4 bg-[#FFEEC8] hover:bg-[#d4a210] text-black font-mono font-black text-xs uppercase tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/20 cursor-pointer active:scale-[0.99]"
                 >
                   {isCheckoutLoading ? (
                     <>
@@ -288,7 +288,7 @@ function ReclamarPerfilContent() {
         ) : (
           /* BUSCADOR MANUAL SI SE ENTRA SIN TOKEN */
           <div className="bg-[#0b0b10] border border-white/10 rounded-[2.5rem] p-8 sm:p-12 space-y-8 text-center">
-            <div className="w-16 h-16 rounded-3xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center mx-auto text-[#ecb613]">
+            <div className="w-16 h-16 rounded-3xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center mx-auto text-[#FFEEC8]">
               <Building2 size={28} />
             </div>
             
@@ -308,12 +308,12 @@ function ReclamarPerfilContent() {
                 placeholder="Ej. Finca Las Tenadas, Zalacain..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-2xl pl-11 pr-24 py-3.5 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-white/5 border border-white/10 rounded-2xl pl-11 pr-24 py-3.5 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
               <button
                 type="submit"
                 disabled={isSearching}
-                className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 bg-[#ecb613] text-black font-mono font-bold text-[10px] uppercase rounded-xl"
+                className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 bg-[#FFEEC8] text-black font-mono font-bold text-[10px] uppercase rounded-xl"
               >
                 {isSearching ? '...' : 'Buscar'}
               </button>
@@ -329,7 +329,7 @@ function ReclamarPerfilContent() {
                     </div>
                     <Link
                       href={`/reclamar-perfil?id=${p.slug || p.id}&token=claim_${p.slug || p.id}_10x`}
-                      className="px-3 py-1.5 bg-[#ecb613] text-black font-mono text-[10px] font-black uppercase rounded-xl hover:bg-[#d4a210]"
+                      className="px-3 py-1.5 bg-[#FFEEC8] text-black font-mono text-[10px] font-black uppercase rounded-xl hover:bg-[#d4a210]"
                     >
                       Reclamar →
                     </Link>

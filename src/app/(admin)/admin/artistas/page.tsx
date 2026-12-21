@@ -36,7 +36,7 @@ export default async function AdminArtistasPage(): Promise<React.JSX.Element> {
   const initialConfig = await loadInitialArtistConfig('edwin-agudelo');
 
   return (
-    <main className="min-h-screen bg-[#030305] px-4 py-8 sm:px-8">
+    <main className="min-h-screen bg-[#080807] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-8">
         <ArtistMultimediaStudio initialConfig={initialConfig} />
         <ArtistMediaUploader />

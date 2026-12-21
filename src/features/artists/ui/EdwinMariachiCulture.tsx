@@ -10,7 +10,7 @@ import {
 const CULTURE_TOPICS = [
   {
     id: 'origenes',
-    icon: <Compass className="text-[#ecb613]" size={24} />,
+    icon: <Compass className="text-[#FFEEC8]" size={24} />,
     title: 'Orígenes del Mariachi (Siglo XVIII)',
     tagline: 'Patrimonio Cultural Inmaterial de la Humanidad (UNESCO 2011)',
     content: `
@@ -19,7 +19,7 @@ En el actual México, el proceso de conformación de las diversas manifestacione
   },
   {
     id: 'festival',
-    icon: <Landmark className="text-[#ecb613]" size={24} />,
+    icon: <Landmark className="text-[#FFEEC8]" size={24} />,
     title: 'Festival Internacional de Guadalajara',
     tagline: 'El Encuentro Internacional del Mariachi y la Charrería en Jalisco',
     content: `
@@ -28,7 +28,7 @@ Guadalajara (Jalisco, México) celebra anualmente el más grande y simbólico fe
   },
   {
     id: 'traje-charro',
-    icon: <Shirt className="text-[#ecb613]" size={24} />,
+    icon: <Shirt className="text-[#FFEEC8]" size={24} />,
     title: 'Trajes, Atuendos y Botonaduras de Plata',
     tagline: 'Diferencia histórica entre traje de campo y Gran Gala',
     content: `
@@ -37,7 +37,7 @@ Los músicos del mariachi adoptaron el traje de charro como máxima seña de ide
   },
   {
     id: 'guia-contratacion',
-    icon: <Shield className="text-[#ecb613]" size={24} />,
+    icon: <Shield className="text-[#FFEEC8]" size={24} />,
     title: 'Guía para Contratar un Mariachi de Élite',
     tagline: 'Formaciones de 5 a 13 Músicos · Precios Claros Sin Sorpresas',
     content: `
@@ -46,7 +46,7 @@ Los músicos del mariachi adoptaron el traje de charro como máxima seña de ide
   },
   {
     id: 'diferencia-charro',
-    icon: <Music className="text-[#ecb613]" size={24} />,
+    icon: <Music className="text-[#FFEEC8]" size={24} />,
     title: '¿Cuál es la Diferencia entre Charros y Mariachis?',
     tagline: 'Dos símbolos nacionales de gallardía y música',
     content: `
@@ -83,11 +83,11 @@ export const EdwinMariachiCulture: React.FC = () => {
         
         {/* CABECERA */}
         <div className="text-center space-y-3 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613] text-[9px] font-black uppercase tracking-[0.4em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8] text-[9px] font-black uppercase tracking-[0.4em]">
             <BookOpen size={14} /> Divulgación & Patrimonio Vivo
           </div>
           <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">
-            El Mundo del <span className="text-[#ecb613]">Mariachi</span>
+            El Mundo del <span className="text-[#FFEEC8]">Mariachi</span>
           </h2>
           <p className="text-white/60 text-xs md:text-sm leading-relaxed">
             Comprender el mariachi es entender una liturgia de respeto, virtuosismo instrumental y tradición centenaria.
@@ -99,7 +99,7 @@ export const EdwinMariachiCulture: React.FC = () => {
           {CULTURE_TOPICS.map((topic) => (
             <div
               key={topic.id}
-              className="p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-5 hover:border-[#ecb613]/30 transition-all flex flex-col justify-between"
+              className="p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-5 hover:border-[#FFEEC8]/30 transition-all flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
@@ -110,7 +110,7 @@ export const EdwinMariachiCulture: React.FC = () => {
                   <h3 className="text-xl font-black uppercase text-white tracking-tight font-syne">
                     {topic.title}
                   </h3>
-                  <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     {topic.tagline}
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export const EdwinMariachiCulture: React.FC = () => {
         {/* PREGUNTAS FRECUENTES (ACCORDION) */}
         <div className="max-w-4xl mx-auto space-y-6 pt-12 border-t border-white/5">
           <div className="text-center space-y-2 mb-8">
-            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#ecb613] block font-mono">
+            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#FFEEC8] block font-mono">
               Resolución Técnica
             </span>
             <h3 className="text-2xl md:text-3xl font-black uppercase text-white font-syne">
@@ -146,13 +146,13 @@ export const EdwinMariachiCulture: React.FC = () => {
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 text-white hover:text-[#ecb613] transition-colors"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 text-white hover:text-[#FFEEC8] transition-colors"
                 >
                   <span className="text-sm font-black uppercase tracking-tight font-syne">
                     {faq.q}
                   </span>
                   {openFaq === idx ? (
-                    <ChevronUp size={18} className="text-[#ecb613] shrink-0" />
+                    <ChevronUp size={18} className="text-[#FFEEC8] shrink-0" />
                   ) : (
                     <ChevronDown size={18} className="text-white/40 shrink-0" />
                   )}

@@ -64,7 +64,7 @@ function sanitizeUrl(value: unknown): string | null {
 }
 
 function sanitizeColor(value: unknown): string {
-    return typeof value === 'string' && HEX_RE.test(value.trim()) ? value.trim() : '#ecb613';
+    return typeof value === 'string' && HEX_RE.test(value.trim()) ? value.trim() : '#FFEEC8';
 }
 
 function sanitizeStringArray(value: unknown, maxItems = 12): string[] {

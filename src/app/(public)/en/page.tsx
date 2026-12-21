@@ -44,14 +44,14 @@ export default function EnglishShowcasePage(): React.JSX.Element {
       <div className="mx-auto max-w-[1440px] space-y-14">
         <header className="space-y-6 border-b border-white/10 pb-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
-              <Globe2 className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+              <Globe2 className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
               International Concierge · Spain (52 Provinces)
             </span>
             <Link
               href="/"
               hrefLang="es-ES"
-              className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#BDBAB3] hover:border-[#ecb613] hover:text-[#FFFBF2]"
+              className="rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#BDBAB3] hover:border-[#FFEEC8] hover:text-[#FFFBF2]"
             >
               Versión en Español (ES)
             </Link>
@@ -69,14 +69,14 @@ export default function EnglishShowcasePage(): React.JSX.Element {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/presupuesto"
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#080807] hover:bg-[#FFEEC8] transition-colors"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#080807] hover:bg-[#FFEEC8] transition-colors"
             >
               Build Custom Event Budget
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/artistas/edwin-agudelo"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#FFFBF2] hover:border-[#ecb613] transition-colors"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#FFFBF2] hover:border-[#FFEEC8] transition-colors"
             >
               Edwin Agudelo · Featured Artist (from {TARIFA_BASE_SOLISTA_EUR} €)
             </Link>
@@ -94,51 +94,51 @@ export default function EnglishShowcasePage(): React.JSX.Element {
 
         <section id="directory" className="grid gap-6 md:grid-cols-3">
           <article className="rounded-[2px] border border-white/10 bg-[#0d0d0b] p-6 space-y-3">
-            <Building2 className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+            <Building2 className="h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
             <h2 className="font-serif text-2xl text-[#FFFBF2]">Verified Estates &amp; Venues</h2>
             <p className="text-sm text-[#BDBAB3] leading-relaxed">
               Browse estates, boutique restaurants and reception spaces across Madrid, Basque Country, Andalusia, Catalonia, Valencia and the islands.
             </p>
             <Link
               href="/proveedores"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ecb613] hover:text-[#FFEEC8]"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FFEEC8] hover:text-[#FFEEC8]"
             >
               Explore Full Directory <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </article>
 
           <article id="artists" className="rounded-[2px] border border-white/10 bg-[#0d0d0b] p-6 space-y-3">
-            <Music className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+            <Music className="h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
             <h2 className="font-serif text-2xl text-[#FFFBF2]">Live Music &amp; Production</h2>
             <p className="text-sm text-[#BDBAB3] leading-relaxed">
               Tenor soloist, Mariachi Imperial ensembles, cocktail jazz and acoustic-compliant PA systems for ceremony through late-night party.
             </p>
             <Link
               href="/artistas/edwin-agudelo"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ecb613] hover:text-[#FFEEC8]"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FFEEC8] hover:text-[#FFEEC8]"
             >
               See Formats &amp; Pricing <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </article>
 
           <article id="budget" className="rounded-[2px] border border-white/10 bg-[#0d0d0b] p-6 space-y-3">
-            <ShieldCheck className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+            <ShieldCheck className="h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
             <h2 className="font-serif text-2xl text-[#FFFBF2]">Protected 24h Escrow Hold</h2>
             <p className="text-sm text-[#BDBAB3] leading-relaxed">
               Lock any vendor with a {DEPOSITO_STRIPE_EUR} € manual-capture authorization via Stripe Connect. Released only when availability is confirmed.
             </p>
             <Link
               href="/presupuesto"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ecb613] hover:text-[#FFEEC8]"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#FFEEC8] hover:text-[#FFEEC8]"
             >
               Configure Multi-Service Pack <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </article>
         </section>
 
-        <section className="rounded-[2px] border border-[#ecb613]/25 bg-[#0d0d0b] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="rounded-[2px] border border-[#FFEEC8]/25 bg-[#0d0d0b] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Destination Weddings &amp; Corporate Offsites
             </p>
@@ -148,7 +148,7 @@ export default function EnglishShowcasePage(): React.JSX.Element {
           </div>
           <Link
             href="/mi-evento"
-            className="shrink-0 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8] hover:bg-[#ecb613] hover:text-[#080807] transition-colors"
+            className="shrink-0 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors"
           >
             Open Client Suite
           </Link>

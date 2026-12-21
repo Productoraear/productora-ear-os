@@ -121,11 +121,11 @@ export default function SosEquipmentRescueModal({
         aria-hidden="true"
       />
 
-      <div role="dialog" aria-modal="true" aria-labelledby="sos-rescue-title" className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[#D94F4F]/30 bg-[#030305] text-white shadow-[0_0_60px_rgba(255,43,68,0.15)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="sos-rescue-title" className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-[#E5412D]/30 bg-[#080807] text-white shadow-[0_0_60px_rgba(255,43,68,0.15)]">
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#030305]/95 px-6 py-5 backdrop-blur">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#080807]/95 px-6 py-5 backdrop-blur">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-[#D94F4F]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.3em] text-[#E5412D]">
               <Zap size={13} aria-hidden="true" />
               EAR SOS Rescue
             </div>
@@ -156,7 +156,7 @@ export default function SosEquipmentRescueModal({
                 value={lat}
                 onChange={(e) => setLat(e.target.value)}
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#D94F4F]/60"
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#E5412D]/60"
               />
             </label>
             <label className="space-y-2">
@@ -169,7 +169,7 @@ export default function SosEquipmentRescueModal({
                 value={lng}
                 onChange={(e) => setLng(e.target.value)}
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#D94F4F]/60"
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#E5412D]/60"
               />
             </label>
             <label className="space-y-2">
@@ -183,7 +183,7 @@ export default function SosEquipmentRescueModal({
                 value={volume}
                 onChange={(e) => setVolume(e.target.value)}
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#D94F4F]/60"
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#E5412D]/60"
               />
             </label>
             <label className="space-y-2">
@@ -197,7 +197,7 @@ export default function SosEquipmentRescueModal({
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
                 required
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#D94F4F]/60"
+                className="w-full rounded-xl border border-white/10 bg-[#050507] px-4 py-3 font-mono text-sm text-white outline-none transition focus:border-[#E5412D]/60"
               />
             </label>
           </div>
@@ -205,7 +205,7 @@ export default function SosEquipmentRescueModal({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#D94F4F] px-6 py-4 font-black uppercase tracking-widest text-white transition hover:shadow-[0_0_35px_rgba(255,43,68,0.5)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#E5412D] px-6 py-4 font-black uppercase tracking-widest text-white transition hover:shadow-[0_0_35px_rgba(255,43,68,0.5)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <Loader2 size={18} className="animate-spin" aria-hidden="true" />
@@ -218,8 +218,8 @@ export default function SosEquipmentRescueModal({
 
         {/* Result */}
         {error && (
-          <div className="mx-6 mb-6 rounded-2xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 p-4">
-            <p className="flex items-start gap-2 font-body text-sm text-[#D94F4F]">
+          <div className="mx-6 mb-6 rounded-2xl border border-[#E5412D]/40 bg-[#E5412D]/10 p-4">
+            <p className="flex items-start gap-2 font-body text-sm text-[#E5412D]">
               <AlertTriangle size={18} className="shrink-0" aria-hidden="true" />
               {error}
             </p>
@@ -233,13 +233,13 @@ export default function SosEquipmentRescueModal({
                 <p className="font-syne text-lg font-black uppercase tracking-tight">
                   {result.quote.vehicle.name}
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#D94F4F]">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#E5412D]">
                   {FLEET_CLASS_LABEL[result.quote.vehicle.fleetClass] ??
                     result.quote.vehicle.fleetClass}
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-mono text-3xl font-black text-[#D94F4F]">
+                <p className="font-mono text-3xl font-black text-[#E5412D]">
                   {result.quote.totalCostEur.toFixed(2)} €
                 </p>
                 <p className="font-mono text-[10px] text-white/40">
@@ -272,7 +272,7 @@ export default function SosEquipmentRescueModal({
             </div>
 
             <p
-              className={`font-body text-sm ${result.quote.departureUnavailable ? "text-[#D94F4F]" : "text-emerald-400"}`}
+              className={`font-body text-sm ${result.quote.departureUnavailable ? "text-[#E5412D]" : "text-emerald-400"}`}
             >
               {result.quote.message}
             </p>
@@ -303,7 +303,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-      <div className="flex items-center gap-1.5 text-[#D94F4F]">
+      <div className="flex items-center gap-1.5 text-[#E5412D]">
         <Icon size={13} aria-hidden="true" />
         <span className="font-mono text-[9px] uppercase tracking-widest text-white/40">
           {label}

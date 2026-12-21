@@ -127,7 +127,7 @@ const AUDIT_CHECKPOINTS: ReadonlyArray<AuditCheckpoint> = [
     code: 'AUD-02',
     title: 'Accesibilidad',
     status: 'verified',
-    evidence: 'Contraste AA verificado sobre fondo #030305.',
+    evidence: 'Contraste AA verificado sobre fondo #080807.',
   },
   {
     id: 'checkpoint-seo',
@@ -579,13 +579,13 @@ const STATUS_LABEL: Record<AuditCheckpointStatus, string> = {
 };
 
 const STATUS_CLASS: Record<AuditCheckpointStatus, string> = {
-  verified: 'border-[#D4AF37]/60 text-[#D4AF37]',
+  verified: 'border-[#FFEEC8]/60 text-[#FFEEC8]',
   pending: 'border-white/30 text-white/70',
   locked: 'border-white/15 text-white/40',
 };
 
 const METHOD_CLASS: Record<SmokeTestRoute['method'], string> = {
-  GET: 'border-[#D4AF37]/60 text-[#D4AF37]',
+  GET: 'border-[#FFEEC8]/60 text-[#FFEEC8]',
   POST: 'border-white/40 text-white/80',
   PUT: 'border-white/30 text-white/70',
   PATCH: 'border-white/30 text-white/70',
@@ -593,7 +593,7 @@ const METHOD_CLASS: Record<SmokeTestRoute['method'], string> = {
 };
 
 const EXPECTED_STATUS_CLASS: Record<SmokeTestRoute['expectedStatus'], string> = {
-  200: 'border-[#D4AF37]/60 text-[#D4AF37]',
+  200: 'border-[#FFEEC8]/60 text-[#FFEEC8]',
   201: 'border-white/40 text-white/80',
   400: 'border-white/20 text-white/60',
 };
@@ -660,7 +660,7 @@ const jsonLd: JsonLdGraph = {
 export default function Page(): React.JSX.Element {
   return (
     <main
-      className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-[#030305] text-white border-l-2 border-[#D4AF37]"
+      className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-[#080807] text-white border-l-2 border-[#FFEEC8]"
       role="main"
       aria-labelledby="auditoria-heading"
     >
@@ -670,7 +670,7 @@ export default function Page(): React.JSX.Element {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="flex w-full max-w-3xl flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-16 md:px-10 md:py-20 text-center">
-        <span className="mb-4 block text-[10px] font-bold uppercase tracking-[0.4em] text-[#D4AF37] sm:text-xs">
+        <span className="mb-4 block text-[10px] font-bold uppercase tracking-[0.4em] text-[#FFEEC8] sm:text-xs">
           Sector Asegurado
         </span>
         <h1
@@ -682,7 +682,7 @@ export default function Page(): React.JSX.Element {
 
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
           Registro técnico del estado de build, tipado y rendimiento del sistema
-          en la ruta <span className="text-[#D4AF37]">/auditoria</span>. Cada
+          en la ruta <span className="text-[#FFEEC8]">/auditoria</span>. Cada
           métrica corresponde a una medición verificable sobre el último commit
           sellado.
         </p>
@@ -699,7 +699,7 @@ export default function Page(): React.JSX.Element {
               <dt className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50">
                 {metric.label}
               </dt>
-              <dd className="mt-2 text-xl font-serif font-black tracking-wider text-[#D4AF37]">
+              <dd className="mt-2 text-xl font-serif font-black tracking-wider text-[#FFEEC8]">
                 {metric.value}
               </dd>
               <dd className="mt-2 text-xs leading-relaxed text-white/60">
@@ -739,15 +739,15 @@ export default function Page(): React.JSX.Element {
         </ul>
 
         <div className="mt-14 w-full">
-          <h2 className="text-left text-[10px] font-bold uppercase tracking-[0.4em] text-[#D4AF37] sm:text-xs">
+          <h2 className="text-left text-[10px] font-bold uppercase tracking-[0.4em] text-[#FFEEC8] sm:text-xs">
             Smoke Tests · API Routes Críticas
           </h2>
           <p className="mt-3 text-left text-xs leading-relaxed text-white/60 sm:text-sm">
             Cobertura mínima de 50 rutas críticas verificadas vía{' '}
-            <span className="text-[#D4AF37]">curl</span> con validación de
-            status <span className="text-[#D4AF37]">200</span>,{' '}
-            <span className="text-[#D4AF37]">201</span> y{' '}
-            <span className="text-[#D4AF37]">400</span>.
+            <span className="text-[#FFEEC8]">curl</span> con validación de
+            status <span className="text-[#FFEEC8]">200</span>,{' '}
+            <span className="text-[#FFEEC8]">201</span> y{' '}
+            <span className="text-[#FFEEC8]">400</span>.
           </p>
 
           <div className="mt-6 flex w-full flex-col gap-6">
@@ -796,7 +796,7 @@ export default function Page(): React.JSX.Element {
         <div className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
           <a
             href="/"
-            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-sm border border-[#D4AF37]/60 px-6 py-3 text-xs font-bold uppercase tracking-[0.3em] text-[#D4AF37] transition-colors duration-200 hover:bg-[#D4AF37]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:bg-[#D4AF37]/20"
+            className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-sm border border-[#FFEEC8]/60 px-6 py-3 text-xs font-bold uppercase tracking-[0.3em] text-[#FFEEC8] transition-colors duration-200 hover:bg-[#FFEEC8]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:bg-[#FFEEC8]/20"
             aria-label="Volver al inicio de EAR OS"
           >
             Volver

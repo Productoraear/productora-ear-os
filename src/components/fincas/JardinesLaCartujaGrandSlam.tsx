@@ -210,7 +210,7 @@ export default function JardinesLaCartujaGrandSlam({
         newBlock = {
           ...newBlock,
           title: "Inyección de Código HTML / iFrame / Widget 360",
-          htmlCode: `<div style="padding:20px; border:1px solid #ecb613; border-radius:16px; background:#08080f; text-align:center;">\n  <h3 style="color:#ecb613; font-family:sans-serif;">🏛️ Tour Virtual 360º / Contenido Embebido</h3>\n  <p style="color:#ccc; font-size:12px;">Inserta aquí tu iFrame de Matterport, Google Maps, Spotify, YouTube o cualquier Widget HTML personalizado.</p>\n</div>`
+          htmlCode: `<div style="padding:20px; border:1px solid #FFEEC8; border-radius:16px; background:#08080f; text-align:center;">\n  <h3 style="color:#FFEEC8; font-family:sans-serif;">🏛️ Tour Virtual 360º / Contenido Embebido</h3>\n  <p style="color:#ccc; font-size:12px;">Inserta aquí tu iFrame de Matterport, Google Maps, Spotify, YouTube o cualquier Widget HTML personalizado.</p>\n</div>`
         };
         break;
 
@@ -323,24 +323,24 @@ export default function JardinesLaCartujaGrandSlam({
 
   if (isLoading) {
     return (
-      <div className="w-full min-h-screen bg-[#030305] flex items-center justify-center p-8">
+      <div className="w-full min-h-screen bg-[#080807] flex items-center justify-center p-8">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-2 border-[#ecb613] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-mono text-[#ecb613]">Cargando Ficha Soberana Jardines La Cartuja...</p>
+          <div className="w-10 h-10 border-2 border-[#FFEEC8] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-mono text-[#FFEEC8]">Cargando Ficha Soberana Jardines La Cartuja...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#030305] text-white font-sans overflow-x-hidden pb-28">
+    <div className="w-full min-h-screen bg-[#080807] text-white font-sans overflow-x-hidden pb-28">
 
       {/* 🧭 ENCABEZADO SUPERIOR: SESIÓN Y MODO DE NAVEGACIÓN */}
       <div className="max-w-7xl mx-auto px-4 pt-20 sm:pt-24 pb-4">
         <header className="bg-[#08080d]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl flex flex-wrap items-center justify-between gap-4">
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ecb613]/30 to-[#ecb613]/5 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613] font-bold font-mono text-xs shadow-[0_0_15px_rgba(236,182,19,0.2)]">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFEEC8]/30 to-[#FFEEC8]/5 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8] font-bold font-mono text-xs shadow-[0_0_15px_rgba(236,182,19,0.2)]">
               EAR
             </div>
             <div>
@@ -361,13 +361,13 @@ export default function JardinesLaCartujaGrandSlam({
 
           {/* SIMULADOR DE MODO DE VISTA (SOLO SI SE HABILITA EXPLÍCITAMENTE) */}
           {allowEditToggle && (
-            <div className="flex items-center gap-2 bg-[#050508] p-1.5 rounded-xl border border-[#ecb613]/30 text-xs font-mono">
+            <div className="flex items-center gap-2 bg-[#050508] p-1.5 rounded-xl border border-[#FFEEC8]/30 text-xs font-mono">
               <span className="text-[10px] text-white/40 uppercase pl-1">Vista:</span>
               <button
                 onClick={() => setIsEditMode(false)}
                 aria-pressed={!isEditMode}
                 className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${!isEditMode
-                  ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                  ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                   : 'text-white/60 hover:text-white'
                   }`}
               >
@@ -452,14 +452,14 @@ export default function JardinesLaCartujaGrandSlam({
 
               {/* 1. HERO BANNER */}
               {block.type === 'hero' && (
-                <section className="bg-gradient-to-br from-[#0c0c16] via-[#08080f] to-[#040407] border border-[#ecb613]/40 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold mb-4">
+                <section className="bg-gradient-to-br from-[#0c0c16] via-[#08080f] to-[#040407] border border-[#FFEEC8]/40 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold mb-4">
                     <Sparkles size={14} />
                     {isEditMode ? (
                       <input
                         value={block.badgeText || ''}
                         onChange={(e) => updateBlockData(index, 'badgeText', e.target.value)}
-                        className="bg-black/50 border border-purple-400/40 rounded px-2 py-0.5 text-[#ecb613] text-xs font-mono w-72"
+                        className="bg-black/50 border border-purple-400/40 rounded px-2 py-0.5 text-[#FFEEC8] text-xs font-mono w-72"
                       />
                     ) : (
                       <span>{block.badgeText}</span>
@@ -510,7 +510,7 @@ export default function JardinesLaCartujaGrandSlam({
 
                   <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 z-10">
                     <div className="space-y-1 bg-black/60 backdrop-blur-md p-4 rounded-2xl border border-white/10 max-w-xl">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-1 rounded-md border border-[#ecb613]/20">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-1 rounded-md border border-[#FFEEC8]/20">
                         {photosList[currentPhotoIndex]?.category}
                       </span>
                       <h3 className="text-lg font-syne font-bold text-white">
@@ -522,7 +522,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <button
                         onClick={() => setCurrentPhotoIndex((prev) => (prev - 1 + photosList.length) % photosList.length)}
                         aria-label="Foto anterior del carrusel"
-                        className="p-2.5 rounded-xl bg-white/5 hover:bg-[#ecb613] hover:text-black text-white transition-all"
+                        className="p-2.5 rounded-xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black text-white transition-all"
                       >
                         <ChevronLeft size={18} aria-hidden="true" />
                       </button>
@@ -532,7 +532,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <button
                         onClick={() => setCurrentPhotoIndex((prev) => (prev + 1) % photosList.length)}
                         aria-label="Foto siguiente del carrusel"
-                        className="p-2.5 rounded-xl bg-white/5 hover:bg-[#ecb613] hover:text-black text-white transition-all"
+                        className="p-2.5 rounded-xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black text-white transition-all"
                       >
                         <ChevronRight size={18} aria-hidden="true" />
                       </button>
@@ -630,7 +630,7 @@ export default function JardinesLaCartujaGrandSlam({
                     )}
                     {block.mediaType === 'audio' && (
                       <div className="bg-[#0b0b12] p-4 rounded-2xl border border-white/10 flex items-center gap-4">
-                        <Music className="text-[#ecb613]" size={24} />
+                        <Music className="text-[#FFEEC8]" size={24} />
                         <audio controls className="w-full">
                           <source src={block.mediaUrl} type="audio/mpeg" />
                         </audio>
@@ -667,7 +667,7 @@ export default function JardinesLaCartujaGrandSlam({
 
               {/* 6. BANNER CTA Y BOTÓN PERSONALIZADO */}
               {block.type === 'cta_banner' && (
-                <section className="bg-gradient-to-r from-[#ecb613]/20 via-[#08080f] to-[#ecb613]/20 border border-[#ecb613]/40 rounded-3xl p-6 text-center space-y-3">
+                <section className="bg-gradient-to-r from-[#FFEEC8]/20 via-[#08080f] to-[#FFEEC8]/20 border border-[#FFEEC8]/40 rounded-3xl p-6 text-center space-y-3">
                   {isEditMode ? (
                     <div className="space-y-2 text-xs font-mono">
                       <input
@@ -683,7 +683,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <input
                         value={block.buttonText || ''}
                         onChange={(e) => updateBlockData(index, 'buttonText', e.target.value)}
-                        className="w-full bg-black/60 border border-purple-400/40 rounded px-3 py-1 text-[#ecb613] font-bold"
+                        className="w-full bg-black/60 border border-purple-400/40 rounded px-3 py-1 text-[#FFEEC8] font-bold"
                       />
                     </div>
                   ) : (
@@ -692,7 +692,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <p className="text-xs text-white/70 font-mono">{block.subtext}</p>
                       <button
                         onClick={() => setIsDepositModalOpen(true)}
-                        className="mt-2 py-3 px-8 bg-[#ecb613] hover:bg-[#d4af37] text-black font-syne font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all"
+                        className="mt-2 py-3 px-8 bg-[#FFEEC8] hover:bg-[#FFEEC8] text-black font-syne font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all"
                       >
                         {block.buttonText}
                       </button>
@@ -739,7 +739,7 @@ export default function JardinesLaCartujaGrandSlam({
                 <section className="bg-[#08080f] border border-white/10 rounded-3xl p-6 space-y-5 shadow-2xl">
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
                     <h3 className="text-base font-syne font-bold uppercase text-white flex items-center gap-2">
-                      <Award className="text-[#ecb613]" size={20} /> {block.title}
+                      <Award className="text-[#FFEEC8]" size={20} /> {block.title}
                     </h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -747,7 +747,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <div key={i} className="bg-white/[0.03] border border-white/10 p-4 rounded-2xl space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="font-bold text-xs sm:text-sm text-white font-syne">{item.title}</h4>
-                          <span className="font-mono text-xs font-bold text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-md border border-[#ecb613]/20">
+                          <span className="font-mono text-xs font-bold text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-md border border-[#FFEEC8]/20">
                             {item.price}
                           </span>
                         </div>
@@ -760,10 +760,10 @@ export default function JardinesLaCartujaGrandSlam({
 
               {/* 10. CONFIGURADOR */}
               {block.type === 'configurator' && (
-                <section className="bg-[#06060a] border border-[#ecb613]/30 rounded-3xl p-6 space-y-6 shadow-2xl">
+                <section className="bg-[#06060a] border border-[#FFEEC8]/30 rounded-3xl p-6 space-y-6 shadow-2xl">
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
                     <h3 className="text-base font-syne font-bold uppercase text-white flex items-center gap-2">
-                      <Sliders size={18} className="text-[#ecb613]" /> {block.title}
+                      <Sliders size={18} className="text-[#FFEEC8]" /> {block.title}
                     </h3>
                   </div>
 
@@ -777,12 +777,12 @@ export default function JardinesLaCartujaGrandSlam({
                               key={sp.id}
                               onClick={() => setSelectedSpace(sp.id as any)}
                               className={`p-3 rounded-2xl border text-left transition-all ${selectedSpace === sp.id
-                                ? 'border-[#ecb613] bg-[#ecb613]/10 text-white font-bold'
+                                ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 text-white font-bold'
                                 : 'border-white/10 bg-white/5 text-white/60 hover:text-white'
                                 }`}
                             >
                               <div className="text-[11px] leading-tight">{sp.name}</div>
-                              <div className="text-[10px] text-[#ecb613] font-bold mt-1">{sp.baseFee} €</div>
+                              <div className="text-[10px] text-[#FFEEC8] font-bold mt-1">{sp.baseFee} €</div>
                             </button>
                           ))}
                         </div>
@@ -791,7 +791,7 @@ export default function JardinesLaCartujaGrandSlam({
                       <div>
                         <div className="flex justify-between items-center mb-1.5">
                           <label className="text-white/70 font-bold uppercase">2. Invitados ({guestsCount} Pax):</label>
-                          <span className="text-[#ecb613] font-bold text-sm font-mono">{guestsCount} Pax</span>
+                          <span className="text-[#FFEEC8] font-bold text-sm font-mono">{guestsCount} Pax</span>
                         </div>
                         <input
                           type="range"
@@ -802,7 +802,7 @@ export default function JardinesLaCartujaGrandSlam({
                           onChange={(e) => setGuestsCount(Number(e.target.value))}
                           aria-label="Número de invitados"
                           aria-valuetext={`${guestsCount} invitados`}
-                          className="w-full accent-[#ecb613] cursor-pointer"
+                          className="w-full accent-[#FFEEC8] cursor-pointer"
                         />
                       </div>
                     </div>
@@ -819,13 +819,13 @@ export default function JardinesLaCartujaGrandSlam({
                         </div>
                         <div className="pt-3 border-t border-white/10 flex justify-between text-base font-bold text-white">
                           <span>Presupuesto Estimado:</span>
-                          <span className="text-[#ecb613] text-lg font-mono">{totalPrice.toLocaleString('es-ES')} €</span>
+                          <span className="text-[#FFEEC8] text-lg font-mono">{totalPrice.toLocaleString('es-ES')} €</span>
                         </div>
                       </div>
 
                       <button
                         onClick={() => setIsDepositModalOpen(true)}
-                        className="w-full py-4 px-4 bg-gradient-to-r from-[#ecb613] via-[#d4af37] to-[#ecb613] hover:brightness-110 text-black font-syne font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2"
+                        className="w-full py-4 px-4 bg-gradient-to-r from-[#FFEEC8] via-[#FFEEC8] to-[#FFEEC8] hover:brightness-110 text-black font-syne font-black text-sm uppercase tracking-wider rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2"
                       >
                         <Lock size={18} />
                         Bloquear Fecha con 100,00 €
@@ -839,7 +839,7 @@ export default function JardinesLaCartujaGrandSlam({
               {block.type === 'faqs' && (
                 <section className="bg-[#08080f] border border-white/10 rounded-3xl p-6 space-y-4 shadow-2xl">
                   <h3 className="text-base font-syne font-bold uppercase text-white flex items-center gap-2">
-                    <HelpCircle size={18} className="text-[#ecb613]" /> {block.title}
+                    <HelpCircle size={18} className="text-[#FFEEC8]" /> {block.title}
                   </h3>
                   <div className="space-y-3">
                     {block.faqs?.map((faq: any, i: number) => (
@@ -850,7 +850,7 @@ export default function JardinesLaCartujaGrandSlam({
                           className="w-full p-4 text-left font-bold text-xs sm:text-sm text-white flex justify-between items-center font-syne"
                         >
                           <span>{faq.question}</span>
-                          {activeFaq === i ? <ChevronUp size={16} className="text-[#ecb613]" aria-hidden="true" /> : <ChevronDown size={16} className="text-white/40" aria-hidden="true" />}
+                          {activeFaq === i ? <ChevronUp size={16} className="text-[#FFEEC8]" aria-hidden="true" /> : <ChevronDown size={16} className="text-white/40" aria-hidden="true" />}
                         </button>
                         {activeFaq === i && (
                           <div className="p-4 pt-0 text-xs text-white/70 leading-relaxed font-sans border-t border-white/5">
@@ -971,7 +971,7 @@ export default function JardinesLaCartujaGrandSlam({
                 onClick={() => addNewBlock('cta_banner')}
                 className="p-3 rounded-2xl bg-white/5 hover:bg-purple-900/40 border border-white/10 hover:border-purple-500 text-left text-white transition-all flex items-start gap-2.5"
               >
-                <Sparkles size={20} className="text-[#ecb613] shrink-0 mt-0.5" />
+                <Sparkles size={20} className="text-[#FFEEC8] shrink-0 mt-0.5" />
                 <div>
                   <div className="font-bold">Banner CTA / Botón</div>
                   <div className="text-[10px] text-white/50">Llamada a la acción y botones de pago.</div>
@@ -996,13 +996,13 @@ export default function JardinesLaCartujaGrandSlam({
       {/* MODAL RESERVA STRIPE */}
       {isDepositModalOpen && (
         <div role="presentation" className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Reserva inmutable con depósito Stripe" className="bg-[#0b0b12] border border-[#ecb613]/50 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+          <div role="dialog" aria-modal="true" aria-label="Reserva inmutable con depósito Stripe" className="bg-[#0b0b12] border border-[#FFEEC8]/50 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
             <button onClick={() => setIsDepositModalOpen(false)} className="absolute top-5 right-5 text-white/40 hover:text-white">
               <X size={20} />
             </button>
             <div className="space-y-4 font-mono text-xs">
               <h3 className="font-syne font-bold text-lg text-white">Reserva Garantizada</h3>
-              <p className="text-[#ecb613]">Depósito de Bloqueo 100,00 € Stripe (reserva segura)</p>
+              <p className="text-[#FFEEC8]">Depósito de Bloqueo 100,00 € Stripe (reserva segura)</p>
               <div className="bg-white/5 p-4 rounded-xl space-y-2 border border-white/10">
                 <div className="flex justify-between">
                   <span>Espacio:</span>
@@ -1010,7 +1010,7 @@ export default function JardinesLaCartujaGrandSlam({
                 </div>
                 <div className="flex justify-between">
                   <span>Total Estimado:</span>
-                  <span className="text-[#ecb613] font-bold">{totalPrice.toLocaleString('es-ES')} €</span>
+                  <span className="text-[#FFEEC8] font-bold">{totalPrice.toLocaleString('es-ES')} €</span>
                 </div>
                 <div className="text-[10px] text-white/50 pt-2 border-t border-white/10">
                   🔐 Sello de publicación: {publishedHash}
@@ -1020,7 +1020,7 @@ export default function JardinesLaCartujaGrandSlam({
                 onClick={() => {
                   window.location.assign('/reservar/solista?origen=jardines-la-cartuja');
                 }}
-                className="w-full py-4 bg-[#ecb613] text-black font-syne font-black rounded-xl uppercase tracking-wider"
+                className="w-full py-4 bg-[#FFEEC8] text-black font-syne font-black rounded-xl uppercase tracking-wider"
               >
                 Continuar al pago seguro · 100 €
               </button>

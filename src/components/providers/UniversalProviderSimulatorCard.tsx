@@ -97,12 +97,12 @@ export function UniversalProviderSimulatorCard({
         }
       : simulation.elasticFit.verdict === 'ENCAJE_ELASTICO'
         ? {
-            badge: 'bg-amber-500/15 border-amber-500/40 text-[#ecb613]',
-            bar: 'bg-[#ecb613]',
+            badge: 'bg-amber-500/15 border-amber-500/40 text-[#FFEEC8]',
+            bar: 'bg-[#FFEEC8]',
           }
         : {
-            badge: 'bg-[#D94F4F]/15 border-[#D94F4F]/40 text-[#D94F4F]',
-            bar: 'bg-[#D94F4F]',
+            badge: 'bg-[#E5412D]/15 border-[#E5412D]/40 text-[#E5412D]',
+            bar: 'bg-[#E5412D]',
           };
 
   const menus = provider.menus ?? [];
@@ -117,11 +117,11 @@ export function UniversalProviderSimulatorCard({
       {/* Cabecera Anti-Fricción */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
             <Calculator className="w-3.5 h-3.5" /> Motor Magia Negra · Simulación en Tiempo Real
           </div>
           <h3 className="text-xl sm:text-2xl font-extrabold text-white font-syne tracking-tight">
-            Calculadora & Matching Elástico — <span className="text-[#ecb613]">{provider.name}</span>
+            Calculadora & Matching Elástico — <span className="text-[#FFEEC8]">{provider.name}</span>
           </h3>
           <p className="text-xs sm:text-sm text-zinc-400">
             {simulation.archetypeLabel} · <span className="font-mono text-zinc-300">{simulation.signatureHash}</span> · Cero anuncios de competidores en esta ficha.
@@ -141,7 +141,7 @@ export function UniversalProviderSimulatorCard({
       {/* Controles Interactivos + Desglose */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Columna Izquierda: Sliders de Simulación */}
-        <div className="lg:col-span-7 space-y-5 bg-[#030305]/90 p-5 rounded-2xl border border-white/10">
+        <div className="lg:col-span-7 space-y-5 bg-[#080807]/90 p-5 rounded-2xl border border-white/10">
           {/* Selector de Menú si el proveedor tiene cartas oficiales */}
           {menus.length > 0 && (
             <div className="space-y-2">
@@ -156,13 +156,13 @@ export function UniversalProviderSimulatorCard({
                     onClick={() => setSelectedMenuIndex(idx)}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       selectedMenuIndex === idx
-                        ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                        ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white'
                         : 'bg-zinc-900/60 border-white/10 text-zinc-400 hover:text-white'
                     }`}
                   >
                     <div className="text-xs font-bold flex items-center justify-between">
                       <span>{menu.name}</span>
-                      <span className="font-mono text-[#ecb613]">{menu.pricePerPaxEur} €/pax</span>
+                      <span className="font-mono text-[#FFEEC8]">{menu.pricePerPaxEur} €/pax</span>
                     </div>
                   </button>
                 ))}
@@ -174,7 +174,7 @@ export function UniversalProviderSimulatorCard({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-zinc-300 flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-[#ecb613]" /> Número de Invitados (Pax)
+                <Users className="w-3.5 h-3.5 text-[#FFEEC8]" /> Número de Invitados (Pax)
               </span>
               <span className="text-white font-bold text-sm">{guestsPax} invitados</span>
             </div>
@@ -186,7 +186,7 @@ export function UniversalProviderSimulatorCard({
               value={guestsPax}
               onChange={(e) => setGuestsPax(Number(e.target.value))}
               aria-label="Número de invitados"
-              className="w-full accent-[#ecb613] cursor-pointer"
+              className="w-full accent-[#FFEEC8] cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>20 pax (Íntimo)</span>
@@ -199,7 +199,7 @@ export function UniversalProviderSimulatorCard({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-zinc-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" /> Presupuesto Total de la Boda / Evento
+                <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" /> Presupuesto Total de la Boda / Evento
               </span>
               <span className="text-white font-bold text-sm">
                 {coupleBudgetEur.toLocaleString('es-ES')} €
@@ -213,7 +213,7 @@ export function UniversalProviderSimulatorCard({
               value={coupleBudgetEur}
               onChange={(e) => setCoupleBudgetEur(Number(e.target.value))}
               aria-label="Presupuesto total del evento"
-              className="w-full accent-[#ecb613] cursor-pointer"
+              className="w-full accent-[#FFEEC8] cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-zinc-500">
               <span>4.000 €</span>
@@ -226,9 +226,9 @@ export function UniversalProviderSimulatorCard({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-zinc-300 flex items-center gap-1.5">
-                <Sliders className="w-3.5 h-3.5 text-[#ecb613]" /> Flexibilidad de Matching (Tolerancia Elástica)
+                <Sliders className="w-3.5 h-3.5 text-[#FFEEC8]" /> Flexibilidad de Matching (Tolerancia Elástica)
               </span>
-              <span className="text-[#ecb613] font-bold">±{tolerancePct}%</span>
+              <span className="text-[#FFEEC8] font-bold">±{tolerancePct}%</span>
             </div>
             <div className="grid grid-cols-4 gap-2">
               {ELASTIC_TOLERANCE_STEPS.map((step) => (
@@ -238,7 +238,7 @@ export function UniversalProviderSimulatorCard({
                   onClick={() => setTolerancePct(step)}
                   className={`py-2 rounded-xl font-mono text-xs font-bold border transition-all ${
                     tolerancePct === step
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md'
                       : 'bg-zinc-900/70 text-zinc-400 border-white/10 hover:text-white'
                   }`}
                 >
@@ -254,7 +254,7 @@ export function UniversalProviderSimulatorCard({
               <div className="space-y-1.5">
                 <div className="flex justify-between text-[11px] font-mono text-zinc-300">
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-[#ecb613]" /> Distancia desde {simulation.acousticLogistics.originLabel}
+                    <MapPin className="w-3 h-3 text-[#FFEEC8]" /> Distancia desde {simulation.acousticLogistics.originLabel}
                   </span>
                   <span className="font-bold text-white">{distanceKm} km</span>
                 </div>
@@ -266,7 +266,7 @@ export function UniversalProviderSimulatorCard({
                   value={distanceKm}
                   onChange={(e) => setDistanceKm(Number(e.target.value))}
                   aria-label="Distancia en kilómetros"
-                  className="w-full accent-[#ecb613] cursor-pointer"
+                  className="w-full accent-[#FFEEC8] cursor-pointer"
                 />
                 <span className="text-[10px] font-mono text-zinc-500 block">
                   {simulation.acousticLogistics.freeKmIncluded} km exentos · {simulation.acousticLogistics.kmRateEur.toFixed(2).replace('.', ',')} €/km adicional
@@ -286,7 +286,7 @@ export function UniversalProviderSimulatorCard({
                   value={durationHours}
                   onChange={(e) => setDurationHours(Number(e.target.value))}
                   aria-label="Duración en horas"
-                  className="w-full accent-[#ecb613] cursor-pointer"
+                  className="w-full accent-[#FFEEC8] cursor-pointer"
                 />
                 <span className="text-[10px] font-mono text-zinc-500 block">
                   Rider: {simulation.acousticLogistics.wattsRequired} W (&lt; {simulation.acousticLogistics.maxSplDb} dB SPL)
@@ -297,7 +297,7 @@ export function UniversalProviderSimulatorCard({
         </div>
 
         {/* Columna Derecha: Recibo Financiero SSOT & CTAs */}
-        <div className="lg:col-span-5 bg-[#030305] p-5 rounded-2xl border border-[#ecb613]/30 space-y-4">
+        <div className="lg:col-span-5 bg-[#080807] p-5 rounded-2xl border border-[#FFEEC8]/30 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase text-zinc-500 block">
@@ -364,7 +364,7 @@ export function UniversalProviderSimulatorCard({
             </div>
             <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500">
               <span className="flex items-center gap-1">
-                <Volume2 className="w-3 h-3 text-[#ecb613]" /> {simulation.acousticLogistics.wattsRequired} W · máx {simulation.acousticLogistics.maxSplDb} dB SPL
+                <Volume2 className="w-3 h-3 text-[#FFEEC8]" /> {simulation.acousticLogistics.wattsRequired} W · máx {simulation.acousticLogistics.maxSplDb} dB SPL
               </span>
               <span>contratación directa transparente: {simulation.split.provider80Eur.toLocaleString('es-ES')} € proveedor</span>
             </div>
@@ -375,7 +375,7 @@ export function UniversalProviderSimulatorCard({
             <Link
               href={calendarHref}
               data-ear-track="deposit-lock"
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
+              className="w-full py-3.5 px-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-amber-500/20"
             >
               <Calendar className="w-4 h-4" />
               <span>Bloquear Fecha en Calendario ({simulation.depositLockEur} € deducibles)</span>
@@ -386,7 +386,7 @@ export function UniversalProviderSimulatorCard({
                 href={contractHref}
                 className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#ecb613]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 <span>Ver Contrato 2h</span>
               </Link>
 

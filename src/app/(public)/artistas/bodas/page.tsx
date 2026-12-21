@@ -106,7 +106,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
   };
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#ecb613]/30 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans antialiased selection:bg-[#FFEEC8]/30 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -141,7 +141,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a
               href="#reserva"
-              className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#ecb613] text-black text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#f5c93a] hover:scale-[1.03] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.6)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#FFEEC8] text-black text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#f5c93a] hover:scale-[1.03] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.6)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <Sparkles
                 size={14}
@@ -151,7 +151,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
             </a>
             <a
               href="#repertorio"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/80 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 hover:border-white/40 hover:text-white hover:bg-white/5 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white/80 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 hover:border-white/40 hover:text-white hover:bg-white/5 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <Music2
                 size={14}
@@ -181,9 +181,9 @@ export default function ArtistasBodasPage(): React.JSX.Element {
                 return (
                   <li
                     key={spec.id}
-                    className="group flex items-start gap-3 p-3 rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-300 hover:border-[#ecb613]/30 hover:bg-white/[0.04] hover:-translate-y-0.5"
+                    className="group flex items-start gap-3 p-3 rounded-2xl border border-white/5 bg-white/[0.02] transition-all duration-300 hover:border-[#FFEEC8]/30 hover:bg-white/[0.04] hover:-translate-y-0.5"
                   >
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ecb613]/10 text-[#ecb613] transition-colors duration-300 group-hover:bg-[#ecb613]/20">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] transition-colors duration-300 group-hover:bg-[#FFEEC8]/20">
                       <Icon size={14} />
                     </span>
                     <div className="min-w-0">
@@ -200,9 +200,9 @@ export default function ArtistasBodasPage(): React.JSX.Element {
             </ul>
           </div>
 
-          <div className="group bg-white/5 border border-white/10 rounded-3xl p-8 space-y-4 transition-all duration-500 hover:bg-white/[0.07] hover:border-[#ecb613]/30 hover:shadow-[0_0_60px_-20px_rgba(236,182,19,0.35)]">
+          <div className="group bg-white/5 border border-white/10 rounded-3xl p-8 space-y-4 transition-all duration-500 hover:bg-white/[0.07] hover:border-[#FFEEC8]/30 hover:shadow-[0_0_60px_-20px_rgba(236,182,19,0.35)]">
             <ShieldCheck
-              className="text-[#ecb613] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+              className="text-[#FFEEC8] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
               size={36}
             />
             <h3 className="text-lg font-black uppercase">Reserva Protegida</h3>
@@ -213,7 +213,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
             </p>
             <a
               href="#reserva"
-              className="group/cta inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#ecb613] transition-all duration-300 hover:text-[#f5c93a] hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 rounded"
+              className="group/cta inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-[#FFEEC8] transition-all duration-300 hover:text-[#f5c93a] hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 rounded"
             >
               Asegurar fecha
               <span

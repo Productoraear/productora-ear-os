@@ -4,7 +4,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  * Presentación compartida de los departamentos del estudio: estado honesto (AF-1),
  * tarjetas KPI y secciones con cabecera. Sin hooks → seguro en Server Components.
- * Estética: fondo #030305, un acento (#ecb613), cero emojis (INV-21), cero `any`.
+ * Estética: fondo #080807, un acento (#FFEEC8), cero emojis (INV-21), cero `any`.
  * ════════════════════════════════════════════════════════════════════════════
  */
 import type { ReactNode } from 'react';
@@ -21,7 +21,7 @@ export function StatusBadge({ source }: { source: SourceState }) {
   }
   if (source === 'demo') {
     return (
-      <span className="rounded-full border border-[#ecb613]/25 bg-[#ecb613]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#ecb613]">
+      <span className="rounded-full border border-[#FFEEC8]/25 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#FFEEC8]">
         source: demo
       </span>
     );
@@ -37,7 +37,7 @@ export function Card({ icon, children }: { icon?: ReactNode; children: ReactNode
   return (
     <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-5">
       {icon !== undefined && (
-        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#ecb613]">{icon}</div>
+        <div className="mb-4 inline-flex rounded-xl bg-white/5 p-2.5 text-[#FFEEC8]">{icon}</div>
       )}
       {children}
     </div>
@@ -70,7 +70,7 @@ export function SectionCard({
   return (
     <section className="overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02]">
       <header className="flex items-center gap-2.5 border-b border-white/5 px-5 py-4">
-        {icon !== undefined && <span className="text-[#ecb613]">{icon}</span>}
+        {icon !== undefined && <span className="text-[#FFEEC8]">{icon}</span>}
         <h3 className="text-xs font-black uppercase tracking-wider">{title}</h3>
       </header>
       <div className="p-5">{children}</div>
@@ -88,7 +88,7 @@ export function EmptyInline({ message }: { message: string }) {
 }
 
 export const FIELD_CLASS =
-  'w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#ecb613]/50';
+  'w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/80 placeholder:text-white/30 outline-none focus:border-[#FFEEC8]/50';
 
 /** Formateador monetario determinista para céntimos (0 `any`, sin Intl). */
 export function formatCents(cents: number): string {

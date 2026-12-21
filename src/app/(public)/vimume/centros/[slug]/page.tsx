@@ -71,7 +71,7 @@ export default async function CentroSlugPage({ params }: Props) {
             <span className="text-zinc-400">Desescalada agitación</span>
           </div>
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-            <span className="text-[#ecb613] block text-lg font-bold">SROI 4.85x</span>
+            <span className="text-[#FFEEC8] block text-lg font-bold">SROI 4.85x</span>
             <span className="text-zinc-400">Retorno social auditado</span>
           </div>
         </div>

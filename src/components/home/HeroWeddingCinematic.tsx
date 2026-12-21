@@ -168,10 +168,10 @@ export function HeroWeddingCinematic() {
                 className="h-72 w-full object-cover sm:h-96 lg:h-[520px]"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/40 to-transparent" />
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-black/70 px-3 py-1.5 backdrop-blur-md">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#ecb613]" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/40 to-transparent" />
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-black/70 px-3 py-1.5 backdrop-blur-md">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#FFEEC8]" />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]">
                   Directo · Toledo &amp; Madrid
                 </span>
               </div>
@@ -194,7 +194,7 @@ export function HeroWeddingCinematic() {
                 </figure>
 
                 <div className="min-w-0 flex-1">
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]">
                     <Volume2 size={12} aria-hidden="true" />
                     Audición real de la voz de Edwin
                   </p>
@@ -210,8 +210,8 @@ export function HeroWeddingCinematic() {
                           aria-label={`Escuchar píldora ${pill.label}`}
                           className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs font-bold transition-all duration-300 ease-out ${
                             active
-                              ? 'border-[#ecb613] bg-[#ecb613] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
-                              : 'border-white/15 bg-white/5 text-white hover:border-[#ecb613]/60 hover:bg-white/10'
+                              ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black shadow-[0_0_18px_rgba(236,182,19,0.35)]'
+                              : 'border-white/15 bg-white/5 text-white hover:border-[#FFEEC8]/60 hover:bg-white/10'
                           }`}
                         >
                           {active ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
@@ -231,13 +231,13 @@ export function HeroWeddingCinematic() {
           {/* ═══ COLUMNA DE CONVERSIÓN: titular + precio + formulario ═══ */}
           <div className="order-1 lg:order-2">
             <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-200">
-              <ShieldCheck size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <ShieldCheck size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Reserva sin riesgo · Garantía de reembolso 100% en 24h
             </p>
 
             <h1 className="font-syne text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl xl:text-5xl">
               Música de Película para tu Boda{' '}
-              <span className="bg-gradient-to-r from-[#ecb613] to-[#f5c538] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FFEEC8] to-[#f5c538] bg-clip-text text-transparent">
                 · Voz Lírica y Mariachi en Directo
               </span>
             </h1>
@@ -248,8 +248,8 @@ export function HeroWeddingCinematic() {
             </p>
 
             {/* Precio en el primer milímetro */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/5 px-4 py-3">
-              <span className="font-syne text-2xl font-extrabold text-[#ecb613]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 px-4 py-3">
+              <span className="font-syne text-2xl font-extrabold text-[#FFEEC8]">
                 Desde {TARIFA_BASE_SOLISTA_EUR} €
               </span>
               <span className="font-mono text-[11px] uppercase tracking-wide text-neutral-200 font-medium">
@@ -273,7 +273,7 @@ export function HeroWeddingCinematic() {
                     min={todayIso}
                     onChange={(e) => setEventDate(e.target.value)}
                     required
-                    className="w-full rounded-xl border border-white/20 bg-black/60 px-3 py-3 font-sans text-sm text-white outline-none transition-colors focus:border-[#ecb613]"
+                    className="w-full rounded-xl border border-white/20 bg-black/60 px-3 py-3 font-sans text-sm text-white outline-none transition-colors focus:border-[#FFEEC8]"
                   />
                 </label>
 
@@ -288,7 +288,7 @@ export function HeroWeddingCinematic() {
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="+34 600 000 000"
                     required
-                    className="w-full rounded-xl border border-white/20 bg-black/60 px-3 py-3 font-sans text-sm text-white placeholder-neutral-400 outline-none transition-colors focus:border-[#ecb613]"
+                    className="w-full rounded-xl border border-white/20 bg-black/60 px-3 py-3 font-sans text-sm text-white placeholder-neutral-400 outline-none transition-colors focus:border-[#FFEEC8]"
                   />
                 </label>
               </div>
@@ -301,7 +301,7 @@ export function HeroWeddingCinematic() {
 
               <button
                 type="submit"
-                className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-3 font-mono text-sm font-black uppercase tracking-wide text-black shadow-[0_0_30px_rgba(236,182,19,0.35)] transition-all duration-300 ease-out hover:scale-[1.02] hover:bg-[#f5c538] active:scale-[0.98]"
+                className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-3 font-mono text-sm font-black uppercase tracking-wide text-black shadow-[0_0_30px_rgba(236,182,19,0.35)] transition-all duration-300 ease-out hover:scale-[1.02] hover:bg-[#f5c538] active:scale-[0.98]"
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 Bloquear mi Fecha sin Riesgo
@@ -315,11 +315,11 @@ export function HeroWeddingCinematic() {
             {/* Micro-confianza */}
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-wide text-neutral-300 font-medium">
               <span className="inline-flex items-center gap-1.5">
-                <Clock size={12} className="text-[#ecb613]" aria-hidden="true" />
+                <Clock size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                 Respuesta WhatsApp &lt; 10 min
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin size={12} className="text-[#ecb613]" aria-hidden="true" />
+                <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                 Equipo propio EAR · {CENTRALITA_EAR_OS}
               </span>
             </div>

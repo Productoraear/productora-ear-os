@@ -66,8 +66,8 @@ const GAUGE_RADIUS = 118;
 const NEEDLE_RADIUS = 95;
 
 const COLOR_GREEN = '#10b981';
-const COLOR_AMBER = '#ecb613';
-const COLOR_RUBY = '#D94F4F';
+const COLOR_AMBER = '#FFEEC8';
+const COLOR_RUBY = '#E5412D';
 const COLOR_NEUTRAL = '#3f3f46';
 
 type MeterStatus = 'idle' | 'requesting' | 'active' | 'denied' | 'unsupported';
@@ -340,12 +340,12 @@ export default function AcousticConscienceMeter() {
                 onClick={() => setSelectedContextId(ctx.id)}
                 className={`rounded-2xl border p-4 text-left transition-all duration-300 ${
                   selected
-                    ? 'border-[#ecb613]/60 bg-[#ecb613]/10'
+                    ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/10'
                     : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                 }`}
               >
                 <p className="m-0 text-sm font-semibold text-white">{ctx.label}</p>
-                <p className="m-0 mt-1 font-mono text-xs text-[#ecb613]">{ctx.rangeText}</p>
+                <p className="m-0 mt-1 font-mono text-xs text-[#FFEEC8]">{ctx.rangeText}</p>
                 <p className="m-0 mt-1 text-xs text-[#a1a1aa]">{ctx.description}</p>
               </button>
             );
@@ -419,7 +419,7 @@ export default function AcousticConscienceMeter() {
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
             <p className="m-0 text-xs uppercase tracking-[0.2em] text-[#a1a1aa]">Pico máximo</p>
-            <p className="m-0 mt-1 font-mono text-2xl font-bold text-[#D94F4F]">
+            <p className="m-0 mt-1 font-mono text-2xl font-bold text-[#E5412D]">
               {formatDb(peakDb)} dBA
             </p>
           </div>
@@ -453,7 +453,7 @@ export default function AcousticConscienceMeter() {
             <button
               type="button"
               onClick={stop}
-              className="inline-flex items-center justify-center rounded-2xl border border-[#D94F4F]/50 bg-[#D94F4F]/10 px-6 py-3 text-sm font-semibold text-[#D94F4F] transition-all duration-300 hover:bg-[#D94F4F]/20"
+              className="inline-flex items-center justify-center rounded-2xl border border-[#E5412D]/50 bg-[#E5412D]/10 px-6 py-3 text-sm font-semibold text-[#E5412D] transition-all duration-300 hover:bg-[#E5412D]/20"
             >
               Detener medición
             </button>
@@ -461,7 +461,7 @@ export default function AcousticConscienceMeter() {
             <button
               type="button"
               onClick={start}
-              className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-[#030305] transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-[#080807] transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
             >
               Iniciar medición de sonido
             </button>
@@ -478,13 +478,13 @@ export default function AcousticConscienceMeter() {
 
         {/* Estado pedagógico de permisos */}
         {status === 'denied' && (
-          <p className="m-0 mt-4 rounded-2xl border border-[#D94F4F]/30 bg-[#D94F4F]/10 p-4 text-sm text-[#fecaca]">
+          <p className="m-0 mt-4 rounded-2xl border border-[#E5412D]/30 bg-[#E5412D]/10 p-4 text-sm text-[#fecaca]">
             Permiso de micrófono denegado. Actívalo en la configuración del navegador y vuelve a
             intentarlo. Sin tu permiso explícito, no se captura ningún audio.
           </p>
         )}
         {status === 'unsupported' && (
-          <p className="m-0 mt-4 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 p-4 text-sm text-[#fde68a]">
+          <p className="m-0 mt-4 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 p-4 text-sm text-[#fde68a]">
             Tu navegador no soporta Web Audio API o el acceso al micrófono. Prueba con Chrome, Edge
             o Safari actualizados y una conexión segura (HTTPS).
           </p>

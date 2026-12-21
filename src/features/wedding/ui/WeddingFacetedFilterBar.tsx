@@ -34,13 +34,13 @@ export function WeddingFacetedFilterBar({
     <div className="sticky top-20 z-30 rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
       <div className="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-white/5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <SlidersHorizontal className="w-4 h-4 text-[#ecb613] shrink-0" />
+          <SlidersHorizontal className="w-4 h-4 text-[#FFEEC8] shrink-0" />
           <span className="text-[10px] font-mono font-black uppercase tracking-[0.25em] text-white/40 truncate">
             Filtros de búsqueda
           </span>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <BadgeCheck className="w-4 h-4 text-[#ecb613]" />
+          <BadgeCheck className="w-4 h-4 text-[#FFEEC8]" />
           <span className="text-xs font-mono text-white/70">
             {totalResults.toLocaleString('es-ES')} opciones
           </span>
@@ -62,8 +62,8 @@ export function WeddingFacetedFilterBar({
                 aria-pressed={active}
                 className={`px-4 py-2 rounded-2xl border text-xs font-bold tracking-wide transition-all duration-300 ease-out cursor-pointer ${
                   active
-                    ? 'bg-[#ecb613] text-black border-transparent shadow-[0_0_20px_rgba(236,182,19,0.35)]'
-                    : 'bg-white/[0.03] text-white/70 border-white/10 hover:border-[#ecb613]/50 hover:text-white'
+                    ? 'bg-[#FFEEC8] text-black border-transparent shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                    : 'bg-white/[0.03] text-white/70 border-white/10 hover:border-[#FFEEC8]/50 hover:text-white'
                 }`}
               >
                 <span className="font-mono">{tier.glyph}</span>
@@ -75,8 +75,8 @@ export function WeddingFacetedFilterBar({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <label className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#ecb613]/40 cursor-pointer">
-            <CalendarDays className="w-4 h-4 text-[#ecb613] shrink-0" />
+          <label className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#FFEEC8]/40 cursor-pointer">
+            <CalendarDays className="w-4 h-4 text-[#FFEEC8] shrink-0" />
             <div className="flex flex-col flex-1">
               <span className="text-[10px] font-mono font-black uppercase tracking-widest text-white/40">Fecha</span>
               <input
@@ -88,8 +88,8 @@ export function WeddingFacetedFilterBar({
             </div>
           </label>
 
-          <div className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#ecb613]/40">
-            <MapPin className="w-4 h-4 text-[#ecb613] shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#FFEEC8]/40">
+            <MapPin className="w-4 h-4 text-[#FFEEC8] shrink-0" />
             <div className="flex flex-col flex-1">
               <span className="text-[10px] font-mono font-black uppercase tracking-widest text-white/40">Radio (km)</span>
               <select
@@ -104,8 +104,8 @@ export function WeddingFacetedFilterBar({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#ecb613]/40">
-            <Clock className="w-4 h-4 text-[#ecb613] shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 transition-all duration-300 hover:border-[#FFEEC8]/40">
+            <Clock className="w-4 h-4 text-[#FFEEC8] shrink-0" />
             <div className="flex flex-col flex-1">
               <span className="text-[10px] font-mono font-black uppercase tracking-widest text-white/40">Momento</span>
               <select

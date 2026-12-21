@@ -89,7 +89,7 @@ export default function AdminCalibratorProxy({ initialVendors = [] }: AdminCalib
             {/* Cabecera */}
             <div className="p-5 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#ecb613] uppercase tracking-widest font-black">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest font-black">
                         <ShieldCheck size={13} aria-hidden="true" focusable="false" />
                         <span>Gestión Delegada · EAR OS Admin</span>
                     </div>
@@ -112,7 +112,7 @@ export default function AdminCalibratorProxy({ initialVendors = [] }: AdminCalib
                         placeholder="Buscar proveedor…"
                         aria-label="Buscar proveedor por nombre, categoría o provincia"
                         aria-controls="admin-calibrator-vendor-list"
-                        className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
                     />
                 </div>
             </div>
@@ -152,7 +152,7 @@ export default function AdminCalibratorProxy({ initialVendors = [] }: AdminCalib
                                             role="option"
                                             aria-label={`Seleccionar proveedor ${displayName}, categoría ${v.category ?? 'Finca'}, provincia ${v.province ?? 'España'}`}
                                             className={`w-full text-left px-4 py-3 transition-colors ${isSelected
-                                                ? 'bg-[#ecb613]/10 border-l-2 border-[#ecb613]'
+                                                ? 'bg-[#FFEEC8]/10 border-l-2 border-[#FFEEC8]'
                                                 : 'hover:bg-white/5 border-l-2 border-transparent'
                                                 }`}
                                         >

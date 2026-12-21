@@ -190,7 +190,7 @@ export const GrowthMasteryVault: React.FC = () => {
 
       {/* Fondo con brillo atmosférico */}
       <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#a855f7]/10 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#ecb613]/10 blur-[110px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-[#FFEEC8]/10 blur-[110px] rounded-full pointer-events-none" />
 
       {/* CABECERA DE LA BÓVEDA */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-6 mb-8">
@@ -262,7 +262,7 @@ export const GrowthMasteryVault: React.FC = () => {
         <div className="lg:col-span-8 space-y-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-mono text-[#ecb613] font-bold uppercase bg-[#ecb613]/10 px-2 py-0.5 rounded">
+              <span className="text-[9px] font-mono text-[#FFEEC8] font-bold uppercase bg-[#FFEEC8]/10 px-2 py-0.5 rounded">
                 {currentTrack.category}
               </span>
               <span className="text-[9px] font-mono text-white/40">
@@ -284,7 +284,7 @@ export const GrowthMasteryVault: React.FC = () => {
               className="h-2.5 w-full bg-white/10 rounded-full cursor-pointer relative overflow-hidden group"
             >
               <div 
-                className="h-full bg-gradient-to-r from-purple-500 to-[#ecb613] rounded-full transition-all duration-150"
+                className="h-full bg-gradient-to-r from-purple-500 to-[#FFEEC8] rounded-full transition-all duration-150"
                 style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
               />
             </div>
@@ -441,7 +441,7 @@ export const GrowthMasteryVault: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 shrink-0 text-xs font-mono">
-                <span className="text-[9px] text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded hidden sm:inline-block">
+                <span className="text-[9px] text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded hidden sm:inline-block">
                   {track.category}
                 </span>
                 <span className="text-white/40">{track.duration}</span>
@@ -466,7 +466,7 @@ export const GrowthMasteryVault: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-[#07070a] border border-[#ecb613]/40 rounded-3xl p-6 md:p-8 text-white shadow-[0_0_80px_rgba(236,182,19,0.15)] overflow-hidden"
+              className="relative w-full max-w-2xl bg-[#07070a] border border-[#FFEEC8]/40 rounded-3xl p-6 md:p-8 text-white shadow-[0_0_80px_rgba(236,182,19,0.15)] overflow-hidden"
             >
               <button
                 onClick={() => setShowPaywall(false)}
@@ -477,7 +477,7 @@ export const GrowthMasteryVault: React.FC = () => {
               </button>
 
               <div className="flex items-center gap-2 mb-2">
-                <div className="px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold tracking-widest uppercase flex items-center gap-1.5">
+                <div className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold tracking-widest uppercase flex items-center gap-1.5">
                   <Lock size={12} /> BÓVEDA EXCLUSIVA DE FORMACIÓN
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const GrowthMasteryVault: React.FC = () => {
                       Fase Emergentes
                     </span>
                     <h3 className="text-sm font-bold mt-0.5">Track 66 Días Haciendo Clic</h3>
-                    <div className="text-xl font-extrabold font-mono text-[#ecb613] mt-2">
+                    <div className="text-xl font-extrabold font-mono text-[#FFEEC8] mt-2">
                       197,00 € <span className="text-[11px] text-slate-400 font-sans font-normal">pago único</span>
                     </div>
                     <ul className="text-[11px] text-slate-300 space-y-1.5 mt-3">
@@ -526,12 +526,12 @@ export const GrowthMasteryVault: React.FC = () => {
                 </div>
 
                 {/* TRACK 99 DÍAS */}
-                <div className="p-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/40 shadow-[0_0_30px_rgba(236,182,19,0.08)] flex flex-col justify-between relative">
-                  <div className="absolute -top-2.5 right-4 bg-[#ecb613] text-black text-[9px] font-mono font-extrabold uppercase px-2 py-0.5 rounded-full">
+                <div className="p-4 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/40 shadow-[0_0_30px_rgba(236,182,19,0.08)] flex flex-col justify-between relative">
+                  <div className="absolute -top-2.5 right-4 bg-[#FFEEC8] text-black text-[9px] font-mono font-extrabold uppercase px-2 py-0.5 rounded-full">
                     RECOMENDADO
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider">
+                    <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider">
                       Nivel Superior
                     </span>
                     <h3 className="text-sm font-bold mt-0.5">Track 99 Días · Élite Artística</h3>
@@ -540,26 +540,26 @@ export const GrowthMasteryVault: React.FC = () => {
                     </div>
                     <ul className="text-[11px] text-slate-200 space-y-1.5 mt-3">
                       <li className="flex items-center gap-1.5">
-                        <CheckCircle2 size={12} className="text-[#ecb613] shrink-0" />
+                        <CheckCircle2 size={12} className="text-[#FFEEC8] shrink-0" />
                         Los 99 módulos íntegros recuperados
                       </li>
                       <li className="flex items-center gap-1.5">
-                        <CheckCircle2 size={12} className="text-[#ecb613] shrink-0" />
+                        <CheckCircle2 size={12} className="text-[#FFEEC8] shrink-0" />
                         Las 56 Masterclasses Dani Aragón
                       </li>
                       <li className="flex items-center gap-1.5">
-                        <CheckCircle2 size={12} className="text-[#ecb613] shrink-0" />
+                        <CheckCircle2 size={12} className="text-[#FFEEC8] shrink-0" />
                         Licitaciones B2G (LCSP &lt; 14.250 €)
                       </li>
                       <li className="flex items-center gap-1.5">
-                        <CheckCircle2 size={12} className="text-[#ecb613] shrink-0" />
+                        <CheckCircle2 size={12} className="text-[#FFEEC8] shrink-0" />
                         Inclusión en Catálogo Oficial EAR OS
                       </li>
                     </ul>
                   </div>
                   <a
                     href="https://buy.stripe.com/5kQ5kF2Ryh03fCT3Et4Vy0f"
-                    className="mt-4 w-full py-2.5 px-3 rounded-xl bg-[#ecb613] hover:bg-[#d4a210] text-black text-xs font-extrabold text-center block transition-all shadow-lg"
+                    className="mt-4 w-full py-2.5 px-3 rounded-xl bg-[#FFEEC8] hover:bg-[#d4a210] text-black text-xs font-extrabold text-center block transition-all shadow-lg"
                   >
                     Acceso Total Vitalicio
                   </a>
@@ -592,7 +592,7 @@ export const GrowthMasteryVault: React.FC = () => {
                     placeholder="Código de Alumno..."
                     value={accessCode}
                     onChange={(e) => setAccessCode(e.target.value)}
-                    className="bg-white/5 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613] flex-1 font-mono uppercase"
+                    className="bg-white/5 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8] flex-1 font-mono uppercase"
                   />
                   <button
                     type="submit"

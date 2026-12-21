@@ -413,7 +413,7 @@ export function GlobalLiveVisualEditor() {
   const handleDuplicateBlock = () => {
     if (!selectedElement || !selectedElement.parentElement) return;
     const clone = selectedElement.cloneNode(true) as HTMLElement;
-    clone.style.outline = '1px dashed #ecb613';
+    clone.style.outline = '1px dashed #FFEEC8';
     selectedElement.parentElement.insertBefore(clone, selectedElement.nextSibling);
     alert('Bloque duplicado en el DOM con éxito.');
   };
@@ -444,14 +444,14 @@ export function GlobalLiveVisualEditor() {
     newBlock.className = 'my-4 p-4 rounded-2xl border transition-all';
 
     if (type === 'title') {
-      newBlock.className += ' border-[#ecb613]/50 bg-black/80';
-      newBlock.innerHTML = `<h2 class="text-2xl md:text-3xl font-extrabold text-[#ecb613] tracking-wide">NUEVO TITULAR S-CLASS · EDITABLE AQUÍ</h2>`;
+      newBlock.className += ' border-[#FFEEC8]/50 bg-black/80';
+      newBlock.innerHTML = `<h2 class="text-2xl md:text-3xl font-extrabold text-[#FFEEC8] tracking-wide">NUEVO TITULAR S-CLASS · EDITABLE AQUÍ</h2>`;
     } else if (type === 'text') {
       newBlock.className += ' border-neutral-800 bg-neutral-950/80';
       newBlock.innerHTML = `<p class="text-neutral-300 text-sm md:text-base leading-relaxed">Escribe aquí la descripción comercial, detalles técnicos del rider o especificaciones de producción para este evento.</p>`;
     } else if (type === 'button') {
-      newBlock.className += ' border-[#D94F4F]/50 bg-neutral-950 flex justify-center';
-      newBlock.innerHTML = `<a href="/reservar/solista" class="px-6 py-3 bg-[#D94F4F] text-white font-mono font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all">RESERVAR CON DEPÓSITO 100€ (PRICE-LOCK)</a>`;
+      newBlock.className += ' border-[#E5412D]/50 bg-neutral-950 flex justify-center';
+      newBlock.innerHTML = `<a href="/reservar/solista" class="px-6 py-3 bg-[#E5412D] text-white font-mono font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg hover:scale-105 transition-all">RESERVAR CON DEPÓSITO 100€ (PRICE-LOCK)</a>`;
     } else if (type === 'alert') {
       newBlock.className += ' border-cyan-500/50 bg-cyan-950/20 text-cyan-300 text-xs font-mono';
       newBlock.innerHTML = `<strong>RIDER ACÚSTICO & PRESIÓN HOMOLOGADA (Ley 37/2003):</strong> Festejos (90-102 dBA) · Bodas/Fincas (85-90 dBA) · Gala/Solista (70-80 dBA) · Bose F1 / Sub1 · 12 W/pax`;
@@ -502,8 +502,8 @@ export function GlobalLiveVisualEditor() {
       setMutationsCount(Object.keys(mutationsRef.current).length);
     } else {
       const newBlock = document.createElement('div');
-      newBlock.className = 'my-4 p-4 rounded-2xl border border-[#ecb613]/50 bg-black/80 transition-all';
-      newBlock.innerHTML = `<h2 class="text-2xl font-bold text-[#ecb613]">${aiGeneratedText}</h2>`;
+      newBlock.className = 'my-4 p-4 rounded-2xl border border-[#FFEEC8]/50 bg-black/80 transition-all';
+      newBlock.innerHTML = `<h2 class="text-2xl font-bold text-[#FFEEC8]">${aiGeneratedText}</h2>`;
       const mainEl = document.querySelector('main');
       if (mainEl) {
         mainEl.prepend(newBlock);
@@ -562,14 +562,14 @@ export function GlobalLiveVisualEditor() {
       {isEditMode && selectedElement && toolbarPos && (
         <div
           id="ear-elementor-floating-bar"
-          className="absolute z-[999999] flex items-center gap-1.5 p-1.5 bg-[#0a0a0f] border-2 border-[#ecb613] rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.9)] backdrop-blur-xl text-white text-xs font-mono animate-in fade-in zoom-in-95 duration-150"
+          className="absolute z-[999999] flex items-center gap-1.5 p-1.5 bg-[#0a0a0f] border-2 border-[#FFEEC8] rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.9)] backdrop-blur-xl text-white text-xs font-mono animate-in fade-in zoom-in-95 duration-150"
           style={{
             top: `${toolbarPos.top}px`,
             left: `${toolbarPos.left}px`,
           }}
         >
           {/* Badge del Tag */}
-          <span className="px-2 py-0.5 bg-[#ecb613] text-black font-extrabold rounded-md uppercase text-[10px]">
+          <span className="px-2 py-0.5 bg-[#FFEEC8] text-black font-extrabold rounded-md uppercase text-[10px]">
             &lt;{selectedTag}&gt;
           </span>
 
@@ -580,31 +580,31 @@ export function GlobalLiveVisualEditor() {
               handleGenerateAiCopy(selectedTag.startsWith('h') ? 'titular_hero' : 'propuesta_valor');
             }}
             aria-label="Redactar con IA Local GPU Ollama"
-            className="p-1 bg-[#ecb613]/20 hover:bg-[#ecb613] text-[#ecb613] hover:text-black rounded transition-colors flex items-center gap-1 px-1.5 font-bold text-[10px]"
+            className="p-1 bg-[#FFEEC8]/20 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black rounded transition-colors flex items-center gap-1 px-1.5 font-bold text-[10px]"
             title="Redactar con IA Local (GPU / Ollama)"
           >
-            <Sparkles className="w-3 h-3 text-[#ecb613] animate-pulse" />
+            <Sparkles className="w-3 h-3 text-[#FFEEC8] animate-pulse" />
             IA COPY
           </button>
 
           {/* Selector de Color de Texto */}
           <div className="flex items-center gap-1 pl-1 border-l border-neutral-800">
             <button
-              onClick={() => updateSelectedStyle('color', '#ecb613')}
+              onClick={() => updateSelectedStyle('color', '#FFEEC8')}
               aria-label="Color Oro S-Class"
-              className="w-3.5 h-3.5 rounded-full bg-[#ecb613] hover:scale-125 transition-transform"
+              className="w-3.5 h-3.5 rounded-full bg-[#FFEEC8] hover:scale-125 transition-transform"
               title="Color Oro S-Class"
             />
             <button
-              onClick={() => updateSelectedStyle('color', '#D94F4F')}
+              onClick={() => updateSelectedStyle('color', '#E5412D')}
               aria-label="Color Rubí Festejos"
-              className="w-3.5 h-3.5 rounded-full bg-[#D94F4F] hover:scale-125 transition-transform"
+              className="w-3.5 h-3.5 rounded-full bg-[#E5412D] hover:scale-125 transition-transform"
               title="Color Rubí Festejos"
             />
             <button
-              onClick={() => updateSelectedStyle('color', '#ecb613')}
+              onClick={() => updateSelectedStyle('color', '#FFEEC8')}
               aria-label="Color Cyan High-Tech"
-              className="w-3.5 h-3.5 rounded-full bg-[#ecb613] hover:scale-125 transition-transform"
+              className="w-3.5 h-3.5 rounded-full bg-[#FFEEC8] hover:scale-125 transition-transform"
               title="Color Cyan High-Tech"
             />
             <button
@@ -659,7 +659,7 @@ export function GlobalLiveVisualEditor() {
                 setShowImageModal(true);
               }}
               aria-label="Cambiar URL de imagen"
-              className="p-1 bg-neutral-800 hover:bg-[#ecb613] hover:text-black rounded transition-colors"
+              className="p-1 bg-neutral-800 hover:bg-[#FFEEC8] hover:text-black rounded transition-colors"
               title="Cambiar URL de Imagen"
             >
               <ImageIcon className="w-3 h-3" />
@@ -673,7 +673,7 @@ export function GlobalLiveVisualEditor() {
                 setShowLinkModal(true);
               }}
               aria-label="Cambiar enlace href"
-              className="p-1 bg-neutral-800 hover:bg-[#ecb613] hover:text-black rounded transition-colors"
+              className="p-1 bg-neutral-800 hover:bg-[#FFEEC8] hover:text-black rounded transition-colors"
               title="Cambiar Enlace (href)"
             >
               <LinkIcon className="w-3 h-3" />
@@ -736,13 +736,13 @@ export function GlobalLiveVisualEditor() {
           al SovereignMobileHUD (z-80). En escritorio se ancla en `bottom-6 left-6`
           para no solapar jamás el `OracleAmbientInterface` (`bottom-6 right-6`). */}
       <div id="ear-global-builder-dock" className="hidden lg:block fixed bottom-6 left-6 z-[99999] font-sans">
-        <div className="bg-[#08080c]/95 border-2 border-[#ecb613]/70 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] backdrop-blur-2xl text-white p-3 flex flex-col gap-2.5 max-w-sm transition-all duration-300">
+        <div className="bg-[#08080c]/95 border-2 border-[#FFEEC8]/70 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] backdrop-blur-2xl text-white p-3 flex flex-col gap-2.5 max-w-sm transition-all duration-300">
 
           {/* CABECERA */}
           <div className="flex items-center justify-between gap-3 border-b border-neutral-800 pb-2">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-pulse"></span>
-              <span className="text-xs font-mono font-bold tracking-wider text-[#ecb613] uppercase">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-pulse"></span>
+              <span className="text-xs font-mono font-bold tracking-wider text-[#FFEEC8] uppercase">
                 CONSTRUCTOR GLOBAL S-CLASS
               </span>
             </div>
@@ -772,7 +772,7 @@ export function GlobalLiveVisualEditor() {
                     }
                   }}
                   className={`flex-grow py-2 px-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-2 transition-all ${isEditMode
-                    ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 ring-2 ring-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 ring-2 ring-[#FFEEC8]'
                     : 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200'
                     }`}
                 >
@@ -819,9 +819,9 @@ export function GlobalLiveVisualEditor() {
                     setShowAiModal(true);
                     handleGenerateAiCopy('titular_hero');
                   }}
-                  className="w-full py-2 px-3 bg-gradient-to-r from-[#ecb613]/20 via-[#ecb613]/10 to-transparent hover:from-[#ecb613]/30 border border-[#ecb613]/50 rounded-xl text-xs font-mono font-bold text-[#ecb613] flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ecb613]/5"
+                  className="w-full py-2 px-3 bg-gradient-to-r from-[#FFEEC8]/20 via-[#FFEEC8]/10 to-transparent hover:from-[#FFEEC8]/30 border border-[#FFEEC8]/50 rounded-xl text-xs font-mono font-bold text-[#FFEEC8] flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/5"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#ecb613] animate-pulse" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8] animate-pulse" />
                   <span>GENERAR COPY S-CLASS CON IA (GPU)</span>
                 </button>
               )}
@@ -830,26 +830,26 @@ export function GlobalLiveVisualEditor() {
               {isEditMode && (
                 <div className="p-2 bg-neutral-900/80 border border-neutral-800 rounded-xl flex flex-col gap-1.5">
                   <div className="text-[10px] font-mono font-bold text-neutral-400 flex items-center gap-1">
-                    <PlusCircle className="w-3 h-3 text-[#ecb613]" /> INSERTAR BLOQUE DEPURADO:
+                    <PlusCircle className="w-3 h-3 text-[#FFEEC8]" /> INSERTAR BLOQUE DEPURADO:
                   </div>
                   <div className="grid grid-cols-4 gap-1 text-[10px] font-mono">
                     <button
                       onClick={() => handleInsertBlock('title')}
-                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#ecb613] hover:text-black rounded text-center truncate transition-colors"
+                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#FFEEC8] hover:text-black rounded text-center truncate transition-colors"
                       title="Añadir Título H2 S-Class"
                     >
                       + Titular
                     </button>
                     <button
                       onClick={() => handleInsertBlock('text')}
-                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#ecb613] hover:text-black rounded text-center truncate transition-colors"
+                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#FFEEC8] hover:text-black rounded text-center truncate transition-colors"
                       title="Añadir Párrafo Comercial"
                     >
                       + Párrafo
                     </button>
                     <button
                       onClick={() => handleInsertBlock('button')}
-                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#D94F4F] text-white rounded text-center truncate transition-colors"
+                      className="py-1 px-1.5 bg-neutral-800 hover:bg-[#E5412D] text-white rounded text-center truncate transition-colors"
                       title="Añadir Botón de Pago Stripe 100€"
                     >
                       + Botón CTA
@@ -872,7 +872,7 @@ export function GlobalLiveVisualEditor() {
                   className="w-full py-1.5 px-3 bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-xl text-[11px] font-mono text-neutral-300 flex items-center justify-between gap-1"
                 >
                   <span className="truncate">Navegador Rápido de 20 URLs</span>
-                  <ChevronDown className="w-3 h-3 text-[#ecb613]" />
+                  <ChevronDown className="w-3 h-3 text-[#FFEEC8]" />
                 </button>
 
                 {showUrlSelector && (
@@ -881,7 +881,7 @@ export function GlobalLiveVisualEditor() {
                       <a
                         key={idx}
                         href={item.path}
-                        className="block px-2.5 py-1.5 rounded-lg text-neutral-300 hover:bg-[#ecb613]/10 hover:text-[#ecb613] truncate transition-colors"
+                        className="block px-2.5 py-1.5 rounded-lg text-neutral-300 hover:bg-[#FFEEC8]/10 hover:text-[#FFEEC8] truncate transition-colors"
                         onClick={() => setShowUrlSelector(false)}
                       >
                         {item.label}
@@ -914,10 +914,10 @@ export function GlobalLiveVisualEditor() {
       {/* 🤖 MODAL DE GENERACIÓN DE COPY CON IA LOCAL */}
       {showAiModal && (
         <div id="ear-ai-copy-modal" role="presentation" className="fixed inset-0 z-[9999999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Generador de copywriting con IA local" className="bg-[#0b0b12] border-2 border-[#ecb613] p-5 rounded-2xl max-w-lg w-full text-white font-mono shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
+          <div role="dialog" aria-modal="true" aria-label="Generador de copywriting con IA local" className="bg-[#0b0b12] border-2 border-[#FFEEC8] p-5 rounded-2xl max-w-lg w-full text-white font-mono shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
-              <h3 className="text-xs font-bold text-[#ecb613] flex items-center gap-2 uppercase tracking-wider">
-                <Sparkles className="w-4 h-4 text-[#ecb613]" /> GENERADOR DE COPYWRITING S-CLASS (IA LOCAL)
+              <h3 className="text-xs font-bold text-[#FFEEC8] flex items-center gap-2 uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-[#FFEEC8]" /> GENERADOR DE COPYWRITING S-CLASS (IA LOCAL)
               </h3>
               <button
                 onClick={() => setShowAiModal(false)}
@@ -939,7 +939,7 @@ export function GlobalLiveVisualEditor() {
                   handleGenerateAiCopy('titular_hero');
                 }}
                 className={`p-2 rounded-xl border text-left transition-all ${aiStyle === 'titular_hero'
-                  ? 'border-[#ecb613] bg-[#ecb613]/10 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 text-[#FFEEC8]'
                   : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700'
                   }`}
               >
@@ -953,7 +953,7 @@ export function GlobalLiveVisualEditor() {
                   handleGenerateAiCopy('propuesta_valor');
                 }}
                 className={`p-2 rounded-xl border text-left transition-all ${aiStyle === 'propuesta_valor'
-                  ? 'border-[#ecb613] bg-[#ecb613]/10 text-[#ecb613]'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 text-[#FFEEC8]'
                   : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700'
                   }`}
               >
@@ -967,7 +967,7 @@ export function GlobalLiveVisualEditor() {
                   handleGenerateAiCopy('boton_cta');
                 }}
                 className={`p-2 rounded-xl border text-left transition-all ${aiStyle === 'boton_cta'
-                  ? 'border-[#D94F4F] bg-[#D94F4F]/10 text-[#D94F4F]'
+                  ? 'border-[#E5412D] bg-[#E5412D]/10 text-[#E5412D]'
                   : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700'
                   }`}
               >
@@ -1002,7 +1002,7 @@ export function GlobalLiveVisualEditor() {
               </div>
               <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-xl min-h-[90px] text-xs text-neutral-200 leading-relaxed font-sans flex items-center justify-center">
                 {aiLoading ? (
-                  <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs animate-pulse">
+                  <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs animate-pulse">
                     <RefreshCw className="w-4 h-4 animate-spin" /> Procesando con IA Local...
                   </div>
                 ) : aiGeneratedText ? (
@@ -1033,7 +1033,7 @@ export function GlobalLiveVisualEditor() {
                 <button
                   onClick={handleApplyAiCopy}
                   disabled={!aiGeneratedText}
-                  className="px-4 py-2 bg-[#ecb613] hover:bg-[#d4a311] disabled:opacity-50 text-black font-bold font-mono rounded-xl text-xs shadow-lg transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#FFEEC8] hover:bg-[#d4a311] disabled:opacity-50 text-black font-bold font-mono rounded-xl text-xs shadow-lg transition-all flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" /> Inyectar en Página
                 </button>
@@ -1059,8 +1059,8 @@ export function GlobalLiveVisualEditor() {
       {/* MODAL PARA CAMBIAR ENLACE (HREF) */}
       {showLinkModal && (
         <div role="presentation" className="fixed inset-0 z-[9999999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-label="Editar destino del enlace" className="bg-[#0b0b10] border border-[#ecb613] p-5 rounded-2xl max-w-md w-full text-white font-mono shadow-2xl">
-            <h3 className="text-sm font-bold text-[#ecb613] mb-3 flex items-center gap-2">
+          <div role="dialog" aria-modal="true" aria-label="Editar destino del enlace" className="bg-[#0b0b10] border border-[#FFEEC8] p-5 rounded-2xl max-w-md w-full text-white font-mono shadow-2xl">
+            <h3 className="text-sm font-bold text-[#FFEEC8] mb-3 flex items-center gap-2">
               <LinkIcon className="w-4 h-4" /> EDITAR DESTINO DEL ENLACE (HREF)
             </h3>
             <p className="text-xs text-neutral-400 mb-3">Introduce la ruta interna o URL de destino para este botón o enlace:</p>
@@ -1069,7 +1069,7 @@ export function GlobalLiveVisualEditor() {
               value={linkUrlInput}
               onChange={(e) => setLinkUrlInput(e.target.value)}
               placeholder="/reservar/solista, /fincas, https://..."
-              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white mb-4 outline-none focus:border-[#ecb613]"
+              className="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white mb-4 outline-none focus:border-[#FFEEC8]"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -1080,7 +1080,7 @@ export function GlobalLiveVisualEditor() {
               </button>
               <button
                 onClick={handleSaveLinkModal}
-                className="px-4 py-1.5 bg-[#ecb613] text-black font-bold rounded-xl text-xs"
+                className="px-4 py-1.5 bg-[#FFEEC8] text-black font-bold rounded-xl text-xs"
               >
                 Actualizar Enlace
               </button>

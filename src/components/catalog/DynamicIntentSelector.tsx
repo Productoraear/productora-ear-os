@@ -152,12 +152,12 @@ export function DynamicIntentSelector({
       {/* Header bar with indicator */}
       <div className="flex items-center justify-between text-xs font-mono text-zinc-400 px-1">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#ecb613]" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFEEC8]" />
           <span className="uppercase tracking-wider text-zinc-300 font-semibold">
             Selector de Intención • {vertical === "artistas" ? "Artistas de Gala" : vertical === "fincas" ? "Fincas de Élite" : "Catálogo Unificado"}
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-[#ecb613]">
+        <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-[#FFEEC8]">
           <Sparkles className="w-3 h-3" />
           <span>Filtro reactivo activo</span>
         </div>
@@ -184,13 +184,13 @@ export function DynamicIntentSelector({
                 onClick={() => handleSelect(intent.id)}
                 className={`group flex items-center gap-2.5 px-4 py-2.5 min-h-[46px] rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 border shrink-0 ${
                   isSelected
-                    ? "bg-gradient-to-r from-[#ecb613] to-[#d4a010] text-black border-[#ecb613] shadow-lg shadow-[#ecb613]/15 font-semibold"
+                    ? "bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] text-black border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/15 font-semibold"
                     : "bg-[#08080c]/80 text-zinc-300 border-zinc-800/80 hover:border-zinc-700 hover:text-white hover:bg-zinc-900/60"
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                    isSelected ? "text-black" : "text-[#ecb613]"
+                    isSelected ? "text-black" : "text-[#FFEEC8]"
                   }`}
                 />
                 <span className="font-['Syne'] font-semibold tracking-wide">
@@ -218,7 +218,7 @@ export function DynamicIntentSelector({
       {selectedDef && (
         <div className="rounded-xl border border-zinc-800/70 bg-[#060609]/70 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-zinc-400">
           <div className="flex items-center gap-2 truncate">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] shrink-0" />
             <span className="truncate">
               <strong className="text-zinc-200 font-['Syne']">{selectedDef.name}:</strong>{" "}
               {selectedDef.description}

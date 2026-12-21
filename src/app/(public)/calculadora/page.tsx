@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function CalculadoraPage() {
   return (
-    <main className="min-h-screen bg-[#030305] px-4 pb-20 pt-24 text-white selection:bg-[#ecb613] selection:text-black md:px-12">
+    <main className="min-h-screen bg-[#080807] px-4 pb-20 pt-24 text-white selection:bg-[#FFEEC8] selection:text-black md:px-12">
       <div className="mx-auto max-w-7xl">
         <CommercialEventCalculator />
       </div>

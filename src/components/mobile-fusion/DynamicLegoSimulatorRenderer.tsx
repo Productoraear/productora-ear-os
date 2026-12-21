@@ -40,7 +40,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
         {config.header === 'dynamic-island' && (
           <div className="bg-[#121218] border border-white/15 rounded-2xl p-2.5 flex items-center justify-between shadow-lg">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
               <span className="text-[10px] font-mono font-bold text-white uppercase truncate max-w-[140px]">
                 {selectedFormat.name}
               </span>
@@ -49,7 +49,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
               <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                 {quote.requiredWatts}W RMS
               </span>
-              <span className="text-xs font-black text-[#ecb613] font-mono">
+              <span className="text-xs font-black text-[#FFEEC8] font-mono">
                 {quote.total} €
               </span>
             </div>
@@ -75,7 +75,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
             <span className="text-[9px] font-mono text-white/60 uppercase tracking-widest">
               S-CLASS MINIMAL
             </span>
-            <span className="text-[9px] font-mono text-[#ecb613]">
+            <span className="text-[9px] font-mono text-[#FFEEC8]">
               ● Reserva Garantizada Activo
             </span>
           </div>
@@ -99,7 +99,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
                 key={fmt.id}
                 onClick={() => setSelectedFormatId(fmt.id)}
                 className={`p-2 min-h-[48px] touch-manipulation rounded-xl border text-left transition-all ${isSelected
-                    ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold shadow-md'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold shadow-md'
                     : 'bg-[#101016] border-white/10 text-white/70 hover:bg-white/5'
                   }`}
               >
@@ -114,14 +114,14 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
         <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#181824] to-[#0c0c12] border border-white/10 p-3 shadow-lg">
           <div className="flex items-start justify-between mb-2">
             <div>
-              <span className="px-2 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] text-[8px] font-mono font-black uppercase">
+              <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] text-[8px] font-mono font-black uppercase">
                 99% Match Nupcial
               </span>
               <h4 className="text-xs font-black uppercase text-white mt-1 font-syne">
                 {selectedFormat.name}
               </h4>
             </div>
-            <span className="text-xs font-black text-[#ecb613] font-mono">
+            <span className="text-xs font-black text-[#FFEEC8] font-mono">
               {selectedFormat.basePrice} €
             </span>
           </div>
@@ -141,7 +141,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
       {/* 3. DYNAMIC LOGISTICS BLOCK                                         */}
       {/* ================================================================= */}
       <div className="space-y-2 mb-3 bg-[#0d0d14] p-3 rounded-2xl border border-white/10">
-        <span className="text-[9px] font-mono uppercase tracking-widest text-[#ecb613] block">
+        <span className="text-[9px] font-mono uppercase tracking-widest text-[#FFEEC8] block">
           Logística & Acústica // {config.logistics.toUpperCase()}
         </span>
 
@@ -150,7 +150,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
           <div>
             <div className="flex justify-between text-[9px] font-mono text-white/70 mb-0.5">
               <span>Distancia Desplazamiento</span>
-              <span className="text-[#ecb613] font-bold">{km} KM</span>
+              <span className="text-[#FFEEC8] font-bold">{km} KM</span>
             </div>
             <input
               type="range"
@@ -158,14 +158,14 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
               max={300}
               value={km}
               onChange={e => setKm(Number(e.target.value))}
-              className="w-full accent-[#ecb613] h-1 bg-white/10 rounded-lg cursor-pointer"
+              className="w-full accent-[#FFEEC8] h-1 bg-white/10 rounded-lg cursor-pointer"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-[9px] font-mono text-white/70 mb-0.5">
               <span>Aforo Invitados (sonido profesional calibrado)</span>
-              <span className="text-[#ecb613] font-bold">{pax} PAX ({quote.requiredWatts}W)</span>
+              <span className="text-[#FFEEC8] font-bold">{pax} PAX ({quote.requiredWatts}W)</span>
             </div>
             <input
               type="range"
@@ -173,7 +173,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
               max={500}
               value={pax}
               onChange={e => setPax(Number(e.target.value))}
-              className="w-full accent-[#ecb613] h-1 bg-white/10 rounded-lg cursor-pointer"
+              className="w-full accent-[#FFEEC8] h-1 bg-white/10 rounded-lg cursor-pointer"
             />
           </div>
         </div>
@@ -188,7 +188,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
             onClick={() => setLocked(!locked)}
             className={`w-full py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl font-black text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer transition-all ${locked
                 ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/25'
-                : 'bg-gradient-to-r from-[#ecb613] to-[#d99f0b] text-black shadow-lg shadow-[#ecb613]/20 hover:brightness-110 active:scale-95'
+                : 'bg-gradient-to-r from-[#FFEEC8] to-[#d99f0b] text-black shadow-lg shadow-[#FFEEC8]/20 hover:brightness-110 active:scale-95'
               }`}
           >
             <div className="flex items-center gap-1.5">
@@ -201,7 +201,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
 
         {config.cta === 'sticky-gold' && (
           <button
-            className="w-full py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/25 active:scale-95 transition-all"
+            className="w-full py-3 px-4 min-h-[48px] touch-manipulation rounded-2xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/25 active:scale-95 transition-all"
           >
             <Sparkles size={14} />
             <span>RESERVAR AHORA ({quote.total} €)</span>

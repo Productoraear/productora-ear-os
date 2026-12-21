@@ -253,7 +253,7 @@ export const ProSolicitudesTab: React.FC = () => {
             onClick={() => setActiveFolder('TODAS')}
             aria-pressed={activeFolder === 'TODAS'}
             className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-mono font-bold transition-all ${activeFolder === 'TODAS'
-              ? 'bg-[#ecb613] text-black shadow-[0_0_15px_rgba(236,182,19,0.3)]'
+              ? 'bg-[#FFEEC8] text-black shadow-[0_0_15px_rgba(236,182,19,0.3)]'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
               }`}
           >
@@ -264,7 +264,7 @@ export const ProSolicitudesTab: React.FC = () => {
             onClick={() => setActiveFolder('ATENDIDAS')}
             aria-pressed={activeFolder === 'ATENDIDAS'}
             className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-mono font-bold transition-all ${activeFolder === 'ATENDIDAS'
-              ? 'bg-[#ecb613] text-black shadow-[0_0_15px_rgba(236,182,19,0.3)]'
+              ? 'bg-[#FFEEC8] text-black shadow-[0_0_15px_rgba(236,182,19,0.3)]'
               : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
               }`}
           >
@@ -302,7 +302,7 @@ export const ProSolicitudesTab: React.FC = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar novios, fecha o texto..."
             aria-label="Buscar solicitudes por novios, fecha o texto"
-            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+            className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
           />
         </div>
       </div>
@@ -326,7 +326,7 @@ export const ProSolicitudesTab: React.FC = () => {
                     setGeneratedReply('');
                   }}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isSelected
-                    ? 'bg-zinc-900/90 border-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.15)]'
+                    ? 'bg-zinc-900/90 border-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.15)]'
                     : 'bg-[#09090b] border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900/40'
                     }`}
                 >
@@ -343,7 +343,7 @@ export const ProSolicitudesTab: React.FC = () => {
                           ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
                           : item.estado === 'DESCARTADA'
                             ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-                            : 'bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30'
+                            : 'bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30'
                           }`}
                       >
                         {item.estado}
@@ -355,7 +355,7 @@ export const ProSolicitudesTab: React.FC = () => {
                     </p>
 
                     <div className="flex items-center gap-4 text-[11px] font-mono text-zinc-500">
-                      <span className="flex items-center gap-1 text-[#ecb613]">
+                      <span className="flex items-center gap-1 text-[#FFEEC8]">
                         <Calendar className="w-3 h-3" /> {item.fechaEvento}
                       </span>
                       {item.comensales && (
@@ -368,7 +368,7 @@ export const ProSolicitudesTab: React.FC = () => {
                   </div>
 
                   <div className="shrink-0 flex items-center gap-2 self-end sm:self-center">
-                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'rotate-90 text-[#ecb613]' : 'text-zinc-600'}`} />
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'rotate-90 text-[#FFEEC8]' : 'text-zinc-600'}`} />
                   </div>
                 </div>
               );
@@ -382,7 +382,7 @@ export const ProSolicitudesTab: React.FC = () => {
             <div className="p-6 rounded-3xl bg-[#09090b] border border-zinc-800 shadow-2xl space-y-6 sticky top-24">
               <div className="flex items-start justify-between border-b border-zinc-800 pb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#ecb613]">Expediente Nupcial</span>
+                  <span className="text-[10px] font-mono uppercase text-[#FFEEC8]">Expediente Nupcial</span>
                   <h3 className="text-xl font-bold font-syne text-white">{selectedSolicitud.novios}</h3>
                   <span className="text-xs font-mono text-zinc-500">Solicitud #{selectedSolicitud.idNumber} &bull; {selectedSolicitud.fechaSolicitud}</span>
                 </div>
@@ -412,7 +412,7 @@ export const ProSolicitudesTab: React.FC = () => {
               <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                 <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
                   <span className="text-[10px] text-zinc-500 uppercase block">Fecha Boda</span>
-                  <span className="font-bold text-[#ecb613]">{selectedSolicitud.fechaEvento}</span>
+                  <span className="font-bold text-[#FFEEC8]">{selectedSolicitud.fechaEvento}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
                   <span className="text-[10px] text-zinc-500 uppercase block">Invitados</span>
@@ -438,27 +438,27 @@ export const ProSolicitudesTab: React.FC = () => {
               <div className="space-y-3 pt-2 border-t border-zinc-800">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-white flex items-center gap-1.5">
-                    <Bot className="w-3.5 h-3.5 text-[#ecb613]" /> Copiloto IA S-Class (Ollama Local)
+                    <Bot className="w-3.5 h-3.5 text-[#FFEEC8]" /> Copiloto IA S-Class (Ollama Local)
                   </span>
                   <div className="flex gap-1 text-[10px] font-mono">
                     <button
                       type="button"
                       onClick={() => setAiTone('concierge')}
-                      className={`px-2 py-1 rounded ${aiTone === 'concierge' ? 'bg-[#ecb613] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
+                      className={`px-2 py-1 rounded ${aiTone === 'concierge' ? 'bg-[#FFEEC8] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
                     >
                       Concierge
                     </button>
                     <button
                       type="button"
                       onClick={() => setAiTone('urgencia')}
-                      className={`px-2 py-1 rounded ${aiTone === 'urgencia' ? 'bg-[#ecb613] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
+                      className={`px-2 py-1 rounded ${aiTone === 'urgencia' ? 'bg-[#FFEEC8] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
                     >
                       Urgencia
                     </button>
                     <button
                       type="button"
                       onClick={() => setAiTone('tecnico')}
-                      className={`px-2 py-1 rounded ${aiTone === 'tecnico' ? 'bg-[#ecb613] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
+                      className={`px-2 py-1 rounded ${aiTone === 'tecnico' ? 'bg-[#FFEEC8] text-black font-bold' : 'bg-zinc-900 text-zinc-400'}`}
                     >
                       Técnico
                     </button>
@@ -471,7 +471,7 @@ export const ProSolicitudesTab: React.FC = () => {
                   disabled={isGeneratingAi}
                   className="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs font-bold uppercase transition-all flex items-center justify-center gap-2 border border-zinc-700 disabled:opacity-50"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   {isGeneratingAi ? 'Redactando propuesta a medida...' : 'Generar Respuesta con IA'}
                 </button>
 
@@ -482,7 +482,7 @@ export const ProSolicitudesTab: React.FC = () => {
                       value={generatedReply}
                       onChange={(e) => setGeneratedReply(e.target.value)}
                       aria-label="Respuesta generada por IA"
-                      className="w-full p-3 rounded-xl bg-black border border-zinc-800 text-xs text-zinc-200 font-sans focus:outline-none focus:border-[#ecb613]"
+                      className="w-full p-3 rounded-xl bg-black border border-zinc-800 text-xs text-zinc-200 font-sans focus:outline-none focus:border-[#FFEEC8]"
                     />
 
                     <div className="flex gap-2">

@@ -24,16 +24,16 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
   };
 
   return (
-    <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#121008] via-[#0d0d12] to-[#08080c] border-2 border-[#ecb613]/50 p-6 sm:p-8 shadow-[0_15px_40px_rgba(236,182,19,0.15)] ${className}`}>
+    <div className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#121008] via-[#0d0d12] to-[#08080c] border-2 border-[#FFEEC8]/50 p-6 sm:p-8 shadow-[0_15px_40px_rgba(236,182,19,0.15)] ${className}`}>
       {/* Background glow effects */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
       <div className="relative z-10 space-y-6">
 
         {/* Header Badge & Title */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#ecb613]/20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] text-xs font-black uppercase tracking-widest font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#FFEEC8]/20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-black uppercase tracking-widest font-mono">
             <Gift size={14} className="animate-bounce" />
             <span>CUPÓN EXCLUSIVO REDES SOCIALES & YOUTUBE</span>
           </div>
@@ -46,7 +46,7 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
         <div className="space-y-2">
           <div className="flex flex-wrap items-baseline gap-3">
             <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white font-syne">
-              Bono Directo de <span className="text-[#ecb613] underline decoration-[#ecb613]/40">150 €</span> en Complementos
+              Bono Directo de <span className="text-[#FFEEC8] underline decoration-[#FFEEC8]/40">150 €</span> en Complementos
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed max-w-2xl">
@@ -67,7 +67,7 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
           </div>
 
           <div className="p-3.5 rounded-2xl bg-black/40 border border-white/10 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 text-[#ecb613] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center shrink-0">
               <Sparkles size={20} />
             </div>
             <div>
@@ -99,7 +99,7 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
 
         {/* Condition Box */}
         <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed flex items-start gap-3">
-          <Heart size={18} className="text-[#ecb613] shrink-0 mt-0.5" />
+          <Heart size={18} className="text-[#FFEEC8] shrink-0 mt-0.5" />
           <p>
             <strong>Condición Exclusiva para Suscriptores y Seguidores:</strong> Esta bonificación de 150 € en complementos es exclusiva para suscriptores activos de nuestro canal de YouTube con comentarios en los vídeos, o seguidores de Edwin Agudelo en redes sociales.
           </p>
@@ -111,8 +111,8 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
           {/* Coupon Code with Copy Button */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono text-white/60 uppercase">CÓDIGO:</span>
-            <div className="flex items-center gap-2 bg-[#181820] border border-[#ecb613]/40 px-3.5 py-2 rounded-xl">
-              <span className="font-mono font-black text-sm text-[#ecb613] tracking-widest select-all">
+            <div className="flex items-center gap-2 bg-[#181820] border border-[#FFEEC8]/40 px-3.5 py-2 rounded-xl">
+              <span className="font-mono font-black text-sm text-[#FFEEC8] tracking-widest select-all">
                 {couponCode}
               </span>
               <button
@@ -131,7 +131,7 @@ export const CouponBono150Complementos: React.FC<CouponProps> = React.memo(({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3.5 rounded-xl bg-[#ecb613] hover:bg-[#d9a50f] text-black font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-[#ecb613]/20 hover:scale-[1.02] active:scale-[0.98]"
+            className="px-6 py-3.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d9a50f] text-black font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-[#FFEEC8]/20 hover:scale-[1.02] active:scale-[0.98]"
           >
             <MessageCircle size={16} />
             <span>Aplicar Cupón 150 € (Adjuntar Prueba a Edwin)</span>

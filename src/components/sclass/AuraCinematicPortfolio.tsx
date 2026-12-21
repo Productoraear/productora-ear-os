@@ -153,7 +153,7 @@ export default function AuraCinematicPortfolio() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(236, 182, 19, ${p.alpha})`;
-        ctx.shadowColor = '#ecb613';
+        ctx.shadowColor = '#FFEEC8';
         ctx.shadowBlur = p.size * 3;
         ctx.fill();
 
@@ -187,7 +187,7 @@ export default function AuraCinematicPortfolio() {
   }, []);
 
   return (
-    <section className="relative w-full min-h-screen bg-[#030305] text-white font-sans overflow-hidden py-16 px-4 sm:px-6 lg:px-12 selection:bg-[#ecb613] selection:text-black">
+    <section className="relative w-full min-h-screen bg-[#080807] text-white font-sans overflow-hidden py-16 px-4 sm:px-6 lg:px-12 selection:bg-[#FFEEC8] selection:text-black">
       {/* CANVAS DINÁMICO DE FONDO (AURA ENGINE) */}
       <canvas
         ref={canvasRef}
@@ -199,13 +199,13 @@ export default function AuraCinematicPortfolio() {
             2. HERO CINEMÁTICO display AURA CON FÍSICA Y TIPOGRAFÍA S-CLASS
             ========================================================================= */}
         <div className="pt-8 sm:pt-14 text-center max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(236,182,19,0.15)] animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(236,182,19,0.15)] animate-fade-in">
             <Sparkles className="w-3.5 h-3.5" />
             <span>PORTAFOLIO SOBERANO S-CLASS // ARTISTA INSIGNIA</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight font-syne leading-[1.04]">
-            Edwin <span className="text-[#ecb613] italic font-serif">Agudelo</span>
+            Edwin <span className="text-[#FFEEC8] italic font-serif">Agudelo</span>
           </h1>
 
           <p className="text-slate-300 text-base sm:text-xl font-light leading-relaxed max-w-2xl mx-auto">
@@ -226,9 +226,9 @@ export default function AuraCinematicPortfolio() {
               return (
                 <div
                   key={idx}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#090910] border border-white/10 hover:border-[#ecb613]/50 text-slate-300 hover:text-[#ecb613] transition-all duration-300 hover:scale-105 cursor-grab flex items-center gap-2 shadow-lg backdrop-blur-sm"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#090910] border border-white/10 hover:border-[#FFEEC8]/50 text-slate-300 hover:text-[#FFEEC8] transition-all duration-300 hover:scale-105 cursor-grab flex items-center gap-2 shadow-lg backdrop-blur-sm"
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <Icon className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   <span>{token.label}</span>
                 </div>
               );
@@ -239,7 +239,7 @@ export default function AuraCinematicPortfolio() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
               href="/reservar/solista"
-              className="w-full sm:w-auto bg-[#ecb613] hover:bg-[#f5c538] text-black font-black text-sm px-8 py-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.35)] hover:scale-[1.02]"
+              className="w-full sm:w-auto bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-black text-sm px-8 py-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(236,182,19,0.35)] hover:scale-[1.02]"
             >
               <Lock className="w-4 h-4" />
               <span>Bloquear Fecha con Señal de 100 €</span>
@@ -250,9 +250,9 @@ export default function AuraCinematicPortfolio() {
               href="https://wa.me/34693693048?text=Hola%20Edwin%2C%20quiero%20consultar%20disponibilidad%20para%20una%20boda%20de%20gala%20con%20Productora%20EAR."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#090912] hover:bg-[#12121e] border border-white/15 hover:border-[#ecb613]/40 text-slate-200 font-bold text-sm px-7 py-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#090912] hover:bg-[#12121e] border border-white/15 hover:border-[#FFEEC8]/40 text-slate-200 font-bold text-sm px-7 py-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2"
             >
-              <MessageSquare className="w-4 h-4 text-[#ecb613]" />
+              <MessageSquare className="w-4 h-4 text-[#FFEEC8]" />
               <span>Concierge WhatsApp (+34 693 693 048)</span>
             </a>
           </div>
@@ -272,7 +272,7 @@ export default function AuraCinematicPortfolio() {
               <span className="block text-3xl sm:text-4xl font-black text-white font-mono tracking-tight text-glow">
                 {stat.num}
               </span>
-              <span className="block text-xs font-bold text-[#ecb613] uppercase tracking-wider mt-1 font-syne">
+              <span className="block text-xs font-bold text-[#FFEEC8] uppercase tracking-wider mt-1 font-syne">
                 {stat.label}
               </span>
               <span className="block text-[11px] text-slate-500 mt-0.5">
@@ -288,7 +288,7 @@ export default function AuraCinematicPortfolio() {
         <div className="bg-[#070710] border border-white/10 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.7)]">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-white/10">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613] uppercase tracking-widest mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-widest mb-1">
                 <Music className="w-4 h-4" />
                 <span>Audición Acústica Master FLAC 24-bit / 48kHz</span>
               </div>
@@ -306,7 +306,7 @@ export default function AuraCinematicPortfolio() {
                     height: isPlaying ? `${Math.max(6, (h * (0.6 + Math.random() * 0.6)))}px` : '6px',
                     transition: 'height 0.15s ease'
                   }}
-                  className="w-1.5 bg-[#ecb613] rounded-full"
+                  className="w-1.5 bg-[#FFEEC8] rounded-full"
                 />
               ))}
             </div>
@@ -327,14 +327,14 @@ export default function AuraCinematicPortfolio() {
                     }
                   }}
                   className={`p-4 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center justify-between ${isSelected
-                    ? 'bg-[#ecb613]/10 border-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.15)]'
+                    ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.15)]'
                     : 'bg-[#0b0b14] border-white/5 hover:border-white/20'
                     }`}
                 >
                   <div className="flex items-center gap-3">
                     <button
                       className={`w-10 h-10 rounded-xl flex items-center justify-center transition ${isSelected && isPlaying
-                        ? 'bg-[#ecb613] text-black shadow-md'
+                        ? 'bg-[#FFEEC8] text-black shadow-md'
                         : 'bg-white/10 text-white hover:bg-white/20'
                         }`}
                     >
@@ -358,7 +358,7 @@ export default function AuraCinematicPortfolio() {
         <div className="space-y-6">
           <div className="flex justify-between items-end">
             <div>
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block mb-1">
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block mb-1">
                 // OBRAS Y PRODUCCIONES CERTIFICADAS
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white font-syne uppercase">
@@ -367,7 +367,7 @@ export default function AuraCinematicPortfolio() {
             </div>
             <Link
               href="/fincas"
-              className="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-[#ecb613] hover:underline"
+              className="hidden sm:inline-flex items-center gap-2 text-xs font-bold text-[#FFEEC8] hover:underline"
             >
               <span>Ver las 9.559 Fincas en Red</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -423,7 +423,7 @@ function TiltBentoCard({ caseStudy }: { caseStudy: CaseStudy }) {
         transform: `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
         transition: 'transform 0.15s ease-out'
       }}
-      className="bg-[#070710] border border-white/10 hover:border-[#ecb613]/50 rounded-3xl overflow-hidden flex flex-col shadow-2xl relative group cursor-pointer"
+      className="bg-[#070710] border border-white/10 hover:border-[#FFEEC8]/50 rounded-3xl overflow-hidden flex flex-col shadow-2xl relative group cursor-pointer"
     >
       {/* GLARE DE LUZ DINÁMICO */}
       <div
@@ -444,7 +444,7 @@ function TiltBentoCard({ caseStudy }: { caseStudy: CaseStudy }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070710] via-transparent to-transparent opacity-90" />
 
-        <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/30 text-[10px] font-mono px-3 py-1 rounded-full font-bold uppercase">
+        <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/30 text-[10px] font-mono px-3 py-1 rounded-full font-bold uppercase">
           {caseStudy.category}
         </div>
       </div>
@@ -452,10 +452,10 @@ function TiltBentoCard({ caseStudy }: { caseStudy: CaseStudy }) {
       <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
         <div>
           <span className="text-xs font-mono text-slate-400 block mb-1">{caseStudy.subtitle}</span>
-          <h3 className="text-xl font-bold text-white font-syne leading-snug group-hover:text-[#ecb613] transition-colors">
+          <h3 className="text-xl font-bold text-white font-syne leading-snug group-hover:text-[#FFEEC8] transition-colors">
             {caseStudy.title}
           </h3>
-          <p className="text-xs text-slate-300 italic font-light mt-3 leading-relaxed border-l-2 border-[#ecb613]/50 pl-3">
+          <p className="text-xs text-slate-300 italic font-light mt-3 leading-relaxed border-l-2 border-[#FFEEC8]/50 pl-3">
             "{caseStudy.quote}"
           </p>
         </div>
@@ -467,7 +467,7 @@ function TiltBentoCard({ caseStudy }: { caseStudy: CaseStudy }) {
           </div>
           <div className="flex justify-between text-slate-400">
             <span>Rider Acústico:</span>
-            <span className="text-[#ecb613] font-semibold">{caseStudy.soundRider}</span>
+            <span className="text-[#FFEEC8] font-semibold">{caseStudy.soundRider}</span>
           </div>
         </div>
       </div>

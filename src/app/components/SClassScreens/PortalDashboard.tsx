@@ -30,14 +30,14 @@ interface PortalDashboardProps {
   timeline: ModuleItem[];
 }
 
-const StatCard = ({ title, value, subValue, icon: Icon, color = "#D4AF37" }: any) => (
+const StatCard = ({ title, value, subValue, icon: Icon, color = "#FFEEC8" }: any) => (
   <div className="bg-[#111]/50 backdrop-blur-md border border-white/5 rounded-2xl p-5 relative overflow-hidden group">
     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
       <Icon size={48} color={color} />
     </div>
     <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">{title}</p>
     <h3 className="text-2xl font-bold text-white mb-1">{value}</h3>
-    <p className="text-[#D4AF37] text-[10px] font-medium uppercase">{subValue}</p>
+    <p className="text-[#FFEEC8] text-[10px] font-medium uppercase">{subValue}</p>
   </div>
 );
 
@@ -58,10 +58,10 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
       <header className="flex items-center justify-between mb-10">
         <div className="flex items-center space-x-4">
           <div className="relative">
-            <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#D4AF37]/50 p-1 bg-[#111]">
+            <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-[#FFEEC8]/50 p-1 bg-[#111]">
               <img src={userAvatar} alt={userName} className="w-full h-full object-cover rounded-xl" />
             </div>
-            <div className="absolute -bottom-1 -right-1 bg-[#D4AF37] p-1 rounded-lg border-2 border-[#050505]">
+            <div className="absolute -bottom-1 -right-1 bg-[#FFEEC8] p-1 rounded-lg border-2 border-[#050505]">
               <Award size={12} color="black" />
             </div>
           </div>
@@ -71,7 +71,7 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
           </div>
         </div>
         <button className="bg-white/5 p-3 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-          <Shield size={20} className="text-[#D4AF37]" />
+          <Shield size={20} className="text-[#FFEEC8]" />
         </button>
       </header>
 
@@ -89,11 +89,11 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
               <p className="text-gray-500 text-xs uppercase tracking-widest mb-1">Progreso XP</p>
               <h3 className="text-2xl font-bold text-white">{currentXP} <span className="text-gray-600 text-lg">/ {totalXP}</span></h3>
             </div>
-            <p className="text-[#D4AF37] text-xs font-bold">{Math.round(xpPercentage)}%</p>
+            <p className="text-[#FFEEC8] text-xs font-bold">{Math.round(xpPercentage)}%</p>
           </div>
           <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-[#D4AF37] to-[#B8860B] transition-all duration-1000"
+              className="h-full bg-gradient-to-r from-[#FFEEC8] to-[#B8860B] transition-all duration-1000"
               style={{ width: `${xpPercentage}%` }}
             />
           </div>
@@ -103,7 +103,7 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
       {/* Financial Snapshot (Mocked from Cluster 02) */}
       <section className="mb-10">
         <div className="flex items-center space-x-2 mb-4">
-          <TrendingUp size={18} className="text-[#D4AF37]" />
+          <TrendingUp size={18} className="text-[#FFEEC8]" />
           <h2 className="text-sm font-bold uppercase tracking-widest text-gray-400">Activos Digitales & Royalties</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -116,7 +116,7 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
       {/* Impact Timeline */}
       <section className="mb-10">
         <div className="flex items-center space-x-2 mb-6">
-          <Target size={18} className="text-[#D4AF37]" />
+          <Target size={18} className="text-[#FFEEC8]" />
           <h2 className="text-sm font-bold uppercase tracking-widest text-gray-400">Impact Timeline (Ruta S-Class)</h2>
         </div>
         <div className="space-y-4">
@@ -129,8 +129,8 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
             >
               <div className="flex flex-col items-center">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
-                  item.isCompleted ? 'bg-[#D4AF37] border-[#D4AF37] text-black' : 
-                  item.isLocked ? 'bg-white/5 border-white/10 text-gray-600' : 'bg-white/10 border-white/20 text-[#D4AF37]'
+                  item.isCompleted ? 'bg-[#FFEEC8] border-[#FFEEC8] text-black' : 
+                  item.isLocked ? 'bg-white/5 border-white/10 text-gray-600' : 'bg-white/10 border-white/20 text-[#FFEEC8]'
                 }`}>
                   {item.isLocked ? <Lock size={16} /> : <span className="font-bold text-xs">{index + 1}</span>}
                 </div>
@@ -146,7 +146,7 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
                 </div>
                 {item.isCompleted && (
                   <div className="mt-3 flex items-center space-x-2">
-                    <div className="px-2 py-0.5 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-md text-[10px] text-[#D4AF37] font-bold uppercase tracking-tighter">
+                    <div className="px-2 py-0.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 rounded-md text-[10px] text-[#FFEEC8] font-bold uppercase tracking-tighter">
                       Completado
                     </div>
                   </div>
@@ -159,7 +159,7 @@ const PortalDashboard: React.FC<PortalDashboardProps> = ({
 
       {/* Infrastructure / Legal Section */}
       <section>
-        <div className="bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] border border-white/10 rounded-3xl p-8 relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#1A1A1A] to-[#11110F] border border-white/10 rounded-3xl p-8 relative overflow-hidden">
           <div className="absolute -top-10 -right-10 opacity-5">
             <Scale size={200} />
           </div>

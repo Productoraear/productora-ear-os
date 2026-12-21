@@ -11,48 +11,48 @@ export default function GuiasNupcialesHub() {
     {
       id: 'protocolo',
       title: 'Protocolo de Ceremonia',
-      icon: <Shield size={24} className="text-[#d4a855]" />,
+      icon: <Shield size={24} className="text-[#BDBAB3]" />,
       desc: 'Desde la entrada de los novios hasta el ritual del ramo. Domina los tiempos perfectos sin depender de intermediarios.',
       articles: 12
     },
     {
       id: 'cronogramas',
       title: 'Timing & Cronogramas',
-      icon: <Clock size={24} className="text-[#d4a855]" />,
+      icon: <Clock size={24} className="text-[#BDBAB3]" />,
       desc: 'Plantillas minuto a minuto para que el evento fluya. El secreto de una boda sin estrés logístico.',
       articles: 8
     },
     {
       id: 'proveedores',
       title: 'Criba de Proveedores',
-      icon: <CheckCircle2 size={24} className="text-[#d4a855]" />,
+      icon: <CheckCircle2 size={24} className="text-[#BDBAB3]" />,
       desc: 'Qué preguntar antes de firmar a un músico o DJ. Evita el "efecto comodity" y asegura calidad S-Class.',
       articles: 15
     },
     {
       id: 'emocional',
       title: 'Ingeniería Emocional',
-      icon: <Heart size={24} className="text-[#d4a855]" />,
+      icon: <Heart size={24} className="text-[#BDBAB3]" />,
       desc: 'Cómo elegir el repertorio musical para arrancar lágrimas y generar euforia en el momento exacto.',
       articles: 9
     }
   ];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#d4a855]/30">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#BDBAB3]/30">
       <PredatorNav />
 
       {/* HERO WIKI */}
       <section className="relative pt-48 pb-32 px-8 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-[#d4a855]/20 to-transparent blur-[120px]" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-[#BDBAB3]/20 to-transparent blur-[120px]" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-[#d4a855]/30 bg-[#d4a855]/10 mb-8">
-              <BookOpen className="text-[#d4a855]" size={14} />
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#d4a855]">
+            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 mb-8">
+              <BookOpen className="text-[#BDBAB3]" size={14} />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3]">
                 La Wiki Nupcial S-Class
               </span>
             </div>
@@ -75,18 +75,18 @@ export default function GuiasNupcialesHub() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="glass-panel p-8 rounded-3xl border-white/5 hover:border-[#d4a855]/30 transition-all flex flex-col group cursor-pointer"
+                className="glass-panel p-8 rounded-3xl border-white/5 hover:border-[#BDBAB3]/30 transition-all flex flex-col group cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   {cat.icon}
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tighter mb-4 group-hover:text-[#d4a855] transition-colors">{cat.title}</h3>
+                <h3 className="text-xl font-black uppercase tracking-tighter mb-4 group-hover:text-[#BDBAB3] transition-colors">{cat.title}</h3>
                 <p className="text-xs text-white/50 font-bold uppercase leading-relaxed mb-8 flex-1">
                   {cat.desc}
                 </p>
                 <div className="flex items-center justify-between mt-auto border-t border-white/5 pt-6">
                   <span className="text-[10px] text-white/30 font-black uppercase tracking-widest">{cat.articles} Guías</span>
-                  <ArrowRight size={16} className="text-white/30 group-hover:text-[#d4a855] transition-colors" />
+                  <ArrowRight size={16} className="text-white/30 group-hover:text-[#BDBAB3] transition-colors" />
                 </div>
               </motion.div>
             ))}
@@ -97,7 +97,7 @@ export default function GuiasNupcialesHub() {
       {/* TOP OF FUNNEL CTA */}
       <section className="py-32 px-8 bg-[#080808] border-t border-white/5">
         <div className="max-w-4xl mx-auto text-center">
-          <Music size={48} className="text-[#d4a855] mx-auto mb-8" />
+          <Music size={48} className="text-[#BDBAB3] mx-auto mb-8" />
           <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-6">
             ¿Ya tienes la Logística?<br/>
             <span className="text-white/40">Ahora asegura el Alma.</span>
@@ -106,7 +106,7 @@ export default function GuiasNupcialesHub() {
             La teoría está en las guías. La ejecución perfecta está en la infraestructura EAR OS. Cuando estés lista para delegar la presión, nosotros orquestaremos la obra maestra.
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-6">
-            <Link href="/cotizador" className="px-12 py-6 bg-[#d4a855] text-black font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white transition-all">
+            <Link href="/cotizador" className="px-12 py-6 bg-[#BDBAB3] text-black font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white transition-all">
               Asegurar Fecha S-Class
             </Link>
             <Link href="/artistas/edwin-agudelo" className="px-12 py-6 border border-white/20 text-white font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white/5 transition-all">

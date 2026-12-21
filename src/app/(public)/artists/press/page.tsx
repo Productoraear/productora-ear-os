@@ -139,7 +139,7 @@ function getMethodColor(method: SmokeTestRoute['method']): string {
     case 'DELETE':
       return 'text-rose-400';
     default:
-      return 'text-[#ecb613]';
+      return 'text-[#FFEEC8]';
   }
 }
 
@@ -195,7 +195,7 @@ function ErrorState({ title, message, onRetry }: ErrorStateProps): React.ReactEl
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white hover:bg-white hover:text-black px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+          className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white hover:bg-white hover:text-black px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
         >
           Reintentar
         </button>
@@ -216,7 +216,7 @@ function LoadingState({ label }: LoadingStateProps): React.ReactElement {
       aria-busy="true"
       className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-12 text-center space-y-3"
     >
-      <Loader2 size={28} className="text-[#ecb613] mx-auto animate-spin" aria-hidden="true" />
+      <Loader2 size={28} className="text-[#FFEEC8] mx-auto animate-spin" aria-hidden="true" />
       <p className="text-white/40 text-xs uppercase tracking-widest font-bold font-mono">
         {label}
       </p>
@@ -240,7 +240,7 @@ function SectionHeader({ title, subtitle, badge }: SectionHeaderProps): React.Re
         </p>
       </div>
       {badge ? (
-        <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+        <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
           {badge}
         </span>
       ) : null}
@@ -255,12 +255,12 @@ export default function PublicPressPage(): React.ReactElement {
   const hasContact: boolean = PRESS_CONTACT.email.length > 0;
 
   return (
-    <main className="min-h-screen bg-[#030305] text-white pt-40 pb-24 font-sans">
+    <main className="min-h-screen bg-[#080807] text-white pt-40 pb-24 font-sans">
       <div className="max-w-4xl mx-auto px-6 space-y-16">
         {/* Header */}
         <header className="space-y-4 text-center">
           <div className="flex justify-center items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+            <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
               Press Room
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
@@ -295,14 +295,14 @@ export default function PublicPressPage(): React.ReactElement {
                 <div className="flex gap-3 w-full md:w-auto">
                   <button
                     type="button"
-                    className="flex-1 bg-white/5 border border-white/5 text-white hover:bg-white hover:text-black px-6 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                    className="flex-1 bg-white/5 border border-white/5 text-white hover:bg-white hover:text-black px-6 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                   >
                     Dossier {PRESS_KIT_META.pages}p <FileText size={14} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     aria-label={`Descargar kit de prensa de ${artist.displayName}`}
-                    className="bg-[#ecb613] text-black hover:bg-white px-6 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="bg-[#FFEEC8] text-black hover:bg-white px-6 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <Download size={14} aria-hidden="true" />
                   </button>
@@ -362,7 +362,7 @@ export default function PublicPressPage(): React.ReactElement {
                     <div className="flex items-center gap-2 shrink-0">
                       {route.critical ? (
                         <span
-                          className="text-[8px] font-black uppercase tracking-widest font-mono text-[#ecb613]"
+                          className="text-[8px] font-black uppercase tracking-widest font-mono text-[#FFEEC8]"
                           aria-label="Ruta crítica"
                         >
                           ●
@@ -392,10 +392,10 @@ export default function PublicPressPage(): React.ReactElement {
           aria-label="Contacto de prensa"
           className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-12 text-center space-y-6 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full" aria-hidden="true" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full" aria-hidden="true" />
           {hasContact ? (
             <>
-              <ShieldCheck size={36} className="text-[#ecb613] mx-auto" aria-hidden="true" />
+              <ShieldCheck size={36} className="text-[#FFEEC8] mx-auto" aria-hidden="true" />
               <h3 className="text-2xl font-black uppercase tracking-tight font-syne">
                 Entrevistas &amp; Acreditaciones
               </h3>
@@ -404,7 +404,7 @@ export default function PublicPressPage(): React.ReactElement {
               </p>
               <a
                 href={`mailto:${PRESS_CONTACT.email}`}
-                className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#ecb613] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl text-xs font-black uppercase tracking-[0.2em] hover:bg-[#FFEEC8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
               >
                 Contactar Prensa <Mail size={14} aria-hidden="true" />
               </a>

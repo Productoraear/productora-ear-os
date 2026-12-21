@@ -27,11 +27,11 @@ export const ArtistTestimonials: React.FC = () => {
       <div className="grid md:grid-cols-2 gap-6">
         {reviews.map((rev, i) => (
           <div key={i} className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] p-8 space-y-6 relative overflow-hidden group">
-            <div className="absolute top-6 right-8 text-white/[0.02] group-hover:text-[#ecb613]/5 transition-colors">
+            <div className="absolute top-6 right-8 text-white/[0.02] group-hover:text-[#FFEEC8]/5 transition-colors">
               <Quote size={80} />
             </div>
 
-            <div className="flex gap-1 text-[#ecb613]">
+            <div className="flex gap-1 text-[#FFEEC8]">
               {[...Array(rev.rating)].map((_, idx) => (
                 <Star key={idx} size={14} fill="currentColor" />
               ))}
@@ -45,7 +45,7 @@ export const ArtistTestimonials: React.FC = () => {
               <span className="text-xs font-black uppercase text-white tracking-wider block">
                 {rev.author}
               </span>
-              <span className="text-[10px] text-[#ecb613] uppercase tracking-widest font-bold font-mono">
+              <span className="text-[10px] text-[#FFEEC8] uppercase tracking-widest font-bold font-mono">
                 {rev.role}
               </span>
             </div>

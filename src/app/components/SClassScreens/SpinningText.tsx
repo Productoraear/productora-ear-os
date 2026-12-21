@@ -29,7 +29,7 @@ export const SpinningText: React.FC<SpinningTextProps> = ({
         {characters.map((char, i) => (
           <span
             key={i}
-            className="absolute left-1/2 top-0 origin-bottom font-black uppercase tracking-widest text-[#d4a855]"
+            className="absolute left-1/2 top-0 origin-bottom font-black uppercase tracking-widest text-[#BDBAB3]"
             style={{
               fontSize: fontSize,
               height: radius,

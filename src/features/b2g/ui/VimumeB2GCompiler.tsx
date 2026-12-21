@@ -167,7 +167,7 @@ export function VimumeB2GCompiler() {
 
   return (
     <div className="w-full max-w-7xl mx-auto p-4 md:p-6 space-y-6 bg-[#050505] text-white font-sans">
-      <div className="border border-[#1f1f1f] bg-[#0a0a0a] rounded-xl p-6 relative overflow-hidden">
+      <div className="border border-[#1f1f1f] bg-[#11110F] rounded-xl p-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-900/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
           <div>
@@ -220,7 +220,7 @@ export function VimumeB2GCompiler() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 space-y-4 bg-[#0a0a0a] border border-[#1f1f1f] rounded-xl p-5">
+        <div className="lg:col-span-1 space-y-4 bg-[#11110F] border border-[#1f1f1f] rounded-xl p-5">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-400 flex items-center gap-2">
             <Building2 className="w-4 h-4 text-blue-400" /> Parámetros del Municipio
           </h2>
@@ -335,7 +335,7 @@ export function VimumeB2GCompiler() {
 
         <div className="lg:col-span-2 space-y-4 flex flex-col">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 bg-[#0a0a0a] border border-[#1f1f1f] rounded-xl text-xs space-y-1">
+            <div className="p-3.5 bg-[#11110F] border border-[#1f1f1f] rounded-xl text-xs space-y-1">
               <div className="flex items-center gap-1.5 font-semibold text-blue-300 uppercase tracking-wider">
                 <Volume2 className="w-4 h-4" /> Memoria Técnica Acústica
               </div>
@@ -343,7 +343,7 @@ export function VimumeB2GCompiler() {
                 Dimensionamiento <strong className="text-white">{WATTS_PER_PAX} W/pax</strong> con limitación homologada <strong className="text-white">&lt; {LIMITE_SPL_DB} dB SPL</strong> conforme a Ley 37/2003 del Ruido.
               </p>
             </div>
-            <div className="p-3.5 bg-[#0a0a0a] border border-[#1f1f1f] rounded-xl text-xs space-y-1">
+            <div className="p-3.5 bg-[#11110F] border border-[#1f1f1f] rounded-xl text-xs space-y-1">
               <div className="flex items-center gap-1.5 font-semibold text-emerald-300 uppercase tracking-wider">
                 <HeartHandshake className="w-4 h-4" /> Retorno Social VIMUME ({vimumePct}%)
               </div>
@@ -383,7 +383,7 @@ export function VimumeB2GCompiler() {
             </div>
           ) : (
             <>
-              <div className="flex-1 bg-[#0a0a0a] border border-[#1f1f1f] rounded-xl p-6 font-mono text-xs leading-relaxed text-gray-300 overflow-y-auto max-h-[600px] whitespace-pre-wrap selection:bg-blue-900 selection:text-white">
+              <div className="flex-1 bg-[#11110F] border border-[#1f1f1f] rounded-xl p-6 font-mono text-xs leading-relaxed text-gray-300 overflow-y-auto max-h-[600px] whitespace-pre-wrap selection:bg-blue-900 selection:text-white">
                 {activeTab === 'DRAFT' && enrichedDossierMarkdown}
                 {activeTab === 'LEGAL' && `${output.sections.justificacionJuridicaLCSP}\n\n${cpvBlockMarkdown}`}
                 {activeTab === 'CLINICAL' && output.sections.fundamentacionNeuroclinica}
@@ -392,7 +392,7 @@ export function VimumeB2GCompiler() {
                 {activeTab === 'SECRETARY' && output.sections.fichaIntervencionMunicipal}
               </div>
 
-              <div className="p-3 bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-gray-500 font-mono">
+              <div className="p-3 bg-[#11110F] border border-[#1f1f1f] rounded-lg flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-gray-500 font-mono">
                 <div>EXPEDIENTE: <span className="text-gray-300">{output.expedienteId}</span></div>
                 <div>CPV: <span className="text-blue-300">{activeCpvEntries.map((c) => c.code).join(' · ')}</span></div>
                 <div>SHA-256: <span className="text-emerald-400">{output.sha256Hash.substring(0, 24)}...</span></div>

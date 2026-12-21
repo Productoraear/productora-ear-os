@@ -198,7 +198,7 @@ export function VoiceProposalRecorder() {
       <div className="rounded-2xl border border-white/10 bg-[#07070a] p-6 shadow-xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#ecb613]">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#FFEEC8]">
               EAR Multimodal Field Assistant · Entrada Rápida
             </span>
             <h2 className="text-xl font-bold text-white font-syne mt-0.5">
@@ -212,7 +212,7 @@ export function VoiceProposalRecorder() {
               className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-white/20 bg-white/5 hover:bg-white/10 text-neutral-200 flex items-center gap-2 transition-all cursor-pointer"
               title="Adjuntar foto de notas manuscritas o captura de pantalla"
             >
-              <Camera className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+              <Camera className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
               <span className="hidden sm:inline">Subir Foto</span>
             </button>
             <input
@@ -228,7 +228,7 @@ export function VoiceProposalRecorder() {
                 onClick={toggleListen}
                 className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${isListening
                   ? 'bg-rose-500 text-white animate-pulse shadow-lg shadow-rose-500/30'
-                  : 'bg-[#ecb613] text-black hover:bg-[#d8a40f] shadow-lg shadow-[#ecb613]/20'
+                  : 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f] shadow-lg shadow-[#FFEEC8]/20'
                   }`}
               >
                 {isListening ? (
@@ -255,11 +255,11 @@ export function VoiceProposalRecorder() {
             aria-label="Transcripción del dictado"
             placeholder="Dicta con tu voz o escribe las notas de la visita: novios, finca, servicios de ceremonia, cóctel, barra libre, opcionales..."
             rows={4}
-            className="w-full rounded-xl border border-white/10 bg-[#0a0a0e] p-4 text-sm text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-[#ecb613]/60 font-sans leading-relaxed"
+            className="w-full rounded-xl border border-white/10 bg-[#0a0a0e] p-4 text-sm text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-[#FFEEC8]/60 font-sans leading-relaxed"
           />
           {isListening && (
-            <div className="absolute bottom-3 right-3 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#D94F4F]/20 border border-[#D94F4F]/30 text-[#D94F4F] text-[10px] font-mono">
-              <span className="w-2 h-2 rounded-full bg-[#D94F4F] animate-ping" aria-hidden="true" />
+            <div className="absolute bottom-3 right-3 flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#E5412D]/20 border border-[#E5412D]/30 text-[#E5412D] text-[10px] font-mono">
+              <span className="w-2 h-2 rounded-full bg-[#E5412D] animate-ping" aria-hidden="true" />
               Escuchando en vivo...
             </div>
           )}
@@ -267,7 +267,7 @@ export function VoiceProposalRecorder() {
 
         {/* Miniatura de imagen adjunta si existe */}
         {attachedImage && (
-          <div className="mt-3 flex items-center gap-3 p-3 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/5">
+          <div className="mt-3 flex items-center gap-3 p-3 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5">
             <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-white/10 bg-black flex-shrink-0">
               <img
                 src={attachedImage}
@@ -328,7 +328,7 @@ export function VoiceProposalRecorder() {
               : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'
               }`}
           >
-            <Sparkles className="w-4 h-4 text-[#ecb613]" aria-hidden="true" />
+            <Sparkles className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
             {analyzing ? 'Analizando Multimodal...' : 'Analizar Dictado + Imagen y Casar'}
           </button>
         </div>
@@ -336,7 +336,7 @@ export function VoiceProposalRecorder() {
 
       {/* Resultados de Extracción Estructurada */}
       {extractedData && (
-        <div className="rounded-2xl border border-[#ecb613]/30 bg-[#07070a] p-6 shadow-2xl animate-in fade-in duration-300">
+        <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#07070a] p-6 shadow-2xl animate-in fade-in duration-300">
           <div className="flex items-center justify-between pb-4 border-b border-white/10">
             <div>
               <span className="text-[10px] font-mono uppercase text-emerald-400 font-bold">
@@ -347,7 +347,7 @@ export function VoiceProposalRecorder() {
               </h3>
             </div>
             <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-neutral-300">
-              Urgencia: <strong className="text-[#ecb613] capitalize">{extractedData.urgencia}</strong>
+              Urgencia: <strong className="text-[#FFEEC8] capitalize">{extractedData.urgencia}</strong>
             </span>
           </div>
 
@@ -383,20 +383,20 @@ export function VoiceProposalRecorder() {
                 className={`flex items-center justify-between p-3 rounded-xl border text-xs ${linea.esAmarilla
                   ? 'border-amber-500/40 bg-amber-500/5'
                   : linea.esOpcional
-                    ? 'border-[#ecb613]/30 bg-[#ecb613]/5'
+                    ? 'border-[#FFEEC8]/30 bg-[#FFEEC8]/5'
                     : 'border-white/10 bg-[#09090d]'
                   }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
                       Fase: {linea.fase}
                     </span>
                     <span className="font-semibold text-white truncate">
                       {linea.descripcion}
                     </span>
                     {linea.esOpcional && (
-                      <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-1.5 py-0.2 rounded">
+                      <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-1.5 py-0.2 rounded">
                         OPCIONAL
                       </span>
                     )}
@@ -428,7 +428,7 @@ export function VoiceProposalRecorder() {
             <button
               onClick={handleGenerateProposal}
               disabled={saving}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#ecb613] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-extrabold text-xs uppercase tracking-wider hover:bg-[#d8a40f] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               {saving ? 'Generando Propuesta...' : 'Generar Propuesta y Enlace Soberano'}
@@ -450,7 +450,7 @@ export function VoiceProposalRecorder() {
           </p>
 
           <div className="mt-3 flex items-center gap-2 bg-[#050508] p-2.5 rounded-xl border border-white/10">
-            <span className="text-xs font-mono text-[#ecb613] truncate flex-1 select-all">
+            <span className="text-xs font-mono text-[#FFEEC8] truncate flex-1 select-all">
               {typeof window !== 'undefined' ? `${window.location.origin}${generatedUrl}` : generatedUrl}
             </span>
 
@@ -466,7 +466,7 @@ export function VoiceProposalRecorder() {
               href={generatedUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg bg-[#ecb613] text-black hover:bg-[#d8a40f] transition-colors"
+              className="p-1.5 rounded-lg bg-[#FFEEC8] text-black hover:bg-[#d8a40f] transition-colors"
               title="Abrir Propuesta"
             >
               <ExternalLink className="w-4 h-4" aria-hidden="true" />

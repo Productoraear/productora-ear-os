@@ -26,13 +26,13 @@ export default function HummingbirdFlight() {
             cy="50"
             r={15} // Siempre definir un valor explícito o fallback
             fill="none"
-            stroke="#ecb613"
+            stroke="#FFEEC8"
             strokeWidth="2"
           />
           <motion.path
             d="M 20 50 Q 50 10 80 50 T 20 50" // Asegurar siempre un comando M/m válido
             fill="none"
-            stroke="#ecb613"
+            stroke="#FFEEC8"
             strokeWidth="1.5"
           />
         </svg>

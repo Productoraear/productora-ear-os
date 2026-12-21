@@ -10,7 +10,7 @@
  *   2. Las MUTACIONES pasan por la API /api/career/releases (CRUD real con
  *      validación ISRC/UPC en src/lib/career/identifiers.ts, SSOT).
  *   3. Identidad: CAREER_OWNER_ARTIST_ID. Sin ella → panel honesto, no se simula.
- *   4. Cero `any`, fondos #030305, un acento (#ecb613), cero emojis en UI.
+ *   4. Cero `any`, fondos #080807, un acento (#FFEEC8), cero emojis en UI.
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -45,7 +45,7 @@ async function CatalogSection() {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Catálogo</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista
@@ -132,7 +132,7 @@ async function CatalogSection() {
                   <dl className="mt-3 space-y-1 text-[10px] text-white/45">
                     {release.upc !== null && (
                       <div className="flex items-center gap-2">
-                        <BadgeCheck size={11} className="text-[#ecb613]" aria-hidden="true" />
+                        <BadgeCheck size={11} className="text-[#FFEEC8]" aria-hidden="true" />
                         <dt className="sr-only">UPC/EAN</dt>
                         <dd className="font-mono">{release.upc}</dd>
                       </div>

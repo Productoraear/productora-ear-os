@@ -45,7 +45,7 @@ export const ClosingAnalytics: React.FC = () => {
   return (
     <div className="space-y-10 pt-12 border-t border-white/5">
       <h2 className="text-2xl font-black uppercase italic tracking-widest flex items-center gap-4">
-        <PieChart className="text-[#d4a855]" /> Embudo de <span className="text-white/20">Cierre</span>
+        <PieChart className="text-[#BDBAB3]" /> Embudo de <span className="text-white/20">Cierre</span>
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -85,7 +85,7 @@ export const ClosingAnalytics: React.FC = () => {
             {Object.entries(stats.byChannel).map(([channel, count]: any, i) => (
               <div key={i} className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">{channel}</span>
-                <span className="text-xs font-black text-[#d4a855]">{count}</span>
+                <span className="text-xs font-black text-[#BDBAB3]">{count}</span>
               </div>
             ))}
           </div>

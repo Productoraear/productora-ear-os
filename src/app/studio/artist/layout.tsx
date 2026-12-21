@@ -15,7 +15,7 @@
  *      vía `getCareerHeader` (select quirúrgico, INV-20).
  *   4. Estado honesto (AF-5): si la base no responde, el shell se degrada con
  *      marca visible, jamás con un falso "conectado".
- *   5. Estética: fondo #030305, un único acento (#ecb613) por vista, cero
+ *   5. Estética: fondo #080807, un único acento (#FFEEC8) por vista, cero
  *      emojis en la UI (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
@@ -75,12 +75,12 @@ export default async function ArtistStudioLayout({ children }: { children: React
     activeArtistId;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#030305] text-white selection:bg-[#ecb613]/30">
+    <div className="flex h-screen overflow-hidden bg-[#080807] text-white selection:bg-[#FFEEC8]/30">
       {/* ── Sidebar: comandancias del Career OS ───────────────────────────── */}
       <aside className="flex w-72 shrink-0 flex-col border-r border-white/5 bg-[#050507]">
         <div className="space-y-5 px-5 pb-4 pt-6">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-[#ecb613]/10 p-2 text-[#ecb613]">
+            <div className="rounded-lg bg-[#FFEEC8]/10 p-2 text-[#FFEEC8]">
               <Mic2 size={16} aria-hidden="true" />
             </div>
             <div>
@@ -98,15 +98,15 @@ export default async function ArtistStudioLayout({ children }: { children: React
 
         {/* Bloque inferior: estado de identidad y salida. */}
         <div className="mt-auto space-y-3 border-t border-white/5 px-5 py-4">
-          <div className="rounded-xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-3.5">
+          <div className="rounded-xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-3.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+              <span className="flex items-center gap-1.5 text-[9px] font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
                 <Sparkles size={11} aria-hidden="true" />
                 {dbHealthy ? 'Soberanía activa' : 'Base sin respuesta'}
               </span>
               <span
                 className={`rounded px-1.5 py-0.5 text-[8px] font-black uppercase tracking-widest ${
-                  dbHealthy ? 'bg-[#ecb613]/20 text-[#ecb613]' : 'bg-red-500/15 text-red-400'
+                  dbHealthy ? 'bg-[#FFEEC8]/20 text-[#FFEEC8]' : 'bg-red-500/15 text-red-400'
                 }`}
               >
                 {dbHealthy ? 'Datos en vivo' : 'Degradado'}
@@ -135,10 +135,10 @@ export default async function ArtistStudioLayout({ children }: { children: React
       {/* ── Main: vista activa del departamento ───────────────────────────── */}
       <main className="relative flex flex-1 flex-col overflow-hidden">
         <div
-          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[#ecb613]/5 blur-[120px]"
+          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[#FFEEC8]/5 blur-[120px]"
           aria-hidden="true"
         />
-        <header className="relative z-10 flex h-16 shrink-0 items-center justify-between border-b border-white/5 bg-[#030305]/70 px-8 backdrop-blur-xl">
+        <header className="relative z-10 flex h-16 shrink-0 items-center justify-between border-b border-white/5 bg-[#080807]/70 px-8 backdrop-blur-xl">
           <div className="flex items-center gap-3">
             <h4 className="text-sm font-black uppercase tracking-tighter">Career OS</h4>
             <p className="hidden text-[9px] font-bold uppercase tracking-widest text-white/25 sm:block">
@@ -150,7 +150,7 @@ export default async function ArtistStudioLayout({ children }: { children: React
               <ShieldCheck size={12} aria-hidden="true" />
               <span>Split Soberano 80/10/10</span>
             </span>
-            <span className="rounded-full border border-[#ecb613]/20 bg-[#ecb613]/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-[#ecb613]">
+            <span className="rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">
               Modo Soberano
             </span>
           </div>

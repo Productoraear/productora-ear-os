@@ -101,7 +101,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
             Dossier Confidencial S-Class · Derio (Bizkaia)
           </span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#ecb613]">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8]">
           <span className="font-bold">{currentSlide}</span>
           <span className="text-zinc-600">/</span>
           <span className="text-zinc-500">{SLIDES.length}</span>
@@ -111,13 +111,13 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
       {/* Contenedor vertical 9:16 adaptable */}
       <div className="w-full bg-[#07070a] border border-amber-500/20 rounded-3xl p-5 sm:p-7 shadow-[0_0_50px_rgba(236,182,19,0.06)] relative overflow-hidden flex flex-col justify-between min-h-[640px] sm:min-h-[720px]">
         {/* Glow de fondo */}
-        <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-60 h-60 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Cabecera del slide */}
         <div className="relative z-10 space-y-2 pb-4 border-b border-white/10">
           <div className="flex items-center justify-between">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
               {SLIDES[currentSlide - 1].badge}
             </span>
             <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest text-right">
@@ -139,7 +139,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
           {currentSlide === 1 && (
             <div className="space-y-4 text-xs sm:text-sm text-zinc-300">
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-[#ecb613] font-bold">
+                <div className="flex items-center gap-2 text-[#FFEEC8] font-bold">
                   <Flame className="w-4 h-4" />
                   <span>El Vínculo: De la Macrodiscoteca al Asador de Gala</span>
                 </div>
@@ -202,7 +202,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
                 </div>
                 <div className="pt-2 border-t border-white/10 flex items-center justify-between text-sm">
                   <span className="text-white font-bold">Urgencia 6-7 Marzo:</span>
-                  <span className="text-[#ecb613] font-mono font-extrabold text-xs sm:text-sm">Spacioboda BEC Barakaldo</span>
+                  <span className="text-[#FFEEC8] font-mono font-extrabold text-xs sm:text-sm">Spacioboda BEC Barakaldo</span>
                 </div>
               </div>
 
@@ -225,8 +225,8 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/25 space-y-1.5">
-                <div className="flex items-center gap-2 text-[#ecb613] font-bold text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 space-y-1.5">
+                <div className="flex items-center gap-2 text-[#FFEEC8] font-bold text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Botón de «Aceptar Reserva» con Fianza Stripe ({DEPOSITO_STRIPE_EUR} €)</span>
                 </div>
@@ -257,7 +257,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
                   onClick={() => setSelectedPlan('A')}
                   className={`py-2 px-3 rounded-lg font-bold text-xs transition-all ${
                     selectedPlan === 'A'
-                      ? 'bg-[#ecb613] text-black shadow-md'
+                      ? 'bg-[#FFEEC8] text-black shadow-md'
                       : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -279,7 +279,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
               {selectedPlan === 'A' ? (
                 <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 via-zinc-900 to-zinc-950 border border-amber-500/40 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono uppercase text-[#ecb613] font-bold">Cuota Única Plana</span>
+                    <span className="text-xs font-mono uppercase text-[#FFEEC8] font-bold">Cuota Única Plana</span>
                     <span className="text-xl font-extrabold text-white font-mono">9.000 € <span className="text-xs text-zinc-400 font-normal">+ IVA / año</span></span>
                   </div>
 
@@ -342,7 +342,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
               </div>
 
               <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs">
-                <div className="flex items-center justify-between text-[#ecb613] font-bold">
+                <div className="flex items-center justify-between text-[#FFEEC8] font-bold">
                   <span>Garantía Contractual Blindada</span>
                   <ShieldCheck className="w-4 h-4" />
                 </div>
@@ -386,7 +386,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
                 aria-label={`Ir al bloque ${s.id}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   s.id === currentSlide
-                    ? 'w-6 bg-[#ecb613]'
+                    ? 'w-6 bg-[#FFEEC8]'
                     : 'w-2 bg-zinc-700 hover:bg-zinc-500'
                 }`}
               />
@@ -396,7 +396,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
           <button
             type="button"
             onClick={goToNext}
-            className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#ecb613] hover:bg-[#ffe066] text-black text-xs font-bold transition-all cursor-pointer shadow-md shadow-[#ecb613]/20"
+            className="flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#ffe066] text-black text-xs font-bold transition-all cursor-pointer shadow-md shadow-[#FFEEC8]/20"
           >
             <span>Siguiente</span>
             <ChevronRight className="w-4 h-4" />

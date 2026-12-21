@@ -13,7 +13,7 @@ import {
 export const S_CLASS_THEME = {
   colors: {
     onyx: '#050505',
-    gold: '#d4a855',
+    gold: '#BDBAB3',
     silver: '#a8a8a8',
     success: '#00ff7f',
     warning: '#ffcc00',
@@ -22,7 +22,7 @@ export const S_CLASS_THEME = {
   },
   glass: {
     base: 'bg-white/5 border border-white/10 backdrop-blur-xl',
-    gold: 'bg-[#d4a855]/5 border border-[#d4a855]/30 backdrop-blur-xl',
+    gold: 'bg-[#BDBAB3]/5 border border-[#BDBAB3]/30 backdrop-blur-xl',
     purple: 'bg-[#7c3aed]/5 border border-[#7c3aed]/30 backdrop-blur-xl',
   },
   animations: {
@@ -81,7 +81,7 @@ export const BUSINESS_DOMAINS = {
     description: 'Diseñamos y ejecutamos eventos de alto impacto donde la tecnología y la emoción convergen.',
     cta: 'Ver Capacidades',
     icon: Calendar,
-    color: 'from-[#d4a855]/90 via-[#d4a855]/40 to-black/80'
+    color: 'from-[#BDBAB3]/90 via-[#BDBAB3]/40 to-black/80'
   },
   rentals: {
     id: 'rentals',

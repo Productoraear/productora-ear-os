@@ -77,7 +77,7 @@ interface DossierResponse {
 const CARD =
   "rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 md:p-8 transition-all duration-300 ease-out";
 const CTA =
-  "inline-flex items-center gap-2 rounded-full bg-[#ecb613] px-6 py-3 text-sm font-semibold text-[#030305] transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] disabled:opacity-50 disabled:hover:scale-100";
+  "inline-flex items-center gap-2 rounded-full bg-[#FFEEC8] px-6 py-3 text-sm font-semibold text-[#080807] transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_30px_rgba(236,182,19,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] disabled:opacity-50 disabled:hover:scale-100";
 
 /** Traduce un error del motor a copy de interfaz, sin jerga y sin ocultar la causa. */
 function readableEngineError(error: unknown): string {
@@ -144,7 +144,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
     statusText = "Cuadre exacto al céntimo: la suma de las 5 categorías es el presupuesto total.";
   }
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#030305] p-6">
+    <div className="rounded-3xl border border-white/10 bg-[#080807] p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-white/50">
@@ -165,7 +165,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
             step={500}
             value={centsToEur(allocation.totalCents)}
             onChange={(event) => handleTotal(Number(event.target.value))}
-            className="mt-2 w-40 rounded-2xl border border-white/10 bg-[#09090d] px-4 py-3 font-mono text-white focus:border-[#ecb613] focus:outline-none transition-all duration-300 ease-out"
+            className="mt-2 w-40 rounded-2xl border border-white/10 bg-[#09090d] px-4 py-3 font-mono text-white focus:border-[#FFEEC8] focus:outline-none transition-all duration-300 ease-out"
           />
         </div>
       </div>
@@ -187,7 +187,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
                   value={centsToEur(amountCents)}
                   onChange={(event) => handleAmount(rule.id, Number(event.target.value))}
                   disabled={isLocked}
-                  className="w-32 rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-right font-mono text-sm text-[#ecb613] focus:border-[#ecb613] focus:outline-none disabled:opacity-50 transition-all duration-300 ease-out"
+                  className="w-32 rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-right font-mono text-sm text-[#FFEEC8] focus:border-[#FFEEC8] focus:outline-none disabled:opacity-50 transition-all duration-300 ease-out"
                 />
                 <button
                   type="button"
@@ -196,7 +196,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
                   aria-label={isLocked ? `Desbloquear ${rule.label}` : `Bloquear ${rule.label}`}
                   className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
                     isLocked
-                      ? "border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]"
+                      ? "border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]"
                       : "border-white/10 text-white/60 hover:border-white/30 hover:text-white"
                   }`}
                 >
@@ -205,7 +205,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
               </div>
               <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#ecb613]"
+                  className="h-full rounded-full bg-[#FFEEC8]"
                   style={{ width: `${Math.min(share, 100)}%` }}
                 />
               </div>
@@ -216,7 +216,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
       </ul>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p role="status" className={`text-sm ${error === "" ? "text-white/60" : "text-[#D94F4F]"}`}>
+        <p role="status" className={`text-sm ${error === "" ? "text-white/60" : "text-[#E5412D]"}`}>
           {statusText}
         </p>
         <p className="font-mono text-xs text-white/50">
@@ -246,7 +246,7 @@ function ParticularPanel(): React.JSX.Element {
               onClick={() => setAtmosphere(a)}
               className={`rounded-full border px-4 py-2 text-sm transition-all duration-300 ease-out ${
                 atmosphere === a
-                  ? "border-[#ecb613] bg-[#ecb613]/10 text-[#ecb613]"
+                  ? "border-[#FFEEC8] bg-[#FFEEC8]/10 text-[#FFEEC8]"
                   : "border-white/10 text-white/70 hover:border-white/30 hover:text-white"
               }`}
             >
@@ -255,9 +255,9 @@ function ParticularPanel(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <div className="rounded-3xl border border-white/10 bg-[#030305] p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#080807] p-6">
         <p className="font-mono text-xs uppercase tracking-widest text-white/50">Blindaje VIP</p>
-        <p className="mt-2 text-4xl font-bold text-[#ecb613]">{eur(DEPOSITO_STRIPE_EUR)}</p>
+        <p className="mt-2 text-4xl font-bold text-[#FFEEC8]">{eur(DEPOSITO_STRIPE_EUR)}</p>
         <p className="mt-1 text-sm text-white/70">
           100% deducible de los {eur(TARIFA_BASE_SOLISTA_EUR)} base del show ({atmosphere}).
         </p>
@@ -291,24 +291,24 @@ function ArtistaPanel(): React.JSX.Element {
           step={10}
           value={gross}
           onChange={(e) => setGross(Number(e.target.value))}
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#030305] px-4 py-3 font-mono text-white focus:border-[#ecb613] focus:outline-none transition-all duration-300 ease-out"
+          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#080807] px-4 py-3 font-mono text-white focus:border-[#FFEEC8] focus:outline-none transition-all duration-300 ease-out"
         />
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-3xl border border-[#ecb613]/40 bg-[#030305] p-5">
+        <div className="rounded-3xl border border-[#FFEEC8]/40 bg-[#080807] p-5">
           <p className="font-mono text-xs uppercase text-white/50">
             Artista · {Math.round(SPLIT_SOBERANO.artista * 100)}%
           </p>
-          <p className="mt-2 text-2xl font-bold text-[#ecb613]">{eur(ours)}</p>
+          <p className="mt-2 text-2xl font-bold text-[#FFEEC8]">{eur(ours)}</p>
         </div>
-        <div className="rounded-3xl border border-white/10 bg-[#030305] p-5">
+        <div className="rounded-3xl border border-white/10 bg-[#080807] p-5">
           <p className="font-mono text-xs uppercase text-white/50">
             Agencia tradicional · {Math.round(TRADITIONAL_AGENCY_SPLIT * 100)}%
           </p>
           <p className="mt-2 text-2xl font-bold text-white/60">{eur(agency)}</p>
         </div>
         <p className="col-span-2 text-sm text-white/70">
-          Ganas <span className="text-[#ecb613]">{eur(ours - agency)}</span> más por show.
+          Ganas <span className="text-[#FFEEC8]">{eur(ours - agency)}</span> más por show.
         </p>
       </div>
     </div>
@@ -326,13 +326,13 @@ function FincaPanel(): React.JSX.Element {
       <ul className="space-y-3">
         {points.map((p) => (
           <li key={p} className="flex items-start gap-3 text-sm text-white/80">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ecb613]" aria-hidden />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#FFEEC8]" aria-hidden />
             {p}
           </li>
         ))}
       </ul>
-      <div className="rounded-3xl border border-white/10 bg-[#030305] p-6">
-        <Shield className="h-8 w-8 text-[#ecb613]" aria-hidden />
+      <div className="rounded-3xl border border-white/10 bg-[#080807] p-6">
+        <Shield className="h-8 w-8 text-[#FFEEC8]" aria-hidden />
         <p className="mt-3 text-sm text-white/70">
           Califica tu finca y activa el acuerdo de colaboración.
         </p>
@@ -384,13 +384,13 @@ function GobiernoPanel(): React.JSX.Element {
           value={amount}
           onChange={(e) => setAmount(Number(e.target.value))}
           aria-invalid={!valid}
-          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#030305] px-4 py-3 font-mono text-white focus:border-[#ecb613] focus:outline-none transition-all duration-300 ease-out"
+          className="mt-2 w-full rounded-2xl border border-white/10 bg-[#080807] px-4 py-3 font-mono text-white focus:border-[#FFEEC8] focus:outline-none transition-all duration-300 ease-out"
         />
-        <p className={`mt-2 text-sm ${valid ? "text-[#ecb613]" : "text-[#D94F4F]"}`} role="status">
+        <p className={`mt-2 text-sm ${valid ? "text-[#FFEEC8]" : "text-[#E5412D]"}`} role="status">
           {valid ? "Apto como contrato menor." : "Supera el límite de contrato menor."}
         </p>
       </div>
-      <div className="rounded-3xl border border-white/10 bg-[#030305] p-6">
+      <div className="rounded-3xl border border-white/10 bg-[#080807] p-6">
         <button type="button" onClick={generate} disabled={!valid || status === "loading"} className={CTA}>
           {status === "loading" ? "Generando…" : "Generar dossier B2G"}
           <ArrowRight className="h-4 w-4" aria-hidden />
@@ -398,7 +398,7 @@ function GobiernoPanel(): React.JSX.Element {
         {feedback !== "" && (
           <p
             role="status"
-            className={`mt-3 text-sm ${status === "error" ? "text-[#D94F4F]" : "text-white/80"}`}
+            className={`mt-3 text-sm ${status === "error" ? "text-[#E5412D]" : "text-white/80"}`}
           >
             {feedback}
           </p>
@@ -414,11 +414,11 @@ export function OmniChannelHub360(): React.JSX.Element {
   return (
     <section
       aria-labelledby="hub360-title"
-      className="w-full overflow-x-hidden bg-[#030305] py-16 px-4"
+      className="w-full overflow-x-hidden bg-[#080807] py-16 px-4"
     >
       <div className="mx-auto max-w-5xl">
         <h2 id="hub360-title" className="font-bold text-3xl md:text-4xl text-white">
-          Hub 360° <span className="text-[#ecb613]">EAR OS</span>
+          Hub 360° <span className="text-[#FFEEC8]">EAR OS</span>
         </h2>
         <div role="tablist" aria-label="Perfiles" className="mt-8 flex flex-wrap gap-2">
           {ROLE_TABS.map(({ id, label, Icon }) => {
@@ -434,7 +434,7 @@ export function OmniChannelHub360(): React.JSX.Element {
                 onClick={() => setRole(id)}
                 className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ease-out ${
                   active
-                    ? "border-[#ecb613] bg-[#ecb613]/10 text-[#ecb613]"
+                    ? "border-[#FFEEC8] bg-[#FFEEC8]/10 text-[#FFEEC8]"
                     : "border-white/10 text-white/70 hover:border-white/30 hover:text-white"
                 }`}
               >

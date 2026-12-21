@@ -89,9 +89,9 @@ export default function PanelShell({
       }}
       className={[
         expanded
-          ? 'fixed inset-0 z-[60] overflow-y-auto bg-[#030305] p-3 sm:p-6'
+          ? 'fixed inset-0 z-[60] overflow-y-auto bg-[#080807] p-3 sm:p-6'
           : 'flex min-w-0 flex-col rounded-3xl border border-white/10 bg-[#07070b]/80',
-        dragging ? 'ring-2 ring-[#ecb613]/60' : '',
+        dragging ? 'ring-2 ring-[#FFEEC8]/60' : '',
       ].join(' ')}
     >
       <div
@@ -162,7 +162,7 @@ export default function PanelShell({
               <button
                 type="button"
                 onClick={() => onExpand(id)}
-                className={`${CONTROL_BASE} border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] hover:bg-[#ecb613]/20`}
+                className={`${CONTROL_BASE} border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] hover:bg-[#FFEEC8]/20`}
                 aria-label={`Agrandar ${PANEL_TITLES[id]} a pantalla completa`}
                 data-testid={`panel-expand-${id.toLowerCase()}`}
               >

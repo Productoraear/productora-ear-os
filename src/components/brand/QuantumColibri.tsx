@@ -10,7 +10,7 @@ interface QuantumColibriProps {
 
 export default function QuantumColibri({
   onQuickQuoteClick,
-  primaryAccent = '#ecb613'
+  primaryAccent = '#FFEEC8'
 }: QuantumColibriProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -58,7 +58,7 @@ export default function QuantumColibri({
               </div>
               <div className="p-2 rounded-xl bg-white/5 border border-white/5">
                 <span className="text-white/40 block">Reserva Garantizada</span>
-                <span className="text-[#ecb613] font-bold">SHA-256</span>
+                <span className="text-[#FFEEC8] font-bold">SHA-256</span>
               </div>
             </div>
 
@@ -79,7 +79,7 @@ export default function QuantumColibri({
                     setIsExpanded(false);
                     onQuickQuoteClick();
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#ecb613] hover:bg-amber-300 text-black font-extrabold text-xs flex items-center justify-between transition-all shadow-lg shadow-[#ecb613]/20"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-extrabold text-xs flex items-center justify-between transition-all shadow-lg shadow-[#FFEEC8]/20"
                 >
                   <span className="flex items-center gap-2">
                     <Sparkles size={14} /> Cotizar en 10 Segundos
@@ -97,11 +97,11 @@ export default function QuantumColibri({
         onClick={() => setIsExpanded(!isExpanded)}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="group relative flex items-center justify-center p-3.5 rounded-full bg-[#0a0a10]/90 hover:bg-[#12121c] border border-white/15 hover:border-[#ecb613]/60 shadow-2xl shadow-black transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        className="group relative flex items-center justify-center p-3.5 rounded-full bg-[#0a0a10]/90 hover:bg-[#12121c] border border-white/15 hover:border-[#FFEEC8]/60 shadow-2xl shadow-black transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
         aria-label="Abrir asistente Colibrí Cuántico"
       >
         {/* Halo de luz viva */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#D94F4F]/20 via-[#ecb613]/20 to-[#ecb613]/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#E5412D]/20 via-[#FFEEC8]/20 to-[#FFEEC8]/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
 
         {/* Isotipo SVG de Lujo: Colibrí Vectorial con Alas Cinéticas */}
         <svg
@@ -129,7 +129,7 @@ export default function QuantumColibri({
           {/* Pico Fino y Preciso */}
           <path
             d="M76 43 L95 38 L77 46 Z"
-            fill="#ecb613"
+            fill="#FFEEC8"
           />
 
           {/* Ojo de Diamante */}
@@ -152,25 +152,25 @@ export default function QuantumColibri({
           {/* Gradientes Cuánticos */}
           <defs>
             <linearGradient id="colibriGradBody" x1="48" y1="40" x2="78" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#ecb613" />
-              <stop offset="0.5" stopColor="#D94F4F" />
-              <stop offset="1" stopColor="#ecb613" />
+              <stop stopColor="#FFEEC8" />
+              <stop offset="0.5" stopColor="#E5412D" />
+              <stop offset="1" stopColor="#FFEEC8" />
             </linearGradient>
             <linearGradient id="colibriGradWing1" x1="52" y1="12" x2="82" y2="46" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#ecb613" />
-              <stop offset="1" stopColor="#D94F4F" />
+              <stop stopColor="#FFEEC8" />
+              <stop offset="1" stopColor="#E5412D" />
             </linearGradient>
             <linearGradient id="colibriGradWing2" x1="45" y1="20" x2="68" y2="49" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#ecb613" />
+              <stop stopColor="#FFEEC8" />
               <stop offset="1" stopColor="#9F1239" />
             </linearGradient>
             <linearGradient id="colibriGradTail" x1="20" y1="75" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#ecb613" />
-              <stop offset="1" stopColor="#ecb613" />
+              <stop stopColor="#FFEEC8" />
+              <stop offset="1" stopColor="#FFEEC8" />
             </linearGradient>
             <linearGradient id="colibriGradTail2" x1="15" y1="85" x2="52" y2="50" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#D94F4F" />
-              <stop offset="1" stopColor="#ecb613" />
+              <stop stopColor="#E5412D" />
+              <stop offset="1" stopColor="#FFEEC8" />
             </linearGradient>
           </defs>
         </svg>

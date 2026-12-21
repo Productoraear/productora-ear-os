@@ -41,7 +41,7 @@ function useOdometerValue(target: number, durationMs = 650): number {
 
 /**
  * Medidor de afinidad con efecto odómetro. Cuando el valor supera el 95%,
- * tiñe el aura (borde + resplandor + tipografía) de dorado S-Class (#ecb613).
+ * tiñe el aura (borde + resplandor + tipografía) de dorado S-Class (#FFEEC8).
  */
 export default function AstraMatchOdometer({
   value,
@@ -70,11 +70,11 @@ export default function AstraMatchOdometer({
     >
       <span
         className="relative w-1.5 h-1.5 rounded-full transition-colors duration-300"
-        style={{ backgroundColor: isElite ? '#ecb613' : 'rgba(255,255,255,0.4)' }}
+        style={{ backgroundColor: isElite ? '#FFEEC8' : 'rgba(255,255,255,0.4)' }}
       />
       <span
         className="relative text-[10px] font-mono font-bold tabular-nums tracking-tight transition-colors duration-300"
-        style={{ color: isElite ? '#f5c538' : '#ecb613' }}
+        style={{ color: isElite ? '#f5c538' : '#FFEEC8' }}
       >
         {display}% AFINIDAD
       </span>

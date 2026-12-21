@@ -143,7 +143,7 @@ export function PartnerShowcaseMetricsPanel({
             <span className="min-w-0">Ficha de Alianza Estratégica · Exclusividad Bizkaia</span>
           </div>
           <h2 className="font-serif text-xl font-extrabold leading-tight tracking-tight text-white [overflow-wrap:break-word] sm:text-3xl lg:text-4xl">
-            Escaparate & Telemetría Soberana <span className="text-[#ecb613]">Ezkertza Berria</span>
+            Escaparate & Telemetría Soberana <span className="text-[#FFEEC8]">Ezkertza Berria</span>
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-zinc-400 sm:text-base">
             Preparado exclusivamente para <strong className="text-zinc-200">{snapshot.proprietorName}</strong>.
@@ -154,7 +154,7 @@ export function PartnerShowcaseMetricsPanel({
         <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
           <button
             onClick={handleOpenWhatsAppProposal}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ecb613] to-amber-600 px-4 py-3 text-center text-sm font-bold tracking-wide text-black shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] sm:w-auto sm:px-5"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-600 px-4 py-3 text-center text-sm font-bold tracking-wide text-black shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] sm:w-auto sm:px-5"
           >
             <MessageCircle className="w-4 h-4 shrink-0 fill-current" />
             Activar Llave con Edwin (WhatsApp)
@@ -168,7 +168,7 @@ export function PartnerShowcaseMetricsPanel({
         <button
           onClick={() => setActiveTab('rendimiento')}
           className={`flex min-h-[44px] w-full items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium transition-all sm:w-auto sm:px-4 sm:text-sm ${activeTab === 'rendimiento'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-amber-500/20'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-amber-500/20'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900/60'
             }`}
         >
@@ -179,7 +179,7 @@ export function PartnerShowcaseMetricsPanel({
         <button
           onClick={() => setActiveTab('comparativa')}
           className={`flex min-h-[44px] w-full items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium transition-all sm:w-auto sm:px-4 sm:text-sm ${activeTab === 'comparativa'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-amber-500/20'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-amber-500/20'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900/60'
             }`}
         >
@@ -190,7 +190,7 @@ export function PartnerShowcaseMetricsPanel({
         <button
           onClick={() => setActiveTab('gestion')}
           className={`flex min-h-[44px] w-full items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium transition-all sm:w-auto sm:px-4 sm:text-sm ${activeTab === 'gestion'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md shadow-amber-500/20'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md shadow-amber-500/20'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900/60'
             }`}
         >
@@ -206,7 +206,7 @@ export function PartnerShowcaseMetricsPanel({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 sm:p-5 rounded-2xl bg-[#09090d] border border-white/5 flex flex-col justify-between">
               <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5 uppercase">
-                <Eye className="w-3.5 h-3.5 text-[#ecb613]" /> Visitas Acumuladas
+                <Eye className="w-3.5 h-3.5 text-[#FFEEC8]" /> Visitas Acumuladas
               </span>
               <div className="mt-3">
                 <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
@@ -220,7 +220,7 @@ export function PartnerShowcaseMetricsPanel({
 
             <div className="p-4 sm:p-5 rounded-2xl bg-[#09090d] border border-white/5 flex flex-col justify-between">
               <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5 uppercase">
-                <UtensilsCrossed className="w-3.5 h-3.5 text-[#ecb613]" /> Menús Simulados
+                <UtensilsCrossed className="w-3.5 h-3.5 text-[#FFEEC8]" /> Menús Simulados
               </span>
               <div className="mt-3">
                 <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
@@ -234,7 +234,7 @@ export function PartnerShowcaseMetricsPanel({
 
             <div className="p-4 sm:p-5 rounded-2xl bg-[#09090d] border border-white/5 flex flex-col justify-between">
               <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5 uppercase">
-                <MapPin className="w-3.5 h-3.5 text-[#ecb613]" /> Clics 'Cómo Llegar'
+                <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" /> Clics 'Cómo Llegar'
               </span>
               <div className="mt-3">
                 <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
@@ -266,7 +266,7 @@ export function PartnerShowcaseMetricsPanel({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#ecb613]" /> Evolución Semanal de la Campaña de Lanzamiento
+                  <Sparkles className="w-4 h-4 text-[#FFEEC8]" /> Evolución Semanal de la Campaña de Lanzamiento
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Progresión auditada del interés de parejas en Bizkaia interesadas en celebrar su banquete en Ezkertza Berria.
@@ -293,7 +293,7 @@ export function PartnerShowcaseMetricsPanel({
                     </div>
                     <div className="w-full h-2.5 rounded-full bg-zinc-900 overflow-hidden flex">
                       <div
-                        className="h-full bg-gradient-to-r from-amber-600 to-[#ecb613] rounded-full transition-all duration-500"
+                        className="h-full bg-gradient-to-r from-amber-600 to-[#FFEEC8] rounded-full transition-all duration-500"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -307,7 +307,7 @@ export function PartnerShowcaseMetricsPanel({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 sm:p-6 rounded-2xl bg-[#09090d] border border-white/10">
               <h3 className="text-base font-bold text-white flex items-center gap-2 mb-4">
-                <MapPin className="w-4 h-4 text-[#ecb613]" /> Origen de las Parejas Interesadas
+                <MapPin className="w-4 h-4 text-[#FFEEC8]" /> Origen de las Parejas Interesadas
               </h3>
               <div className="space-y-4">
                 {snapshot.origenesTop.map((geo) => (
@@ -317,7 +317,7 @@ export function PartnerShowcaseMetricsPanel({
                       <div className="mt-0.5 text-xs text-zinc-400">{geo.intencion}</div>
                     </div>
                     <div className="shrink-0 text-right">
-                      <div className="font-mono text-sm font-bold text-[#ecb613]">{geo.porcentaje}%</div>
+                      <div className="font-mono text-sm font-bold text-[#FFEEC8]">{geo.porcentaje}%</div>
                       <div className="whitespace-nowrap font-mono text-[11px] text-zinc-500">{geo.sesiones} sesiones</div>
                     </div>
                   </div>
@@ -335,15 +335,15 @@ export function PartnerShowcaseMetricsPanel({
                 </h3>
                 <ul className="space-y-3 mt-4 text-xs sm:text-sm text-zinc-300">
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <span><strong>126 Páginas Propietarias:</strong> Nadie puede robarte el tráfico de Derio, Getxo o Bilbao porque cada búsqueda aterriza en tu ficha.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <span><strong>0% Fuga de Competencia:</strong> En portales generalistas, tu ficha tiene banners de otros 15 caseríos. En EAR OS, solo existe Ezkertza Berria.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
                     <span><strong>Presupuesto Deducible:</strong> El depósito de 100 € se descuenta íntegramente del banquete, asegurando citas cualificadas que realmente van a contratar.</span>
                   </li>
                 </ul>
@@ -384,7 +384,7 @@ export function PartnerShowcaseMetricsPanel({
 
               <div className="p-4 rounded-xl bg-black/40 border border-amber-500/20 bg-amber-500/5">
                 <span className="text-xs font-mono text-amber-400 uppercase">Clúster Ezkertza / Otzarreta</span>
-                <div className="text-2xl font-bold font-mono text-[#ecb613] mt-1">126</div>
+                <div className="text-2xl font-bold font-mono text-[#FFEEC8] mt-1">126</div>
                 <div className="text-[11px] text-zinc-300 mt-0.5">Landings exclusivas para Eduardo</div>
               </div>
             </div>
@@ -397,7 +397,7 @@ export function PartnerShowcaseMetricsPanel({
                 <tr>
                   <th className="p-4">Criterio Crítico de Negocio</th>
                   <th className="p-4 text-rose-400">Portales Habituales (Bodas.net, etc.)</th>
-                  <th className="p-4 text-[#ecb613]">Alianza Soberana EAR OS (Ezkertza)</th>
+                  <th className="p-4 text-[#FFEEC8]">Alianza Soberana EAR OS (Ezkertza)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/60 font-sans">
@@ -408,7 +408,7 @@ export function PartnerShowcaseMetricsPanel({
                     Alta: 8 a 15 fincas compitiendo en tu misma ficha
                   </td>
                   <td className="p-4 text-emerald-400 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] inline mr-2" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] inline mr-2" />
                     CERO fuga: 100% de la pantalla pertenece a Ezkertza
                   </td>
                 </tr>
@@ -419,7 +419,7 @@ export function PartnerShowcaseMetricsPanel({
                     Cuotas fijas de 1.200 € - 3.500 €/año sin garantía de venta
                   </td>
                   <td className="p-4 text-emerald-400 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] inline mr-2" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] inline mr-2" />
                     pago directo transparente sin cuotas fijas de permanencia
                   </td>
                 </tr>
@@ -430,7 +430,7 @@ export function PartnerShowcaseMetricsPanel({
                     Cero filtro: cientos de mensajes pidiendo precios que no contestan
                   </td>
                   <td className="p-4 text-emerald-400 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] inline mr-2" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] inline mr-2" />
                     Depósito 100 € Stripe deducible: solo parejas comprometidas
                   </td>
                 </tr>
@@ -441,7 +441,7 @@ export function PartnerShowcaseMetricsPanel({
                     PDFs estáticos que el usuario no lee o ignora
                   </td>
                   <td className="p-4 text-emerald-400 font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-[#ecb613] inline mr-2" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] inline mr-2" />
                     Cotizador interactivo dinámico con los 7 menús 2026
                   </td>
                 </tr>
@@ -449,7 +449,7 @@ export function PartnerShowcaseMetricsPanel({
                 <tr>
                   <td className="p-4 font-semibold text-white">Ahorro Estimado para el Restaurante</td>
                   <td className="p-4 text-zinc-500 font-mono">0 € de ahorro (pérdida neta de margen)</td>
-                  <td className="p-4 text-[#ecb613] font-mono font-bold">
+                  <td className="p-4 text-[#FFEEC8] font-mono font-bold">
                     {snapshot.ahorroComisionesCompetenciaAnual}
                   </td>
                 </tr>
@@ -542,7 +542,7 @@ export function PartnerShowcaseMetricsPanel({
           </div>
 
           {/* CTA Ejecutivo para Cerrar el Trato con Eduardo */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-black via-[#0c0c14] to-black border-2 border-[#ecb613] flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-black via-[#0c0c14] to-black border-2 border-[#FFEEC8] flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
               <div className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 uppercase">
                 <Flame className="w-4 h-4 fill-current" />
@@ -559,7 +559,7 @@ export function PartnerShowcaseMetricsPanel({
             <div className="flex w-full flex-col items-stretch gap-3 md:w-auto md:flex-row md:items-center">
               <button
                 onClick={handleOpenWhatsAppProposal}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-5 py-4 text-center text-sm font-extrabold tracking-wide text-black shadow-xl shadow-amber-500/20 transition hover:bg-amber-400 sm:w-auto sm:px-8 sm:text-base"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-5 py-4 text-center text-sm font-extrabold tracking-wide text-black shadow-xl shadow-amber-500/20 transition hover:bg-amber-400 sm:w-auto sm:px-8 sm:text-base"
               >
                 <MessageCircle className="w-5 h-5 shrink-0 fill-current" />
                 Hablar Directo con Edwin (+34 693 693 048)

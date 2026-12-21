@@ -131,18 +131,18 @@ function EspacioLoginForm() {
     }
 
     return (
-        <main className="min-h-screen bg-[#050507] text-white pt-24 pb-20 px-4 font-sans selection:bg-[#ecb613]/30 overflow-x-hidden">
+        <main className="min-h-screen bg-[#050507] text-white pt-24 pb-20 px-4 font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden">
             <div className="pointer-events-none fixed inset-0 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-radial from-[#ecb613]/12 via-transparent to-transparent blur-[160px]" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-radial from-[#FFEEC8]/12 via-transparent to-transparent blur-[160px]" />
             </div>
 
             <div className="relative z-10 max-w-md mx-auto">
                 <div className="text-center space-y-3 mb-8">
-                    <div className="inline-flex p-4 rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/30 text-[#ecb613] shadow-[0_0_40px_rgba(236,182,19,0.15)]">
+                    <div className="inline-flex p-4 rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/30 text-[#FFEEC8] shadow-[0_0_40px_rgba(236,182,19,0.15)]">
                         <Fingerprint size={32} />
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight font-syne leading-none">
-                        Tu Espacio <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f5d77f] to-[#ecb613]">S-Class</span>
+                        Tu Espacio <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f5d77f] to-[#FFEEC8]">S-Class</span>
                     </h1>
                     <p className="text-white/50 text-sm max-w-sm mx-auto">
                         Identidad de doble vía: acceso Google · Apple · Meta · Correo, sellado con verificación 2FA por WhatsApp.
@@ -151,7 +151,7 @@ function EspacioLoginForm() {
 
                 <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 shadow-2xl space-y-6">
                     {error && (
-                        <div className="flex items-start gap-2 p-3 rounded-2xl bg-[#D94F4F]/10 border border-[#D94F4F]/30 text-[#ff8a99] text-xs">
+                        <div className="flex items-start gap-2 p-3 rounded-2xl bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#ff8a99] text-xs">
                             <AlertCircle size={15} className="shrink-0 mt-0.5" />
                             <span>{error}</span>
                         </div>
@@ -160,7 +160,7 @@ function EspacioLoginForm() {
                     {step === 'provider' && (
                         <>
                             <div>
-                                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613] mb-3">1 · Identidad primaria</p>
+                                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8] mb-3">1 · Identidad primaria</p>
                                 <div className="grid grid-cols-3 gap-3">
                                     <ProviderButton label="Google" icon="G" onClick={() => handleProvider('google')} loading={loading === 'google'} />
                                     <ProviderButton label="Apple" icon="" onClick={() => handleProvider('apple')} loading={loading === 'apple'} />
@@ -178,13 +178,13 @@ function EspacioLoginForm() {
                                 <label className="block">
                                     <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 block">Correo</span>
                                     <div className="relative">
-                                        <Mail size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                                        <Mail size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                                         <input
                                             type="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             placeholder="tu@email.com"
-                                            className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30"
+                                            className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30"
                                         />
                                     </div>
                                 </label>
@@ -192,15 +192,15 @@ function EspacioLoginForm() {
                                 <label className="block">
                                     <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 block">Contraseña</span>
                                     <div className="relative">
-                                        <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                                        <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                                         <input
                                             type={showPassword ? 'text' : 'password'}
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
                                             placeholder="••••••••"
-                                            className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30"
+                                            className="w-full pl-10 pr-10 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30"
                                         />
-                                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#ecb613] transition-colors">
+                                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#FFEEC8] transition-colors">
                                             {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
@@ -209,7 +209,7 @@ function EspacioLoginForm() {
                                 <button
                                     type="submit"
                                     disabled={loading === 'email'}
-                                    className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50"
+                                    className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50"
                                 >
                                     {loading === 'email' ? <Loader2 size={15} className="animate-spin" /> : <ArrowRight size={15} />}
                                     {mode === 'register' ? 'Crear cuenta' : 'Continuar'}
@@ -219,7 +219,7 @@ function EspacioLoginForm() {
                             <button
                                 type="button"
                                 onClick={() => setMode(mode === 'signin' ? 'register' : 'signin')}
-                                className="w-full text-center text-xs font-mono text-white/40 hover:text-[#ecb613] transition-colors"
+                                className="w-full text-center text-xs font-mono text-white/40 hover:text-[#FFEEC8] transition-colors"
                             >
                                 {mode === 'signin' ? '¿No tienes cuenta? Crea una' : '¿Ya tienes cuenta? Inicia sesión'}
                             </button>
@@ -228,7 +228,7 @@ function EspacioLoginForm() {
 
                     {step === 'whatsapp' && identity && (
                         <form onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} className="space-y-4">
-                            <div className="flex items-center gap-2 text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.3em]">
+                            <div className="flex items-center gap-2 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em]">
                                 <ShieldCheck size={14} /> 2 · Verificación WhatsApp 2FA
                             </div>
                             <p className="text-xs text-white/50">Identidad confirmada como <span className="text-white font-bold">{identity.email}</span>. Enlaza tu móvil real para sellar el acceso.</p>
@@ -238,13 +238,13 @@ function EspacioLoginForm() {
                                     <label className="block">
                                         <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 block">WhatsApp (móvil verificable)</span>
                                         <div className="relative">
-                                            <Smartphone size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                                            <Smartphone size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                                             <input
                                                 type="tel"
                                                 value={whatsapp}
                                                 onChange={(e) => setWhatsapp(e.target.value)}
                                                 placeholder="+34 600 000 000"
-                                                className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#ecb613]/50 placeholder:text-white/30"
+                                                className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-sm text-white outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30"
                                             />
                                         </div>
                                     </label>
@@ -269,7 +269,7 @@ function EspacioLoginForm() {
                                     <label className="block">
                                         <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 mb-1.5 block">Código de 6 dígitos</span>
                                         <div className="relative">
-                                            <KeyRound size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                                            <KeyRound size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                                             <input
                                                 type="text"
                                                 inputMode="numeric"
@@ -277,12 +277,12 @@ function EspacioLoginForm() {
                                                 value={otp}
                                                 onChange={(e) => setOtp(e.target.value)}
                                                 placeholder="000000"
-                                                className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-center text-lg font-mono tracking-widest text-[#ecb613] outline-none focus:border-[#ecb613]/50 placeholder:text-white/30"
+                                                className="w-full pl-10 pr-3 py-3 rounded-2xl bg-[#0c0a0e] border border-white/10 text-center text-lg font-mono tracking-widest text-[#FFEEC8] outline-none focus:border-[#FFEEC8]/50 placeholder:text-white/30"
                                             />
                                         </div>
                                     </label>
 
-                                    <button type="submit" disabled={loading === 'otp'} className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50">
+                                    <button type="submit" disabled={loading === 'otp'} className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#f5d77f] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all hover:scale-[1.02] shadow-[0_8px_25px_rgba(236,182,19,0.25)] disabled:opacity-50">
                                         {loading === 'otp' ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
                                         Entrar a mi Espacio
                                     </button>
@@ -320,9 +320,9 @@ function ProviderButton({ label, icon, onClick, loading }: { label: string; icon
             type="button"
             onClick={onClick}
             disabled={loading}
-            className="group flex flex-col items-center gap-2 rounded-2xl bg-[#0c0a0e] border border-white/10 py-5 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/5 transition-all hover:scale-[1.03] disabled:opacity-50"
+            className="group flex flex-col items-center gap-2 rounded-2xl bg-[#0c0a0e] border border-white/10 py-5 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/5 transition-all hover:scale-[1.03] disabled:opacity-50"
         >
-            <span className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 grid place-items-center font-black text-base text-white group-hover:text-[#ecb613] transition-colors">
+            <span className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 grid place-items-center font-black text-base text-white group-hover:text-[#FFEEC8] transition-colors">
                 {loading ? <Loader2 size={16} className="animate-spin" /> : icon}
             </span>
             <span className="text-[10px] font-mono text-white/60 group-hover:text-white transition-colors">{label}</span>
@@ -332,7 +332,7 @@ function ProviderButton({ label, icon, onClick, loading }: { label: string; icon
 
 export default function EspacioLoginPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-[#050507] grid place-items-center text-[#ecb613] font-mono text-xs">Cargando identidad S-Class…</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#050507] grid place-items-center text-[#FFEEC8] font-mono text-xs">Cargando identidad S-Class…</div>}>
             <EspacioLoginForm />
         </Suspense>
     );

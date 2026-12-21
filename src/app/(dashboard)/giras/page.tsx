@@ -17,7 +17,7 @@ import {
 /**
  * 🛰️ FLEET & LOGISTICS OS — DASHBOARD DE GIRAS (GOD MODE)
  * Standard: Aura Onyx / Uber Real-Time Logic
- * S-Class Seal: ErrorBoundary + Suspense + OLED (#030305)
+ * S-Class Seal: ErrorBoundary + Suspense + OLED (#080807)
  */
 
 interface FleetMember {
@@ -67,7 +67,7 @@ class GirasErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBounda
         return this.props.fallback;
       }
       return (
-        <div className="min-h-screen bg-[#030305] text-white p-8 flex items-center justify-center">
+        <div className="min-h-screen bg-[#080807] text-white p-8 flex items-center justify-center">
           <div className="max-w-xl w-full bg-white/[0.03] border border-red-500/20 rounded-[2.5rem] p-10 space-y-6">
             <div className="flex items-center gap-3 text-red-500">
               <AlertCircle size={20} />
@@ -84,7 +84,7 @@ class GirasErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBounda
             </p>
             <button
               onClick={this.handleReset}
-              className="inline-flex items-center gap-3 bg-[#ecb613] text-black px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white transition-colors"
+              className="inline-flex items-center gap-3 bg-[#FFEEC8] text-black px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-white transition-colors"
             >
               <RefreshCw size={14} />
               Reintentar Conexión
@@ -99,7 +99,7 @@ class GirasErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBounda
 
 function GirasLoadingSkeleton(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-8 space-y-8 animate-pulse">
+    <div className="min-h-screen bg-[#080807] text-white p-8 space-y-8 animate-pulse">
       <div className="flex justify-between items-end">
         <div className="space-y-4">
           <div className="h-3 w-40 bg-white/5 rounded-full" />
@@ -161,17 +161,17 @@ function GirasDashboardContent(): React.ReactElement {
 
   const statusColors: Record<FleetMember["status"], string> = {
     available: "bg-green-500",
-    busy: "bg-[#ecb613]",
+    busy: "bg-[#FFEEC8]",
     delayed: "bg-red-500",
     offline: "bg-white/20",
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white p-8 space-y-8">
+    <div className="min-h-screen bg-[#080807] text-white p-8 space-y-8">
       {/* 🌌 NEXUS HEADER */}
       <div className="flex justify-between items-end">
         <div>
-          <div className="flex items-center gap-3 text-[#ecb613] mb-4">
+          <div className="flex items-center gap-3 text-[#FFEEC8] mb-4">
             <Zap size={16} />
             <span className="text-[10px] font-black uppercase tracking-[0.4em]">
               Fleet &amp; Logistics OS
@@ -185,7 +185,7 @@ function GirasDashboardContent(): React.ReactElement {
           <p className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-1">
             Señal de Red: Global
           </p>
-          <p className="text-2xl font-mono font-bold tracking-tighter text-[#ecb613]">
+          <p className="text-2xl font-mono font-bold tracking-tighter text-[#FFEEC8]">
             {currentTime.toLocaleTimeString('es-ES', { hour12: false })}
           </p>
         </div>
@@ -212,7 +212,7 @@ function GirasDashboardContent(): React.ReactElement {
                   onClick={() => setSelectedMember(member)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer group ${
                     selectedMember?.id === member.id
-                      ? 'bg-[#ecb613]/10 border-[#ecb613]/40'
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40'
                       : 'bg-white/[0.02] border-white/5 hover:bg-white/[0.05]'
                   }`}
                 >
@@ -234,7 +234,7 @@ function GirasDashboardContent(): React.ReactElement {
           </div>
 
           {/* STATS CARD */}
-          <div className="bg-[#ecb613] rounded-[2.5rem] p-8 text-black space-y-6">
+          <div className="bg-[#FFEEC8] rounded-[2.5rem] p-8 text-black space-y-6">
             <div className="flex items-center justify-between">
               <Navigation size={24} />
               <TrendingUp size={24} />
@@ -254,8 +254,8 @@ function GirasDashboardContent(): React.ReactElement {
         {/* CENTER: THE MAP (Simulated) */}
         <div className="lg:col-span-3 h-[700px] bg-white/[0.02] border border-white/10 rounded-[3.5rem] relative overflow-hidden group">
           {/* MAP OVERLAY GRADIENTS */}
-          <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#030305] to-transparent z-10 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#030305] to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#080807] to-transparent z-10 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#080807] to-transparent z-10 pointer-events-none" />
 
           {/* SIMULATED MAP UI */}
           <div className="absolute inset-0 flex items-center justify-center opacity-20 scale-110 grayscale brightness-50">
@@ -313,13 +313,13 @@ function GirasDashboardContent(): React.ReactElement {
 
           {/* ACTIVE WAYBILL HUD (Floating) */}
           {selectedMember && (
-            <div className="absolute bottom-12 left-12 right-12 z-20 bg-[#0d0d0d]/90 border border-[#ecb613]/20 p-10 rounded-[2.5rem] backdrop-blur-xl flex justify-between items-center animate-in fade-in slide-in-from-bottom-10">
+            <div className="absolute bottom-12 left-12 right-12 z-20 bg-[#0d0d0d]/90 border border-[#FFEEC8]/20 p-10 rounded-[2.5rem] backdrop-blur-xl flex justify-between items-center animate-in fade-in slide-in-from-bottom-10">
               <div className="flex gap-12">
                 <div>
                   <p className="text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-2">
                     Hoja de Ruta
                   </p>
-                  <h4 className="text-2xl font-black uppercase italic tracking-tighter text-[#ecb613]">
+                  <h4 className="text-2xl font-black uppercase italic tracking-tighter text-[#FFEEC8]">
                     {selectedMember.assignedWaybill || "SIN ASIGNAR"}
                   </h4>
                 </div>
@@ -340,14 +340,14 @@ function GirasDashboardContent(): React.ReactElement {
                   </p>
                   <p className="text-xl font-bold tracking-tighter">
                     14:20h{' '}
-                    <span className="text-[#ecb613] text-[10px] uppercase ml-2">
+                    <span className="text-[#FFEEC8] text-[10px] uppercase ml-2">
                       Sincronizado
                     </span>
                   </p>
                 </div>
                 <button
                   type="button"
-                  className="bg-white text-black px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#ecb613] transition-colors"
+                  className="bg-white text-black px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#FFEEC8] transition-colors"
                 >
                   Ver Detalle
                 </button>

@@ -10,7 +10,7 @@ export default function MarketplacePage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: '#030305',
+        backgroundColor: '#080807',
         color: '#f5f5f7',
         padding: '48px 24px',
         fontFamily:

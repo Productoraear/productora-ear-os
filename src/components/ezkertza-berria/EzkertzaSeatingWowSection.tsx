@@ -620,16 +620,16 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
       aria-labelledby="ezkertza-seating-wow-title"
       className="mx-auto my-16 w-full max-w-[1520px] px-4 sm:my-20 sm:px-6 lg:px-8"
     >
-      <div className="relative overflow-hidden rounded-panel border border-[#ecb613]/25 bg-[#0A0A0E] p-5 shadow-elevation-3 sm:p-8 lg:p-10">
+      <div className="relative overflow-hidden rounded-panel border border-[#FFEEC8]/25 bg-[#0A0A0E] p-5 shadow-elevation-3 sm:p-8 lg:p-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#ecb613]/[0.08] blur-3xl"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#FFEEC8]/[0.08] blur-3xl"
         />
 
         {/* Cabecera */}
         <div className="relative space-y-3 border-b border-white/[0.08] pb-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="hallmark-badge max-w-full text-[#ecb613]">
+            <span className="hallmark-badge max-w-full text-[#FFEEC8]">
               <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>CONFIGURADOR PARAMÉTRICO DE SALA Y BANQUETE</span>
             </span>
@@ -653,7 +653,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
               </p>
             </div>
 
-            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#ecb613]/35 bg-[#ecb613]/10 px-3.5 py-2 font-mono text-xs text-[#ecb613] lg:self-auto">
+            <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-3.5 py-2 font-mono text-xs text-[#FFEEC8] lg:self-auto">
               <span className="text-[#C9C4B8]">CÓDIGO MONTAJE:</span>
               <strong className="tracking-wider text-[#F4F1EA]">{assemblyCode}</strong>
             </div>
@@ -666,7 +666,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
           <div className="min-w-0 space-y-6 lg:col-span-7">
             {/* 1. Selector de espacio */}
             <div className="space-y-2.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                 1. Espacio de celebración
               </p>
               <div
@@ -682,9 +682,9 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => handleSelectSpace(preset.id)}
-                      className={`min-h-[86px] w-full rounded-2xl border p-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] ${
+                      className={`min-h-[86px] w-full rounded-2xl border p-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] ${
                         isActive
-                          ? 'border-[#ecb613]/70 bg-[#ecb613]/[0.10]'
+                          ? 'border-[#FFEEC8]/70 bg-[#FFEEC8]/[0.10]'
                           : 'border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]'
                       }`}
                     >
@@ -693,7 +693,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                           {preset.title} ({preset.rangeLabel})
                         </span>
                         <Users
-                          className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#ecb613]' : 'text-[#8E8A80]'}`}
+                          className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FFEEC8]' : 'text-[#8E8A80]'}`}
                           aria-hidden="true"
                         />
                       </div>
@@ -714,7 +714,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                   >
                     Adultos ({activePreset.minAdults}–{activePreset.maxAdults})
                   </label>
-                  <span className="rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/10 px-2.5 py-0.5 font-mono text-sm font-bold text-[#ecb613] tabular-nums">
+                  <span className="rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2.5 py-0.5 font-mono text-sm font-bold text-[#FFEEC8] tabular-nums">
                     {adults}
                   </span>
                 </div>
@@ -735,7 +735,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                     )
                   }
                   aria-label="Número de invitados adultos"
-                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-white/15 accent-[#ecb613]"
+                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-white/15 accent-[#FFEEC8]"
                 />
                 <div className="flex justify-between font-mono text-[10px] text-[#8E8A80]">
                   <span>{activePreset.minAdults} pax</span>
@@ -778,7 +778,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
             {/* 3. Selector de categoría y menú oficial */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                   <Utensils className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>2. Menú oficial de la casa</span>
                 </p>
@@ -798,7 +798,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                         onClick={() => handleSelectCategory(category.id)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                           isSelected
-                            ? 'bg-[#ecb613] text-[#050508]'
+                            ? 'bg-[#FFEEC8] text-[#050508]'
                             : 'text-[#C9C4B8] hover:text-[#F4F1EA]'
                         }`}
                       >
@@ -823,15 +823,15 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                       role="radio"
                       aria-checked={isActive}
                       onClick={() => setSelectedMenuId(menu.id)}
-                      className={`min-h-[76px] rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] ${
+                      className={`min-h-[76px] rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] ${
                         isActive
-                          ? 'border-[#ecb613]/70 bg-[#ecb613]/[0.10]'
+                          ? 'border-[#FFEEC8]/70 bg-[#FFEEC8]/[0.10]'
                           : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-[#F4F1EA]">{menu.name}</span>
-                        <span className="shrink-0 font-mono text-xs font-bold text-[#ecb613] tabular-nums">
+                        <span className="shrink-0 font-mono text-xs font-bold text-[#FFEEC8] tabular-nums">
                           {menu.priceEur} €{eventCategory === 'bodas' ? ' + IVA' : ''}
                         </span>
                       </div>
@@ -846,7 +846,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
 
             {/* 4. Módulos opcionales */}
             <div className="space-y-2.5">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                 <Music className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>3. Módulos opcionales de ambientación</span>
               </p>
@@ -859,9 +859,9 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => toggleModule(mod.id)}
-                      className={`min-h-[72px] rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] ${
+                      className={`min-h-[72px] rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] ${
                         isActive
-                          ? 'border-[#ecb613]/70 bg-[#ecb613]/[0.12]'
+                          ? 'border-[#FFEEC8]/70 bg-[#FFEEC8]/[0.12]'
                           : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                       }`}
                     >
@@ -870,7 +870,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                         <span
                           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                             isActive
-                              ? 'border-[#ecb613] bg-[#ecb613] text-[#050508]'
+                              ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050508]'
                               : 'border-white/25 text-transparent'
                           }`}
                           aria-hidden="true"
@@ -878,7 +878,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                           <Check className="h-3 w-3" />
                         </span>
                       </div>
-                      <p className="mt-1 font-mono text-[11px] font-semibold text-[#ecb613] tabular-nums">
+                      <p className="mt-1 font-mono text-[11px] font-semibold text-[#FFEEC8] tabular-nums">
                         +{formatCentsEur(mod.priceCents)}
                       </p>
                       <p className="mt-0.5 text-[10px] text-[#8E8A80]">{mod.hint}</p>
@@ -893,7 +893,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                   <span className="text-xs font-bold text-[#F4F1EA]">
                     Recenas de Madrugada (Opciones A, B, C)
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-[#ecb613]">
+                  <span className="font-mono text-[11px] font-semibold text-[#FFEEC8]">
                     10 € / 15 € / 20 € por persona
                   </span>
                 </div>
@@ -913,7 +913,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                         onClick={() => setRecenaOption(opt.id)}
                         className={`rounded-lg border px-2.5 py-2 text-center text-[11px] font-semibold transition-colors ${
                           isSelected
-                            ? 'border-[#ecb613]/70 bg-[#ecb613] text-[#050508]'
+                            ? 'border-[#FFEEC8]/70 bg-[#FFEEC8] text-[#050508]'
                             : 'border-white/10 bg-[#050508] text-[#C9C4B8] hover:border-white/25 hover:text-[#F4F1EA]'
                         }`}
                       >
@@ -928,10 +928,10 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
 
           {/* Columna derecha (5 cols): Lienzo 2D altura fija (CLS = 0) + Desglose + CTAs */}
           <div className="min-w-0 space-y-4 lg:col-span-5">
-            <div className="rounded-2xl border border-[#ecb613]/25 bg-[#050508] p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#050508] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
                     Plano 2D en vivo · Mesas de 10
                   </p>
                   <p className="mt-0.5 text-xs font-semibold text-[#F4F1EA]">
@@ -1011,7 +1011,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                       height="24"
                       rx="6"
                       fill="rgba(236, 182, 19, 0.18)"
-                      stroke="#ecb613"
+                      stroke="#FFEEC8"
                       strokeWidth="1.5"
                     />
                     <text
@@ -1035,7 +1035,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                           cx={seatX}
                           cy={25}
                           r="3"
-                          fill="#ecb613"
+                          fill="#FFEEC8"
                         />
                       );
                     })}
@@ -1149,14 +1149,14 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                           ? 'rgba(236, 182, 19, 0.18)'
                           : 'rgba(255, 255, 255, 0.04)'
                       }
-                      stroke={hasMusicModule ? '#ecb613' : 'rgba(255, 255, 255, 0.2)'}
+                      stroke={hasMusicModule ? '#FFEEC8' : 'rgba(255, 255, 255, 0.2)'}
                       strokeWidth="1.2"
                     />
                     <text
                       x="426"
                       y="262"
                       textAnchor="middle"
-                      fill={hasMusicModule ? '#ecb613' : '#C9C4B8'}
+                      fill={hasMusicModule ? '#FFEEC8' : '#C9C4B8'}
                       fontSize="9.5"
                       fontWeight="700"
                       fontFamily="monospace"
@@ -1225,7 +1225,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
 
                 <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
                   <span className="text-sm font-bold text-[#F4F1EA]">Total estimado</span>
-                  <span className="font-syne text-xl font-black text-[#ecb613] tabular-nums">
+                  <span className="font-syne text-xl font-black text-[#FFEEC8] tabular-nums">
                     {formatCentsEur(pricing.totalCents)}
                   </span>
                 </div>
@@ -1236,7 +1236,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                 <button
                   type="button"
                   onClick={handleOpenBooking}
-                  className="hallmark-btn-primary inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 text-center text-sm font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                  className="hallmark-btn-primary inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-5 text-center text-sm font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                 >
                   <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Solicitar fecha con este montaje</span>
@@ -1246,7 +1246,7 @@ export default function EzkertzaSeatingWowSection(): React.JSX.Element {
                   <button
                     type="button"
                     onClick={() => void handleCopyShareLink()}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 text-xs font-bold text-[#ecb613] transition-colors hover:bg-[#ecb613]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613]"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3.5 text-xs font-bold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8]"
                   >
                     <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Copiar enlace de mi montaje</span>

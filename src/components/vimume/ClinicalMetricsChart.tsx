@@ -140,7 +140,7 @@ export const ClinicalMetricsChart: React.FC = () => {
     {
       name: 'Estado Previo',
       valor: activeMetric.baseline,
-      fill: '#AAD6CD',
+      fill: '#FFEEC8',
       unit: activeMetric.unit
     },
     {
@@ -154,20 +154,20 @@ export const ClinicalMetricsChart: React.FC = () => {
   return (
     <MetricsErrorBoundary fallback={<MetricsFallback />}>
       <Suspense fallback={<MetricsFallback />}>
-        <div className="rounded-[2.5rem] bg-gradient-to-b from-[#08080d] via-[#050508] to-black border border-[#AAD6CD]/30 p-6 sm:p-10 space-y-8 shadow-[0_0_80px_rgba(170,214,205,0.08)] relative overflow-hidden">
+        <div className="rounded-[2.5rem] bg-gradient-to-b from-[#08080d] via-[#050508] to-black border border-[#FFEEC8]/30 p-6 sm:p-10 space-y-8 shadow-[0_0_80px_rgba(170,214,205,0.08)] relative overflow-hidden">
           {/* Background Accent */}
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#AAD6CD]/5 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FFEEC8]/5 rounded-full blur-[130px] pointer-events-none" />
           <div className="absolute bottom-0 right-10 w-96 h-96 bg-[#8b5cf6]/10 rounded-full blur-[130px] pointer-events-none" />
 
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10 relative z-10">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#AAD6CD]/10 border border-[#AAD6CD]/30 text-[#AAD6CD] text-[10px] font-mono tracking-widest uppercase font-bold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
                 <Microscope size={13} />
                 <span>ESTUDIO CLÍNICO PILOTO N = 45 // 5 CENTROS RESIDENCIALES</span>
               </div>
               <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight">
-                Dashboard Clínico <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#AAD6CD] via-[#8b5cf6] to-[#ecb613]">Interactible (Recharts)</span>
+                Dashboard Clínico <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#8b5cf6] to-[#FFEEC8]">Interactible (Recharts)</span>
               </h3>
               <p className="text-xs sm:text-sm text-zinc-300 font-light max-w-2xl leading-relaxed">
                 Visualización estadística de alta resolución. Comprueba empíricamente el impacto del protocolo de 40 Hz Gamma frente al tratamiento estándar.
@@ -180,7 +180,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                 type="button"
                 onClick={() => setViewMode('comparison')}
                 className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer font-bold ${viewMode === 'comparison'
-                    ? 'bg-[#AAD6CD] text-black shadow-md'
+                    ? 'bg-[#FFEEC8] text-black shadow-md'
                     : 'text-zinc-400 hover:text-white'
                   }`}
               >
@@ -222,7 +222,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                     <span className="text-[10px] font-mono text-zinc-400 uppercase font-bold">
                       {item.instrument.split(' ')[0]}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[#AAD6CD] font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[#FFEEC8] font-bold">
                       {item.pValue}
                     </span>
                   </div>
@@ -261,7 +261,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                     ? `Métrica: ${activeMetric.name}`
                     : 'Comparativa Normalizada (Base 100)'}
                 </span>
-                <span className="text-[#AAD6CD] font-bold">INTERVALO CONFIANZA 95%</span>
+                <span className="text-[#FFEEC8] font-bold">INTERVALO CONFIANZA 95%</span>
               </div>
 
               <div className="w-full h-[260px] pt-4">
@@ -292,7 +292,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                                 <span className="text-lg font-bold text-white block mt-0.5">
                                   {data.valor} {data.unit}
                                 </span>
-                                <span className="text-[10px] text-[#AAD6CD] block mt-1 font-sans">
+                                <span className="text-[10px] text-[#FFEEC8] block mt-1 font-sans">
                                   {activeMetric.instrument}
                                 </span>
                               </div>
@@ -334,7 +334,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                             return (
                               <div className="p-3.5 rounded-xl bg-black/95 border border-[#8b5cf6]/40 shadow-2xl text-xs font-mono space-y-1">
                                 <span className="text-white font-bold block">{raw.name}</span>
-                                <div className="text-[#AAD6CD]">Pre-VIMUME: {raw.baseline} {raw.unit}</div>
+                                <div className="text-[#FFEEC8]">Pre-VIMUME: {raw.baseline} {raw.unit}</div>
                                 <div className="text-[#8b5cf6]">Post-VIMUME: {raw.intervention} {raw.unit}</div>
                                 <div className="text-emerald-400 font-bold pt-1 border-t border-white/10">
                                   Variación: {raw.deltaPct > 0 ? `+${raw.deltaPct}%` : `${raw.deltaPct}%`} ({raw.pValue})
@@ -348,7 +348,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                       <Legend
                         wrapperStyle={{ fontSize: '11px', fontFamily: 'monospace', paddingTop: '10px' }}
                       />
-                      <Bar dataKey="Antes de VIMUME" fill="#AAD6CD" radius={[8, 8, 0, 0]} barSize={24} />
+                      <Bar dataKey="Antes de VIMUME" fill="#FFEEC8" radius={[8, 8, 0, 0]} barSize={24} />
                       <Bar dataKey="Tras VIMUME" fill="#8b5cf6" radius={[8, 8, 0, 0]} barSize={24} />
                     </BarChart>
                   )}
@@ -359,7 +359,7 @@ export const ClinicalMetricsChart: React.FC = () => {
             {/* Ficha Clínica Detallada (5 cols) */}
             <div className="lg:col-span-5 space-y-5 rounded-3xl bg-black/50 border border-white/10 p-6 sm:p-7">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-[10px] font-mono uppercase text-[#ecb613] font-bold tracking-widest">
+                <span className="text-[10px] font-mono uppercase text-[#FFEEC8] font-bold tracking-widest">
                   DICTAMEN TERAPÉUTICO
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-bold">
@@ -380,7 +380,7 @@ export const ClinicalMetricsChart: React.FC = () => {
               <div className="grid grid-cols-2 gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/5">
                 <div>
                   <span className="text-[9px] font-mono text-zinc-500 uppercase block">Sin Estimulación</span>
-                  <span className="text-lg font-mono font-bold text-[#AAD6CD]">
+                  <span className="text-lg font-mono font-bold text-[#FFEEC8]">
                     {activeMetric.baseline} <span className="text-xs font-normal text-zinc-400">{activeMetric.unit}</span>
                   </span>
                 </div>
@@ -412,7 +412,7 @@ export const ClinicalMetricsChart: React.FC = () => {
                   href="#portal"
                   className="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                 >
-                  <Award size={14} className="text-[#ecb613]" />
+                  <Award size={14} className="text-[#FFEEC8]" />
                   <span>Solicitar Dossier Clínico Completo</span>
                 </a>
               </div>

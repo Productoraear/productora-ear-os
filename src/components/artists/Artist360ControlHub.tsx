@@ -57,11 +57,11 @@ export default function Artist360ControlHub() {
   }, [testIsrc]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto rounded-3xl bg-[#030305] border border-white/10 p-6 sm:p-8 space-y-6 text-white font-sans">
+    <div className="w-full max-w-5xl mx-auto rounded-3xl bg-[#080807] border border-white/10 p-6 sm:p-8 space-y-6 text-white font-sans">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <Radio className="w-3.5 h-3.5 animate-pulse" />
             Portal Soberano de Artistas Europa · 360°
           </div>
@@ -80,7 +80,7 @@ export default function Artist360ControlHub() {
             onClick={() => setActiveTab('CACHE')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'CACHE'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -92,7 +92,7 @@ export default function Artist360ControlHub() {
             onClick={() => setActiveTab('ISRC')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'ISRC'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -104,7 +104,7 @@ export default function Artist360ControlHub() {
             onClick={() => setActiveTab('SPLIT')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'SPLIT'
-                ? 'bg-[#ecb613] text-black shadow-md shadow-[#ecb613]/20'
+                ? 'bg-[#FFEEC8] text-black shadow-md shadow-[#FFEEC8]/20'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -119,7 +119,7 @@ export default function Artist360ControlHub() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fadeIn">
           <div className="space-y-4 rounded-2xl bg-[#09090d]/80 border border-white/10 p-5">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center gap-2">
-              <Mic className="w-4 h-4 text-[#ecb613]" /> Configuración de Formato
+              <Mic className="w-4 h-4 text-[#FFEEC8]" /> Configuración de Formato
             </h3>
 
             <div>
@@ -135,7 +135,7 @@ export default function Artist360ControlHub() {
                     }}
                     className={`py-2 px-2.5 rounded-xl text-xs font-mono font-bold transition-all ${
                       selectedFormat === fmt
-                        ? 'bg-[#ecb613] text-black'
+                        ? 'bg-[#FFEEC8] text-black'
                         : 'bg-zinc-900 border border-white/5 text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -154,7 +154,7 @@ export default function Artist360ControlHub() {
                 min={MIN_CACHE_BY_FORMAT[selectedFormat]}
                 value={customBaseCache}
                 onChange={(e) => setCustomBaseCache(Number(e.target.value))}
-                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
 
@@ -168,7 +168,7 @@ export default function Artist360ControlHub() {
                 max={400}
                 value={distanceKm}
                 onChange={(e) => setDistanceKm(Number(e.target.value))}
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
             </div>
 
@@ -182,7 +182,7 @@ export default function Artist360ControlHub() {
                 max={6}
                 value={endHour24}
                 onChange={(e) => setEndHour24(Number(e.target.value))}
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
               />
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function Artist360ControlHub() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center justify-between pb-3 border-b border-white/10">
                 <span>Resumen Económico</span>
-                <span className="text-[10px] text-[#ecb613] font-bold">LEY 37/2003 · sonido profesional calibrado</span>
+                <span className="text-[10px] text-[#FFEEC8] font-bold">LEY 37/2003 · sonido profesional calibrado</span>
               </h3>
 
               <div className="space-y-2.5 mt-4 text-xs font-mono">
@@ -217,7 +217,7 @@ export default function Artist360ControlHub() {
 
             <div className="pt-4 border-t border-white/10 space-y-1">
               <div className="text-[11px] font-mono text-zinc-500 uppercase">Total Evento Cliente</div>
-              <div className="text-3xl font-black font-mono text-[#ecb613]">
+              <div className="text-3xl font-black font-mono text-[#FFEEC8]">
                 {quote.totalEventEur.toFixed(2)} €
               </div>
               <div className="text-[10px] font-mono text-zinc-400">
@@ -233,10 +233,10 @@ export default function Artist360ControlHub() {
         <div className="space-y-6 animate-fadeIn">
           <div className="rounded-2xl bg-[#09090d]/80 border border-white/10 p-5 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-300 font-mono flex items-center gap-2">
-              <Disc className="w-4 h-4 text-[#ecb613]" /> Auditor y Generador ISRC (ISO 3901)
+              <Disc className="w-4 h-4 text-[#FFEEC8]" /> Auditor y Generador ISRC (ISO 3901)
             </h3>
             <p className="text-xs text-zinc-400 font-mono">
-              Prefijo Registrante Oficial: <span className="text-[#ecb613] font-bold">ES-EAR</span> (España · Productora EAR).
+              Prefijo Registrante Oficial: <span className="text-[#FFEEC8] font-bold">ES-EAR</span> (España · Productora EAR).
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 items-center">
@@ -245,14 +245,14 @@ export default function Artist360ControlHub() {
                 value={testIsrc}
                 onChange={(e) => setTestIsrc(e.target.value)}
                 placeholder="ES-EAR-26-00001"
-                className="w-full sm:flex-1 bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="w-full sm:flex-1 bg-zinc-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
               <button
                 type="button"
                 onClick={() => setTestIsrc(generateCanonicalIsrc(26, Math.floor(Math.random() * 90000) + 10000))}
                 className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-mono font-bold text-white transition-all flex items-center justify-center gap-2"
               >
-                <Music className="w-3.5 h-3.5 text-[#ecb613]" /> Generar Aleatorio
+                <Music className="w-3.5 h-3.5 text-[#FFEEC8]" /> Generar Aleatorio
               </button>
             </div>
 
@@ -308,9 +308,9 @@ export default function Artist360ControlHub() {
           </div>
 
           {/* 10% EAR OS */}
-          <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-[#ecb613]/30 flex flex-col justify-between">
+          <div className="p-5 rounded-3xl bg-[#09090d]/80 border border-[#FFEEC8]/30 flex flex-col justify-between">
             <div>
-              <div className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-wider">
+              <div className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider">
                 10% Infraestructura
               </div>
               <h4 className="text-lg font-bold font-syne text-white mt-1">EAR OS Infra</h4>
@@ -319,7 +319,7 @@ export default function Artist360ControlHub() {
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/10">
-              <div className="text-2xl font-black font-mono text-[#ecb613]">
+              <div className="text-2xl font-black font-mono text-[#FFEEC8]">
                 {split.earOsAmountEur.toFixed(2)} €
               </div>
               <div className="text-[9px] font-mono text-zinc-500 mt-1">

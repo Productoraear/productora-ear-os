@@ -28,13 +28,13 @@ interface BlogClusterPageProps {
 
 export default function BlogClusterPage({ title, description, category, posts }: BlogClusterPageProps) {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       <div className="max-w-7xl mx-auto px-6 pt-48 pb-20 space-y-24">
         
         {/* 🔙 BACK NAV */}
         <Link 
           href={ROUTES.blog}
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/30 hover:text-[#ecb613] transition-colors"
+          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.4em] text-white/30 hover:text-[#FFEEC8] transition-colors"
         >
           <ArrowLeft size={14} /> Volver al Archivo
         </Link>
@@ -42,8 +42,8 @@ export default function BlogClusterPage({ title, description, category, posts }:
         {/* 📚 HEADER */}
         <header className="space-y-8 max-w-4xl">
           <div className="flex items-center gap-4">
-            <BookOpen className="text-[#ecb613]" size={24} />
-            <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#ecb613]">{category}</span>
+            <BookOpen className="text-[#FFEEC8]" size={24} />
+            <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#FFEEC8]">{category}</span>
           </div>
           <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.8] italic">
             {title}
@@ -65,7 +65,7 @@ export default function BlogClusterPage({ title, description, category, posts }:
                       alt={post.title} 
                       className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000"
                     />
-                    <div className="absolute top-6 left-6 px-4 py-1.5 bg-black/60 backdrop-blur-md border border-white/10 rounded-full text-[8px] font-black uppercase tracking-widest text-[#ecb613]">
+                    <div className="absolute top-6 left-6 px-4 py-1.5 bg-black/60 backdrop-blur-md border border-white/10 rounded-full text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]">
                       {post.tag}
                     </div>
                   </div>
@@ -76,7 +76,7 @@ export default function BlogClusterPage({ title, description, category, posts }:
                       <span className="flex items-center gap-2"><User size={10} /> {post.author}</span>
                     </div>
                     
-                    <h2 className="text-2xl font-black uppercase tracking-tighter leading-tight group-hover:text-[#ecb613] transition-colors">
+                    <h2 className="text-2xl font-black uppercase tracking-tighter leading-tight group-hover:text-[#FFEEC8] transition-colors">
                       {post.title}
                     </h2>
                     
@@ -86,7 +86,7 @@ export default function BlogClusterPage({ title, description, category, posts }:
                     
                     <div className="pt-6 border-t border-white/5 flex items-center justify-between">
                       <span className="text-[10px] font-black text-white/20">{post.date}</span>
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#ecb613] group-hover:gap-4 transition-all">
+                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] group-hover:gap-4 transition-all">
                         LEER MÁS <ArrowUpRight size={14} />
                       </div>
                     </div>

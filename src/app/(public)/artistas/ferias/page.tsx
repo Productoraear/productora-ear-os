@@ -109,7 +109,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
     : [baseSchema, offerSchema];
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-40 pb-24 font-sans">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-40 pb-24 font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(mergedSchema) }}
@@ -139,7 +139,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <Link
               href={RESERVA_SOLISTA_HREF}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#ecb613] text-black font-black uppercase tracking-widest text-xs hover:bg-amber-400 transition-all duration-300 hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)]"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-xs hover:bg-amber-400 transition-all duration-300 hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)]"
             >
               <CalendarCheck size={16} />
               Reservar desde {TARIFA_BASE_SOLISTA_EUR} €
@@ -149,9 +149,9 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
               href={WHATSAPP_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#09090d]/80 border border-white/10 text-white font-black uppercase tracking-widest text-xs hover:border-[#ecb613]/40 hover:bg-[#09090d] transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#09090d]/80 border border-white/10 text-white font-black uppercase tracking-widest text-xs hover:border-[#FFEEC8]/40 hover:bg-[#09090d] transition-all duration-300"
             >
-              <MessageCircle size={16} className="text-[#ecb613]" />
+              <MessageCircle size={16} className="text-[#FFEEC8]" />
               WhatsApp Directo
             </a>
           </div>
@@ -176,7 +176,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
             {FERIAS_SPECS.map((spec) => (
               <div
                 key={spec.label}
-                className="bg-[#030305]/60 border border-white/10 rounded-2xl p-5 space-y-1.5 hover:border-[#ecb613]/30 transition-all duration-300"
+                className="bg-[#080807]/60 border border-white/10 rounded-2xl p-5 space-y-1.5 hover:border-[#FFEEC8]/30 transition-all duration-300"
               >
                 <dt className="text-[10px] font-black uppercase tracking-widest text-white/40 font-mono">
                   {spec.label}
@@ -189,9 +189,9 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
 
         {/* Requisitos legales + Timeline */}
         <section className="grid md:grid-cols-2 gap-8">
-          <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#ecb613]/30 transition-all duration-500">
+          <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="text-[#ecb613]" size={32} />
+              <ShieldCheck className="text-[#FFEEC8]" size={32} />
               <h3 className="text-lg font-black uppercase tracking-tight font-syne">
                 Requisitos legales cubiertos
               </h3>
@@ -202,21 +202,21 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
                   key={req}
                   className="flex items-start gap-3 text-white/60 text-xs leading-relaxed"
                 >
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#ecb613] shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#FFEEC8] shrink-0" />
                   <span>{req}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#ecb613]/30 transition-all duration-500">
+          <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
             <h3 className="text-lg font-black uppercase tracking-tight font-syne">
               Proceso de contratación
             </h3>
             <ol className="space-y-4">
               {FERIAS_TIMELINE.map((item) => (
                 <li key={item.step} className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-[#ecb613] font-mono">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] font-mono">
                     {item.step}
                   </p>
                   <p className="text-white/60 text-xs leading-relaxed">{item.detail}</p>
@@ -242,7 +242,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={RESERVA_SOLISTA_HREF}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-3xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-black uppercase tracking-widest hover:bg-[#ecb613]/20 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-3xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-black uppercase tracking-widest hover:bg-[#FFEEC8]/20 transition-all duration-300"
               >
                 Reservar Solista · {TARIFA_BASE_SOLISTA_EUR} €
               </Link>
@@ -254,8 +254,8 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
               </Link>
             </div>
           </div>
-          <div className="bg-[#030305]/60 border border-white/10 rounded-3xl p-8 space-y-4 hover:border-[#ecb613]/30 transition-all duration-500">
-            <ShieldCheck className="text-[#ecb613]" size={36} />
+          <div className="bg-[#080807]/60 border border-white/10 rounded-3xl p-8 space-y-4 hover:border-[#FFEEC8]/30 transition-all duration-500">
+            <ShieldCheck className="text-[#FFEEC8]" size={36} />
             <h3 className="text-lg font-black uppercase">Homologación y Seguros</h3>
             <p className="text-white/40 text-xs leading-relaxed font-bold">
               Alta en Seguridad Social de todos los músicos, seguro de Responsabilidad Civil con
@@ -270,7 +270,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
         <ArtistTestimonials />
 
         {/* CTA Final */}
-        <section className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 md:p-14 text-center space-y-6 hover:border-[#ecb613]/30 transition-all duration-500">
+        <section className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 md:p-14 text-center space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
           <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-syne">
             Asegura tu fecha en feria
           </h2>
@@ -282,7 +282,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href={CHECKOUT_HREF}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#ecb613] text-black font-black uppercase tracking-widest text-xs hover:bg-amber-400 transition-all duration-300 hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)]"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#FFEEC8] text-black font-black uppercase tracking-widest text-xs hover:bg-amber-400 transition-all duration-300 hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(236,182,19,0.6)]"
             >
               Ir al Checkout
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -291,9 +291,9 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
               href={WHATSAPP_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#09090d]/80 border border-white/10 text-white font-black uppercase tracking-widest text-xs hover:border-[#ecb613]/40 transition-all duration-300"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-3xl bg-[#09090d]/80 border border-white/10 text-white font-black uppercase tracking-widest text-xs hover:border-[#FFEEC8]/40 transition-all duration-300"
             >
-              <MessageCircle size={16} className="text-[#ecb613]" />
+              <MessageCircle size={16} className="text-[#FFEEC8]" />
               +34 693 693 048
             </a>
           </div>

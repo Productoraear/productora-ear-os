@@ -242,12 +242,12 @@ export const VenueSoundtrackPlayer: React.FC = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => togglePlay()}
-              className="w-16 h-16 rounded-full bg-[#ecb613] hover:bg-[#d4a855] text-black flex items-center justify-center shadow-xl shadow-[#ecb613]/20 active:scale-95 transition-all cursor-pointer shrink-0"
+              className="w-16 h-16 rounded-full bg-[#FFEEC8] hover:bg-[#BDBAB3] text-black flex items-center justify-center shadow-xl shadow-[#FFEEC8]/20 active:scale-95 transition-all cursor-pointer shrink-0"
             >
               {isPlaying ? <PauseIcon className="w-8 h-8" /> : <PlayIcon className="w-8 h-8 translate-x-0.5" />}
             </button>
             <div>
-              <div className="text-xs font-mono text-[#ecb613] uppercase tracking-widest flex items-center gap-1.5">
+              <div className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest flex items-center gap-1.5">
                 <SpeakerWaveIcon className="w-4 h-4" /> En Emisión Directa
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white mt-1 font-syne">{currentTrack.title}</h3>
@@ -271,10 +271,10 @@ export const VenueSoundtrackPlayer: React.FC = () => {
           <div className="space-y-2 text-xs font-mono">
             <div className="flex justify-between text-zinc-300">
               <span>Artistas / Compositores</span>
-              <span className="text-[#ecb613] font-bold">70%</span>
+              <span className="text-[#FFEEC8] font-bold">70%</span>
             </div>
             <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-[#ecb613] h-full w-[70%]" />
+              <div className="bg-[#FFEEC8] h-full w-[70%]" />
             </div>
             <div className="flex justify-between text-zinc-400 pt-1">
               <span>Infraestructura EAR OS</span>
@@ -289,10 +289,10 @@ export const VenueSoundtrackPlayer: React.FC = () => {
       </div>
 
       {/* UNIVERSAL CUE BRIDGE MODULE (REKORDBOX, SERATO, TRAKTOR, VIRTUALDJ) */}
-      <div className="bg-gradient-to-r from-zinc-950 via-zinc-900 to-black border border-[#ecb613]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
+      <div className="bg-gradient-to-r from-zinc-950 via-zinc-900 to-black border border-[#FFEEC8]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md space-y-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
               <DocumentCheckIcon className="w-4 h-4" />
               Universal Cue Bridge Engine
             </div>
@@ -315,7 +315,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={isGeneratingCert}
-              className="px-5 py-3 bg-[#ecb613] hover:bg-[#d4a855] disabled:opacity-60 text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/20 flex items-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-3 bg-[#FFEEC8] hover:bg-[#BDBAB3] disabled:opacity-60 text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/20 flex items-center gap-2 transition-all cursor-pointer"
             >
               <ArrowUpTrayIcon className="w-4 h-4" />
               {isGeneratingCert ? 'Generando Acta SHA-256...' : 'Cargar Historial DJ'}
@@ -333,7 +333,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
               </div>
               <div>
                 <span className="text-zinc-500 uppercase block text-[10px]">Total Temas Sonados</span>
-                <span className="text-[#ecb613] font-bold text-sm">{cueReport.totalTracks} Obras</span>
+                <span className="text-[#FFEEC8] font-bold text-sm">{cueReport.totalTracks} Obras</span>
               </div>
               <div>
                 <span className="text-zinc-500 uppercase block text-[10px]">Duración Total</span>
@@ -353,7 +353,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
                     <span>Certificado Emitido: {certificate.certificateId}</span>
                   </div>
                   <p className="text-xs text-zinc-300 font-mono">
-                    Firma SHA-256: <code className="text-[#ecb613]">{certificate.sha256Proof.substring(0, 24)}...</code>
+                    Firma SHA-256: <code className="text-[#FFEEC8]">{certificate.sha256Proof.substring(0, 24)}...</code>
                   </p>
                 </div>
 
@@ -384,7 +384,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
                     <tr key={t.orderIndex} className="hover:bg-white/[0.02]">
                       <td className="p-3 text-zinc-500">{t.orderIndex}</td>
                       <td className="p-3 font-bold text-white">{t.title}</td>
-                      <td className="p-3 text-[#d4a855]">{t.artist}</td>
+                      <td className="p-3 text-[#BDBAB3]">{t.artist}</td>
                       <td className="p-3 text-zinc-400">{t.durationFormatted || '3:00'}</td>
                       <td className="p-3 text-zinc-500">{t.sourceFormat}</td>
                     </tr>
@@ -415,7 +415,7 @@ export const VenueSoundtrackPlayer: React.FC = () => {
               <div className="flex items-center gap-4">
                 <div className="w-8 h-8 rounded-lg bg-black/60 border border-white/10 flex items-center justify-center text-xs font-mono text-zinc-400">
                   {currentTrack.id === track.id && isPlaying ? (
-                    <SpeakerWaveIcon className="w-4 h-4 text-[#ecb613] animate-pulse" />
+                    <SpeakerWaveIcon className="w-4 h-4 text-[#FFEEC8] animate-pulse" />
                   ) : (
                     <PlayIcon className="w-4 h-4" />
                   )}

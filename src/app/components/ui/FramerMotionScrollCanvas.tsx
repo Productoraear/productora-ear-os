@@ -25,7 +25,7 @@ export function FramerMotionScrollCanvas({
   badge = 'ANTIGRAVITY DESIGN ENGINE',
   mediaUrl = 'https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg',
   mediaType = 'image',
-  accentColor = '#ecb613',
+  accentColor = '#FFEEC8',
   children,
 }: FramerMotionScrollCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function FramerMotionScrollCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-[80vh] w-full py-20 px-4 flex flex-col items-center justify-center overflow-hidden bg-[#030305]"
+      className="relative min-h-[80vh] w-full py-20 px-4 flex flex-col items-center justify-center overflow-hidden bg-[#080807]"
     >
       {/* Fondo Neón sutil de iluminación ambiental */}
       <div
@@ -115,7 +115,7 @@ export function FramerMotionScrollCanvas({
                 className="w-full h-full object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent opacity-80" />
           </div>
         )}
 

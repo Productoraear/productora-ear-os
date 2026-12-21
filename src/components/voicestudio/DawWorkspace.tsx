@@ -100,9 +100,9 @@ const STEM_ICONS: Record<StemTrack["role"], LucideIcon> = {
 };
 
 const STEM_COLORS: Record<StemTrack["role"], string> = {
-  "Lead Vocal": "#ecb613",
-  Percusión: "#ecb613",
-  Bajo: "#D94F4F",
+  "Lead Vocal": "#FFEEC8",
+  Percusión: "#FFEEC8",
+  Bajo: "#E5412D",
   Armonía: "#10B981",
 };
 
@@ -178,7 +178,7 @@ function DawWorkspaceContent() {
       {/* Cabecera de la mesa de trabajo */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8]">
             <Radio size={12} />
             Suno-Killer DAW
           </div>
@@ -208,7 +208,7 @@ function DawWorkspaceContent() {
             <input
               value={trackState.title}
               onChange={(e) => setTrackState((s) => ({ ...s, title: e.target.value }))}
-              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
             />
           </div>
 
@@ -219,7 +219,7 @@ function DawWorkspaceContent() {
             <select
               value={trackState.genre}
               onChange={(e) => setTrackState((s) => ({ ...s, genre: e.target.value as MusicalGenre }))}
-              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
             >
               {GENRES.map((genre) => (
                 <option key={genre} value={genre} className="bg-[#0D0D15]">
@@ -240,7 +240,7 @@ function DawWorkspaceContent() {
                 max={180}
                 value={trackState.bpm}
                 onChange={(e) => setTrackState((s) => ({ ...s, bpm: Number(e.target.value) }))}
-                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
               />
             </div>
             <div>
@@ -250,7 +250,7 @@ function DawWorkspaceContent() {
               <select
                 value={trackState.key}
                 onChange={(e) => setTrackState((s) => ({ ...s, key: e.target.value }))}
-                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
               >
                 {KEYS.map((key) => (
                   <option key={key} value={key} className="bg-[#0D0D15]">
@@ -269,7 +269,7 @@ function DawWorkspaceContent() {
               rows={6}
               value={trackState.lyrics}
               onChange={(e) => setTrackState((s) => ({ ...s, lyrics: e.target.value }))}
-              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60 resize-none"
+              className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60 resize-none"
             />
           </div>
         </div>
@@ -315,7 +315,7 @@ function DawWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => toggleMute(stem.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.muted ? "bg-[#D94F4F] text-white" : "bg-white/5 text-zinc-400 hover:text-white"
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.muted ? "bg-[#E5412D] text-white" : "bg-white/5 text-zinc-400 hover:text-white"
                         }`}
                     >
                       Mute
@@ -323,7 +323,7 @@ function DawWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => toggleSolo(stem.id)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.solo ? "bg-[#ecb613] text-black" : "bg-white/5 text-zinc-400 hover:text-white"
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider transition-colors ${stem.solo ? "bg-[#FFEEC8] text-black" : "bg-white/5 text-zinc-400 hover:text-white"
                         }`}
                     >
                       Solo
@@ -350,7 +350,7 @@ function DawWorkspaceContent() {
       {/* Master y exportación */}
       <div className="mt-6 pt-6 border-t border-white/10 grid md:grid-cols-[1fr_auto] gap-6 items-end">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8]">
             <Headphones size={12} />
             Master AES TD1004
           </div>
@@ -378,7 +378,7 @@ function DawWorkspaceContent() {
           <select
             value={masterFormat}
             onChange={(e) => setMasterFormat(e.target.value as SunoMasterFormat)}
-            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
           >
             <option value="WAV 24-bit" className="bg-[#0D0D15]">WAV 24-bit</option>
             <option value="FLAC 24-bit" className="bg-[#0D0D15]">FLAC 24-bit</option>
@@ -386,7 +386,7 @@ function DawWorkspaceContent() {
           <select
             value={sampleRate}
             onChange={(e) => setSampleRate(Number(e.target.value) as SunoSampleRate)}
-            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+            className="bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
           >
             <option value={44100} className="bg-[#0D0D15]">44.1 kHz</option>
             <option value={48000} className="bg-[#0D0D15]">48 kHz</option>
@@ -395,7 +395,7 @@ function DawWorkspaceContent() {
           <button
             type="button"
             onClick={handleRender}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#ecb613]/60 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#FFEEC8]/60 transition-colors"
           >
             <Volume2 size={16} />
             Renderizar Stems
@@ -403,7 +403,7 @@ function DawWorkspaceContent() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-sm font-bold text-black hover:bg-[#f2c936] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-2.5 text-sm font-bold text-black hover:bg-[#f2c936] transition-colors"
           >
             <Download size={16} />
             Exportar {masterFormat}

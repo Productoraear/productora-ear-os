@@ -10,18 +10,18 @@ export default function SosRescuePage() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-white pt-16">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-white pt-16">
       {/* ── HERO ── */}
       <section className="relative border-b border-white/10 py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#D94F4F]/10 border border-[#D94F4F]/30 rounded-full text-[#D94F4F] text-[11px] font-mono uppercase tracking-[0.3em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#E5412D]/10 border border-[#E5412D]/30 rounded-full text-[#E5412D] text-[11px] font-mono uppercase tracking-[0.3em]">
             <Zap size={14} />
             Respuesta inmediata en evento
           </div>
 
           <div className="max-w-4xl space-y-6">
             <h1 className="font-syne text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[0.95]">
-              Tu evento no se <span className="text-[#D94F4F]">para</span>. EAR
+              Tu evento no se <span className="text-[#E5412D]">para</span>. EAR
               SOS Rescue llega antes de que se note.
             </h1>
             <p className="font-body text-lg sm:text-xl text-white/60 leading-relaxed max-w-3xl">
@@ -33,7 +33,7 @@ export default function SosRescuePage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#D94F4F] text-white font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_30px_rgba(255,43,68,0.45)] transition-all"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#E5412D] text-white font-black uppercase tracking-widest text-sm rounded-xl hover:shadow-[0_0_30px_rgba(255,43,68,0.45)] transition-all"
               >
                 <AlertOctagon size={18} />
                 Activar rescate
@@ -47,7 +47,7 @@ export default function SosRescuePage() {
       <section className="py-16 px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="space-y-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#D94F4F]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#E5412D]">
               Flota táctica EAR SOS
             </p>
             <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase tracking-tight">
@@ -62,7 +62,7 @@ export default function SosRescuePage() {
                 className="bg-[#050507] border border-white/10 rounded-2xl p-6 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <Truck size={24} className="text-[#D94F4F]" />
+                  <Truck size={24} className="text-[#E5412D]" />
                   <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
                     {vehicle.fleetClass}
                   </span>
@@ -98,7 +98,7 @@ export default function SosRescuePage() {
       <section className="py-16 px-4 sm:px-6 md:px-8 bg-[#050507]/50 border-y border-white/10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
-            <Clock size={22} className="text-[#D94F4F]" />
+            <Clock size={22} className="text-[#E5412D]" />
             <h3 className="font-syne text-lg font-black uppercase tracking-tight">
               ETA en minutos
             </h3>
@@ -108,7 +108,7 @@ export default function SosRescuePage() {
             </p>
           </div>
           <div className="space-y-3">
-            <ShieldCheck size={22} className="text-[#D94F4F]" />
+            <ShieldCheck size={22} className="text-[#E5412D]" />
             <h3 className="font-syne text-lg font-black uppercase tracking-tight">
               Coste soberano
             </h3>
@@ -118,7 +118,7 @@ export default function SosRescuePage() {
             </p>
           </div>
           <div className="space-y-3">
-            <Truck size={22} className="text-[#D94F4F]" />
+            <Truck size={22} className="text-[#E5412D]" />
             <h3 className="font-syne text-lg font-black uppercase tracking-tight">
               Equipo embarcado
             </h3>

@@ -51,7 +51,7 @@ export type UserRole =
   | 'AUTOR_LEGADO';
 
 const ROLES: { id: UserRole; label: string; desc: string; badge: string; color: string }[] = [
-  { id: 'ARTISTA_VISIONARIO', label: 'Artista Visionario', desc: 'Atleta cultural enfocado en arte, excelencia y caché de 7 cifras (Paciente Cero).', badge: 'Atleta Cultural', color: 'from-[#ecb613] to-amber-500' },
+  { id: 'ARTISTA_VISIONARIO', label: 'Artista Visionario', desc: 'Atleta cultural enfocado en arte, excelencia y caché de 7 cifras (Paciente Cero).', badge: 'Atleta Cultural', color: 'from-[#FFEEC8] to-amber-500' },
   { id: 'EMANAGER_ESTRATEGICO', label: 'Emanager Estratégico', desc: 'Gobernanza de Dani Aragón, contratos B2B, negociación y contratación directa transparente.', badge: 'Dani Aragón Suite', color: 'from-emerald-600 to-teal-600' },
   { id: 'DIRECTOR_PROYECTOS', label: 'Director de Proyectos', desc: 'SLA operativo 99.9%, montaje militar T-120min y riders Bose/Shure.', badge: 'SLA 99.9%', color: 'from-blue-600 to-cyan-600' },
   { id: 'EMPRENDEDOR_IMPACTO', label: 'Emprendedor de Impacto', desc: 'Economía plateada, estimulación Gamma 40Hz e impacto social VIMUME.', badge: 'VIMUME Social', color: 'from-pink-600 to-rose-600' },
@@ -267,7 +267,7 @@ export const AstraNeuralExperience: React.FC = () => {
             onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#121218] border border-white/10 hover:border-purple-500/40 text-xs font-mono font-bold uppercase transition-all cursor-pointer shadow-xl"
           >
-            <Crown className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Crown className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span className="text-white">{activeRoleData.label}</span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
           </button>
@@ -333,7 +333,7 @@ export const AstraNeuralExperience: React.FC = () => {
                     currentView === 'ROADMAP' ? 'bg-purple-900/40 border border-purple-500/40 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Map className="w-4 h-4 text-[#ecb613]" /> Hoja de Ruta
+                  <Map className="w-4 h-4 text-[#FFEEC8]" /> Hoja de Ruta
                 </button>
 
                 <button
@@ -371,10 +371,10 @@ export const AstraNeuralExperience: React.FC = () => {
                 <button
                   onClick={() => setCurrentView('VAULT')}
                   className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-mono flex items-center gap-2 cursor-pointer ${
-                    currentView === 'VAULT' ? 'text-[#ecb613] bg-white/5 font-bold' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                    currentView === 'VAULT' ? 'text-[#FFEEC8] bg-white/5 font-bold' : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Headphones className="w-3.5 h-3.5 text-[#ecb613]" /> 56 Audios Masterclass
+                  <Headphones className="w-3.5 h-3.5 text-[#FFEEC8]" /> 56 Audios Masterclass
                 </button>
               </div>
             </div>
@@ -586,7 +586,7 @@ export const AstraNeuralExperience: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <Lightbulb className="w-5 h-5 text-amber-400 shrink-0" />
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-[#ecb613] font-bold block">GUÍA DE SINCRONIZACIÓN</span>
+                      <span className="text-[10px] font-mono uppercase text-[#FFEEC8] font-bold block">GUÍA DE SINCRONIZACIÓN</span>
                       <p className="text-xs text-slate-300 font-light">Analiza tu situación actual sin filtros.</p>
                     </div>
                   </div>
@@ -605,14 +605,14 @@ export const AstraNeuralExperience: React.FC = () => {
                       <Compass className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-xl font-black uppercase text-white group-hover:text-[#ecb613] transition-colors font-syne">
+                      <h4 className="text-xl font-black uppercase text-white group-hover:text-[#FFEEC8] transition-colors font-syne">
                         Rueda de la Vida Artística
                       </h4>
                       <p className="text-xs text-slate-400 font-light">
                         Equilibra tu carrera con tu bienestar personal y evalúa tus 8 dimensiones.
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-[#ecb613] flex items-center gap-1 font-bold pt-2">
+                    <span className="text-xs font-mono text-[#FFEEC8] flex items-center gap-1 font-bold pt-2">
                       Abrir Herramienta Interactiva →
                     </span>
                   </div>
@@ -653,7 +653,7 @@ export const AstraNeuralExperience: React.FC = () => {
                 <div>
                   <button 
                     onClick={() => setCurrentView('ROADMAP')}
-                    className="text-[10px] font-mono uppercase text-[#ecb613] hover:underline flex items-center gap-1 mb-2 cursor-pointer"
+                    className="text-[10px] font-mono uppercase text-[#FFEEC8] hover:underline flex items-center gap-1 mb-2 cursor-pointer"
                   >
                     ← Volver al Centro de Mando
                   </button>
@@ -712,7 +712,7 @@ export const AstraNeuralExperience: React.FC = () => {
                       <div key={dim} className="space-y-1.5 bg-white/5 p-3 rounded-2xl">
                         <div className="flex justify-between items-center text-xs font-mono">
                           <span className="text-white font-bold">{dim}</span>
-                          <span className="text-[#ecb613] font-black">{wheelScores[dim]}/10</span>
+                          <span className="text-[#FFEEC8] font-black">{wheelScores[dim]}/10</span>
                         </div>
                         <input
                           type="range" min="1" max="10" step="1"
@@ -755,7 +755,7 @@ export const AstraNeuralExperience: React.FC = () => {
                     <button
                       onClick={handleGenerateSynthesis}
                       disabled={isGeneratingSynthesis}
-                      className="w-full py-3.5 bg-gradient-to-r from-[#ecb613] to-amber-500 hover:from-amber-400 hover:to-amber-400 text-white font-mono text-xs font-black uppercase tracking-wider rounded-2xl transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3.5 bg-gradient-to-r from-[#FFEEC8] to-amber-500 hover:from-amber-400 hover:to-amber-400 text-white font-mono text-xs font-black uppercase tracking-wider rounded-2xl transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isGeneratingSynthesis ? (
                         <>
@@ -809,7 +809,7 @@ export const AstraNeuralExperience: React.FC = () => {
                 </div>
                 <button
                   onClick={() => setCurrentView('ROADMAP')}
-                  className="text-xs font-mono text-[#ecb613] hover:underline"
+                  className="text-xs font-mono text-[#FFEEC8] hover:underline"
                 >
                   ← Volver a Hoja de Ruta
                 </button>
@@ -860,7 +860,7 @@ export const AstraNeuralExperience: React.FC = () => {
                 </h2>
                 <button
                   onClick={() => setCurrentView('ROADMAP')}
-                  className="text-xs font-mono text-[#ecb613] hover:underline cursor-pointer"
+                  className="text-xs font-mono text-[#FFEEC8] hover:underline cursor-pointer"
                 >
                   Volver a Hoja de Ruta
                 </button>
@@ -887,9 +887,9 @@ export const AstraNeuralExperience: React.FC = () => {
 
                 <div 
                   onClick={() => setCurrentView('VAULT')}
-                  className="bg-[#09090d] border border-white/10 hover:border-[#ecb613]/50 p-6 rounded-3xl space-y-2 cursor-pointer transition-all"
+                  className="bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/50 p-6 rounded-3xl space-y-2 cursor-pointer transition-all"
                 >
-                  <Database className="w-6 h-6 text-[#ecb613]" />
+                  <Database className="w-6 h-6 text-[#FFEEC8]" />
                   <h3 className="text-lg font-bold text-white font-syne">Bóveda Dani Aragón</h3>
                   <p className="text-xs text-slate-400 font-light">56 audios de management y ventas.</p>
                 </div>

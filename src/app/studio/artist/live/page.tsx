@@ -14,7 +14,7 @@
  *   3. PLAZAS REALES: los shows salen de la tabla `Gig`; rider y prueba de
  *      sonido cuelgan de `gigId` con ownership check en la action.
  *   4. DINERO EN CÉNTIMOS (feeCents) formateado sin Float; cero `any`,
- *      fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *      fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -180,7 +180,7 @@ async function LiveSection({ error }: { error?: string }) {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Live y Shows</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se declaran setlists, rider ni pruebas
@@ -221,7 +221,7 @@ async function LiveSection({ error }: { error?: string }) {
         </div>
       )}
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin setlists ni riders declarados en el ledger: no se fabrica producción en directo
           (source=demo). Crea el primer setlist abajo.
         </div>
@@ -295,7 +295,7 @@ async function LiveSection({ error }: { error?: string }) {
                     {gig.city ?? 'Sin ciudad'} · {formatDateOnly(gig.eventDate)}
                   </p>
                 </div>
-                <span className="text-right font-mono text-sm font-black text-[#ecb613]">
+                <span className="text-right font-mono text-sm font-black text-[#FFEEC8]">
                   {formatCents(gig.feeCents)}
                 </span>
               </article>
@@ -328,7 +328,7 @@ async function LiveSection({ error }: { error?: string }) {
           </select>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
           >
             <Plus size={12} aria-hidden="true" /> Crear setlist
           </button>
@@ -401,7 +401,7 @@ async function LiveSection({ error }: { error?: string }) {
                       max={1000000}
                       defaultValue={rider?.powerRequirementWatts ?? 0}
                       aria-label={`Potencia en vatios de ${gig.venue}`}
-                      className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 outline-none focus:border-[#ecb613]/50"
+                      className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[10px] text-white/80 outline-none focus:border-[#FFEEC8]/50"
                     />
                   </label>
                   <label className="block">
@@ -413,7 +413,7 @@ async function LiveSection({ error }: { error?: string }) {
                       defaultValue={rider?.soundSystem ?? ''}
                       placeholder="Equipo / P.A."
                       aria-label={`Sistema de sonido de ${gig.venue}`}
-                      className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/80 outline-none focus:border-[#ecb613]/50"
+                      className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/80 outline-none focus:border-[#FFEEC8]/50"
                     />
                   </label>
                   <button
@@ -498,7 +498,7 @@ async function LiveSection({ error }: { error?: string }) {
                     defaultValue={check?.notes ?? ''}
                     placeholder="Notas de la prueba (opcional)"
                     aria-label={`Notas de prueba de sonido de ${gig.venue}`}
-                    className="mt-3 w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/80 placeholder:text-white/25 outline-none focus:border-[#ecb613]/50"
+                    className="mt-3 w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/80 placeholder:text-white/25 outline-none focus:border-[#FFEEC8]/50"
                   />
                 </form>
               );
@@ -531,7 +531,7 @@ function SetlistCard({
               {setlist.title}
             </h4>
             {gigLabel !== null && (
-              <span className="rounded-full border border-[#ecb613]/20 bg-[#ecb613]/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-[#ecb613]">
+              <span className="rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]">
                 {gigLabel}
               </span>
             )}
@@ -561,7 +561,7 @@ function SetlistCard({
               className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="w-6 shrink-0 text-right font-mono text-[10px] font-black text-[#ecb613]">
+                <span className="w-6 shrink-0 text-right font-mono text-[10px] font-black text-[#FFEEC8]">
                   {entry.order}
                 </span>
                 <Music4 size={12} className="shrink-0 text-white/30" aria-hidden="true" />
@@ -597,7 +597,7 @@ function SetlistCard({
           name="trackId"
           required
           aria-label="Canción del catálogo"
-          className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/70 outline-none focus:border-[#ecb613]/50"
+          className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[10px] text-white/70 outline-none focus:border-[#FFEEC8]/50"
         >
           {availableTracks.length === 0 ? (
             <option value="" className="bg-[#050507]">

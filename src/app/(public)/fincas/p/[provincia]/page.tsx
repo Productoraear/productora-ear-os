@@ -50,7 +50,7 @@ const jsonLd = {
 
 export default function JardinesLaCartujaPage() {
   return (
-    <div className="w-full overflow-x-hidden min-h-screen bg-[#030305]">
+    <div className="w-full overflow-x-hidden min-h-screen bg-[#080807]">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -72,7 +72,7 @@ export default function JardinesLaCartujaPage() {
           className="mx-auto max-w-6xl p-6 shadow-[0_40px_120px_-40px_rgba(236,182,19,0.22)] sm:p-10"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#FFEEC8]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Finca Verificada · El Puig, Valencia
             </span>
@@ -84,7 +84,7 @@ export default function JardinesLaCartujaPage() {
 
           <h1 className="mt-5 max-w-3xl font-syne text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl">
             Jardines La Cartuja
-            <span className="mt-2 block bg-gradient-to-r from-[#ecb613] via-[#ffe066] to-[#ecb613] bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">
+            <span className="mt-2 block bg-gradient-to-r from-[#FFEEC8] via-[#ffe066] to-[#FFEEC8] bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">
               Tu boda, cinematográfica de principio a fin
             </span>
           </h1>
@@ -102,11 +102,11 @@ export default function JardinesLaCartujaPage() {
               <dd className="mt-1 text-2xl font-black text-white">sonido profesional calibrado</dd>
               <dd className="mt-1 text-xs text-white/50">Bose F1 · Shure Axient</dd>
             </div>
-            <div className="rounded-2xl border border-[#ecb613]/25 bg-[#ecb613]/5 p-4">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ecb613]/80">
+            <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#FFEEC8]/5 p-4">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFEEC8]/80">
                 Depósito reserva garantizada
               </dt>
-              <dd className="mt-1 text-2xl font-black text-[#ecb613]">{DEPOSITO_STRIPE_EUR} €</dd>
+              <dd className="mt-1 text-2xl font-black text-[#FFEEC8]">{DEPOSITO_STRIPE_EUR} €</dd>
               <dd className="mt-1 text-xs text-white/50">Deducible íntegro del presupuesto</dd>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -167,8 +167,8 @@ export default function JardinesLaCartujaPage() {
                 description="Iluminación cálida de ambiente y microfonía inalámbrica Shure Axient para discursos y brindis sin interrupciones."
                 icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
                 header={
-                  <div className="flex h-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ecb613]/20 to-transparent border border-white/5">
-                    <Sparkles className="h-10 w-10 text-[#ecb613]" aria-hidden="true" />
+                  <div className="flex h-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFEEC8]/20 to-transparent border border-white/5">
+                    <Sparkles className="h-10 w-10 text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                 }
               />
@@ -177,8 +177,8 @@ export default function JardinesLaCartujaPage() {
                 description="Robótica DMX sincronizada y show en directo para una pista de baile que no decae en toda la noche."
                 icon={<Music className="h-4 w-4" aria-hidden="true" />}
                 header={
-                  <div className="flex h-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ecb613]/20 to-transparent border border-white/5">
-                    <Music className="h-10 w-10 text-[#ecb613]" aria-hidden="true" />
+                  <div className="flex h-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FFEEC8]/20 to-transparent border border-white/5">
+                    <Music className="h-10 w-10 text-[#FFEEC8]" aria-hidden="true" />
                   </div>
                 }
               />

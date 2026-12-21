@@ -14,7 +14,7 @@
  *      la única salida (INV-14: cero volcado a logs/URLs).
  *   3. DESCARGA SEGURA: los enlaces apuntan al endpoint con identity en
  *      servidor (SEC-1/SEC-3); el navegador descarga un attachment.
- *   4. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   4. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -107,7 +107,7 @@ function FormatButton({
     <a
       href={downloadUrl(scope, format)}
       download
-      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-white/60 transition hover:bg-[#ecb613]/15 hover:text-[#ecb613]"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-wider text-white/60 transition hover:bg-[#FFEEC8]/15 hover:text-[#FFEEC8]"
     >
       <Icon size={11} aria-hidden="true" />
       {label}
@@ -119,7 +119,7 @@ async function DatosSection() {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Datos y RGPD</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se genera ningún paquete

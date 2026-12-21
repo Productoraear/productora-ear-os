@@ -145,7 +145,7 @@ async function MarketingSection({ error }: { error?: string }) {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Marketing y Campañas</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se declara ninguna campaña ni un
@@ -182,7 +182,7 @@ async function MarketingSection({ error }: { error?: string }) {
         </div>
       )}
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin campañas registradas: no se generan cifras de presupuesto (source=demo).
         </div>
       )}
@@ -207,7 +207,7 @@ async function MarketingSection({ error }: { error?: string }) {
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#ecb613] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FFEEC8] px-4 py-2 text-[11px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
           >
             <Plus size={13} aria-hidden="true" /> Crear
           </button>
@@ -285,7 +285,7 @@ async function MarketingSection({ error }: { error?: string }) {
                         </span>
                       </td>
                       <td className="px-5 py-3">
-                        <code className="rounded bg-white/[0.05] px-2 py-1 font-mono text-[9px] text-[#ecb613]">
+                        <code className="rounded bg-white/[0.05] px-2 py-1 font-mono text-[9px] text-[#FFEEC8]">
                           /studio/artist/marketing/{campaign.id}
                         </code>
                       </td>
@@ -293,7 +293,7 @@ async function MarketingSection({ error }: { error?: string }) {
                         <div className="flex items-center gap-2">
                           <div className="h-2 w-28 overflow-hidden rounded-full bg-white/[0.04]">
                             <div
-                              className="h-full rounded-full bg-[#ecb613]/70"
+                              className="h-full rounded-full bg-[#FFEEC8]/70"
                               style={{ width: `${spendRatio}%` }}
                             />
                           </div>

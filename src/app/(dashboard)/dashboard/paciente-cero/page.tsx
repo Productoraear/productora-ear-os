@@ -155,8 +155,8 @@ export default function PacienteCeroDashboardPage() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center p-6 font-sans">
-        <div className="max-w-md w-full p-8 rounded-3xl bg-[#09090d] border border-[#ecb613]/30 space-y-6 text-center shadow-[0_0_50px_rgba(236,182,19,0.1)]">
-          <div className="w-16 h-16 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] mx-auto">
+        <div className="max-w-md w-full p-8 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 space-y-6 text-center shadow-[0_0_50px_rgba(236,182,19,0.1)]">
+          <div className="w-16 h-16 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] mx-auto">
             <Crown size={32} />
           </div>
           <div className="space-y-2">
@@ -165,7 +165,7 @@ export default function PacienteCeroDashboardPage() {
           </div>
           <button
             onClick={() => setIsAuthenticated(true)}
-            className="w-full py-4 rounded-xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform"
+            className="w-full py-4 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform"
           >
             Iniciar Sesión Soberana
           </button>
@@ -175,13 +175,13 @@ export default function PacienteCeroDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613]/30 font-sans pb-24">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8]/30 font-sans pb-24">
       
       {/* 1. BARRA SUPERIOR DE MANDO SOBERANO */}
       <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-2xl border-b border-white/5 px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
               <Crown size={20} />
             </div>
             <div>
@@ -189,7 +189,7 @@ export default function PacienteCeroDashboardPage() {
                 <span className="text-sm font-black uppercase tracking-tight text-white font-syne">
                   Edwin Agudelo
                 </span>
-                <span className="text-[8px] font-mono font-black uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 px-2 py-0.5 rounded-md">
+                <span className="text-[8px] font-mono font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-2 py-0.5 rounded-md">
                   Paciente Cero #001
                 </span>
               </div>
@@ -204,7 +204,7 @@ export default function PacienteCeroDashboardPage() {
             <button
               onClick={() => setActiveTab('METRICAS')}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                activeTab === 'METRICAS' ? 'bg-[#ecb613] text-black' : 'text-white/60 hover:text-white'
+                activeTab === 'METRICAS' ? 'bg-[#FFEEC8] text-black' : 'text-white/60 hover:text-white'
               }`}
             >
               Telemetría
@@ -212,7 +212,7 @@ export default function PacienteCeroDashboardPage() {
             <button
               onClick={() => setActiveTab('POWER_NUMBERS')}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                activeTab === 'POWER_NUMBERS' ? 'bg-[#ecb613] text-black' : 'text-white/60 hover:text-white'
+                activeTab === 'POWER_NUMBERS' ? 'bg-[#FFEEC8] text-black' : 'text-white/60 hover:text-white'
               }`}
             >
               Power Numbers™
@@ -220,7 +220,7 @@ export default function PacienteCeroDashboardPage() {
             <button
               onClick={() => setActiveTab('RESERVAS')}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all relative ${
-                activeTab === 'RESERVAS' ? 'bg-[#ecb613] text-black' : 'text-white/60 hover:text-white'
+                activeTab === 'RESERVAS' ? 'bg-[#FFEEC8] text-black' : 'text-white/60 hover:text-white'
               }`}
             >
               <span>Reservas</span>
@@ -231,7 +231,7 @@ export default function PacienteCeroDashboardPage() {
             <button
               onClick={() => setActiveTab('RADAR_B2G')}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                activeTab === 'RADAR_B2G' ? 'bg-[#ecb613] text-black' : 'text-white/60 hover:text-white'
+                activeTab === 'RADAR_B2G' ? 'bg-[#FFEEC8] text-black' : 'text-white/60 hover:text-white'
               }`}
             >
               Radar B2G
@@ -239,7 +239,7 @@ export default function PacienteCeroDashboardPage() {
             <button
               onClick={() => setActiveTab('CALENDARIO')}
               className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                activeTab === 'CALENDARIO' ? 'bg-[#ecb613] text-black' : 'text-white/60 hover:text-white'
+                activeTab === 'CALENDARIO' ? 'bg-[#FFEEC8] text-black' : 'text-white/60 hover:text-white'
               }`}
             >
               Price-Locking
@@ -289,10 +289,10 @@ export default function PacienteCeroDashboardPage() {
           {/* KPI 2: IMPRESIONES RELACIONALES */}
           <div className="p-6 rounded-[2rem] bg-[#09090d] border border-white/10 space-y-4 relative overflow-hidden group">
             <div className="flex justify-between items-start">
-              <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                 <Eye size={24} />
               </div>
-              <span className="text-[9px] font-mono uppercase text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full">
+              <span className="text-[9px] font-mono uppercase text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-full">
                 52 Provincias
               </span>
             </div>
@@ -301,7 +301,7 @@ export default function PacienteCeroDashboardPage() {
                 Impresiones Matriz Relacional
               </span>
               <div className="text-3xl font-black text-white font-mono">
-                48.920 <span className="text-sm font-normal text-[#ecb613]">+42%</span>
+                48.920 <span className="text-sm font-normal text-[#FFEEC8]">+42%</span>
               </div>
             </div>
             <p className="text-[10px] text-white/50 leading-relaxed">
@@ -368,7 +368,7 @@ export default function PacienteCeroDashboardPage() {
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] block">
+                    <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] block">
                       Google Search Console Telemetry (SSOT)
                     </span>
                     <span className="text-[8px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
@@ -390,10 +390,10 @@ export default function PacienteCeroDashboardPage() {
               {/* LISTADO DE CONSULTAS CON DATOS REALES DE GSC */}
               <div className="space-y-3">
                 {((gscPerformanceData as any).topOpportunityQueries || gscPerformanceData.topQueries || []).slice(0, 6).map((item: any, idx: number) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-[#ecb613]/30 transition-all">
+                  <div key={idx} className="p-4 rounded-2xl bg-white/5 border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-[#FFEEC8]/30 transition-all">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-[#ecb613] font-bold">#{idx + 1}</span>
+                        <span className="text-[10px] font-mono text-[#FFEEC8] font-bold">#{idx + 1}</span>
                         <span className="text-xs font-black uppercase text-white">{item.query}</span>
                         <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
                           Pos. Media: {item.position}
@@ -410,7 +410,7 @@ export default function PacienteCeroDashboardPage() {
                       </div>
                       <div>
                         <span className="text-[9px] text-white/40 block">Impresiones</span>
-                        <span className="font-bold text-[#ecb613]">{item.impressions}</span>
+                        <span className="font-bold text-[#FFEEC8]">{item.impressions}</span>
                       </div>
                       <div>
                         <span className="text-[9px] text-white/40 block">CTR</span>
@@ -423,14 +423,14 @@ export default function PacienteCeroDashboardPage() {
 
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/10 flex items-center justify-between text-xs font-mono text-white/50">
                 <span>Rango de Datos: {(gscPerformanceData as any)?.meta?.dateRange || '2026-08-24 a 2026-08-26'}</span>
-                <span className="text-[10px] text-white/30">Para actualizar: <code className="text-[#ecb613]">npm run gsc:ingest</code></span>
+                <span className="text-[10px] text-white/30">Para actualizar: <code className="text-[#FFEEC8]">npm run gsc:ingest</code></span>
               </div>
             </div>
 
             {/* ESTADO OPERATIVO & SPLIT SOBERANO */}
             <div className="lg:col-span-4 p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-6 flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                   <Activity size={24} />
                 </div>
                 <div className="space-y-1">
@@ -449,7 +449,7 @@ export default function PacienteCeroDashboardPage() {
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 flex justify-between items-center text-xs">
                     <span className="text-white/60">Infraestructura EAR OS</span>
-                    <span className="font-mono font-bold text-[#ecb613]">10% (SLA 99.9%)</span>
+                    <span className="font-mono font-bold text-[#FFEEC8]">10% (SLA 99.9%)</span>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 flex justify-between items-center text-xs">
                     <span className="text-white/60">Mecenazgo Social VIMUME</span>
@@ -482,7 +482,7 @@ export default function PacienteCeroDashboardPage() {
             <div className="p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-6">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/5 pb-4">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] block">
+                  <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] block">
                     Gobernanza Financiera & Umbrales de Liberación
                   </span>
                   <h3 className="text-2xl font-black uppercase text-white font-syne">
@@ -501,23 +501,23 @@ export default function PacienteCeroDashboardPage() {
                 <div className="p-6 rounded-3xl bg-white/5 border border-white/10 space-y-4">
                   <div className="flex justify-between items-start">
                     <div className="space-y-1">
-                      <span className="text-[9px] font-mono uppercase text-[#ecb613] font-bold block">
+                      <span className="text-[9px] font-mono uppercase text-[#FFEEC8] font-bold block">
                         Power Number 1 (SaaS B2B Fincas)
                       </span>
                       <h4 className="text-lg font-black uppercase text-white font-syne">
                         100 Fincas x 49 €/mes = 4.900 € MRR
                       </h4>
                     </div>
-                    <span className="text-lg font-black font-mono text-[#ecb613]">68%</span>
+                    <span className="text-lg font-black font-mono text-[#FFEEC8]">68%</span>
                   </div>
 
                   <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
-                    <div className="bg-[#ecb613] h-full rounded-full transition-all duration-1000" style={{ width: '68%' }} />
+                    <div className="bg-[#FFEEC8] h-full rounded-full transition-all duration-1000" style={{ width: '68%' }} />
                   </div>
 
                   <div className="flex justify-between text-xs font-mono text-white/60 pt-1">
                     <span>68 Fincas Activas (3.332 € MRR)</span>
-                    <span className="text-[#ecb613] font-bold">Meta: 4.900 € MRR</span>
+                    <span className="text-[#FFEEC8] font-bold">Meta: 4.900 € MRR</span>
                   </div>
                   
                   <p className="text-[11px] text-white/50 leading-relaxed pt-2 border-t border-white/5">
@@ -570,7 +570,7 @@ export default function PacienteCeroDashboardPage() {
               </div>
 
               <div className="p-6 rounded-3xl bg-[#09090d] border border-white/10 space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                   <ShieldAlert size={20} />
                 </div>
                 <h4 className="text-sm font-black uppercase text-white font-syne">Filtro de Energía</h4>
@@ -613,11 +613,11 @@ export default function PacienteCeroDashboardPage() {
               {reservations.map((res) => (
                 <div
                   key={res.id}
-                  className="p-6 rounded-3xl bg-[#09090d] border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 hover:border-[#ecb613]/30 transition-all"
+                  className="p-6 rounded-3xl bg-[#09090d] border border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 hover:border-[#FFEEC8]/30 transition-all"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-bold text-[#ecb613]">{res.id}</span>
+                      <span className="text-xs font-mono font-bold text-[#FFEEC8]">{res.id}</span>
                       <span className="text-base font-black text-white uppercase">{res.client}</span>
                       
                       {/* Badge de Implementador */}
@@ -643,9 +643,9 @@ export default function PacienteCeroDashboardPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 text-xs text-white/60 font-mono">
-                      <span className="flex items-center gap-1.5"><Calendar size={13} className="text-[#ecb613]" /> {res.date}</span>
-                      <span className="flex items-center gap-1.5"><MapPin size={13} className="text-[#ecb613]" /> {res.location}</span>
-                      <span className="flex items-center gap-1.5"><Music size={13} className="text-[#ecb613]" /> {res.format}</span>
+                      <span className="flex items-center gap-1.5"><Calendar size={13} className="text-[#FFEEC8]" /> {res.date}</span>
+                      <span className="flex items-center gap-1.5"><MapPin size={13} className="text-[#FFEEC8]" /> {res.location}</span>
+                      <span className="flex items-center gap-1.5"><Music size={13} className="text-[#FFEEC8]" /> {res.format}</span>
                     </div>
                   </div>
 
@@ -746,7 +746,7 @@ export default function PacienteCeroDashboardPage() {
           <div className="p-8 rounded-[2.5rem] bg-[#09090d] border border-white/10 space-y-6">
             <div className="flex justify-between items-center border-b border-white/5 pb-4">
               <div className="space-y-1">
-                <span className="text-[9px] font-mono font-bold uppercase text-[#ecb613] block">
+                <span className="text-[9px] font-mono font-bold uppercase text-[#FFEEC8] block">
                   Gestión de Disponibilidad Inmutable
                 </span>
                 <h3 className="text-xl font-black uppercase text-white font-syne">
@@ -755,7 +755,7 @@ export default function PacienteCeroDashboardPage() {
               </div>
               <button 
                 onClick={() => alert("Función de bloqueo manual activada. Selecciona la fecha en el calendario.")}
-                className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider"
+                className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider"
               >
                 + Congelar Nueva Fecha
               </button>
@@ -770,7 +770,7 @@ export default function PacienteCeroDashboardPage() {
               ].map((m, i) => (
                 <div key={i} className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-2">
                   <span className="text-xs font-black uppercase text-white block">{m.month}</span>
-                  <span className="text-lg font-black text-[#ecb613] font-mono block">{m.slots}</span>
+                  <span className="text-lg font-black text-[#FFEEC8] font-mono block">{m.slots}</span>
                   <span className="text-[8px] font-mono uppercase text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full inline-block">
                     {m.status}
                   </span>

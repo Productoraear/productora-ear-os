@@ -64,7 +64,7 @@ export class EmailService {
     
     <!-- CABECERA -->
     <div style="text-align: center; margin-bottom: 30px;">
-      <span style="font-size: 10px; font-family: monospace; letter-spacing: 3px; color: #ecb613; text-transform: uppercase;">
+      <span style="font-size: 10px; font-family: monospace; letter-spacing: 3px; color: #FFEEC8; text-transform: uppercase;">
         Productora EAR • S-Class Engineering
       </span>
       <h1 style="color: #ffffff; font-size: 24px; margin: 10px 0 0 0; text-transform: uppercase; letter-spacing: -0.5px;">
@@ -84,7 +84,7 @@ export class EmailService {
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <tr>
           <td style="color: #888888; padding: 6px 0;">ID de Expediente:</td>
-          <td style="color: #ecb613; font-family: monospace; text-align: right; padding: 6px 0;">${payload.dossierId}</td>
+          <td style="color: #FFEEC8; font-family: monospace; text-align: right; padding: 6px 0;">${payload.dossierId}</td>
         </tr>
         <tr>
           <td style="color: #888888; padding: 6px 0;">Inversión Total Estimada:</td>
@@ -92,7 +92,7 @@ export class EmailService {
         </tr>
         <tr>
           <td style="color: #888888; padding: 6px 0;">Depósito de Bloqueo:</td>
-          <td style="color: #ecb613; font-weight: bold; text-align: right; padding: 6px 0;">${payload.depositAmount ? `${payload.depositAmount} €` : '100 €'}</td>
+          <td style="color: #FFEEC8; font-weight: bold; text-align: right; padding: 6px 0;">${payload.depositAmount ? `${payload.depositAmount} €` : '100 €'}</td>
         </tr>
       </table>
 
@@ -106,7 +106,7 @@ export class EmailService {
 
     <!-- BOTÓN CTA -->
     <div style="text-align: center; margin: 35px 0;">
-      <a href="${dossierUrl}" style="background-color: #ecb613; color: #000000; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; padding: 16px 32px; border-radius: 12px; display: inline-block;">
+      <a href="${dossierUrl}" style="background-color: #FFEEC8; color: #000000; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; padding: 16px 32px; border-radius: 12px; display: inline-block;">
         Acceder al Dossier Interactivo
       </a>
     </div>

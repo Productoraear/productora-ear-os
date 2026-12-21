@@ -212,7 +212,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                 {/* Cabecera */}
                 <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 pt-6 pb-4 bg-[#09090d]/95 border-b border-white/10">
                     <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#ecb613]">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFEEC8]">
                             FincasParaBoda.com · Bridge S-Class
                         </p>
                         <h2
@@ -251,7 +251,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                             aria-valuemin={PAX_MIN}
                             aria-valuemax={PAX_MAX}
                             aria-valuenow={pax}
-                            className="w-full h-2 accent-[#ecb613] cursor-pointer"
+                            className="w-full h-2 accent-[#FFEEC8] cursor-pointer"
                         />
                         <div className="flex items-end justify-between mt-2">
                             <span className="font-mono text-xs text-white/40">{PAX_MIN} pax</span>
@@ -276,12 +276,12 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                                 aria-pressed={entorno === 'EXTERIOR'}
                                 className={`rounded-2xl border p-4 text-left transition-all duration-300 ${
                                     entorno === 'EXTERIOR'
-                                        ? 'border-[#ecb613]/50 bg-[#ecb613]/10'
+                                        ? 'border-[#FFEEC8]/50 bg-[#FFEEC8]/10'
                                         : 'border-white/10 bg-white/[0.03] hover:border-white/20'
                                 }`}
                             >
                                 <p className="font-syne text-sm font-bold text-white">Jardín Exterior</p>
-                                <p className="font-mono text-[10px] uppercase tracking-widest mt-1 text-[#ecb613]">
+                                <p className="font-mono text-[10px] uppercase tracking-widest mt-1 text-[#FFEEC8]">
                                     {RIDER_BODAS_FINCA.exterior}
                                 </p>
                             </button>
@@ -291,12 +291,12 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                                 aria-pressed={entorno === 'INTERIOR'}
                                 className={`rounded-2xl border p-4 text-left transition-all duration-300 ${
                                     entorno === 'INTERIOR'
-                                        ? 'border-[#ecb613]/50 bg-[#ecb613]/10'
+                                        ? 'border-[#FFEEC8]/50 bg-[#FFEEC8]/10'
                                         : 'border-white/10 bg-white/[0.03] hover:border-white/20'
                                 }`}
                             >
                                 <p className="font-syne text-sm font-bold text-white">Salón Interior</p>
-                                <p className="font-mono text-[10px] uppercase tracking-widest mt-1 text-[#ecb613]">
+                                <p className="font-mono text-[10px] uppercase tracking-widest mt-1 text-[#FFEEC8]">
                                     {RIDER_BODAS_FINCA.interior}
                                 </p>
                             </button>
@@ -324,8 +324,8 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                     </div>
 
                     {/* 4. Certificación Ley 37/2003 */}
-                    <div className="rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.06] p-4 flex items-start gap-3">
-                        <ShieldCheck size={20} className="text-[#ecb613] shrink-0 mt-0.5" aria-hidden="true" focusable="false" />
+                    <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] p-4 flex items-start gap-3">
+                        <ShieldCheck size={20} className="text-[#FFEEC8] shrink-0 mt-0.5" aria-hidden="true" focusable="false" />
                         <div>
                             <p className="font-syne text-sm font-bold text-white">
                                 Garantía acústica Ley 37/2003
@@ -348,10 +348,10 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                         </div>
                         <div className="flex items-center justify-between">
                             <span className="text-xs text-white/60 flex items-center gap-1.5">
-                                <Lock size={12} className="text-[#ecb613]" aria-hidden="true" focusable="false" />
+                                <Lock size={12} className="text-[#FFEEC8]" aria-hidden="true" focusable="false" />
                                 Fianza Stripe (reserva segura) (100% deducible)
                             </span>
-                            <span className="font-mono text-sm text-[#ecb613] font-bold">
+                            <span className="font-mono text-sm text-[#FFEEC8] font-bold">
                                 {EUR.format(presupuesto.fianza)}
                             </span>
                         </div>
@@ -365,7 +365,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                             onChange={(e) => setNombre(e.target.value)}
                             placeholder="Tu nombre"
                             maxLength={120}
-                            className="w-full rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613]/50 transition-all duration-300"
+                            className="w-full rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8]/50 transition-all duration-300"
                         />
                         <input
                             type="tel"
@@ -374,23 +374,23 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                             placeholder="Teléfono / WhatsApp"
                             maxLength={24}
                             inputMode="tel"
-                            className="w-full rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#ecb613]/50 transition-all duration-300"
+                            className="w-full rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#FFEEC8]/50 transition-all duration-300"
                         />
                     </div>
 
                     {errorMensaje && (
-                        <p className="text-xs text-[#D94F4F] font-mono" role="alert">
+                        <p className="text-xs text-[#E5412D] font-mono" role="alert">
                             {errorMensaje}
                         </p>
                     )}
 
                     {estado === 'success' ? (
                         <div
-                            className="rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.06] p-4 flex items-center gap-3"
+                            className="rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] p-4 flex items-center gap-3"
                             role="status"
                             aria-label="Reserva enviada con éxito"
                         >
-                            <CheckCircle2 size={20} className="text-[#ecb613] shrink-0" aria-hidden="true" focusable="false" />
+                            <CheckCircle2 size={20} className="text-[#FFEEC8] shrink-0" aria-hidden="true" focusable="false" />
                             <div>
                                 <p className="font-syne text-sm font-bold text-white">Lead despachado</p>
                                 <p className="mt-1 text-xs text-white/70">
@@ -404,7 +404,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                                 type="button"
                                 onClick={handleEnviar}
                                 disabled={estado === 'loading'}
-                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-3xl bg-[#ecb613] text-black px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-[#ecb613]/90 hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-3xl bg-[#FFEEC8] text-black px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-[#FFEEC8]/90 hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
                             >
                                 {estado === 'loading' ? (
                                     <Loader2 size={16} className="animate-spin" aria-hidden="true" focusable="false" />
@@ -449,7 +449,7 @@ export const FincasParabodaBridgeCta: React.FC<{ className?: string }> = ({
                 onClick={() => setOpen(true)}
                 className={
                     className ??
-                    'inline-flex items-center justify-center gap-2 rounded-3xl bg-[#ecb613] text-black px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-[#ecb613]/90 hover:scale-[1.02]'
+                    'inline-flex items-center justify-center gap-2 rounded-3xl bg-[#FFEEC8] text-black px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-[#FFEEC8]/90 hover:scale-[1.02]'
                 }
             >
                 <Sparkles size={16} aria-hidden="true" focusable="false" />

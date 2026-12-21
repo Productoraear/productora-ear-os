@@ -7,9 +7,9 @@
  * Inspirado en la arquitectura visual de Vigil / HorizonX:
  *  - Canvas interactivo kinético de partículas y horizonte de onda acústica.
  *  - Viaje cinemático en scrollytelling por las 4 verticales de EAR OS.
- *  - Transición de paleta soberana (Oro #ecb613 -> Cyan #ecb613 -> Rubí #D94F4F).
+ *  - Transición de paleta soberana (Oro #FFEEC8 -> Cyan #FFEEC8 -> Rubí #E5412D).
  *  - Sintetizador de audio procedural (Web Audio API) con pulso a 40 Hz y feedback háptico.
- *  - Estética OLED pura (#030305, #07070a, w-full max-w-full overflow-x-hidden).
+ *  - Estética OLED pura (#080807, #07070a, w-full max-w-full overflow-x-hidden).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -55,7 +55,7 @@ const STATIONS: Station[] = [
     number: '01',
     vertical: 'Fincas B2B · Pacto 100 Fundadores',
     tagline: 'Igualación de Cuota Vitalicia & 0% Fuga a Competidores',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     accentRgb: '236, 182, 19',
     kpi: 'Price-Match Vitalicio',
     subKpi: '100 Plazas Exclusivas · 0% IPC',
@@ -75,7 +75,7 @@ const STATIONS: Station[] = [
     number: '02',
     vertical: 'Solista Gala · Edwin Agudelo',
     tagline: 'Directo Acústico de Alta Fidelidad & Acústica Homologada',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     accentRgb: '236, 182, 19',
     kpi: `${TARIFA_BASE_SOLISTA_EUR},00 €`,
     subKpi: 'Suelo Canónico Solista · Gala VIP',
@@ -95,7 +95,7 @@ const STATIONS: Station[] = [
     number: '03',
     vertical: 'VIMUME · Neuroacústica Senior & Sanidad',
     tagline: 'Estimulación Auditiva No Invasiva 40 Hz & SROI 4.85x',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     accentRgb: '0, 229, 255',
     kpi: '40 Hz Gamma Wave',
     subKpi: 'SROI Social 4.85x Certificado',
@@ -115,7 +115,7 @@ const STATIONS: Station[] = [
     number: '04',
     vertical: 'B2G · Municipal Fast-Track',
     tagline: 'Licitaciones & Contratos Menores LCSP Blindados',
-    accent: '#D94F4F',
+    accent: '#E5412D',
     accentRgb: '255, 43, 68',
     kpi: '< 14.250,00 €',
     subKpi: 'Ajuste Preventivo Art. 118 LCSP',
@@ -221,7 +221,7 @@ export default function SovereignHorizonJourney() {
 
     const render = () => {
       time += 0.02;
-      ctx.fillStyle = '#030305';
+      ctx.fillStyle = '#080807';
       ctx.fillRect(0, 0, width, height);
 
       const [r, g, b] = (activeStation.accentRgb || '236, 182, 19')
@@ -313,7 +313,7 @@ export default function SovereignHorizonJourney() {
   }, [activeStation]);
 
   return (
-    <section className="relative w-full max-w-full min-h-[750px] lg:min-h-[820px] bg-[#030305] text-white overflow-hidden overflow-x-hidden border-b border-white/10 flex flex-col justify-between [contain:layout_paint_style]">
+    <section className="relative w-full max-w-full min-h-[750px] lg:min-h-[820px] bg-[#080807] text-white overflow-hidden overflow-x-hidden border-b border-white/10 flex flex-col justify-between [contain:layout_paint_style]">
       {/* KINETIC CANVAS HORIZON (ESTILO VIGIL HORIZONX) */}
       <canvas
         ref={canvasRef}
@@ -341,13 +341,13 @@ export default function SovereignHorizonJourney() {
         <button
           type="button"
           onClick={toggleSound}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07070a]/80 border border-white/10 hover:border-[#ecb613]/50 backdrop-blur-2xl transition-all cursor-pointer text-xs font-mono text-zinc-300 hover:text-white"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#07070a]/80 border border-white/10 hover:border-[#FFEEC8]/50 backdrop-blur-2xl transition-all cursor-pointer text-xs font-mono text-zinc-300 hover:text-white"
           title={soundEnabled ? 'Silenciar síntesis procedural' : 'Activar síntesis de frecuencia 40Hz'}
         >
           {soundEnabled ? (
             <>
-              <Volume2 size={14} className="text-[#ecb613] animate-pulse" />
-              <span className="text-[#ecb613]">Audio Habilitado</span>
+              <Volume2 size={14} className="text-[#FFEEC8] animate-pulse" />
+              <span className="text-[#FFEEC8]">Audio Habilitado</span>
             </>
           ) : (
             <>
@@ -486,7 +486,7 @@ export default function SovereignHorizonJourney() {
               </div>
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-zinc-400">Base Logística:</span>
-                <span className="text-[#ecb613] font-bold">Hub Méntrida (Toledo)</span>
+                <span className="text-[#FFEEC8] font-bold">Hub Méntrida (Toledo)</span>
               </div>
             </div>
           </div>
@@ -494,7 +494,7 @@ export default function SovereignHorizonJourney() {
       </div>
 
       {/* SELECTOR DE ESTACIONES HORIZONTALES (VIGIL NAVIGATION DOCK) */}
-      <div className="relative z-10 w-full border-t border-white/10 bg-[#030305]/85 backdrop-blur-2xl py-4 px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full border-t border-white/10 bg-[#080807]/85 backdrop-blur-2xl py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 hidden md:inline-block">
             Selector de Vertical Soberana:
@@ -531,7 +531,7 @@ export default function SovereignHorizonJourney() {
 
           <a
             href="#catalogo-fincas"
-            className="text-[11px] font-mono text-zinc-400 hover:text-[#ecb613] flex items-center gap-1 transition-colors"
+            className="text-[11px] font-mono text-zinc-400 hover:text-[#FFEEC8] flex items-center gap-1 transition-colors"
           >
             <span>Ver 9.559 Espacios</span>
             <ChevronDown size={14} />

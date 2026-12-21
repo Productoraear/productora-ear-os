@@ -8,17 +8,17 @@ import type { ChangeEvent, ReactElement } from 'react';
  * Wave 5 · COMPONENT-AUDIT · W05-036
  * Wave 7 · A11Y · W07-036
  *
- * Calculadora de reservas con estética OLED (#030305).
+ * Calculadora de reservas con estética OLED (#080807).
  * Sin imports muertos. Tipado estricto. Cero `any`.
  * A11Y: aria-labels, roles ARIA, live regions y descripciones accesibles.
  */
 
-const OLED_BG = '#030305' as const;
+const OLED_BG = '#080807' as const;
 const OLED_SURFACE = '#0a0a0f' as const;
 const OLED_BORDER = '#1a1a24' as const;
 const OLED_TEXT = '#e8e8f0' as const;
 const OLED_MUTED = '#6b6b7a' as const;
-const OLED_ACCENT = '#ecb613' as const;
+const OLED_ACCENT = '#FFEEC8' as const;
 
 export interface BookingCalculatorProps {
   /** Precio base por noche en MXN. */

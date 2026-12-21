@@ -84,7 +84,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
           {/* Top Actions */}
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/70 border border-white/20 text-[#ecb613] backdrop-blur-md flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-black/70 border border-white/20 text-[#FFEEC8] backdrop-blur-md flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {item.badge || 'HOMOLOGACIÓN S-CLASS'}
               </span>
@@ -105,7 +105,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
                 onClick={() => onToggleBookmark(item)}
                 className={`p-2.5 rounded-full backdrop-blur-md border transition-all ${
                   isBookmarked
-                    ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                     : 'bg-black/70 text-zinc-300 hover:text-white border-white/15'
                 }`}
                 title={isBookmarked ? 'Guardado en Mi Selección' : 'Guardar en Mi Selección'}
@@ -132,7 +132,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
                   type="button"
                   onClick={() => setActiveImageIndex(idx)}
                   className={`relative w-12 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                    activeImageIndex === idx ? 'border-[#ecb613] scale-105' : 'border-white/30 opacity-70'
+                    activeImageIndex === idx ? 'border-[#FFEEC8] scale-105' : 'border-white/30 opacity-70'
                   }`}
                 >
                   <Image src={img} alt="" fill className="object-cover" />
@@ -159,7 +159,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
               </h2>
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400 mt-2">
                 <span className="flex items-center gap-1 text-zinc-300">
-                  <MapPin className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   {item.province} {item.municipality ? `• ${item.municipality}` : ''}
                 </span>
                 <span>•</span>
@@ -174,7 +174,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
               <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider block">
                 Tarifa Oficial S-Class
               </span>
-              <span className="text-xl font-mono font-black text-[#ecb613]">
+              <span className="text-xl font-mono font-black text-[#FFEEC8]">
                 {item.price}
               </span>
             </div>
@@ -193,13 +193,13 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
           {/* Technical Specifications Grid (Acoustic & Electrical SSOT) */}
           <div>
             <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold mb-3 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#ecb613]" />
+              <FileText className="w-4 h-4 text-[#FFEEC8]" />
               Auditoría Técnica &amp; Telemetría S-Class
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800">
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                  <Volume2 className="w-4 h-4 text-[#ecb613]" />
+                  <Volume2 className="w-4 h-4 text-[#FFEEC8]" />
                   <span>Emisión Acústica</span>
                 </div>
                 <div className="text-sm font-mono font-bold text-white mt-1.5">
@@ -240,7 +240,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
 
           {/* contratación directa Legal Shield */}
           <div className="p-4 rounded-2xl bg-gradient-to-r from-zinc-900 to-zinc-900/80 border border-zinc-800 space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-wider">
               <Lock className="w-4 h-4" />
               Justificación Canónica contratación directa
             </div>
@@ -253,7 +253,7 @@ export const CultResourceDetailModal: React.FC<CultResourceDetailModalProps> = (
           <div className="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center gap-3">
             <a
               href="/reservar"
-              className="w-full sm:flex-1 py-3.5 px-5 rounded-full bg-[#ecb613] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(236,182,19,0.3)] active:scale-95"
+              className="w-full sm:flex-1 py-3.5 px-5 rounded-full bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(236,182,19,0.3)] active:scale-95"
             >
               <CreditCard className="w-4 h-4" />
               <span>Bloquear Fecha con Depósito 100 € (Stripe)</span>

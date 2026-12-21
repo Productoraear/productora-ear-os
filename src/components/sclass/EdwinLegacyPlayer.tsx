@@ -52,12 +52,12 @@ export const EdwinLegacyPlayer: React.FC<EdwinLegacyPlayerProps> = React.memo(fu
       />
 
       <div className="flex items-center gap-4 text-left w-full sm:w-auto">
-        <div className="w-12 h-12 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] shrink-0">
-          <Disc3 size={24} className={isPlaying ? "animate-spin text-[#ecb613]" : "text-[#ecb613]/70"} style={{ animationDuration: '3s' }} />
+        <div className="w-12 h-12 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] shrink-0">
+          <Disc3 size={24} className={isPlaying ? "animate-spin text-[#FFEEC8]" : "text-[#FFEEC8]/70"} style={{ animationDuration: '3s' }} />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[9px] uppercase tracking-widest text-[#ecb613] font-mono font-bold">
+            <span className="text-[9px] uppercase tracking-widest text-[#FFEEC8] font-mono font-bold">
               AUDIO PREVIEW S-CLASS
             </span>
             {isPlaying && (
@@ -72,7 +72,7 @@ export const EdwinLegacyPlayer: React.FC<EdwinLegacyPlayerProps> = React.memo(fu
       <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
         <button
           onClick={togglePlay}
-          className="px-6 py-3 bg-gradient-to-r from-[#ecb613] to-[#d4a00e] text-black text-xs uppercase tracking-widest font-black rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_25px_rgba(236,182,19,0.3)] flex items-center gap-2 cursor-pointer"
+          className="px-6 py-3 bg-gradient-to-r from-[#FFEEC8] to-[#d4a00e] text-black text-xs uppercase tracking-widest font-black rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_25px_rgba(236,182,19,0.3)] flex items-center gap-2 cursor-pointer"
         >
           {isPlaying ? <Pause size={14} className="fill-black" /> : <Play size={14} className="fill-black" />}
           <span>{isPlaying ? 'Pausar Audio' : 'Escuchar Directo'}</span>

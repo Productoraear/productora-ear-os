@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CorporateAgreementPage() {
   return (
-    <main className="min-h-screen bg-[#030305] text-zinc-100 font-sans pt-24 pb-20 px-4 sm:px-6 selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] text-zinc-100 font-sans pt-24 pb-20 px-4 sm:px-6 selection:bg-[#FFEEC8] selection:text-black">
       <Suspense
         fallback={
           <div className="max-w-6xl mx-auto p-12 text-center text-zinc-500 font-mono text-xs">

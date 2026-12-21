@@ -147,10 +147,10 @@ export default function ArsenalTechnical() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white p-6 font-sans relative overflow-hidden selection:bg-[#ecb613]/30">
+    <div className="min-h-screen bg-[#050505] text-white p-6 font-sans relative overflow-hidden selection:bg-[#FFEEC8]/30">
       {/* Visual background layers */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#ecb613]/5 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#ecb613]/3 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FFEEC8]/5 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#FFEEC8]/3 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
         
@@ -158,11 +158,11 @@ export default function ArsenalTechnical() {
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/5 pb-8 gap-6">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 bg-[#ecb613] rounded-full animate-ping" />
-              <p className="text-[#ecb613] text-[9px] uppercase tracking-[0.5em] font-black">Infraestructura Crítica de Datos</p>
+              <span className="h-1.5 w-1.5 bg-[#FFEEC8] rounded-full animate-ping" />
+              <p className="text-[#FFEEC8] text-[9px] uppercase tracking-[0.5em] font-black">Infraestructura Crítica de Datos</p>
             </div>
             <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none text-white">
-              ARSENAL <span className="text-[#ecb613] text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-[#ffd471]">TÉCNICO</span>
+              ARSENAL <span className="text-[#FFEEC8] text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-[#ffd471]">TÉCNICO</span>
             </h1>
             <p className="text-white/40 text-xs font-bold uppercase tracking-wider max-w-xl">
               Acceso unificado al catálogo normalizado del ecosistema local, fincas de eventos, proveedores y material técnico de Edwin Agudelo.
@@ -172,7 +172,7 @@ export default function ArsenalTechnical() {
           <div className="flex gap-4">
             <div className="bg-white/[0.01] border border-white/5 rounded-2xl px-6 py-3 text-right">
               <p className="text-[8px] text-white/40 uppercase font-black tracking-widest">Activos Totales</p>
-              <p className="text-xl font-black text-[#ecb613] flex items-center justify-end gap-2 mt-1">
+              <p className="text-xl font-black text-[#FFEEC8] flex items-center justify-end gap-2 mt-1">
                 <Boxes size={16} /> {fincas.length + providers.length + completo.length}
               </p>
             </div>
@@ -190,10 +190,10 @@ export default function ArsenalTechnical() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 border flex items-center gap-3 ${activeTab === tab.id ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.25)]' : 'bg-white/[0.02] border-white/5 text-white/60 hover:text-white hover:bg-white/5'}`}
+              className={`px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-300 border flex items-center gap-3 ${activeTab === tab.id ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-[0_0_25px_rgba(236,182,19,0.25)]' : 'bg-white/[0.02] border-white/5 text-white/60 hover:text-white hover:bg-white/5'}`}
             >
               {tab.label}
-              <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${activeTab === tab.id ? 'bg-black text-[#ecb613]' : 'bg-white/10 text-white/40'}`}>
+              <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${activeTab === tab.id ? 'bg-black text-[#FFEEC8]' : 'bg-white/10 text-white/40'}`}>
                 {tab.count}
               </span>
             </button>
@@ -209,7 +209,7 @@ export default function ArsenalTechnical() {
               placeholder="Buscar por nombre, etiquetas, categoría o descripción..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-6 py-4 text-sm font-bold text-white focus:border-[#ecb613]/40 outline-none transition-all"
+              className="w-full bg-black/40 border border-white/10 rounded-xl pl-12 pr-6 py-4 text-sm font-bold text-white focus:border-[#FFEEC8]/40 outline-none transition-all"
             />
           </div>
 
@@ -218,7 +218,7 @@ export default function ArsenalTechnical() {
               <select
                 value={selectedProvincia}
                 onChange={(e) => setSelectedProvincia(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-sm font-black uppercase tracking-widest text-white/70 focus:border-[#ecb613]/40 outline-none transition-all cursor-pointer"
+                className="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-sm font-black uppercase tracking-widest text-white/70 focus:border-[#FFEEC8]/40 outline-none transition-all cursor-pointer"
               >
                 <option value="">Provincia: Todas</option>
                 {provincias.map((prov) => (
@@ -232,7 +232,7 @@ export default function ArsenalTechnical() {
         {/* MAIN GRID */}
         {isPending ? (
           <div className="py-24 text-center">
-            <div className="w-12 h-12 border-4 border-[#ecb613]/10 border-t-[#ecb613] rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-12 h-12 border-4 border-[#FFEEC8]/10 border-t-[#FFEEC8] rounded-full animate-spin mx-auto mb-4" />
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40">Sincronizando Base de Datos...</p>
           </div>
         ) : (
@@ -247,15 +247,15 @@ export default function ArsenalTechnical() {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
                   {filteredFincas.slice(0, visibleCount).map((f) => (
-                    <div key={f.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#ecb613]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div key={f.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#FFEEC8]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div>
                         {/* Image banner */}
                         {f.image && (
                           <div className="h-44 w-full rounded-[1.8rem] overflow-hidden mb-6 relative">
                             <img src={f.image} alt={f.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                             {f.nivel_perfil === 'PREMIUM' && (
-                              <span className="absolute top-4 left-4 bg-gradient-to-r from-[#ecb613] to-[#ffd471] text-black text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
+                              <span className="absolute top-4 left-4 bg-gradient-to-r from-[#FFEEC8] to-[#ffd471] text-black text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
                                 PREMIUM
                               </span>
                             )}
@@ -263,18 +263,18 @@ export default function ArsenalTechnical() {
                         )}
                         
                         <div className="flex justify-between items-start mb-3 gap-2">
-                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition-colors leading-tight line-clamp-2">
+                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition-colors leading-tight line-clamp-2">
                             {f.name}
                           </h3>
                         </div>
 
                         <div className="flex items-center gap-2 mb-4">
                           <span className="flex items-center text-[10px] font-bold text-white/50 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
-                            <MapPin size={10} className="mr-1 text-[#ecb613]" /> {f.provincia}
+                            <MapPin size={10} className="mr-1 text-[#FFEEC8]" /> {f.provincia}
                           </span>
                           {f.rating && (
-                            <span className="flex items-center text-[10px] font-bold text-[#ecb613]">
-                              <Star size={10} className="fill-[#ecb613] mr-1" /> {f.rating} ({f.reviews})
+                            <span className="flex items-center text-[10px] font-bold text-[#FFEEC8]">
+                              <Star size={10} className="fill-[#FFEEC8] mr-1" /> {f.rating} ({f.reviews})
                             </span>
                           )}
                         </div>
@@ -288,7 +288,7 @@ export default function ArsenalTechnical() {
                         {f.tags && f.tags.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mb-6">
                             {f.tags.slice(0, 3).map((tag, i) => (
-                              <span key={i} className="text-[8px] font-black uppercase tracking-widest text-[#ecb613]/70 bg-[#ecb613]/5 border border-[#ecb613]/10 px-2 py-0.5 rounded">
+                              <span key={i} className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8]/70 bg-[#FFEEC8]/5 border border-[#FFEEC8]/10 px-2 py-0.5 rounded">
                                 {tag}
                               </span>
                             ))}
@@ -303,7 +303,7 @@ export default function ArsenalTechnical() {
                             {f.capacidad_min > 0 ? `${f.capacidad_min} - ${f.capacidad_max} Pax` : 'Bespoke Scale'}
                           </p>
                         </div>
-                        <button className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
+                        <button className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
                           Verificar <ChevronRight size={12} />
                         </button>
                       </div>
@@ -321,8 +321,8 @@ export default function ArsenalTechnical() {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
                   {filteredProviders.slice(0, visibleCount).map((p) => (
-                    <div key={p.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#ecb613]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div key={p.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#FFEEC8]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div>
                         {p.imagenes && p.imagenes.length > 0 && (
                           <div className="h-44 w-full rounded-[1.8rem] overflow-hidden mb-6 relative">
@@ -331,21 +331,21 @@ export default function ArsenalTechnical() {
                         )}
                         
                         <div className="space-y-2 mb-4">
-                          <span className="text-[8px] font-black tracking-widest text-[#ecb613] uppercase bg-[#ecb613]/5 border border-[#ecb613]/10 px-2.5 py-1 rounded-full w-fit block">
+                          <span className="text-[8px] font-black tracking-widest text-[#FFEEC8] uppercase bg-[#FFEEC8]/5 border border-[#FFEEC8]/10 px-2.5 py-1 rounded-full w-fit block">
                             {p.categoria}
                           </span>
-                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition-colors leading-tight line-clamp-2">
+                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition-colors leading-tight line-clamp-2">
                             {p.nombre}
                           </h3>
                         </div>
 
                         <div className="flex items-center gap-2 mb-6">
                           <span className="flex items-center text-[10px] font-bold text-white/50 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
-                            <MapPin size={10} className="mr-1 text-[#ecb613]" /> {p.ubicacion}
+                            <MapPin size={10} className="mr-1 text-[#FFEEC8]" /> {p.ubicacion}
                           </span>
                           {p.rating && (
-                            <span className="flex items-center text-[10px] font-bold text-[#ecb613]">
-                              <Star size={10} className="fill-[#ecb613] mr-1" /> {p.rating}
+                            <span className="flex items-center text-[10px] font-bold text-[#FFEEC8]">
+                              <Star size={10} className="fill-[#FFEEC8] mr-1" /> {p.rating}
                             </span>
                           )}
                         </div>
@@ -353,7 +353,7 @@ export default function ArsenalTechnical() {
 
                       <div className="border-t border-white/5 pt-6 flex justify-between items-center mt-auto">
                         <span className="text-[8px] font-black uppercase tracking-widest text-white/20 italic">Legacy Record</span>
-                        <button className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
+                        <button className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
                           Ver Ficha <ChevronRight size={12} />
                         </button>
                       </div>
@@ -371,8 +371,8 @@ export default function ArsenalTechnical() {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
                 >
                   {filteredEnriched.slice(0, visibleCount).map((e) => (
-                    <div key={e.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#ecb613]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div key={e.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#FFEEC8]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div>
                         {e.image && (
                           <div className="h-40 w-full rounded-[1.8rem] overflow-hidden mb-6 relative">
@@ -380,22 +380,22 @@ export default function ArsenalTechnical() {
                           </div>
                         )}
                         
-                        <h3 className="text-sm font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition-colors leading-tight line-clamp-2 mb-4">
+                        <h3 className="text-sm font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition-colors leading-tight line-clamp-2 mb-4">
                           {e.name}
                         </h3>
 
                         <div className="space-y-2 font-mono text-[9px] text-white/40">
                           <p className="flex items-center gap-2">
-                            <Smartphone size={10} className="text-[#ecb613]" /> {e.phone}
+                            <Smartphone size={10} className="text-[#FFEEC8]" /> {e.phone}
                           </p>
                           <p className="flex items-center gap-2">
-                            <Cpu size={10} /> HASH: <span className="text-[#ecb613]">{e.hash}</span>
+                            <Cpu size={10} /> HASH: <span className="text-[#FFEEC8]">{e.hash}</span>
                           </p>
                         </div>
                       </div>
 
                       <div className="border-t border-white/5 pt-6 flex justify-between items-center mt-6">
-                        <span className="text-[8px] font-black uppercase tracking-widest text-[#ecb613] flex items-center gap-1">
+                        <span className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1">
                           <CheckCircle2 size={10} /> VERIFICADO
                         </span>
                         <button className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-white transition-colors">
@@ -416,8 +416,8 @@ export default function ArsenalTechnical() {
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
                   {filteredCompleto.slice(0, visibleCount).map((c) => (
-                    <div key={c.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#ecb613]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#ecb613]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div key={c.id} className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-6 hover:border-[#FFEEC8]/30 hover:bg-white/[0.02] transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFEEC8]/5 blur-3xl rounded-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div>
                         {c.image && (
                           <div className="h-44 w-full rounded-[1.8rem] overflow-hidden mb-6 relative">
@@ -427,11 +427,11 @@ export default function ArsenalTechnical() {
                         
                         <div className="space-y-2 mb-4">
                           {c.category && (
-                            <span className="text-[8px] font-black tracking-widest text-[#ecb613] uppercase bg-[#ecb613]/5 border border-[#ecb613]/10 px-2.5 py-1 rounded-full w-fit block">
+                            <span className="text-[8px] font-black tracking-widest text-[#FFEEC8] uppercase bg-[#FFEEC8]/5 border border-[#FFEEC8]/10 px-2.5 py-1 rounded-full w-fit block">
                               {c.category}
                             </span>
                           )}
-                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#ecb613] transition-colors leading-tight line-clamp-2">
+                          <h3 className="text-base font-black uppercase tracking-tight text-white group-hover:text-[#FFEEC8] transition-colors leading-tight line-clamp-2">
                             {c.name}
                           </h3>
                         </div>
@@ -456,7 +456,7 @@ export default function ArsenalTechnical() {
 
                       <div className="border-t border-white/5 pt-6 flex justify-between items-center mt-auto">
                         <span className="text-[8px] font-black uppercase tracking-widest text-white/20 italic">Technical Catalog</span>
-                        <button className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
+                        <button className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
                           Detalles <ChevronRight size={12} />
                         </button>
                       </div>
@@ -474,7 +474,7 @@ export default function ArsenalTechnical() {
               <div className="text-center pt-8">
                 <button
                   onClick={showMore}
-                  className="px-10 py-5 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#ecb613] hover:text-black hover:border-[#ecb613] transition-all duration-300 shadow-xl"
+                  className="px-10 py-5 bg-white/5 border border-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#FFEEC8] hover:text-black hover:border-[#FFEEC8] transition-all duration-300 shadow-xl"
                 >
                   Cargar Más Activos
                 </button>
@@ -491,7 +491,7 @@ export default function ArsenalTechnical() {
                 <p className="text-sm font-black uppercase tracking-widest text-white/30">Ningún activo coincide con la búsqueda</p>
                 <button 
                   onClick={() => { setSearchQuery(''); setSelectedProvincia(''); }} 
-                  className="mt-6 text-xs font-black uppercase tracking-widest text-[#ecb613] hover:underline"
+                  className="mt-6 text-xs font-black uppercase tracking-widest text-[#FFEEC8] hover:underline"
                 >
                   Limpiar Filtros
                 </button>

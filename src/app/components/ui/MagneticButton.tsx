@@ -47,7 +47,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({ children, classN
       {/* Dynamic Glow Layer */}
       <motion.div
         animate={{ x: position.x * 0.5, y: position.y * 0.5, opacity: position.x !== 0 ? 0.3 : 0 }}
-        className="absolute inset-0 bg-[#d4a855] blur-[30px] rounded-full pointer-events-none z-0"
+        className="absolute inset-0 bg-[#BDBAB3] blur-[30px] rounded-full pointer-events-none z-0"
       />
     </div>
   );

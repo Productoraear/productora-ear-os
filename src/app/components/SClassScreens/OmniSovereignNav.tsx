@@ -13,10 +13,10 @@ export const OmniSovereignNav: React.FC = () => {
     <motion.div 
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="p-6 bg-[#050505] border border-[#d4a855]/20 rounded-3xl backdrop-blur-xl group hover:border-[#d4a855]/50 transition-all shadow-2xl"
+      className="p-6 bg-[#050505] border border-[#BDBAB3]/20 rounded-3xl backdrop-blur-xl group hover:border-[#BDBAB3]/50 transition-all shadow-2xl"
     >
       <div className="flex items-center gap-3 mb-4">
-        <div className="p-2 bg-[#d4a855]/10 rounded-lg text-[#d4a855] group-hover:animate-pulse">
+        <div className="p-2 bg-[#BDBAB3]/10 rounded-lg text-[#BDBAB3] group-hover:animate-pulse">
           <Zap size={20} />
         </div>
         <h3 className="text-xs font-black uppercase tracking-[0.3em] text-white/80">OmniSovereignNav</h3>

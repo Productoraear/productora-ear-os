@@ -11,7 +11,7 @@
  *   · Donde no hay API pública se muestra la VÍA REAL (distribuidor / CSV),
  *     que es texto, no un botón que no lleva a ninguna parte.
  *
- * Taste Engine OLED: fondo #030305, acento único oro #ecb613, sin emojis.
+ * Taste Engine OLED: fondo #080807, acento único oro #FFEEC8, sin emojis.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -45,7 +45,7 @@ export interface ArtistPlatformCockpitProps {
 
 const STATE_STYLE: Record<CapabilityState, string> = {
   conectada: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  solo_lectura: "bg-[#ecb613]/10 text-[#ecb613] border-[#ecb613]/30",
+  solo_lectura: "bg-[#FFEEC8]/10 text-[#FFEEC8] border-[#FFEEC8]/30",
   sin_api_publica: "bg-zinc-800/60 text-zinc-400 border-white/10",
 };
 
@@ -93,7 +93,7 @@ function PlatformActions({
           type="button"
           disabled={busy}
           onClick={() => void onPublish(platformId)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#ecb613] text-black text-[11px] font-mono font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFEEC8] text-black text-[11px] font-mono font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
         >
           <ArrowUpTrayIcon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
           Publicar
@@ -176,7 +176,7 @@ export default function ArtistPlatformCockpit({
   return (
     <section
       aria-labelledby="artist-platform-cockpit-title"
-      className="bg-[#030305] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6"
+      className="bg-[#080807] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6"
     >
       <header className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
         <div>
@@ -251,7 +251,7 @@ export default function ArtistPlatformCockpit({
                   <p className="text-xs text-zinc-300 leading-relaxed">{capability.reason}</p>
                   {capability.fallbackPath && (
                     <p className="text-xs text-zinc-400">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613] mr-2">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8] mr-2">
                         Vía real
                       </span>
                       {capability.fallbackPath}

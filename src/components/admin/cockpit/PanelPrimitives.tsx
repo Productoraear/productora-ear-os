@@ -22,7 +22,7 @@ export function PanelStatus({ probe, what }: { probe: LiveProbe<unknown>; what: 
   if (probe.status === 'ERROR') {
     return (
       <p
-        className="flex items-start gap-2 rounded-lg border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-2.5 py-2 text-[11px] text-[#D94F4F]"
+        className="flex items-start gap-2 rounded-lg border border-[#E5412D]/40 bg-[#E5412D]/10 px-2.5 py-2 text-[11px] text-[#E5412D]"
         role="alert"
       >
         <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
@@ -61,7 +61,7 @@ export function Metric({
 }) {
   const toneClass =
     tone === 'gold'
-      ? 'text-[#ecb613]'
+      ? 'text-[#FFEEC8]'
       : tone === 'emerald'
         ? 'text-emerald-400'
         : tone === 'cyan'
@@ -88,7 +88,7 @@ export function RowShell({
 }) {
   const className = `flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors ${
     selected
-      ? 'border-[#ecb613]/60 bg-[#ecb613]/10'
+      ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/10'
       : 'border-white/10 bg-white/[0.02] hover:border-white/25'
   }`;
 

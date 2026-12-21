@@ -363,6 +363,7 @@ const nextConfig: NextConfig = {
       { source: "/dj-para-bodas", destination: "/bodas/dj", permanent: true },
       { source: "/catalogo-luces", destination: "/alquiler", permanent: true },
       { source: "/precios", destination: "/presupuesto", permanent: true },
+      { source: "/arroces", destination: "/catering-de-brasas", permanent: true },
       // 301 CANÓNICO · árbol de artistas: colapsa la variante transpuesta
       // (genero/provincia) en la estructura oficial (provincia/genero) para
       // impedir duplicidad de indexación en Googlebot.

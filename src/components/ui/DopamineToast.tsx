@@ -52,15 +52,15 @@ export const DopamineToast: React.FC<DopamineToastProps> = React.memo(({
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          className="fixed bottom-6 right-6 z-[200] max-w-sm w-full p-5 rounded-3xl bg-gradient-to-r from-[#0c0c14] to-[#050508] border border-[#ecb613]/50 shadow-[0_20px_50px_rgba(236,182,19,0.25)] text-white space-y-3"
+          className="fixed bottom-6 right-6 z-[200] max-w-sm w-full p-5 rounded-3xl bg-gradient-to-r from-[#0c0c14] to-[#050508] border border-[#FFEEC8]/50 shadow-[0_20px_50px_rgba(236,182,19,0.25)] text-white space-y-3"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="p-2.5 rounded-2xl bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613]">
+            <div className="p-2.5 rounded-2xl bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8]">
               <Sparkles size={20} />
             </div>
 
             <div className="flex-1 space-y-1">
-              <span className="text-[10px] font-mono text-[#ecb613] font-bold uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider flex items-center gap-1">
                 <ShieldCheck size={11} /> Cierre Transaccional S-Class
               </span>
               <h4 className="text-sm font-bold font-syne text-white">{title}</h4>

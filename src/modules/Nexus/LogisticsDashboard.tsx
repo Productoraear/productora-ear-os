@@ -60,7 +60,7 @@ export function LogisticsDashboard() {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#d4a855]"></div>
+      <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#BDBAB3]"></div>
     </div>
   );
 
@@ -70,10 +70,10 @@ export function LogisticsDashboard() {
       <div className="flex justify-between items-end border-b border-white/10 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Truck className="text-[#d4a855]" size={20} />
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#d4a855]">Fleet & Gear Orchestrator</span>
+            <Truck className="text-[#BDBAB3]" size={20} />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3]">Fleet & Gear Orchestrator</span>
           </div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter text-white">Centro de Mando <span className="text-[#d4a855]">Logístico</span></h1>
+          <h1 className="text-4xl font-black uppercase tracking-tighter text-white">Centro de Mando <span className="text-[#BDBAB3]">Logístico</span></h1>
         </div>
         <div className="text-right hidden md:block">
           <p className="text-[10px] font-bold uppercase text-white/40 tracking-widest mb-1">Activos en Despliegue</p>
@@ -84,7 +84,7 @@ export function LogisticsDashboard() {
              </div>
              <div className="w-px h-8 bg-white/10" />
              <div className="flex flex-col">
-                <span className="text-2xl font-black text-[#d4a855]">{events.reduce((acc, curr) => acc + curr.techArsenal.length, 0)}</span>
+                <span className="text-2xl font-black text-[#BDBAB3]">{events.reduce((acc, curr) => acc + curr.techArsenal.length, 0)}</span>
                 <span className="text-[8px] font-bold uppercase text-white/30">Unidades Gear</span>
              </div>
           </div>
@@ -118,8 +118,8 @@ export function LogisticsDashboard() {
                     }}
                   >
                     <div className="relative group pointer-events-auto cursor-pointer">
-                      <MapPin className="text-[#d4a855]" size={32} />
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-black/90 border border-[#d4a855]/30 p-2 rounded text-[9px] z-20">
+                      <MapPin className="text-[#BDBAB3]" size={32} />
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-black/90 border border-[#BDBAB3]/30 p-2 rounded text-[9px] z-20">
                         <p className="font-black text-white">{evt.type}</p>
                         <p className="text-white/60">{evt.location}</p>
                       </div>
@@ -130,7 +130,7 @@ export function LogisticsDashboard() {
 
             <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md p-4 rounded-xl border border-white/10">
                <div className="flex items-center gap-3">
-                  <Activity size={16} className="text-[#d4a855]" />
+                  <Activity size={16} className="text-[#BDBAB3]" />
                   <div>
                     <p className="text-[9px] font-black text-white/40 uppercase">Latencia de Red</p>
                     <p className="text-xs font-black text-white">12ms <span className="text-green-500 font-normal ml-1">ESTABLE</span></p>
@@ -175,16 +175,16 @@ export function LogisticsDashboard() {
         {/* Sidebar: Eventos Activos */}
         <div className="space-y-4">
           <h3 className="text-xs font-black uppercase text-white/60 tracking-[0.2em] px-2 flex items-center gap-2">
-            <Box size={14} className="text-[#d4a855]" /> Misiones en Curso
+            <Box size={14} className="text-[#BDBAB3]" /> Misiones en Curso
           </h3>
           {events.map(evt => (
-            <div key={evt.id} className="glass-pane p-5 bg-black/40 border-white/10 hover:border-[#d4a855]/40 transition-all rounded-2xl group cursor-pointer">
+            <div key={evt.id} className="glass-pane p-5 bg-black/40 border-white/10 hover:border-[#BDBAB3]/40 transition-all rounded-2xl group cursor-pointer">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <span className={`text-[8px] font-black px-2 py-0.5 rounded border uppercase tracking-widest ${getStatusColor(evt.status)}`}>
                     {evt.status}
                   </span>
-                  <h4 className="text-lg font-black text-white mt-2 leading-tight group-hover:text-[#d4a855] transition-colors">{evt.type}</h4>
+                  <h4 className="text-lg font-black text-white mt-2 leading-tight group-hover:text-[#BDBAB3] transition-colors">{evt.type}</h4>
                   <p className="text-[10px] text-white/40 font-bold uppercase mt-1 flex items-center gap-1">
                     <MapPin size={10} /> {evt.location}
                   </p>
@@ -200,7 +200,7 @@ export function LogisticsDashboard() {
                   <span className="text-white">85%</span>
                 </div>
                 <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-gradient-to-r from-[#d4a855] to-[#f5d085] h-full w-[85%] shadow-[0_0_10px_rgba(212,168,85,0.3)]" />
+                  <div className="bg-gradient-to-r from-[#BDBAB3] to-[#f5d085] h-full w-[85%] shadow-[0_0_10px_rgba(212,168,85,0.3)]" />
                 </div>
                 
                 <div className="pt-2 flex -space-x-2">
@@ -210,7 +210,7 @@ export function LogisticsDashboard() {
                     </div>
                   ))}
                   {evt.techArsenal.length > 4 && (
-                    <div className="w-6 h-6 rounded-full bg-[#d4a855] border border-black flex items-center justify-center text-[8px] font-black text-black">
+                    <div className="w-6 h-6 rounded-full bg-[#BDBAB3] border border-black flex items-center justify-center text-[8px] font-black text-black">
                       +{evt.techArsenal.length - 4}
                     </div>
                   )}
@@ -220,7 +220,7 @@ export function LogisticsDashboard() {
           ))}
 
           {/* Acción Global */}
-          <button className="w-full py-4 bg-[#d4a855] text-black font-black uppercase text-xs tracking-widest rounded-xl hover:bg-[#f5d085] transition-colors flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(212,168,85,0.2)]">
+          <button className="w-full py-4 bg-[#BDBAB3] text-black font-black uppercase text-xs tracking-widest rounded-xl hover:bg-[#f5d085] transition-colors flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(212,168,85,0.2)]">
             <Package size={14} /> Desplegar Nuevo Activo
           </button>
         </div>

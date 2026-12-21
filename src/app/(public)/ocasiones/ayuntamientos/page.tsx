@@ -65,7 +65,7 @@ export default function AyuntamientosPage() {
         
         <div className="border-b border-white/10 pb-12">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="bg-[#ecb613]/10 border border-[#ecb613]/40 text-[#ecb613] text-xs font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+            <span className="bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
               <Building2 size={14} /> Red de Solvencia B2G (+8.000 Municipios de España)
             </span>
             <Link 
@@ -90,10 +90,10 @@ export default function AyuntamientosPage() {
           </p>
         </div>
 
-        <div className="relative overflow-hidden bg-gradient-to-r from-purple-950/40 via-[#0a0a0f] to-amber-950/30 border-2 border-[#ecb613]/40 rounded-3xl p-6 md:p-10 shadow-[0_0_50px_rgba(236,182,19,0.15)]">
+        <div className="relative overflow-hidden bg-gradient-to-r from-purple-950/40 via-[#0a0a0f] to-amber-950/30 border-2 border-[#FFEEC8]/40 rounded-3xl p-6 md:p-10 shadow-[0_0_50px_rgba(236,182,19,0.15)]">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 bg-[#ecb613] text-black font-black text-[10px] uppercase px-3 py-1 rounded-full">
+              <div className="inline-flex items-center gap-2 bg-[#FFEEC8] text-black font-black text-[10px] uppercase px-3 py-1 rounded-full">
                 <Gift size={14} /> Cláusula Exclusiva de Consenso Municipal
               </div>
               
@@ -108,9 +108,9 @@ export default function AyuntamientosPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <Link 
                   href="/soberania-tecnica" 
-                  className="bg-black/50 border border-white/10 p-3 rounded-xl flex items-center gap-3 hover:border-[#ecb613]/50 transition-colors"
+                  className="bg-black/50 border border-white/10 p-3 rounded-xl flex items-center gap-3 hover:border-[#FFEEC8]/50 transition-colors"
                 >
-                  <Award className="text-[#ecb613] shrink-0" size={20} />
+                  <Award className="text-[#FFEEC8] shrink-0" size={20} />
                   <span className="text-xs text-white/80 font-bold">Unanimidad entre Festejos, Cultura y Asuntos Sociales</span>
                 </Link>
                 <Link 
@@ -124,14 +124,14 @@ export default function AyuntamientosPage() {
             </div>
 
             <div className="lg:col-span-4 bg-black/60 border border-white/10 rounded-2xl p-6 text-center space-y-4">
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider block">Acuerdo Marco B2G</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider block">Acuerdo Marco B2G</span>
               <div className="text-2xl font-black text-white font-fraunces">VIMUME INCLUIDO</div>
               <p className="text-[11px] text-white/50">Concierto lírico + Estimulación neuroacústica para la residencia municipal.</p>
               <a
                 href="https://wa.me/34693693048?text=Hola,%20queremos%20información%20sobre%20el%20Pacto%20Exclusivo%20VIMUME%20para%20Ayuntamientos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 bg-[#ecb613] hover:bg-yellow-400 text-black font-black uppercase text-xs rounded-xl transition-colors inline-block font-bold"
+                className="w-full py-3 bg-[#FFEEC8] hover:bg-yellow-400 text-black font-black uppercase text-xs rounded-xl transition-colors inline-block font-bold"
               >
                 Activar Consenso Municipal
               </a>
@@ -152,18 +152,18 @@ export default function AyuntamientosPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Link 
               href="/artistas/edwin-agudelo"
-              className="bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:bg-white/10 hover:border-[#ecb613]/60 transition-all group"
+              className="bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:bg-white/10 hover:border-[#FFEEC8]/60 transition-all group"
             >
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#ecb613] group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[#FFEEC8] group-hover:scale-110 transition-transform">
                   <Music size={22} />
                 </div>
-                <h3 className="text-lg font-bold font-fraunces text-white group-hover:text-[#ecb613] transition-colors">Fiestas Patronales</h3>
+                <h3 className="text-lg font-bold font-fraunces text-white group-hover:text-[#FFEEC8] transition-colors">Fiestas Patronales</h3>
                 <p className="text-white/60 text-xs leading-relaxed">
                   Orquestas de gala, Mariachi Imperial de Edwin Agudelo, grupos de versiones y escenarios móviles con sonido L-Acoustics.
                 </p>
               </div>
-              <span className="text-[10px] text-[#ecb613] font-mono mt-4 flex items-center gap-1 font-bold">
+              <span className="text-[10px] text-[#FFEEC8] font-mono mt-4 flex items-center gap-1 font-bold">
                 Gala &amp; Noche Patronal <ArrowRight size={12} />
               </span>
             </Link>
@@ -230,7 +230,7 @@ export default function AyuntamientosPage() {
         <div className="bg-[#0a0a0f] border border-white/10 rounded-3xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block mb-2">
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block mb-2">
                 Simulador Administrativo
               </span>
               <h2 className="text-2xl font-fraunces font-bold text-white uppercase">
@@ -242,7 +242,7 @@ export default function AyuntamientosPage() {
               <div>
                 <div className="flex justify-between text-xs text-white/60 mb-2 font-mono">
                   <span>Población del Municipio</span>
-                  <span className="text-[#ecb613] font-bold">{population.toLocaleString('es-ES')} Habitantes</span>
+                  <span className="text-[#FFEEC8] font-bold">{population.toLocaleString('es-ES')} Habitantes</span>
                 </div>
                 <input 
                   type="range" 
@@ -251,7 +251,7 @@ export default function AyuntamientosPage() {
                   step="500" 
                   value={population}
                   onChange={(e) => setPopulation(Number(e.target.value))}
-                  className="w-full accent-[#ecb613]"
+                  className="w-full accent-[#FFEEC8]"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export default function AyuntamientosPage() {
                   onClick={() => setSelectedFormat('menor')}
                   className={`p-4 rounded-xl border text-left transition-all ${
                     selectedFormat === 'menor' 
-                      ? 'bg-[#ecb613]/10 border-[#ecb613] text-white' 
+                      ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white' 
                       : 'bg-black/40 border-white/5 text-white/40'
                   }`}
                 >
@@ -295,7 +295,7 @@ export default function AyuntamientosPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 bg-[#ecb613] hover:bg-yellow-400 text-black font-black uppercase text-xs rounded-xl transition-colors flex items-center justify-center gap-2 font-bold"
+                className="w-full py-3.5 bg-[#FFEEC8] hover:bg-yellow-400 text-black font-black uppercase text-xs rounded-xl transition-colors flex items-center justify-center gap-2 font-bold"
               >
                 <PhoneCall size={16} /> Contactar con Secretaría Técnica ({CENTRALITA_EAR_OS})
               </a>

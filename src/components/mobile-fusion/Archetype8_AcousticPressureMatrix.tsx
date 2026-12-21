@@ -62,7 +62,7 @@ export default function Archetype8_AcousticPressureMatrix() {
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${Math.min(100, (wattsRequired / 3600) * 100)}%` }}
-              className="h-full bg-gradient-to-r from-emerald-500 via-[#ecb613] to-amber-500 rounded-full"
+              className="h-full bg-gradient-to-r from-emerald-500 via-[#FFEEC8] to-amber-500 rounded-full"
             />
           </div>
         </div>
@@ -117,11 +117,11 @@ export default function Archetype8_AcousticPressureMatrix() {
                 key={fmt.id}
                 onClick={() => setSelectedFormatId(fmt.id)}
                 className={`p-3 min-h-[48px] touch-manipulation rounded-2xl border text-left transition-all ${isSelected
-                  ? 'bg-[#15151c] border-[#ecb613] text-white'
+                  ? 'bg-[#15151c] border-[#FFEEC8] text-white'
                   : 'bg-[#0e0e12] border-white/10 text-white/60'
                   }`}
               >
-                <span className="text-[9px] font-mono text-[#ecb613] block uppercase font-bold">{fmt.musiciansCount} Músicos</span>
+                <span className="text-[9px] font-mono text-[#FFEEC8] block uppercase font-bold">{fmt.musiciansCount} Músicos</span>
                 <h4 className="text-xs font-black text-white truncate">{fmt.name}</h4>
                 <span className="text-xs font-mono font-bold text-white block mt-1">{fmt.basePrice}€</span>
               </button>

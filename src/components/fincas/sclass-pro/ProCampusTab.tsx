@@ -277,13 +277,13 @@ export function ProCampusTab() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300 overflow-x-hidden">
       {/* Top Banner OLED */}
-      <div className="p-6 lg:p-8 rounded-2xl border border-[#ecb613]/30 bg-gradient-to-br from-[#09090d] via-[#050507] to-[#030305] space-y-4 shadow-2xl relative overflow-hidden">
+      <div className="p-6 lg:p-8 rounded-2xl border border-[#FFEEC8]/30 bg-gradient-to-br from-[#09090d] via-[#050507] to-[#080807] space-y-4 shadow-2xl relative overflow-hidden">
         {/* Sutil resplandor OLED conforme a Taste Engine */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-b from-[#ecb613]/5 to-transparent rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-b from-[#FFEEC8]/5 to-transparent rounded-full pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono tracking-wider uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono tracking-wider uppercase">
               <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.5} />
               Bóveda de Crecimiento &amp; Playbooks de Cierre
             </div>
@@ -304,7 +304,7 @@ export function ProCampusTab() {
               aria-pressed={activeSubTab === "BOVEDA_ACTIVOS"}
               className={`px-4 py-2.5 rounded-lg text-xs font-mono font-bold flex items-center gap-2 transition ${
                 activeSubTab === "BOVEDA_ACTIVOS"
-                  ? "bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20"
+                  ? "bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20"
                   : "text-zinc-400 hover:text-white hover:bg-zinc-900"
               }`}
             >
@@ -329,27 +329,27 @@ export function ProCampusTab() {
 
         {/* Telemetry Band: Espejo Bodas.net Campus (496 Artículos + 61 PDFs Descargados + 389 Bóveda) */}
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-3 pt-4 border-t border-zinc-800/80">
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
-            <div className="text-base font-bold font-mono text-[#ecb613]">496</div>
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
+            <div className="text-base font-bold font-mono text-[#FFEEC8]">496</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Campus Total</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
             <div className="text-base font-bold font-mono text-emerald-400">191</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Ventas & Cierre</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
             <div className="text-base font-bold font-mono text-cyan-400">143</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Marketing</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
             <div className="text-base font-bold font-mono text-amber-400">127</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Noticias Sector</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
             <div className="text-base font-bold font-mono text-rose-400">35</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Guías Escaparate</div>
           </div>
-          <div className="p-3 rounded-xl bg-[#030305] border border-zinc-800/60 text-center">
+          <div className="p-3 rounded-xl bg-[#080807] border border-zinc-800/60 text-center">
             <div className="text-base font-bold font-mono text-white">61 PDFs</div>
             <div className="text-[10px] font-mono text-zinc-500 uppercase">Lead Magnets</div>
           </div>
@@ -369,7 +369,7 @@ export function ProCampusTab() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar documento por título, resumen o ángulo SEO..."
                 aria-label="Buscar documento en la bóveda de activos"
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#030305] border border-zinc-800 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#ecb613] font-mono"
+                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#080807] border border-zinc-800 text-xs text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#FFEEC8] font-mono"
               />
             </div>
 
@@ -380,8 +380,8 @@ export function ProCampusTab() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-mono transition ${
                     selectedCategory === cat
-                      ? "bg-[#ecb613] text-black font-bold"
-                      : "bg-[#030305] text-zinc-400 hover:text-white border border-zinc-800"
+                      ? "bg-[#FFEEC8] text-black font-bold"
+                      : "bg-[#080807] text-zinc-400 hover:text-white border border-zinc-800"
                   }`}
                 >
                   {cat}
@@ -407,7 +407,7 @@ export function ProCampusTab() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#09090d] border border-zinc-700/60 text-[#ecb613]">
+                        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#09090d] border border-zinc-700/60 text-[#FFEEC8]">
                           {doc.categoria}
                         </span>
                         <span
@@ -430,7 +430,7 @@ export function ProCampusTab() {
 
                     {/* Resumen ejecutivo / ángulo SEO con reserva geométrica */}
                     <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed font-sans min-h-[2.5rem]">
-                      <span className="text-[#ecb613] font-mono text-[11px]">Resumen:</span> {displaySummary}
+                      <span className="text-[#FFEEC8] font-mono text-[11px]">Resumen:</span> {displaySummary}
                     </p>
                   </div>
 
@@ -449,7 +449,7 @@ export function ProCampusTab() {
                       className={`w-full h-10 px-3 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 border ${
                         isRequested
                           ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
-                          : "bg-[#ecb613] hover:bg-amber-400 text-black border-[#ecb613]/50 shadow-md shadow-[#ecb613]/10 active:scale-[0.98]"
+                          : "bg-[#FFEEC8] hover:bg-amber-400 text-black border-[#FFEEC8]/50 shadow-md shadow-[#FFEEC8]/10 active:scale-[0.98]"
                       }`}
                       title={`Solicitar guía descargable de "${displayTitle}" por WhatsApp`}
                     >
@@ -483,7 +483,7 @@ export function ProCampusTab() {
                           className={`px-2 py-1.5 rounded-lg text-[10px] font-mono flex items-center justify-center gap-1 transition ${
                             decision === "BLOG_FINCAS"
                               ? "bg-amber-500 text-black font-bold"
-                              : "bg-[#030305] text-zinc-400 hover:text-white border border-zinc-800"
+                              : "bg-[#080807] text-zinc-400 hover:text-white border border-zinc-800"
                           }`}
                           title="Enviar al Blog de Fincas para Bodas"
                         >
@@ -494,8 +494,8 @@ export function ProCampusTab() {
                           onClick={() => handleDecision(doc.id, "BLOG_PRODUCTORA")}
                           className={`px-2 py-1.5 rounded-lg text-[10px] font-mono flex items-center justify-center gap-1 transition ${
                             decision === "BLOG_PRODUCTORA"
-                              ? "bg-[#ecb613] text-black font-bold"
-                              : "bg-[#030305] text-zinc-400 hover:text-white border border-zinc-800"
+                              ? "bg-[#FFEEC8] text-black font-bold"
+                              : "bg-[#080807] text-zinc-400 hover:text-white border border-zinc-800"
                           }`}
                           title="Enviar al Blog de Productora EAR"
                         >
@@ -511,7 +511,7 @@ export function ProCampusTab() {
                           className={`px-2 py-1.5 rounded-lg text-[10px] font-mono flex items-center justify-center gap-1 transition ${
                             decision === "LEAD_MAGNET"
                               ? "bg-emerald-500 text-black font-bold"
-                              : "bg-[#030305] text-zinc-400 hover:text-white border border-zinc-800"
+                              : "bg-[#080807] text-zinc-400 hover:text-white border border-zinc-800"
                           }`}
                           title="Marcar como Lead Magnet Descargable"
                         >
@@ -526,10 +526,10 @@ export function ProCampusTab() {
           </div>
 
           {/* Mini Oráculo Live Refiner Box */}
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-[#09090d] via-[#050507] to-[#030305] border border-[#ecb613]/30 space-y-4">
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-[#09090d] via-[#050507] to-[#080807] border border-[#FFEEC8]/30 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#ecb613]" strokeWidth={1.5} />
+                <Flame className="w-4 h-4 text-[#FFEEC8]" strokeWidth={1.5} />
                 <h3 className="text-sm font-bold font-mono text-white uppercase">
                   Consola de Prueba del Oráculo Cuántico
                 </h3>
@@ -540,8 +540,8 @@ export function ProCampusTab() {
                   onClick={() => setOraclePersona("CEO")}
                   className={`px-3 py-1 text-xs font-mono rounded-lg transition ${
                     oraclePersona === "CEO"
-                      ? "bg-[#ecb613] text-black font-bold"
-                      : "text-zinc-400 hover:text-white bg-[#030305] border border-zinc-800"
+                      ? "bg-[#FFEEC8] text-black font-bold"
+                      : "text-zinc-400 hover:text-white bg-[#080807] border border-zinc-800"
                   }`}
                 >
                   <Crown className="w-3 h-3 inline mr-1" strokeWidth={1.5} /> Modo CEO
@@ -551,7 +551,7 @@ export function ProCampusTab() {
                   className={`px-3 py-1 text-xs font-mono rounded-lg transition ${
                     oraclePersona === "ARTISTA"
                       ? "bg-amber-500 text-white font-bold"
-                      : "text-zinc-400 hover:text-white bg-[#030305] border border-zinc-800"
+                      : "text-zinc-400 hover:text-white bg-[#080807] border border-zinc-800"
                   }`}
                 >
                   <Music2 className="w-3 h-3 inline mr-1" strokeWidth={1.5} /> Modo Artista
@@ -566,11 +566,11 @@ export function ProCampusTab() {
                 onChange={(e) => setOracleQuery(e.target.value)}
                 placeholder="Escribe una consulta estratégica (ej: 'Cómo captar fincas en Sevilla sin pagar comisiones')..."
                 aria-label="Consulta estratégica para el oráculo cuántico"
-                className="flex-1 px-4 py-2.5 rounded-xl bg-[#030305] border border-zinc-800 text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#ecb613]"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[#080807] border border-zinc-800 text-xs text-zinc-200 font-mono focus:outline-none focus:border-[#FFEEC8]"
               />
               <button
                 onClick={handleRunOracle}
-                className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-bold text-xs font-mono flex items-center gap-2 hover:bg-amber-400 transition"
+                className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-bold text-xs font-mono flex items-center gap-2 hover:bg-amber-400 transition"
               >
                 <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
                 Refinar
@@ -578,7 +578,7 @@ export function ProCampusTab() {
             </div>
 
             {oracleResult && (
-              <div className="p-4 rounded-xl bg-[#030305] border border-zinc-800 text-xs font-mono text-emerald-300 whitespace-pre-wrap leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#080807] border border-zinc-800 text-xs font-mono text-emerald-300 whitespace-pre-wrap leading-relaxed">
                 {oracleResult.refinedPrompt}
               </div>
             )}
@@ -592,7 +592,7 @@ export function ProCampusTab() {
           {/* Left List */}
           <div className="lg:col-span-5 space-y-3">
             <div className="text-xs font-mono uppercase tracking-widest text-zinc-400 px-1 mb-1 flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5 text-[#ecb613]" strokeWidth={1.5} />
+              <BookOpen className="w-3.5 h-3.5 text-[#FFEEC8]" strokeWidth={1.5} />
               Módulos del Playbook de Conversión
             </div>
 
@@ -609,14 +609,14 @@ export function ProCampusTab() {
                     setSelectedModule(mod);
                   }
                 }}
-                className={`p-4 rounded-xl border transition cursor-pointer space-y-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/60 ${
+                className={`p-4 rounded-xl border transition cursor-pointer space-y-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 ${
                   selectedModule.id === mod.id
-                    ? "bg-[#ecb613]/10 border-[#ecb613]/50 text-white shadow-lg"
+                    ? "bg-[#FFEEC8]/10 border-[#FFEEC8]/50 text-white shadow-lg"
                     : "bg-[#050507] border-zinc-800 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900/40"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#09090d] border border-zinc-700/60 text-[#ecb613]">
+                  <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#09090d] border border-zinc-700/60 text-[#FFEEC8]">
                     MOD 0{idx + 1} &bull; {mod.category}
                   </span>
                   <span className="text-[11px] font-mono text-zinc-400">{mod.duration}</span>
@@ -632,7 +632,7 @@ export function ProCampusTab() {
           {/* Right Detail */}
           <div className="lg:col-span-7 rounded-2xl border border-zinc-800 bg-[#050507] p-6 lg:p-8 space-y-6">
             <div className="space-y-2 border-b border-zinc-800 pb-5">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613]">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8]">
                 <span>Módulo Formativo Activo</span>
                 <span>&bull;</span>
                 <span className="text-zinc-400">{selectedModule.category}</span>
@@ -643,10 +643,10 @@ export function ProCampusTab() {
             {/* Core Summary */}
             <div className="space-y-2">
               <h4 className="text-xs font-mono uppercase text-zinc-400 flex items-center gap-2">
-                <Target className="w-3.5 h-3.5 text-[#ecb613]" strokeWidth={1.5} />
+                <Target className="w-3.5 h-3.5 text-[#FFEEC8]" strokeWidth={1.5} />
                 Contexto Táctico
               </h4>
-              <p className="text-sm text-zinc-300 leading-relaxed bg-[#030305] p-4 rounded-xl border border-zinc-800/80">
+              <p className="text-sm text-zinc-300 leading-relaxed bg-[#080807] p-4 rounded-xl border border-zinc-800/80">
                 {selectedModule.summary}
               </p>
             </div>
@@ -668,7 +668,7 @@ export function ProCampusTab() {
                 <FileText className="w-3.5 h-3.5 text-emerald-400" strokeWidth={1.5} />
                 Guión Canónico para Despacho Directo
               </h4>
-              <div className="p-4 rounded-xl bg-[#030305] border border-zinc-800 font-mono text-xs text-emerald-300 leading-relaxed selection:bg-emerald-500 selection:text-black">
+              <div className="p-4 rounded-xl bg-[#080807] border border-zinc-800 font-mono text-xs text-emerald-300 leading-relaxed selection:bg-emerald-500 selection:text-black">
                 {selectedModule.scriptSnippet}
               </div>
             </div>
@@ -695,7 +695,7 @@ export function ProCampusTab() {
                 className={`w-full h-10 px-4 rounded-xl font-mono text-xs font-bold flex items-center justify-center gap-2 transition-all duration-200 border ${
                   requestedPlaybooks[selectedModule.id]
                     ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400"
-                    : "bg-[#ecb613] hover:bg-amber-400 text-black border-[#ecb613]/50 shadow-md shadow-[#ecb613]/10 active:scale-[0.98]"
+                    : "bg-[#FFEEC8] hover:bg-amber-400 text-black border-[#FFEEC8]/50 shadow-md shadow-[#FFEEC8]/10 active:scale-[0.98]"
                 }`}
                 title={`Solicitar protocolo concierge de "${selectedModule.title}" por WhatsApp`}
               >

@@ -18,7 +18,7 @@ export const AtmosphereProvider: React.FC<{ children: ReactNode }> = ({ children
     const root = document.documentElement;
     const configs = {
       elegant: {
-        gold: '#ecb613',
+        gold: '#FFEEC8',
         glow: 'rgba(236, 182, 19, 0.1)',
         speed: '1.2s'
       },

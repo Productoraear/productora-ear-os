@@ -381,7 +381,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
   const theme = getVanguardiaTheme('oro');
 
   return (
-    <div ref={containerRef} className="relative w-full h-[540vh] bg-[#030305]">
+    <div ref={containerRef} className="relative w-full h-[540vh] bg-[#080807]">
       {/* ESCENARIO ANCLADO AL VIEWPORT */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center">
 
@@ -415,8 +415,8 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             <source src="/hero-bg.mp4" type="video/mp4" />
           </video>
 
-          {/* Velo Cinematográfico Degradado OLED #030305 (CLS = 0.000) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#030305]/85 via-[#030305]/70 to-[#030305]" />
+          {/* Velo Cinematográfico Degradado OLED #080807 (CLS = 0.000) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080807]/85 via-[#080807]/70 to-[#080807]" />
         </motion.div>
 
         {/* Capa geométrica sincronizada con el dominio activo (gastronomia / musica / b2g) */}
@@ -450,7 +450,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                     onClick={() => setActiveIntention(tab.id)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold tracking-wider uppercase transition-colors shrink-0 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
+                        ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.4)]'
                         : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -474,7 +474,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                       aria-current={isCurrent ? 'step' : undefined}
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#ecb613] text-black'
+                          ? 'bg-[#FFEEC8] text-black'
                           : 'bg-white/5 text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -484,7 +484,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                 })}
               </div>
               <span className="hidden sm:inline text-zinc-400 uppercase text-[10px] tracking-wider">Avance</span>
-              <span className="font-bold text-[#ecb613]">{String(displayProgress).padStart(2, '0')}%</span>
+              <span className="font-bold text-[#FFEEC8]">{String(displayProgress).padStart(2, '0')}%</span>
             </div>
           </div>
 
@@ -493,7 +493,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             <button
               type="button"
               onClick={handleOpenPlayableTunnel}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ecb613] hover:bg-[#f5c538] text-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.35)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFEEC8] hover:bg-[#f5c538] text-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.35)] transition-colors cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Explorar Viaje Neural Jugable (+XP)</span>
@@ -502,21 +502,21 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             <nav aria-label="Ruta directa de cierre en 3 clics" className="flex flex-wrap items-center gap-1.5">
               <Link
                 href="/cotizador"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#FFEEC8] transition-colors"
               >
                 <span>Cotizador</span>
                 <ArrowUpRight className="w-3 h-3" />
               </Link>
               <Link
                 href="/ezkertza-berria"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#FFEEC8] transition-colors"
               >
                 <span>Ezkertza Berria</span>
                 <ArrowUpRight className="w-3 h-3" />
               </Link>
               <Link
                 href="/reservar/solista"
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#ecb613] transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#FFEEC8] transition-colors"
               >
                 <span>Reservar Solista</span>
                 <ArrowUpRight className="w-3 h-3" />
@@ -527,7 +527,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
           {/* Indicador continuo de scroll (solo scaleX, CLS = 0) */}
           <div className="h-0.5 w-full rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
             <motion.div
-              className="h-full w-full origin-left bg-[#ecb613]"
+              className="h-full w-full origin-left bg-[#FFEEC8]"
               style={{ scaleX: smoothProgress }}
             />
           </div>
@@ -547,7 +547,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             {/* Rail vertical continuo (solo scaleY, CLS = 0) */}
             <div className="absolute right-0.5 top-1 bottom-1 w-0.5 rounded-full bg-white/15 overflow-hidden" aria-hidden="true">
               <motion.div
-                className="w-full h-full origin-top bg-[#ecb613]"
+                className="w-full h-full origin-top bg-[#FFEEC8]"
                 style={{ scaleY: smoothProgress }}
               />
             </div>
@@ -562,14 +562,14 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`group flex items-center gap-2 px-2 py-1 rounded-lg font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#ecb613]/15 text-[#ecb613] font-bold'
+                      ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold'
                       : 'text-zinc-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span>{act.label}</span>
                   <span
                     className={`px-1.5 py-0.5 rounded text-[9px] font-black ${
-                      isCurrent ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-zinc-300'
+                      isCurrent ? 'bg-[#FFEEC8] text-black' : 'bg-white/10 text-zinc-300'
                     }`}
                   >
                     {act.id}
@@ -603,14 +603,14 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                 className="flex flex-col items-center"
               >
                 {/* Badge de Categoría */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs font-semibold uppercase tracking-widest mb-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs font-semibold uppercase tracking-widest mb-5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{currentIntentionConfig.badge}</span>
                 </div>
 
                 {/* Gran Titular Syne */}
                 <h1 className="font-[family-name:var(--font-src-syne)] font-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tighter text-white uppercase leading-[1.05] max-w-5xl">
-                  {currentIntentionConfig.title} <span className="text-[#ecb613]">{currentIntentionConfig.highlight}</span>
+                  {currentIntentionConfig.title} <span className="text-[#FFEEC8]">{currentIntentionConfig.highlight}</span>
                 </h1>
 
                 {/* Subtítulo enfocado en la tranquilidad del cliente */}
@@ -623,7 +623,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                   <MagneticCta
                     href={currentIntentionConfig.primaryCta.href}
                     label={currentIntentionConfig.primaryCta.label}
-                    className="bg-[#ecb613] text-black shadow-[0_0_25px_rgba(236,182,19,0.35)]"
+                    className="bg-[#FFEEC8] text-black shadow-[0_0_25px_rgba(236,182,19,0.35)]"
                   />
                   <Link
                     href={currentIntentionConfig.secondaryCta.href}
@@ -638,7 +638,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             {/* Desplazamiento */}
             <div className="mt-10 flex flex-col items-center gap-1.5 text-zinc-500 font-mono text-[11px] tracking-wider uppercase">
               <span className="text-zinc-400">Desliza para explorar la infraestructura</span>
-              <ChevronDown className="w-4 h-4 motion-safe:animate-bounce text-[#ecb613]" />
+              <ChevronDown className="w-4 h-4 motion-safe:animate-bounce text-[#FFEEC8]" />
             </div>
           </div>
         </motion.div>
@@ -707,7 +707,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                           <span className="block font-bold text-xs sm:text-sm text-white truncate mt-0.5">
                             {menu.name}
                           </span>
-                          <span className="block font-mono text-xs font-bold text-[#ecb613] mt-1">
+                          <span className="block font-mono text-xs font-bold text-[#FFEEC8] mt-1">
                             {formatOtzarretaMenuPrice(menu.priceEur)} <span className="text-[10px] text-zinc-500">+IVA</span>
                           </span>
                         </button>
@@ -794,14 +794,14 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="province-dropdown" className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-[#ecb613]" />
+                      <MapPin className="w-4 h-4 text-[#FFEEC8]" />
                       <span>Selecciona tu Provincia (52 Provincias de España)</span>
                     </label>
                     <select
                       id="province-dropdown"
                       value={selectedProvince}
                       onChange={(e) => setSelectedProvince(e.target.value as SpanishProvince)}
-                      className="w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-[#ecb613] transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl bg-black/60 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-[#FFEEC8] transition-colors"
                     >
                       {ALL_SPANISH_PROVINCES.map((prov) => (
                         <option key={prov} value={prov} className="bg-[#09090d] text-white">
@@ -852,7 +852,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                     </div>
                     <div className="h-2.5 w-full rounded-full bg-white/5 overflow-hidden flex">
                       <div style={{ width: '80%' }} className="h-full bg-cyan-400" />
-                      <div style={{ width: '10%' }} className="h-full bg-[#ecb613]" />
+                      <div style={{ width: '10%' }} className="h-full bg-[#FFEEC8]" />
                       <div style={{ width: '10%' }} className="h-full bg-emerald-400" />
                     </div>
                     <p className="text-[11px] text-zinc-400 font-sans">
@@ -905,9 +905,9 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
               ))}
             </div>
 
-            <div className="rounded-3xl bg-[#09090d]/90 border border-[#ecb613]/30 backdrop-blur-2xl p-5 shadow-[0_0_40px_rgba(236,182,19,0.15)] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="rounded-3xl bg-[#09090d]/90 border border-[#FFEEC8]/30 backdrop-blur-2xl p-5 shadow-[0_0_40px_rgba(236,182,19,0.15)] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <span className="font-mono text-xs font-bold text-[#ecb613] uppercase flex items-center gap-1.5 mb-1">
+                <span className="font-mono text-xs font-bold text-[#FFEEC8] uppercase flex items-center gap-1.5 mb-1">
                   <Lock className="w-4 h-4" /> Bloqueo Atómico de Fecha
                 </span>
                 <p className="text-xs text-zinc-300 font-sans max-w-xl">
@@ -919,7 +919,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                 <MagneticCta
                   href="/presupuesto"
                   label={`Bloquear Fecha (${DEPOSITO_STRIPE_EUR}€)`}
-                  className="bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.3)] w-full sm:w-auto"
+                  className="bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.3)] w-full sm:w-auto"
                 />
                 <a
                   href={`https://wa.me/${CENTRALITA.raw}?text=${encodeURIComponent('Hola, deseo consultar la disponibilidad de fecha para un evento con Productora EAR.')}`}
@@ -927,7 +927,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
                   rel="noopener noreferrer"
                   className="px-4 py-2.5 rounded-full border border-white/15 bg-white/5 text-xs font-mono font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-1.5 w-full sm:w-auto"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <Phone className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   <span>Centralita Directa ({CENTRALITA.display})</span>
                 </a>
               </div>

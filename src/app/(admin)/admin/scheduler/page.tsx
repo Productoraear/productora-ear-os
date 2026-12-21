@@ -145,13 +145,13 @@ export default function AdminSchedulerPage(): React.JSX.Element {
       {/* ───────────────────────────────────────────────────────────────────── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800/80 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-[#ecb613] mb-1">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] mb-1">
             <Calendar className="w-3.5 h-3.5" />
             <span>ORQUESTADOR AUTÓNOMO QRONOS · VAMPIRE RAG ENGINE</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-syne text-white tracking-tight flex items-center gap-3">
             Programador y Despacho Multi-Agente
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 font-mono font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 font-mono font-bold">
               GPU 24GB
             </span>
           </h1>
@@ -166,7 +166,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
             <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Ollama: 11434 (Qwen 27B)</span>
           </div>
-          <div className="px-3 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-bold">
+          <div className="px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-bold">
             Split 80/10/10
           </div>
           <div className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">
@@ -190,7 +190,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('all')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'all'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -199,7 +199,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('pipeline')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'pipeline'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -208,7 +208,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('gantt')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'gantt'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -217,7 +217,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('guardrails')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'guardrails'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -226,7 +226,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('inbox')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'inbox'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -235,7 +235,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <button
           onClick={() => setActiveTab('insights')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-colors whitespace-nowrap ${activeTab === 'insights'
-            ? 'bg-[#ecb613] text-black font-bold shadow-md'
+            ? 'bg-[#FFEEC8] text-black font-bold shadow-md'
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
         >
@@ -256,7 +256,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
             placeholder="Nueva tarea autónoma (ej. Prospección fincas Toledo norte o auditoría B2G Méntrida)..."
             value={newTaskTitle}
             onChange={(e) => setNewTaskTitle(e.target.value)}
-            className="w-full rounded-lg bg-black/60 border border-white/10 px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 font-mono focus:border-[#ecb613] focus:outline-none"
+            className="w-full rounded-lg bg-black/60 border border-white/10 px-3.5 py-2 text-xs text-zinc-100 placeholder-zinc-500 font-mono focus:border-[#FFEEC8] focus:outline-none"
           />
         </div>
 
@@ -264,7 +264,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
           <select
             value={newTaskTrigger}
             onChange={(e) => setNewTaskTrigger(e.target.value)}
-            className="rounded-lg bg-black/60 border border-zinc-800 px-3 py-2 text-xs text-zinc-300 font-mono focus:border-[#ecb613] focus:outline-none"
+            className="rounded-lg bg-black/60 border border-zinc-800 px-3 py-2 text-xs text-zinc-300 font-mono focus:border-[#FFEEC8] focus:outline-none"
           >
             <option value="cron">Cron Diario</option>
             <option value="webhook">Webhook Reactivo</option>
@@ -274,7 +274,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
           <button
             type="submit"
             disabled={isDeployingTask || !newTaskTitle}
-            className="px-4 py-2 rounded-lg bg-[#ecb613] text-black font-bold text-xs font-mono hover:bg-[#ffd147] transition-all disabled:opacity-50 shrink-0 flex items-center gap-1.5 shadow-md"
+            className="px-4 py-2 rounded-lg bg-[#FFEEC8] text-black font-bold text-xs font-mono hover:bg-[#ffd147] transition-all disabled:opacity-50 shrink-0 flex items-center gap-1.5 shadow-md"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{isDeployingTask ? 'Encolando...' : 'Programar Tarea'}</span>
@@ -291,7 +291,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white font-display flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#ecb613]" /> Flujo de Datos & Orquestación en Tiempo Real
+              <Zap className="w-4 h-4 text-[#FFEEC8]" /> Flujo de Datos & Orquestación en Tiempo Real
             </h2>
             <span className="text-xs font-mono text-zinc-500">Malla GPU AMD RX 7900 XTX</span>
           </div>
@@ -311,7 +311,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white font-display flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#ecb613]" /> Cronograma Autónomo Gantt (7 Días)
+              <Calendar className="w-4 h-4 text-[#FFEEC8]" /> Cronograma Autónomo Gantt (7 Días)
             </h2>
             <span className="text-xs font-mono text-zinc-500">Gatillos Programados & Handoffs</span>
           </div>
@@ -367,7 +367,7 @@ export default function AdminSchedulerPage(): React.JSX.Element {
           <div className={activeTab === 'insights' ? 'col-span-12' : 'lg:col-span-6'}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-lg font-bold text-white font-display flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#ecb613]" /> Panel de Insights & Telemetría
+                <Activity className="w-4 h-4 text-[#FFEEC8]" /> Panel de Insights & Telemetría
               </h2>
             </div>
             <QronosErrorBoundary fallbackLabel="Insights & Telemetría">

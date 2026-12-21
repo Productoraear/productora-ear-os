@@ -36,14 +36,14 @@ export const metadata: Metadata = {
 
 export default function VimumeB2GPage() {
   return (
-    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black font-sans">
+    <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* Breadcrumb & Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
           <Link 
             href="/vimume" 
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] hover:text-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] hover:text-amber-300 transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Volver al Hub VIMUME</span>
@@ -57,7 +57,7 @@ export default function VimumeB2GPage() {
 
         {/* HERO INSTITUCIONAL */}
         <section className="relative space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase">
             <Landmark size={14} />
             <span>VIMUME INSTITUCIONAL // DESPACHO B2G EXPRESS</span>
           </div>
@@ -65,7 +65,7 @@ export default function VimumeB2GPage() {
           <div className="space-y-4 max-w-4xl">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
               Generador de Memorias B2G <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-rose-300 to-pink-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-rose-300 to-pink-500">
                 Contratos Menores Art. 118 LCSP
               </span>
             </h1>
@@ -83,7 +83,7 @@ export default function VimumeB2GPage() {
               { label: 'Seguridad Acústica', value: '< 75 dB SPL', note: 'Homologación Clínica' }
             ].map((badge, idx) => (
               <div key={idx} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
-                <span className="text-[10px] font-mono uppercase text-[#ecb613]">{badge.label}</span>
+                <span className="text-[10px] font-mono uppercase text-[#FFEEC8]">{badge.label}</span>
                 <p className="text-base md:text-lg font-mono font-black text-white">{badge.value}</p>
                 <p className="text-[10px] text-white/40">{badge.note}</p>
               </div>
@@ -104,7 +104,7 @@ export default function VimumeB2GPage() {
         {/* PILARES TÉCNICOS Y JURÍDICOS PARA FISCALIZACIÓN */}
         <section className="space-y-6 pt-8 border-t border-white/10">
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
               Garantías para Secretarios e Interventores Municipales
             </span>
             <h2 className="text-2xl md:text-4xl font-black uppercase text-white font-syne">
@@ -113,8 +113,8 @@ export default function VimumeB2GPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white/[0.02] border border-white/10 p-8 rounded-3xl space-y-4 hover:border-[#ecb613]/30 transition-all">
-              <div className="p-3 bg-[#ecb613]/10 text-[#ecb613] rounded-2xl w-fit">
+            <div className="bg-white/[0.02] border border-white/10 p-8 rounded-3xl space-y-4 hover:border-[#FFEEC8]/30 transition-all">
+              <div className="p-3 bg-[#FFEEC8]/10 text-[#FFEEC8] rounded-2xl w-fit">
                 <FileText size={28} />
               </div>
               <h3 className="text-xl font-bold text-white font-syne">Justificación de Exclusividad</h3>
@@ -146,9 +146,9 @@ export default function VimumeB2GPage() {
         </section>
 
         {/* CALL TO ACTION INSTITUCIONAL */}
-        <section className="bg-gradient-to-r from-[#181206] via-neutral-900 to-black p-8 md:p-12 rounded-[2.5rem] border border-[#ecb613]/30 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+        <section className="bg-gradient-to-r from-[#181206] via-neutral-900 to-black p-8 md:p-12 rounded-[2.5rem] border border-[#FFEEC8]/30 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="space-y-2 max-w-xl">
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
               Línea de Asistencia Directa B2G
             </span>
             <h3 className="text-2xl md:text-3xl font-black text-white font-syne">
@@ -163,7 +163,7 @@ export default function VimumeB2GPage() {
             <SovereignWhatsAppButton
                 message="Hola, necesito asistencia técnica para formalizar un contrato menor Art. 118 LCSP para VIMUME en mi Ayuntamiento."
                 category="Contratación Menor B2G VIMUME"
-                className="px-8 py-4 bg-[#ecb613] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-colors flex items-center gap-2 rounded-2xl shadow-[0_0_25px_rgba(236,182,19,0.3)]"
+                className="px-8 py-4 bg-[#FFEEC8] text-black text-xs font-mono font-bold uppercase tracking-widest hover:bg-white transition-colors flex items-center gap-2 rounded-2xl shadow-[0_0_25px_rgba(236,182,19,0.3)]"
               >
               <Phone size={16} />
               <span>Centralita WhatsApp B2G</span>

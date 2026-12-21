@@ -184,7 +184,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
     };
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-28 pb-24 overflow-x-hidden">
+        <main className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black pt-28 pb-24 overflow-x-hidden">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -196,14 +196,14 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                 <div className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-600/15 blur-[140px]" />
 
                 <div className="relative mx-auto max-w-4xl space-y-6 text-center">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                         <BadgeCheck className="h-4 w-4" />
                         Operador verificado · línea con titular
                     </div>
 
                     <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
                         Centralita de Mariachis
-                        <span className="mt-3 block bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613] bg-clip-text font-serif text-xl font-normal italic text-transparent sm:text-3xl">
+                        <span className="mt-3 block bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-[#FFEEC8] bg-clip-text font-serif text-xl font-normal italic text-transparent sm:text-3xl">
                             Contratación directa de mariachi en España y Europa
                         </span>
                     </h1>
@@ -218,7 +218,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                         <a
                             href="/reservar/solista?formato=gala"
-                            className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#ecb613] via-[#f7cb45] to-[#ecb613] px-8 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#ecb613]/25 transition-all duration-300 ease-out hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] sm:text-base"
+                            className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-[#f7cb45] to-[#FFEEC8] px-8 py-4 text-sm font-extrabold text-black shadow-xl shadow-[#FFEEC8]/25 transition-all duration-300 ease-out hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] sm:text-base"
                         >
                             <CreditCard className="h-5 w-5" />
                             Bloquear fecha con {DEPOSITO_STRIPE_EUR.toFixed(0)} € deducibles
@@ -229,7 +229,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#09090d]/80 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 ease-out hover:bg-white/10 sm:text-base"
                         >
-                            <MessageCircle className="h-5 w-5 text-[#ecb613]" />
+                            <MessageCircle className="h-5 w-5 text-[#FFEEC8]" />
                             WhatsApp directo
                         </a>
                         <a
@@ -260,9 +260,9 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     ].map((stat) => (
                         <div
                             key={stat.label}
-                            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/40"
+                            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/40"
                         >
-                            <stat.icon className="h-4 w-4 text-[#ecb613]" />
+                            <stat.icon className="h-4 w-4 text-[#FFEEC8]" />
                             <dd className="mt-3 text-2xl font-extrabold text-white">{stat.value}</dd>
                             <dt className="mt-1 text-[11px] font-mono uppercase tracking-wider text-gray-500">
                                 {stat.label}
@@ -275,7 +275,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                        <p className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                             Catálogo con tarifa oficial
                         </p>
                         <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -293,7 +293,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     {MARIACHI_FORMATS.map((format) => (
                         <article
                             key={format.id}
-                            className="group flex h-full flex-col rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ecb613]/50"
+                            className="group flex h-full flex-col rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#FFEEC8]/50"
                         >
                             <div className="flex items-baseline justify-between">
                                 <span className="text-2xl font-extrabold text-white">
@@ -307,15 +307,15 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                             </p>
                             <ul className="mt-4 space-y-1.5 text-[11px] font-mono text-gray-500">
                                 <li className="flex items-center gap-2">
-                                    <Users className="h-3.5 w-3.5 text-[#ecb613]" />
+                                    <Users className="h-3.5 w-3.5 text-[#FFEEC8]" />
                                     {format.members} músicos · {format.repertoireCount} temas
                                 </li>
                                 <li className="flex items-center gap-2">
-                                    <Gauge className="h-3.5 w-3.5 text-[#ecb613]" />
+                                    <Gauge className="h-3.5 w-3.5 text-[#FFEEC8]" />
                                     {format.recommendedFor}
                                 </li>
                                 <li className="flex items-center gap-2">
-                                    <ShieldCheck className="h-3.5 w-3.5 text-[#ecb613]" />
+                                    <ShieldCheck className="h-3.5 w-3.5 text-[#FFEEC8]" />
                                     Rider ≤ {LIMITE_SPL_DB} dB SPL · depósito {format.depositAmount.toFixed(0)} €
                                 </li>
                             </ul>
@@ -326,7 +326,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
 
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                         Cuatro verticales, una sola centralita
                     </p>
                     <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -339,10 +339,10 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                         const representative = group.landings[0];
                         const accent =
                             index % 3 === 0
-                                ? 'text-[#ecb613] border-[#ecb613]/40'
+                                ? 'text-[#FFEEC8] border-[#FFEEC8]/40'
                                 : index % 3 === 1
-                                  ? 'text-[#D94F4F] border-[#D94F4F]/40'
-                                  : 'text-[#ecb613] border-[#ecb613]/40';
+                                  ? 'text-[#E5412D] border-[#E5412D]/40'
+                                  : 'text-[#FFEEC8] border-[#FFEEC8]/40';
                         return (
                             <article
                                 key={group.vertical.slug}
@@ -366,7 +366,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                                 {representative && (
                                     <Link
                                         href={representative.path}
-                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:text-[#ecb613]"
+                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:text-[#FFEEC8]"
                                     >
                                         Ver ficha de referencia
                                         <ArrowRight className="h-3.5 w-3.5" />
@@ -380,7 +380,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
 
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                         Malla completa · {MARIACHI_HUB.total} URLs
                     </p>
                     <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -404,7 +404,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                             <ShieldCheck className="h-4 w-4" />
                             Verificación del operador
                         </div>
@@ -434,7 +434,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     </article>
 
                     <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                             <Gauge className="h-4 w-4" />
                             Reglas del dinero y del sonido
                         </div>
@@ -475,7 +475,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
 
 
             <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="rounded-3xl border border-[#ecb613]/30 bg-gradient-to-br from-[#ecb613]/10 via-[#09090d]/80 to-[#09090d]/80 p-8 backdrop-blur-md sm:p-10">
+                <div className="rounded-3xl border border-[#FFEEC8]/30 bg-gradient-to-br from-[#FFEEC8]/10 via-[#09090d]/80 to-[#09090d]/80 p-8 backdrop-blur-md sm:p-10">
                     <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                         <div className="max-w-2xl space-y-3">
                             <h2 className="text-2xl font-bold text-white sm:text-3xl">
@@ -490,7 +490,7 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                         <div className="flex flex-wrap gap-3">
                             <a
                                 href="/reservar/solista?formato=gala"
-                                className="inline-flex items-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-3.5 text-sm font-extrabold text-black transition-all duration-300 ease-out hover:brightness-110"
+                                className="inline-flex items-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-3.5 text-sm font-extrabold text-black transition-all duration-300 ease-out hover:brightness-110"
                             >
                                 <CreditCard className="h-4 w-4" />
                                 Bloquear fecha
@@ -512,25 +512,25 @@ export default function CentralitaMariachisHubPage(): React.JSX.Element {
                     <span className="uppercase tracking-wider text-gray-600">Sigue explorando</span>
                     <Link
                         href="/mariachis"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#ecb613]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#FFEEC8]/50 hover:text-white"
                     >
                         Catálogo mariachis
                     </Link>
                     <Link
                         href="/artistas/edwin-agudelo"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#ecb613]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#FFEEC8]/50 hover:text-white"
                     >
                         Edwin Agudelo
                     </Link>
                     <Link
                         href="/productora-ear"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#ecb613]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#FFEEC8]/50 hover:text-white"
                     >
                         Bodas y eventos en España
                     </Link>
                     <Link
                         href="/reservar/solista"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#ecb613]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#FFEEC8]/50 hover:text-white"
                     >
                         Reservar
                     </Link>

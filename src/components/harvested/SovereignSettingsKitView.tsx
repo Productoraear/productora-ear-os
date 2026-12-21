@@ -52,7 +52,7 @@ export function SovereignSettingsKitView() {
         {/* Claves de Desarrollador / Webhooks */}
         <div className="p-5 rounded-2xl bg-zinc-950 border border-white/10 space-y-3">
           <div className="flex items-center gap-2 text-xs font-mono text-white font-bold">
-            <Key className="w-4 h-4 text-[#ecb613]" />
+            <Key className="w-4 h-4 text-[#FFEEC8]" />
             <span>Claves de API & Webhooks n8n</span>
           </div>
           <p className="text-xs text-zinc-400 leading-relaxed font-sans">

@@ -178,7 +178,7 @@ export default async function EzkertzaBerriaFlagshipPage({
       data-ear-asin={EZKERTZA_ASIN}
       data-ear-entity-name="Restaurante Ezkertza Berria"
       data-ear-category="Fincas"
-      className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#030305] px-0 pt-24 pb-32 text-white selection:bg-[#ecb613] selection:text-black sm:pt-28 sm:pb-16"
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#080807] px-0 pt-24 pb-32 text-white selection:bg-[#FFEEC8] selection:text-black sm:pt-28 sm:pb-16"
     >
       {/* Script Estructurado JSON-LD (saneado: cero líneas de proveedor) */}
       <script
@@ -198,7 +198,7 @@ export default async function EzkertzaBerriaFlagshipPage({
           <img src={EZKERTZA_BERRIA_PHOTOS.hero} alt="Fachada y jardines del caserío Restaurante Ezkertza Berria en Derio (Bizkaia)" width={1200} height={800} className="h-[clamp(380px,58svh,600px)] w-full object-cover" fetchPriority="high" decoding="async" />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#030305] via-[#030305]/70 to-[#030305]/10"
+            className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/70 to-[#080807]/10"
           />
           <div
             aria-hidden="true"
@@ -211,7 +211,7 @@ export default async function EzkertzaBerriaFlagshipPage({
 
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-10 lg:p-14">
             <div className="max-w-3xl min-w-0 space-y-4 sm:space-y-6">
-              <div className="hallmark-badge max-w-full text-[#ecb613]">
+              <div className="hallmark-badge max-w-full text-[#FFEEC8]">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
                 <span>01 · EL ESPACIO · CASERÍO EN DERIO (BIZKAIA)</span>
               </div>
@@ -246,7 +246,7 @@ export default async function EzkertzaBerriaFlagshipPage({
                   intent="ezkertza_berria_bloquear_fecha"
                   channel="whatsapp"
                   trackAttr="deposit-lock"
-                  className="hallmark-btn-primary min-h-[48px] w-full px-4 text-center text-[0.8125rem] leading-tight sm:w-auto sm:px-6 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ecb613] active:scale-[0.985] motion-reduce:active:scale-100"
+                  className="hallmark-btn-primary min-h-[48px] w-full px-4 text-center text-[0.8125rem] leading-tight sm:w-auto sm:px-6 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
                 >
                   Asegurar fecha, fianza deducible {DEPOSITO_STRIPE_EUR} €
                 </EzkertzaCtaTelemetryLink>
@@ -292,7 +292,7 @@ export default async function EzkertzaBerriaFlagshipPage({
       {/* 02 · RECORRIDO Y AMBIENTE */}
       <section className="mx-auto mt-14 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <div className="border-t border-white/10 pt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             02 · Recorrido y Vídeo
           </p>
           <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2] sm:text-3xl">
@@ -306,7 +306,7 @@ export default async function EzkertzaBerriaFlagshipPage({
 
       {/* 03 · MENÚS Y AFOROS */}
       <div className="mx-auto mt-8 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
           03 · Menús y Aforos
         </p>
       </div>
@@ -317,7 +317,7 @@ export default async function EzkertzaBerriaFlagshipPage({
       {/* 04 · GALERÍA DEL CASERÍO */}
       <section className="mx-auto mt-14 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8">
         <div className="border-t border-white/10 pt-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             04 · Galería
           </p>
           <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2] sm:text-3xl">
@@ -339,7 +339,7 @@ export default async function EzkertzaBerriaFlagshipPage({
 
       {/* 05 · VISITA TÉCNICA Y RESERVA */}
       <section className="mx-auto my-20 w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+        <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
           05 · Visita Técnica y Reserva
         </p>
         <HorizonXGlow
@@ -349,7 +349,7 @@ export default async function EzkertzaBerriaFlagshipPage({
           className="border border-amber-500/30 shadow-2xl shadow-amber-950/30"
         >
           <div className="space-y-6 p-5 text-center sm:p-12">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613]">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
               <ShieldCheck className="w-8 h-8" />
             </div>
 
@@ -369,7 +369,7 @@ export default async function EzkertzaBerriaFlagshipPage({
                 intent="ezkertza_berria_bloquear_fecha_footer"
                 channel="whatsapp"
                 trackAttr="deposit-lock"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-5 py-4 text-center text-sm font-extrabold text-black shadow-lg shadow-[#ecb613]/20 transition-all hover:bg-[#ffe066] sm:w-auto sm:px-8"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-4 text-center text-sm font-extrabold text-black shadow-lg shadow-[#FFEEC8]/20 transition-all hover:bg-[#ffe066] sm:w-auto sm:px-8"
               >
                 <CreditCard className="w-4 h-4 shrink-0" />
                 Bloquear Fecha en Exclusiva ({DEPOSITO_STRIPE_EUR} €)
@@ -397,7 +397,7 @@ export default async function EzkertzaBerriaFlagshipPage({
           <div className="mt-10 rounded-2xl border border-white/10 bg-[#0A0A0E] p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                   Servicios compatibles en Bizkaia
                 </p>
                 <h3 className="mt-1 font-serif text-xl text-[#FFFBF2]">
@@ -406,7 +406,7 @@ export default async function EzkertzaBerriaFlagshipPage({
               </div>
               <a
                 href="/presupuesto?proveedor=restaurante-ezkertza-berria&provincia=Bizkaia"
-                className="inline-flex items-center justify-center rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition hover:bg-[#ecb613]/20"
+                className="inline-flex items-center justify-center rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] transition hover:bg-[#FFEEC8]/20"
               >
                 Combinar servicios en Bizkaia
               </a>

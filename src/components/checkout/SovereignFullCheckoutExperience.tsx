@@ -137,7 +137,7 @@ export function SovereignFullCheckoutExperience() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-zinc-100 py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#080807] text-zinc-100 py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-6xl mx-auto">
         {/* Top Header */}
         <div className="flex items-center justify-between pb-6 mb-8 border-b border-white/10">
@@ -442,7 +442,7 @@ export function SovereignFullCheckoutExperience() {
             {/* Inyector de Servicios Colectivos Faltantes en el Carrito */}
             <div className="pt-4 border-t border-white/10">
               <details className="group">
-                <summary className="cursor-pointer text-[11px] font-mono text-[#ecb613] hover:text-amber-300 flex items-center justify-between">
+                <summary className="cursor-pointer text-[11px] font-mono text-[#FFEEC8] hover:text-amber-300 flex items-center justify-between">
                   <span>¿Añadir más servicios a este evento?</span>
                   <span className="group-open:rotate-180 transition-transform">▼</span>
                 </summary>

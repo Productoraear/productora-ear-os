@@ -196,13 +196,13 @@ export default function MariachiJoinNetwork({
     <div className="w-full overflow-x-hidden max-w-6xl mx-auto space-y-16 py-4">
       {/* 1. CABECERA: CERO CUOTAS, CERO LEADS FRÍOS */}
       <header className="text-center space-y-5">
-        <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[11px] font-mono uppercase tracking-[0.3em]">
+        <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[11px] font-mono uppercase tracking-[0.3em]">
           <Globe2 size={14} />
           Centralita Nacional de Mariachis · Red de directores
         </div>
         <h1 className="font-syne text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">
           Cero Cuotas. Cero Leads Fríos. <br />
-          <span className="text-[#ecb613]">80 % Directo a Tu Bolsillo.</span>
+          <span className="text-[#FFEEC8]">80 % Directo a Tu Bolsillo.</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-300 max-w-3xl mx-auto leading-relaxed">
           Edwin Agudelo no te vende una cuota: dirige la red. Él firma la voz tenor y la dirección
@@ -213,21 +213,21 @@ export default function MariachiJoinNetwork({
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-[11px] font-mono">
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#ecb613] text-xl font-black">0 €</span>
+            <span className="block text-[#FFEEC8] text-xl font-black">0 €</span>
             <span className="text-white/50 uppercase tracking-wider">Cuota fija</span>
           </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#ecb613] text-xl font-black">0 €</span>
+            <span className="block text-[#FFEEC8] text-xl font-black">0 €</span>
             <span className="text-white/50 uppercase tracking-wider">Por lead</span>
           </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#ecb613] text-xl font-black">
+            <span className="block text-[#FFEEC8] text-xl font-black">
               {Math.round(SPLIT_SOBERANO.artista * 100)} %
             </span>
             <span className="text-white/50 uppercase tracking-wider">Neto artista</span>
           </div>
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#ecb613] text-xl font-black">60 s</span>
+            <span className="block text-[#FFEEC8] text-xl font-black">60 s</span>
             <span className="text-white/50 uppercase tracking-wider">Cotización</span>
           </div>
         </div>
@@ -237,13 +237,13 @@ export default function MariachiJoinNetwork({
             href="/studio/artist"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white/90 hover:text-white transition-all duration-300 ease-out group"
           >
-            <Lock size={13} className="text-[#ecb613]" />
+            <Lock size={13} className="text-[#FFEEC8]" />
             <span>Área privada de artista</span>
             <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
           </Link>
           <a
             href="#alta-red"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/30 text-[#ecb613] transition-all duration-300 ease-out"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/30 text-[#FFEEC8] transition-all duration-300 ease-out"
           >
             <Sparkles size={13} />
             <span>Dar de alta mi agrupación</span>
@@ -254,7 +254,7 @@ export default function MariachiJoinNetwork({
       {/* 2. COMPARATIVA DEMOLEDORA */}
       <section id="comparativa" className="space-y-6 scroll-mt-24">
         <div className="text-center space-y-2">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <TrendingUp size={13} />
             Auditoría comparativa · 27/10/2026
           </span>
@@ -271,7 +271,7 @@ export default function MariachiJoinNetwork({
           <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-white/[0.03] border-b border-white/10 text-[10px] font-mono uppercase tracking-[0.25em] text-white/50">
             <span className="col-span-3">Concepto</span>
             <span className="col-span-4">Directorio tradicional</span>
-            <span className="col-span-5 text-[#ecb613]">Centralita EAR OS</span>
+            <span className="col-span-5 text-[#FFEEC8]">Centralita EAR OS</span>
           </div>
 
           {COMPARISON_ROWS.map((row) => (
@@ -284,13 +284,13 @@ export default function MariachiJoinNetwork({
                   {row.label}
                 </span>
                 {row.critical ? (
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#D94F4F]/15 border border-[#D94F4F]/30 text-[#D94F4F]">
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#E5412D]/15 border border-[#E5412D]/30 text-[#E5412D]">
                     P0
                   </span>
                 ) : null}
               </div>
               <div className="md:col-span-4 flex items-start gap-2 text-xs text-zinc-400">
-                <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#D94F4F]">
+                <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#E5412D]">
                   ✕
                 </span>
                 <span>{row.traditional}</span>
@@ -314,7 +314,7 @@ export default function MariachiJoinNetwork({
       <section id="economia" className="space-y-6 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Wallet size={13} />
               Tarifas oficiales garantizadas
             </span>
@@ -332,10 +332,10 @@ export default function MariachiJoinNetwork({
           {MARIACHI_FORMATS.map((format) => (
             <article
               key={format.id}
-              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:-translate-y-0.5"
+              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:-translate-y-0.5"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/25 text-[#ecb613]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
                   <Music size={16} />
                 </span>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-white/45">
@@ -345,7 +345,7 @@ export default function MariachiJoinNetwork({
               <h3 className="font-syne text-base font-bold uppercase text-white leading-tight">
                 {format.name}
               </h3>
-              <p className="font-syne text-3xl font-black text-[#ecb613]">{euro(format.basePrice)}</p>
+              <p className="font-syne text-3xl font-black text-[#FFEEC8]">{euro(format.basePrice)}</p>
               <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">
                 Depósito {euro(format.depositAmount)} · deducible
               </p>
@@ -357,7 +357,7 @@ export default function MariachiJoinNetwork({
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="flex items-center gap-2 font-syne text-lg font-bold uppercase text-white">
-              <Zap size={16} className="text-[#ecb613]" />
+              <Zap size={16} className="text-[#FFEEC8]" />
               pago directo transparente 80 / 10 / 10
             </h3>
             <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">
@@ -370,20 +370,20 @@ export default function MariachiJoinNetwork({
             role="img"
             aria-label={`Reparto: ${Math.round(SPLIT_SOBERANO.artista * 100)} % artista, ${Math.round(SPLIT_SOBERANO.earOs * 100)} % infraestructura, ${Math.round(SPLIT_SOBERANO.vimume * 100)} % obra social`}
           >
-            <div className="bg-[#ecb613]" style={{ width: `${SPLIT_SOBERANO.artista * 100}%` }} />
-            <div className="bg-[#ecb613]/70" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
+            <div className="bg-[#FFEEC8]" style={{ width: `${SPLIT_SOBERANO.artista * 100}%` }} />
+            <div className="bg-[#FFEEC8]/70" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
             <div className="bg-emerald-500/80" style={{ width: `${SPLIT_SOBERANO.vimume * 100}%` }} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] font-mono">
-            <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 p-4">
-              <span className="block text-[#ecb613] text-lg font-black">
+            <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 p-4">
+              <span className="block text-[#FFEEC8] text-lg font-black">
                 {Math.round(SPLIT_SOBERANO.artista * 100)} %
               </span>
               <span className="text-white/60">Artista ejecutante, el mismo día del bolo.</span>
             </div>
-            <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 p-4">
-              <span className="block text-[#ecb613] text-lg font-black">
+            <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 p-4">
+              <span className="block text-[#FFEEC8] text-lg font-black">
                 {Math.round(SPLIT_SOBERANO.earOs * 100)} %
               </span>
               <span className="text-white/60">Stripe, lock de fecha, telemetría y soporte.</span>
@@ -397,7 +397,7 @@ export default function MariachiJoinNetwork({
           </div>
 
           <p className="flex items-start gap-2 text-[11px] text-white/50 leading-relaxed">
-            <CreditCard size={14} className="mt-0.5 shrink-0 text-[#ecb613]" aria-hidden="true" />
+            <CreditCard size={14} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
             <span>
               Logística profesional: {euro(LOGISTICA_EUR_PER_KM).replace('.', ',')} / km a partir del km{' '}
               {LOGISTICA_KM_EXENTOS} desde la base fiscal del proveedor hasta el evento. El Hub
@@ -411,7 +411,7 @@ export default function MariachiJoinNetwork({
       <section className="rounded-3xl bg-[#07070b] border border-white/10 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Zap size={13} />
               Despacho matemático
             </span>
@@ -428,9 +428,9 @@ export default function MariachiJoinNetwork({
           {FLOW_STEPS.map((step) => (
             <li
               key={step.title}
-              className="rounded-2xl bg-white/[0.02] border border-white/5 p-5 space-y-3 transition-all duration-300 ease-out hover:bg-white/[0.04] hover:border-[#ecb613]/25"
+              className="rounded-2xl bg-white/[0.02] border border-white/5 p-5 space-y-3 transition-all duration-300 ease-out hover:bg-white/[0.04] hover:border-[#FFEEC8]/25"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/25 text-[#ecb613]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
                 {step.icon === 'lock' ? (
                   <Lock size={15} />
                 ) : step.icon === 'wallet' ? (
@@ -449,9 +449,9 @@ export default function MariachiJoinNetwork({
       </section>
 
       {/* 5. RECLAMACIÓN DE PERFIL VERIFICADO */}
-      <section className="rounded-3xl border border-[#ecb613]/25 bg-gradient-to-r from-[#0d0d14] via-[#09090f] to-[#0d0d14] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#0d0d14] via-[#09090f] to-[#0d0d14] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <BadgeCheck size={14} />
             Reclamación de perfil · sin coste
           </span>
@@ -487,7 +487,7 @@ export default function MariachiJoinNetwork({
         <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
           <a
             href="#alta-red"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#ecb613] hover:bg-amber-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all duration-300 ease-out shadow-lg shadow-[#ecb613]/20"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all duration-300 ease-out shadow-lg shadow-[#FFEEC8]/20"
           >
             <Award size={14} />
             Reclamar mi perfil
@@ -507,13 +507,13 @@ export default function MariachiJoinNetwork({
       {/* 6. ALTA EN LA RED (ESCRITURA REAL) */}
       <section
         id="alta-red"
-        className="scroll-mt-24 rounded-[2.5rem] bg-[#030305] border border-[#ecb613]/30 shadow-2xl p-6 sm:p-10 relative overflow-hidden"
+        className="scroll-mt-24 rounded-[2.5rem] bg-[#080807] border border-[#FFEEC8]/30 shadow-2xl p-6 sm:p-10 relative overflow-hidden"
       >
-        <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[#ecb613]/10 blur-[110px] pointer-events-none" />
+        <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[#FFEEC8]/10 blur-[110px] pointer-events-none" />
 
         <div className="relative z-10 max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Users size={13} />
               Alta en la red nacional
             </span>
@@ -527,8 +527,8 @@ export default function MariachiJoinNetwork({
           </div>
 
           {status === 'done' ? (
-            <div className="rounded-2xl bg-[#ecb613]/10 border border-[#ecb613] p-6 sm:p-8 text-center space-y-4">
-              <CheckCircle2 size={40} className="mx-auto text-[#ecb613]" aria-hidden="true" />
+            <div className="rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8] p-6 sm:p-8 text-center space-y-4">
+              <CheckCircle2 size={40} className="mx-auto text-[#FFEEC8]" aria-hidden="true" />
               <h3 className="font-syne text-xl font-bold text-white">Alta registrada</h3>
               <p className="text-xs text-white/70 leading-relaxed">{feedback}</p>
               {receipt ? (
@@ -559,7 +559,7 @@ export default function MariachiJoinNetwork({
               <div className="pt-1 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/studio/artist"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ecb613] text-black font-bold font-mono text-xs uppercase tracking-wider hover:bg-amber-300 transition-all duration-300 ease-out"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs uppercase tracking-wider hover:bg-amber-300 transition-all duration-300 ease-out"
                 >
                   <Lock size={14} />
                   Ir al área privada
@@ -582,7 +582,7 @@ export default function MariachiJoinNetwork({
             className={`space-y-4 text-xs font-mono ${status === 'done' ? 'hidden' : ''}`}
           >
             {invitationCode ? (
-              <p className="inline-flex items-center gap-2 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-2 text-[10px] uppercase tracking-wider text-[#ecb613]">
+              <p className="inline-flex items-center gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-2 text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                 <BadgeCheck size={13} aria-hidden="true" />
                 Plaza {defaultProvince || 'de red'} · invitación {invitationCode} · se adjunta a tu expediente
               </p>
@@ -602,7 +602,7 @@ export default function MariachiJoinNetwork({
                   placeholder="Ej. Mariachi de Gala Edwin Agudelo"
                   value={form.groupName}
                   onChange={(event) => updateField('groupName', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 />
               </div>
               <div>
@@ -619,7 +619,7 @@ export default function MariachiJoinNetwork({
                   placeholder="Nombre y apellidos"
                   value={form.leaderName}
                   onChange={(event) => updateField('leaderName', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 />
               </div>
             </div>
@@ -640,7 +640,7 @@ export default function MariachiJoinNetwork({
                   placeholder="+34 600 000 000"
                   value={form.phone}
                   onChange={(event) => updateField('phone', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 />
               </div>
               <div>
@@ -656,7 +656,7 @@ export default function MariachiJoinNetwork({
                   placeholder="Ej. Toledo"
                   value={form.province}
                   onChange={(event) => updateField('province', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 />
               </div>
             </div>
@@ -673,7 +673,7 @@ export default function MariachiJoinNetwork({
                   placeholder="Ej. Méntrida"
                   value={form.city}
                   onChange={(event) => updateField('city', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 />
               </div>
               <div>
@@ -685,7 +685,7 @@ export default function MariachiJoinNetwork({
                   required
                   value={form.formation}
                   onChange={(event) => updateField('formation', event.target.value as FormationId)}
-                  className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-white focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40"
+                  className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-white focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
                 >
                   {FORMATION_OPTIONS.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -707,14 +707,14 @@ export default function MariachiJoinNetwork({
                 placeholder="Enlaces a audio/vídeo, instrumentos disponibles, repertorio propio…"
                 value={form.repertoireNote}
                 onChange={(event) => updateField('repertoireNote', event.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]/40 resize-y"
+                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40 resize-y"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full min-h-[50px] py-4 rounded-2xl bg-[#ecb613] hover:bg-amber-300 disabled:opacity-60 disabled:cursor-wait text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all duration-300 ease-out shadow-xl shadow-[#ecb613]/20"
+              className="w-full min-h-[50px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-60 disabled:cursor-wait text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all duration-300 ease-out shadow-xl shadow-[#FFEEC8]/20"
             >
               <Send size={16} aria-hidden="true" />
               {status === 'sending' ? 'Registrando alta…' : 'Activar mi perfil en la red'}
@@ -724,7 +724,7 @@ export default function MariachiJoinNetwork({
               {feedback ? (
                 <p
                   className={`flex items-start gap-2 text-[11px] leading-relaxed ${
-                    status === 'error' ? 'text-[#D94F4F]' : 'text-emerald-300'
+                    status === 'error' ? 'text-[#E5412D]' : 'text-emerald-300'
                   }`}
                 >
                   <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -739,14 +739,14 @@ export default function MariachiJoinNetwork({
                 Split {Math.round(SPLIT_SOBERANO.artista * 100)} % garantizado
               </span>
               <span className="flex items-center gap-1.5">
-                <Lock size={13} className="text-[#ecb613]" />
+                <Lock size={13} className="text-[#FFEEC8]" />
                 Depósito {euro(DEPOSITO_STRIPE_EUR)} deducible
               </span>
               <a
                 href="tel:+34693693048"
                 className="flex items-center gap-1.5 hover:text-white transition-colors"
               >
-                <PhoneCall size={13} className="text-[#ecb613]" />
+                <PhoneCall size={13} className="text-[#FFEEC8]" />
                 +34 693 693 048
               </a>
             </div>

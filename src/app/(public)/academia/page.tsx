@@ -155,7 +155,7 @@ const jsonLd = {
 
 export default function PublicAcademyPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -164,16 +164,16 @@ export default function PublicAcademyPage() {
 
       {/* HERO SECTION AURA ONYX */}
       <section className="relative pt-24 pb-16 px-4 md:px-12 border-b border-white/10 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[300px] bg-[#ecb613]/10 blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[300px] bg-[#FFEEC8]/10 blur-[140px] pointer-events-none rounded-full" />
 
         <div className="max-w-6xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 border border-[#ecb613]/30 px-4 py-1.5 rounded-full bg-[#ecb613]/5 text-[#ecb613] text-xs font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 border border-[#FFEEC8]/30 px-4 py-1.5 rounded-full bg-[#FFEEC8]/5 text-[#FFEEC8] text-xs font-mono tracking-widest uppercase">
             <Trophy className="w-3.5 h-3.5" /> EAR ACADEMY :: TALENT CAMPUS S-CLASS
           </div>
 
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
             Estandarización y Formación <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-[#ecb613]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-[#FFEEC8]">
               Para la Élite Artística
             </span>
           </h1>
@@ -186,7 +186,7 @@ export default function PublicAcademyPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href="#campus-lms"
-              className="bg-[#ecb613] text-black font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest hover:bg-[#d4a210] transition-all shadow-lg flex items-center gap-2"
+              className="bg-[#FFEEC8] text-black font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest hover:bg-[#d4a210] transition-all shadow-lg flex items-center gap-2"
             >
               <BookOpen className="w-4 h-4" /> Entrar al Campus
             </a>
@@ -194,7 +194,7 @@ export default function PublicAcademyPage() {
               href="/contacto"
               className="border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-widest transition-all flex items-center gap-2"
             >
-              Reclamar Perfil Artístico <ArrowRight className="w-4 h-4 text-[#ecb613]" />
+              Reclamar Perfil Artístico <ArrowRight className="w-4 h-4 text-[#FFEEC8]" />
             </Link>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function PublicAcademyPage() {
         {/* EMBUDO DE CAPTACIÓN DE ARTISTAS S-CLASS */}
         <div className="space-y-6">
           <div>
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Motor de Captación</span>
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Motor de Captación</span>
             <h2 className="text-2xl font-black mt-1">Embudo de Artistas S-Class</h2>
             <p className="text-slate-400 text-xs mt-1">
               Activa tu ruta de crecimiento artístico con tips accionables, ruta libre o blindaje VIP.
@@ -221,14 +221,14 @@ export default function PublicAcademyPage() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Módulo 01</span>
+              <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Módulo 01</span>
               <h2 className="text-2xl font-black mt-1">Simulador de Aprendizaje y Misiones Tácticas</h2>
             </div>
           </div>
 
           <Suspense
             fallback={
-              <div className="h-96 bg-[#0a0a0c] border border-[#ecb613]/20 rounded-3xl p-8 flex items-center justify-center animate-pulse">
+              <div className="h-96 bg-[#0a0a0c] border border-[#FFEEC8]/20 rounded-3xl p-8 flex items-center justify-center animate-pulse">
                 <span className="text-slate-400 font-mono text-xs">Cargando Academia S-Class...</span>
               </div>
             }
@@ -242,7 +242,7 @@ export default function PublicAcademyPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <h3 className="text-xl font-extrabold flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#ecb613]" /> Arsenal de Recursos y Plantillas Homologadas
+                <ShieldCheck className="w-5 h-5 text-[#FFEEC8]" /> Arsenal de Recursos y Plantillas Homologadas
               </h3>
               <p className="text-slate-400 text-xs mt-1">
                 Herramientas indispensables para giras, directos y contratos municipales.
@@ -254,17 +254,17 @@ export default function PublicAcademyPage() {
             {TOOLS.map((tool) => (
               <div
                 key={tool.docId}
-                className="bg-white/5 border border-white/5 p-4 rounded-2xl flex flex-col justify-between space-y-4 hover:border-[#ecb613]/30 transition-colors"
+                className="bg-white/5 border border-white/5 p-4 rounded-2xl flex flex-col justify-between space-y-4 hover:border-[#FFEEC8]/30 transition-colors"
               >
                 <div>
-                  <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider">{tool.cat}</span>
+                  <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider">{tool.cat}</span>
                   <p className="font-bold text-sm mt-1 line-clamp-2 text-white">{tool.name}</p>
                   <span className="text-slate-500 text-[11px] mt-1 block">{tool.size}</span>
                 </div>
                 <a
                   href={`/api/academy/download?doc=${tool.docId}`}
                   download
-                  className="flex items-center justify-center gap-2 w-full py-2 bg-white/10 hover:bg-[#ecb613] hover:text-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer no-underline"
+                  className="flex items-center justify-center gap-2 w-full py-2 bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white text-xs font-bold rounded-xl transition-all cursor-pointer no-underline"
                 >
                   <Download className="w-3.5 h-3.5" /> Descargar
                 </a>
@@ -276,7 +276,7 @@ export default function PublicAcademyPage() {
         {/* DIGITAL TWIN / ASTRA NEURAL STRATEGIC ENGINE */}
         <div className="space-y-6">
           <div>
-            <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Tutoría Digital IA</span>
+            <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Tutoría Digital IA</span>
             <h2 className="text-2xl font-black mt-1">Astra OS: Neural Strategic Engine</h2>
             <p className="text-slate-400 text-xs mt-1">
               Asesoría conversacional basada en la Bóveda RAG de Productora EAR para resolución de dudas operativas.
@@ -285,7 +285,7 @@ export default function PublicAcademyPage() {
 
           <Suspense
             fallback={
-              <div className="h-80 bg-[#0a0a0c] border border-[#ecb613]/20 rounded-3xl p-8 flex items-center justify-center animate-pulse">
+              <div className="h-80 bg-[#0a0a0c] border border-[#FFEEC8]/20 rounded-3xl p-8 flex items-center justify-center animate-pulse">
                 <span className="text-slate-400 font-mono text-xs">Cargando Astra AI...</span>
               </div>
             }

@@ -146,7 +146,7 @@ export default function VideoclipsPage() {
   const activePackage = VIDEO_PACKAGES.find((p) => p.level === selectedLevel) || VIDEO_PACKAGES[2];
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black pt-24 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black pt-24 pb-20 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* CABECERA CON VÍDEO OFICIAL DE PRODUCCIÓN (SO_YgpKD4PQ) */}
         <div className="text-center mb-12">

@@ -32,7 +32,7 @@ const SignOutButton = (): ReactElement => {
       aria-busy={loading}
       aria-live="polite"
       aria-disabled={loading}
-      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-red-400 hover:border-red-900/60 hover:bg-red-950/20 transition duration-200 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-red-400 hover:border-red-900/60 hover:bg-red-950/20 transition duration-200 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
       title="Cerrar sesión soberana"
     >
       {loading ? (

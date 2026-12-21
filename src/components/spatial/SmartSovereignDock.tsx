@@ -6,7 +6,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  * Doctrina Scroll-Aware (Cero botones parásitos en el Hero):
  *   · Oculto mientras `scrollY < 280px`.
- *   · Al superar 280px, emerge suavemente en `#030305` con `border-white/10`.
+ *   · Al superar 280px, emerge suavemente en `#080807` con `border-white/10`.
  *   · Unifica la atención en una única cápsula interactiva:
  *     [ Asistente de Sala / Evento ] | [ WhatsApp 24/7 ]
  *   · Canvas Reactivo en vivo: permite ajustar comensales, reubicar distribución
@@ -103,11 +103,11 @@ export function SmartSovereignDock({
       className="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto hidden max-w-xl flex-col items-center px-4 transition-all duration-300 lg:flex"
     >
       {isCanvasOpen && (
-        <div className="pointer-events-auto mb-3 w-full rounded-2xl border border-white/10 bg-[#030305]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+        <div className="pointer-events-auto mb-3 w-full rounded-2xl border border-white/10 bg-[#080807]/95 p-4 text-white shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-xl">
           <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#ecb613]" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <Sparkles className="h-4 w-4 text-[#FFEEC8]" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 Canvas Reactivo · Seating & Escandallo en Vivo
               </span>
             </div>
@@ -128,13 +128,13 @@ export function SmartSovereignDock({
                 <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
                   Aforo & Distribución 3D
                 </span>
-                <LayoutGrid className="h-3.5 w-3.5 text-[#ecb613]" />
+                <LayoutGrid className="h-3.5 w-3.5 text-[#FFEEC8]" />
               </div>
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="dock-pax-range" className="text-xs text-white/80">
                   {pax} comensales
                 </label>
-                <span className="rounded-md bg-[#ecb613]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#ecb613]">
+                <span className="rounded-md bg-[#FFEEC8]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FFEEC8]">
                   {financialSnapshot.tableCount} mesas ({seatsPerTable}/mesa)
                 </span>
               </div>
@@ -146,7 +146,7 @@ export function SmartSovereignDock({
                 step={5}
                 value={pax}
                 onChange={(e) => setPax(Number.parseInt(e.target.value, 10))}
-                className="mt-2 w-full accent-[#ecb613]"
+                className="mt-2 w-full accent-[#FFEEC8]"
               />
               <div className="mt-2 flex gap-1.5">
                 {([8, 10, 12] as const).map((size) => (
@@ -156,7 +156,7 @@ export function SmartSovereignDock({
                     onClick={() => setSeatsPerTable(size)}
                     className={`flex-1 rounded-lg border px-2 py-1 font-mono text-[10px] transition-colors ${
                       seatsPerTable === size
-                        ? 'border-[#ecb613] bg-[#ecb613]/20 text-[#ecb613]'
+                        ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-[#FFEEC8]'
                         : 'border-white/10 bg-black/40 text-white/60 hover:text-white'
                     }`}
                   >
@@ -187,7 +187,7 @@ export function SmartSovereignDock({
                   <span>Potencia Acústica:</span>
                   <span>{financialSnapshot.totalWatts} W SPL</span>
                 </div>
-                <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5 text-xs font-bold text-[#ecb613]">
+                <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5 text-xs font-bold text-[#FFEEC8]">
                   <span>Total Exacto:</span>
                   <span>{formatCentsToEur(financialSnapshot.totalCents)}</span>
                 </div>
@@ -204,7 +204,7 @@ export function SmartSovereignDock({
                   onClick={() => setSelectedMenuName(menu.name)}
                   className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] transition-colors ${
                     selectedMenuName === menu.name
-                      ? 'border-[#ecb613] bg-[#ecb613] font-bold text-[#030305]'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8] font-bold text-[#080807]'
                       : 'border-white/10 bg-white/5 text-white/70 hover:text-white'
                   }`}
                 >
@@ -219,22 +219,22 @@ export function SmartSovereignDock({
         </div>
       )}
 
-      {/* Cápsula Única Unificada (#030305 + border-white/10) */}
-      <div className="pointer-events-auto flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#030305]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+      {/* Cápsula Única Unificada (#080807 + border-white/10) */}
+      <div className="pointer-events-auto flex items-center divide-x divide-white/10 rounded-full border border-white/10 bg-[#080807]/95 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
         <button
           type="button"
           onClick={handleOpenAssistant}
-          className="inline-flex items-center gap-2 rounded-l-full px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:text-[#ecb613]"
+          className="inline-flex items-center gap-2 rounded-l-full px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:text-[#FFEEC8]"
         >
-          <Bot className="h-4 w-4 text-[#ecb613]" />
+          <Bot className="h-4 w-4 text-[#FFEEC8]" />
           <span>{isOtzarretaRoute ? 'Sala Ezkertza' : 'Asistente de Sala'}</span>
         </button>
 
         <a
           href={telHref}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F4F1EA] transition-colors hover:text-[#ecb613]"
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F4F1EA] transition-colors hover:text-[#FFEEC8]"
         >
-          <Phone className="h-3.5 w-3.5 text-[#ecb613]" />
+          <Phone className="h-3.5 w-3.5 text-[#FFEEC8]" />
           <span>{gatedPhoneDisplay}</span>
         </a>
 

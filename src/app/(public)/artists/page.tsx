@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function PublicArtistsListPage() {
   return (
     <main
-      className="min-h-screen w-full bg-[#030305] text-white antialiased selection:bg-white/10 selection:text-white"
+      className="min-h-screen w-full bg-[#080807] text-white antialiased selection:bg-white/10 selection:text-white"
       data-page="public-artists"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

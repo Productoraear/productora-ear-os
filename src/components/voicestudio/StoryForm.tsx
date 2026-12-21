@@ -177,14 +177,14 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
       {/* Barra de progreso superior */}
       <div className="mb-8">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
             {currentStep.eyebrow} / 05
           </span>
           <span className="text-xs font-mono text-zinc-500">{progress}%</span>
         </div>
         <div className="h-1.5 rounded-full bg-[#1A1A24] overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-[#ecb613] to-[#d9a40e] rounded-full"
+            className="h-full bg-gradient-to-r from-[#FFEEC8] to-[#d9a40e] rounded-full"
             initial={false}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
@@ -205,11 +205,11 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
             className="p-6 sm:p-8 rounded-2xl border border-[#1A1A24] bg-[#09090F]"
           >
             <div className="flex items-start gap-3 mb-6">
-              <div className="p-2.5 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30">
+              <div className="p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30">
                 {isLastStep ? (
-                  <HeartHandshake className="w-5 h-5 text-[#ecb613]" />
+                  <HeartHandshake className="w-5 h-5 text-[#FFEEC8]" />
                 ) : (
-                  <Sparkles className="w-5 h-5 text-[#ecb613]" />
+                  <Sparkles className="w-5 h-5 text-[#FFEEC8]" />
                 )}
               </div>
               <div>
@@ -228,7 +228,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
                     type="date"
                     value={form.eventDate}
                     onChange={(e) => updateField("eventDate", e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#ecb613] [color-scheme:dark]"
+                    className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white focus:outline-none focus:border-[#FFEEC8] [color-scheme:dark]"
                   />
                 </div>
                 <div>
@@ -241,7 +241,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
                     onChange={(e) => updateField("dedication", e.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="Ej: Para los que hicieron de una casualidad un destino…"
-                    className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613] resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8] resize-none"
                   />
                 </div>
               </div>
@@ -251,7 +251,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
                 value={form[currentStep.id]}
                 onChange={(e) => updateField(currentStep.id, e.target.value)}
                 placeholder={currentStep.placeholder}
-                className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613] resize-none"
+                className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8] resize-none"
               />
             ) : (
               <input
@@ -260,7 +260,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
                 onChange={(e) => updateField(currentStep.id, e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={currentStep.placeholder}
-                className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#ecb613]"
+                className="w-full px-4 py-3 rounded-lg border border-[#262638] bg-[#050507] text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#FFEEC8]"
               />
             )}
 
@@ -268,7 +268,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
               <motion.p
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 text-sm text-[#D94F4F] flex items-center gap-2"
+                className="mt-4 text-sm text-[#E5412D] flex items-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 {error}
@@ -293,7 +293,7 @@ function StoryFormContent({ onSubmit }: StoryFormProps) {
         <button
           type="button"
           onClick={handleNext}
-          className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#ecb613] to-[#d9a40e] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#ecb613]/20 hover:opacity-95 flex items-center gap-2"
+          className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#FFEEC8] to-[#d9a40e] text-[#050507] font-bold text-sm tracking-wide transition-all shadow-lg shadow-[#FFEEC8]/20 hover:opacity-95 flex items-center gap-2"
         >
           {isLastStep ? (
             <>

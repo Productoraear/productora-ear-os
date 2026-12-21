@@ -839,15 +839,15 @@ export default function SeatingPlanner({
         className={`flex flex-wrap items-center gap-x-5 gap-y-2 rounded-card border p-4 text-xs shadow-inset-hairline ${
           validation.ok && corridorAudit.ok
             ? 'border-[#57d99a]/30 bg-[#57d99a]/[0.05]'
-            : 'border-[#D94F4F]/40 bg-[#D94F4F]/[0.05]'
+            : 'border-[#E5412D]/40 bg-[#E5412D]/[0.05]'
         }`}
       >
         <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#F4F1EA]">
-          <Users size={14} className="text-[#ecb613]" aria-hidden="true" />
+          <Users size={14} className="text-[#FFEEC8]" aria-hidden="true" />
           {validation.seats} asientos, objetivo {plan.pax} pax
         </span>
         <span className="flex items-center gap-1.5 tabular-nums text-[#C9C4B8]">
-          <CircleDot size={13} className="text-[#ecb613]" aria-hidden="true" />
+          <CircleDot size={13} className="text-[#FFEEC8]" aria-hidden="true" />
           {tally.seated} sentados, {tally.freeSeats} libres
         </span>
         <span className="flex items-center gap-1.5 tabular-nums text-[#57d99a]">
@@ -856,7 +856,7 @@ export default function SeatingPlanner({
         </span>
 
         {validation.missingSeats > 0 ? (
-          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#D94F4F]">
+          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#E5412D]">
             <AlertTriangle size={14} aria-hidden="true" /> faltan {validation.missingSeats} asientos
           </span>
         ) : (
@@ -866,7 +866,7 @@ export default function SeatingPlanner({
         )}
 
         {!corridorAudit.ok ? (
-          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#D94F4F]">
+          <span className="flex items-center gap-1.5 font-semibold tabular-nums text-[#E5412D]">
             <AlertTriangle size={14} aria-hidden="true" /> {corridorAudit.warnings.length} pasillo(s) &lt;{' '}
             {corridorAudit.thresholdCm} cm (mín {corridorAudit.minClearanceCm ?? 0} cm)
           </span>
@@ -877,13 +877,13 @@ export default function SeatingPlanner({
         ) : null}
 
         {validation.unseatedGuests > 0 ? (
-          <span className="flex items-center gap-1.5 tabular-nums text-[#ecb613]">
+          <span className="flex items-center gap-1.5 tabular-nums text-[#FFEEC8]">
             <AlertTriangle size={14} aria-hidden="true" /> {validation.unseatedGuests} invitados sin asiento
           </span>
         ) : null}
 
         {validation.exceedsVenue ? (
-          <span className="flex items-center gap-1.5 tabular-nums text-[#D94F4F]">
+          <span className="flex items-center gap-1.5 tabular-nums text-[#E5412D]">
             <AlertTriangle size={14} aria-hidden="true" /> el espacio admite {plan.venueCapacity}, sobran{' '}
             {validation.overflow}
           </span>
@@ -911,13 +911,13 @@ export default function SeatingPlanner({
               aria-label="Deshacer (Ctrl+Z)"
               title="Deshacer (Ctrl+Z)"
               data-testid="seating-undo"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Undo2 size={14} strokeWidth={1.75} aria-hidden="true" />
               <span className="hidden sm:inline">Deshacer</span>
               <span
                 data-testid="seating-undo-count"
-                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#ecb613]"
+                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#FFEEC8]"
               >
                 {history.past.length}
               </span>
@@ -929,13 +929,13 @@ export default function SeatingPlanner({
               aria-label="Rehacer (Ctrl+Y)"
               title="Rehacer (Ctrl+Y)"
               data-testid="seating-redo"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Redo2 size={14} strokeWidth={1.75} aria-hidden="true" />
               <span className="hidden sm:inline">Rehacer</span>
               <span
                 data-testid="seating-redo-count"
-                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#ecb613]"
+                className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[#FFEEC8]"
               >
                 {history.future.length}
               </span>
@@ -946,7 +946,7 @@ export default function SeatingPlanner({
 
           {/* Selector de cuadrícula milimétrica (10 / 25 / 50 cm / Libre) */}
           <div className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#07070a]/80 px-2 py-1">
-            <Grid3X3 size={13} className="mr-0.5 text-[#ecb613]" aria-hidden="true" />
+            <Grid3X3 size={13} className="mr-0.5 text-[#FFEEC8]" aria-hidden="true" />
             {GRID_SNAP_OPTIONS_CM.map((option) => (
               <button
                 key={option}
@@ -956,7 +956,7 @@ export default function SeatingPlanner({
                 data-testid={`seating-snap-${option}`}
                 className={`rounded-lg px-2 py-1 font-mono text-[10px] transition-colors ${
                   snapCm === option
-                    ? 'bg-[#ecb613] font-bold text-[#120D00]'
+                    ? 'bg-[#FFEEC8] font-bold text-[#120D00]'
                     : 'text-[#C9C4B8] hover:text-white'
                 }`}
               >
@@ -973,7 +973,7 @@ export default function SeatingPlanner({
               type="button"
               onClick={() => handleAddTable(shape)}
               title={SHAPE_HINT[shape]}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-3 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#ecb613]/60 hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-3 text-xs font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-[#FFEEC8]/60 hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <Plus size={13} strokeWidth={2} aria-hidden="true" /> {SHAPE_LABEL[shape]}
             </button>
@@ -986,7 +986,7 @@ export default function SeatingPlanner({
               key={kind}
               type="button"
               onClick={() => handleAddFixture(kind)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.08] px-2.5 text-xs text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-[#ecb613]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.08] px-2.5 text-xs text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-[#FFEEC8]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             >
               <Plus size={11} strokeWidth={2} aria-hidden="true" /> {FIXTURE_SPEC[kind].label}
             </button>
@@ -997,14 +997,14 @@ export default function SeatingPlanner({
           <button
             type="button"
             onClick={resetPlan}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] px-3 text-xs font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] px-3 text-xs font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
           >
             <RotateCcw size={13} strokeWidth={1.75} aria-hidden="true" /> Recalcular
           </button>
           <button
             type="button"
             onClick={share}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#ecb613]/40 px-3 text-xs font-semibold text-[#ecb613] transition-colors duration-150 ease-out hover:border-[#ecb613] hover:bg-[#ecb613]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#FFEEC8]/40 px-3 text-xs font-semibold text-[#FFEEC8] transition-colors duration-150 ease-out hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
           >
             <Link2 size={13} strokeWidth={1.75} aria-hidden="true" />
             {shareState === 'copied' ? 'Enlace copiado' : 'Compartir plano'}
@@ -1012,7 +1012,7 @@ export default function SeatingPlanner({
         </div>
 
         {shareState === 'error' ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#D94F4F]">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#E5412D]">
             <Copy size={12} aria-hidden="true" /> El navegador bloqueó el portapapeles: copia la barra de
             direcciones.
           </p>
@@ -1031,7 +1031,7 @@ export default function SeatingPlanner({
       <section className="rounded-card border border-[#1E1E26] bg-[#0A0A0E] p-4 shadow-inset-hairline print:hidden">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Ruler size={14} className="text-[#ecb613]" aria-hidden="true" />
+            <Ruler size={14} className="text-[#FFEEC8]" aria-hidden="true" />
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4F1EA]">
               Herramientas CAD de control industrial
             </span>
@@ -1045,7 +1045,7 @@ export default function SeatingPlanner({
           {/* Subir plano de sala */}
           <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
             <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
-              <ImageIcon size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <ImageIcon size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Calco de plano (PNG/JPG/WebP/PDF)
             </span>
             <input
@@ -1061,7 +1061,7 @@ export default function SeatingPlanner({
               type="button"
               onClick={() => underlayFileInputRef.current?.click()}
               data-testid="underlay-upload-button"
-              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 text-[11px] font-bold text-[#ecb613] transition-colors hover:bg-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              className="inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 text-[11px] font-bold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
             >
               <Upload size={13} aria-hidden="true" />
               Subir plano de sala
@@ -1071,7 +1071,7 @@ export default function SeatingPlanner({
                 {underlay.kind === 'pdf' ? (
                   <span
                     data-testid="underlay-format-badge"
-                    className="inline-flex shrink-0 items-center gap-1 rounded border border-[#ecb613]/50 bg-[#ecb613]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#ecb613]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#FFEEC8]"
                   >
                     <FileText size={10} aria-hidden="true" />
                     PDF
@@ -1091,7 +1091,7 @@ export default function SeatingPlanner({
           {/* Calibrador métrico */}
           <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
             <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
-              <Ruler size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <Ruler size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Calibrador métrico
             </span>
             <button
@@ -1099,10 +1099,10 @@ export default function SeatingPlanner({
               onClick={handleToggleCalibrate}
               disabled={underlay === null || underlay.locked === true}
               aria-pressed={calibrateMode}
-              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
                 calibrateMode
-                  ? 'border-[#ecb613] bg-[#ecb613] text-[#120D00]'
-                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#ecb613]/60'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#120D00]'
+                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#FFEEC8]/60'
               }`}
             >
               {calibrateMode ? 'Mide la pared conocida… (2 clics)' : 'Mide una pared conocida'}
@@ -1117,7 +1117,7 @@ export default function SeatingPlanner({
                 onChange={(e) => setCalibrationKnownMInput(e.target.value)}
                 aria-label="Longitud real de la pared en metros"
                 disabled={!calibrateMode || calibrationMeasuredM === null}
-                className="w-16 rounded-lg border border-white/10 bg-black/70 px-2 py-1.5 font-mono text-[11px] text-white focus:border-[#ecb613] focus:outline-none disabled:opacity-40"
+                className="w-16 rounded-lg border border-white/10 bg-black/70 px-2 py-1.5 font-mono text-[11px] text-white focus:border-[#FFEEC8] focus:outline-none disabled:opacity-40"
               />
               <span className="text-[10px] font-mono text-[#8E8A80]">m reales</span>
               <button
@@ -1142,7 +1142,7 @@ export default function SeatingPlanner({
       {/* Opacidad + bloqueo del calco */}
           <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
             <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
-              <Grid3X3 size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <Grid3X3 size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Opacidad y bloqueo
             </span>
             <input
@@ -1154,7 +1154,7 @@ export default function SeatingPlanner({
               onChange={(e) => handleSetUnderlayOpacity(Number(e.target.value) / 100)}
               disabled={underlay === null || underlay.locked === true}
               aria-label="Opacidad del plano de fondo"
-              className="w-full accent-[#ecb613] disabled:opacity-40"
+              className="w-full accent-[#FFEEC8] disabled:opacity-40"
             />
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-mono tabular-nums text-[#8E8A80]">
@@ -1168,7 +1168,7 @@ export default function SeatingPlanner({
                 className="inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-2.5 text-[10px] font-bold text-[#C9C4B8] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {underlay?.locked === true ? (
-                  <Lock size={12} className="text-[#ecb613]" aria-hidden="true" />
+                  <Lock size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                 ) : (
                   <Unlock size={12} aria-hidden="true" />
                 )}
@@ -1189,17 +1189,17 @@ export default function SeatingPlanner({
           {/* Cinta métrica libre + limpiar */}
           <div className="rounded-xl border border-white/[0.08] bg-[#0F0F16] p-3 space-y-2">
             <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#C9C4B8]">
-              <Ruler size={12} className="text-[#ecb613]" aria-hidden="true" />
+              <Ruler size={12} className="text-[#FFEEC8]" aria-hidden="true" />
               Herramientas de medida
             </span>
             <button
               type="button"
               onClick={handleToggleRuler}
               aria-pressed={rulerEnabled}
-              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+              className={`inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-lg border px-3 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
                 rulerEnabled
-                  ? 'border-[#ecb613] bg-[#ecb613] text-[#120D00]'
-                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#ecb613]/60'
+                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#120D00]'
+                  : 'border-white/[0.14] bg-white/[0.04] text-[#F4F1EA] hover:border-[#FFEEC8]/60'
               }`}
             >
               {rulerEnabled ? 'Cinta métrica activa (2 clics)' : 'Cinta métrica libre'}
@@ -1213,7 +1213,7 @@ export default function SeatingPlanner({
               type="button"
               onClick={handleRemoveUnderlay}
               disabled={underlay === null}
-              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-2.5 text-[10px] font-bold text-[#FF6B7D] transition-colors hover:bg-[#D94F4F]/20 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[30px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#E5412D]/40 bg-[#E5412D]/10 px-2.5 text-[10px] font-bold text-[#FF6B7D] transition-colors hover:bg-[#E5412D]/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 size={12} aria-hidden="true" />
               Quitar calco
@@ -1224,7 +1224,7 @@ export default function SeatingPlanner({
         {underlayNotice !== null ? (
           <p
             role="status"
-            className="mt-3 flex items-start gap-2 rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/[0.06] px-3 py-2 text-[11px] font-mono leading-relaxed text-[#ecb613]"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.06] px-3 py-2 text-[11px] font-mono leading-relaxed text-[#FFEEC8]"
           >
             <Check size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
             {underlayNotice}
@@ -1311,7 +1311,7 @@ export default function SeatingPlanner({
         <SovereignWhatsAppButton
           url={whatsappHref}
           category="Planificador de Mesas"
-          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-5 text-sm font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-white/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-5 text-sm font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-white/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           Consultar por WhatsApp
         </SovereignWhatsAppButton>

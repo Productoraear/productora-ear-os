@@ -85,15 +85,15 @@ export default function MobileFusionContainer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#020203] text-white selection:bg-[#ecb613] selection:text-black flex flex-col items-center justify-start py-4 px-2 sm:px-4 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#020203] text-white selection:bg-[#FFEEC8] selection:text-black flex flex-col items-center justify-start py-4 px-2 sm:px-4 relative overflow-x-hidden">
 
       {/* 🌌 AMBIENT GLOW */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#ecb613]/5 blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#FFEEC8]/5 blur-[140px] pointer-events-none" />
 
       {/* 🚀 TOP COMMAND BAR */}
       <header className="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#0d0d12]/90 border border-white/10 p-3 sm:p-4 rounded-3xl backdrop-blur-2xl shadow-2xl z-30 mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#ecb613] text-black flex items-center justify-center font-black text-sm shadow-lg shadow-[#ecb613]/25">
+          <div className="w-10 h-10 rounded-2xl bg-[#FFEEC8] text-black flex items-center justify-center font-black text-sm shadow-lg shadow-[#FFEEC8]/25">
             S-10
           </div>
           <div>
@@ -101,7 +101,7 @@ export default function MobileFusionContainer() {
               <h1 className="text-sm sm:text-base font-black uppercase tracking-tight text-white font-syne">
                 Laboratorio Mobile-First S-Class
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-[#ecb613]/20 text-[#ecb613] text-[9px] font-mono font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] text-[9px] font-mono font-bold">
                 COMBO 1 ACTIVO
               </span>
             </div>
@@ -115,7 +115,7 @@ export default function MobileFusionContainer() {
         <div className="flex items-center gap-2">
           <Link
             href="/admin/mobile-studio"
-            className="py-2 px-3 min-h-[48px] touch-manipulation rounded-xl bg-[#ecb613]/15 hover:bg-[#ecb613]/25 border border-[#ecb613]/40 text-[11px] font-mono text-[#ecb613] flex items-center gap-1.5 transition-all font-bold"
+            className="py-2 px-3 min-h-[48px] touch-manipulation rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-[11px] font-mono text-[#FFEEC8] flex items-center gap-1.5 transition-all font-bold"
           >
             <Sliders size={14} />
             <span>Estudio Admin</span>
@@ -125,7 +125,7 @@ export default function MobileFusionContainer() {
             onClick={() => setIsSimulatorMode(!isSimulatorMode)}
             className="py-2 px-3 min-h-[48px] touch-manipulation rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-white/80 flex items-center gap-1.5 transition-all"
           >
-            <Smartphone size={14} className="text-[#ecb613]" />
+            <Smartphone size={14} className="text-[#FFEEC8]" />
             <span>{isSimulatorMode ? 'Marco iPhone' : 'Modo Fluido'}</span>
           </button>
         </div>
@@ -139,7 +139,7 @@ export default function MobileFusionContainer() {
           <button
             onClick={() => setActiveMode('combo1')}
             className={`py-2 px-5 min-h-[48px] touch-manipulation rounded-2xl text-xs font-mono font-black uppercase transition-all flex items-center gap-2 ${activeMode === 'combo1'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 scale-105'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 scale-105'
                 : 'bg-[#121218] border border-white/10 text-white/60 hover:text-white'
               }`}
           >
@@ -150,7 +150,7 @@ export default function MobileFusionContainer() {
           <button
             onClick={() => setActiveMode('archetypes')}
             className={`py-2 px-4 min-h-[48px] touch-manipulation rounded-2xl text-xs font-mono font-bold transition-all flex items-center gap-2 ${activeMode === 'archetypes'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20 scale-105'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 scale-105'
                 : 'bg-[#121218] border border-white/10 text-white/60 hover:text-white'
               }`}
           >
@@ -190,7 +190,7 @@ export default function MobileFusionContainer() {
                     key={arch.id}
                     onClick={() => setSelectedArchetype(arch.id)}
                     className={`px-3 py-2 min-h-[48px] touch-manipulation rounded-xl text-xs font-mono font-bold transition-all shrink-0 flex items-center gap-1.5 ${isSelected
-                        ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25 scale-105'
+                        ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25 scale-105'
                         : 'bg-white/5 hover:bg-white/10 text-white/60 hover:text-white'
                       }`}
                   >

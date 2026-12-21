@@ -248,7 +248,7 @@ export function AdminProviderFieldEditor({
       {/* Header */}
       <header className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#09090D] p-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[#ecb613]">
+          <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[#FFEEC8]">
             <span>Admin · Auditoría &amp; Editor de Ficha</span>
             <span className="text-white/30">/</span>
             <span className="font-mono text-white/80">{slug}</span>
@@ -263,7 +263,7 @@ export function AdminProviderFieldEditor({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-xs text-[#8E8A80]">
+          <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-xs text-[#8E8A80]">
             <span>Categoría:</span>
             <select
               value={category}
@@ -283,7 +283,7 @@ export function AdminProviderFieldEditor({
             href={`/proveedores/${encodeURIComponent(slug)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+            className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-[#F4F1EA] transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
           >
             Ver ficha pública ↗
           </Link>
@@ -292,7 +292,7 @@ export function AdminProviderFieldEditor({
             type="button"
             disabled={dirtyKeys.length === 0 || saving || loadingCategory}
             onClick={handleSave}
-            className="inline-flex items-center justify-center rounded-xl bg-[#ecb613] px-5 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center rounded-xl bg-[#FFEEC8] px-5 py-2 text-sm font-bold text-black transition-colors hover:bg-[#f7cb45] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving
               ? 'Guardando...'
@@ -327,7 +327,7 @@ export function AdminProviderFieldEditor({
         </div>
         <div className="rounded-2xl border border-white/10 bg-[#09090D] p-4">
           <p className="text-xs uppercase tracking-wider text-[#8E8A80]">% Completitud</p>
-          <p className="mt-1 text-2xl font-bold text-[#ecb613]">{kpis.pct}%</p>
+          <p className="mt-1 text-2xl font-bold text-[#FFEEC8]">{kpis.pct}%</p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-[#09090D] p-4">
           <p className="text-xs uppercase tracking-wider text-[#8E8A80]">Vacíos</p>
@@ -350,14 +350,14 @@ export function AdminProviderFieldEditor({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por clave, etiqueta o valor..."
-            className="w-full rounded-xl border border-white/10 bg-[#030305] px-4 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#ecb613]/60 focus:outline-none sm:max-w-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#080807] px-4 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#FFEEC8]/60 focus:outline-none sm:max-w-sm"
           />
 
           <select
             value={selectedGroup}
             onChange={(e) => setSelectedGroup(e.target.value as ProviderFieldGroupId | 'all')}
             aria-label="Filtrar por grupo"
-            className="rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#ecb613]/60 focus:outline-none"
+            className="rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#FFEEC8]/60 focus:outline-none"
           >
             <option value="all" className="bg-[#09090D]">
               Todos los grupos ({groups.length})
@@ -388,8 +388,8 @@ export function AdminProviderFieldEditor({
               onClick={() => setStatusFilter(pill.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 statusFilter === pill.id
-                  ? 'bg-[#ecb613] text-black'
-                  : 'border border-white/10 bg-[#030305] text-[#8E8A80] hover:text-[#F4F1EA]'
+                  ? 'bg-[#FFEEC8] text-black'
+                  : 'border border-white/10 bg-[#080807] text-[#8E8A80] hover:text-[#F4F1EA]'
               }`}
             >
               {pill.label}
@@ -419,7 +419,7 @@ export function AdminProviderFieldEditor({
                     <p className="text-xs text-[#8E8A80]">{group.description}</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="rounded-md border border-white/10 bg-[#030305] px-2.5 py-1 font-mono text-[#F4F1EA]">
+                    <span className="rounded-md border border-white/10 bg-[#080807] px-2.5 py-1 font-mono text-[#F4F1EA]">
                       {counts.filled} / {counts.total}
                     </span>
                     {group.publicSection === null ? (
@@ -446,7 +446,7 @@ export function AdminProviderFieldEditor({
                       <div
                         key={def.key}
                         className={`grid grid-cols-1 gap-3 px-5 py-4 lg:grid-cols-12 lg:items-start ${
-                          isDirty ? 'bg-[#ecb613]/[0.04]' : ''
+                          isDirty ? 'bg-[#FFEEC8]/[0.04]' : ''
                         }`}
                       >
                         <div className="space-y-1 lg:col-span-5">
@@ -471,7 +471,7 @@ export function AdminProviderFieldEditor({
                               </span>
                             )}
                             {def.requiredForSale === true && (
-                              <span className="rounded bg-[#ecb613]/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#ecb613]">
+                              <span className="rounded bg-[#FFEEC8]/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-[#FFEEC8]">
                                 VENTA
                               </span>
                             )}
@@ -496,7 +496,7 @@ export function AdminProviderFieldEditor({
                                 id={`field-${def.key}`}
                                 value={currentVal}
                                 onChange={(e) => updateField(def.key, e.target.value)}
-                                className="w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#ecb613]/60 focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#FFEEC8]/60 focus:outline-none"
                               >
                                 <option value="" className="bg-[#09090D]">
                                   — Sin definir —
@@ -513,7 +513,7 @@ export function AdminProviderFieldEditor({
                                 id={`field-${def.key}`}
                                 value={currentVal}
                                 onChange={(e) => updateField(def.key, e.target.value)}
-                                className="w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#ecb613]/60 focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-sm text-[#F4F1EA] focus:border-[#FFEEC8]/60 focus:outline-none"
                               >
                                 <option value="" className="bg-[#09090D]">
                                   — Sin definir —
@@ -531,7 +531,7 @@ export function AdminProviderFieldEditor({
                                 value={currentVal}
                                 onChange={(e) => updateField(def.key, e.target.value)}
                                 placeholder={def.hint ?? (def.type === 'list' ? 'Un elemento por línea' : '')}
-                                className="w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#ecb613]/60 focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#FFEEC8]/60 focus:outline-none"
                               />
                             ) : (
                               <input
@@ -548,7 +548,7 @@ export function AdminProviderFieldEditor({
                                 value={currentVal}
                                 onChange={(e) => updateField(def.key, e.target.value)}
                                 placeholder={def.hint ?? ''}
-                                className="w-full rounded-xl border border-white/10 bg-[#030305] px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#ecb613]/60 focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-[#080807] px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] focus:border-[#FFEEC8]/60 focus:outline-none"
                               />
                             )}
                           </div>

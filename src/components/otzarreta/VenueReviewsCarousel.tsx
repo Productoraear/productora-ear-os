@@ -72,10 +72,10 @@ export default function VenueReviewsCarousel({
             aria-roledescription="carrusel"
             aria-label="Opiniones de parejas reales"
         >
-            <div className="absolute top-0 right-0 w-72 h-72 bg-[#ecb613]/10 rounded-full blur-[110px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-72 h-72 bg-[#FFEEC8]/10 rounded-full blur-[110px] pointer-events-none" />
 
             <div className="relative p-8 sm:p-12 min-h-[320px] flex flex-col justify-between gap-6">
-                <Quote className="w-8 h-8 text-[#ecb613]/40" />
+                <Quote className="w-8 h-8 text-[#FFEEC8]/40" />
 
                 {/* Contenido de la reseña activa */}
                 <div key={index} className="space-y-5">
@@ -84,7 +84,7 @@ export default function VenueReviewsCarousel({
                             <Star
                                 key={i}
                                 className={`w-4 h-4 ${
-                                    i < Math.round(review.rating) ? 'text-[#ecb613] fill-[#ecb613]' : 'text-zinc-700'
+                                    i < Math.round(review.rating) ? 'text-[#FFEEC8] fill-[#FFEEC8]' : 'text-zinc-700'
                                 }`}
                             />
                         ))}
@@ -100,7 +100,7 @@ export default function VenueReviewsCarousel({
                     </p>
 
                     <div className="flex items-center gap-3 pt-2">
-                        <span className="w-9 h-9 rounded-full bg-[#ecb613]/15 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] text-xs font-extrabold">
+                        <span className="w-9 h-9 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] text-xs font-extrabold">
                             {review.author.trim().charAt(0).toUpperCase()}
                         </span>
                         <div>
@@ -117,7 +117,7 @@ export default function VenueReviewsCarousel({
                             type="button"
                             onClick={prev}
                             aria-label="Reseña anterior"
-                            className="w-10 h-10 rounded-xl border border-white/15 text-white hover:border-[#ecb613]/60 hover:bg-white/5 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
+                            className="w-10 h-10 rounded-xl border border-white/15 text-white hover:border-[#FFEEC8]/60 hover:bg-white/5 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
@@ -125,7 +125,7 @@ export default function VenueReviewsCarousel({
                             type="button"
                             onClick={next}
                             aria-label="Reseña siguiente"
-                            className="w-10 h-10 rounded-xl border border-white/15 text-white hover:border-[#ecb613]/60 hover:bg-white/5 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
+                            className="w-10 h-10 rounded-xl border border-white/15 text-white hover:border-[#FFEEC8]/60 hover:bg-white/5 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -134,7 +134,7 @@ export default function VenueReviewsCarousel({
                             onClick={() => setPaused((p) => !p)}
                             aria-label={paused ? 'Reanudar avance automático' : 'Pausar avance automático'}
                             aria-pressed={paused}
-                            className="w-10 h-10 rounded-xl border border-white/15 text-gray-300 hover:text-[#ecb613] hover:border-[#ecb613]/60 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
+                            className="w-10 h-10 rounded-xl border border-white/15 text-gray-300 hover:text-[#FFEEC8] hover:border-[#FFEEC8]/60 transition-all duration-300 ease-out flex items-center justify-center active:scale-95"
                         >
                             {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                         </button>
@@ -151,7 +151,7 @@ export default function VenueReviewsCarousel({
                                 onClick={() => setIndex(i)}
                                 className={`h-2 rounded-full transition-all duration-500 ease-out ${
                                     i === index
-                                        ? 'w-7 bg-[#ecb613]'
+                                        ? 'w-7 bg-[#FFEEC8]'
                                         : 'w-2 bg-white/20 hover:bg-white/40'
                                 }`}
                             />

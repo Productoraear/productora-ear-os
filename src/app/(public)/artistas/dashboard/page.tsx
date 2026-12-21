@@ -122,7 +122,7 @@ export default function ArtistDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-zinc-100 font-sans selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-zinc-100 font-sans selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -153,11 +153,11 @@ export default function ArtistDashboardPage() {
       <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/10 pb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
               <BoltIcon className="w-4 h-4" /> Portal de Artistas & Creadores · EAR OS Incubadora
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-syne tracking-tight">
-              Escalera de Valor & Cabina <span className="text-[#ecb613]">S-Class</span>
+              Escalera de Valor & Cabina <span className="text-[#FFEEC8]">S-Class</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
               De la captación gratuita en cabina a la liquidación directa de cachés ({SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}) y defensa de regalías ante SGAE con firma digital verificada. Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} € y depósito Stripe {DEPOSITO_STRIPE_EUR} €.
@@ -178,7 +178,7 @@ export default function ArtistDashboardPage() {
             <button
               onClick={() => setActiveTier("pro")}
               className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
-                activeTier === "pro" ? "bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25" : "text-zinc-400 hover:text-white"
+                activeTier === "pro" ? "bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25" : "text-zinc-400 hover:text-white"
               }`}
             >
               <SparklesIcon className="w-4 h-4" />
@@ -295,7 +295,7 @@ export default function ArtistDashboardPage() {
                         <div className="flex items-center gap-3">
                           <span className="text-zinc-500 w-5">{idx + 1}</span>
                           <span className="text-white font-semibold">{t.title}</span>
-                          <span className="text-[#ecb613]">({t.artist})</span>
+                          <span className="text-[#FFEEC8]">({t.artist})</span>
                         </div>
                         <span className="text-zinc-400">{t.durationFormatted}</span>
                       </div>
@@ -311,7 +311,7 @@ export default function ArtistDashboardPage() {
                         <span>Muestra de Certificado: {certificate.certificateId}</span>
                       </div>
                       <p className="text-xs font-mono text-zinc-400 mt-1">
-                        Código de verificación: <code className="text-[#ecb613]">{certificate.sha256Proof.substring(0, 32)}...</code>
+                        Código de verificación: <code className="text-[#FFEEC8]">{certificate.sha256Proof.substring(0, 32)}...</code>
                       </p>
                     </div>
 
@@ -340,9 +340,9 @@ export default function ArtistDashboardPage() {
           </div>
 
           {/* Upsell Banner to Pro */}
-          <div className="p-8 rounded-3xl bg-gradient-to-r from-zinc-900 via-black to-[#141208] border border-[#ecb613]/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="p-8 rounded-3xl bg-gradient-to-r from-zinc-900 via-black to-[#141208] border border-[#FFEEC8]/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ecb613] font-bold uppercase mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] font-bold uppercase mb-1">
                 <SparklesIcon className="w-4 h-4" /> Paso Siguiente en la Escalera de Valor
               </div>
               <h3 className="text-2xl font-bold text-white font-syne">
@@ -355,7 +355,7 @@ export default function ArtistDashboardPage() {
 
             <button
               onClick={() => setActiveTier("pro")}
-              className="px-8 py-4 bg-[#ecb613] hover:bg-[#d4a855] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#ecb613]/25 active:scale-95 transition-all flex items-center gap-2 cursor-pointer shrink-0"
+              className="px-8 py-4 bg-[#FFEEC8] hover:bg-[#BDBAB3] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-[#FFEEC8]/25 active:scale-95 transition-all flex items-center gap-2 cursor-pointer shrink-0"
             >
               <span>Ver Beneficios Pro</span>
               <ArrowRightIcon className="w-4 h-4" />
@@ -374,7 +374,7 @@ export default function ArtistDashboardPage() {
             
             {/* Beneficios S-Class Pro */}
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                 <CheckBadgeIcon className="w-4 h-4" /> Operativa S-Class Completa
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
@@ -386,7 +386,7 @@ export default function ArtistDashboardPage() {
 
               <div className="space-y-4 pt-2">
                 <div className="p-4 rounded-2xl bg-zinc-900/80 border border-white/10 flex items-start gap-4">
-                  <div className="p-2 rounded-xl bg-[#ecb613]/10 text-[#ecb613] shrink-0">
+                  <div className="p-2 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] shrink-0">
                     <LockOpenIcon className="w-5 h-5" />
                   </div>
                   <div>
@@ -424,20 +424,20 @@ export default function ArtistDashboardPage() {
             </div>
 
             {/* Formulario & Checkout de Activación Pro */}
-            <div className="bg-gradient-to-b from-zinc-900 to-black p-8 sm:p-10 rounded-3xl border border-[#ecb613]/50 shadow-2xl shadow-[#ecb613]/10 space-y-6">
+            <div className="bg-gradient-to-b from-zinc-900 to-black p-8 sm:p-10 rounded-3xl border border-[#FFEEC8]/50 shadow-2xl shadow-[#FFEEC8]/10 space-y-6">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-mono text-[#ecb613] font-bold uppercase">Suscripción Profesional</span>
+                  <span className="text-xs font-mono text-[#FFEEC8] font-bold uppercase">Suscripción Profesional</span>
                   <div className="inline-flex p-1 bg-black rounded-lg border border-white/10 text-[11px] font-mono">
                     <button
                       onClick={() => setArtistForm({ ...artistForm, billingCycle: "monthly" })}
-                      className={`px-2.5 py-1 rounded ${artistForm.billingCycle === "monthly" ? "bg-[#ecb613] text-black font-bold" : "text-zinc-400"}`}
+                      className={`px-2.5 py-1 rounded ${artistForm.billingCycle === "monthly" ? "bg-[#FFEEC8] text-black font-bold" : "text-zinc-400"}`}
                     >
                       10 €/mes
                     </button>
                     <button
                       onClick={() => setArtistForm({ ...artistForm, billingCycle: "yearly" })}
-                      className={`px-2.5 py-1 rounded ${artistForm.billingCycle === "yearly" ? "bg-[#ecb613] text-black font-bold" : "text-zinc-400"}`}
+                      className={`px-2.5 py-1 rounded ${artistForm.billingCycle === "yearly" ? "bg-[#FFEEC8] text-black font-bold" : "text-zinc-400"}`}
                     >
                       99 €/año (-20%)
                     </button>
@@ -457,7 +457,7 @@ export default function ArtistDashboardPage() {
                     value={artistForm.artisticName}
                     onChange={(e) => setArtistForm({ ...artistForm, artisticName: e.target.value })}
                     placeholder="Ej: DJ Edwin Agudelo"
-                    className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#ecb613] outline-none"
+                    className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#FFEEC8] outline-none"
                   />
                 </div>
 
@@ -469,7 +469,7 @@ export default function ArtistDashboardPage() {
                       value={artistForm.nifDni}
                       onChange={(e) => setArtistForm({ ...artistForm, nifDni: e.target.value })}
                       placeholder="71758247K"
-                      className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                   <div>
@@ -479,7 +479,7 @@ export default function ArtistDashboardPage() {
                       value={artistForm.sgaeCode}
                       onChange={(e) => setArtistForm({ ...artistForm, sgaeCode: e.target.value })}
                       placeholder="SGAE-2026-0988"
-                      className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#ecb613] outline-none"
+                      className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -491,7 +491,7 @@ export default function ArtistDashboardPage() {
                     value={artistForm.email}
                     onChange={(e) => setArtistForm({ ...artistForm, email: e.target.value })}
                     placeholder="booking@productoraear.com"
-                    className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#ecb613] outline-none"
+                    className="w-full bg-black border border-white/10 rounded-xl p-3 text-white focus:border-[#FFEEC8] outline-none"
                   />
                 </div>
               </div>
@@ -500,7 +500,7 @@ export default function ArtistDashboardPage() {
                 <button
                   onClick={handleUpgradeToPro}
                   disabled={checkoutLoading}
-                  className="w-full py-4 bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-xl shadow-[#ecb613]/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-xl shadow-[#FFEEC8]/25 hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <CheckBadgeIcon className="w-5 h-5" />
                   <span>{checkoutLoading ? "Conectando Stripe Billing..." : `Activar Categoría Pro (${artistForm.billingCycle === "yearly" ? "99 €/año" : "10 €/mes"})`}</span>

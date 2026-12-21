@@ -59,11 +59,11 @@ export default function ProhibitedSongsPage() {
       {/* HERO */}
       <section id="hero" className="relative w-full overflow-x-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
-          <span className="text-[#ecb613] text-xs font-mono tracking-[0.4em] uppercase">
+          <span className="text-[#FFEEC8] text-xs font-mono tracking-[0.4em] uppercase">
             Filtro musical S-Class
           </span>
           <h1 className="font-syne text-4xl sm:text-6xl font-bold tracking-tight text-white mt-4 leading-none">
-            Bóveda de Canciones <span className="text-[#ecb613]">Prohibidas</span>
+            Bóveda de Canciones <span className="text-[#FFEEC8]">Prohibidas</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base sm:text-lg text-zinc-400">
             La herramienta definitiva para novios, DJs y fincas de alta gala: veta los temas que no

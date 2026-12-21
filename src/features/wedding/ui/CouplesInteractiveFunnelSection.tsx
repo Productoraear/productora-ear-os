@@ -18,8 +18,8 @@ export function CouplesInteractiveFunnelSection() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
-            <span className="text-[10px] font-mono font-black uppercase tracking-widest text-[#ecb613]">
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
+            <span className="text-[10px] font-mono font-black uppercase tracking-widest text-[#FFEEC8]">
               EXPERIENCIA INTERACTIVA EN DIRECTO
             </span>
           </div>
@@ -41,7 +41,7 @@ export function CouplesInteractiveFunnelSection() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2 ${
               activeTab === 'funnel'
-                ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -54,7 +54,7 @@ export function CouplesInteractiveFunnelSection() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2 ${
               activeTab === 'tinder'
-                ? 'bg-[#ecb613] text-black shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                ? 'bg-[#FFEEC8] text-black shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -64,7 +64,7 @@ export function CouplesInteractiveFunnelSection() {
       </div>
 
       {/* Interactive Experience Container */}
-      <div className="relative rounded-3xl bg-[#07070a] border border-[#ecb613]/25 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+      <div className="relative rounded-3xl bg-[#07070a] border border-[#FFEEC8]/25 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
         {activeTab === 'funnel' ? (
           <div className="p-2 sm:p-4">
             <SequentialFunnelSClass />

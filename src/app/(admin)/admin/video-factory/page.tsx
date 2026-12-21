@@ -34,7 +34,7 @@ const RemotionPlayer = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-full flex items-center justify-center bg-[#050505] text-[#777] font-mono text-xs">
-        <Loader2 className="w-6 h-6 animate-spin text-[#ecb613] mr-3" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#FFEEC8] mr-3" />
         INICIALIZANDO MOTOR REMOTION NLE 60 FPS...
       </div>
     ),
@@ -43,9 +43,9 @@ const RemotionPlayer = dynamic(
 
 // Presets de Color DaVinci
 const COLOR_PRESETS = [
-  { id: "gold", name: "Gala Gold VIP", accent: "#ecb613", b: 1, c: 1.1, s: 1.15, temp: 20 },
-  { id: "cyber", name: "Cyberpunk 2077", accent: "#ecb613", b: 1.05, c: 1.25, s: 1.35, temp: -25 },
-  { id: "ruby", name: "Ruby Luxury", accent: "#D94F4F", b: 0.95, c: 1.2, s: 1.2, temp: 15 },
+  { id: "gold", name: "Gala Gold VIP", accent: "#FFEEC8", b: 1, c: 1.1, s: 1.15, temp: 20 },
+  { id: "cyber", name: "Cyberpunk 2077", accent: "#FFEEC8", b: 1.05, c: 1.25, s: 1.35, temp: -25 },
+  { id: "ruby", name: "Ruby Luxury", accent: "#E5412D", b: 0.95, c: 1.2, s: 1.2, temp: 15 },
   { id: "vimume", name: "VIMUME 40Hz", accent: "#10b981", b: 1, c: 1, s: 0.95, temp: -15 },
   { id: "noir", name: "Titanium Noir", accent: "#ffffff", b: 1, c: 1.3, s: 0.1, temp: 0 },
 ];
@@ -449,7 +449,7 @@ export default function VideoFactoryProDashboard() {
 
   return (
     <div 
-      className="h-screen bg-[#020202] text-[#A0A0A0] font-sans flex flex-col selection:bg-[#ecb613] selection:text-black overflow-hidden" 
+      className="h-screen bg-[#020202] text-[#A0A0A0] font-sans flex flex-col selection:bg-[#FFEEC8] selection:text-black overflow-hidden" 
       onClick={() => setActiveMenu(null)}
     >
       {/* Audio oculto para preview */}
@@ -458,7 +458,7 @@ export default function VideoFactoryProDashboard() {
       {/* 1. Header Superior S-Class */}
       <header className="h-12 bg-[#09090c] border-b border-[#1c1c24] flex items-center justify-between px-4 shrink-0 z-40 relative">
         <div className="flex items-center gap-3">
-          <Clapperboard className="w-5 h-5 text-[#ecb613]" />
+          <Clapperboard className="w-5 h-5 text-[#FFEEC8]" />
           <span className="font-extrabold text-white tracking-widest text-xs">
             EAR OS // REAL SITUATIONS STUDIO S-CLASS
           </span>
@@ -473,7 +473,7 @@ export default function VideoFactoryProDashboard() {
                 onClick={() => setActiveMenu(activeMenu === "arcs" ? null : "arcs")}
                 className="px-2.5 py-1 rounded bg-[#161622] hover:bg-[#202030] text-white border border-[#2a2a3a] text-xs transition-colors flex items-center gap-1.5 font-bold"
               >
-                <Layers className="w-3.5 h-3.5 text-[#ecb613]" />
+                <Layers className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 Arcos Narrativos Reales <ChevronDown className="w-3 h-3 opacity-60" />
               </button>
               {activeMenu === "arcs" && (
@@ -499,7 +499,7 @@ export default function VideoFactoryProDashboard() {
               className="px-2.5 py-1 rounded hover:bg-white/5 text-[#999] hover:text-white flex items-center gap-1.5 transition-colors"
               title="Abrir carpeta de exportaciones en Desktop"
             >
-              <FolderOpen className="w-3.5 h-3.5 text-[#ecb613]" /> Salidas en Desktop
+              <FolderOpen className="w-3.5 h-3.5 text-[#FFEEC8]" /> Salidas en Desktop
             </a>
           </div>
         </div>
@@ -526,7 +526,7 @@ export default function VideoFactoryProDashboard() {
 
           <button 
             onClick={() => setActiveInspectorTab("deliver")}
-            className="px-3.5 py-1.5 bg-[#ecb613] hover:bg-[#ffe359] text-black text-xs font-black tracking-wider uppercase rounded shadow-[0_0_15px_rgba(236,182,19,0.35)] transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 bg-[#FFEEC8] hover:bg-[#ffe359] text-black text-xs font-black tracking-wider uppercase rounded shadow-[0_0_15px_rgba(236,182,19,0.35)] transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> RENDER MASTER
           </button>
@@ -541,7 +541,7 @@ export default function VideoFactoryProDashboard() {
           
           <div className="h-10 bg-[#0c0c10] border-b border-[#1c1c24] flex items-center justify-between px-3">
             <span className="text-[11px] font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <Camera className="w-3.5 h-3.5 text-[#ecb613]" /> Situaciones Reales (Banana)
+              <Camera className="w-3.5 h-3.5 text-[#FFEEC8]" /> Situaciones Reales (Banana)
             </span>
             <span className="text-[9px] font-mono text-[#888]">{filteredSituations.length} situaciones</span>
           </div>
@@ -560,7 +560,7 @@ export default function VideoFactoryProDashboard() {
                 onClick={() => setSituationsCategory(cat.id)}
                 className={`px-2 py-1 rounded text-[10px] font-bold shrink-0 transition-colors ${
                   situationsCategory === cat.id
-                    ? "bg-[#ecb613] text-black"
+                    ? "bg-[#FFEEC8] text-black"
                     : "text-[#888] hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -579,12 +579,12 @@ export default function VideoFactoryProDashboard() {
                   onClick={() => applyRealSituationToActiveScene(sit)}
                   className={`p-3 rounded-lg border transition-all cursor-pointer space-y-2 group ${
                     isSelected
-                      ? "bg-[#141420] border-[#ecb613] shadow-md"
+                      ? "bg-[#141420] border-[#FFEEC8] shadow-md"
                       : "bg-[#0b0b10] border-[#1c1c28] hover:border-[#333346]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-white font-bold text-xs group-hover:text-[#ecb613] transition-colors leading-snug">
+                    <span className="text-white font-bold text-xs group-hover:text-[#FFEEC8] transition-colors leading-snug">
                       {sit.title}
                     </span>
                     <span 
@@ -624,19 +624,19 @@ export default function VideoFactoryProDashboard() {
           {/* Resumen del Pie */}
           <div className="p-2.5 bg-[#09090d] border-t border-[#1c1c24] text-[10px] text-[#666] font-mono flex items-center justify-between">
             <span>SITUACIÓN ACTIVA:</span>
-            <span className="text-[#ecb613] font-bold truncate max-w-[150px]">{selectedSituation.title}</span>
+            <span className="text-[#FFEEC8] font-bold truncate max-w-[150px]">{selectedSituation.title}</span>
           </div>
 
         </div>
 
         {/* CENTRO: CANVAS MONITOR & MULTI-TRACK TIMELINE */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#030305]">
+        <div className="flex-1 flex flex-col min-w-0 bg-[#080807]">
           
           {/* Barra Superior del Canvas */}
           <div className="h-9 bg-[#08080c] border-b border-[#1c1c24] flex items-center justify-between px-4 text-xs font-mono">
             <div className="flex items-center gap-4 text-[#888]">
               <span className="text-white font-bold flex items-center gap-1.5">
-                <Monitor className="w-3.5 h-3.5 text-[#ecb613]" /> 
+                <Monitor className="w-3.5 h-3.5 text-[#FFEEC8]" /> 
                 CANVAS: {compositionDimensions.width}x{compositionDimensions.height} ({aspectRatio})
               </span>
               <span>@ 60 FPS MASTER</span>
@@ -647,7 +647,7 @@ export default function VideoFactoryProDashboard() {
               <button
                 onClick={() => setAspectRatio("16:9")}
                 className={`px-2 py-0.5 text-[10px] rounded flex items-center gap-1 ${
-                  aspectRatio === "16:9" ? "bg-[#ecb613] text-black font-bold" : "text-[#888] hover:text-white"
+                  aspectRatio === "16:9" ? "bg-[#FFEEC8] text-black font-bold" : "text-[#888] hover:text-white"
                 }`}
                 title="16:9 Horizontal"
               >
@@ -656,7 +656,7 @@ export default function VideoFactoryProDashboard() {
               <button
                 onClick={() => setAspectRatio("9:16")}
                 className={`px-2 py-0.5 text-[10px] rounded flex items-center gap-1 ${
-                  aspectRatio === "9:16" ? "bg-[#ecb613] text-black font-bold" : "text-[#888] hover:text-white"
+                  aspectRatio === "9:16" ? "bg-[#FFEEC8] text-black font-bold" : "text-[#888] hover:text-white"
                 }`}
                 title="9:16 Vertical"
               >
@@ -665,7 +665,7 @@ export default function VideoFactoryProDashboard() {
               <button
                 onClick={() => setAspectRatio("1:1")}
                 className={`px-2 py-0.5 text-[10px] rounded flex items-center gap-1 ${
-                  aspectRatio === "1:1" ? "bg-[#ecb613] text-black font-bold" : "text-[#888] hover:text-white"
+                  aspectRatio === "1:1" ? "bg-[#FFEEC8] text-black font-bold" : "text-[#888] hover:text-white"
                 }`}
                 title="1:1 Cuadrado"
               >
@@ -717,7 +717,7 @@ export default function VideoFactoryProDashboard() {
                   onClick={addScene}
                   className="px-2.5 py-1 bg-[#1a1a26] hover:bg-[#252538] text-white border border-[#2d2d3e] rounded text-[11px] font-bold flex items-center gap-1 transition-colors"
                 >
-                  <Plus className="w-3 h-3 text-[#ecb613]" /> Nueva Situación
+                  <Plus className="w-3 h-3 text-[#FFEEC8]" /> Nueva Situación
                 </button>
                 <button
                   onClick={() => duplicateScene(selectedSceneIndex)}
@@ -755,7 +755,7 @@ export default function VideoFactoryProDashboard() {
 
               <div className="flex items-center gap-3 text-[#888]">
                 <span>TIMECODE: <strong className="text-white">00:00:00:00</strong></span>
-                <span>TOTAL: <strong className="text-[#ecb613]">{totalDurationSeconds}s ({totalDurationFrames}f)</strong></span>
+                <span>TOTAL: <strong className="text-[#FFEEC8]">{totalDurationSeconds}s ({totalDurationFrames}f)</strong></span>
               </div>
             </div>
 
@@ -796,7 +796,7 @@ export default function VideoFactoryProDashboard() {
               {/* PISTA V2: SUBTÍTULOS NARRATIVOS (CAPTIONS) */}
               <div className="flex h-8 bg-[#101017] rounded border border-[#1e1e28] overflow-hidden">
                 <div className="w-32 bg-[#151520] border-r border-[#22222e] flex items-center px-2 gap-2 text-[10px] font-bold text-white/80 shrink-0">
-                  <Subtitles className="w-3 h-3 text-[#ecb613]" /> V2 NARRATIVA
+                  <Subtitles className="w-3 h-3 text-[#FFEEC8]" /> V2 NARRATIVA
                 </div>
                 <div className="flex-1 relative bg-[#07070a] flex items-center px-1 gap-1">
                   {scenes.map((sc, i) => {
@@ -805,7 +805,7 @@ export default function VideoFactoryProDashboard() {
                       <div
                         key={sc.id || i}
                         style={{ width: `${widthPercent}%` }}
-                        className="h-6 bg-[#ecb613]/15 border border-[#ecb613]/40 rounded px-2 flex items-center text-[9px] text-[#ecb613] truncate"
+                        className="h-6 bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 rounded px-2 flex items-center text-[9px] text-[#FFEEC8] truncate"
                       >
                         {sc.captionText || "SIN NARRATIVA"}
                       </div>
@@ -878,7 +878,7 @@ export default function VideoFactoryProDashboard() {
                     isActive
                       ? tab.highlight 
                         ? "bg-purple-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.5)]"
-                        : "bg-[#ecb613] text-black shadow-sm"
+                        : "bg-[#FFEEC8] text-black shadow-sm"
                       : tab.highlight
                         ? "text-purple-400 border border-purple-500/30 hover:bg-purple-950/40"
                         : "text-[#888] hover:text-white hover:bg-white/5"
@@ -899,9 +899,9 @@ export default function VideoFactoryProDashboard() {
                 <div className="p-3 bg-[#11111a] border border-[#222238] rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-extrabold text-white text-xs flex items-center gap-1.5">
-                      <Clapperboard className="w-4 h-4 text-[#ecb613]" /> {selectedSituation.title}
+                      <Clapperboard className="w-4 h-4 text-[#FFEEC8]" /> {selectedSituation.title}
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30">
                       SITUACIÓN REAL
                     </span>
                   </div>
@@ -926,7 +926,7 @@ export default function VideoFactoryProDashboard() {
                     rows={2}
                     value={activeScene.captionText || selectedSituation.storytellingCaption}
                     onChange={(e) => updateActiveScene({ captionText: e.target.value })}
-                    className="w-full bg-[#121218] border border-[#242432] rounded p-2.5 text-white text-xs outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#121218] border border-[#242432] rounded p-2.5 text-white text-xs outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -959,7 +959,7 @@ export default function VideoFactoryProDashboard() {
                 {/* Banana Prompt Visual */}
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-white/70 uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#ecb613]" /> Banana Prompt Visual (Situación Real)
+                    <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8]" /> Banana Prompt Visual (Situación Real)
                   </label>
                   <textarea
                     rows={5}
@@ -1046,7 +1046,7 @@ export default function VideoFactoryProDashboard() {
                       }
                       className="px-2 py-1 bg-[#1a1a26] hover:bg-[#252538] border border-[#333346] rounded text-[10px] text-[#ccc] flex items-center gap-1 cursor-pointer"
                     >
-                      <Dices className="w-3 h-3 text-[#ecb613]" /> Siguiente semilla
+                      <Dices className="w-3 h-3 text-[#FFEEC8]" /> Siguiente semilla
                     </button>
                   </div>
                 </div>
@@ -1216,7 +1216,7 @@ export default function VideoFactoryProDashboard() {
                       max="15"
                       value={activeScene.durationInSeconds}
                       onChange={(e) => updateActiveScene({ durationInSeconds: Number(e.target.value) })}
-                      className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-1.5 text-white font-mono text-xs outline-none focus:border-[#ecb613]"
+                      className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-1.5 text-white font-mono text-xs outline-none focus:border-[#FFEEC8]"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1278,7 +1278,7 @@ export default function VideoFactoryProDashboard() {
                     type="text"
                     value={activeScene.titleText}
                     onChange={(e) => updateActiveScene({ titleText: e.target.value })}
-                    className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-2 text-white font-bold text-sm outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-2 text-white font-bold text-sm outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -1319,7 +1319,7 @@ export default function VideoFactoryProDashboard() {
                     type="text"
                     value={activeScene.subtitleText}
                     onChange={(e) => updateActiveScene({ subtitleText: e.target.value })}
-                    className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-2 text-white text-xs outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#121218] border border-[#242432] rounded px-3 py-2 text-white text-xs outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -1334,7 +1334,7 @@ export default function VideoFactoryProDashboard() {
                     type="checkbox"
                     checked={videoProps.showCaptions ?? true}
                     onChange={(e) => setVideoProps((p) => ({ ...p, showCaptions: e.target.checked }))}
-                    className="accent-[#ecb613] w-4 h-4 cursor-pointer"
+                    className="accent-[#FFEEC8] w-4 h-4 cursor-pointer"
                   />
                 </div>
 
@@ -1344,7 +1344,7 @@ export default function VideoFactoryProDashboard() {
                     rows={3}
                     value={activeScene.captionText || ""}
                     onChange={(e) => updateActiveScene({ captionText: e.target.value })}
-                    className="w-full bg-[#121218] border border-[#242432] rounded p-2.5 text-white text-xs outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#121218] border border-[#242432] rounded p-2.5 text-white text-xs outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -1353,13 +1353,13 @@ export default function VideoFactoryProDashboard() {
                   <div className="flex items-center gap-3">
                     <input
                       type="color"
-                      value={videoProps.captionHighlightColor || "#ecb613"}
+                      value={videoProps.captionHighlightColor || "#FFEEC8"}
                       onChange={(e) => setVideoProps((p) => ({ ...p, captionHighlightColor: e.target.value }))}
                       className="w-10 h-10 rounded border border-[#333] cursor-pointer bg-transparent"
                     />
                     <input
                       type="text"
-                      value={videoProps.captionHighlightColor || "#ecb613"}
+                      value={videoProps.captionHighlightColor || "#FFEEC8"}
                       onChange={(e) => setVideoProps((p) => ({ ...p, captionHighlightColor: e.target.value }))}
                       className="flex-1 bg-[#121218] border border-[#242432] rounded px-3 py-2 text-white font-mono text-xs uppercase"
                     />
@@ -1410,7 +1410,7 @@ export default function VideoFactoryProDashboard() {
                       step="0.05"
                       value={videoProps.brightness ?? 1}
                       onChange={(e) => setVideoProps((p) => ({ ...p, brightness: Number(e.target.value) }))}
-                      className="w-full accent-[#ecb613]"
+                      className="w-full accent-[#FFEEC8]"
                     />
                   </div>
 
@@ -1426,7 +1426,7 @@ export default function VideoFactoryProDashboard() {
                       step="0.05"
                       value={videoProps.contrast ?? 1}
                       onChange={(e) => setVideoProps((p) => ({ ...p, contrast: Number(e.target.value) }))}
-                      className="w-full accent-[#ecb613]"
+                      className="w-full accent-[#FFEEC8]"
                     />
                   </div>
 
@@ -1451,7 +1451,7 @@ export default function VideoFactoryProDashboard() {
                       type="checkbox"
                       checked={videoProps.letterbox ?? false}
                       onChange={(e) => setVideoProps((p) => ({ ...p, letterbox: e.target.checked }))}
-                      className="accent-[#ecb613] w-4 h-4 cursor-pointer"
+                      className="accent-[#FFEEC8] w-4 h-4 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -1463,7 +1463,7 @@ export default function VideoFactoryProDashboard() {
               <div className="space-y-4">
                 <div className="p-3 bg-[#12121c] border border-[#232334] rounded-lg space-y-3">
                   <h4 className="text-white font-bold text-xs flex items-center gap-2">
-                    <HardDrive className="w-4 h-4 text-[#ecb613]" /> Exportación Master Storyboard
+                    <HardDrive className="w-4 h-4 text-[#FFEEC8]" /> Exportación Master Storyboard
                   </h4>
 
                   <div className="space-y-1">
@@ -1489,7 +1489,7 @@ export default function VideoFactoryProDashboard() {
                   <div className="grid grid-cols-2 gap-2 pt-2">
                     <div className="space-y-1">
                       <label className="text-[9px] text-[#777] uppercase">Duración Master</label>
-                      <div className="w-full bg-[#0a0a0f] border border-[#22222e] rounded p-1 text-[#ecb613] font-bold text-[11px] text-center">
+                      <div className="w-full bg-[#0a0a0f] border border-[#22222e] rounded p-1 text-[#FFEEC8] font-bold text-[11px] text-center">
                         {totalDurationSeconds}s ({totalDurationFrames}f)
                       </div>
                     </div>
@@ -1505,7 +1505,7 @@ export default function VideoFactoryProDashboard() {
                 <button
                   onClick={handleTriggerRender}
                   disabled={renderStatus === "rendering"}
-                  className="w-full py-3.5 bg-[#ecb613] hover:bg-[#ffe359] text-black font-black text-xs uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(236,182,19,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 bg-[#FFEEC8] hover:bg-[#ffe359] text-black font-black text-xs uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(236,182,19,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {renderStatus === "rendering" ? (
                     <>

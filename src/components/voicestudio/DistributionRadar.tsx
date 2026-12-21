@@ -66,9 +66,9 @@ type TabId = "agregadora" | "radar";
 
 const PLATFORM_ACCENTS: Record<string, string> = {
   Spotify: "#10B981",
-  "YouTube Music": "#D94F4F",
-  TikTok: "#ecb613",
-  "Instagram Reels": "#ecb613",
+  "YouTube Music": "#E5412D",
+  TikTok: "#FFEEC8",
+  "Instagram Reels": "#FFEEC8",
 };
 
 function DistributionRadarContent() {
@@ -117,7 +117,7 @@ function DistributionRadarContent() {
       {/* Encabezado */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#ecb613]">
+          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-[#FFEEC8]">
             <Globe2 size={12} />
             Distribución & Métricas
           </div>
@@ -133,7 +133,7 @@ function DistributionRadarContent() {
               type="button"
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors ${
-                activeTab === tab ? "bg-[#ecb613] text-black" : "text-zinc-400 hover:text-white"
+                activeTab === tab ? "bg-[#FFEEC8] text-black" : "text-zinc-400 hover:text-white"
               }`}
             >
               {tab === "agregadora" ? "Agregadora DDEX" : "Radar Métricas"}
@@ -154,7 +154,7 @@ function DistributionRadarContent() {
                 <input
                   value={release.title}
                   onChange={(e) => setRelease((r) => ({ ...r, title: e.target.value }))}
-                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
                 />
               </div>
               <div>
@@ -164,7 +164,7 @@ function DistributionRadarContent() {
                 <input
                   value={release.artist}
                   onChange={(e) => setRelease((r) => ({ ...r, artist: e.target.value }))}
-                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
                 />
               </div>
             </div>
@@ -176,7 +176,7 @@ function DistributionRadarContent() {
               <input
                 value={release.album}
                 onChange={(e) => setRelease((r) => ({ ...r, album: e.target.value }))}
-                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
               />
             </div>
 
@@ -188,7 +188,7 @@ function DistributionRadarContent() {
                 <input
                   value={release.genre}
                   onChange={(e) => setRelease((r) => ({ ...r, genre: e.target.value }))}
-                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
                 />
               </div>
               <div>
@@ -201,7 +201,7 @@ function DistributionRadarContent() {
                   max={900}
                   value={release.durationSeconds}
                   onChange={(e) => setRelease((r) => ({ ...r, durationSeconds: Number(e.target.value) }))}
-                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#ecb613]/60"
+                  className="w-full bg-[#0D0D15] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FFEEC8]/60"
                 />
               </div>
             </div>
@@ -225,7 +225,7 @@ function DistributionRadarContent() {
                   {manifest.splitSovereign.artista}% Artista · {manifest.splitSovereign.earOs}% EAR OS · {manifest.splitSovereign.vimume}% VIMUME
                 </p>
               </div>
-              <Disc3 className="text-[#ecb613]" size={20} />
+              <Disc3 className="text-[#FFEEC8]" size={20} />
             </div>
 
             {/* Acciones */}
@@ -233,7 +233,7 @@ function DistributionRadarContent() {
               <button
                 type="button"
                 onClick={downloadXml}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#ecb613] px-4 py-2.5 text-sm font-bold text-black hover:bg-[#f2c936] transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-2.5 text-sm font-bold text-black hover:bg-[#f2c936] transition-colors"
               >
                 <Download size={16} />
                 Exportar DDEX XML
@@ -241,7 +241,7 @@ function DistributionRadarContent() {
               <button
                 type="button"
                 onClick={copyManifest}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#ecb613]/60 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#FFEEC8]/60 transition-colors"
               >
                 <Copy size={16} />
                 Copiar Manifiesto
@@ -263,13 +263,13 @@ function DistributionRadarContent() {
                     {item.valid ? (
                       <CheckCircle2 size={18} className="text-[#10B981]" />
                     ) : (
-                      <XCircle size={18} className="text-[#D94F4F]" />
+                      <XCircle size={18} className="text-[#E5412D]" />
                     )}
                   </div>
                   {item.issues.length > 0 && (
                     <ul className="mt-2 space-y-1">
                       {item.issues.map((issue) => (
-                        <li key={issue} className="text-xs font-mono text-[#D94F4F]">
+                        <li key={issue} className="text-xs font-mono text-[#E5412D]">
                           · {issue}
                         </li>
                       ))}
@@ -300,7 +300,7 @@ function DistributionRadarContent() {
                 radar.trend === "ascendente"
                   ? "text-[#10B981]"
                   : radar.trend === "descendente"
-                  ? "text-[#D94F4F]"
+                  ? "text-[#E5412D]"
                   : "text-zinc-400"
               }`}
             >
@@ -330,13 +330,13 @@ function DistributionRadarContent() {
             </div>
             <div className="rounded-xl border border-white/10 bg-[#0D0D15] p-4">
               <p className="text-[10px] font-mono text-zinc-500">Virality</p>
-              <p className="text-2xl font-bold text-[#ecb613] font-mono">{radar.avgViralityScore}</p>
+              <p className="text-2xl font-bold text-[#FFEEC8] font-mono">{radar.avgViralityScore}</p>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3">
             {radar.profiles.map((profile) => {
-              const accent = PLATFORM_ACCENTS[profile.platform] || "#ecb613";
+              const accent = PLATFORM_ACCENTS[profile.platform] || "#FFEEC8";
               return (
                 <motion.div
                   key={profile.platform}

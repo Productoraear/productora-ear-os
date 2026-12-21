@@ -19,24 +19,24 @@ export const EdwinCouponBanner: React.FC = () => {
   return (
     <section className="py-16 px-6 bg-gradient-to-b from-[#050505] via-[#0b0b10] to-[#050505] relative overflow-hidden">
       {/* Resplandor dorado */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#ecb613]/10 via-[#ecb613]/5 to-transparent blur-[140px] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FFEEC8]/10 via-[#FFEEC8]/5 to-transparent blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="rounded-[3rem] bg-gradient-to-br from-[#121218] via-[#09090d] to-black border-2 border-[#ecb613]/30 p-8 md:p-14 shadow-[0_20px_80px_rgba(236,182,19,0.15)] relative overflow-hidden">
+        <div className="rounded-[3rem] bg-gradient-to-br from-[#121218] via-[#09090d] to-black border-2 border-[#FFEEC8]/30 p-8 md:p-14 shadow-[0_20px_80px_rgba(236,182,19,0.15)] relative overflow-hidden">
           
           {/* Badge decorativo de esquina */}
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#ecb613]/10 rounded-full blur-[40px] pointer-events-none" />
+          <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#FFEEC8]/10 rounded-full blur-[40px] pointer-events-none" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             {/* TEXTO Y OFERTA */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613] text-[9px] font-black uppercase tracking-[0.4em]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8] text-[9px] font-black uppercase tracking-[0.4em]">
                 <Gift size={14} /> Oferta Especial de Bienvenida
               </div>
 
               <h3 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne leading-none">
-                Bono Directo de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-amber-300">150€ en Complementos</span>
+                Bono Directo de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-amber-300">150€ en Complementos</span>
               </h3>
 
               <p className="text-white/70 text-sm md:text-base leading-relaxed">
@@ -45,15 +45,15 @@ export const EdwinCouponBanner: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5 text-xs text-white/80">
-                  <CheckCircle size={14} className="text-[#ecb613] shrink-0" />
+                  <CheckCircle size={14} className="text-[#FFEEC8] shrink-0" />
                   <span>Arreglos Florales de Gala</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5 text-xs text-white/80">
-                  <CheckCircle size={14} className="text-[#ecb613] shrink-0" />
+                  <CheckCircle size={14} className="text-[#FFEEC8] shrink-0" />
                   <span>Sombrero Charro de Regalo</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-2.5 text-xs text-white/80">
-                  <CheckCircle size={14} className="text-[#ecb613] shrink-0" />
+                  <CheckCircle size={14} className="text-[#FFEEC8] shrink-0" />
                   <span>Canción / Letra Inédita</span>
                 </div>
               </div>
@@ -70,7 +70,7 @@ export const EdwinCouponBanner: React.FC = () => {
                 className={`w-full py-3.5 px-4 rounded-xl border font-mono font-black text-sm tracking-wider flex items-center justify-between cursor-pointer transition-all duration-300 ${
                   copied 
                     ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.3)]' 
-                    : 'bg-white/5 border-[#ecb613]/40 text-[#ecb613] hover:bg-white/10'
+                    : 'bg-white/5 border-[#FFEEC8]/40 text-[#FFEEC8] hover:bg-white/10'
                 }`}
               >
                 <span>{copied ? "¡COPIADO!" : couponCode}</span>
@@ -91,7 +91,7 @@ export const EdwinCouponBanner: React.FC = () => {
                 href={`https://wa.me/34693693048?text=Hola%20Edwin,%20deseo%20aplicar%20el%20cupón%20${couponCode}%20de%20150€%20en%20complementos%20para%20mi%20evento.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 rounded-2xl bg-[#ecb613] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-105 transition-transform shadow-[0_0_30px_rgba(236,182,19,0.3)] active:scale-95"
+                className="w-full py-4 rounded-2xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-105 transition-transform shadow-[0_0_30px_rgba(236,182,19,0.3)] active:scale-95"
               >
                 <span>Aplicar Cupón 150€</span>
                 <ArrowRight size={16} />

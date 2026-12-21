@@ -115,7 +115,7 @@ function engineView(engine: string | null): { label: string; tone: EngineTone } 
 const TONE_CLASS: Record<EngineTone, string> = {
   local: 'border-cyan-400/40 bg-cyan-400/10 text-cyan-300',
   cloud: 'border-violet-400/40 bg-violet-400/10 text-violet-300',
-  safe: 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]',
+  safe: 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]',
 };
 
 const TONE_ICON: Record<EngineTone, typeof Cpu> = {
@@ -437,7 +437,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="master-voice-forge-title" className="flex items-center gap-2 text-base font-bold text-white">
-            <Mic className="h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+            <Mic className="h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
             Habla y te preparo la orden
           </h2>
           <p className="mt-1 max-w-xl text-xs text-zinc-400">
@@ -447,7 +447,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
         </div>
 
         {contextHint ? (
-          <span className="max-w-full truncate rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/10 px-2 py-1 text-[10px] text-[#ecb613]">
+          <span className="max-w-full truncate rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-1 text-[10px] text-[#FFEEC8]">
             Contexto: {contextHint}
           </span>
         ) : null}
@@ -468,7 +468,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
                 aria-pressed={active}
                 className={`flex min-h-[44px] flex-col items-start justify-center gap-0.5 rounded-xl border px-3 py-2 text-left transition-colors ${
                   active
-                    ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-white'
+                    ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 text-white'
                     : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:bg-white/[0.06]'
                 }`}
               >
@@ -490,7 +490,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
           onChange={(event) => setOrder(event.target.value)}
           rows={5}
           placeholder="Ejemplo: en la boda de la finca de Toledo del 14 de noviembre quiero subir el precio del solista y dejar claro el depósito de 100 euros."
-          className="w-full resize-y rounded-xl border border-white/10 bg-[#050508] p-3 pb-14 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-[#ecb613]/60 focus:outline-none"
+          className="w-full resize-y rounded-xl border border-white/10 bg-[#050508] p-3 pb-14 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 focus:border-[#FFEEC8]/60 focus:outline-none"
         />
 
         <div className="absolute inset-x-2 bottom-2 flex flex-wrap items-center justify-between gap-2">
@@ -501,7 +501,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
                 onClick={toggleListening}
                 aria-pressed={isListening}
                 className={`flex min-h-[40px] min-w-[44px] items-center gap-1.5 rounded-lg px-3 text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                  isListening ? 'bg-rose-500 text-white' : 'bg-[#ecb613] text-black hover:bg-[#d8a40f]'
+                  isListening ? 'bg-rose-500 text-white' : 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f]'
                 }`}
               >
                 {isListening ? (
@@ -562,7 +562,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
         disabled={!ready || loading}
         className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors ${
           ready && !loading
-            ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f]'
+            ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f]'
             : 'cursor-not-allowed bg-white/[0.06] text-zinc-500'
         }`}
       >
@@ -577,7 +577,7 @@ export default function MasterVoiceForgePanel({ contextHint }: MasterVoiceForgeP
       {errorMsg ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-[#D94F4F]/40 bg-[#D94F4F]/10 px-3 py-2 text-[11px] text-[#D94F4F]"
+          className="flex items-start gap-2 rounded-xl border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-2 text-[11px] text-[#E5412D]"
         >
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>

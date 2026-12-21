@@ -103,9 +103,9 @@ export interface GuestTagStyle {
 export const GUEST_TAG_STYLE: Readonly<Record<GuestTag, GuestTagStyle>> = Object.freeze({
   novia: { label: 'Novia', hex: '#f4a1c0' },
   novio: { label: 'Novio', hex: '#7fb2ff' },
-  amigos: { label: 'Amigos', hex: '#ecb613' },
+  amigos: { label: 'Amigos', hex: '#FFEEC8' },
   ninos: { label: 'Niños', hex: '#57d99a' },
-  vip: { label: 'VIP / Familia directa', hex: '#ecb613' },
+  vip: { label: 'VIP / Familia directa', hex: '#FFEEC8' },
 });
 
 /** Estado RSVP de un invitado. `pending` = invitado sin confirmar. */

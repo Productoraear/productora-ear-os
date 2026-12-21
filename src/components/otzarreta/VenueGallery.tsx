@@ -76,7 +76,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                             type="button"
                             onClick={() => setVideoOn(true)}
                             aria-label={`Reproducir: ${videoTitle}`}
-                            className="group absolute inset-0 flex items-center justify-center bg-[#030305]"
+                            className="group absolute inset-0 flex items-center justify-center bg-[#080807]"
                         >
                             {visible[0] !== undefined && (
                                 <img
@@ -86,7 +86,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                                     onError={() => markBroken(visible[0])}
                                 />
                             )}
-                            <span className="relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#ecb613] text-[#030305] transition-all duration-300 ease-out group-hover:scale-105">
+                            <span className="relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#FFEEC8] text-[#080807] transition-all duration-300 ease-out group-hover:scale-105">
                                 <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
                             </span>
                             <span className="absolute bottom-4 left-4 right-4 text-left text-xs text-zinc-300">
@@ -104,7 +104,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                             type="button"
                             onClick={() => setLightboxIndex(index)}
                             aria-label={`Ampliar fotografía ${index + 1} de ${visible.length}`}
-                            className="block w-full overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:border-[#ecb613]/50"
+                            className="block w-full overflow-hidden rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:border-[#FFEEC8]/50"
                         >
                             <img
                                 src={photo}
@@ -128,7 +128,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                     role="dialog"
                     aria-modal="true"
                     aria-label={`${altBase}: visor de fotografías`}
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030305]/95 p-4"
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080807]/95 p-4"
                     onClick={() => setLightboxIndex(null)}
                 >
                     <button
@@ -136,7 +136,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                         type="button"
                         onClick={() => setLightboxIndex(null)}
                         aria-label="Cerrar visor"
-                        className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60"
+                        className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60"
                     >
                         <X className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -147,7 +147,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                             move(-1);
                         }}
                         aria-label="Fotografía anterior"
-                        className="absolute left-3 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60"
+                        className="absolute left-3 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60"
                     >
                         <ChevronLeft className="h-6 w-6" aria-hidden="true" />
                     </button>
@@ -164,7 +164,7 @@ export function VenueGallery({ photos, altBase, vimeoId, videoTitle }: VenueGall
                             move(1);
                         }}
                         aria-label="Fotografía siguiente"
-                        className="absolute right-3 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#ecb613]/60"
+                        className="absolute right-3 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/60"
                     >
                         <ChevronRight className="h-6 w-6" aria-hidden="true" />
                     </button>

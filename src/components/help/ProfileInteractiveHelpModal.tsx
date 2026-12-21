@@ -363,10 +363,10 @@ export function ProfileInteractiveHelpModal({
           aria-expanded={isOpen}
           aria-label="Abrir Guía de Acreditación S-Class y Ayuda Interactiva"
           title="Guía de Acreditación S-Class Gold Master y Ayuda Interactiva"
-          className={`relative group inline-flex items-center justify-center w-10 h-10 min-h-[40px] min-w-[40px] rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/40 text-[#ecb613] hover:text-white transition shadow-[0_0_15px_rgba(236,182,19,0.25)] hover:shadow-[0_0_25px_rgba(236,182,19,0.45)] ${triggerClassName}`}
+          className={`relative group inline-flex items-center justify-center w-10 h-10 min-h-[40px] min-w-[40px] rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] hover:text-white transition shadow-[0_0_15px_rgba(236,182,19,0.25)] hover:shadow-[0_0_25px_rgba(236,182,19,0.45)] ${triggerClassName}`}
         >
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-ping" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#ecb613]" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-ping" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFEEC8]" />
           <HelpCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
         </button>
       )}
@@ -380,16 +380,16 @@ export function ProfileInteractiveHelpModal({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
         >
           <div
-            className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-[#ecb613]/40 bg-[#060609] text-white shadow-2xl relative overflow-hidden"
+            className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-[#FFEEC8]/40 bg-[#060609] text-white shadow-2xl relative overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Amber Glow Bar */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#ecb613] to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FFEEC8] to-transparent" />
 
             {/* Modal Header */}
             <div className="flex items-start justify-between p-6 border-b border-zinc-800/80 bg-[#08080c]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] shadow-inner shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] shadow-inner shrink-0">
                   <Award className="w-5 h-5" />
                 </div>
                 <div>
@@ -425,7 +425,7 @@ export function ProfileInteractiveHelpModal({
             {/* Modal Scrollable Body */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-zinc-800">
               {/* Progress & Certification Status Bar */}
-              <div className="p-4 rounded-xl border border-zinc-800 bg-[#030305] space-y-3">
+              <div className="p-4 rounded-xl border border-zinc-800 bg-[#080807] space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-zinc-400 uppercase tracking-wider">
@@ -433,7 +433,7 @@ export function ProfileInteractiveHelpModal({
                     </span>
                     <strong
                       className={`font-mono text-sm ${
-                        report.isSClassCertified ? "text-emerald-400" : "text-[#ecb613]"
+                        report.isSClassCertified ? "text-emerald-400" : "text-[#FFEEC8]"
                       }`}
                     >
                       {report.percentage}% Completado
@@ -448,8 +448,8 @@ export function ProfileInteractiveHelpModal({
                   <div
                     className={`h-full transition-all duration-500 ${
                       report.isSClassCertified
-                        ? "bg-gradient-to-r from-[#ecb613] via-emerald-400 to-emerald-300"
-                        : "bg-gradient-to-r from-amber-500 to-[#ecb613]"
+                        ? "bg-gradient-to-r from-[#FFEEC8] via-emerald-400 to-emerald-300"
+                        : "bg-gradient-to-r from-amber-500 to-[#FFEEC8]"
                     }`}
                     style={{ width: `${report.percentage}%` }}
                   />
@@ -473,14 +473,14 @@ export function ProfileInteractiveHelpModal({
               {/* S-Class Accreditation Guide: 5 Mandatory Technical Specs */}
               <div className="space-y-3">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                  <FileCheck className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <FileCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   Especificaciones Técnicas Obligatorias (Normativa S-Class)
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 space-y-1">
                     <div className="flex items-center gap-2 text-zinc-200 font-semibold">
-                      <ShieldCheck className="w-4 h-4 text-[#ecb613]" />
+                      <ShieldCheck className="w-4 h-4 text-[#FFEEC8]" />
                       Póliza de Responsabilidad Civil
                     </div>
                     <p className="text-zinc-400 text-[11px] leading-relaxed">
@@ -500,7 +500,7 @@ export function ProfileInteractiveHelpModal({
 
                   <div className="p-3 rounded-xl border border-zinc-800/80 bg-zinc-900/40 space-y-1">
                     <div className="flex items-center gap-2 text-zinc-200 font-semibold">
-                      <Zap className="w-4 h-4 text-[#ecb613]" />
+                      <Zap className="w-4 h-4 text-[#FFEEC8]" />
                       Acometida CETAC 32A / 16A
                     </div>
                     <p className="text-zinc-400 text-[11px] leading-relaxed">
@@ -584,7 +584,7 @@ export function ProfileInteractiveHelpModal({
                   onClick={handleCopyTemplate}
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700/60 text-xs font-mono transition"
                 >
-                  <Copy className="w-4 h-4 text-[#ecb613]" />
+                  <Copy className="w-4 h-4 text-[#FFEEC8]" />
                   <span>{copiedTemplate ? "¡Plantilla Copiada!" : "Copiar Plantilla Certificada"}</span>
                 </button>
 
@@ -593,7 +593,7 @@ export function ProfileInteractiveHelpModal({
                   type="button"
                   onClick={handleAutoCompleteAndSave}
                   disabled={isAutoCompleting}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] hover:from-[#d4a010] hover:to-[#b88c0a] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-xl shadow-[#ecb613]/10"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] hover:from-[#d4a010] hover:to-[#b88c0a] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-xl shadow-[#FFEEC8]/10"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Autocompletar Perfil y Guardar</span>

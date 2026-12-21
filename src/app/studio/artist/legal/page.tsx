@@ -14,7 +14,7 @@
  *      no una opinión legal (JUR-1).
  *   4. VERIFICABILIDAD: cada contrato expone su sello SHA-256 si el documento
  *      está persistido; sin documento se declara ausente, no se simula firma.
- *   5. Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ *   5. Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -142,7 +142,7 @@ async function LegalSection({ meta }: { meta: PageMeta }) {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Legal y Contratos</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista no
@@ -182,7 +182,7 @@ async function LegalSection({ meta }: { meta: PageMeta }) {
       )}
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin contratos declarados: el gestor de firma no fabrica filas (source=demo).
         </div>
       )}
@@ -300,7 +300,7 @@ async function LegalSection({ meta }: { meta: PageMeta }) {
                     {row.documentSha256 === null ? (
                       'no persistido'
                     ) : (
-                      <span className="font-mono text-[#ecb613]/80">
+                      <span className="font-mono text-[#FFEEC8]/80">
                         sha256:{row.documentSha256.slice(0, 12)}
                       </span>
                     )}
@@ -323,7 +323,7 @@ async function LegalSection({ meta }: { meta: PageMeta }) {
                       <select
                         name="nextStatus"
                         aria-label={`Próximo estado de ${row.title}`}
-                        className="w-auto rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold text-white/80 outline-none focus:border-[#ecb613]/50"
+                        className="w-auto rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-bold text-white/80 outline-none focus:border-[#FFEEC8]/50"
                       >
                         {nextAllowedStatuses(row.status as CareerContractStatus).map((next) => (
                           <option key={next} value={next} className="bg-[#0a0a0f]">
@@ -333,7 +333,7 @@ async function LegalSection({ meta }: { meta: PageMeta }) {
                       </select>
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#ecb613] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#030305] transition hover:bg-[#f5c933]"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#080807] transition hover:bg-[#f5c933]"
                       >
                         <ArrowRight size={11} aria-hidden="true" />
                         Registrar avance

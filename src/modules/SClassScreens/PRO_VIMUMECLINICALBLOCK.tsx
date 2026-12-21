@@ -5,7 +5,7 @@ import { Activity, Brain, FileText, ShieldCheck } from 'lucide-react';
 
 export const VIMUMEClinicalBlock: React.FC<{ ciudad?: string }> = ({ ciudad = "Madrid" }) => {
     return (
-        <section className="py-16 bg-[#0a0a0a] border-y border-white/5">
+        <section className="py-16 bg-[#11110F] border-y border-white/5">
             <div className="max-w-5xl mx-auto px-6">
 
                 {/* HEADLINE CIENTÍFICO */}

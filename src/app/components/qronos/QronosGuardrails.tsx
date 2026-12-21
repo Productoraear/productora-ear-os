@@ -50,7 +50,7 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
             <select
               value={budgetMode}
               onChange={(e) => setBudgetMode(e.target.value)}
-              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#ecb613] focus:outline-none"
+              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#FFEEC8] focus:outline-none"
             >
               <option value="zero-token">0€ Bare-Metal (Ollama Local)</option>
               <option value="hybrid-10">Máx 10,00 € / día (Híbrido)</option>
@@ -67,7 +67,7 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
             <select
               value={timeoutLimit}
               onChange={(e) => setTimeoutLimit(e.target.value)}
-              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#ecb613] focus:outline-none"
+              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#FFEEC8] focus:outline-none"
             >
               <option value="15m">15 minutos (Recomendado)</option>
               <option value="30m">30 minutos</option>
@@ -124,7 +124,7 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
             <select
               value={concurrency}
               onChange={(e) => setConcurrency(e.target.value)}
-              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#ecb613] focus:outline-none"
+              className="w-48 bg-black/80 border border-zinc-700 rounded-md px-3 py-1.5 text-xs text-zinc-200 font-mono focus:border-[#FFEEC8] focus:outline-none"
             >
               <option value="max-2">Máximo 2 agentes simultáneos</option>
               <option value="solo">1 agente a la vez (Solo Mode)</option>
@@ -135,8 +135,8 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
 
         {/* COLUMNA DERECHA: REGLAS INMUTABLES SSOT (CANONICAL) */}
         <div className="lg:col-span-4 space-y-3.5">
-          <div className="rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/5 p-4 relative overflow-hidden">
-            <div className="flex items-center gap-2 mb-2 text-[#ecb613]">
+          <div className="rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 p-4 relative overflow-hidden">
+            <div className="flex items-center gap-2 mb-2 text-[#FFEEC8]">
               <Lock className="w-4 h-4" />
               <span className="text-xs font-mono font-bold uppercase tracking-wider">Reglas Inmutables SSOT</span>
             </div>
@@ -168,7 +168,7 @@ export function QronosGuardrails({ className = '' }: { className?: string }) {
               </li>
             </ul>
 
-            <div className="mt-4 pt-3 border-t border-[#ecb613]/20 text-[10px] text-zinc-400 font-mono">
+            <div className="mt-4 pt-3 border-t border-[#FFEEC8]/20 text-[10px] text-zinc-400 font-mono">
               Cualquier intento de alteración por IA activa el Veto Estratégico automático.
             </div>
           </div>

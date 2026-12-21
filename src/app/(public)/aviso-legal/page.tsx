@@ -44,10 +44,10 @@ const LEGAL_SECTIONS: readonly LegalSection[] = [
 
 export default function AvisoLegalPage() {
   return (
-    <main className="min-h-screen bg-[#030305] pt-40 pb-20 px-6">
-      <div className="max-w-4xl mx-auto glass-panel p-12 lg:p-20 rounded-[4rem] border-white/5 bg-white/[0.01] transition-all duration-700 ease-out hover:border-[#d4a855]/20 hover:bg-white/[0.02] hover:shadow-[0_0_80px_-20px_rgba(212,168,85,0.15)]">
+    <main className="min-h-screen bg-[#080807] pt-40 pb-20 px-6">
+      <div className="max-w-4xl mx-auto glass-panel p-12 lg:p-20 rounded-[4rem] border-white/5 bg-white/[0.01] transition-all duration-700 ease-out hover:border-[#BDBAB3]/20 hover:bg-white/[0.02] hover:shadow-[0_0_80px_-20px_rgba(212,168,85,0.15)]">
         <h1 className="text-5xl font-black italic tracking-tighter uppercase mb-12">
-          Aviso <span className="text-[#d4a855]">Legal</span>
+          Aviso <span className="text-[#BDBAB3]">Legal</span>
         </h1>
 
         <div className="space-y-8 text-white/60 font-medium leading-relaxed">
@@ -61,7 +61,7 @@ export default function AvisoLegalPage() {
                 key={item.label}
                 className="group flex flex-col gap-1 transition-transform duration-500 ease-out hover:translate-x-1"
               >
-                <dt className="text-[10px] font-black uppercase tracking-[0.3em] text-[#d4a855] transition-colors duration-500 group-hover:text-[#e8c47a]">
+                <dt className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3] transition-colors duration-500 group-hover:text-[#e8c47a]">
                   {item.label}
                 </dt>
                 <dd className="text-sm text-white/80 font-semibold transition-colors duration-500 group-hover:text-white">
@@ -79,11 +79,11 @@ export default function AvisoLegalPage() {
             >
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-0 h-full w-[2px] bg-[#d4a855] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                className="absolute left-0 top-0 h-full w-[2px] bg-[#BDBAB3] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
               />
               <h3
                 id={`legal-${section.id}`}
-                className="text-xl font-black uppercase tracking-widest text-white transition-colors duration-500 group-hover:text-[#d4a855]"
+                className="text-xl font-black uppercase tracking-widest text-white transition-colors duration-500 group-hover:text-[#BDBAB3]"
               >
                 {section.heading}
               </h3>
@@ -96,11 +96,11 @@ export default function AvisoLegalPage() {
           <div className="pt-8 border-t border-white/5">
             <a
               href="/contacto"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#d4a855]/30 bg-[#d4a855]/5 px-8 py-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#d4a855] transition-all duration-500 ease-out hover:border-[#d4a855]/60 hover:bg-[#d4a855]/10 hover:text-[#e8c47a] hover:shadow-[0_0_40px_-10px_rgba(212,168,85,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a855]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] active:scale-[0.98]"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 px-8 py-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#BDBAB3] transition-all duration-500 ease-out hover:border-[#BDBAB3]/60 hover:bg-[#BDBAB3]/10 hover:text-[#e8c47a] hover:shadow-[0_0_40px_-10px_rgba(212,168,85,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BDBAB3]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:scale-[0.98]"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#d4a855]/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#BDBAB3]/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
               />
               <span className="relative transition-transform duration-500 ease-out group-hover:translate-x-0.5">
                 Contactar con el equipo

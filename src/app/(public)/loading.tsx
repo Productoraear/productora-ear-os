@@ -1,13 +1,13 @@
 export default function PublicLoading() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white px-4 dark:bg-black">
+    <div className="min-h-screen flex items-center justify-center bg-[#080807] px-4">
       <div className="flex flex-col items-center space-y-6">
-        <div className="relative w-16 h-16">
-          <div className="absolute inset-0 rounded-full border-4 border-gray-100 dark:border-zinc-900"></div>
-          <div className="absolute inset-0 rounded-full border-4 border-black border-t-transparent animate-spin dark:border-white dark:border-t-transparent"></div>
+        <div className="relative w-12 h-12">
+          <div className="absolute inset-0 rounded-full border-2 border-[#2B2A26]"></div>
+          <div className="absolute inset-0 rounded-full border-2 border-[#FFEEC8] border-t-transparent animate-spin"></div>
         </div>
-        <p className="text-sm font-medium text-gray-500 uppercase tracking-widest animate-pulse dark:text-zinc-500">
-          Sincronizando Sistema...
+        <p className="text-xs font-medium text-[#BDBAB3] uppercase tracking-widest">
+          Cargando...
         </p>
       </div>
     </div>

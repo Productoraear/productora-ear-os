@@ -102,7 +102,7 @@ const CostCalculator: React.FC = () => {
                     </div>
 
                     <div className="lg:col-span-5">
-                        <div className="bg-[#0a0a0a] text-white p-12 rounded-[3rem] border border-white/5 sticky top-24 shadow-2xl relative overflow-hidden">
+                        <div className="bg-[#11110F] text-white p-12 rounded-[3rem] border border-white/5 sticky top-24 shadow-2xl relative overflow-hidden">
                             <div className="absolute top-0 right-0 p-8 opacity-5"><Euro size={140} /></div>
                             <h3 className="text-2xl font-display font-black mb-8 italic uppercase tracking-tighter">Liquidación Prevista</h3>
                             <div className="space-y-6 mb-12 pb-12 border-b border-white/5">

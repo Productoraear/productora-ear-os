@@ -76,13 +76,13 @@ const InstitutionalPortfolio: React.FC = () => {
   };
 
   return (
-    <div className="py-24 bg-black selection:bg-[#ecb613] selection:text-black">
+    <div className="py-24 bg-black selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header */}
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-6xl font-bold text-white font-syne tracking-tighter mb-6">
-            DOSSIER <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] to-[#8a6b0d]">INSTITUCIONAL</span>
+            DOSSIER <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-[#8a6b0d]">INSTITUCIONAL</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto font-light">
             Explora la arquitectura de nuestros sistemas de impacto y la ingeniería detrás de cada producción de éxito.
@@ -99,7 +99,7 @@ const InstitutionalPortfolio: React.FC = () => {
                 className={cn(
                   "px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-500",
                   activeSection === key 
-                    ? "bg-[#ecb613] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)] scale-105" 
+                    ? "bg-[#FFEEC8] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)] scale-105" 
                     : "text-white/40 hover:text-white"
                 )}
               >
@@ -121,7 +121,7 @@ const InstitutionalPortfolio: React.FC = () => {
           >
             <div className="space-y-8">
               <div>
-                <span className="text-[#ecb613] font-bold tracking-[0.3em] uppercase text-[10px] mb-4 block">
+                <span className="text-[#FFEEC8] font-bold tracking-[0.3em] uppercase text-[10px] mb-4 block">
                   {sections[activeSection].subtitle}
                 </span>
                 <h3 className="text-4xl md:text-5xl font-bold text-white font-syne leading-tight">
@@ -144,14 +144,14 @@ const InstitutionalPortfolio: React.FC = () => {
               <ul className="space-y-3">
                 {sections[activeSection].features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-white/70">
-                    <ShieldCheck size={18} className="text-[#ecb613]" />
+                    <ShieldCheck size={18} className="text-[#FFEEC8]" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <div className="pt-8 flex gap-4">
-                <button className="flex items-center gap-3 px-8 py-4 bg-white text-black font-bold uppercase tracking-widest text-[10px] rounded-full hover:bg-[#ecb613] transition-all group">
+                <button className="flex items-center gap-3 px-8 py-4 bg-white text-black font-bold uppercase tracking-widest text-[10px] rounded-full hover:bg-[#FFEEC8] transition-all group">
                   <Download size={16} className="group-hover:translate-y-0.5 transition-transform" />
                   Descargar PDF Completo
                 </button>
@@ -164,15 +164,15 @@ const InstitutionalPortfolio: React.FC = () => {
 
             {/* Visual Representation (Abstract) */}
             <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/5 bg-gradient-to-br from-white/5 to-transparent flex items-center justify-center group">
-               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#ecb613]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#FFEEC8]/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                
                <div className="w-64 h-64 border border-white/5 rounded-full flex items-center justify-center relative">
-                  <div className="absolute inset-0 border border-dashed border-[#ecb613]/20 rounded-full animate-[spin_30s_linear_infinite]" />
+                  <div className="absolute inset-0 border border-dashed border-[#FFEEC8]/20 rounded-full animate-[spin_30s_linear_infinite]" />
                   <div className="w-48 h-48 bg-black border border-white/10 rounded-full shadow-2xl flex flex-col items-center justify-center p-8 text-center backdrop-blur-xl">
-                      {activeSection === 'VIMUME' && <Zap size={48} className="text-[#ecb613] mb-4" />}
-                      {activeSection === 'B2B' && <Target size={48} className="text-[#ecb613] mb-4" />}
-                      {activeSection === 'IMPACT' && <Star size={48} className="text-[#ecb613] mb-4" />}
-                      {activeSection === 'SOBERANIA' && <ShieldCheck size={48} className="text-[#ecb613] mb-4" />}
+                      {activeSection === 'VIMUME' && <Zap size={48} className="text-[#FFEEC8] mb-4" />}
+                      {activeSection === 'B2B' && <Target size={48} className="text-[#FFEEC8] mb-4" />}
+                      {activeSection === 'IMPACT' && <Star size={48} className="text-[#FFEEC8] mb-4" />}
+                      {activeSection === 'SOBERANIA' && <ShieldCheck size={48} className="text-[#FFEEC8] mb-4" />}
                       <span className="text-white font-bold text-xs uppercase tracking-[0.2em]">{activeSection}</span>
                   </div>
                </div>

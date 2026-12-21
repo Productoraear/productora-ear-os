@@ -120,9 +120,9 @@ export const AcousticVisualizer: React.FC<AcousticVisualizerProps> = ({
 
       // Dibujar trazo del osciloscopio con degradado Ice Cyan -> Violeta Neón
       const gradient = ctx.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, '#AAD6CD');     // Ice Cyan
+      gradient.addColorStop(0, '#FFEEC8');     // Ice Cyan
       gradient.addColorStop(0.5, '#8b5cf6');   // Neon Violet
-      gradient.addColorStop(1, '#ecb613');     // Gold Accent
+      gradient.addColorStop(1, '#FFEEC8');     // Gold Accent
 
       ctx.lineWidth = engineState.isPlaying ? 2.5 : 1.5;
       ctx.strokeStyle = gradient;
@@ -165,7 +165,7 @@ export const AcousticVisualizer: React.FC<AcousticVisualizerProps> = ({
         <div className={`rounded-3xl bg-[#06060a] border border-[#8b5cf6]/30 p-5 sm:p-7 space-y-5 relative overflow-hidden shadow-[0_0_60px_rgba(139,92,246,0.12)] ${className}`}>
           {/* Background Glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#8b5cf6]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#AAD6CD]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
           {/* Header Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
@@ -177,7 +177,7 @@ export const AcousticVisualizer: React.FC<AcousticVisualizerProps> = ({
             </div>
 
             <div className="flex items-center gap-2 text-[10px] font-mono">
-              <span className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#AAD6CD] font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#FFEEC8] font-bold">
                 Carrier: {engineState.carrierFrequency.toFixed(0)} Hz
               </span>
               <span className={`px-2.5 py-1 rounded-full border font-bold ${engineState.currentSplDb >= 74.5
@@ -217,7 +217,7 @@ export const AcousticVisualizer: React.FC<AcousticVisualizerProps> = ({
             <div className="space-y-2 pt-1">
               <div className="flex justify-between items-center text-xs font-mono">
                 <span className="text-zinc-400 flex items-center gap-1.5">
-                  <Activity size={13} className="text-[#AAD6CD]" />
+                  <Activity size={13} className="text-[#FFEEC8]" />
                   Presión Acústica en Sala (Leq, A-Weighting):
                 </span>
                 <span className="font-bold text-white">
@@ -231,7 +231,7 @@ export const AcousticVisualizer: React.FC<AcousticVisualizerProps> = ({
                 <div
                   className={`h-full rounded-full transition-all duration-150 ${engineState.currentSplDb >= 74.5
                       ? 'bg-gradient-to-r from-emerald-500 via-yellow-400 to-red-500'
-                      : 'bg-gradient-to-r from-emerald-500 via-[#AAD6CD] to-[#8b5cf6]'
+                      : 'bg-gradient-to-r from-emerald-500 via-[#FFEEC8] to-[#8b5cf6]'
                     }`}
                   style={{
                     width: `${Math.min(100, Math.max(8, ((engineState.currentSplDb - 30) / (80 - 30)) * 100))}%`

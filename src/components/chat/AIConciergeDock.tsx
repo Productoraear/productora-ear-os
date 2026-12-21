@@ -499,7 +499,7 @@ export function AIConciergeDock() {
           aria-label="Acceso rápido al Concierge IA"
         >
           <div
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c0c14]/90 border border-[#ecb613]/30 text-[11px] font-mono text-[#ecb613] shadow-2xl backdrop-blur-md animate-pulse"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c0c14]/90 border border-[#FFEEC8]/30 text-[11px] font-mono text-[#FFEEC8] shadow-2xl backdrop-blur-md animate-pulse"
             role="status"
             aria-live="polite"
           >
@@ -510,7 +510,7 @@ export function AIConciergeDock() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#ecb613] via-amber-400 to-amber-200 text-black font-bold flex items-center justify-center shadow-2xl shadow-[#ecb613]/30 hover:scale-105 transition-all group relative border-2 border-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+            className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FFEEC8] via-amber-400 to-amber-200 text-black font-bold flex items-center justify-center shadow-2xl shadow-[#FFEEC8]/30 hover:scale-105 transition-all group relative border-2 border-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
             aria-label="Abrir Asistente Conversacional del Concierge IA"
             aria-haspopup="dialog"
             aria-expanded={isOpen}
@@ -549,7 +549,7 @@ export function AIConciergeDock() {
             isExpanded
               ? 'inset-4 md:inset-10'
               : 'bottom-[calc(var(--ear-dock-h)+0.5rem)] left-3 right-3 w-auto h-[640px] max-h-[72vh] lg:left-auto lg:right-4 lg:bottom-4 lg:w-[460px] lg:max-h-[88vh]'
-          } rounded-[2rem] bg-[#09090f]/95 border border-[#ecb613]/30 shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden`}
+          } rounded-[2rem] bg-[#09090f]/95 border border-[#FFEEC8]/30 shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden`}
         >
           <p id="ai-concierge-description" className="sr-only">
             Panel de conversación con el Concierge Inteligente de Productora EAR. Puedes escribir
@@ -559,7 +559,7 @@ export function AIConciergeDock() {
           <div className="px-6 py-4 bg-gradient-to-r from-[#12121e] to-[#0a0a10] border-b border-white/10 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <div
-                className="w-10 h-10 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]"
+                className="w-10 h-10 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]"
                 aria-hidden="true"
               >
                 <Sparkles className="w-5 h-5" aria-hidden="true" focusable="false" />
@@ -589,7 +589,7 @@ export function AIConciergeDock() {
                 type="button"
                 onClick={handleResetChat}
                 aria-label="Reiniciar conversación y limpiar historial"
-                className="p-2 rounded-xl text-zinc-400 hover:text-[#ecb613] hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                className="p-2 rounded-xl text-zinc-400 hover:text-[#FFEEC8] hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 title="Reiniciar conversación"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" focusable="false" />
@@ -601,7 +601,7 @@ export function AIConciergeDock() {
                   isExpanded ? 'Minimizar panel del concierge' : 'Expandir panel del concierge'
                 }
                 aria-pressed={isExpanded}
-                className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-colors hidden sm:block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-colors hidden sm:block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 title={isExpanded ? 'Minimizar' : 'Expandir'}
               >
                 {isExpanded ? (
@@ -614,7 +614,7 @@ export function AIConciergeDock() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Cerrar panel del concierge"
-                className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                 title="Cerrar"
               >
                 <X className="w-5 h-5" aria-hidden="true" focusable="false" />
@@ -645,7 +645,7 @@ export function AIConciergeDock() {
                 <div
                   className={`max-w-[88%] p-4 rounded-2xl ${
                     msg.sender === 'user'
-                      ? 'bg-[#ecb613] text-black font-semibold rounded-tr-none'
+                      ? 'bg-[#FFEEC8] text-black font-semibold rounded-tr-none'
                       : 'bg-[#12121c] text-zinc-200 border border-white/10 rounded-tl-none space-y-2'
                   }`}
                 >
@@ -663,11 +663,11 @@ export function AIConciergeDock() {
                           <div
                             key={prov.id}
                             role="listitem"
-                            className="p-3.5 rounded-xl bg-[#09090d] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between space-y-2.5"
+                            className="p-3.5 rounded-xl bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between space-y-2.5"
                           >
                             <div className="flex justify-between items-start">
                               <div>
-                                <span className="text-[9px] font-mono text-[#ecb613] uppercase tracking-wider block">
+                                <span className="text-[9px] font-mono text-[#FFEEC8] uppercase tracking-wider block">
                                   {prov.category} · {prov.province}
                                 </span>
                                 <h4 className="text-xs font-bold text-white leading-tight">
@@ -675,7 +675,7 @@ export function AIConciergeDock() {
                                 </h4>
                               </div>
                               <div
-                                className="flex items-center gap-1 text-[#ecb613] text-[10px] font-mono"
+                                className="flex items-center gap-1 text-[#FFEEC8] text-[10px] font-mono"
                                 aria-label={`Valoración ${prov.rating ?? 4.9} sobre 5`}
                               >
                                 <Star
@@ -708,7 +708,7 @@ export function AIConciergeDock() {
                                 href={`/checkout/presupuesto?proveedor=${encodeURIComponent(
                                   prov.name
                                 )}&base=${price}`}
-                                className="py-1 px-2.5 rounded-md bg-[#ecb613] text-black font-bold uppercase tracking-wider flex items-center gap-1 hover:bg-amber-400 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                className="py-1 px-2.5 rounded-md bg-[#FFEEC8] text-black font-bold uppercase tracking-wider flex items-center gap-1 hover:bg-amber-400 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 aria-label={`Bloquear reserva de ${prov.name} por 100 euros`}
                               >
                                 <span>Bloquear 100 €</span>
@@ -727,13 +727,13 @@ export function AIConciergeDock() {
 
                   {msg.rosterRecommendation && (
                     <div
-                      className="p-3 rounded-xl bg-gradient-to-br from-[#1a1505] to-[#0d0b03] border border-[#ecb613]/40 space-y-1.5 mt-2"
+                      className="p-3 rounded-xl bg-gradient-to-br from-[#1a1505] to-[#0d0b03] border border-[#FFEEC8]/40 space-y-1.5 mt-2"
                       role="region"
                       aria-label="Recomendación de venta cruzada oficial"
                     >
-                      <span className="text-[9px] font-mono text-[#ecb613] font-bold uppercase tracking-wider flex items-center gap-1">
+                      <span className="text-[9px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider flex items-center gap-1">
                         <Zap
-                          className="w-3 h-3 text-[#ecb613]"
+                          className="w-3 h-3 text-[#FFEEC8]"
                           aria-hidden="true"
                           focusable="false"
                         />{' '}
@@ -748,7 +748,7 @@ export function AIConciergeDock() {
                       </p>
                       <Link
                         href="/artistas/edwin-agudelo"
-                        className="inline-flex items-center gap-1 text-[10px] font-mono text-[#ecb613] hover:underline pt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] rounded"
+                        className="inline-flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8] hover:underline pt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] rounded"
                         aria-label={`Ver dossier y repertorio lírico de ${msg.rosterRecommendation.artist}`}
                       >
                         Ver Dossier y Repertorio Lírico{' '}
@@ -766,10 +766,10 @@ export function AIConciergeDock() {
                       <button
                         type="button"
                         onClick={() => handleToggleSpeech(msg.id, msg.text)}
-                        className={`inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-0.5 rounded-full transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#ecb613] ${
+                        className={`inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-0.5 rounded-full transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFEEC8] ${
                           activeSpeakingId === msg.id
-                            ? 'bg-[#ecb613] text-black font-bold animate-pulse'
-                            : 'bg-white/5 text-zinc-400 hover:text-[#ecb613] hover:bg-white/10'
+                            ? 'bg-[#FFEEC8] text-black font-bold animate-pulse'
+                            : 'bg-white/5 text-zinc-400 hover:text-[#FFEEC8] hover:bg-white/10'
                         }`}
                         title={activeSpeakingId === msg.id ? 'Detener voz' : 'Escuchar respuesta en voz alta'}
                         aria-label={activeSpeakingId === msg.id ? 'Detener voz' : 'Escuchar respuesta en voz alta'}
@@ -781,7 +781,7 @@ export function AIConciergeDock() {
                           </>
                         ) : (
                           <>
-                            <Volume2 className="w-3 h-3 text-[#ecb613]" aria-hidden="true" focusable="false" />
+                            <Volume2 className="w-3 h-3 text-[#FFEEC8]" aria-hidden="true" focusable="false" />
                             <span>Escuchar voz</span>
                           </>
                         )}
@@ -812,7 +812,7 @@ export function AIConciergeDock() {
                     {msg.quickActions.map((action) => {
                       const Icon = QUICK_ACTION_ICONS[action.icon];
                       const baseClass =
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#12121e] hover:bg-[#1a1a2c] text-zinc-300 hover:text-white border border-white/10 hover:border-[#ecb613]/50 text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]';
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#12121e] hover:bg-[#1a1a2c] text-zinc-300 hover:text-white border border-white/10 hover:border-[#FFEEC8]/50 text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]';
                       return action.href ? (
                         <Link
                           key={action.id}
@@ -821,7 +821,7 @@ export function AIConciergeDock() {
                           className={baseClass}
                           aria-label={`Ir a ${action.label}`}
                         >
-                          <Icon className="w-3 h-3 text-[#ecb613]" strokeWidth={1.75} aria-hidden="true" />
+                          <Icon className="w-3 h-3 text-[#FFEEC8]" strokeWidth={1.75} aria-hidden="true" />
                           <span>{action.label}</span>
                         </Link>
                       ) : (
@@ -833,7 +833,7 @@ export function AIConciergeDock() {
                           className={baseClass}
                           aria-label={`Consultar: ${action.label}`}
                         >
-                          <Icon className="w-3 h-3 text-[#ecb613]" strokeWidth={1.75} aria-hidden="true" />
+                          <Icon className="w-3 h-3 text-[#FFEEC8]" strokeWidth={1.75} aria-hidden="true" />
                           <span>{action.label}</span>
                         </button>
                       );
@@ -854,10 +854,10 @@ export function AIConciergeDock() {
                         key={`${link.href}-${link.label}`}
                         href={link.href}
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ecb613]/10 hover:bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/40 hover:border-[#ecb613] text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/40 hover:border-[#FFEEC8] text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                         aria-label={`Abrir ${link.label}`}
                       >
-                        <ArrowRight className="w-3 h-3 text-[#ecb613]" strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 text-[#FFEEC8]" strokeWidth={1.75} aria-hidden="true" />
                         <span>{link.label}</span>
                       </Link>
                     ))}
@@ -877,7 +877,7 @@ export function AIConciergeDock() {
                         type="button"
                         onClick={() => handleSendMessage(chip)}
                         disabled={isLoading}
-                        className="px-2.5 py-1 rounded-full bg-transparent hover:bg-white/5 text-zinc-400 hover:text-zinc-200 border border-white/10 text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+                        className="px-2.5 py-1 rounded-full bg-transparent hover:bg-white/5 text-zinc-400 hover:text-zinc-200 border border-white/10 text-[10px] font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
                         aria-label={`Enviar sugerencia: ${chip}`}
                       >
                         {chip}
@@ -912,7 +912,7 @@ export function AIConciergeDock() {
                 aria-label="Consultando índice territorial y disponibilidad"
               >
                 <Loader2
-                  className="w-4 h-4 animate-spin text-[#ecb613]"
+                  className="w-4 h-4 animate-spin text-[#FFEEC8]"
                   aria-hidden="true"
                   focusable="false"
                 />
@@ -943,7 +943,7 @@ export function AIConciergeDock() {
                 className={`flex-1 px-4 py-3 rounded-xl bg-white/5 border text-xs focus:outline-none transition-colors ${
                   isListening
                     ? 'border-rose-500 text-rose-300 placeholder:text-rose-400'
-                    : 'border-white/10 text-white placeholder:text-zinc-500 focus:border-[#ecb613] focus-visible:ring-2 focus-visible:ring-[#ecb613]/50'
+                    : 'border-white/10 text-white placeholder:text-zinc-500 focus:border-[#FFEEC8] focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/50'
                 }`}
                 disabled={isLoading}
               />
@@ -951,7 +951,7 @@ export function AIConciergeDock() {
                 type="button"
                 onClick={handleToggleMic}
                 disabled={isLoading}
-                className={`p-3 rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] ${
+                className={`p-3 rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
                   isListening
                     ? 'bg-rose-500 text-white animate-pulse'
                     : 'bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10'
@@ -968,7 +968,7 @@ export function AIConciergeDock() {
               <button
                 type="submit"
                 disabled={!inputMessage.trim() || isLoading}
-                className="p-3 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-bold disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="p-3 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 aria-label="Enviar mensaje al concierge"
               >
                 <Send className="w-4 h-4" aria-hidden="true" focusable="false" />
@@ -984,7 +984,7 @@ export function AIConciergeDock() {
                 Atención directa:{' '}
                 <a
                   href={`tel:+${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
-                  className="hover:text-[#ecb613] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] rounded"
+                  className="hover:text-[#FFEEC8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] rounded"
                   aria-label={`Llamar al teléfono oficial ${CENTRALITA_EAR_OS}`}
                 >
                   {CENTRALITA_EAR_OS}

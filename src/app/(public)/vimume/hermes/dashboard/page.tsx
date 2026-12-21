@@ -41,12 +41,12 @@ import { useRouter } from 'next/navigation';
 // 🏛️ DESIGN TOKENS
 const TOKENS = {
   bg: '#050505',
-  surface: '#0a0a0a',
-  surface2: '#141414',
+  surface: '#11110F',
+  surface2: '#1A1A17',
   text: '#f5f1e8',
   muted: '#666666',
-  accent: '#ecb613', // S-Class Gold
-  accent2: '#49d6b5', // VIMUME Emerald/Mint
+  accent: '#FFEEC8', // S-Class Gold
+  accent2: '#FFEEC8', // VIMUME Emerald/Mint
   danger: '#ff4d4d',
   success: '#10b981',
 };
@@ -379,7 +379,7 @@ export default function HermesTrackerOTPage() {
   });
 
   return (
-    <div className="bg-[#050505] min-h-screen text-[#f5f1e8] flex flex-col font-sans selection:bg-[#ecb613]/30 overflow-x-hidden relative">
+    <div className="bg-[#050505] min-h-screen text-[#f5f1e8] flex flex-col font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden relative">
       
       {/* Dynamic Ambient Blur */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
@@ -409,15 +409,15 @@ export default function HermesTrackerOTPage() {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="w-24 h-24 mx-auto bg-gradient-to-br from-[#ecb613] to-[#49d6b5] rounded-full p-0.5 flex items-center justify-center shadow-[0_0_50px_rgba(236,182,19,0.2)]"
+                className="w-24 h-24 mx-auto bg-gradient-to-br from-[#FFEEC8] to-[#FFEEC8] rounded-full p-0.5 flex items-center justify-center shadow-[0_0_50px_rgba(236,182,19,0.2)]"
               >
                 <div className="w-full h-full bg-[#050505] rounded-full flex items-center justify-center">
-                  <Sparkles size={40} className="text-[#ecb613] animate-pulse" />
+                  <Sparkles size={40} className="text-[#FFEEC8] animate-pulse" />
                 </div>
               </motion.div>
 
               <div className="space-y-6">
-                <h1 className="text-4xl font-extrabold italic uppercase tracking-tighter font-syne text-[#ecb613]">
+                <h1 className="text-4xl font-extrabold italic uppercase tracking-tighter font-syne text-[#FFEEC8]">
                   LA FÁBULA DEL COLIBRÍ
                 </h1>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.4em]">
@@ -425,7 +425,7 @@ export default function HermesTrackerOTPage() {
                 </p>
               </div>
 
-              <blockquote className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[2rem] text-sm text-zinc-300 italic font-medium leading-relaxed uppercase tracking-wide">
+              <blockquote className="p-8 bg-[#11110F] border border-white/5 rounded-[2rem] text-sm text-zinc-300 italic font-medium leading-relaxed uppercase tracking-wide">
                 "Un gran incendio asolaba la selva. Todos los animales huían aterrorizados. En medio del caos, un pequeño colibrí volaba hacia el fuego llevando una gota de agua en su pico. El león le preguntó: '¿Crees que vas a apagar el fuego con eso?'. El colibrí respondió: 'Sé que no puedo solo. Pero yo estoy haciendo mi parte'."
               </blockquote>
 
@@ -435,7 +435,7 @@ export default function HermesTrackerOTPage() {
                     setOnboarding('contemplative');
                     addAuditLog('ONBOARDING_START', 'Inicio de flujo guiado contemplativo.', 'SUCCESS');
                   }}
-                  className="px-8 py-4 bg-white/5 border border-white/10 hover:border-[#49d6b5]/40 hover:text-[#49d6b5] text-xs font-black uppercase tracking-widest rounded-2xl transition-all"
+                  className="px-8 py-4 bg-white/5 border border-white/10 hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] text-xs font-black uppercase tracking-widest rounded-2xl transition-all"
                 >
                   Onboarding Guiado
                 </button>
@@ -447,7 +447,7 @@ export default function HermesTrackerOTPage() {
                     setOnboarding('direct'); // Bypass guided to manual auth login
                     addAuditLog('BYPASS_ONBOARDING', 'Acceso directo a autenticación.', 'WARNING');
                   }}
-                  className="px-8 py-4 bg-[#ecb613] text-black hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-widest rounded-2xl transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)]"
+                  className="px-8 py-4 bg-[#FFEEC8] text-black hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-widest rounded-2xl transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)]"
                 >
                   Acceso Directo
                 </button>
@@ -481,7 +481,7 @@ export default function HermesTrackerOTPage() {
                   <div className="w-16 h-16 mx-auto bg-blue-500/10 rounded-2xl flex items-center justify-center border border-blue-500/30 text-blue-400">
                     <Zap size={28} />
                   </div>
-                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#ecb613]">1. SINTONÍA NEURO-MUSCAL</h2>
+                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#FFEEC8]">1. SINTONÍA NEURO-MUSCAL</h2>
                   <p className="text-sm text-zinc-400 leading-relaxed uppercase tracking-wide">
                     Estimulación mediante frecuencias sintonizadas a **40Hz Gamma**. Activación neuro-reconstructiva para rescatar recuerdos dormidos a través del canal auditivo.
                   </p>
@@ -494,10 +494,10 @@ export default function HermesTrackerOTPage() {
                   animate={{ scale: 1, opacity: 1 }}
                   className="space-y-6"
                 >
-                  <div className="w-16 h-16 mx-auto bg-[#49d6b5]/10 rounded-2xl flex items-center justify-center border border-[#49d6b5]/30 text-[#49d6b5]">
+                  <div className="w-16 h-16 mx-auto bg-[#FFEEC8]/10 rounded-2xl flex items-center justify-center border border-[#FFEEC8]/30 text-[#FFEEC8]">
                     <ShieldCheck size={28} />
                   </div>
-                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#ecb613]">2. PRIVACIDAD & CONSEJO HÍBRIDO</h2>
+                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#FFEEC8]">2. PRIVACIDAD & CONSEJO HÍBRIDO</h2>
                   <p className="text-sm text-zinc-400 leading-relaxed uppercase tracking-wide">
                     Protección de datos conforme al RGPD y auditorías B2B/B2G. Consentimiento doblemente verificado antes de archivar cualquier registro en el ledger descentralizado.
                   </p>
@@ -513,7 +513,7 @@ export default function HermesTrackerOTPage() {
                   <div className="w-16 h-16 mx-auto bg-purple-500/10 rounded-2xl flex items-center justify-center border border-purple-500/30 text-purple-400">
                     <Globe size={28} />
                   </div>
-                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#ecb613]">3. MULTI-CENTRO SOBERANO</h2>
+                  <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter text-[#FFEEC8]">3. MULTI-CENTRO SOBERANO</h2>
                   <p className="text-sm text-zinc-400 leading-relaxed uppercase tracking-wide">
                     Diseñado desde el primer día para escalar a nivel mundial. Operaciones consolidadas en España, expandiéndose por toda Hispanoamérica de manera simplificada.
                   </p>
@@ -525,7 +525,7 @@ export default function HermesTrackerOTPage() {
                 {[0, 1, 2].map(idx => (
                   <div 
                     key={idx} 
-                    className={`h-1 rounded-full transition-all duration-300 ${onboardingStep === idx ? 'w-8 bg-[#ecb613]' : 'w-2 bg-white/10'}`} 
+                    className={`h-1 rounded-full transition-all duration-300 ${onboardingStep === idx ? 'w-8 bg-[#FFEEC8]' : 'w-2 bg-white/10'}`} 
                   />
                 ))}
               </div>
@@ -554,7 +554,7 @@ export default function HermesTrackerOTPage() {
                       setOnboarding('direct');
                       addAuditLog('ONBOARDING_COMPLETE', 'Walkthrough completado.', 'SUCCESS');
                     }}
-                    className="px-8 py-3 bg-[#ecb613] text-black text-xs font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
+                    className="px-8 py-3 bg-[#FFEEC8] text-black text-xs font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
                   >
                     Comenzar
                   </button>
@@ -574,15 +574,15 @@ export default function HermesTrackerOTPage() {
             animate={{ opacity: 1 }}
             className="fixed inset-0 bg-[#050505] z-[980] flex flex-col items-center justify-center p-8"
           >
-            <div className="w-full max-w-md bg-[#0a0a0a] border border-white/5 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8">
+            <div className="w-full max-w-md bg-[#11110F] border border-white/5 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8">
               
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#ecb613]/5 rounded-full blur-2xl" />
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#FFEEC8]/5 rounded-full blur-2xl" />
 
               <div className="text-center space-y-2">
-                <div className="w-12 h-12 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-xl flex items-center justify-center text-[#ecb613] font-black mx-auto">
+                <div className="w-12 h-12 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-xl flex items-center justify-center text-[#FFEEC8] font-black mx-auto">
                   <Lock size={20} />
                 </div>
-                <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter">HERMES <span className="text-[#ecb613]">OT</span></h2>
+                <h2 className="text-3xl font-extrabold uppercase italic tracking-tighter">HERMES <span className="text-[#FFEEC8]">OT</span></h2>
                 <p className="text-[9px] text-zinc-500 font-bold uppercase tracking-[0.3em]">Acceso Clínico Autorizado</p>
               </div>
 
@@ -602,7 +602,7 @@ export default function HermesTrackerOTPage() {
                       required
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]/40 transition-colors"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]/40 transition-colors"
                       placeholder="terapeuta@productoraear.com" 
                     />
                   </div>
@@ -614,7 +614,7 @@ export default function HermesTrackerOTPage() {
                       required
                       value={passwordInput}
                       onChange={(e) => setPasswordInput(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]/40 transition-colors"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]/40 transition-colors"
                       placeholder="••••••••" 
                     />
                   </div>
@@ -625,7 +625,7 @@ export default function HermesTrackerOTPage() {
 
                   <button 
                     type="submit" 
-                    className="w-full py-4 bg-[#ecb613] text-black font-black text-xs uppercase tracking-widest rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_30px_rgba(236,182,19,0.2)]"
+                    className="w-full py-4 bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-widest rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_30px_rgba(236,182,19,0.2)]"
                   >
                     Identificar Profesional
                   </button>
@@ -658,13 +658,13 @@ export default function HermesTrackerOTPage() {
                       required
                       value={mfaCode}
                       onChange={(e) => setMfaCode(e.target.value)}
-                      className="bg-[#141414] border border-white/10 rounded-2xl py-4 text-center text-2xl text-white font-extrabold tracking-[0.5em] w-36 focus:outline-none focus:border-[#49d6b5]/50 focus:shadow-[0_0_15px_rgba(73,214,181,0.1)] transition-all"
+                      className="bg-[#1A1A17] border border-white/10 rounded-2xl py-4 text-center text-2xl text-white font-extrabold tracking-[0.5em] w-36 focus:outline-none focus:border-[#FFEEC8]/50 focus:shadow-[0_0_15px_rgba(73,214,181,0.1)] transition-all"
                       placeholder="0000" 
                     />
                   </div>
 
                   <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl text-[9px] text-zinc-500 leading-relaxed uppercase tracking-wider text-center italic">
-                    🔑 demo: introduzca el código <span className="text-[#ecb613] font-bold">7777</span> o <span className="text-[#ecb613] font-bold">1234</span>
+                    🔑 demo: introduzca el código <span className="text-[#FFEEC8] font-bold">7777</span> o <span className="text-[#FFEEC8] font-bold">1234</span>
                   </div>
 
                   <div className="flex gap-4">
@@ -680,7 +680,7 @@ export default function HermesTrackerOTPage() {
                     </button>
                     <button 
                       type="submit" 
-                      className="flex-1 py-4 bg-[#49d6b5] text-black font-black text-xs uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(73,214,181,0.2)]"
+                      className="flex-1 py-4 bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(73,214,181,0.2)]"
                     >
                       Verificar
                     </button>
@@ -700,9 +700,9 @@ export default function HermesTrackerOTPage() {
           
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-gradient-to-br from-[#ecb613] to-amber-600 rounded-2xl flex items-center justify-center text-black font-black italic shadow-lg shadow-[#ecb613]/10">H</div>
+              <div className="w-9 h-9 bg-gradient-to-br from-[#FFEEC8] to-amber-600 rounded-2xl flex items-center justify-center text-black font-black italic shadow-lg shadow-[#FFEEC8]/10">H</div>
               <div>
-                <span className="font-extrabold uppercase tracking-tighter text-lg leading-none flex items-center gap-1.5">HERMES <span className="text-[#ecb613]">OT</span></span>
+                <span className="font-extrabold uppercase tracking-tighter text-lg leading-none flex items-center gap-1.5">HERMES <span className="text-[#FFEEC8]">OT</span></span>
                 <p className="text-[7px] text-zinc-600 uppercase tracking-[0.2em] font-bold">Vimume Clinical OS</p>
               </div>
             </div>
@@ -729,7 +729,7 @@ export default function HermesTrackerOTPage() {
                   }}
                   className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all relative ${
                     isActive 
-                    ? 'bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20 shadow-md shadow-[#ecb613]/5' 
+                    ? 'bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20 shadow-md shadow-[#FFEEC8]/5' 
                     : 'text-zinc-500 hover:bg-white/[0.02] hover:text-white'
                   }`}
                 >
@@ -749,7 +749,7 @@ export default function HermesTrackerOTPage() {
           <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl mt-auto space-y-3">
             <div className="flex justify-between items-center text-[8px] font-black uppercase text-zinc-600">
               <span>Simulador de Roles</span>
-              <span className="text-[#ecb613]">A/B Test</span>
+              <span className="text-[#FFEEC8]">A/B Test</span>
             </div>
             
             <div className="grid grid-cols-2 gap-1.5">
@@ -759,7 +759,7 @@ export default function HermesTrackerOTPage() {
                   onClick={() => changeContextRole(r)}
                   className={`text-[7px] font-bold uppercase p-2 border rounded-lg text-center transition-all ${
                     currentRole === r 
-                    ? 'bg-[#49d6b5] text-black border-[#49d6b5]' 
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]' 
                     : 'bg-white/5 border-white/5 text-zinc-500 hover:border-white/10 hover:text-zinc-300'
                   }`}
                 >
@@ -773,7 +773,7 @@ export default function HermesTrackerOTPage() {
               <select 
                 value={currentCenter}
                 onChange={(e) => changeCenterContext(e.target.value)}
-                className="w-full bg-[#141414] border border-white/5 rounded-xl p-2 text-[9px] font-bold text-zinc-300 focus:outline-none focus:border-[#ecb613]"
+                className="w-full bg-[#1A1A17] border border-white/5 rounded-xl p-2 text-[9px] font-bold text-zinc-300 focus:outline-none focus:border-[#FFEEC8]"
               >
                 <option value="Centro Navalcarnero">Navalcarnero (ES)</option>
                 <option value="Centro Madrid HQ">Madrid Central (ES)</option>
@@ -807,7 +807,7 @@ export default function HermesTrackerOTPage() {
           {/* Dashboard Header */}
           <header className="h-20 border-b border-white/5 flex items-center justify-between px-8 bg-[#050505]/50 backdrop-blur-xl sticky top-0 z-40 print:hidden shrink-0">
             <div className="flex items-center gap-5">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#49d6b5] bg-[#49d6b5]/10 px-3.5 py-1.5 rounded-full border border-[#49d6b5]/20 flex items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-3.5 py-1.5 rounded-full border border-[#FFEEC8]/20 flex items-center gap-2">
                 <MapPin size={12} /> {currentCenter}
               </span>
               <span className="w-1.5 h-1.5 bg-white/10 rounded-full" />
@@ -819,7 +819,7 @@ export default function HermesTrackerOTPage() {
             <div className="flex items-center gap-8">
               <div className="text-right flex flex-col justify-center">
                 <span className="text-[7px] font-black text-zinc-600 uppercase tracking-[0.2em]">Señal de Bóveda</span>
-                <span className="text-xs font-mono font-bold tracking-tighter text-[#ecb613]">{timeStr || '10:20:00'}</span>
+                <span className="text-xs font-mono font-bold tracking-tighter text-[#FFEEC8]">{timeStr || '10:20:00'}</span>
               </div>
 
               <div className="h-8 w-[1px] bg-white/5" />
@@ -838,11 +838,11 @@ export default function HermesTrackerOTPage() {
                   <span className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-ping" />
                   Live Terapia
                 </button>
-                <button className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#ecb613]/50 transition-all text-zinc-400 hover:text-white">
+                <button className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#FFEEC8]/50 transition-all text-zinc-400 hover:text-white">
                   <Bell size={16} />
                 </button>
                 <div className="flex items-center gap-3 pl-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ecb613] to-amber-500 border border-white/10 shadow-lg flex items-center justify-center text-black font-extrabold text-xs">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FFEEC8] to-amber-500 border border-white/10 shadow-lg flex items-center justify-center text-black font-extrabold text-xs">
                     EA
                   </div>
                 </div>
@@ -857,7 +857,7 @@ export default function HermesTrackerOTPage() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-10 print:hidden">
               <div className="space-y-2">
                 <h1 className="text-5xl font-black uppercase italic tracking-tighter font-syne leading-none">
-                  Hermes <span className="text-[#ecb613]">Tracker OT</span>
+                  Hermes <span className="text-[#FFEEC8]">Tracker OT</span>
                 </h1>
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-[0.4em]">
                   Control de Musicoterapia y Sincronía del Deterioro Cognitivo
@@ -879,7 +879,7 @@ export default function HermesTrackerOTPage() {
                     }
                     setShowSessionModal(true);
                   }} 
-                  className="px-8 py-3.5 bg-[#ecb613] text-black hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-widest rounded-2xl transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)] flex items-center gap-2.5"
+                  className="px-8 py-3.5 bg-[#FFEEC8] text-black hover:scale-105 active:scale-95 text-xs font-black uppercase tracking-widest rounded-2xl transition-all shadow-[0_0_30px_rgba(236,182,19,0.3)] flex items-center gap-2.5"
                 >
                   <PlusCircle size={16} /> Iniciar Sesión OT
                 </button>
@@ -893,12 +893,12 @@ export default function HermesTrackerOTPage() {
                 {/* Highlights Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                   {[
-                    { label: "Pacientes Registrados", val: patients.length, desc: "A escala hispanoamericana", icon: Users, color: "text-[#49d6b5]" },
-                    { label: "Sesiones Realizadas", val: sessionsList.length + 42, desc: "Con consentimiento verificado", icon: ClipboardList, color: "text-[#ecb613]" },
+                    { label: "Pacientes Registrados", val: patients.length, desc: "A escala hispanoamericana", icon: Users, color: "text-[#FFEEC8]" },
+                    { label: "Sesiones Realizadas", val: sessionsList.length + 42, desc: "Con consentimiento verificado", icon: ClipboardList, color: "text-[#FFEEC8]" },
                     { label: "Frecuencia Objetivo", val: "40Hz", desc: "Estimulación Gamma Sincrónica", icon: Zap, color: "text-blue-400" },
                     { label: "Sincronía de Bóveda", val: "99.8%", desc: "Ledger europeo activo", icon: ShieldCheck, color: "text-emerald-500" }
                   ].map((card, i) => (
-                    <div key={i} className="p-6 bg-[#0a0a0a] border border-white/5 rounded-[2rem] hover:border-white/10 transition-all flex flex-col justify-between h-40">
+                    <div key={i} className="p-6 bg-[#11110F] border border-white/5 rounded-[2rem] hover:border-white/10 transition-all flex flex-col justify-between h-40">
                       <div className="flex justify-between items-start">
                         <span className="text-[8px] font-black uppercase tracking-widest text-zinc-500">{card.label}</span>
                         <div className="p-3 bg-white/5 rounded-xl">
@@ -915,14 +915,14 @@ export default function HermesTrackerOTPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                   {/* Paciente Seed Spotlight */}
-                  <div className="lg:col-span-8 p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-8 relative overflow-hidden group">
+                  <div className="lg:col-span-8 p-10 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-8 relative overflow-hidden group">
                     <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-1000">
-                      <Sparkles size={250} className="text-[#ecb613]" />
+                      <Sparkles size={250} className="text-[#FFEEC8]" />
                     </div>
 
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                       <div>
-                        <span className="px-4 py-1.5 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[8px] font-black text-[#ecb613] uppercase tracking-[0.2em]">
+                        <span className="px-4 py-1.5 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[8px] font-black text-[#FFEEC8] uppercase tracking-[0.2em]">
                           Expediente Activo Spotlight
                         </span>
                         <h3 className="text-4xl font-black text-white uppercase italic tracking-tighter font-syne mt-4 leading-none">
@@ -934,7 +934,7 @@ export default function HermesTrackerOTPage() {
                       </div>
                       <div className="text-right">
                         <span className="text-[8px] text-zinc-600 font-black uppercase tracking-widest block mb-1">Última Terapia</span>
-                        <span className="text-sm font-black italic text-[#49d6b5]">{selectedPatient.lastActivity}</span>
+                        <span className="text-sm font-black italic text-[#FFEEC8]">{selectedPatient.lastActivity}</span>
                       </div>
                     </div>
 
@@ -944,15 +944,15 @@ export default function HermesTrackerOTPage() {
                       <div className="space-y-4">
                         <div className="flex justify-between items-center text-[9px] font-black uppercase tracking-widest text-zinc-400">
                           <span>Sintonía de Frecuencias (Historial)</span>
-                          <span className="text-[#ecb613]">Objetivo: 40Hz Gamma</span>
+                          <span className="text-[#FFEEC8]">Objetivo: 40Hz Gamma</span>
                         </div>
-                        <div className="h-32 bg-[#141414] rounded-2xl border border-white/5 p-6 flex items-end justify-around gap-2">
+                        <div className="h-32 bg-[#1A1A17] rounded-2xl border border-white/5 p-6 flex items-end justify-around gap-2">
                           {selectedPatient.gammaFrequencies.map((f, i) => (
                             <div key={i} className="flex flex-col items-center gap-2 flex-1">
                               <motion.div 
                                 initial={{ height: 0 }}
                                 animate={{ height: `${(f / 45) * 100}%` }}
-                                className="w-full bg-gradient-to-t from-amber-600 to-[#ecb613] rounded-t-lg shadow-lg relative"
+                                className="w-full bg-gradient-to-t from-amber-600 to-[#FFEEC8] rounded-t-lg shadow-lg relative"
                               >
                                 <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[8px] font-mono font-bold text-white/50">{f}Hz</span>
                               </motion.div>
@@ -969,7 +969,7 @@ export default function HermesTrackerOTPage() {
                           <p className="text-xs text-zinc-300 italic uppercase leading-relaxed">
                             "Aumentar el uso de coplas y registros vocales clásicos españoles. La respuesta en la zona temporal es óptima tras 20 min de sintonía sónica."
                           </p>
-                          <span className="text-[8px] text-[#49d6b5] font-black uppercase tracking-widest flex items-center gap-2">
+                          <span className="text-[8px] text-[#FFEEC8] font-black uppercase tracking-widest flex items-center gap-2">
                             <CheckCircle2 size={12} /> Sugerido por: IA RAG Alzheimer
                           </span>
                         </div>
@@ -998,10 +998,10 @@ export default function HermesTrackerOTPage() {
                   <div className="lg:col-span-4 space-y-6">
                     
                     {/* Multi-centro status list */}
-                    <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] space-y-6">
+                    <div className="p-8 bg-[#11110F] border border-white/5 rounded-[2.5rem] space-y-6">
                       <div className="flex justify-between items-center">
                         <h4 className="text-xs font-black uppercase tracking-widest text-zinc-400 italic">Estatus de Centros</h4>
-                        <span className="bg-white/5 px-2 py-0.5 rounded text-[8px] font-mono text-[#ecb613]">ACTIVO</span>
+                        <span className="bg-white/5 px-2 py-0.5 rounded text-[8px] font-mono text-[#FFEEC8]">ACTIVO</span>
                       </div>
                       
                       <div className="space-y-3">
@@ -1016,7 +1016,7 @@ export default function HermesTrackerOTPage() {
                             onClick={() => changeCenterContext(c.name.includes("Navalcarnero") ? "Centro Navalcarnero" : c.name.includes("Madrid") ? "Centro Madrid HQ" : c.name.includes("Barcelona") ? "Centro Barcelona" : "Centro Valencia")}
                             className={`p-4 rounded-xl border transition-all cursor-pointer flex justify-between items-center group ${
                               currentCenter.includes(c.name.split(' ')[0]) 
-                              ? 'bg-[#ecb613]/15 border-[#ecb613]/30' 
+                              ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/30' 
                               : 'bg-white/[0.01] border-white/5 hover:bg-white/5'
                             }`}
                           >
@@ -1024,19 +1024,19 @@ export default function HermesTrackerOTPage() {
                               <span className="text-[10px] font-black uppercase block group-hover:text-white transition-colors">{c.name}</span>
                               <span className="text-[8px] text-zinc-600 font-bold uppercase block mt-1">{c.count} pacientes activos</span>
                             </div>
-                            <span className="text-[9px] font-mono font-extrabold text-[#49d6b5]">{c.rate}</span>
+                            <span className="text-[9px] font-mono font-extrabold text-[#FFEEC8]">{c.rate}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     {/* Dynamic Loyal Reward notification for prolonged visits */}
-                    <div className="p-8 bg-gradient-to-br from-[#49d6b5]/10 to-transparent border border-[#49d6b5]/20 rounded-[2.5rem] space-y-4">
+                    <div className="p-8 bg-gradient-to-br from-[#FFEEC8]/10 to-transparent border border-[#FFEEC8]/20 rounded-[2.5rem] space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-[#49d6b5]/10 flex items-center justify-center text-[#49d6b5]">
+                        <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 flex items-center justify-center text-[#FFEEC8]">
                           <Heart size={16} />
                         </div>
-                        <span className="text-[9px] font-black uppercase tracking-widest text-[#49d6b5]">Fidelidad OT Premiada</span>
+                        <span className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]">Fidelidad OT Premiada</span>
                       </div>
                       <p className="text-[11px] text-zinc-300 uppercase leading-relaxed font-bold tracking-wide">
                         ¡Enhorabuena! Has mantenido tu sesión activa de manera continua. El módulo RAG avanzado ha sido habilitado de manera gratuita esta semana.
@@ -1052,13 +1052,13 @@ export default function HermesTrackerOTPage() {
                     <h3 className="text-xl font-black uppercase italic tracking-tighter">Historial de Sesiones Clínicas</h3>
                     <button 
                       onClick={() => setActiveTab('patients')}
-                      className="text-xs font-bold text-[#ecb613] hover:text-white transition-colors uppercase tracking-widest flex items-center gap-1"
+                      className="text-xs font-bold text-[#FFEEC8] hover:text-white transition-colors uppercase tracking-widest flex items-center gap-1"
                     >
                       Ver todos <ChevronRight size={14} />
                     </button>
                   </div>
 
-                  <div className="bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] overflow-hidden">
+                  <div className="bg-[#11110F] border border-white/5 rounded-[2.5rem] overflow-hidden">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-white/5">
@@ -1093,7 +1093,7 @@ export default function HermesTrackerOTPage() {
                               "{row.notes}"
                             </td>
                             <td className="p-6 text-right">
-                              <span className="text-[9px] text-[#ecb613] font-black uppercase tracking-widest block">{row.therapistId}</span>
+                              <span className="text-[9px] text-[#FFEEC8] font-black uppercase tracking-widest block">{row.therapistId}</span>
                               <span className="text-[7px] text-zinc-600 font-bold uppercase block mt-1">{row.timestamp}</span>
                             </td>
                           </tr>
@@ -1111,7 +1111,7 @@ export default function HermesTrackerOTPage() {
               <div className="space-y-10 print:hidden animate-in fade-in-50 duration-500">
                 
                 {/* Search & Filter Matrices (Global scale) */}
-                <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] flex flex-col md:flex-row gap-6 items-center justify-between">
+                <div className="p-8 bg-[#11110F] border border-white/5 rounded-[2.5rem] flex flex-col md:flex-row gap-6 items-center justify-between">
                   <div className="relative w-full md:w-80">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600" size={14} />
                     <input 
@@ -1119,7 +1119,7 @@ export default function HermesTrackerOTPage() {
                       placeholder="BUSCAR PACIENTE O DIAGNÓSTICO..."
                       value={filterSearch}
                       onChange={(e) => setFilterSearch(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-3 pl-12 pr-6 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-3 pl-12 pr-6 text-[10px] font-black uppercase tracking-widest text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]"
                     />
                   </div>
 
@@ -1130,7 +1130,7 @@ export default function HermesTrackerOTPage() {
                       <select 
                         value={filterCountry}
                         onChange={(e) => setFilterCountry(e.target.value)}
-                        className="bg-[#141414] border border-white/5 rounded-xl px-4 py-2.5 text-[9px] font-black uppercase tracking-widest text-zinc-300 outline-none"
+                        className="bg-[#1A1A17] border border-white/5 rounded-xl px-4 py-2.5 text-[9px] font-black uppercase tracking-widest text-zinc-300 outline-none"
                       >
                         <option value="TODOS">MUNDIAL (PAÍS: TODOS)</option>
                         <option value="España">España</option>
@@ -1143,7 +1143,7 @@ export default function HermesTrackerOTPage() {
                       <select 
                         value={filterDiagnosis}
                         onChange={(e) => setFilterDiagnosis(e.target.value)}
-                        className="bg-[#141414] border border-white/5 rounded-xl px-4 py-2.5 text-[9px] font-black uppercase tracking-widest text-zinc-300 outline-none"
+                        className="bg-[#1A1A17] border border-white/5 rounded-xl px-4 py-2.5 text-[9px] font-black uppercase tracking-widest text-zinc-300 outline-none"
                       >
                         <option value="TODOS">TODAS LAS ENFERMEDADES</option>
                         <option value="ALZHEIMER">Alzheimer</option>
@@ -1174,20 +1174,20 @@ export default function HermesTrackerOTPage() {
                             }}
                             className={`p-5 rounded-2xl border transition-all cursor-pointer relative overflow-hidden group ${
                               selectedPatient.id === pat.id 
-                              ? 'bg-[#ecb613]/10 border-[#ecb613]/30 text-white' 
-                              : 'bg-[#0a0a0a] border-white/5 hover:border-white/20 text-zinc-400'
+                              ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-white' 
+                              : 'bg-[#11110F] border-white/5 hover:border-white/20 text-zinc-400'
                             }`}
                           >
                             <div className="flex items-center justify-between">
                               <div>
-                                <span className="text-[10px] font-black uppercase tracking-tight italic block text-white group-hover:text-[#ecb613] transition-colors">{pat.name}</span>
+                                <span className="text-[10px] font-black uppercase tracking-tight italic block text-white group-hover:text-[#FFEEC8] transition-colors">{pat.name}</span>
                                 <span className="text-[8px] font-mono text-zinc-600 block mt-1">{pat.id} // {pat.age} AÑOS</span>
                               </div>
                               <span className="text-[7px] font-black uppercase tracking-widest px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-zinc-400">{pat.status}</span>
                             </div>
                             <div className="mt-3 pt-3 border-t border-white/5 flex justify-between text-[7px] font-black text-zinc-500 uppercase tracking-widest">
                               <span>📍 {pat.center}</span>
-                              <span className="text-[#ecb613]">{pat.sessionsCount} sesiones</span>
+                              <span className="text-[#FFEEC8]">{pat.sessionsCount} sesiones</span>
                             </div>
                           </div>
                         ))
@@ -1202,18 +1202,18 @@ export default function HermesTrackerOTPage() {
                   {/* Right Column: Deep patient focus and observation */}
                   <div className="lg:col-span-8 space-y-6">
                     {selectedPatient && (
-                      <div className="p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-8 animate-in fade-in-50 duration-500">
+                      <div className="p-10 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-8 animate-in fade-in-50 duration-500">
                         
                         <div className="flex flex-col md:flex-row justify-between items-start gap-4">
                           <div>
-                            <span className="text-[8px] font-black uppercase tracking-widest text-[#49d6b5] bg-[#49d6b5]/10 px-3 py-1 rounded-full border border-[#49d6b5]/20">{selectedPatient.country.toUpperCase()}</span>
+                            <span className="text-[8px] font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-3 py-1 rounded-full border border-[#FFEEC8]/20">{selectedPatient.country.toUpperCase()}</span>
                             <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne mt-3">{selectedPatient.name}</h3>
                             <p className="text-xs text-zinc-500 font-bold uppercase mt-1 tracking-widest">{selectedPatient.id} // {selectedPatient.diagnosis} // {selectedPatient.language}</p>
                           </div>
                           
                           <div className="text-right bg-white/[0.02] border border-white/5 p-4 rounded-2xl flex flex-col justify-center min-w-32">
                             <span className="text-[7px] font-black text-zinc-600 uppercase tracking-widest">SESIONES TOTALES</span>
-                            <span className="text-3xl font-black italic tracking-tighter text-[#ecb613] mt-1">{selectedPatient.sessionsCount}</span>
+                            <span className="text-3xl font-black italic tracking-tighter text-[#FFEEC8] mt-1">{selectedPatient.sessionsCount}</span>
                           </div>
                         </div>
 
@@ -1222,12 +1222,12 @@ export default function HermesTrackerOTPage() {
                           <span className="text-[9px] font-black uppercase tracking-widest text-zinc-500 block">Sintonización de Bóveda y Estimulación sónica</span>
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {[
-                              { label: "Gamma Activa", val: `${selectedPatient.gammaFrequencies[selectedPatient.gammaFrequencies.length - 1]}Hz`, icon: Zap, color: "text-[#ecb613]" },
+                              { label: "Gamma Activa", val: `${selectedPatient.gammaFrequencies[selectedPatient.gammaFrequencies.length - 1]}Hz`, icon: Zap, color: "text-[#FFEEC8]" },
                               { label: "BPM Clínico", val: `${selectedPatient.bpmHistory[selectedPatient.bpmHistory.length - 1]} BPM`, icon: Heart, color: "text-rose-500 animate-pulse" },
                               { label: "Day Care Status", val: selectedPatient.status.toUpperCase(), icon: ShieldCheck, color: "text-emerald-500" },
                               { label: "Sincronía Sónica", val: "98.2%", icon: CheckCircle2, color: "text-blue-400" }
                             ].map((itm, i) => (
-                              <div key={i} className="p-4 bg-[#141414] border border-white/5 rounded-xl">
+                              <div key={i} className="p-4 bg-[#1A1A17] border border-white/5 rounded-xl">
                                 <span className="text-[7px] font-black text-zinc-600 uppercase tracking-widest block mb-2">{itm.label}</span>
                                 <div className="flex items-center gap-2.5">
                                   <itm.icon size={14} className={itm.color} />
@@ -1250,7 +1250,7 @@ export default function HermesTrackerOTPage() {
                                     <span>{s.timestamp}</span>
                                   </div>
                                   <p className="text-xs text-zinc-300 leading-relaxed italic">"{s.notes}"</p>
-                                  <div className="text-[8px] text-[#49d6b5] font-black uppercase tracking-widest flex items-center justify-between pt-1">
+                                  <div className="text-[8px] text-[#FFEEC8] font-black uppercase tracking-widest flex items-center justify-between pt-1">
                                     <span>✍️ Firmante: {s.therapistId}</span>
                                     <span>Consentimiento verificado legalmente</span>
                                   </div>
@@ -1277,9 +1277,9 @@ export default function HermesTrackerOTPage() {
               <div className="space-y-10 animate-in fade-in-50 duration-500">
                 
                 {/* Visual Guidelines */}
-                <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] space-y-4 print:hidden">
+                <div className="p-8 bg-[#11110F] border border-white/5 rounded-[2.5rem] space-y-4 print:hidden">
                   <div className="flex items-center gap-3">
-                    <FileText size={20} className="text-[#ecb613]" />
+                    <FileText size={20} className="text-[#FFEEC8]" />
                     <h3 className="text-lg font-black uppercase italic tracking-tighter">Motor de Impresión y Firma Digital VIMUME</h3>
                   </div>
                   <p className="text-xs text-zinc-400 uppercase leading-relaxed max-w-3xl font-bold tracking-wide">
@@ -1288,7 +1288,7 @@ export default function HermesTrackerOTPage() {
                   <div className="flex gap-4 pt-2">
                     <button 
                       onClick={handleBackupToLedger} 
-                      className="px-6 py-2.5 bg-[#49d6b5] text-black text-[9px] font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all shadow-[0_0_20px_rgba(73,214,181,0.2)]"
+                      className="px-6 py-2.5 bg-[#FFEEC8] text-black text-[9px] font-black uppercase tracking-widest rounded-xl hover:scale-105 transition-all shadow-[0_0_20px_rgba(73,214,181,0.2)]"
                     >
                       Copia Europea (Investigación)
                     </button>
@@ -1307,7 +1307,7 @@ export default function HermesTrackerOTPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   
                   {/* --- REPORT 1: CLINICAL COMPREHENSIVE --- */}
-                  <div className="p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-6 flex flex-col relative overflow-hidden print:w-full print:border-none print:bg-white print:text-black">
+                  <div className="p-10 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-6 flex flex-col relative overflow-hidden print:w-full print:border-none print:bg-white print:text-black">
                     <div className="flex justify-between items-start print:hidden">
                       <span className="text-[8px] font-black text-zinc-500 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full">MODALIDAD MÉDICA</span>
                       <button 
@@ -1366,12 +1366,12 @@ export default function HermesTrackerOTPage() {
                         }}
                         className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all"
                       >
-                        <Printer size={16} className="text-[#ecb613]" />
+                        <Printer size={16} className="text-[#FFEEC8]" />
                       </button>
                     </div>
 
                     <div className="space-y-4">
-                      <h4 className="text-2xl font-black uppercase italic tracking-tighter font-syne text-[#ecb613] print:text-black">
+                      <h4 className="text-2xl font-black uppercase italic tracking-tighter font-syne text-[#FFEEC8] print:text-black">
                         Reporte Clínico Completo
                       </h4>
                       <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest print:text-zinc-600">
@@ -1412,7 +1412,7 @@ export default function HermesTrackerOTPage() {
                   </div>
 
                   {/* --- REPORT 2: COMPASSIONATE FAMILY --- */}
-                  <div className="p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-6 flex flex-col relative overflow-hidden print:w-full print:border-none print:bg-white print:text-black">
+                  <div className="p-10 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-6 flex flex-col relative overflow-hidden print:w-full print:border-none print:bg-white print:text-black">
                     <div className="flex justify-between items-start print:hidden">
                       <span className="text-[8px] font-black text-zinc-500 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full">MODALIDAD FAMILIAR</span>
                       <button 
@@ -1466,12 +1466,12 @@ export default function HermesTrackerOTPage() {
                         }}
                         className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all"
                       >
-                        <Printer size={16} className="text-[#ecb613]" />
+                        <Printer size={16} className="text-[#FFEEC8]" />
                       </button>
                     </div>
 
                     <div className="space-y-4">
-                      <h4 className="text-2xl font-black uppercase italic tracking-tighter font-syne text-[#49d6b5] print:text-black">
+                      <h4 className="text-2xl font-black uppercase italic tracking-tighter font-syne text-[#FFEEC8] print:text-black">
                         Reporte Afectivo Familiar
                       </h4>
                       <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest print:text-zinc-600">
@@ -1509,9 +1509,9 @@ export default function HermesTrackerOTPage() {
             {activeTab === 'modules' && (
               <div className="space-y-10 print:hidden animate-in fade-in-50 duration-500">
                 
-                <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] space-y-4">
+                <div className="p-8 bg-[#11110F] border border-white/5 rounded-[2.5rem] space-y-4">
                   <div className="flex items-center gap-3">
-                    <Zap size={20} className="text-[#ecb613]" />
+                    <Zap size={20} className="text-[#FFEEC8]" />
                     <h3 className="text-lg font-black uppercase italic tracking-tighter">Ecosistema de Módulos & Fidelización (Silicon Valley Style)</h3>
                   </div>
                   <p className="text-xs text-zinc-400 uppercase leading-relaxed max-w-3xl font-bold tracking-wide">
@@ -1521,7 +1521,7 @@ export default function HermesTrackerOTPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Flags checklist */}
-                  <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-6">
+                  <div className="p-8 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-6">
                     <h4 className="text-xs font-black uppercase tracking-widest text-zinc-400 italic">Modificación de Licencias en el Dashboard</h4>
                     
                     <div className="space-y-4">
@@ -1533,7 +1533,7 @@ export default function HermesTrackerOTPage() {
                       ].map((flag) => (
                         <div 
                           key={flag.key}
-                          className="p-5 bg-white/[0.01] border border-white/5 rounded-2xl flex items-start justify-between group hover:border-[#ecb613]/20 transition-all"
+                          className="p-5 bg-white/[0.01] border border-white/5 rounded-2xl flex items-start justify-between group hover:border-[#FFEEC8]/20 transition-all"
                         >
                           <div className="space-y-1.5 flex-1 pr-6">
                             <span className="text-[10px] font-black uppercase block text-white">{flag.title}</span>
@@ -1551,7 +1551,7 @@ export default function HermesTrackerOTPage() {
                               setFeatures(prev => ({ ...prev, [flag.key]: e.target.checked }));
                               addAuditLog('FEATURE_TOGGLE', `Módulo ${flag.title} configurado a: ${e.target.checked ? 'ACTIVO' : 'INACTIVO'}`, 'WARNING');
                             }}
-                            className="w-5 h-5 accent-[#ecb613] rounded cursor-pointer mt-1" 
+                            className="w-5 h-5 accent-[#FFEEC8] rounded cursor-pointer mt-1" 
                           />
                         </div>
                       ))}
@@ -1559,7 +1559,7 @@ export default function HermesTrackerOTPage() {
                   </div>
 
                   {/* Feature Preview Card */}
-                  <div className="p-8 bg-[#0a0a0a] border border-white/5 rounded-[3rem] flex flex-col justify-between h-[450px]">
+                  <div className="p-8 bg-[#11110F] border border-white/5 rounded-[3rem] flex flex-col justify-between h-[450px]">
                     <div className="space-y-4">
                       <span className="text-[8px] font-black text-rose-500 uppercase tracking-widest bg-rose-500/10 border border-rose-500/20 px-3 py-1 rounded-full">
                         Módulos Premium en Temporada
@@ -1575,9 +1575,9 @@ export default function HermesTrackerOTPage() {
                     <div className="p-6 bg-white/[0.02] border border-white/5 rounded-2xl flex justify-between items-center">
                       <div>
                         <span className="text-[8px] text-zinc-600 font-black uppercase tracking-widest block">Licencia Temporal</span>
-                        <span className="text-xs font-black uppercase italic text-[#49d6b5]">Activa por Prolongación de Sesión</span>
+                        <span className="text-xs font-black uppercase italic text-[#FFEEC8]">Activa por Prolongación de Sesión</span>
                       </div>
-                      <span className="text-xl font-black italic text-[#ecb613]">€0.00 / MVP</span>
+                      <span className="text-xl font-black italic text-[#FFEEC8]">€0.00 / MVP</span>
                     </div>
                   </div>
 
@@ -1592,9 +1592,9 @@ export default function HermesTrackerOTPage() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                   {/* Sitemap Nodes RAG Map */}
-                  <div className="lg:col-span-6 p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] space-y-6">
+                  <div className="lg:col-span-6 p-10 bg-[#11110F] border border-white/5 rounded-[3rem] space-y-6">
                     <div className="flex items-center gap-3">
-                      <Globe size={18} className="text-[#ecb613]" />
+                      <Globe size={18} className="text-[#FFEEC8]" />
                       <h4 className="text-lg font-black uppercase italic tracking-tighter">Sitemap & Bóveda de Directorio</h4>
                     </div>
                     <p className="text-xs text-zinc-500 uppercase leading-relaxed font-bold tracking-wide">
@@ -1609,12 +1609,12 @@ export default function HermesTrackerOTPage() {
                         { path: "/vimume/terapia-ocupacional", desc: "Documentación clínica Silver Economy (Público)", type: "Public" },
                         { path: "/vimume/gobernanza-del-dato", desc: "Normas RGPD y auditorías B2B/B2G (Público)", type: "Public" }
                       ].map((node, i) => (
-                        <div key={i} className="p-4 bg-[#141414] border border-white/5 rounded-xl flex justify-between items-center">
+                        <div key={i} className="p-4 bg-[#1A1A17] border border-white/5 rounded-xl flex justify-between items-center">
                           <div>
                             <span className="text-xs font-mono font-bold text-white block">{node.path}</span>
                             <span className="text-[8px] text-zinc-500 font-bold uppercase mt-1 block">{node.desc}</span>
                           </div>
-                          <span className={`text-[7px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${node.type === 'Public' ? 'bg-[#49d6b5]/10 text-[#49d6b5]' : 'bg-amber-500/10 text-amber-500'}`}>
+                          <span className={`text-[7px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${node.type === 'Public' ? 'bg-[#FFEEC8]/10 text-[#FFEEC8]' : 'bg-amber-500/10 text-amber-500'}`}>
                             {node.type}
                           </span>
                         </div>
@@ -1623,7 +1623,7 @@ export default function HermesTrackerOTPage() {
                   </div>
 
                   {/* Audit Logs Telemetry */}
-                  <div className="lg:col-span-6 p-10 bg-[#0a0a0a] border border-white/5 rounded-[3rem] flex flex-col h-[550px] overflow-hidden">
+                  <div className="lg:col-span-6 p-10 bg-[#11110F] border border-white/5 rounded-[3rem] flex flex-col h-[550px] overflow-hidden">
                     <div className="space-y-2 mb-6 shrink-0">
                       <div className="flex justify-between items-center">
                         <h4 className="text-xs font-black uppercase tracking-widest text-zinc-400 italic">Telemetría de Auditoría Clínico-Sónica</h4>
@@ -1652,10 +1652,10 @@ export default function HermesTrackerOTPage() {
                         >
                           <div className="flex justify-between text-[7px] font-black uppercase text-zinc-500">
                             <span>{log.timestamp} // {log.user}</span>
-                            <span className={log.status === 'SUCCESS' ? 'text-[#49d6b5]' : log.status === 'WARNING' ? 'text-[#ecb613]' : 'text-[#ff4d4d]'}>{log.status}</span>
+                            <span className={log.status === 'SUCCESS' ? 'text-[#FFEEC8]' : log.status === 'WARNING' ? 'text-[#FFEEC8]' : 'text-[#ff4d4d]'}>{log.status}</span>
                           </div>
                           <div>
-                            <span className="text-[10px] font-black uppercase block text-white group-hover:text-[#ecb613] transition-colors">{log.action}</span>
+                            <span className="text-[10px] font-black uppercase block text-white group-hover:text-[#FFEEC8] transition-colors">{log.action}</span>
                             <span className="text-[9px] text-zinc-500 font-bold uppercase block mt-1 leading-relaxed">{log.details}</span>
                           </div>
                         </div>
@@ -1675,7 +1675,7 @@ export default function HermesTrackerOTPage() {
                 <div className="space-y-6">
                   <div className="p-8 bg-white/[0.01] border border-white/5 rounded-3xl space-y-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl flex items-center justify-center text-[#ecb613]">
+                      <div className="w-10 h-10 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl flex items-center justify-center text-[#FFEEC8]">
                         <BookOpen size={20} />
                       </div>
                       <div>
@@ -1701,7 +1701,7 @@ export default function HermesTrackerOTPage() {
                         return (
                           <div 
                             key={section.id}
-                            className={`border rounded-2xl transition-all overflow-hidden ${isExpanded ? 'bg-white/[0.02] border-[#ecb613]/30' : 'bg-transparent border-white/5 hover:border-white/10'}`}
+                            className={`border rounded-2xl transition-all overflow-hidden ${isExpanded ? 'bg-white/[0.02] border-[#FFEEC8]/30' : 'bg-transparent border-white/5 hover:border-white/10'}`}
                           >
                             <button
                               onClick={() => {
@@ -1711,7 +1711,7 @@ export default function HermesTrackerOTPage() {
                               className="w-full flex justify-between items-center p-4 text-left font-black uppercase text-[10px] tracking-wider text-white"
                             >
                               <span>{section.title}</span>
-                              <ChevronRight size={14} className={`transform transition-transform ${isExpanded ? 'rotate-90 text-[#ecb613]' : 'text-zinc-500'}`} />
+                              <ChevronRight size={14} className={`transform transition-transform ${isExpanded ? 'rotate-90 text-[#FFEEC8]' : 'text-zinc-500'}`} />
                             </button>
 
                             {isExpanded && (
@@ -1721,7 +1721,7 @@ export default function HermesTrackerOTPage() {
                                     <p>El diseño de <strong>Hermes Tracker OT</strong> está inspirado en la <strong>Fábula del Colibrí</strong>: la idea de que cada pequeña acción, cada Hz emitido y cada registro de observación clínica es un grano de arena crítico para preservar la soberanía cognitiva de nuestros mayores frente al avance del Alzheimer.</p>
                                     <p>Este software no es una simple base de datos; es un <strong>ecosistema de estimulación e ingestión de telemetría médica en tiempo real</strong>.</p>
                                     <div className="p-4 bg-white/[0.01] border border-white/5 rounded-xl space-y-2">
-                                      <span className="text-[8px] text-[#ecb613] font-black uppercase tracking-widest block">✓ wow factor clínico</span>
+                                      <span className="text-[8px] text-[#FFEEC8] font-black uppercase tracking-widest block">✓ wow factor clínico</span>
                                       <span className="text-[8px] text-zinc-500 block leading-normal">Frecuencia pura modulada Gamma a 40Hz integrada sin provocar hydration mismatch entre el servidor y el cliente.</span>
                                     </div>
                                   </>
@@ -1775,7 +1775,7 @@ export default function HermesTrackerOTPage() {
                 <div className="space-y-6">
                   <div className="p-8 bg-white/[0.01] border border-white/5 rounded-3xl space-y-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-[#49d6b5]/10 border border-[#49d6b5]/30 rounded-2xl flex items-center justify-center text-[#49d6b5]">
+                      <div className="w-10 h-10 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl flex items-center justify-center text-[#FFEEC8]">
                         <Settings size={20} />
                       </div>
                       <div>
@@ -1800,7 +1800,7 @@ export default function HermesTrackerOTPage() {
                         return (
                           <div 
                             key={section.id}
-                            className={`border rounded-2xl transition-all overflow-hidden ${isExpanded ? 'bg-white/[0.02] border-[#49d6b5]/30' : 'bg-transparent border-white/5 hover:border-white/10'}`}
+                            className={`border rounded-2xl transition-all overflow-hidden ${isExpanded ? 'bg-white/[0.02] border-[#FFEEC8]/30' : 'bg-transparent border-white/5 hover:border-white/10'}`}
                           >
                             <button
                               onClick={() => {
@@ -1810,7 +1810,7 @@ export default function HermesTrackerOTPage() {
                               className="w-full flex justify-between items-center p-4 text-left font-black uppercase text-[10px] tracking-wider text-white"
                             >
                               <span>{section.title}</span>
-                              <ChevronRight size={14} className={`transform transition-transform ${isExpanded ? 'rotate-90 text-[#49d6b5]' : 'text-zinc-500'}`} />
+                              <ChevronRight size={14} className={`transform transition-transform ${isExpanded ? 'rotate-90 text-[#FFEEC8]' : 'text-zinc-500'}`} />
                             </button>
 
                             {isExpanded && (
@@ -1818,7 +1818,7 @@ export default function HermesTrackerOTPage() {
                                 {section.id === 'claims' && (
                                   <>
                                     <p>Las decisiones de seguridad no dependen del documento de usuario `/users/{"{uid}"}`, sino del token firmado criptográficamente por Firebase:</p>
-                                    <pre className="p-3 bg-black border border-white/5 rounded-xl text-[#49d6b5] text-[8px] overflow-x-auto leading-normal">
+                                    <pre className="p-3 bg-black border border-white/5 rounded-xl text-[#FFEEC8] text-[8px] overflow-x-auto leading-normal">
 {`{
   "role": "${currentRole}",
   "center": "${currentCenter}",
@@ -1831,7 +1831,7 @@ export default function HermesTrackerOTPage() {
                                 {section.id === 'rules' && (
                                   <>
                                     <p>Las reglas bloquean la escalación de privilegios impidiendo la modificación de perfiles de usuario desde cliente:</p>
-                                    <pre className="p-3 bg-black border border-white/5 rounded-xl text-[#49d6b5] text-[7.5px] overflow-x-auto">
+                                    <pre className="p-3 bg-black border border-white/5 rounded-xl text-[#FFEEC8] text-[7.5px] overflow-x-auto">
 {`match /users/{userId} {
   allow update: if isSuperAdmin() || 
     (request.auth.uid == userId && 
@@ -1872,7 +1872,7 @@ export default function HermesTrackerOTPage() {
                 {/* --- SECTOR INFERIOR INTEGRADO: PLAYGROUND EN CALIENTE --- */}
                 <div className="xl:col-span-2 p-8 bg-white/[0.01] border border-white/5 rounded-3xl space-y-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl flex items-center justify-center text-[#ecb613]">
+                    <div className="w-10 h-10 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl flex items-center justify-center text-[#FFEEC8]">
                       <Sparkles size={20} />
                     </div>
                     <div>
@@ -1897,7 +1897,7 @@ export default function HermesTrackerOTPage() {
                               addAuditLog('CLAIM_MUTATE_CENTER', `Cambio de centro activo simulado a: ${c.toUpperCase()}`, 'SUCCESS');
                               triggerToast(`📍 Centro modificado: ${c}`);
                             }}
-                            className={`p-3 text-left rounded-xl border text-[9px] font-black uppercase tracking-wider transition-colors ${currentCenter === c ? 'bg-[#ecb613]/10 border-[#ecb613]/40 text-[#ecb613]' : 'bg-[#0d0d0d] border-white/5 text-zinc-500 hover:text-white'}`}
+                            className={`p-3 text-left rounded-xl border text-[9px] font-black uppercase tracking-wider transition-colors ${currentCenter === c ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8]' : 'bg-[#0d0d0d] border-white/5 text-zinc-500 hover:text-white'}`}
                           >
                             {c}
                           </button>
@@ -1916,7 +1916,7 @@ export default function HermesTrackerOTPage() {
                               addAuditLog('CLAIM_MUTATE_ROLE', `Cambio de rol de sesión a claim: ${r.toUpperCase()}`, r === 'super_admin' ? 'WARNING' : 'SUCCESS');
                               triggerToast(`👑 Rol de sesión actualizado: ${r.toUpperCase()}`);
                             }}
-                            className={`p-3 text-left rounded-xl border text-[9px] font-black uppercase tracking-wider transition-colors ${currentRole === r ? 'bg-[#49d6b5]/10 border-[#49d6b5]/40 text-[#49d6b5]' : 'bg-[#0d0d0d] border-white/5 text-zinc-500 hover:text-white'}`}
+                            className={`p-3 text-left rounded-xl border text-[9px] font-black uppercase tracking-wider transition-colors ${currentRole === r ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8]' : 'bg-[#0d0d0d] border-white/5 text-zinc-500 hover:text-white'}`}
                           >
                             {r.replace('_', ' ')}
                           </button>
@@ -1960,9 +1960,9 @@ export default function HermesTrackerOTPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-2xl bg-[#0a0a0a] border border-white/10 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8"
+              className="w-full max-w-2xl bg-[#11110F] border border-white/10 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8"
             >
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#ecb613]/5 rounded-full blur-2xl animate-pulse" />
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#FFEEC8]/5 rounded-full blur-2xl animate-pulse" />
 
               <div className="flex justify-between items-center border-b border-white/5 pb-6">
                 <div className="flex items-center gap-3">
@@ -1988,7 +1988,7 @@ export default function HermesTrackerOTPage() {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <label className="text-[8px] font-black text-zinc-500 uppercase tracking-widest block">Paciente Activo Seleccionado</label>
-                    <div className="w-full bg-[#141414] border border-white/5 rounded-2xl p-4 text-xs text-white font-extrabold uppercase">
+                    <div className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl p-4 text-xs text-white font-extrabold uppercase">
                       {selectedPatient.name} ({selectedPatient.id})
                     </div>
                   </div>
@@ -2001,7 +2001,7 @@ export default function HermesTrackerOTPage() {
                       placeholder="Ej: Reducir apatía temporal..."
                       value={newSessionTarget}
                       onChange={(e) => setNewSessionTarget(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]/40" 
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]/40" 
                     />
                   </div>
 
@@ -2010,7 +2010,7 @@ export default function HermesTrackerOTPage() {
                     <select 
                       value={newSessionFreq}
                       onChange={(e) => setNewSessionFreq(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#ecb613]/40"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#FFEEC8]/40"
                     >
                       <option>Gamma 40Hz (Sónica)</option>
                       <option>Gamma 39.5Hz (Doppler)</option>
@@ -2022,7 +2022,7 @@ export default function HermesTrackerOTPage() {
                 {/* Form security right panel */}
                 <div className="p-6 bg-white/5 rounded-[2rem] border border-white/10 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <span className="text-[8px] font-black text-[#ecb613] uppercase tracking-widest block">Protocolo de Consentimiento Híbrido</span>
+                    <span className="text-[8px] font-black text-[#FFEEC8] uppercase tracking-widest block">Protocolo de Consentimiento Híbrido</span>
                     
                     <div className="space-y-3">
                       <label className="flex items-center gap-3 text-xs italic text-zinc-400 cursor-pointer select-none">
@@ -2030,7 +2030,7 @@ export default function HermesTrackerOTPage() {
                           type="checkbox" 
                           checked={newSessionConsent}
                           onChange={(e) => setNewSessionConsent(e.target.checked)}
-                          className="w-4 h-4 accent-[#ecb613]" 
+                          className="w-4 h-4 accent-[#FFEEC8]" 
                         />
                         <span className="uppercase text-[9px] font-bold tracking-wider">Consentimiento firmado por familiar</span>
                       </label>
@@ -2047,7 +2047,7 @@ export default function HermesTrackerOTPage() {
                             setPinError(false);
                           }}
                           placeholder="••••" 
-                          className={`w-full bg-[#141414] border rounded-xl py-3 px-4 text-xs text-center text-white placeholder:text-zinc-700 tracking-[0.5em] focus:outline-none ${pinError ? 'border-red-500' : 'border-white/5 focus:border-[#49d6b5]/50'}`}
+                          className={`w-full bg-[#1A1A17] border rounded-xl py-3 px-4 text-xs text-center text-white placeholder:text-zinc-700 tracking-[0.5em] focus:outline-none ${pinError ? 'border-red-500' : 'border-white/5 focus:border-[#FFEEC8]/50'}`}
                         />
                         <span className="text-[7px] text-zinc-600 block text-center uppercase tracking-widest mt-1">demo PIN: 7777 o 1234</span>
                       </div>
@@ -2056,7 +2056,7 @@ export default function HermesTrackerOTPage() {
 
                   <button 
                     type="submit" 
-                    className="w-full py-4 bg-[#ecb613] text-black font-black text-[10px] uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(236,182,19,0.2)]"
+                    className="w-full py-4 bg-[#FFEEC8] text-black font-black text-[10px] uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(236,182,19,0.2)]"
                   >
                     Comenzar Intervención
                   </button>
@@ -2076,7 +2076,7 @@ export default function HermesTrackerOTPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-lg bg-[#0a0a0a] border border-white/10 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8"
+              className="w-full max-w-lg bg-[#11110F] border border-white/10 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden space-y-8"
             >
               <div className="flex justify-between items-center border-b border-white/5 pb-6">
                 <div>
@@ -2100,7 +2100,7 @@ export default function HermesTrackerOTPage() {
                     placeholder="Ej: Manuel Agudelo..."
                     value={newPatName}
                     onChange={(e) => setNewPatName(e.target.value)}
-                    className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#ecb613]/40" 
+                    className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white placeholder:text-zinc-700 focus:outline-none focus:border-[#FFEEC8]/40" 
                   />
                 </div>
 
@@ -2114,7 +2114,7 @@ export default function HermesTrackerOTPage() {
                       max={120}
                       value={newPatAge}
                       onChange={(e) => setNewPatAge(Number(e.target.value))}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white focus:outline-none focus:border-[#ecb613]/40" 
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white focus:outline-none focus:border-[#FFEEC8]/40" 
                     />
                   </div>
 
@@ -2125,7 +2125,7 @@ export default function HermesTrackerOTPage() {
                       required
                       value={newPatLang}
                       onChange={(e) => setNewPatLang(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white focus:outline-none focus:border-[#ecb613]/40" 
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl py-4 px-6 text-xs text-white focus:outline-none focus:border-[#FFEEC8]/40" 
                     />
                   </div>
                 </div>
@@ -2135,7 +2135,7 @@ export default function HermesTrackerOTPage() {
                   <select 
                     value={newPatDiag}
                     onChange={(e) => setNewPatDiag(e.target.value)}
-                    className="w-full bg-[#141414] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#ecb613]"
+                    className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#FFEEC8]"
                   >
                     <option>Alzheimer Fase Inicial (GDS 3)</option>
                     <option>Alzheimer Fase Moderada (GDS 4)</option>
@@ -2151,7 +2151,7 @@ export default function HermesTrackerOTPage() {
                     <select 
                       value={newPatCenter}
                       onChange={(e) => setNewPatCenter(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#ecb613]"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="Centro Navalcarnero">Centro Navalcarnero (ES)</option>
                       <option value="Centro Madrid HQ">Centro Madrid HQ (ES)</option>
@@ -2166,7 +2166,7 @@ export default function HermesTrackerOTPage() {
                     <select 
                       value={newPatCountry}
                       onChange={(e) => setNewPatCountry(e.target.value)}
-                      className="w-full bg-[#141414] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#ecb613]"
+                      className="w-full bg-[#1A1A17] border border-white/5 rounded-2xl p-4 text-xs text-white outline-none focus:border-[#FFEEC8]"
                     >
                       <option value="España">España</option>
                       <option value="México">México</option>
@@ -2178,7 +2178,7 @@ export default function HermesTrackerOTPage() {
 
                 <button 
                   type="submit" 
-                  className="w-full py-4 bg-[#49d6b5] text-black font-black text-[10px] uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(73,214,181,0.2)]"
+                  className="w-full py-4 bg-[#FFEEC8] text-black font-black text-[10px] uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(73,214,181,0.2)]"
                 >
                   Registrar en el Sistema Clínico
                 </button>
@@ -2196,9 +2196,9 @@ export default function HermesTrackerOTPage() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-[calc(var(--ear-dock-h)+0.75rem)] right-4 lg:bottom-10 lg:right-10 bg-[#0a0a0a] border border-[#ecb613]/30 px-8 py-4 rounded-2xl shadow-2xl z-[100] flex items-center gap-3 backdrop-blur-xl"
+            className="fixed bottom-[calc(var(--ear-dock-h)+0.75rem)] right-4 lg:bottom-10 lg:right-10 bg-[#11110F] border border-[#FFEEC8]/30 px-8 py-4 rounded-2xl shadow-2xl z-[100] flex items-center gap-3 backdrop-blur-xl"
           >
-            <Sparkles className="text-[#ecb613] animate-pulse" size={16} />
+            <Sparkles className="text-[#FFEEC8] animate-pulse" size={16} />
             <span className="text-[10px] font-black uppercase tracking-widest text-[#f5f1e8]">{toastMessage}</span>
           </motion.div>
         )}

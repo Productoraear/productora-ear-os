@@ -64,7 +64,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
   const isWeddingPlannerIntent = serviceId?.includes('wedding-planner') || serviceId?.includes('colaboracion') || serviceId?.includes('proveedores');
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613]/30 font-sans">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8]/30 font-sans">
       <LocalBusinessSchema 
         city={capitalizedLocation} 
         serviceName={semanticData.title} 
@@ -86,20 +86,20 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           animate={{ opacity: 1, x: 0 }}
           className="fixed top-32 right-8 z-[100] hidden lg:flex flex-col items-center gap-2"
         >
-          <div className="glass-panel p-4 rounded-full border-[#ecb613]/30 bg-[#ecb613]/10 backdrop-blur-xl flex items-center justify-center relative group">
-            <Trophy size={24} className="text-[#ecb613] group-hover:scale-125 transition-transform duration-500" />
-            <div className="absolute -inset-2 rounded-full border border-[#ecb613]/20 animate-pulse" />
+          <div className="glass-panel p-4 rounded-full border-[#FFEEC8]/30 bg-[#FFEEC8]/10 backdrop-blur-xl flex items-center justify-center relative group">
+            <Trophy size={24} className="text-[#FFEEC8] group-hover:scale-125 transition-transform duration-500" />
+            <div className="absolute -inset-2 rounded-full border border-[#FFEEC8]/20 animate-pulse" />
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-[8px] font-black uppercase tracking-[0.3em] text-[#ecb613]">SLA 99.9%</span>
+            <span className="text-[8px] font-black uppercase tracking-[0.3em] text-[#FFEEC8]">SLA 99.9%</span>
             <span className="text-[7px] font-black uppercase tracking-[0.2em] text-white/40">Garantía Productora EAR</span>
           </div>
         </motion.div>
         
         <div className="max-w-7xl mx-auto relative z-10 space-y-8">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-[1px] bg-[#ecb613]" />
-            <span className="text-[10px] font-mono font-bold tracking-[0.4em] uppercase text-[#ecb613]">
+            <div className="w-10 h-[1px] bg-[#FFEEC8]" />
+            <span className="text-[10px] font-mono font-bold tracking-[0.4em] uppercase text-[#FFEEC8]">
               {semanticData.searchIntent}
             </span>
           </div>
@@ -114,7 +114,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
 
           <div className="flex flex-wrap items-center gap-6 pt-4">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-400 bg-white/5 border border-white/10 px-4 py-2 rounded-xl">
-              <MapPin className="w-4 h-4 text-[#ecb613]" /> Cobertura en: {semanticData.venues?.slice(0, 3).join(', ')}
+              <MapPin className="w-4 h-4 text-[#FFEEC8]" /> Cobertura en: {semanticData.venues?.slice(0, 3).join(', ')}
             </div>
             <div className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-4 py-2 rounded-xl">
               Rango Tarifario: {semanticData.priceRange} (Garantía {formatEurCopy(DEPOSITO_STRIPE_EUR)})
@@ -134,7 +134,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
           {semanticData.technicalSpecs.map((spec, i) => (
             <div key={i} className="flex flex-col gap-1 border-l border-white/10 pl-4">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">{spec.label}</span>
-              <span className="text-xs md:text-sm font-bold text-[#ecb613]">{spec.value}</span>
+              <span className="text-xs md:text-sm font-bold text-[#FFEEC8]">{spec.value}</span>
             </div>
           ))}
         </div>
@@ -154,7 +154,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
 
           {/* VENUES LOCALS DESTACADOS */}
           <div className="pt-8 border-t border-white/10 space-y-4">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[#ecb613]">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[#FFEEC8]">
               Espacios y Fincas de Referencia en {capitalizedLocation}:
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -172,11 +172,11 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
       <section className="py-20 px-6 md:px-12 bg-black/60 border-t border-white/10">
         <div className="max-w-4xl mx-auto space-y-12">
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
               <HelpCircle className="w-4 h-4" /> FAQ Oficial
             </div>
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-              Preguntas Frecuentes en <span className="text-[#ecb613]">{capitalizedLocation}</span>
+              Preguntas Frecuentes en <span className="text-[#FFEEC8]">{capitalizedLocation}</span>
             </h2>
           </div>
 
@@ -187,7 +187,7 @@ export const BespokeTemplate: React.FC<BespokeTemplateProps> = ({
                 className="bg-[#0a0a0d] border border-white/10 p-6 md:p-8 rounded-2xl space-y-3"
               >
                 <h4 className="text-base font-bold text-white flex items-start gap-3">
-                  <span className="text-[#ecb613] font-mono">0{i+1}.</span> {faq.q}
+                  <span className="text-[#FFEEC8] font-mono">0{i+1}.</span> {faq.q}
                 </h4>
                 <p className="text-xs md:text-sm text-slate-400 leading-relaxed font-light pl-8">
                   {faq.a}

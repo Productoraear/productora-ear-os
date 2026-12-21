@@ -197,7 +197,7 @@ function ErgonomicChairArtwork({ style, chairW, chairH, occupiedHex, selected }:
         <path
           d={`M ${-hw * 0.62} ${-hh * 0.52} Q 0 ${-hh * 1.05} ${hw * 0.62} ${-hh * 0.52}`}
           fill="none"
-          stroke="#ecb613"
+          stroke="#FFEEC8"
           strokeWidth={0.7}
           strokeOpacity={0.75}
         />
@@ -307,7 +307,7 @@ function ErgonomicChairArtwork({ style, chairW, chairH, occupiedHex, selected }:
   }
 
   // Estilo por defecto: Chiavari (respaldo curvo + barras/remates dorados + cojín acolchado)
-  const chiavariStroke = occupiedHex ?? '#d4af37';
+  const chiavariStroke = occupiedHex ?? '#FFEEC8';
   const cushionFill = occupiedHex !== null ? `${occupiedHex}33` : '#262119';
   return (
     <g opacity={opacity}>
@@ -315,7 +315,7 @@ function ErgonomicChairArtwork({ style, chairW, chairH, occupiedHex, selected }:
       <path
         d={`M ${-hw * 0.9} ${-hh * 0.45} Q 0 ${-hh * 1.16} ${hw * 0.9} ${-hh * 0.45}`}
         fill="none"
-        stroke="#ecb613"
+        stroke="#FFEEC8"
         strokeWidth={2.0}
         strokeLinecap="round"
       />
@@ -474,7 +474,7 @@ function FloralCluster({ cx: rawCx, cy: rawCy, r: rawR }: FloralClusterProps) {
       <circle cx={r2(cx - r * 0.24)} cy={r2(cy - r * 0.16)} r={r2(r * 0.28)} fill="#f4f1ea" fillOpacity={0.92} />
       <circle cx={r2(cx + r * 0.26)} cy={r2(cy - r * 0.12)} r={r2(r * 0.26)} fill="#f4e2c2" fillOpacity={0.92} />
       <circle cx={cx} cy={r2(cy + r * 0.24)} r={r2(r * 0.28)} fill="#f4f1ea" fillOpacity={0.9} />
-      <circle cx={cx} cy={cy} r={r2(r * 0.22)} fill="#ecb613" />
+      <circle cx={cx} cy={cy} r={r2(r * 0.22)} fill="#FFEEC8" />
     </g>
   );
 }
@@ -492,7 +492,7 @@ function WarmCandle({ cx: rawCx, cy: rawCy, r: rawR, glowFilterId }: WarmCandleP
   const r = r2(rawR);
   return (
     <g className="pointer-events-none">
-      <circle cx={cx} cy={cy} r={r2(r * 2.8)} fill="#ecb613" fillOpacity={0.38} filter={`url(#${glowFilterId})`} />
+      <circle cx={cx} cy={cy} r={r2(r * 2.8)} fill="#FFEEC8" fillOpacity={0.38} filter={`url(#${glowFilterId})`} />
       <circle cx={cx} cy={cy} r={r} fill="#f4efe3" stroke="rgba(236,182,19,0.65)" strokeWidth={0.45} />
       <circle cx={cx} cy={cy} r={r2(r * 0.48)} fill="#fef08a" />
     </g>
@@ -538,7 +538,7 @@ export default function TableGlyph({
       : Math.max(2.8, Math.min(4.8, boxH * 0.12));
 
   const occupied = occupants.filter((guest) => guest !== null).length;
-  const stroke = selected ? '#ecb613' : 'rgba(236,182,19,0.55)';
+  const stroke = selected ? '#FFEEC8' : 'rgba(236,182,19,0.55)';
   const labelRoom = boxW / 9;
   const tableNumber = table.label.match(/\d+/)?.[0] ?? null;
 
@@ -725,7 +725,7 @@ export default function TableGlyph({
                 rx={boxW / 2 + 5}
                 ry={boxH / 2 + 5}
                 fill="none"
-                stroke="#ecb613"
+                stroke="#FFEEC8"
                 strokeWidth={2}
                 strokeOpacity={0.95}
               />
@@ -737,7 +737,7 @@ export default function TableGlyph({
                 height={boxH + 10}
                 rx={table.shape === 'presidential' ? 6 : 9}
                 fill="none"
-                stroke="#ecb613"
+                stroke="#FFEEC8"
                 strokeWidth={2}
                 strokeOpacity={0.95}
               />
@@ -844,7 +844,7 @@ export default function TableGlyph({
         textAnchor="middle"
         className="pointer-events-none tabular-nums"
         fontSize={Math.max(7, Math.min(9, labelRoom))}
-        fill="#ecb613"
+        fill="#FFEEC8"
       >
         {clampedSeats} pax, {occupied} sentados
       </text>

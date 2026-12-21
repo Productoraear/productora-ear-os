@@ -39,8 +39,8 @@ export const SovereignNav: React.FC = () => {
         <div className={`glass-panel p-6 flex justify-between items-center ${scrolled ? 'rounded-[2.5rem]' : 'rounded-[3rem] border-transparent bg-transparent'}`}>
           {/* Logo S-Class */}
           <Link href="/" className="text-2xl font-black tracking-tighter group flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-[#d4a855] group-hover:scale-150 transition-transform" />
-            VIMUME<span className="text-[#d4a855]">OS</span>
+            <div className="w-2 h-2 rounded-full bg-[#BDBAB3] group-hover:scale-150 transition-transform" />
+            VIMUME<span className="text-[#BDBAB3]">OS</span>
           </Link>
 
           {/* Desktop Menu */}
@@ -69,9 +69,9 @@ export const SovereignNav: React.FC = () => {
                         {item.label === 'ARTISTAS' && (
                           <Link 
                             href="/artistas/edwin-agudelo"
-                            className="group flex flex-col gap-1 p-4 bg-[#d4a855]/5 border border-[#d4a855]/20 rounded-2xl mb-4"
+                            className="group flex flex-col gap-1 p-4 bg-[#BDBAB3]/5 border border-[#BDBAB3]/20 rounded-2xl mb-4"
                           >
-                            <h4 className="text-[11px] font-black uppercase tracking-widest text-[#d4a855]">Dossier Edwin Agudelo</h4>
+                            <h4 className="text-[11px] font-black uppercase tracking-widest text-[#BDBAB3]">Dossier Edwin Agudelo</h4>
                             <p className="text-[9px] text-white/40 uppercase tracking-widest leading-none">Autoridad VIMUME OS • Mariachi / Banda / Corridos</p>
                           </Link>
                         )}
@@ -81,7 +81,7 @@ export const SovereignNav: React.FC = () => {
                             href={`/servicios/${s.slug}/madrid`}
                             className="group flex flex-col gap-1"
                           >
-                            <h4 className="text-[11px] font-black uppercase tracking-widest text-white/60 group-hover:text-[#d4a855] transition-colors">{s.nombre}</h4>
+                            <h4 className="text-[11px] font-black uppercase tracking-widest text-white/60 group-hover:text-[#BDBAB3] transition-colors">{s.nombre}</h4>
                             <p className="text-[9px] text-white/20 uppercase tracking-widest leading-none opacity-0 group-hover:opacity-100 transition-all transform translate-x-1 group-hover:translate-x-0">{s.descripcion}</p>
                           </Link>
                         ))}
@@ -99,12 +99,12 @@ export const SovereignNav: React.FC = () => {
               href="/centro-mando"
               className="hidden xl:flex items-center gap-3 px-6 py-4 bg-white/5 border border-white/10 text-white text-[9px] font-black tracking-[0.2em] uppercase rounded-2xl hover:bg-white/10 transition-all active:scale-95"
             >
-              DASHBOARD <Activity size={14} className="text-[#d4a855]" />
+              DASHBOARD <Activity size={14} className="text-[#BDBAB3]" />
             </Link>
 
             <Link 
               href={ROUTES.contacto}
-              className="hidden sm:flex items-center gap-3 px-8 py-4 bg-white text-black text-[10px] font-black tracking-0.3em uppercase rounded-2xl hover:bg-[#d4a855] hover:text-white transition-all active:scale-95 shadow-xl"
+              className="hidden sm:flex items-center gap-3 px-8 py-4 bg-white text-black text-[10px] font-black tracking-0.3em uppercase rounded-2xl hover:bg-[#BDBAB3] hover:text-white transition-all active:scale-95 shadow-xl"
             >
               CONTACTO <Shield size={14} />
             </Link>
@@ -131,7 +131,7 @@ export const SovereignNav: React.FC = () => {
             <div className="grid gap-12">
               {navItems.map((item) => (
                 <div key={item.label} className="space-y-4">
-                  <div className="text-[10px] font-black uppercase tracking-[0.5em] text-[#d4a855] opacity-40">
+                  <div className="text-[10px] font-black uppercase tracking-[0.5em] text-[#BDBAB3] opacity-40">
                     {item.label}
                   </div>
                   <div className="grid gap-4">

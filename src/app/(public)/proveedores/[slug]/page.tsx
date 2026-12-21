@@ -175,7 +175,7 @@ export default async function ProviderDetailEditorialPage({
   )}/${encodeURIComponent(slug)}`;
 
   return (
-    <main className="min-h-screen bg-[#030305] pt-24 pb-24 text-[#F4F1EA] selection:bg-[#ecb613] selection:text-black">
+    <main className="min-h-screen bg-[#080807] pt-24 pb-24 text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -194,7 +194,7 @@ export default async function ProviderDetailEditorialPage({
             Proveedores
           </Link>
           <span>/</span>
-          <span className="text-[#ecb613]">{publicName}</span>
+          <span className="text-[#FFEEC8]">{publicName}</span>
         </nav>
 
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0E]">
@@ -213,16 +213,16 @@ export default async function ProviderDetailEditorialPage({
                   Imagen en revisión editorial
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030305]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#030305]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
-                <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080807]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#080807]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
+                <MapPin className="h-3.5 w-3.5 text-[#FFEEC8]" />
                 {locationLabel}
               </div>
             </div>
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
                   01 · {isFree ? 'Ficha de Directorio' : 'Proveedor Verificado'} · {provider.category}
                 </p>
                 <h1 className="mt-2 font-serif text-3xl text-[#FFFBF2] sm:text-4xl">
@@ -237,13 +237,13 @@ export default async function ProviderDetailEditorialPage({
                 <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#D6D2C7]">
                   {typeof provider.rating === 'number' && (
                     <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
-                      <Star className="h-3.5 w-3.5 text-[#ecb613]" />
+                      <Star className="h-3.5 w-3.5 text-[#FFEEC8]" />
                       {provider.rating.toFixed(1)}
                       {typeof provider.reviews === 'number' ? ` (${provider.reviews})` : ''}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#ecb613]" />
+                    <BadgeCheck className="h-3.5 w-3.5 text-[#FFEEC8]" />
                     {isFree ? 'Directorio Nacional' : 'Miembro Homologado'}
                   </span>
                 </div>
@@ -259,16 +259,16 @@ export default async function ProviderDetailEditorialPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"
                 >
                   Solicitar disponibilidad a Productora EAR
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
                   href={calendarHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFBF2] transition hover:border-[#ecb613]/60"
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFBF2] transition hover:border-[#FFEEC8]/60"
                 >
-                  <CalendarCheck className="h-4 w-4 text-[#ecb613]" />
+                  <CalendarCheck className="h-4 w-4 text-[#FFEEC8]" />
                   Ver calendario EAR OS
                 </Link>
               </div>
@@ -280,7 +280,7 @@ export default async function ProviderDetailEditorialPage({
       {/* 02 · RECORRIDO Y VÍDEO */}
       <section className="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             02 · Recorrido y Experiencia
           </p>
           <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
@@ -299,7 +299,7 @@ export default async function ProviderDetailEditorialPage({
       {/* 03 · MENÚS, TARIFAS Y AFOROS */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             03 · Tarifas y Capacidad
           </p>
           <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -334,7 +334,7 @@ export default async function ProviderDetailEditorialPage({
         <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
                 04 · Galería
               </p>
               <h2 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
@@ -371,8 +371,8 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 05 · VISITA TÉCNICA, RESERVA, PERMISOS Y RECLAMACIÓN */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#ecb613]/30 bg-[#0A0A0E] p-6 sm:p-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-6 sm:p-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             05 · Visita Técnica y Reserva
           </p>
           <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
@@ -381,7 +381,7 @@ export default async function ProviderDetailEditorialPage({
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                 <ShieldCheck className="h-4 w-4" />
                 Atención Centralizada Productora EAR
               </div>
@@ -391,15 +391,15 @@ export default async function ProviderDetailEditorialPage({
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#FFFBF2] hover:border-[#ecb613]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#FFFBF2] hover:border-[#FFEEC8]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#ecb613]" />
+                  <Phone className="h-3.5 w-3.5 text-[#FFEEC8]" />
                   {CENTRALITA_EAR_OS}
                 </a>
                 {isFree && (
                   <Link
                     href={`/proveedores?unlock=${encodeURIComponent(slug)}`}
-                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/50 bg-[#ecb613]/10 px-4 py-2.5 text-xs font-semibold text-[#FFEEC8] hover:bg-[#ecb613]/20"
+                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
                   >
                     <Lock className="h-3.5 w-3.5" />
                     Desbloquear contacto directo ({CONTACT_DIRECT_UNLOCK_EUR},00 €)
@@ -410,7 +410,7 @@ export default async function ProviderDetailEditorialPage({
 
             <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
-                <Info className="h-4 w-4 text-[#ecb613]" />
+                <Info className="h-4 w-4 text-[#FFEEC8]" />
                 Permisos y titularidad
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#BDBAB3]">
@@ -419,7 +419,7 @@ export default async function ProviderDetailEditorialPage({
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/reclamar-perfil?slug=${encodeURIComponent(slug)}&name=${encodeURIComponent(provider.name)}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ecb613] underline underline-offset-4 hover:text-[#FFEEC8]"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] underline underline-offset-4 hover:text-[#FFEEC8]"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   ¿Eres el titular? Reclamar ficha
@@ -431,7 +431,7 @@ export default async function ProviderDetailEditorialPage({
           {config.showCompatibleProvinceServices && (
             <div className="mt-6 flex flex-col gap-3 rounded-xl border border-white/10 bg-[#050507] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#ecb613]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                   Servicios compatibles en tu provincia
                 </p>
                 <p className="mt-1 text-sm text-[#FFFBF2]">

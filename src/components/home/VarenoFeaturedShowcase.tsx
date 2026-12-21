@@ -340,7 +340,7 @@ export function VarenoFeaturedShowcase({
         <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-between px-[20px] pt-8 pb-10 sm:pt-14 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]/85">
             <div className="inline-flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#ecb613] animate-pulse" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-[#FFEEC8] animate-pulse" aria-hidden="true" />
               <span>Producción · Música en Vivo · Eventos</span>
             </div>
             <span className="tabular-nums text-[#C9C4B8]">
@@ -361,14 +361,14 @@ export function VarenoFeaturedShowcase({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/proveedores"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#080807] transition-colors hover:bg-[#ecb613] hover:border-[#ecb613]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#080807] transition-colors hover:bg-[#FFEEC8] hover:border-[#FFEEC8]"
                 >
                   Explorar Catálogo
                   <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/presupuesto"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-[#F4F1EA]/35 bg-[#080807]/60 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-[#F4F1EA]/35 bg-[#080807]/60 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F1EA] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
                 >
                   Calcular Presupuesto
                   <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
@@ -382,7 +382,7 @@ export function VarenoFeaturedShowcase({
               <span>Escena 01 · Apertura</span>
               <a
                 href="#concierge-radar"
-                className="text-[#FFEEC8] transition-colors hover:text-[#ecb613]"
+                className="text-[#FFEEC8] transition-colors hover:text-[#FFEEC8]"
               >
                 Ir al radar de disponibilidad ↓
               </a>
@@ -411,7 +411,7 @@ export function VarenoFeaturedShowcase({
         <div className="border border-[#2B2A26] bg-[#11110F] p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2B2A26] pb-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 02 · Concierge &amp; Radar de Disponibilidad
               </p>
               <h2 className="mt-2 font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -559,7 +559,7 @@ export function VarenoFeaturedShowcase({
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#080807] transition-colors hover:bg-[#ecb613] hover:border-[#ecb613] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#080807] transition-colors hover:bg-[#FFEEC8] hover:border-[#FFEEC8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
               >
                 <Search strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
                 Buscar
@@ -579,12 +579,12 @@ export function VarenoFeaturedShowcase({
         className="mx-auto max-w-[1440px] px-[20px] py-16 min-[810px]:px-[48px] min-[1200px]:px-[64px]"
       >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             03 · Selección Destacada por Vertical
           </p>
           <Link
             href="/proveedores"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-[#F4F1EA]/30 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F1EA] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#F4F1EA]/30 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F1EA] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
           >
             Ver todo el catálogo →
           </Link>
@@ -610,7 +610,7 @@ export function VarenoFeaturedShowcase({
                   <span>{item.coords}</span>
                 </div>
               </FocusPullFrame>
-              <h2 className="mt-3 font-serif text-2xl text-[#FFFBF2] transition-colors group-hover:text-[#ecb613]">
+              <h2 className="mt-3 font-serif text-2xl text-[#FFFBF2] transition-colors group-hover:text-[#FFEEC8]">
                 {item.title}
               </h2>
               <span className="font-mono text-xs text-[#A6A299]">{item.category}</span>
@@ -630,7 +630,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto grid max-w-[1440px] gap-10 px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] md:grid-cols-2 items-center">
           <div className="space-y-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               04 · Dirección y Criterio
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -685,7 +685,7 @@ export function VarenoFeaturedShowcase({
         className="border-t border-white/10 py-16"
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             05 · Seis Verticales Conectadas al Presupuesto Real
           </p>
           <div className="divide-y divide-white/10 border-y border-white/10">
@@ -695,8 +695,8 @@ export function VarenoFeaturedShowcase({
                 href={srv.href}
                 className="group grid gap-3 py-5 sm:grid-cols-[80px_1.2fr_1.5fr_auto] sm:items-center transition-colors hover:bg-white/[0.02] px-2"
               >
-                <span className="font-mono text-xs text-[#ecb613]">{srv.code}</span>
-                <h2 className="font-serif uppercase text-[clamp(24px,2.2vw,32px)] leading-[0.96] tracking-[-0.025em] text-[#FFFBF2] group-hover:text-[#ecb613] transition-colors">
+                <span className="font-mono text-xs text-[#FFEEC8]">{srv.code}</span>
+                <h2 className="font-serif uppercase text-[clamp(24px,2.2vw,32px)] leading-[0.96] tracking-[-0.025em] text-[#FFFBF2] group-hover:text-[#FFEEC8] transition-colors">
                   {srv.title}
                 </h2>
                 <p className="text-xs text-[#D6D3CC]">{srv.subtitle}</p>
@@ -728,7 +728,7 @@ export function VarenoFeaturedShowcase({
             />
           </FocusPullFrame>
           <div className="space-y-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               06 · Escena en Directo
             </span>
             <h2 className="font-serif text-3xl text-[#FFFBF2]">
@@ -741,14 +741,14 @@ export function VarenoFeaturedShowcase({
               <button
                 type="button"
                 onClick={() => setFilmOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#FFEEC8]"
               >
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
                 Ver vídeo
               </button>
               <Link
                 href="/presupuesto"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFFBF2] transition-colors hover:border-[#ecb613]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-white/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFFBF2] transition-colors hover:border-[#FFEEC8]"
               >
                 Solicitar producción →
               </Link>
@@ -792,7 +792,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               07 · Nuestro Método
             </span>
             <Link
@@ -805,7 +805,7 @@ export function VarenoFeaturedShowcase({
           <div className="grid gap-5 md:grid-cols-3">
             {config.methodSteps.slice(0, 3).map((st) => (
               <div key={st.step} className="rounded-none border border-[#2B2A26] bg-[#11110F] p-6 space-y-2">
-                <span className="font-mono text-xs text-[#ecb613]">{st.step}</span>
+                <span className="font-mono text-xs text-[#FFEEC8]">{st.step}</span>
                 <h2 className="font-serif uppercase text-[30px] leading-[1] tracking-[-0.025em] text-[#FFFBF2]">{st.title}</h2>
                 <p className="text-xs text-[#C9C4B8] leading-relaxed">{st.detail}</p>
               </div>
@@ -829,7 +829,7 @@ export function VarenoFeaturedShowcase({
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
             <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
-              <p className="font-serif text-3xl text-[#ecb613]">
+              <p className="font-serif text-3xl text-[#FFEEC8]">
                 {studioNumbers.totalProviders.toLocaleString('es-ES')}
               </p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Proveedores indexados en catálogo</p>
@@ -845,7 +845,7 @@ export function VarenoFeaturedShowcase({
               <p className="mt-1 text-xs text-[#C9C4B8]">Fichas con geolocalización verificada</p>
             </div>
             <div className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5">
-              <p className="font-serif text-3xl text-[#ecb613]">{studioNumbers.averageRating}</p>
+              <p className="font-serif text-3xl text-[#FFEEC8]">{studioNumbers.averageRating}</p>
               <p className="mt-1 text-xs text-[#C9C4B8]">Media real en reseñas de proveedores</p>
             </div>
           </div>
@@ -863,7 +863,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-8 md:grid-cols-[1.2fr_1fr] items-center">
           <div className="space-y-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               09 · Seating Planner Profesional
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -881,7 +881,7 @@ export function VarenoFeaturedShowcase({
             </div>
             <Link
               href="/seating-planner"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#FFEEC8]"
             >
               Abrir Seating Planner →
             </Link>
@@ -900,7 +900,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-6 md:grid-cols-3">
           <div className="md:col-span-2 space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               10 · Arquitectura Sonora e Iluminación
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -936,7 +936,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               11 · Alianzas con Fincas y Salones
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -948,7 +948,7 @@ export function VarenoFeaturedShowcase({
           </div>
           <Link
             href="/proveedores?categoria=Espacios"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#FFEEC8]"
           >
             Ver fincas y espacios →
           </Link>
@@ -971,7 +971,7 @@ export function VarenoFeaturedShowcase({
             </h2>
             <Link
               href="/proveedores"
-              className="rounded-[2px] border border-white/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] hover:border-[#ecb613]"
+              className="rounded-[2px] border border-white/25 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] hover:border-[#FFEEC8]"
             >
               Explorar galería →
             </Link>
@@ -1008,7 +1008,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] grid gap-6 md:grid-cols-[1.3fr_1fr] items-center">
           <div className="space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               13 · Programa Social VIMUME
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -1044,7 +1044,7 @@ export function VarenoFeaturedShowcase({
       >
         <div className="mx-auto max-w-[1440px] px-[20px] min-[810px]:px-[48px] min-[1200px]:px-[64px] flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               14 · Contratación Pública B2G
             </span>
             <h2 className="font-serif uppercase text-[clamp(28px,2.8vw,40px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
@@ -1057,7 +1057,7 @@ export function VarenoFeaturedShowcase({
           </div>
           <Link
             href="/b2g"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#ecb613]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-colors hover:bg-[#FFEEC8]"
           >
             Preparar expediente B2G →
           </Link>
@@ -1080,7 +1080,7 @@ export function VarenoFeaturedShowcase({
             </h2>
             <Link
               href="/confianza"
-              className="font-mono text-xs uppercase tracking-[0.14em] text-[#ecb613] underline"
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] underline"
             >
               Ver registro de garantías →
             </Link>
@@ -1088,7 +1088,7 @@ export function VarenoFeaturedShowcase({
           <div className="grid gap-4 md:grid-cols-3">
             {HARVESTED_TEXT_TESTIMONIALS.map((t) => (
               <blockquote key={t.id} className="rounded-none border border-[#2B2A26] bg-[#11110F] p-5 space-y-3">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#ecb613]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
                   {t.category}
                 </span>
                 <p className="text-xs leading-relaxed text-[#D6D3CC]">&ldquo;{t.quote}&rdquo;</p>
@@ -1132,10 +1132,10 @@ export function VarenoFeaturedShowcase({
                 href={post.href}
                 className="group block border border-[#2B2A26] bg-[#11110F] p-5 transition-colors hover:border-[#FFEEC8]/60"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#ecb613]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFEEC8]">
                   {post.tag}
                 </span>
-                <h3 className="mt-2 font-serif uppercase text-[24px] leading-[1.05] text-[#FFFBF2] group-hover:text-[#ecb613]">
+                <h3 className="mt-2 font-serif uppercase text-[24px] leading-[1.05] text-[#FFFBF2] group-hover:text-[#FFEEC8]">
                   {post.title}
                 </h3>
               </Link>
@@ -1159,16 +1159,16 @@ export function VarenoFeaturedShowcase({
               Presencia directa en bodas, galas, empresas y residencias
             </h2>
             <div className="flex flex-wrap gap-2">
-              <Link href="/bodas" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#ecb613]">
+              <Link href="/bodas" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#FFEEC8]">
                 Bodas
               </Link>
-              <Link href="/mariachis" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#ecb613]">
+              <Link href="/mariachis" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#FFEEC8]">
                 Centralita Mariachis
               </Link>
-              <Link href="/empresarios" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#ecb613]">
+              <Link href="/empresarios" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#FFEEC8]">
                 Empresas
               </Link>
-              <Link href="/vimume" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#ecb613]">
+              <Link href="/vimume" className="rounded-[2px] border border-white/20 px-3 py-1.5 font-mono text-[11px] text-[#FFFBF2] hover:border-[#FFEEC8]">
                 VIMUME
               </Link>
             </div>
@@ -1221,13 +1221,13 @@ export function VarenoFeaturedShowcase({
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/presupuesto"
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] hover:bg-[#ecb613]"
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] hover:bg-[#FFEEC8]"
                 >
                   Iniciar Presupuesto →
                 </Link>
                 <a
                   href="tel:+34693693048"
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/30 bg-[#080807]/70 px-5 py-3 font-mono text-xs text-[#FFFBF2] hover:border-[#ecb613]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/30 bg-[#080807]/70 px-5 py-3 font-mono text-xs text-[#FFFBF2] hover:border-[#FFEEC8]"
                 >
                   Centralita +34 693 693 048
                 </a>

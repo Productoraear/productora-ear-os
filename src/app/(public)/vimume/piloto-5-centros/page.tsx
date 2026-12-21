@@ -18,16 +18,16 @@ import Link from 'next/link';
 
 export default function VimumePilotoPage() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🎯 PILOTO HERO */}
       <section className="relative pt-40 pb-20 overflow-hidden border-b border-white/5">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ecb613]/5 blur-[150px] rounded-full" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFEEC8]/5 blur-[150px] rounded-full" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="space-y-8 max-w-4xl">
             <motion.div 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em]"
+              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em]"
             >
               <Target size={14} /> CONVOCATORIA 2026 • CENTROS PIONEROS
             </motion.div>
@@ -45,7 +45,7 @@ export default function VimumePilotoPage() {
       {/* 📋 QUÉ OFRECEMOS */}
       <section className="px-6 py-24 max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
         <div className="space-y-12">
-          <h2 className="text-4xl font-black uppercase italic tracking-tighter border-l-4 border-[#ecb613] pl-6 text-[#ecb613]">El Compromiso VIMUME</h2>
+          <h2 className="text-4xl font-black uppercase italic tracking-tighter border-l-4 border-[#FFEEC8] pl-6 text-[#FFEEC8]">El Compromiso VIMUME</h2>
           <div className="space-y-8">
             {[
               { title: "Infraestructura Operativa", desc: "Acceso completo a Hermes Tracker OT para documentación de sesiones." },
@@ -54,7 +54,7 @@ export default function VimumePilotoPage() {
               { title: "Visibilidad Institucional", desc: "Inclusión como caso de éxito en la memoria anual de impacto social." },
             ].map((item, i) => (
               <div key={i} className="flex gap-6 items-start">
-                <CheckCircle2 size={24} className="text-[#ecb613] shrink-0" />
+                <CheckCircle2 size={24} className="text-[#FFEEC8] shrink-0" />
                 <div className="space-y-1">
                   <h4 className="text-xl font-black uppercase italic tracking-tighter">{item.title}</h4>
                   <p className="text-white/40 text-sm italic italic">"{item.desc}"</p>
@@ -71,19 +71,19 @@ export default function VimumePilotoPage() {
           </div>
           <div className="space-y-6">
             <div className="p-6 bg-black border border-white/5 rounded-3xl flex gap-6 items-center">
-              <Building2 className="text-[#ecb613]" />
+              <Building2 className="text-[#FFEEC8]" />
               <span className="text-xs font-bold uppercase tracking-widest">Mínimo 20 usuarios activos</span>
             </div>
             <div className="p-6 bg-black border border-white/5 rounded-3xl flex gap-6 items-center">
-              <Users className="text-[#ecb613]" />
+              <Users className="text-[#FFEEC8]" />
               <span className="text-xs font-bold uppercase tracking-widest">Equipo de TO o Psicología</span>
             </div>
             <div className="p-6 bg-black border border-white/5 rounded-3xl flex gap-6 items-center">
-              <Calendar className="text-[#ecb613]" />
+              <Calendar className="text-[#FFEEC8]" />
               <span className="text-xs font-bold uppercase tracking-widest">Compromiso de 6 meses de pilotaje</span>
             </div>
           </div>
-          <button className="w-full py-6 bg-[#ecb613] text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
+          <button className="w-full py-6 bg-[#FFEEC8] text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-[0_0_50px_rgba(236,182,19,0.3)]">
             Solicitar Candidatura de Centro
           </button>
         </div>
@@ -93,7 +93,7 @@ export default function VimumePilotoPage() {
       <section className="px-6 py-24 bg-white/[0.01] border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-20 items-center">
           <div className="w-full md:w-1/2 space-y-8">
-            <div className="flex items-center gap-4 text-[#ecb613]">
+            <div className="flex items-center gap-4 text-[#FFEEC8]">
               <Info size={24} />
               <span className="text-[10px] font-black uppercase tracking-[0.5em]">Metodología de Campo</span>
             </div>
@@ -105,7 +105,7 @@ export default function VimumePilotoPage() {
           <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
              {['Respuesta Motriz', 'Evocación Verbal', 'Interacción Social', 'Calidad del Sueño'].map((item, i) => (
                <div key={i} className="p-8 bg-white/5 border border-white/10 rounded-3xl text-center">
-                  <p className="text-[9px] font-black uppercase tracking-widest text-[#ecb613] mb-2">Indicador</p>
+                  <p className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] mb-2">Indicador</p>
                   <p className="text-sm font-bold">{item}</p>
                </div>
              ))}

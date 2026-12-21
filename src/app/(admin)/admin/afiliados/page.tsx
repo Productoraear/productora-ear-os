@@ -305,7 +305,7 @@ export default function AfiliadosAdminCatminPage() {
             <span>/</span>
             <span>Finanzas</span>
             <span>/</span>
-            <span className="text-[#ecb613] font-bold">Red de Afiliados</span>
+            <span className="text-[#FFEEC8] font-bold">Red de Afiliados</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-syne uppercase mt-1">
             Commission Engine · Split {artistPct}/{earOsPct}/{vimumePct}
@@ -329,7 +329,7 @@ export default function AfiliadosAdminCatminPage() {
           </button>
           <button
             onClick={() => setCreateOpen(!createOpen)}
-            className="flex items-center gap-1.5 bg-[#ecb613] text-black px-3 py-1.5 rounded-xl text-xs font-mono font-bold hover:bg-amber-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 bg-[#FFEEC8] text-black px-3 py-1.5 rounded-xl text-xs font-mono font-bold hover:bg-amber-300 transition-colors cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Nuevo Afiliado</span>
@@ -350,7 +350,7 @@ export default function AfiliadosAdminCatminPage() {
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Aprobar Todas las Pendientes</span>
           </button>
-          <div className="flex items-center gap-2 bg-[#ecb613]/10 border border-[#ecb613]/30 px-3 py-1.5 rounded-xl text-xs font-mono text-[#ecb613]">
+          <div className="flex items-center gap-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1.5 rounded-xl text-xs font-mono text-[#FFEEC8]">
             <HeartHandshake className="w-3.5 h-3.5" />
             <span>Tarifas Oficiales · {AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE}% Anual B2B</span>
           </div>
@@ -359,7 +359,7 @@ export default function AfiliadosAdminCatminPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-[#09090d]/80 p-4 text-xs">
         <div>
-          <span className="font-bold text-[#ecb613] uppercase tracking-wider block">
+          <span className="font-bold text-[#FFEEC8] uppercase tracking-wider block">
             Regla B2B Suscripción Anual ({AFFILIATE_ANNUAL_SUBSCRIPTION_COMMISSION_RATE} % Fijo)
           </span>
           <p className="mt-1 text-zinc-300">
@@ -387,7 +387,7 @@ export default function AfiliadosAdminCatminPage() {
       )}
 
       {createOpen && (
-        <div className="rounded-2xl border border-[#ecb613]/30 bg-[#09090d] p-6 space-y-4">
+        <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#09090d] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold font-syne text-white uppercase">Alta Manual de Afiliado</h2>
@@ -407,21 +407,21 @@ export default function AfiliadosAdminCatminPage() {
               placeholder="Nombre (*)"
               value={newAffiliate.name}
               onChange={(e) => setNewAffiliate({ ...newAffiliate, name: e.target.value })}
-              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
             />
             <input
               type="email"
               placeholder="Email (*)"
               value={newAffiliate.email}
               onChange={(e) => setNewAffiliate({ ...newAffiliate, email: e.target.value })}
-              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
             />
             <input
               type="text"
               placeholder="Empresa / Marca (opcional)"
               value={newAffiliate.companyName}
               onChange={(e) => setNewAffiliate({ ...newAffiliate, companyName: e.target.value })}
-              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+              className="h-10 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
 
@@ -429,7 +429,7 @@ export default function AfiliadosAdminCatminPage() {
             <button
               onClick={handleCreate}
               disabled={creating || !newAffiliate.email.trim()}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-bold hover:bg-amber-300 transition-all cursor-pointer disabled:opacity-40"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold hover:bg-amber-300 transition-all cursor-pointer disabled:opacity-40"
             >
               <UserPlus size={14} />
               <span>{creating ? 'Creando...' : 'Dar de Alta'}</span>
@@ -453,8 +453,8 @@ export default function AfiliadosAdminCatminPage() {
           value={`${activeCount}`}
           sub={`${affiliates.length} totales`}
           icon={<Building2 className="w-4 h-4" />}
-          accentBg="bg-[#ecb613]/10"
-          accentText="text-[#ecb613]"
+          accentBg="bg-[#FFEEC8]/10"
+          accentText="text-[#FFEEC8]"
         />
         <AdminKpi
           label="Comisiones Liquidadas"
@@ -494,9 +494,9 @@ export default function AfiliadosAdminCatminPage() {
       {/* SPLIT CANÓNICO VISUAL                                                  */}
       {/* ===================================================================== */}
       <div className="grid grid-cols-3 gap-3">
-        <SplitBar label="80% Artista Ejecutor" pct={80} color="#ecb613" />
-        <SplitBar label="10% Infraestructura EAR" pct={10} color="#ecb613" />
-        <SplitBar label="10% VIMUME Social" pct={10} color="#D94F4F" />
+        <SplitBar label="80% Artista Ejecutor" pct={80} color="#FFEEC8" />
+        <SplitBar label="10% Infraestructura EAR" pct={10} color="#FFEEC8" />
+        <SplitBar label="10% VIMUME Social" pct={10} color="#E5412D" />
       </div>
 
       {/* ===================================================================== */}
@@ -519,7 +519,7 @@ export default function AfiliadosAdminCatminPage() {
                 placeholder="Buscar partner, código, email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#ecb613] transition-colors"
+                className="w-full h-8 pl-8 pr-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8] transition-colors"
               />
             </div>
 
@@ -527,7 +527,7 @@ export default function AfiliadosAdminCatminPage() {
               href="/afiliados"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 text-xs font-mono text-[#ecb613] hover:bg-[#ecb613]/20 flex items-center gap-1.5 transition-all shrink-0"
+              className="px-3 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-xs font-mono text-[#FFEEC8] hover:bg-[#FFEEC8]/20 flex items-center gap-1.5 transition-all shrink-0"
             >
               <span>Portal Público</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -537,7 +537,7 @@ export default function AfiliadosAdminCatminPage() {
 
         {isLoading ? (
           <div className="py-12 flex items-center justify-center">
-            <RefreshCw className="w-5 h-5 text-[#ecb613] animate-spin" />
+            <RefreshCw className="w-5 h-5 text-[#FFEEC8] animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="py-12 text-center space-y-3">
@@ -553,7 +553,7 @@ export default function AfiliadosAdminCatminPage() {
                 href="/afiliados"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-mono font-bold text-xs hover:bg-[#d4a210] transition-colors shadow-lg shadow-[#ecb613]/20"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-mono font-bold text-xs hover:bg-[#d4a210] transition-colors shadow-lg shadow-[#FFEEC8]/20"
               >
                 <span>Registro Autónomo</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -570,7 +570,7 @@ export default function AfiliadosAdminCatminPage() {
                 >
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-[10px] text-[#ecb613] font-bold bg-[#ecb613]/10 px-1.5 py-0.5 rounded border border-[#ecb613]/20">
+                      <span className="font-mono text-[10px] text-[#FFEEC8] font-bold bg-[#FFEEC8]/10 px-1.5 py-0.5 rounded border border-[#FFEEC8]/20">
                         {a.affiliateCode}
                       </span>
                       {tierBadge(a.tier)}
@@ -640,7 +640,7 @@ export default function AfiliadosAdminCatminPage() {
                         href={`/panel/afiliado?email=${a.email}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-zinc-300 hover:bg-[#ecb613]/20 hover:text-[#ecb613] transition-all"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-zinc-300 hover:bg-[#FFEEC8]/20 hover:text-[#FFEEC8] transition-all"
                       >
                         <Eye size={12} /> Ver Panel Soberano
                       </a>
@@ -677,7 +677,7 @@ export default function AfiliadosAdminCatminPage() {
                               step="0.1"
                               value={editRate}
                               onChange={(e) => setEditRate(e.target.value)}
-                              className="w-full h-9 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-white focus:outline-none focus:border-[#ecb613]"
+                              className="w-full h-9 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-white focus:outline-none focus:border-[#FFEEC8]"
                             />
                           </div>
                           <div>
@@ -685,7 +685,7 @@ export default function AfiliadosAdminCatminPage() {
                             <select
                               value={editTier}
                               onChange={(e) => setEditTier(e.target.value)}
-                              className="w-full h-9 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-white focus:outline-none focus:border-[#ecb613]"
+                              className="w-full h-9 px-3 text-xs font-mono bg-black/60 border border-white/10 rounded-lg text-white focus:outline-none focus:border-[#FFEEC8]"
                             >
                               <option value="BRONZE">BRONCE · 10%</option>
                               <option value="SILVER">PLATA · 12%</option>
@@ -698,7 +698,7 @@ export default function AfiliadosAdminCatminPage() {
                           <button
                             onClick={() => handleSaveEdit(a)}
                             disabled={savingEdit}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ecb613] text-black text-[10px] font-mono font-bold hover:bg-amber-300 transition-all cursor-pointer disabled:opacity-40"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFEEC8] text-black text-[10px] font-mono font-bold hover:bg-amber-300 transition-all cursor-pointer disabled:opacity-40"
                           >
                             <Save size={12} /> {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
                           </button>
@@ -752,7 +752,7 @@ export default function AfiliadosAdminCatminPage() {
 
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-900 space-y-1">
                 <span className="text-zinc-500 text-[10px] block">SELLO SHA-256</span>
-                <span className="text-[#ecb613] text-[11px] break-all">{activeResult.sha256}</span>
+                <span className="text-[#FFEEC8] text-[11px] break-all">{activeResult.sha256}</span>
               </div>
 
               <div className="space-y-1">

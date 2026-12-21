@@ -37,7 +37,7 @@ import {
  * 📦 B1.04B — NEURAL PROVIDER TINDER MATCH (200 DIMENSIONES BILATERALES)
  * Filtros de Categoría (Catering, Fotografía, Vídeo, Sonido B2G, Carpas, etc.),
  * Slider de Ticket Mínimo / Presupuesto y Selector de Provincias.
- * Estética S-Class OLED True Black (#030305, oro #ecb613, esmeralda #10B981).
+ * Estética S-Class OLED True Black (#080807, oro #FFEEC8, esmeralda #10B981).
  */
 
 export interface CanonicalProviderService {
@@ -172,7 +172,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
                         <h3 className="text-base sm:text-lg font-bold font-syne text-white flex items-center gap-2">
-                            <SlidersHorizontal size={16} className="text-[#ecb613]" />
+                            <SlidersHorizontal size={16} className="text-[#FFEEC8]" />
                             <span>Calibrador Neural de Proveedores B2B/B2G (200 Dimensiones)</span>
                         </h3>
                         <p className="text-xs text-zinc-400">
@@ -184,7 +184,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                         onClick={() => setIsSwipeMode(!isSwipeMode)}
                         className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-zinc-300 flex items-center gap-1.5 transition-all"
                     >
-                        <Sparkles size={12} className="text-[#ecb613]" />
+                        <Sparkles size={12} className="text-[#FFEEC8]" />
                         <span>{isSwipeMode ? 'Vista Cuadrícula' : 'Modo Swipe / Tinder'}</span>
                     </button>
                 </div>
@@ -195,7 +195,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                         <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
                             Gremio de Servicio ({CANONICAL_CATEGORIES.length - 1})
                         </span>
-                        <span className="text-[10px] font-mono text-[#ecb613]">
+                        <span className="text-[10px] font-mono text-[#FFEEC8]">
                             {selectedCategory === 'Todas las categorías' ? 'Todos los Gremios' : selectedCategory}
                         </span>
                     </div>
@@ -207,7 +207,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     key={cat}
                                     onClick={() => setSelectedCategory(cat)}
                                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${isSelected
-                                        ? 'bg-[#ecb613] text-black font-semibold shadow-lg shadow-[#ecb613]/20 scale-105'
+                                        ? 'bg-[#FFEEC8] text-black font-semibold shadow-lg shadow-[#FFEEC8]/20 scale-105'
                                         : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 border border-white/5'
                                         }`}
                                 >
@@ -224,7 +224,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                     <div className="space-y-2">
                         <div className="flex justify-between items-center text-xs">
                             <span className="text-zinc-400 font-mono text-[11px]">Ticket Máximo de Servicio</span>
-                            <span className="text-[#ecb613] font-bold font-mono text-sm">
+                            <span className="text-[#FFEEC8] font-bold font-mono text-sm">
                                 {formatEuro(maxBudget)}
                             </span>
                         </div>
@@ -235,7 +235,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             step={100}
                             value={maxBudget}
                             onChange={(e) => setMaxBudget(Number(e.target.value))}
-                            className="w-full accent-[#ecb613] bg-zinc-800 h-2 rounded-lg cursor-pointer"
+                            className="w-full accent-[#FFEEC8] bg-zinc-800 h-2 rounded-lg cursor-pointer"
                         />
                         <div className="flex justify-between text-[10px] font-mono text-zinc-600">
                             <span>300 €</span>
@@ -254,7 +254,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             value={province}
                             onChange={(e) => setProvince(e.target.value)}
                             aria-label="Ubicación del Evento"
-                            className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#ecb613] focus:outline-none font-mono"
+                            className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:border-[#FFEEC8] focus:outline-none font-mono"
                         >
                             {PROVINCIAS.map((p) => (
                                 <option key={p} value={p} className="bg-zinc-900 text-white">
@@ -292,10 +292,10 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     className="w-full h-full object-cover"
                                 />
                                 <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-xs font-mono text-white flex items-center gap-1">
-                                    <Sparkles size={11} className="text-[#ecb613]" />
+                                    <Sparkles size={11} className="text-[#FFEEC8]" />
                                     <span>{activeSwipeProvider.matchResult.bilateralScore}% Match</span>
                                 </div>
-                                <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-[#ecb613] uppercase tracking-wider">
+                                <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider">
                                     {activeSwipeProvider.category}
                                 </div>
                             </div>
@@ -308,7 +308,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     <MapPin size={12} className="text-zinc-500" />
                                     <span>{activeSwipeProvider.province}</span>
                                     <span className="text-zinc-600">·</span>
-                                    <span className="text-[#ecb613] font-bold">
+                                    <span className="text-[#FFEEC8] font-bold">
                                         {typeof activeSwipeProvider.basePrice === 'number'
                                             ? `Ticket desde ${formatEuro(activeSwipeProvider.basePrice)}`
                                             : 'Precio a consultar'}
@@ -329,7 +329,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 </button>
                                 <button
                                     onClick={() => handleSwipe('right')}
-                                    className="flex-1 py-3 rounded-2xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-semibold font-mono text-xs flex items-center justify-center gap-2"
+                                    className="flex-1 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-semibold font-mono text-xs flex items-center justify-center gap-2"
                                 >
                                     <Heart size={16} className="fill-black" /> Guardar
                                 </button>
@@ -353,12 +353,12 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                     {matchedProviders.map((p) => {
                         const score = p.matchResult.bilateralScore;
                         const scoreColor =
-                            score >= 85 ? 'text-emerald-400 border-emerald-500/30' : score >= 70 ? 'text-[#ecb613] border-[#ecb613]/30' : 'text-zinc-400 border-zinc-700';
+                            score >= 85 ? 'text-emerald-400 border-emerald-500/30' : score >= 70 ? 'text-[#FFEEC8] border-[#FFEEC8]/30' : 'text-zinc-400 border-zinc-700';
 
                         return (
                             <div
                                 key={p.id}
-                                className="group relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#0c0c14] to-[#050507] border border-white/10 hover:border-[#ecb613]/50 transition-all duration-300 flex flex-col justify-between shadow-xl"
+                                className="group relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#0c0c14] to-[#050507] border border-white/10 hover:border-[#FFEEC8]/50 transition-all duration-300 flex flex-col justify-between shadow-xl"
                             >
                                 <div>
                                     {/* Imagen de Cabecera */}
@@ -381,7 +381,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                         </div>
 
                                         {/* Gremio Badge */}
-                                        <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-[#ecb613] uppercase tracking-wider">
+                                        <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider">
                                             {p.category}
                                         </div>
                                     </div>
@@ -389,7 +389,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     {/* Contenido Ficha */}
                                     <div className="p-5 space-y-3">
                                         <div className="space-y-1">
-                                            <h4 className="text-base font-bold font-syne text-white group-hover:text-[#ecb613] transition-colors">
+                                            <h4 className="text-base font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
                                                 {sanitizeCommercialIdentity(p.name)}
                                             </h4>
                                             <p className="text-xs text-zinc-400 flex items-center gap-1.5 font-mono">
@@ -397,7 +397,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                                 <span>{p.province}</span>
                                                 <span className="text-zinc-600">·</span>
                                                 <span className="text-zinc-300">Ticket min: </span>
-                                                <strong className="text-[#ecb613]">{formatEuro(p.basePrice)}</strong>
+                                                <strong className="text-[#FFEEC8]">{formatEuro(p.basePrice)}</strong>
                                             </p>
                                         </div>
 
@@ -423,7 +423,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 <div className="p-5 pt-0 space-y-3">
                                     <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 pt-3 border-t border-white/5">
                                         <span>pago directo transparente</span>
-                                        <span className="text-[#ecb613]">Reserva Garantizada 100 €</span>
+                                        <span className="text-[#FFEEC8]">Reserva Garantizada 100 €</span>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-2">
@@ -442,7 +442,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                                 { intent: 'bloquear' },
                                             )}
                                             onClick={() => onSelectProvider?.(p)}
-                                            className="py-2.5 px-3 rounded-xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-semibold font-mono text-xs flex items-center justify-center gap-1 transition-all shadow-lg shadow-[#ecb613]/10"
+                                            className="py-2.5 px-3 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-semibold font-mono text-xs flex items-center justify-center gap-1 transition-all shadow-lg shadow-[#FFEEC8]/10"
                                         >
                                             <Lock size={13} />
                                             <span>Agenda</span>
@@ -461,7 +461,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                     <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0b0b10] border border-white/15 p-6 shadow-2xl space-y-5">
                         <div className="flex items-start justify-between">
                             <div>
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ecb613]">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                                     Auditoría Bilateral 200D
                                 </span>
                                 <h3 className="text-lg font-bold font-syne text-white">
@@ -495,7 +495,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             </div>
                             <div>
                                 <div className="text-[10px] text-zinc-500 uppercase">Score Bilateral</div>
-                                <div className="text-base font-bold text-[#ecb613]">
+                                <div className="text-base font-bold text-[#FFEEC8]">
                                     {inspectedProvider.matchResult.bilateralScore}%
                                 </div>
                             </div>
@@ -531,7 +531,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                             className={`font-bold ${d.matchPercent >= 80
                                                 ? 'text-emerald-400'
                                                 : d.matchPercent >= 50
-                                                    ? 'text-[#ecb613]'
+                                                    ? 'text-[#FFEEC8]'
                                                     : 'text-zinc-500'
                                                 }`}
                                         >
@@ -550,7 +550,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     inspectedProvider.provider.slug,
                                     { intent: 'bloquear' },
                                 )}
-                                className="w-full py-3 rounded-2xl bg-[#ecb613] hover:bg-[#d8a40f] text-black font-bold font-mono text-xs flex items-center justify-center gap-2 shadow-xl shadow-[#ecb613]/20"
+                                className="w-full py-3 rounded-2xl bg-[#FFEEC8] hover:bg-[#d8a40f] text-black font-bold font-mono text-xs flex items-center justify-center gap-2 shadow-xl shadow-[#FFEEC8]/20"
                             >
                                 <Lock size={14} />
                                 Ver agenda y bloquear fecha

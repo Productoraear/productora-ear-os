@@ -100,9 +100,9 @@ function IconButton({
 }) {
   const palette =
     tone === 'danger'
-      ? 'border-[#D94F4F]/40 text-[#D94F4F] hover:border-[#D94F4F]'
+      ? 'border-[#E5412D]/40 text-[#E5412D] hover:border-[#E5412D]'
       : tone === 'accent'
-        ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-[#ecb613] hover:border-[#ecb613]'
+        ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 text-[#FFEEC8] hover:border-[#FFEEC8]'
         : 'border-white/[0.14] text-zinc-300 hover:border-white/40 hover:text-white';
   return (
     <button
@@ -132,7 +132,7 @@ function ToolbarHeader({
 }) {
   return (
     <header className="flex flex-wrap items-center gap-2.5 border-b border-white/[0.10] pb-3">
-      <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#ecb613]">
+      <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
         {selection.selectedCount > 1
           ? `${selection.selectedCount} elementos`
           : selection.kind === 'table'
@@ -142,7 +142,7 @@ function ToolbarHeader({
       <span className="font-syne text-sm font-black uppercase tracking-tight text-white">{selection.label}</span>
       <span
         data-testid="seating-active-layer"
-        className="inline-flex items-center gap-1 rounded-md border border-[#ecb613]/35 bg-[#ecb613]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ecb613]"
+        className="inline-flex items-center gap-1 rounded-md border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]"
       >
         <Layers size={10} strokeWidth={1.75} aria-hidden="true" />
         Capa: {LAYER_LABEL[selection.layer]}
@@ -161,7 +161,7 @@ function ToolbarHeader({
           aria-pressed={selection.locked}
           className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10px] transition-colors ${
             selection.locked
-              ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+              ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
               : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
           }`}
         >
@@ -174,7 +174,7 @@ function ToolbarHeader({
           onClick={onDuplicate}
           data-testid="seating-duplicate"
           title="Duplicar selección (Ctrl+D)"
-          className="inline-flex items-center gap-1 rounded-md border border-white/[0.14] px-2 py-1 font-mono text-[10px] text-[#F4F1EA] transition-colors hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+          className="inline-flex items-center gap-1 rounded-md border border-white/[0.14] px-2 py-1 font-mono text-[10px] text-[#F4F1EA] transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
         >
           <Copy size={11} aria-hidden="true" />
           Duplicar
@@ -236,7 +236,7 @@ function RotationControls({
           aria-pressed={rotation === deg}
           className={`rounded-md border px-2 py-1 font-mono text-[10px] transition-colors disabled:opacity-40 ${
             rotation === deg
-              ? 'border-[#ecb613] text-[#ecb613]'
+              ? 'border-[#FFEEC8] text-[#FFEEC8]'
               : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
           }`}
         >
@@ -260,7 +260,7 @@ function RotationControls({
             data-testid={`rotation-snap-${step}`}
             className={`rounded border px-1.5 py-0.5 font-mono text-[9px] transition-colors ${
               rotationSnapDeg === step
-                ? 'border-[#ecb613] text-[#ecb613]'
+                ? 'border-[#FFEEC8] text-[#FFEEC8]'
                 : 'border-white/10 text-[#8E8A80] hover:text-white'
             }`}
           >
@@ -279,7 +279,7 @@ function RotationControls({
           value={rotation}
           onChange={(event) => onRotate(id, snapRotationDeg(Number(event.target.value), rotationSnapDeg))}
           aria-label="Giro imantado en grados"
-          className="h-1 w-24 cursor-pointer accent-[#ecb613] disabled:opacity-40"
+          className="h-1 w-24 cursor-pointer accent-[#FFEEC8] disabled:opacity-40"
         />
       </label>
     </ControlGroup>
@@ -351,7 +351,7 @@ function SeatControls({
             onChangeSeats(table.id, next - table.seats);
           }
         }}
-        className="w-14 rounded-md border border-white/[0.14] bg-black/60 px-1.5 py-1 text-center font-mono text-[12px] font-bold tabular-nums text-white outline-none focus:border-[#ecb613]"
+        className="w-14 rounded-md border border-white/[0.14] bg-black/60 px-1.5 py-1 text-center font-mono text-[12px] font-bold tabular-nums text-white outline-none focus:border-[#FFEEC8]"
       >
         {seatOptions.map((count) => (
           <option key={count} value={count}>
@@ -394,7 +394,7 @@ function LayerControls({
           data-testid={`seating-layer-${candidate}`}
           className={`rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
             layer === candidate
-              ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+              ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
               : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
           }`}
         >
@@ -405,7 +405,7 @@ function LayerControls({
         type="button"
         onClick={() => onBringToFront(id)}
         data-testid="seating-bring-front"
-        className="inline-flex items-center gap-1 rounded-md border border-white/[0.14] px-2 py-1 font-mono text-[10px] text-[#F4F1EA] transition-colors hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+        className="inline-flex items-center gap-1 rounded-md border border-white/[0.14] px-2 py-1 font-mono text-[10px] text-[#F4F1EA] transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
       >
         <BringToFront size={12} strokeWidth={1.75} aria-hidden="true" />
         Traer al frente
@@ -492,7 +492,7 @@ export default function SeatToolbar({
                   aria-pressed={table.shape === shape}
                   className={`rounded-md border px-2 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors ${
                     table.shape === shape
-                      ? 'border-[#ecb613] text-[#ecb613]'
+                      ? 'border-[#FFEEC8] text-[#FFEEC8]'
                       : 'border-white/[0.14] text-[#C9C4B8] hover:border-white/40 hover:text-white'
                   }`}
                 >
@@ -546,7 +546,7 @@ export default function SeatToolbar({
               maxLength={40}
               onChange={(event) => onRename(table.id, event.target.value)}
               aria-label="Nombre de la mesa"
-              className="w-44 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 font-mono text-[11px] text-white outline-none focus:border-[#ecb613]"
+              className="w-44 rounded-md border border-white/[0.14] bg-black/60 px-2 py-1 font-mono text-[11px] text-white outline-none focus:border-[#FFEEC8]"
             />
           </label>
         ) : (

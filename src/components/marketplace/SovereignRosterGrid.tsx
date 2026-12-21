@@ -211,20 +211,20 @@ const DISTANCE_OPTIONS = [
 ] as const;
 
 const BADGES = [
-  { label: "RIDER ACÚSTICO · sonido profesional calibrado", color: "#AAD6CD" },
-  { label: "pago directo transparente · 80/10/10", color: "#ecb613" },
-  { label: "DEPÓSITO STRIPE · 100 € SHA-256", color: "#AAD6CD" },
+  { label: "RIDER ACÚSTICO · sonido profesional calibrado", color: "#FFEEC8" },
+  { label: "pago directo transparente · 80/10/10", color: "#FFEEC8" },
+  { label: "DEPÓSITO STRIPE · 100 € SHA-256", color: "#FFEEC8" },
 ] as const;
 
 const GLOBAL_CSS = `
 @keyframes eq-bounce { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 .eq { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
-.eq-bar { width: 3px; border-radius: 2px; background: linear-gradient(180deg, #AAD6CD 0%, #ecb613 100%); transform-origin: center bottom; animation: eq-bounce 1s ease-in-out infinite; }
+.eq-bar { width: 3px; border-radius: 2px; background: linear-gradient(180deg, #FFEEC8 0%, #FFEEC8 100%); transform-origin: center bottom; animation: eq-bounce 1s ease-in-out infinite; }
 .eq-paused .eq-bar { animation-play-state: paused; transform: scaleY(0.22); opacity: 0.45; }
 .roster-card { background: linear-gradient(160deg, #0b0b10 0%, #050505 65%); border: 1px solid rgba(236, 182, 19, 0.16); border-radius: 18px; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
 .roster-card:hover { transform: translateY(-4px); border-color: rgba(236, 182, 19, 0.5); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 32px rgba(236, 182, 19, 0.1); }
 .roster-select { background: #09090d; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 10px 12px; font-size: 13px; outline: none; }
-.roster-select:focus { border-color: #ecb613; }
+.roster-select:focus { border-color: #FFEEC8; }
 `;
 
 function formatPrice(value: number): string {
@@ -275,7 +275,7 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
     <article className="roster-card flex flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <span
-          style={{ color: "#AAD6CD", fontSize: 11, letterSpacing: "0.18em" }}
+          style={{ color: "#FFEEC8", fontSize: 11, letterSpacing: "0.18em" }}
           className="uppercase"
         >
           {CATEGORY_LABELS[format.category]}
@@ -283,7 +283,7 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
         <span
           style={{
             fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-            color: "#ecb613",
+            color: "#FFEEC8",
             fontSize: 20,
             fontWeight: 700,
           }}
@@ -315,7 +315,7 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
           onClick={() => onTogglePlay(format.id)}
           aria-label={isPlaying ? `Pausar demo de ${format.name}` : `Reproducir demo de ${format.name}`}
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105"
-          style={{ background: "#ecb613", color: "#050505" }}
+          style={{ background: "#FFEEC8", color: "#050505" }}
         >
           {isPlaying ? (
             <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
@@ -345,7 +345,7 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
             style={{
               width: isPlaying ? "100%" : "0%",
               height: "100%",
-              background: "linear-gradient(90deg, #AAD6CD, #ecb613)",
+              background: "linear-gradient(90deg, #FFEEC8, #FFEEC8)",
               transition: `width ${format.durationSec}s linear`,
             }}
           />
@@ -383,7 +383,7 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <a
           href={checkoutLink(format)}
-          style={{ background: "#ecb613", color: "#050505" }}
+          style={{ background: "#FFEEC8", color: "#050505" }}
           className="rounded-xl px-4 py-3 text-center text-sm font-bold tracking-wide transition-opacity hover:opacity-90"
         >
           Contratar en 1-Clic
@@ -392,8 +392,8 @@ function RosterCard({ format, isPlaying, onTogglePlay }: RosterCardProps) {
           href={whatsappLink(format)}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ border: "1px solid rgba(170,214,205,0.4)", color: "#AAD6CD" }}
-          className="rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-wide transition-colors hover:bg-[#AAD6CD]/10"
+          style={{ border: "1px solid rgba(170,214,205,0.4)", color: "#FFEEC8" }}
+          className="rounded-xl px-4 py-3 text-center text-sm font-semibold tracking-wide transition-colors hover:bg-[#FFEEC8]/10"
         >
           WhatsApp +34 693 693 048
         </a>
@@ -432,7 +432,7 @@ export default function SovereignRosterGrid() {
       <style>{GLOBAL_CSS}</style>
 
       <div className="mx-auto max-w-7xl">
-        <p style={{ color: "#ecb613", fontSize: 12, letterSpacing: "0.3em" }} className="uppercase">
+        <p style={{ color: "#FFEEC8", fontSize: 12, letterSpacing: "0.3em" }} className="uppercase">
           Roster Homologado · 14 Formatos
         </p>
         <h2
@@ -456,9 +456,9 @@ export default function SovereignRosterGrid() {
                 onClick={() => setCategory(filter.id)}
                 aria-pressed={category === filter.id}
                 style={{
-                  background: category === filter.id ? "#ecb613" : "transparent",
+                  background: category === filter.id ? "#FFEEC8" : "transparent",
                   color: category === filter.id ? "#050505" : "rgba(255,255,255,0.7)",
-                  border: `1px solid ${category === filter.id ? "#ecb613" : "rgba(255,255,255,0.18)"}`,
+                  border: `1px solid ${category === filter.id ? "#FFEEC8" : "rgba(255,255,255,0.18)"}`,
                 }}
                 className="rounded-full px-4 py-2 min-h-[44px] text-xs font-semibold tracking-wide transition-colors"
               >
@@ -516,13 +516,13 @@ export default function SovereignRosterGrid() {
           </div>
         ) : (
           <div className="mt-10 rounded-2xl p-10 text-center" style={{ border: "1px dashed rgba(236,182,19,0.35)" }}>
-            <p style={{ color: "#AAD6CD" }} className="text-sm">
+            <p style={{ color: "#FFEEC8" }} className="text-sm">
               Ningún formato coincide con los filtros seleccionados.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              style={{ background: "#ecb613", color: "#050505" }}
+              style={{ background: "#FFEEC8", color: "#050505" }}
               className="mt-4 rounded-xl px-5 py-2 min-h-[44px] text-sm font-bold"
             >
               Restablecer filtros

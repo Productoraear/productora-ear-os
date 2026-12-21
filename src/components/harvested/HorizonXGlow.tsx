@@ -14,7 +14,7 @@ const GLOW_COLORS = {
   gold: {
     radial: 'rgba(236, 182, 19, 0.18)',
     border: 'rgba(236, 182, 19, 0.4)',
-    beam: 'from-amber-400 via-[#ecb613] to-transparent',
+    beam: 'from-amber-400 via-[#FFEEC8] to-transparent',
   },
   cyan: {
     radial: 'rgba(0, 229, 255, 0.18)',

@@ -36,12 +36,12 @@ export default function EarCommandCenter() {
     }
 
     return (
-        <div className="min-h-screen bg-[#050505] text-white p-4 md:p-8 selection:bg-[#d4a855]/30">
+        <div className="min-h-screen bg-[#050505] text-white p-4 md:p-8 selection:bg-[#BDBAB3]/30">
             {/* Header Soberano */}
             <header className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/5 pb-8 gap-6">
                 <div>
                     <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white leading-none">
-                        CENTRO DE MANDO <span className="text-[#d4a855]">FÉNIX</span>
+                        CENTRO DE MANDO <span className="text-[#BDBAB3]">FÉNIX</span>
                     </h1>
                     <p className="text-[10px] text-white/30 uppercase tracking-[0.4em] mt-3 font-black">
                         Protocolo S-Class Gold Activo • Ecosistema Soberano EAR OS
@@ -49,8 +49,8 @@ export default function EarCommandCenter() {
                 </div>
                 <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
                     <div className="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/5">
-                        <div className="w-2 h-2 rounded-full bg-[#d4a855] animate-pulse" />
-                        <span className="text-[10px] uppercase tracking-widest text-[#d4a855] font-black">Sincronización Nexus: Activa</span>
+                        <div className="w-2 h-2 rounded-full bg-[#BDBAB3] animate-pulse" />
+                        <span className="text-[10px] uppercase tracking-widest text-[#BDBAB3] font-black">Sincronización Nexus: Activa</span>
                     </div>
                     <div className="text-[10px] uppercase tracking-[0.2em] font-black text-white/40 border-l border-white/10 pl-6">
                         {user ? user.email : 'ACCESO INVITADO'}
@@ -79,7 +79,7 @@ export default function EarCommandCenter() {
             <div className="mt-12">
                 <div className="flex items-center gap-3 mb-8">
                     <div className="h-[1px] flex-grow bg-white/5" />
-                    <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-[#d4a855] whitespace-nowrap">Infraestructura de Sistema</h2>
+                    <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-[#BDBAB3] whitespace-nowrap">Infraestructura de Sistema</h2>
                     <div className="h-[1px] flex-grow bg-white/5" />
                 </div>
                 
@@ -89,8 +89,8 @@ export default function EarCommandCenter() {
                         { id: 'ASTRA_VOICE', label: 'Astra Neural Voice', desc: 'Motor de Inteligencia B2B', active: false },
                         { id: 'VIMUME_BOOKING', label: 'VIMUME Booking', desc: 'Gestión Clínica B2G', active: false }
                     ].map((feature) => (
-                        <div key={feature.id} className="glass-pane p-8 border-white/5 hover:border-[#d4a855]/20 transition-all group relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-24 h-24 bg-[#d4a855]/5 blur-3xl -mr-12 -mt-12 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div key={feature.id} className="glass-pane p-8 border-white/5 hover:border-[#BDBAB3]/20 transition-all group relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-[#BDBAB3]/5 blur-3xl -mr-12 -mt-12 opacity-0 group-hover:opacity-100 transition-opacity" />
                             
                             <div className="flex justify-between items-start mb-6 relative z-10">
                                 <div>
@@ -98,7 +98,7 @@ export default function EarCommandCenter() {
                                     <p className="text-[10px] text-white/30 uppercase font-bold tracking-widest mt-1.5 leading-relaxed">{feature.desc}</p>
                                 </div>
                                 <div className="w-12 h-6 bg-white/5 rounded-full relative cursor-pointer overflow-hidden border border-white/10 group">
-                                    <div className="absolute left-1 top-1 w-4 h-4 bg-white/10 rounded-full transition-all group-hover:bg-[#d4a855]/40" />
+                                    <div className="absolute left-1 top-1 w-4 h-4 bg-white/10 rounded-full transition-all group-hover:bg-[#BDBAB3]/40" />
                                 </div>
                             </div>
                             

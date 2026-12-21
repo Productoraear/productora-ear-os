@@ -143,7 +143,7 @@ function SocialImpactSkeleton(): React.JSX.Element {
 
 export default function AboutPage(): React.JSX.Element {
   return (
-    <main className="min-h-screen bg-[#030305] text-white antialiased selection:bg-white/10 selection:text-white">
+    <main className="min-h-screen bg-[#080807] text-white antialiased selection:bg-white/10 selection:text-white">
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger

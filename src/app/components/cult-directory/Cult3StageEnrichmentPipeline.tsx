@@ -100,7 +100,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/20">
+          <div className="p-3 rounded-2xl bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
             <Cpu className="w-6 h-6" />
           </div>
           <div>
@@ -133,7 +133,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             value={targetName}
             onChange={(e) => setTargetName(e.target.value)}
             disabled={isRunning}
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]/60"
+            className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]/60"
           />
         </div>
 
@@ -146,7 +146,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             value={targetUrl}
             onChange={(e) => setTargetUrl(e.target.value)}
             disabled={isRunning}
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#ecb613]/60"
+            className="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#FFEEC8]/60"
           />
         </div>
 
@@ -155,7 +155,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             type="button"
             onClick={runPipeline}
             disabled={isRunning}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(236,182,19,0.3)] disabled:opacity-50 active:scale-95"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(236,182,19,0.3)] disabled:opacity-50 active:scale-95"
           >
             {isRunning ? (
               <>
@@ -178,7 +178,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
         <div
           className={`p-4 rounded-2xl border transition-all ${
             currentStage === 1
-              ? 'bg-[#ecb613]/5 border-[#ecb613]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
+              ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
               : currentStage > 1
               ? 'bg-zinc-900/60 border-emerald-500/40 text-emerald-400'
               : 'bg-zinc-950/60 border-zinc-800/80 text-zinc-500'
@@ -191,7 +191,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             {currentStage > 1 ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             ) : currentStage === 1 ? (
-              <RefreshCw className="w-4 h-4 text-[#ecb613] animate-spin" />
+              <RefreshCw className="w-4 h-4 text-[#FFEEC8] animate-spin" />
             ) : (
               <Globe className="w-4 h-4" />
             )}
@@ -205,7 +205,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
         <div
           className={`p-4 rounded-2xl border transition-all ${
             currentStage === 2
-              ? 'bg-[#ecb613]/5 border-[#ecb613]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
+              ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
               : currentStage > 2
               ? 'bg-zinc-900/60 border-emerald-500/40 text-emerald-400'
               : 'bg-zinc-950/60 border-zinc-800/80 text-zinc-500'
@@ -218,7 +218,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             {currentStage > 2 ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             ) : currentStage === 2 ? (
-              <RefreshCw className="w-4 h-4 text-[#ecb613] animate-spin" />
+              <RefreshCw className="w-4 h-4 text-[#FFEEC8] animate-spin" />
             ) : (
               <Cpu className="w-4 h-4" />
             )}
@@ -232,7 +232,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
         <div
           className={`p-4 rounded-2xl border transition-all ${
             currentStage === 3
-              ? 'bg-[#ecb613]/5 border-[#ecb613]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
+              ? 'bg-[#FFEEC8]/5 border-[#FFEEC8]/60 shadow-[0_0_15px_rgba(236,182,19,0.15)]'
               : currentStage > 3
               ? 'bg-zinc-900/60 border-emerald-500/40 text-emerald-400'
               : 'bg-zinc-950/60 border-zinc-800/80 text-zinc-500'
@@ -245,7 +245,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             {currentStage > 3 ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             ) : currentStage === 3 ? (
-              <RefreshCw className="w-4 h-4 text-[#ecb613] animate-spin" />
+              <RefreshCw className="w-4 h-4 text-[#FFEEC8] animate-spin" />
             ) : (
               <Database className="w-4 h-4" />
             )}
@@ -260,7 +260,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
       <div className="p-4 rounded-2xl bg-black border border-zinc-800 font-mono text-xs space-y-2">
         <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2 text-zinc-500 text-[11px]">
           <div className="flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Terminal className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>Telemetría de Enriquecimiento en Vivo</span>
           </div>
           <span>{logs.length} trazas</span>
@@ -275,7 +275,7 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
             logs.map((log, i) => (
               <div key={i} className="flex items-start gap-2.5">
                 <span className="text-zinc-600 shrink-0">[{log.timestamp}]</span>
-                <span className="text-[#ecb613] shrink-0">[ETAPA {log.stage}]</span>
+                <span className="text-[#FFEEC8] shrink-0">[ETAPA {log.stage}]</span>
                 <span
                   className={
                     log.type === 'success'
@@ -295,9 +295,9 @@ export const Cult3StageEnrichmentPipeline: React.FC = () => {
 
       {/* Final Enriched Node Result Card (if completed) */}
       {enrichedData && (
-        <div className="p-5 rounded-2xl bg-zinc-900/90 border border-[#ecb613]/50 space-y-4 animate-in fade-in duration-300">
+        <div className="p-5 rounded-2xl bg-zinc-900/90 border border-[#FFEEC8]/50 space-y-4 animate-in fade-in duration-300">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#ecb613] uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-wider">
               <ShieldCheck className="w-4 h-4" />
               <span>Nodo Enriquecido &amp; Homologado con Éxito</span>
             </div>

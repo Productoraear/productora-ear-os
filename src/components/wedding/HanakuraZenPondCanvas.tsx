@@ -212,7 +212,7 @@ export function HanakuraZenPondCanvas() {
         ref={canvasRef}
         className="w-full h-full opacity-85 transition-opacity duration-1000"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent opacity-80" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent opacity-80" />
     </div>
   );
 }

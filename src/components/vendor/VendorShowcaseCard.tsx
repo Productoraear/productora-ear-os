@@ -76,9 +76,9 @@ const TIER_LABEL: Record<VendorTier, string> = {
 };
 
 const TIER_ACCENT: Record<VendorTier, string> = {
-  FREE: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
-  PREMIUM: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
-  PRO: 'text-[#ecb613] border-[#ecb613]/30 bg-[#ecb613]/10',
+  FREE: 'text-[#FFEEC8] border-[#FFEEC8]/30 bg-[#FFEEC8]/10',
+  PREMIUM: 'text-[#FFEEC8] border-[#FFEEC8]/30 bg-[#FFEEC8]/10',
+  PRO: 'text-[#FFEEC8] border-[#FFEEC8]/30 bg-[#FFEEC8]/10',
   ELITE: 'text-white border-white/40 bg-white/10',
 };
 
@@ -199,7 +199,7 @@ export default function VendorShowcaseCard({
                 alt={`${stageName} · imagen ${safeIndex + 1} de ${images.length}`}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent" />
 
               {images.length > 1 && (
                 <>
@@ -207,7 +207,7 @@ export default function VendorShowcaseCard({
                     type="button"
                     onClick={() => setActiveIndex((prev) => (prev - 1 + images.length) % images.length)}
                     aria-label="Imagen anterior"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 border border-white/10 text-white hover:bg-[#ecb613] hover:text-black transition-all duration-300"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 border border-white/10 text-white hover:bg-[#FFEEC8] hover:text-black transition-all duration-300"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -215,7 +215,7 @@ export default function VendorShowcaseCard({
                     type="button"
                     onClick={() => setActiveIndex((prev) => (prev + 1) % images.length)}
                     aria-label="Imagen siguiente"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 border border-white/10 text-white hover:bg-[#ecb613] hover:text-black transition-all duration-300"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 border border-white/10 text-white hover:bg-[#FFEEC8] hover:text-black transition-all duration-300"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -227,7 +227,7 @@ export default function VendorShowcaseCard({
                         onClick={() => setActiveIndex(index)}
                         aria-label={`Ir a la imagen ${index + 1}`}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
-                          index === safeIndex ? 'w-5 bg-[#ecb613]' : 'w-1.5 bg-white/40 hover:bg-white/70'
+                          index === safeIndex ? 'w-5 bg-[#FFEEC8]' : 'w-1.5 bg-white/40 hover:bg-white/70'
                         }`}
                       />
                     ))}
@@ -265,7 +265,7 @@ export default function VendorShowcaseCard({
             </h2>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-zinc-400">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles size={12} className="text-[#ecb613]" />
+                <Sparkles size={12} className="text-[#FFEEC8]" />
                 {formatEur(vendor.baseRateEur)}
               </span>
               {vendor.soundLimitDba !== null && (
@@ -316,7 +316,7 @@ export default function VendorShowcaseCard({
               type="button"
               onClick={() => openModal('booking')}
               disabled={!hasSlug}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#ecb613] hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-black font-mono text-xs font-black uppercase rounded-2xl transition-all duration-300 ease-out hover:scale-[1.02] shadow-lg shadow-amber-950/40"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-black font-mono text-xs font-black uppercase rounded-2xl transition-all duration-300 ease-out hover:scale-[1.02] shadow-lg shadow-amber-950/40"
             >
               Solicitar Reserva (24h)
               <ArrowRight size={15} />
@@ -327,7 +327,7 @@ export default function VendorShowcaseCard({
               disabled={!hasSlug}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/5 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed border border-white/10 text-white font-mono text-xs font-black uppercase rounded-2xl transition-all duration-300 ease-out hover:scale-[1.02]"
             >
-              <Zap size={15} className="text-[#ecb613]" />
+              <Zap size={15} className="text-[#FFEEC8]" />
               Insta-Book
             </button>
           </div>
@@ -387,7 +387,7 @@ export default function VendorShowcaseCard({
                   minLength={2}
                   maxLength={120}
                   placeholder="Tu nombre y apellidos"
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613] placeholder:text-zinc-600"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-zinc-600"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export default function VendorShowcaseCard({
                   onChange={(event) => updateDraft('clientPhone', event.target.value)}
                   required
                   placeholder="+34 600 000 000"
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613] placeholder:text-zinc-600"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-zinc-600"
                 />
               </div>
 
@@ -415,7 +415,7 @@ export default function VendorShowcaseCard({
                   type="date"
                   value={draft.eventDate}
                   onChange={(event) => updateDraft('eventDate', event.target.value)}
-                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                  className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export default function VendorShowcaseCard({
                       value={draft.clientEmail}
                       onChange={(event) => updateDraft('clientEmail', event.target.value)}
                       placeholder="tu@email.com"
-                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613] placeholder:text-zinc-600"
+                      className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-zinc-600"
                     />
                   </div>
 
@@ -447,7 +447,7 @@ export default function VendorShowcaseCard({
                         value={draft.pax}
                         onChange={(event) => updateDraft('pax', event.target.value)}
                         placeholder="0"
-                        className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613] placeholder:text-zinc-600"
+                        className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-zinc-600"
                       />
                     </div>
                     <div>
@@ -462,7 +462,7 @@ export default function VendorShowcaseCard({
                         value={draft.budgetEur}
                         onChange={(event) => updateDraft('budgetEur', event.target.value)}
                         placeholder="0"
-                        className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#ecb613] placeholder:text-zinc-600"
+                        className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-[#FFEEC8] placeholder:text-zinc-600"
                       />
                     </div>
                   </div>
@@ -491,7 +491,7 @@ export default function VendorShowcaseCard({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#ecb613] hover:bg-amber-300 disabled:opacity-60 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all duration-300"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-60 text-black font-mono text-xs font-black uppercase rounded-2xl transition-all duration-300"
               >
                 {submitting ? <Loader2 size={15} className="animate-spin" /> : <Phone size={15} />}
                 {submitting ? 'Enviando…' : 'Enviar solicitud'}

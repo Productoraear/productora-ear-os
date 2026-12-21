@@ -347,7 +347,7 @@ export default function ArtistPanel360({
 
   return (
     <div
-      className={`w-full max-w-6xl mx-auto rounded-3xl bg-[#030305] border border-white/10 shadow-2xl p-4 sm:p-6 md:p-8 space-y-6 text-white font-sans ${className}`}
+      className={`w-full max-w-6xl mx-auto rounded-3xl bg-[#080807] border border-white/10 shadow-2xl p-4 sm:p-6 md:p-8 space-y-6 text-white font-sans ${className}`}
     >
       {/* Hidden audio element */}
       <audio
@@ -361,8 +361,8 @@ export default function ArtistPanel360({
       <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-wider">
-              <Radio className="w-3.5 h-3.5 animate-pulse text-[#ecb613]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
+              <Radio className="w-3.5 h-3.5 animate-pulse text-[#FFEEC8]" />
               Panel 360° S-Class · Artista Certificado
             </span>
             <span className="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold">
@@ -376,11 +376,11 @@ export default function ArtistPanel360({
           </div>
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-syne tracking-tight text-white">
-            {artistName} <span className="text-[#ecb613] font-light">· Ficha 360</span>
+            {artistName} <span className="text-[#FFEEC8] font-light">· Ficha 360</span>
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 font-mono mt-1 flex flex-wrap items-center gap-3">
             <span>
-              <MapPin className="inline w-3.5 h-3.5 text-[#ecb613] mr-1" />
+              <MapPin className="inline w-3.5 h-3.5 text-[#FFEEC8] mr-1" />
               Sede: {artistProvince} (Hub Méntrida 50 km exentos)
             </span>
             <span>·</span>
@@ -400,7 +400,7 @@ export default function ArtistPanel360({
             onClick={() => setActiveLayer('CONFIGURATOR')}
             className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ${
               activeLayer === 'CONFIGURATOR'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -413,7 +413,7 @@ export default function ArtistPanel360({
             onClick={() => setActiveLayer('AUDIO_HI_FI')}
             className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ${
               activeLayer === 'AUDIO_HI_FI'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -426,7 +426,7 @@ export default function ArtistPanel360({
             onClick={() => setActiveLayer('ISRC_REGISTRY')}
             className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ${
               activeLayer === 'ISRC_REGISTRY'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -439,7 +439,7 @@ export default function ArtistPanel360({
             onClick={() => setActiveLayer('SPLIT_SETTLEMENT')}
             className={`px-3 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all duration-200 ${
               activeLayer === 'SPLIT_SETTLEMENT'
-                ? 'bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/25'
+                ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/25'
                 : 'text-zinc-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -459,7 +459,7 @@ export default function ArtistPanel360({
             <div className="lg:col-span-7 space-y-5 rounded-3xl bg-[#09090d]/90 border border-white/10 p-5 sm:p-6 backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-200 font-mono flex items-center gap-2">
-                  <Mic className="w-4 h-4 text-[#ecb613]" /> Formato Escénico & Caché Suelo
+                  <Mic className="w-4 h-4 text-[#FFEEC8]" /> Formato Escénico & Caché Suelo
                 </h3>
                 <span className="text-[10px] font-mono text-zinc-500">Tarifa Oficial</span>
               </div>
@@ -484,12 +484,12 @@ export default function ArtistPanel360({
                         }}
                         className={`p-3 rounded-2xl text-left font-mono transition-all duration-200 border ${
                           active
-                            ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md shadow-[#ecb613]/20 font-bold'
-                            : 'bg-black/50 border-white/10 text-zinc-300 hover:border-[#ecb613]/40 hover:text-white'
+                            ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md shadow-[#FFEEC8]/20 font-bold'
+                            : 'bg-black/50 border-white/10 text-zinc-300 hover:border-[#FFEEC8]/40 hover:text-white'
                         }`}
                       >
                         <div className="text-xs uppercase">{fmt}</div>
-                        <div className={`text-sm font-black mt-0.5 ${active ? 'text-black' : 'text-[#ecb613]'}`}>
+                        <div className={`text-sm font-black mt-0.5 ${active ? 'text-black' : 'text-[#FFEEC8]'}`}>
                           {min} €
                         </div>
                       </button>
@@ -502,7 +502,7 @@ export default function ArtistPanel360({
               <div className="space-y-2 pt-2 border-t border-white/5">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-300">Distancia de Desplazamiento:</span>
-                  <span className="text-[#ecb613] font-bold text-sm">{distanceKm} km</span>
+                  <span className="text-[#FFEEC8] font-bold text-sm">{distanceKm} km</span>
                 </div>
                 <input
                   type="range"
@@ -511,7 +511,7 @@ export default function ArtistPanel360({
                   step={5}
                   value={distanceKm}
                   onChange={(e) => setDistanceKm(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] cursor-pointer"
+                  className="w-full accent-[#FFEEC8] cursor-pointer"
                   aria-label="Distancia en kilómetros"
                 />
                 <div className="flex justify-between text-[11px] font-mono text-zinc-400">
@@ -526,7 +526,7 @@ export default function ArtistPanel360({
               <div className="space-y-2 pt-2 border-t border-white/5">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-300">Hora Prevista de Finalización:</span>
-                  <span className="text-[#ecb613] font-bold text-sm">
+                  <span className="text-[#FFEEC8] font-bold text-sm">
                     {endHour24.toString().padStart(2, '0')}:00 h
                   </span>
                 </div>
@@ -537,7 +537,7 @@ export default function ArtistPanel360({
                   step={1}
                   value={endHour24}
                   onChange={(e) => setEndHour24(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] cursor-pointer"
+                  className="w-full accent-[#FFEEC8] cursor-pointer"
                   aria-label="Hora fin de show"
                 />
                 <div className="flex justify-between text-[11px] font-mono text-zinc-400">
@@ -581,10 +581,10 @@ export default function ArtistPanel360({
 
             {/* Resumen transaccional en vivo */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-3xl bg-gradient-to-b from-[#121218] to-[#07070a] border border-[#ecb613]/30 p-6 shadow-xl space-y-5">
+              <div className="rounded-3xl bg-gradient-to-b from-[#121218] to-[#07070a] border border-[#FFEEC8]/30 p-6 shadow-xl space-y-5">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-white font-mono flex items-center gap-2">
-                    <DollarSign className="w-4 h-4 text-[#ecb613]" /> Presupuesto Transaccional
+                    <DollarSign className="w-4 h-4 text-[#FFEEC8]" /> Presupuesto Transaccional
                   </h3>
                   <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                     Fianza 100€ Deducible
@@ -612,7 +612,7 @@ export default function ArtistPanel360({
 
                 <div className="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
                   <div className="text-[10px] font-mono uppercase text-zinc-400">Total Bruto Evento</div>
-                  <div className="text-3xl sm:text-4xl font-black font-syne text-[#ecb613]">
+                  <div className="text-3xl sm:text-4xl font-black font-syne text-[#FFEEC8]">
                     {quote.totalEventEur.toFixed(2)} €
                   </div>
                   <div className="text-xs font-mono text-zinc-300 pt-1 border-t border-white/5 flex justify-between">
@@ -644,7 +644,7 @@ export default function ArtistPanel360({
                 <button
                   type="button"
                   onClick={() => setActiveLayer('SPLIT_SETTLEMENT')}
-                  className="w-full py-3 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
                 >
                   <span>Ver Liquidación contratación directa transparente</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -665,11 +665,11 @@ export default function ArtistPanel360({
             <div className="lg:col-span-7 space-y-5 rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                     <Music className="w-6 h-6 animate-pulse" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-wider block font-bold">
+                    <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">
                       Master S-Class · 48 kHz Lossless
                     </span>
                     <h3 className="text-lg font-bold font-syne text-white line-clamp-1">
@@ -692,10 +692,10 @@ export default function ArtistPanel360({
               <div className="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
                   <span className="flex items-center gap-1.5">
-                    <Activity className={`w-3.5 h-3.5 ${isPlaying ? 'text-[#ecb613] animate-pulse' : 'text-zinc-600'}`} />
+                    <Activity className={`w-3.5 h-3.5 ${isPlaying ? 'text-[#FFEEC8] animate-pulse' : 'text-zinc-600'}`} />
                     Espectro Acústico (20 Hz - 20 kHz)
                   </span>
-                  <span className="text-[#ecb613] font-bold">
+                  <span className="text-[#FFEEC8] font-bold">
                     {isPlaying ? '74.2 dB SPL · EN EMISIÓN' : 'PAUSADO'}
                   </span>
                 </div>
@@ -714,7 +714,7 @@ export default function ArtistPanel360({
                           isPlaying
                             ? idx % 3 === 0
                               ? 'bg-cyan-400'
-                              : 'bg-[#ecb613]'
+                              : 'bg-[#FFEEC8]'
                             : 'bg-white/10'
                         }`}
                       />
@@ -731,7 +731,7 @@ export default function ArtistPanel360({
                     step={1}
                     value={currentTime}
                     onChange={(e) => handleSeek(Number(e.target.value))}
-                    className="w-full accent-[#ecb613] cursor-pointer"
+                    className="w-full accent-[#FFEEC8] cursor-pointer"
                     aria-label="Progreso del tema"
                   />
                   <div className="flex justify-between text-[11px] font-mono text-zinc-400">
@@ -757,7 +757,7 @@ export default function ArtistPanel360({
                   <button
                     type="button"
                     onClick={togglePlay}
-                    className="px-6 py-3 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs font-mono transition-all shadow-lg shadow-[#ecb613]/25 flex items-center gap-2"
+                    className="px-6 py-3 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs font-mono transition-all shadow-lg shadow-[#FFEEC8]/25 flex items-center gap-2"
                     aria-label={isPlaying ? 'Pausar audio' : 'Reproducir audio'}
                   >
                     {isPlaying ? (
@@ -794,7 +794,7 @@ export default function ArtistPanel360({
                     {isMuted || volume === 0 ? (
                       <VolumeX className="w-4 h-4 text-red-400" />
                     ) : (
-                      <Volume2 className="w-4 h-4 text-[#ecb613]" />
+                      <Volume2 className="w-4 h-4 text-[#FFEEC8]" />
                     )}
                   </button>
                   <input
@@ -804,7 +804,7 @@ export default function ArtistPanel360({
                     step={0.05}
                     value={isMuted ? 0 : volume}
                     onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                    className="w-20 accent-[#ecb613] cursor-pointer"
+                    className="w-20 accent-[#FFEEC8] cursor-pointer"
                     aria-label="Control de volumen"
                   />
                   <span className="w-8 text-right">{Math.round((isMuted ? 0 : volume) * 100)}%</span>
@@ -827,7 +827,7 @@ export default function ArtistPanel360({
               <div className="rounded-3xl bg-[#09090d]/90 border border-white/10 p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <h3 className="text-sm font-bold uppercase tracking-wider text-white font-mono flex items-center gap-2">
-                    <Disc className="w-4 h-4 text-[#ecb613]" /> Discografía Oficial ({ARTIST_360_TRACKS.length})
+                    <Disc className="w-4 h-4 text-[#FFEEC8]" /> Discografía Oficial ({ARTIST_360_TRACKS.length})
                   </h3>
                   <span className="text-[10px] font-mono text-cyan-400">ISO 3901 Verified</span>
                 </div>
@@ -851,14 +851,14 @@ export default function ArtistPanel360({
                         }}
                         className={`w-full p-3 rounded-2xl text-left font-mono transition-all duration-200 border flex items-center justify-between gap-3 ${
                           isSelected
-                            ? 'bg-[#ecb613]/15 border-[#ecb613] text-white'
+                            ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-white'
                             : 'bg-black/40 border-white/5 text-zinc-400 hover:border-white/20 hover:text-zinc-200'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
                             className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                              isSelected ? 'bg-[#ecb613] text-black' : 'bg-white/5 text-zinc-400'
+                              isSelected ? 'bg-[#FFEEC8] text-black' : 'bg-white/5 text-zinc-400'
                             }`}
                           >
                             {isSelected ? '▶' : idx + 1}
@@ -894,10 +894,10 @@ export default function ArtistPanel360({
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <h3 className="text-base font-bold font-syne text-white flex items-center gap-2">
-                    <Disc className="w-5 h-5 text-[#ecb613]" /> Validador y Generador Canónico ISRC
+                    <Disc className="w-5 h-5 text-[#FFEEC8]" /> Validador y Generador Canónico ISRC
                   </h3>
                   <p className="text-xs text-zinc-400 font-mono mt-0.5">
-                    Estándar internacional ISO 3901 · Prefijo canónico: <strong className="text-[#ecb613]">ES-EAR</strong>
+                    Estándar internacional ISO 3901 · Prefijo canónico: <strong className="text-[#FFEEC8]">ES-EAR</strong>
                   </p>
                 </div>
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-white/5 border border-white/10 text-zinc-300">
@@ -917,7 +917,7 @@ export default function ArtistPanel360({
                     value={inputIsrc}
                     onChange={(e) => setInputIsrc(e.target.value.toUpperCase())}
                     placeholder="ES-EAR-26-00001"
-                    className="w-full bg-black/60 border border-white/15 rounded-2xl px-4 py-3 text-sm font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                    className="w-full bg-black/60 border border-white/15 rounded-2xl px-4 py-3 text-sm font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <button
                     type="button"
@@ -956,7 +956,7 @@ export default function ArtistPanel360({
                         País: <strong className="text-white">{isrcAudit.country}</strong> · Registrante:{' '}
                         <strong className="text-white">{isrcAudit.registrant}</strong> (Productora EAR) · Año:{' '}
                         <strong className="text-white">20{isrcAudit.year}</strong> · Pista:{' '}
-                        <strong className="text-[#ecb613]">#{isrcAudit.designation}</strong>
+                        <strong className="text-[#FFEEC8]">#{isrcAudit.designation}</strong>
                       </div>
                     ) : (
                       <div className="text-red-400">{isrcAudit.reason}</div>
@@ -997,7 +997,7 @@ export default function ArtistPanel360({
                     <button
                       type="button"
                       onClick={handleGenerateIsrc}
-                      className="w-full py-2.5 rounded-xl bg-[#ecb613] hover:bg-white text-black font-black font-mono text-xs uppercase transition-all shadow-md"
+                      className="w-full py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-white text-black font-black font-mono text-xs uppercase transition-all shadow-md"
                     >
                       Generar ISRC
                     </button>
@@ -1006,7 +1006,7 @@ export default function ArtistPanel360({
 
                 <div className="p-3 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between text-xs font-mono">
                   <span className="text-zinc-400">Último ISRC generado:</span>
-                  <span className="text-[#ecb613] font-bold">{generatedIsrc}</span>
+                  <span className="text-[#FFEEC8] font-bold">{generatedIsrc}</span>
                 </div>
               </div>
             </div>
@@ -1082,9 +1082,9 @@ export default function ArtistPanel360({
             </div>
 
             {/* 10% EAR OS Infraestructura */}
-            <div className="p-6 rounded-3xl bg-[#09090d]/90 border border-[#ecb613]/30 shadow-xl flex flex-col justify-between space-y-4">
+            <div className="p-6 rounded-3xl bg-[#09090d]/90 border border-[#FFEEC8]/30 shadow-xl flex flex-col justify-between space-y-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 text-[#ecb613] border border-[#ecb613]/30 text-[10px] font-mono font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 text-[10px] font-mono font-bold uppercase tracking-wider">
                   10% Infraestructura
                 </div>
                 <h4 className="text-xl font-bold font-syne text-white mt-2">EAR OS Infra</h4>
@@ -1094,7 +1094,7 @@ export default function ArtistPanel360({
               </div>
 
               <div className="pt-4 border-t border-white/10 space-y-1">
-                <div className="text-3xl font-black font-mono text-[#ecb613]">
+                <div className="text-3xl font-black font-mono text-[#FFEEC8]">
                   {split.earOsAmountEur.toFixed(2)} €
                 </div>
                 <div className="text-[11px] font-mono text-zinc-400">
@@ -1133,10 +1133,10 @@ export default function ArtistPanel360({
           </div>
 
           {/* Caja de Cierre Transaccional con Depósito Deducible de 100,00 € */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#14141c] via-[#09090d] to-[#14141c] border border-[#ecb613]/40 shadow-2xl space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#14141c] via-[#09090d] to-[#14141c] border border-[#FFEEC8]/40 shadow-2xl space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest block font-bold">
+                <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block font-bold">
                   Garantía Mutua de Doble Vía · Cero Fricción
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black font-syne text-white">
@@ -1149,7 +1149,7 @@ export default function ArtistPanel360({
 
               <div className="text-right shrink-0">
                 <span className="text-[10px] font-mono text-zinc-400 uppercase block">Depósito Stripe</span>
-                <span className="text-3xl font-black font-mono text-[#ecb613]">100,00 €</span>
+                <span className="text-3xl font-black font-mono text-[#FFEEC8]">100,00 €</span>
               </div>
             </div>
 
@@ -1159,7 +1159,7 @@ export default function ArtistPanel360({
                 type="button"
                 disabled={isSubmittingDeposit}
                 onClick={handleInitiateDeposit}
-                className="w-full py-4 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all shadow-xl shadow-[#ecb613]/25 flex items-center justify-center gap-2 group disabled:opacity-50"
+                className="w-full py-4 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all shadow-xl shadow-[#FFEEC8]/25 flex items-center justify-center gap-2 group disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4 text-black group-hover:scale-110 transition-transform" />
                 <span>
@@ -1176,7 +1176,7 @@ export default function ArtistPanel360({
                 rel="noopener noreferrer"
                 className="w-full py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold uppercase text-xs tracking-wider transition-all flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-[#ecb613]" />
+                <Phone className="w-4 h-4 text-[#FFEEC8]" />
                 <span>Asesoría Directa por WhatsApp (+34 693 693 048)</span>
               </a>
             </div>
@@ -1198,9 +1198,9 @@ export default function ArtistPanel360({
       {/* MODAL DE CONFIRMACIÓN O FALLBACK DE RESERVA (ZERO CLICS MUERTOS) */}
       {depositModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-[#09090d] border border-[#ecb613]/40 p-6 sm:p-8 space-y-5 text-white shadow-2xl">
+          <div className="w-full max-w-lg rounded-3xl bg-[#09090d] border border-[#FFEEC8]/40 p-6 sm:p-8 space-y-5 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
+              <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
                 <ShieldCheck className="w-4 h-4" /> Depósito Reserva Garantizada Confirmado
               </div>
               <button
@@ -1218,7 +1218,7 @@ export default function ArtistPanel360({
               </h4>
               <p className="text-xs text-zinc-300 font-mono leading-relaxed">
                 Se ha generado el bloqueo canónico para <strong>{artistName}</strong> por un total de{' '}
-                <strong className="text-[#ecb613]">{quote.totalEventEur.toFixed(2)} €</strong>, con deducción
+                <strong className="text-[#FFEEC8]">{quote.totalEventEur.toFixed(2)} €</strong>, con deducción
                 íntegra de los 100,00 € de fianza.
               </p>
 
@@ -1236,7 +1236,7 @@ export default function ArtistPanel360({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setDepositModalOpen(false)}
-                className="w-full py-3.5 rounded-2xl bg-[#ecb613] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
+                className="w-full py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-white text-black font-black uppercase text-xs tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg"
               >
                 <Phone className="w-4 h-4 text-black" />
                 <span>Enviar datos a Centralita WhatsApp (+34 693 693 048)</span>

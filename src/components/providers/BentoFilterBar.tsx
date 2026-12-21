@@ -57,7 +57,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <span className="text-[10px] font-mono text-[#258DCD] uppercase tracking-widest block font-semibold">
+          <span className="text-[10px] font-mono text-[#BDBAB3] uppercase tracking-widest block font-semibold">
             Índice del directorio
           </span>
           <p className="text-sm font-bold text-white font-syne uppercase mt-0.5">
@@ -75,7 +75,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
             <select
               value={selectedProvince}
               onChange={(e) => onProvinceChange(e.target.value)}
-              className="w-full bg-[#0a0a0f] border border-[#1a1a1a] hover:border-[#258DCD]/50 text-neutral-200 rounded-xl pl-8 pr-7 py-2.5 text-xs font-mono focus:outline-none focus:border-[#258DCD] transition-colors appearance-none cursor-pointer"
+              className="w-full bg-[#0a0a0f] border border-[#1a1a1a] hover:border-[#BDBAB3]/50 text-neutral-200 rounded-xl pl-8 pr-7 py-2.5 text-xs font-mono focus:outline-none focus:border-[#BDBAB3] transition-colors appearance-none cursor-pointer"
             >
               <option value="">Toda España</option>
               {provincesList.map((p) => (
@@ -97,7 +97,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
               placeholder="Filtrar fichas del directorio..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-[#0a0a0f] border border-[#1a1a1a] hover:border-[#258DCD]/50 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder-neutral-400 focus:outline-none focus:border-[#258DCD] transition-colors font-mono"
+              className="w-full bg-[#0a0a0f] border border-[#1a1a1a] hover:border-[#BDBAB3]/50 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder-neutral-400 focus:outline-none focus:border-[#BDBAB3] transition-colors font-mono"
             />
             {searchQuery && (
               <button
@@ -128,11 +128,11 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
                 className={`px-3 py-2 rounded-xl text-[11px] font-mono uppercase tracking-wider flex items-center gap-1.5 shrink-0 transition-all cursor-pointer ${isSelected
-                    ? 'bg-[#258DCD] text-black font-extrabold shadow-md shadow-[#258DCD]/20'
-                    : 'bg-[#0a0a0f] text-neutral-300 hover:text-white border border-[#1a1a1a] hover:border-[#258DCD]/40 font-medium'
+                    ? 'bg-[#BDBAB3] text-black font-extrabold shadow-md shadow-[#BDBAB3]/20'
+                    : 'bg-[#0a0a0f] text-neutral-300 hover:text-white border border-[#1a1a1a] hover:border-[#BDBAB3]/40 font-medium'
                   }`}
               >
-                <Icon size={13} className={isSelected ? 'text-black' : 'text-[#258DCD]'} />
+                <Icon size={13} className={isSelected ? 'text-black' : 'text-[#BDBAB3]'} />
                 <span>{cat.label}</span>
                 <span className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${isSelected ? 'bg-white/25 text-black' : 'bg-white/10 text-neutral-200'
                   }`}>
@@ -150,7 +150,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
       {subcategories && subcategories.length > 0 && onSelectSubcategory && (
         <div className="pt-3 border-t border-[#1a1a1a] flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none max-w-full">
           <span className="text-[10px] font-mono text-neutral-300 uppercase tracking-widest shrink-0 mr-1 flex items-center gap-1 font-semibold">
-            <Filter size={11} className="text-[#258DCD]" /> Tipología:
+            <Filter size={11} className="text-[#BDBAB3]" /> Tipología:
           </span>
           {subcategories.map((sub) => {
             const isSelected = (selectedSubcategory || 'all') === sub.id;
@@ -160,13 +160,13 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
                 type="button"
                 onClick={() => onSelectSubcategory(sub.id)}
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-mono tracking-wide flex items-center gap-1.5 shrink-0 transition-all cursor-pointer ${isSelected
-                    ? 'bg-[#258DCD]/25 text-[#7FD4FF] border border-[#258DCD] font-bold shadow-md shadow-[#258DCD]/10'
+                    ? 'bg-[#BDBAB3]/25 text-[#7FD4FF] border border-[#BDBAB3] font-bold shadow-md shadow-[#BDBAB3]/10'
                     : 'bg-[#0a0a0f] text-neutral-300 hover:text-white border border-[#1a1a1a] hover:border-neutral-700 font-medium'
                   }`}
               >
                 <span>{sub.label}</span>
                 {typeof sub.count === 'number' && (
-                  <span className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${isSelected ? 'bg-[#258DCD]/30 text-white' : 'bg-white/10 text-neutral-200'
+                  <span className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${isSelected ? 'bg-[#BDBAB3]/30 text-white' : 'bg-white/10 text-neutral-200'
                     }`}>
                     {sub.count}
                   </span>

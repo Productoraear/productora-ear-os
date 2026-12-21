@@ -28,7 +28,7 @@ const OracleMatrix: React.FC = () => {
         </div>
         <div className="text-right">
           <div className="text-xs uppercase text-on-surface-muted mb-1">Impacto Global ROI</div>
-          <div className="text-4xl font-black text-[#d4a855] drop-shadow-[0_0_10px_rgba(212,168,85,0.8)]">
+          <div className="text-4xl font-black text-[#BDBAB3] drop-shadow-[0_0_10px_rgba(212,168,85,0.8)]">
             €{projectedROI.toLocaleString('es-ES', { minimumFractionDigits: 2 })}
           </div>
         </div>
@@ -39,7 +39,7 @@ const OracleMatrix: React.FC = () => {
         {/* Panel Izquierdo: Estado del Artista / Flota */}
         <div className="lg:col-span-4 space-y-6">
           <div className="glass-morphism p-5 rounded-2xl relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#d4a855]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#BDBAB3]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <h3 className="text-sm uppercase tracking-widest text-on-surface-muted mb-4">Métricas Base</h3>
             
             <div className="space-y-4">
@@ -125,7 +125,7 @@ const OracleMatrix: React.FC = () => {
                     disabled={isClaimed}
                     className={`w-full py-2.5 rounded-xl text-sm font-bold tracking-widest transition-all duration-300 \${isClaimed 
                       ? 'bg-white/5 text-white/30 cursor-not-allowed border border-white/5' 
-                      : 'bg-gradient-to-r from-[#d4a855] to-[#b68d3a] text-black shadow-[0_0_15px_rgba(212,168,85,0.4)] hover:shadow-[0_0_25px_rgba(212,168,85,0.6)] hover:scale-[1.02]'}`}
+                      : 'bg-gradient-to-r from-[#BDBAB3] to-[#b68d3a] text-black shadow-[0_0_15px_rgba(212,168,85,0.4)] hover:shadow-[0_0_25px_rgba(212,168,85,0.6)] hover:scale-[1.02]'}`}
                   >
                     {isClaimed ? 'NODO ASEGURADO' : 'INYECTAR NODO'}
                   </button>

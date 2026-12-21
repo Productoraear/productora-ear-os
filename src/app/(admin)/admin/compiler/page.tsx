@@ -40,7 +40,7 @@ import { HOME_ACT_PORTAL_ROUTES } from '@/lib/home-acts/home-acts-contract';
 
 /**
  * ══════════════════════════════════════════════════════════════════════════
- * 🏛️ /admin/compiler — CENTRO DE MANDO COMPETITIVO (5 PESTAÑAS · OLED #030305)
+ * 🏛️ /admin/compiler — CENTRO DE MANDO COMPETITIVO (5 PESTAÑAS · OLED #080807)
  * ══════════════════════════════════════════════════════════════════════════
  * DIRECTIVA SUPREMA P0 (CEO Edwin Agudelo): resucitar el compilador de adorno
  * a centro de mando REAL, integrando —de forma aditiva— los motores que ya
@@ -78,11 +78,11 @@ export default function CompilerPage(): React.JSX.Element {
   const [activeTab, setActiveTab] = useState<CompilerTabId>('hybrid');
 
   return (
-    <div className="min-h-screen space-y-5 bg-[#030305] p-4 font-sans text-zinc-100 sm:p-6">
+    <div className="min-h-screen space-y-5 bg-[#080807] p-4 font-sans text-zinc-100 sm:p-6">
       {/* ── Cabecera ejecutiva ─────────────────────────────────────────────── */}
       <header className="flex flex-col gap-3 border-b border-white/10 pb-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#ecb613]">
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#FFEEC8]">
             <Crown className="h-3.5 w-3.5" />
             <span>Consola de Decisión Ejecutiva · EAR OS v13</span>
           </div>
@@ -125,11 +125,11 @@ export default function CompilerPage(): React.JSX.Element {
               onClick={() => setActiveTab(tab.id)}
               aria-pressed={isActive}
               className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-left transition-all ${isActive
-                ? 'border-[#ecb613]/60 bg-[#ecb613]/15 text-white shadow-[0_0_18px_rgba(236,182,19,0.22)]'
+                ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 text-white shadow-[0_0_18px_rgba(236,182,19,0.22)]'
                 : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/5 hover:text-white'
                 }`}
             >
-              <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#ecb613]' : 'text-zinc-500'}`} />
+              <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FFEEC8]' : 'text-zinc-500'}`} />
               <span className="flex flex-col">
                 <span className="font-mono text-xs font-bold uppercase tracking-wide">{tab.label}</span>
                 <span className="font-sans text-[10px] text-zinc-500">{tab.hint}</span>
@@ -256,7 +256,7 @@ function OracleMultiroleTab(): React.JSX.Element {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Describe la visión o la duda: p. ej. «Los novios piden rebajar 100 € porque otra finca les regala la barra libre»."
-          className="mt-3 w-full resize-y rounded-2xl border border-white/15 bg-black/60 p-3 text-sm text-white placeholder-zinc-500 focus:border-[#ecb613] focus:outline-none"
+          className="mt-3 w-full resize-y rounded-2xl border border-white/15 bg-black/60 p-3 text-sm text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none"
         />
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -264,7 +264,7 @@ function OracleMultiroleTab(): React.JSX.Element {
             type="button"
             onClick={() => void copyRefined()}
             disabled={refined === null}
-            className="flex items-center gap-1.5 rounded-xl bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold uppercase text-black transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold uppercase text-black transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Copy className="h-3.5 w-3.5" />
             {copied ? 'Copiado' : 'Copiar prompt refinado'}
@@ -301,13 +301,13 @@ function OracleMultiroleTab(): React.JSX.Element {
           </div>
           <div className="space-y-3">
             <div className="rounded-2xl border border-white/10 bg-[#09090d] p-4">
-              <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ecb613]">
+              <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFEEC8]">
                 Palancas tácticas
               </p>
               <ul className="space-y-1">
                 {refined.tacticalLevers.map((lever, index) => (
                   <li key={`${lever}-${index}`} className="flex items-start gap-1.5 text-[11px] text-zinc-300">
-                    <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-[#ecb613]" />
+                    <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-[#FFEEC8]" />
                     <span>{lever}</span>
                   </li>
                 ))}
@@ -373,9 +373,9 @@ function RescueScriptsTab(): React.JSX.Element {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[#ecb613]/25 bg-[#0b0b10] p-4">
+      <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#0b0b10] p-4">
         <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-[#ecb613]" />
+          <Terminal className="h-4 w-4 text-[#FFEEC8]" />
           <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
             Consola de Scripts de Rescate & Sanidad
           </h2>
@@ -559,7 +559,7 @@ function RouteAuditTab(): React.JSX.Element {
         <span className="flex shrink-0 items-center gap-2">
           <Link
             href={target.path}
-            className="text-zinc-500 transition-colors hover:text-[#ecb613]"
+            className="text-zinc-500 transition-colors hover:text-[#FFEEC8]"
             aria-label={`Abrir ${target.path}`}
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -572,10 +572,10 @@ function RouteAuditTab(): React.JSX.Element {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[#ecb613]/25 bg-[#0b0b10] p-4">
+      <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#0b0b10] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Route className="h-4 w-4 text-[#ecb613]" />
+            <Route className="h-4 w-4 text-[#FFEEC8]" />
             <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-white">
               Auditoría de Rutas & Enlaces Vivos
             </h2>
@@ -584,7 +584,7 @@ function RouteAuditTab(): React.JSX.Element {
             type="button"
             onClick={() => void probeAll()}
             disabled={running}
-            className="flex items-center gap-1.5 rounded-xl bg-[#ecb613] px-4 py-2 font-mono text-xs font-bold uppercase text-black transition-colors hover:bg-amber-300 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-xl bg-[#FFEEC8] px-4 py-2 font-mono text-xs font-bold uppercase text-black transition-colors hover:bg-amber-300 disabled:opacity-40"
           >
             {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Activity className="h-3.5 w-3.5" />}
             Sondear rutas

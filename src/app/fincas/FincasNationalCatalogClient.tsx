@@ -169,7 +169,7 @@ export default function FincasNationalCatalogClient() {
   };
 
   return (
-    <div className="w-full bg-[#030305] text-slate-100 font-sans">
+    <div className="w-full bg-[#080807] text-slate-100 font-sans">
       {/* HEADER DE BÚSQUEDA NACIONAL REAL */}
       <section className="bg-[#06060a] border-b border-slate-800/80 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>

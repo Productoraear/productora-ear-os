@@ -33,7 +33,7 @@ const INITIAL_STATE: TiltState = { rx: 0, ry: 0, gx: 50, gy: 50, scale: 1, glare
 export default React.memo(function HolographicTiltCard({
     children,
     className = '',
-    glareColor = '#ecb613',
+    glareColor = '#FFEEC8',
     maxTilt = 10,
     hoverScale = 1.025,
     glareIntensity = 0.55,

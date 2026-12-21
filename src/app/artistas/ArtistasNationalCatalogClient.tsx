@@ -406,24 +406,24 @@ export default function ArtistasNationalCatalogClient() {
   }, [selectedSubcat]);
 
   return (
-    <div className="w-full bg-[#030305] text-slate-100 font-sans">
+    <div className="w-full bg-[#080807] text-slate-100 font-sans">
       {/* ══════════════════════════════════════════════════════════════════════════
           1. COCKPIT SUPERIOR ULTRA-COMPACTO (MOBILE-FIRST)
          ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-b from-[#07070d] via-[#050508] to-[#030305] border-b border-slate-800/80 pt-16 sm:pt-20 pb-4 px-3 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-[#07070d] via-[#050508] to-[#080807] border-b border-slate-800/80 pt-16 sm:pt-20 pb-4 px-3 sm:px-6 lg:px-8 relative overflow-hidden">
         {/* Luces sutiles */}
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#ecb613]/5 rounded-full blur-[90px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#FFEEC8]/5 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-3 sm:space-y-4">
           {/* HEADER PRINCIPAL COMPACTO */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-slate-800/60 pb-3">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold mb-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold mb-1">
                 <Sparkles className="w-3 h-3" />
                 <span>COCKPIT S-CLASS · {total.toLocaleString()} AUDITADOS</span>
               </div>
               <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-white uppercase italic tracking-tight font-syne">
-                Directorio Nacional de <span className="text-[#ecb613]">Artistas & Shows</span>
+                Directorio Nacional de <span className="text-[#FFEEC8]">Artistas & Shows</span>
               </h1>
             </div>
 
@@ -437,7 +437,7 @@ export default function ArtistasNationalCatalogClient() {
               <button
                 onClick={() => setIsSwipeMode(!isSwipeMode)}
                 className={`px-2 py-1 rounded-lg font-bold text-[10px] uppercase transition flex items-center gap-1 ${isSwipeMode
-                  ? 'bg-[#ecb613] text-black'
+                  ? 'bg-[#FFEEC8] text-black'
                   : 'bg-slate-900 hover:bg-slate-800 text-slate-300'
                   }`}
               >
@@ -453,13 +453,13 @@ export default function ArtistasNationalCatalogClient() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3">
               {/* BUSCADOR NEURAL CON "X" INTERACTIVA */}
               <div className="md:col-span-6 relative">
-                <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-[#ecb613]" />
+                <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-[#FFEEC8]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar DJ, Mariachi, Mago, Jazz, Cuerdas..."
-                  className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-9 py-2 text-xs text-white placeholder:text-slate-500 font-medium focus:outline-none focus:ring-1 focus:ring-[#ecb613]"
+                  className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-9 py-2 text-xs text-white placeholder:text-slate-500 font-medium focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]"
                 />
                 {searchQuery && (
                   <button
@@ -468,21 +468,21 @@ export default function ArtistasNationalCatalogClient() {
                     className="absolute right-2.5 top-2 p-1 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition"
                     title="Borrar búsqueda y restaurar todas las categorías"
                   >
-                    <X className="w-3.5 h-3.5 text-[#ecb613]" />
+                    <X className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   </button>
                 )}
               </div>
 
               {/* SELECTOR DE PROVINCIA */}
               <div className="md:col-span-3 relative">
-                <MapPin className="absolute left-3 top-2.5 w-3.5 h-3.5 text-[#ecb613]" />
+                <MapPin className="absolute left-3 top-2.5 w-3.5 h-3.5 text-[#FFEEC8]" />
                 <select
                   value={selectedProvince}
                   onChange={(e) => {
                     setSelectedProvince(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-white font-medium focus:outline-none focus:ring-1 focus:ring-[#ecb613] cursor-pointer"
+                  className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-white font-medium focus:outline-none focus:ring-1 focus:ring-[#FFEEC8] cursor-pointer"
                 >
                   {PROVINCIAS_ESPANA.map((prov) => (
                     <option key={prov} value={prov}>
@@ -505,9 +505,9 @@ export default function ArtistasNationalCatalogClient() {
                     setMaxBudget(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="w-full accent-[#ecb613] h-1.5 bg-slate-800 rounded cursor-pointer"
+                  className="w-full accent-[#FFEEC8] h-1.5 bg-slate-800 rounded cursor-pointer"
                 />
-                <span className="text-[10px] font-mono text-[#ecb613] font-bold shrink-0">
+                <span className="text-[10px] font-mono text-[#FFEEC8] font-bold shrink-0">
                   {maxBudget >= 5000 ? 'Todo' : `${maxBudget}€`}
                 </span>
               </div>
@@ -518,7 +518,7 @@ export default function ArtistasNationalCatalogClient() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-mono">
                   <span className="text-slate-400 font-bold">Familia:</span>
-                  <span className="text-[#ecb613] font-bold">{activeCategoryObj.shortLabel}</span>
+                  <span className="text-[#FFEEC8] font-bold">{activeCategoryObj.shortLabel}</span>
                   {searchQuery && (
                     <span className="text-[10px] text-amber-400/90 font-mono">
                       (Aislado por "{searchQuery}")
@@ -532,7 +532,7 @@ export default function ArtistasNationalCatalogClient() {
                       onClick={handleResetFilters}
                       className="text-[10px] font-mono text-slate-400 hover:text-white flex items-center gap-1"
                     >
-                      <RefreshCw className="w-2.5 h-2.5 text-[#ecb613]" />
+                      <RefreshCw className="w-2.5 h-2.5 text-[#FFEEC8]" />
                       <span>Limpiar</span>
                     </button>
                   )}
@@ -542,7 +542,7 @@ export default function ArtistasNationalCatalogClient() {
                     className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono font-bold text-slate-200 hover:text-white flex items-center gap-1 transition"
                   >
                     <span>{isAccordionOpen ? 'Plegar' : '+ 12 Familias'}</span>
-                    {isAccordionOpen ? <ChevronUp className="w-3 h-3 text-[#ecb613]" /> : <ChevronDown className="w-3 h-3 text-[#ecb613]" />}
+                    {isAccordionOpen ? <ChevronUp className="w-3 h-3 text-[#FFEEC8]" /> : <ChevronDown className="w-3 h-3 text-[#FFEEC8]" />}
                   </button>
                 </div>
               </div>
@@ -560,7 +560,7 @@ export default function ArtistasNationalCatalogClient() {
                         setCurrentPage(1);
                       }}
                       className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold whitespace-nowrap transition-all shrink-0 ${isActive
-                        ? 'bg-[#ecb613] text-black shadow-md'
+                        ? 'bg-[#FFEEC8] text-black shadow-md'
                         : 'bg-slate-950/80 hover:bg-slate-900 text-slate-300 border border-slate-800'
                         }`}
                     >
@@ -573,7 +573,7 @@ export default function ArtistasNationalCatalogClient() {
 
               {/* PANEL DESPLEGABLE COMPACTO (12 FAMILIAS) */}
               {isAccordionOpen && (
-                <div className="p-3 rounded-xl bg-black/90 border border-[#ecb613]/40 shadow-xl space-y-2 mt-2 max-h-[50vh] overflow-y-auto no-scrollbar animate-fadeIn">
+                <div className="p-3 rounded-xl bg-black/90 border border-[#FFEEC8]/40 shadow-xl space-y-2 mt-2 max-h-[50vh] overflow-y-auto no-scrollbar animate-fadeIn">
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                     {ARTISTIC_FAMILIES.map((cat) => {
                       const Icon = cat.icon;
@@ -588,12 +588,12 @@ export default function ArtistasNationalCatalogClient() {
                             setIsAccordionOpen(false);
                           }}
                           className={`p-2 rounded-xl border text-left transition text-xs flex flex-col justify-between ${isActive
-                            ? 'bg-[#ecb613]/20 border-[#ecb613]'
+                            ? 'bg-[#FFEEC8]/20 border-[#FFEEC8]'
                             : 'bg-slate-950 border-slate-800 hover:border-slate-700'
                             }`}
                         >
                           <div className="flex items-center gap-1.5 mb-1">
-                            <Icon className="w-3.5 h-3.5 text-[#ecb613] shrink-0" />
+                            <Icon className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0" />
                             <span className="font-bold text-white text-[11px] font-syne line-clamp-1">{cat.label}</span>
                           </div>
                           <span className="text-[9px] text-slate-400 font-mono">{cat.badge}</span>
@@ -612,14 +612,14 @@ export default function ArtistasNationalCatalogClient() {
           2. ESPACIO PRIVILEGIADO CENTRAL: SANTUARIO ÉLITE S-CLASS EDWIN AGUDELO
          ══════════════════════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-        <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0c0a06] via-[#07070b] to-[#12080a] border-2 border-[#ecb613]/70 p-4 sm:p-6 lg:p-8 shadow-[0_0_40px_rgba(236,182,19,0.15)] overflow-hidden">
+        <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0c0a06] via-[#07070b] to-[#12080a] border-2 border-[#FFEEC8]/70 p-4 sm:p-6 lg:p-8 shadow-[0_0_40px_rgba(236,182,19,0.15)] overflow-hidden">
           {/* BADGE VIP DE ÉLITE */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ecb613] text-black text-[10px] sm:text-xs font-mono font-black tracking-wider uppercase shadow-md">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] sm:text-xs font-mono font-black tracking-wider uppercase shadow-md">
               <Award className="w-3.5 h-3.5 fill-black" />
               <span>RÓSTER DE ÉLITE S-CLASS · ARTISTA EMBAJADOR & DIRECCIÓN TÉCNICA</span>
             </div>
-            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#ecb613] bg-black/60 px-2.5 py-0.5 rounded-lg border border-[#ecb613]/30">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#FFEEC8] bg-black/60 px-2.5 py-0.5 rounded-lg border border-[#FFEEC8]/30">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Solo 1 Actuación por Fecha · Compromiso Contractual</span>
             </div>
@@ -628,7 +628,7 @@ export default function ArtistasNationalCatalogClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
             {/* FOTO HD DE EDWIN AGUDELO */}
             <div className="lg:col-span-4 relative group">
-              <div className="relative aspect-[4/3] sm:aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#ecb613]/80 shadow-xl bg-black">
+              <div className="relative aspect-[4/3] sm:aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#FFEEC8]/80 shadow-xl bg-black">
                 <img
                   src="https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg"
                   alt="Edwin Agudelo Cantante Solista Premium Productora EAR"
@@ -636,11 +636,11 @@ export default function ArtistasNationalCatalogClient() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
 
-                <div className="absolute top-2 left-2 bg-black/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/40 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase font-mono">
+                <div className="absolute top-2 left-2 bg-black/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/40 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase font-mono">
                   Hub Méntrida / Madrid
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white font-mono">
-                  <div className="text-[10px] text-[#ecb613] font-bold uppercase">Solista Premium Homologado</div>
+                  <div className="text-[10px] text-[#FFEEC8] font-bold uppercase">Solista Premium Homologado</div>
                   <div className="text-lg sm:text-xl font-black font-syne uppercase">Edwin Agudelo</div>
                   <div className="text-[9px] text-slate-300">25+ Años de Oficio · Sonido Bose F1 2.000W</div>
                 </div>
@@ -650,11 +650,11 @@ export default function ArtistasNationalCatalogClient() {
             {/* PROPUESTA ESCÉNICA Y LOS 4 FORMATOS */}
             <div className="lg:col-span-8 space-y-4">
               <div>
-                <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest block mb-0.5">
+                <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block mb-0.5">
                   Solista de Referencia Nacional · contratación directa
                 </span>
                 <h2 className="text-xl sm:text-3xl font-black text-white font-syne uppercase tracking-tight">
-                  Edwin Agudelo · <span className="text-[#ecb613]">Voz Lírica, Tradición y Emoción Pura</span>
+                  Edwin Agudelo · <span className="text-[#FFEEC8]">Voz Lírica, Tradición y Emoción Pura</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1 font-light leading-relaxed">
                   Cantante, tenor lírico y compositor con más de 25 años de oficio escénico. Show Solista Premium (550 €, 100 km incluidos) con acústica Bose de alta fidelidad, repertorio charro, boleros de gala y reserva del 50% para bloqueo de fecha.
@@ -665,35 +665,35 @@ export default function ArtistasNationalCatalogClient() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono">
                 <a
                   href="/reservar/solista"
-                  className="p-2.5 rounded-xl bg-black/60 border border-[#ecb613]/50 hover:border-[#ecb613] transition block group"
+                  className="p-2.5 rounded-xl bg-black/60 border border-[#FFEEC8]/50 hover:border-[#FFEEC8] transition block group"
                   title="Reservar Show Solista Edwin Agudelo (550 € · 100 km incluidos)"
                 >
                   <span className="text-[10px] text-slate-400 group-hover:text-amber-300 uppercase block">1. Solista Premium</span>
-                  <span className="text-xs font-black text-[#ecb613]">550 €</span>
+                  <span className="text-xs font-black text-[#FFEEC8]">550 €</span>
                 </a>
                 <a
                   href="/mariachis#packs"
-                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#ecb613]/60 transition block group"
+                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Mariachi 6p en /mariachis (600 €)"
                 >
                   <span className="text-[10px] text-slate-400 group-hover:text-amber-300 uppercase block">2. Mariachi 6p</span>
-                  <span className="text-xs font-black text-[#ecb613]">600 €</span>
+                  <span className="text-xs font-black text-[#FFEEC8]">600 €</span>
                 </a>
                 <a
                   href="/mariachis#packs"
-                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#ecb613]/60 transition block group"
+                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Mariachi 9p en /mariachis (900 €)"
                 >
                   <span className="text-[10px] text-slate-400 group-hover:text-amber-300 uppercase block">3. Mariachi 9p</span>
-                  <span className="text-xs font-black text-[#ecb613]">900 €</span>
+                  <span className="text-xs font-black text-[#FFEEC8]">900 €</span>
                 </a>
                 <a
                   href="/mariachis#packs"
-                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#ecb613]/60 transition block group"
+                  className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Gran Ensamble 13p en /mariachis (1.300 €)"
                 >
                   <span className="text-[10px] text-slate-400 group-hover:text-amber-300 uppercase block">4. Ensamble 13p</span>
-                  <span className="text-xs font-black text-[#ecb613]">1.300 €</span>
+                  <span className="text-xs font-black text-[#FFEEC8]">1.300 €</span>
                 </a>
               </div>
 
@@ -701,7 +701,7 @@ export default function ArtistasNationalCatalogClient() {
               <div className="flex flex-col sm:flex-row flex-wrap gap-2 pt-1 font-mono text-xs">
                 <a
                   href="/reservar/solista"
-                  className="flex-1 min-w-[200px] bg-[#ecb613] hover:bg-white text-black font-black uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5 shadow-md"
+                  className="flex-1 min-w-[200px] bg-[#FFEEC8] hover:bg-white text-black font-black uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5 shadow-md"
                 >
                   <Lock className="w-3.5 h-3.5 fill-black" />
                   <span>Bloquear Fecha (100 € Stripe)</span>
@@ -709,7 +709,7 @@ export default function ArtistasNationalCatalogClient() {
 
                 <a
                   href="/mariachis"
-                  className="bg-amber-400/10 hover:bg-[#ecb613] text-[#ecb613] hover:text-black border border-[#ecb613]/50 font-bold uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5 shadow-sm"
+                  className="bg-amber-400/10 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black border border-[#FFEEC8]/50 font-bold uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5 shadow-sm"
                   title="Acceder a la plataforma especializada de mariachis con cálculo por km"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -720,7 +720,7 @@ export default function ArtistasNationalCatalogClient() {
                   href="/artistas/edwin-agudelo"
                   className="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold uppercase py-3 px-4 rounded-xl text-center transition flex items-center justify-center gap-1.5"
                 >
-                  <ExternalLink className="w-3.5 h-3.5 text-[#ecb613]" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   <span>Dossier Completo</span>
                 </a>
 
@@ -767,7 +767,7 @@ export default function ArtistasNationalCatalogClient() {
 
           {canonicalLoading ? (
             <div className="py-20 text-center font-mono text-xs text-slate-400">
-              <div className="w-8 h-8 border-4 border-slate-800 border-t-[#ecb613] rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-8 h-8 border-4 border-slate-800 border-t-[#FFEEC8] rounded-full animate-spin mx-auto mb-2" />
               Cargando dataset canónico...
             </div>
           ) : (
@@ -805,15 +805,15 @@ export default function ArtistasNationalCatalogClient() {
         <section id="catalogo-artistas-grid" className="max-w-7xl mx-auto py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
           {/* BANNER DINÁMICO S-CLASS AL FILTRAR O BUSCAR MARIACHIS */}
           {(selectedSubcat === 'mariachi' || /mariachi|ranchera/i.test(searchQuery)) && (
-            <div className="mb-6 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0c0a06] via-[#08080f] to-[#12080a] border-2 border-[#ecb613]/70 shadow-[0_0_30px_rgba(236,182,19,0.15)]">
+            <div className="mb-6 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0c0a06] via-[#08080f] to-[#12080a] border-2 border-[#FFEEC8]/70 shadow-[0_0_30px_rgba(236,182,19,0.15)]">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecb613] text-black text-[10px] font-mono font-black uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[10px] font-mono font-black uppercase tracking-wider">
                     <Sparkles className="w-3 h-3 fill-black" />
                     <span>Vertical Oficial S-Class · Red Nacional de Mariachis EAR OS</span>
                   </div>
                   <h3 className="text-lg sm:text-2xl font-black text-white font-syne uppercase">
-                    Cotizador & Despacho Inmediato de <span className="text-[#ecb613]">Mariachis en Directo</span>
+                    Cotizador & Despacho Inmediato de <span className="text-[#FFEEC8]">Mariachis en Directo</span>
                   </h3>
                   <p className="text-xs text-slate-300 font-light max-w-2xl leading-relaxed">
                     Calcula el kilometraje real (0,50 €/km), elige entre los 4 formatos homologados (Solista 350€, Cuarteto 600€, Gran Ensamble 900€, Gala Imperial 1.300€), configura repertorio charro a la carta y bloquea tu fecha con 100 € deducibles en Stripe.
@@ -822,7 +822,7 @@ export default function ArtistasNationalCatalogClient() {
                 <div className="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
                   <a
                     href="/mariachis"
-                    className="bg-[#ecb613] hover:bg-white text-black font-black uppercase py-3 px-4 rounded-xl transition flex items-center gap-1.5 shadow-md"
+                    className="bg-[#FFEEC8] hover:bg-white text-black font-black uppercase py-3 px-4 rounded-xl transition flex items-center gap-1.5 shadow-md"
                   >
                     <Lock className="w-3.5 h-3.5 fill-black" />
                     <span>Abrir /mariachis</span>
@@ -841,8 +841,8 @@ export default function ArtistasNationalCatalogClient() {
           {/* CONTROLES SUPERIORES DE PAGINACIÓN Y MÉTRICAS */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800/60 pb-3 mb-4 font-mono text-xs">
             <div className="text-slate-400">
-              Mostrando <span className="font-bold text-white">{total > 0 ? ((currentPage - 1) * ITEMS_PER_PAGE) + 1 : 0}</span> - <span className="font-bold text-white">{Math.min(currentPage * ITEMS_PER_PAGE, total)}</span> de <span className="font-bold text-[#ecb613]">{total.toLocaleString()}</span> artistas
-              {selectedSubcat !== 'all' && <span className="text-slate-300"> en <strong className="text-[#ecb613]">{activeCategoryObj.shortLabel}</strong></span>}
+              Mostrando <span className="font-bold text-white">{total > 0 ? ((currentPage - 1) * ITEMS_PER_PAGE) + 1 : 0}</span> - <span className="font-bold text-white">{Math.min(currentPage * ITEMS_PER_PAGE, total)}</span> de <span className="font-bold text-[#FFEEC8]">{total.toLocaleString()}</span> artistas
+              {selectedSubcat !== 'all' && <span className="text-slate-300"> en <strong className="text-[#FFEEC8]">{activeCategoryObj.shortLabel}</strong></span>}
               {selectedProvince !== 'Todas' && <span className="text-slate-300"> en <strong className="text-white">{selectedProvince}</strong></span>}
             </div>
 
@@ -872,21 +872,21 @@ export default function ArtistasNationalCatalogClient() {
           {/* GRID DE ARTISTAS REALES */}
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <div className="w-10 h-10 border-4 border-slate-800 border-t-[#ecb613] rounded-full animate-spin mb-3" />
+              <div className="w-10 h-10 border-4 border-slate-800 border-t-[#FFEEC8] rounded-full animate-spin mb-3" />
               <p className="text-slate-400 font-mono text-xs">
                 Filtrando artistas en tiempo real...
               </p>
             </div>
           ) : artists.length === 0 ? (
             <div className="text-center py-16 bg-slate-900/40 rounded-2xl border border-slate-800 border-dashed p-6">
-              <AlertTriangle className="w-10 h-10 text-[#ecb613]/50 mx-auto mb-3" />
+              <AlertTriangle className="w-10 h-10 text-[#FFEEC8]/50 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-white mb-1 font-syne uppercase">No se encontraron artistas</h3>
               <p className="text-slate-400 max-w-md mx-auto text-xs mb-4 font-light">
                 Prueba a modificar la búsqueda o restablecer filtros.
               </p>
               <button
                 onClick={handleResetFilters}
-                className="px-4 py-2 bg-[#ecb613] text-black font-bold uppercase text-xs rounded-xl hover:bg-white transition font-mono"
+                className="px-4 py-2 bg-[#FFEEC8] text-black font-bold uppercase text-xs rounded-xl hover:bg-white transition font-mono"
               >
                 Restablecer Filtros
               </button>
@@ -915,7 +915,7 @@ export default function ArtistasNationalCatalogClient() {
               </button>
 
               <div className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-300">
-                Pág <span className="text-[#ecb613] font-bold">{currentPage}</span> de {totalPages}
+                Pág <span className="text-[#FFEEC8] font-bold">{currentPage}</span> de {totalPages}
               </div>
 
               <button
@@ -944,7 +944,7 @@ export default function ArtistasNationalCatalogClient() {
       <IntegrityAuditBadge />
 
       {/* GUARDIÁN VECTORIAL S-CLASS: EL COLIBRÍ CUÁNTICO */}
-      <QuantumColibri primaryAccent="#ecb613" />
+      <QuantumColibri primaryAccent="#FFEEC8" />
     </div>
   );
 }
@@ -984,7 +984,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
   );
 
   return (
-    <div className="bg-[#07070b] border border-slate-800/80 rounded-2xl overflow-hidden hover:border-[#ecb613]/60 transition-all duration-300 hover:-translate-y-0.5 group flex flex-col h-full shadow-lg">
+    <div className="bg-[#07070b] border border-slate-800/80 rounded-2xl overflow-hidden hover:border-[#FFEEC8]/60 transition-all duration-300 hover:-translate-y-0.5 group flex flex-col h-full shadow-lg">
       {/* FOTO HD DEL ARTISTA */}
       <div className="h-44 sm:h-48 bg-slate-900 relative overflow-hidden cursor-pointer" onClick={onSelect}>
         <img
@@ -997,22 +997,22 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070b] via-transparent to-transparent opacity-85 pointer-events-none" />
 
         {/* BADGE PROVINCIA */}
-        <div className="absolute top-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 shadow-md">
-          <MapPin className="w-3 h-3 text-[#ecb613]" />
+        <div className="absolute top-2.5 left-2.5 bg-slate-950/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 shadow-md">
+          <MapPin className="w-3 h-3 text-[#FFEEC8]" />
           <span>{artist.province}</span>
         </div>
 
         {/* BADGE MARIACHI S-CLASS */}
         {isMariachi && (
-          <div className="absolute bottom-2.5 right-2.5 bg-[#ecb613] text-black text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider font-mono shadow-md flex items-center gap-1">
+          <div className="absolute bottom-2.5 right-2.5 bg-[#FFEEC8] text-black text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider font-mono shadow-md flex items-center gap-1">
             <Sparkles className="w-3 h-3 fill-black" />
             <span>Mariachi S-Class</span>
           </div>
         )}
 
         {artist.rating && (
-          <div className="absolute top-2.5 right-2.5 bg-slate-950/80 backdrop-blur-md text-[#ecb613] border border-[#ecb613]/30 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
-            <Star className="w-3 h-3 fill-[#ecb613] text-[#ecb613]" />
+          <div className="absolute top-2.5 right-2.5 bg-slate-950/80 backdrop-blur-md text-[#FFEEC8] border border-[#FFEEC8]/30 text-[10px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+            <Star className="w-3 h-3 fill-[#FFEEC8] text-[#FFEEC8]" />
             <span>{Number(artist.rating).toFixed(1)}</span>
             {artist.reviews && (
               <span className="text-slate-400 text-[9px] font-normal">({artist.reviews})</span>
@@ -1023,13 +1023,13 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
 
       {/* CUERPO DE LA TARJETA */}
       <div className="p-4 sm:p-5 flex flex-col flex-grow">
-        <span className="text-[10px] font-mono text-[#ecb613] block mb-1 uppercase tracking-widest">
+        <span className="text-[10px] font-mono text-[#FFEEC8] block mb-1 uppercase tracking-widest">
           {artist.municipality || artist.province} · contratación directa transparente
         </span>
 
         <h3
           onClick={onSelect}
-          className="text-sm sm:text-base font-black text-white leading-tight mb-1.5 line-clamp-1 group-hover:text-[#ecb613] transition-colors cursor-pointer font-syne uppercase"
+          className="text-sm sm:text-base font-black text-white leading-tight mb-1.5 line-clamp-1 group-hover:text-[#FFEEC8] transition-colors cursor-pointer font-syne uppercase"
           title={artist.name}
         >
           {artist.name}
@@ -1043,7 +1043,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
         <div className="mt-auto pt-2.5 border-t border-slate-800/60 space-y-1.5 text-xs font-mono">
           <div className="flex justify-between items-center text-[11px]">
             <span className="text-slate-400">Sonorización</span>
-            <span className="text-[#ecb613] font-medium">Bose F1 / S1 Pro</span>
+            <span className="text-[#FFEEC8] font-medium">Bose F1 / S1 Pro</span>
           </div>
 
           <div className="flex justify-between items-center text-[11px]">
@@ -1080,7 +1080,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
                 origin: '/artistas',
               })
             }
-            className="w-full bg-[#ecb613] hover:bg-white text-black text-xs font-extrabold py-2 px-2 rounded-xl transition flex items-center justify-center gap-1 shadow-sm"
+            className="w-full bg-[#FFEEC8] hover:bg-white text-black text-xs font-extrabold py-2 px-2 rounded-xl transition flex items-center justify-center gap-1 shadow-sm"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Consultar</span>
@@ -1089,7 +1089,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
           {isMariachi && (
             <a
               href={`/mariachis?artista=${encodeURIComponent(artist.name)}&provincia=${encodeURIComponent(artist.province)}`}
-              className="col-span-2 bg-[#ecb613]/10 hover:bg-[#ecb613] text-[#ecb613] hover:text-black border border-[#ecb613]/40 text-center py-2 px-2 rounded-xl text-[10px] font-black uppercase transition flex items-center justify-center gap-1.5 shadow-sm"
+              className="col-span-2 bg-[#FFEEC8]/10 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black border border-[#FFEEC8]/40 text-center py-2 px-2 rounded-xl text-[10px] font-black uppercase transition flex items-center justify-center gap-1.5 shadow-sm"
               title="Abrir cotizador especializado de mariachis con cálculo por km"
             >
               <Sparkles className="w-3 h-3" />
@@ -1149,14 +1149,14 @@ function ArtistDetailModal({ artist, onClose }: { artist: RealArtist; onClose: (
 
         {/* BANNER ENLACE S-CLASS A /MARIACHIS SI EL ARTISTA ES MARIACHI */}
         {isMariachi && (
-          <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-gradient-to-r from-[#0c0a06] via-[#07070b] to-[#12080a] border border-[#ecb613]/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-gradient-to-r from-[#0c0a06] via-[#07070b] to-[#12080a] border border-[#FFEEC8]/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div className="text-xs font-mono">
-              <span className="text-[#ecb613] font-bold block">🎺 Agrupación Homologada · Red Nacional de Mariachis EAR OS</span>
+              <span className="text-[#FFEEC8] font-bold block">🎺 Agrupación Homologada · Red Nacional de Mariachis EAR OS</span>
               <span className="text-slate-400 text-[11px]">Calcula el desplazamiento exacto por km (0,50 €/km), 4 packs oficiales y reserva con 100 € deducibles.</span>
             </div>
             <a
               href={`/mariachis?artista=${encodeURIComponent(artist.name)}&provincia=${encodeURIComponent(artist.province)}`}
-              className="bg-[#ecb613] hover:bg-white text-black text-xs font-mono font-black uppercase py-2 px-3.5 rounded-lg transition whitespace-nowrap shadow-sm shrink-0"
+              className="bg-[#FFEEC8] hover:bg-white text-black text-xs font-mono font-black uppercase py-2 px-3.5 rounded-lg transition whitespace-nowrap shadow-sm shrink-0"
             >
               Cotizar en /mariachis
             </a>

@@ -16,7 +16,7 @@ import { useMemo } from 'react';
 import { LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS } from '@/lib/constants/ear-os-ssot';
 import type { MentridaLogistics } from '@/lib/seo/searchIntentEngine';
 
-const ACCENT = '#ecb613';
+const ACCENT = '#FFEEC8';
 
 /** Formato español de la tarifa: 0.5 → «0,50». */
 const TARIFA_KM_LABEL = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
@@ -43,19 +43,19 @@ export default function MentridaFleetTracker({ logistics }: MentridaFleetTracker
             Base de operaciones: Méntrida
           </h3>
         </div>
-        <span className="shrink-0 rounded-full bg-[#030305] border px-3 py-1 font-mono text-xs" style={{ color: ACCENT }}>
+        <span className="shrink-0 rounded-full bg-[#080807] border px-3 py-1 font-mono text-xs" style={{ color: ACCENT }}>
           EN RUTA
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-3 font-mono">
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">Distancia al recinto</p>
           <p className="text-2xl text-white font-bold mt-1">
             {logistics.distanceKm} <span className="text-white/40 text-sm">km</span>
           </p>
         </div>
-        <div className="rounded-xl bg-[#030305] border border-white/10 p-4">
+        <div className="rounded-xl bg-[#080807] border border-white/10 p-4">
           <p className="text-[10px] uppercase tracking-wider text-white/40">ETA despiece</p>
           <p className="text-2xl text-white font-bold mt-1">
             {eta} <span className="text-white/40 text-sm">min</span>
@@ -63,7 +63,7 @@ export default function MentridaFleetTracker({ logistics }: MentridaFleetTracker
         </div>
       </div>
 
-      <div className="mt-3 rounded-xl bg-[#030305] border border-white/10 p-4 font-mono">
+      <div className="mt-3 rounded-xl bg-[#080807] border border-white/10 p-4 font-mono">
         <p className="text-[10px] uppercase tracking-wider text-white/40">Tarifa kilométrica transparente</p>
         <p className="text-lg text-white font-bold mt-1">
           {logistics.billableKm > 0

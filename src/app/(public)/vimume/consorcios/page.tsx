@@ -17,16 +17,16 @@ import Link from 'next/link';
 
 export default function VimumeConsorciosPage() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🤝 CONSORTIA HERO */}
       <section className="relative pt-40 pb-20 overflow-hidden border-b border-white/5">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ecb613]/5 blur-[150px] rounded-full" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FFEEC8]/5 blur-[150px] rounded-full" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="space-y-8 max-w-4xl">
             <motion.div 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613] text-[10px] font-black uppercase tracking-[0.4em]"
+              className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em]"
             >
               <Network size={14} /> ESTRATEGIA DE ALIANZAS & CONSORCIOS
             </motion.div>
@@ -49,9 +49,9 @@ export default function VimumeConsorciosPage() {
             { title: "Sector Público", icon: Building2, desc: "Ayuntamientos y Consejerías desplegando el impacto en el territorio y cumplimiento ODS." },
             { title: "Empresa Privada", icon: Briefcase, desc: "Centros residenciales, aseguradoras y consultoras escalando el modelo de bienestar." },
           ].map((partner, i) => (
-            <div key={i} className="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 hover:border-[#ecb613]/30 transition-all">
+            <div key={i} className="p-10 bg-white/[0.02] border border-white/5 rounded-[3rem] space-y-6 hover:border-[#FFEEC8]/30 transition-all">
               <div className="p-4 bg-white/5 rounded-2xl w-fit">
-                <partner.icon size={24} className="text-[#ecb613]" />
+                <partner.icon size={24} className="text-[#FFEEC8]" />
               </div>
               <h3 className="text-2xl font-black uppercase italic tracking-tighter">{partner.title}</h3>
               <p className="text-white/40 text-sm italic leading-relaxed">"{partner.desc}"</p>
@@ -75,7 +75,7 @@ export default function VimumeConsorciosPage() {
                   "Cocreación metodológica con equipos multidisciplinares"
                 ].map((point, i) => (
                   <div key={i} className="flex gap-4 items-center">
-                    <ShieldCheck size={20} className="text-[#ecb613]" />
+                    <ShieldCheck size={20} className="text-[#FFEEC8]" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-white/70 italic">{point}</span>
                   </div>
                 ))}
@@ -83,10 +83,10 @@ export default function VimumeConsorciosPage() {
             </div>
             <div className="space-y-8">
                <div className="p-10 bg-white/5 rounded-[3rem] border border-white/10 space-y-4">
-                  <Zap size={32} className="text-[#ecb613]" />
+                  <Zap size={32} className="text-[#FFEEC8]" />
                   <h4 className="text-xl font-black uppercase italic tracking-tighter">¿Busca un socio para su consorcio?</h4>
                   <p className="text-white/40 text-xs italic italic">"Aportamos infraestructura de campo, red de centros y gestión de datos soberana."</p>
-                  <button className="w-full py-4 bg-[#ecb613] text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all">
+                  <button className="w-full py-4 bg-[#FFEEC8] text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:scale-105 transition-all">
                     Descargar Fact-Sheet para Socios
                   </button>
                </div>

@@ -135,7 +135,7 @@ export const PremiumMediaCarousel: React.FC<PremiumMediaCarouselProps> = React.m
           </div>
 
           <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-black/30 backdrop-blur-xl border border-white/10 flex items-center gap-2 text-xs font-mono text-white z-10 shadow-lg">
-            <ImageIcon size={14} className="text-[#AAD6CD]" />
+            <ImageIcon size={14} className="text-[#FFEEC8]" />
             <span>{imageIndex + 1} / {safeImages.length}</span>
           </div>
         </>

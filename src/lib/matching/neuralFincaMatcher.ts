@@ -38,7 +38,7 @@ export const HORMOZI_GRAND_SLAM_CATEGORIES: HormoziCategory[] = [
     subtitle: 'Solo 1 evento por fin de semana. Montaje desde el viernes y fiesta hasta el amanecer.',
     badge: '1 Boda / 48h',
     icon: '👑',
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   {
     id: 'cat-palacios-historicos',
@@ -78,7 +78,7 @@ export const HORMOZI_GRAND_SLAM_CATEGORIES: HormoziCategory[] = [
     subtitle: 'Retirada a sala acoplada con limitador acústico calibrado para bailar hasta que salga el sol.',
     badge: 'Hasta las 6:00 AM',
     icon: '🌅',
-    accentColor: '#ecb613'
+    accentColor: '#FFEEC8'
   },
   {
     id: 'cat-finca-con-alojamiento-48h',

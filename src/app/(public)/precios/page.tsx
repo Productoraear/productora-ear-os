@@ -58,7 +58,7 @@ export default function PreciosPage() {
     <main
       style={{
         minHeight: '100vh',
-        background: '#030305',
+        background: '#080807',
         color: '#f5f5f7',
         fontFamily: 'Inter, system-ui, sans-serif',
       }}
@@ -145,7 +145,7 @@ export default function PreciosPage() {
                   borderRadius: 14,
                   border: 'none',
                   background: plan.highlighted ? '#ffffff' : '#1d1d22',
-                  color: plan.highlighted ? '#030305' : '#f5f5f7',
+                  color: plan.highlighted ? '#080807' : '#f5f5f7',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}

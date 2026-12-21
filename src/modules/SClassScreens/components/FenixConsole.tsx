@@ -9,7 +9,7 @@ export function FenixConsole() {
 
   const getLogIcon = (nivel: string) => {
     switch (nivel) {
-      case 'INICIO': return <Zap size={12} className="text-[#d4a855]" />;
+      case 'INICIO': return <Zap size={12} className="text-[#BDBAB3]" />;
       case 'VAMPIRIZACION': return <Terminal size={12} className="text-purple-400" />;
       case 'CRM': return <Info size={12} className="text-blue-400" />;
       case 'ORACULO': return <Zap size={12} className="text-amber-400" />;
@@ -22,7 +22,7 @@ export function FenixConsole() {
     <div className="glass-pane bg-black/60 border-white/5 h-[400px] flex flex-col overflow-hidden">
       <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
         <div className="flex items-center gap-2">
-          <Terminal size={14} className="text-[#d4a855]" />
+          <Terminal size={14} className="text-[#BDBAB3]" />
           <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-white">Consola Fénix - Telemetría en Vivo</h3>
         </div>
         <div className="flex gap-1.5">

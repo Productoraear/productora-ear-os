@@ -109,7 +109,7 @@ export default function AdminCommandPalette() {
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onInputKeyDown}
-        className="h-8 w-full rounded-lg border border-white/10 bg-black/60 pl-8 pr-12 font-mono text-xs text-zinc-200 placeholder-zinc-500 transition-colors focus:border-[#ecb613] focus:outline-none"
+        className="h-8 w-full rounded-lg border border-white/10 bg-black/60 pl-8 pr-12 font-mono text-xs text-zinc-200 placeholder-zinc-500 transition-colors focus:border-[#FFEEC8] focus:outline-none"
       />
       <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/10 px-1 font-mono text-[10px] text-zinc-500">
         Ctrl K
@@ -121,7 +121,7 @@ export default function AdminCommandPalette() {
           ref={listRef}
           role="listbox"
           aria-label="Resultados del buscador del cockpit"
-          className="absolute left-0 top-full z-50 mt-2 max-h-80 w-[22rem] overflow-y-auto rounded-2xl border border-[#ecb613]/30 bg-[#09090f] p-1.5 shadow-2xl custom-scrollbar"
+          className="absolute left-0 top-full z-50 mt-2 max-h-80 w-[22rem] overflow-y-auto rounded-2xl border border-[#FFEEC8]/30 bg-[#09090f] p-1.5 shadow-2xl custom-scrollbar"
         >
           {results.length === 0 ? (
             <p className="px-3 py-2 font-mono text-[11px] text-zinc-500">
@@ -145,7 +145,7 @@ export default function AdminCommandPalette() {
                     isActive ? 'bg-zinc-800/80 text-white' : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-white'
                   }`}
                 >
-                  <ResultIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ecb613]" />
+                  <ResultIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFEEC8]" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{result.name}</span>
                     <span className="block truncate font-mono text-[10px] text-zinc-500">

@@ -82,7 +82,7 @@ export function AssistantGeneralRolePicker({ providers }: AssistantGeneralRolePi
             setSelectedSlug(event.target.value);
             setManualSlug('');
           }}
-          className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+          className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
         >
           <option value="">— Selecciona un rol de la lista —</option>
           {options.map((option) => (
@@ -103,7 +103,7 @@ export function AssistantGeneralRolePicker({ providers }: AssistantGeneralRolePi
             setSelectedSlug('');
           }}
           placeholder="ej. edwin-agudelo"
-          className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ecb613]"
+          className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#FFEEC8]"
         />
       </div>
 

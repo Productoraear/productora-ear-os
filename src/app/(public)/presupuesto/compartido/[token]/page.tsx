@@ -88,11 +88,11 @@ export default async function SharedPresupuestoPage({
   const provinceLabel = meta.province || proposal.location || 'España';
 
   return (
-    <main className="min-h-screen bg-[#030305] pt-28 pb-24 px-4 sm:px-8 text-[#F4F1EA]">
+    <main className="min-h-screen bg-[#080807] pt-28 pb-24 px-4 sm:px-8 text-[#F4F1EA]">
       <div className="mx-auto max-w-4xl space-y-6">
-        <header className="rounded-2xl border border-[#ecb613]/30 bg-[#08080C] p-6 sm:p-8 space-y-4">
+        <header className="rounded-2xl border border-[#FFEEC8]/30 bg-[#08080C] p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#ecb613]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
               <ShieldCheck className="h-3.5 w-3.5" />
               {hasClosedPrice
                 ? 'Paquete Llave en Mano · Precio Cerrado'
@@ -118,16 +118,16 @@ export default async function SharedPresupuestoPage({
 
           <div className="flex flex-wrap gap-4 font-mono text-xs text-[#BDBAB3]">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-[#ecb613]" />
+              <Calendar className="h-3.5 w-3.5 text-[#FFEEC8]" />
               {eventDateLabel}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#ecb613]" />
+              <MapPin className="h-3.5 w-3.5 text-[#FFEEC8]" />
               {provinceLabel}
             </span>
             {typeof meta.pax === 'number' && (
               <span className="inline-flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-[#ecb613]" />
+                <Users className="h-3.5 w-3.5 text-[#FFEEC8]" />
                 {meta.pax} asistentes
               </span>
             )}
@@ -135,7 +135,7 @@ export default async function SharedPresupuestoPage({
         </header>
 
         <section className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 space-y-4">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#ecb613]">
+          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FFEEC8]">
             Servicios incluidos en tu propuesta ({proposal.lines.length})
           </h2>
 
@@ -175,7 +175,7 @@ export default async function SharedPresupuestoPage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/presupuesto?quote=${encodeURIComponent(proposal.token)}&provincia=${encodeURIComponent(provinceLabel)}&fecha=${encodeURIComponent(eventDateLabel)}`}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#ecb613] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#f5c83b]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#f5c83b]"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {expired ? 'Re-verificar disponibilidad' : 'Abrir en configurador y abonar fianza'}
@@ -187,9 +187,9 @@ export default async function SharedPresupuestoPage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold text-[#FFFBF2] hover:border-[#ecb613]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold text-[#FFFBF2] hover:border-[#FFEEC8]"
               >
-                <PhoneCall className="h-4 w-4 text-[#ecb613]" />
+                <PhoneCall className="h-4 w-4 text-[#FFEEC8]" />
                 Centralita {CENTRALITA_EAR_OS}
               </a>
             </div>

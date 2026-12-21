@@ -130,26 +130,26 @@ function UnifiedMatchmakerContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black font-sans pb-40">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black font-sans pb-40">
       {/* BACKGROUND CINEMATIC AURAS */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-b from-[#ecb613]/10 via-[#d4af37]/5 to-transparent blur-[140px] rounded-full" />
+        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-b from-[#FFEEC8]/10 via-[#FFEEC8]/5 to-transparent blur-[140px] rounded-full" />
         <div className="absolute top-[40%] right-[-10%] w-[600px] h-[600px] bg-blue-600/5 blur-[160px] rounded-full" />
       </div>
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-28">
         
         {/* 🏢 BANNER PERSISTENTE: RECLAMACIÓN DE PERFIL B2B */}
-        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-[#0a0a0a] to-[#0a0a0a] border border-[#ecb613]/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-[#11110F] to-[#11110F] border border-[#FFEEC8]/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ecb613] animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-ping" />
             <p className="text-xs text-white/80 font-mono">
-              ¿Eres propietario de uno de los <strong className="text-[#ecb613]">22.471 perfiles indexados</strong> en España?
+              ¿Eres propietario de uno de los <strong className="text-[#FFEEC8]">22.471 perfiles indexados</strong> en España?
             </p>
           </div>
           <Link
             href="/reclamar-perfil"
-            className="px-4 py-2 rounded-xl bg-[#ecb613]/10 hover:bg-[#ecb613] border border-[#ecb613]/30 text-[#ecb613] hover:text-black text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
+            className="px-4 py-2 rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8] border border-[#FFEEC8]/30 text-[#FFEEC8] hover:text-black text-xs font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
           >
             Reclama tu Ficha en 1 Clic →
           </Link>
@@ -159,12 +159,12 @@ function UnifiedMatchmakerContent() {
         <div className="border-b border-white/10 pb-8 mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[11px] font-mono tracking-widest uppercase mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[11px] font-mono tracking-widest uppercase mb-4">
                 <Sparkles size={13} className="animate-pulse" />
                 <span>ECOSISTEMA DE MATCHMAKING & ATMÓSFERA S-CLASS</span>
               </div>
               <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white uppercase">
-                DISEÑO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffd700] to-[#fff5c0]">ATMÓSFERA & INGENIERÍA</span>
+                DISEÑO DE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffd700] to-[#fff5c0]">ATMÓSFERA & INGENIERÍA</span>
               </h1>
               <p className="text-sm md:text-base text-white/60 max-w-2xl mt-2">
                 Simulador de Presión Sonora, Balance Acústico y Contratación Directa sin intermediarios con Price-Lock 72h garantizado.
@@ -179,7 +179,7 @@ function UnifiedMatchmakerContent() {
               className={`px-5 py-3 rounded-2xl text-xs font-mono font-bold flex items-center gap-3 transition-all duration-500 border ${
                 priceLockActive
                   ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-300 shadow-[0_0_30px_rgba(16,185,129,0.2)] backdrop-blur-xl'
-                  : 'bg-white/5 border-white/10 text-white/60 hover:border-[#ecb613]/40'
+                  : 'bg-white/5 border-white/10 text-white/60 hover:border-[#FFEEC8]/40'
               }`}
             >
               {priceLockActive ? <Lock size={16} className="text-emerald-400" /> : <Unlock size={16} />}
@@ -200,10 +200,10 @@ function UnifiedMatchmakerContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
           
           {/* SELECTOR DE ATMÓSFERAS (7 COLS) */}
-          <div className="lg:col-span-7 bg-[#0a0a0a]/80 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl relative overflow-hidden">
+          <div className="lg:col-span-7 bg-[#11110F]/80 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl relative overflow-hidden">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613]">
+                <div className="w-8 h-8 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8]">
                   <Disc size={18} />
                 </div>
                 <div>
@@ -228,14 +228,14 @@ function UnifiedMatchmakerContent() {
                     onClick={() => setAtmosphere(atm.id)}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                       isSelected
-                        ? `bg-gradient-to-br ${atm.glow} border-[#ecb613] shadow-[0_0_25px_rgba(236,182,19,0.15)]`
+                        ? `bg-gradient-to-br ${atm.glow} border-[#FFEEC8] shadow-[0_0_25px_rgba(236,182,19,0.15)]`
                         : 'bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04]'
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <IconComponent size={20} className={isSelected ? 'text-[#ecb613]' : 'text-white/40'} />
-                        {isSelected && <CheckCircle2 size={16} className="text-[#ecb613]" />}
+                        <IconComponent size={20} className={isSelected ? 'text-[#FFEEC8]' : 'text-white/40'} />
+                        {isSelected && <CheckCircle2 size={16} className="text-[#FFEEC8]" />}
                       </div>
                       <h4 className="text-sm font-bold text-white tracking-tight">{atm.name}</h4>
                       <p className="text-xs text-white/50 mt-1 line-clamp-2 leading-relaxed">{atm.desc}</p>
@@ -247,7 +247,7 @@ function UnifiedMatchmakerContent() {
           </div>
 
           {/* SIMULADOR DE AFORO & PRESIÓN ACÚSTICA (5 COLS) */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-[#0a0a0a]/90 to-[#050505] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-gradient-to-b from-[#11110F]/90 to-[#050505] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
@@ -263,7 +263,7 @@ function UnifiedMatchmakerContent() {
               <div className="grid grid-cols-2 gap-3 mb-6">
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
                   <span className="text-[10px] font-mono text-white/40 uppercase block">Invitados (PAX)</span>
-                  <div className="text-2xl md:text-3xl font-black text-white mt-1">{guests} <span className="text-xs text-[#ecb613] font-mono">PAX</span></div>
+                  <div className="text-2xl md:text-3xl font-black text-white mt-1">{guests} <span className="text-xs text-[#FFEEC8] font-mono">PAX</span></div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
                   <span className="text-[10px] font-mono text-white/40 uppercase block">Potencia Requerida</span>
@@ -275,7 +275,7 @@ function UnifiedMatchmakerContent() {
               <div className="space-y-3">
                 <div className="flex justify-between text-xs text-white/60 font-mono">
                   <span>Escala de Evento:</span>
-                  <span className="text-[#ecb613] font-bold">
+                  <span className="text-[#FFEEC8] font-bold">
                     {guests < 80 ? 'Íntimo / Sala' : guests < 300 ? 'Gala / Boda Grande' : 'Gran Formato / Festival'}
                   </span>
                 </div>
@@ -286,7 +286,7 @@ function UnifiedMatchmakerContent() {
                   step="10"
                   value={guests}
                   onChange={(e) => setGuests(Number(e.target.value))}
-                  className="w-full accent-[#ecb613] bg-white/10 h-2 rounded-lg cursor-pointer transition-all"
+                  className="w-full accent-[#FFEEC8] bg-white/10 h-2 rounded-lg cursor-pointer transition-all"
                 />
                 <div className="flex justify-between text-[10px] font-mono text-white/30 pt-1">
                   <span>30 PAX</span>
@@ -310,7 +310,7 @@ function UnifiedMatchmakerContent() {
               onClick={() => setActiveTab('tier0')}
               className={`px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all flex items-center gap-2 ${
                 activeTab === 'tier0'
-                  ? 'bg-[#ecb613] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)]'
+                  ? 'bg-[#FFEEC8] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)]'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -321,7 +321,7 @@ function UnifiedMatchmakerContent() {
               onClick={() => setActiveTab('catalog')}
               className={`px-5 py-2.5 rounded-2xl text-xs font-mono font-bold transition-all flex items-center gap-2 ${
                 activeTab === 'catalog'
-                  ? 'bg-[#ecb613] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)]'
+                  ? 'bg-[#FFEEC8] text-black shadow-[0_0_25px_rgba(236,182,19,0.3)]'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -335,7 +335,7 @@ function UnifiedMatchmakerContent() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => setIsNeuralModalOpen(true)}
-            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#d4a855] via-[#ecb613] to-[#ffd700] text-black font-mono font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_30px_rgba(212,168,85,0.4)]"
+            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#BDBAB3] via-[#FFEEC8] to-[#ffd700] text-black font-mono font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_0_30px_rgba(212,168,85,0.4)]"
           >
             <Sparkles size={16} className="animate-spin" />
             <span>Iniciar Túnel Neural Multi-Pantalla →</span>
@@ -351,7 +351,7 @@ function UnifiedMatchmakerContent() {
               exit={{ opacity: 0 }}
               className="fixed inset-0 z-50 bg-black/90 backdrop-blur-2xl flex items-center justify-center p-4 md:p-10 overflow-y-auto"
             >
-              <div className="relative w-full max-w-6xl bg-zinc-950 border border-[#d4a855]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_80px_rgba(0,0,0,0.9)] overflow-hidden">
+              <div className="relative w-full max-w-6xl bg-zinc-950 border border-[#BDBAB3]/30 rounded-[3rem] p-6 md:p-12 shadow-[0_0_80px_rgba(0,0,0,0.9)] overflow-hidden">
                 <button
                   onClick={() => setIsNeuralModalOpen(false)}
                   className="absolute top-8 right-8 text-white/50 hover:text-white px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-mono"
@@ -378,13 +378,13 @@ function UnifiedMatchmakerContent() {
                   key={item.slug}
                   className={`rounded-3xl p-6 border transition-all duration-500 backdrop-blur-2xl flex flex-col justify-between relative overflow-hidden group ${
                     isInCart
-                      ? 'bg-gradient-to-b from-[#ecb613]/10 to-[#0a0a0a] border-[#ecb613] shadow-[0_0_30px_rgba(236,182,19,0.15)]'
-                      : 'bg-[#0a0a0a]/80 border-white/10 hover:border-white/20 hover:shadow-2xl'
+                      ? 'bg-gradient-to-b from-[#FFEEC8]/10 to-[#11110F] border-[#FFEEC8] shadow-[0_0_30px_rgba(236,182,19,0.15)]'
+                      : 'bg-[#11110F]/80 border-white/10 hover:border-white/20 hover:shadow-2xl'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] font-mono tracking-wider font-bold px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613]">
+                      <span className="text-[10px] font-mono tracking-wider font-bold px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8]">
                         {item.category}
                       </span>
                       {item.technicalWatts ? (
@@ -393,7 +393,7 @@ function UnifiedMatchmakerContent() {
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="font-bold text-lg text-white group-hover:text-[#ecb613] transition-colors leading-snug">
+                    <h3 className="font-bold text-lg text-white group-hover:text-[#FFEEC8] transition-colors leading-snug">
                       {item.rawName}
                     </h3>
                   </div>
@@ -401,7 +401,7 @@ function UnifiedMatchmakerContent() {
                   <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
                     <div>
                       <span className="text-[10px] font-mono text-white/40 block">Tarifa Oficial</span>
-                      <span className="text-2xl font-black text-white">{item.estimatedPrice} <span className="text-xs text-[#ecb613]">€</span></span>
+                      <span className="text-2xl font-black text-white">{item.estimatedPrice} <span className="text-xs text-[#FFEEC8]">€</span></span>
                     </div>
                     <button
                       onClick={() => {
@@ -414,7 +414,7 @@ function UnifiedMatchmakerContent() {
                       className={`px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all ${
                         isInCart
                           ? 'bg-red-950/60 border border-red-500/40 text-red-300 hover:bg-red-900/60'
-                          : 'bg-[#ecb613] text-black hover:bg-[#ffd700] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
+                          : 'bg-[#FFEEC8] text-black hover:bg-[#ffd700] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
                       }`}
                     >
                       {isInCart ? 'Retirar' : '+ Inyectar al Pack'}
@@ -434,11 +434,11 @@ function UnifiedMatchmakerContent() {
               return (
                 <div
                   key={vendor.slug}
-                  className="rounded-3xl p-6 bg-[#0a0a0a]/70 border border-white/5 hover:border-white/20 transition-all backdrop-blur-xl flex flex-col justify-between"
+                  className="rounded-3xl p-6 bg-[#11110F]/70 border border-white/5 hover:border-white/20 transition-all backdrop-blur-xl flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2.5 py-0.5 rounded-full border border-[#ecb613]/20">
+                      <span className="text-[10px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2.5 py-0.5 rounded-full border border-[#FFEEC8]/20">
                         Verificado ZK
                       </span>
                     </div>
@@ -449,7 +449,7 @@ function UnifiedMatchmakerContent() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between">
-                    <Link href={`/proveedores/${vendor.slug}`} className="text-xs text-white/50 hover:text-[#ecb613] transition underline font-mono">
+                    <Link href={`/proveedores/${vendor.slug}`} className="text-xs text-white/50 hover:text-[#FFEEC8] transition underline font-mono">
                       Escaparate →
                     </Link>
                     <button
@@ -489,12 +489,12 @@ function UnifiedMatchmakerContent() {
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl bg-[#0a0a0a]/90 border border-[#ecb613]/40 p-4 md:p-5 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col md:flex-row items-center justify-between gap-4 z-50 backdrop-blur-2xl"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-5xl bg-[#11110F]/90 border border-[#FFEEC8]/40 p-4 md:p-5 rounded-3xl shadow-[0_0_50px_rgba(0,0,0,0.8)] flex flex-col md:flex-row items-center justify-between gap-4 z-50 backdrop-blur-2xl"
           >
             <div className="flex items-center gap-6 md:gap-10">
               <div>
                 <span className="text-[10px] font-mono text-white/40 uppercase block">Inversión Estimada:</span>
-                <p className="text-2xl md:text-3xl font-black text-[#ecb613] font-mono">{totalBudget.toLocaleString()} <span className="text-sm">€</span></p>
+                <p className="text-2xl md:text-3xl font-black text-[#FFEEC8] font-mono">{totalBudget.toLocaleString()} <span className="text-sm">€</span></p>
               </div>
               <div className="border-l border-white/10 pl-6">
                 <span className="text-[10px] font-mono text-white/40 uppercase block">Presión Acústica:</span>
@@ -515,7 +515,7 @@ function UnifiedMatchmakerContent() {
               </Link>
               <Link
                 href="/checkout/presupuesto"
-                className="px-6 py-3 bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-xs font-mono rounded-2xl shadow-[0_0_25px_rgba(236,182,19,0.3)] hover:scale-105 transition-all text-center flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-bold text-xs font-mono rounded-2xl shadow-[0_0_25px_rgba(236,182,19,0.3)] hover:scale-105 transition-all text-center flex items-center justify-center gap-2"
               >
                 Bloquear Reserva ({totalBudget}€) →
               </Link>

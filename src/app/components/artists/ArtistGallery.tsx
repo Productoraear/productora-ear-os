@@ -22,7 +22,7 @@ export const ArtistGallery: React.FC = () => {
           <div key={item.id} className="bg-[#0b0b0b] border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-white/10 transition-all group">
             <div className="space-y-4">
               <div className="flex justify-between items-start">
-                <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#ecb613] group-hover:text-black transition-colors">
+                <div className="p-4 bg-white/5 rounded-2xl text-white group-hover:bg-[#FFEEC8] group-hover:text-black transition-colors">
                   <ImageIcon size={20} />
                 </div>
                 <span className="text-[10px] font-black uppercase text-white/30 tracking-widest font-mono">
@@ -31,7 +31,7 @@ export const ArtistGallery: React.FC = () => {
               </div>
               <div>
                 <h4 className="text-lg font-black uppercase text-white tracking-tight">{item.title}</h4>
-                <span className="text-[9px] font-bold text-[#ecb613] uppercase tracking-widest mt-1 block">
+                <span className="text-[9px] font-bold text-[#FFEEC8] uppercase tracking-widest mt-1 block">
                   Format: {item.type}
                 </span>
               </div>
@@ -41,7 +41,7 @@ export const ArtistGallery: React.FC = () => {
               <button className="flex-1 bg-white/5 hover:bg-white text-white hover:text-black py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2">
                 Ver Asset <ExternalLink size={12} />
               </button>
-              <button className="p-3 bg-white/5 hover:bg-[#ecb613] text-white hover:text-black rounded-xl transition-all">
+              <button className="p-3 bg-white/5 hover:bg-[#FFEEC8] text-white hover:text-black rounded-xl transition-all">
                 <Download size={14} />
               </button>
             </div>

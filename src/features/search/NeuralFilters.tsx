@@ -108,14 +108,14 @@ export const NeuralFilters: React.FC = () => {
     <motion.div 
       animate={isVibrating ? { x: [-1, 1, -1, 1, 0], y: [-1, 1, -1, 1, 0] } : {}}
       transition={{ duration: 0.1 }}
-      className={`w-full bg-[#0a0a0a] border border-white/5 rounded-[2.5rem] p-8 backdrop-blur-xl shadow-2xl transition-all duration-500 ${signal.isB2G ? 'border-blue-500/20 shadow-blue-500/5' : 'border-white/5'}`}
+      className={`w-full bg-[#11110F] border border-white/5 rounded-[2.5rem] p-8 backdrop-blur-xl shadow-2xl transition-all duration-500 ${signal.isB2G ? 'border-blue-500/20 shadow-blue-500/5' : 'border-white/5'}`}
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
         {/* Semantic Intent Search */}
         <div className="lg:col-span-5 relative group">
           <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
-            <Search className={`w-5 h-5 transition-colors ${isAstraLoading ? 'text-[#d4a855] animate-pulse' : 'text-white/20 group-focus-within:text-[#d4a855]'}`} />
+            <Search className={`w-5 h-5 transition-colors ${isAstraLoading ? 'text-[#BDBAB3] animate-pulse' : 'text-white/20 group-focus-within:text-[#BDBAB3]'}`} />
           </div>
           <input 
             type="text"
@@ -125,7 +125,7 @@ export const NeuralFilters: React.FC = () => {
               updateParams({ q: e.target.value || null });
             }}
             placeholder={labels.search}
-            className="w-full bg-white/5 border border-white/10 rounded-2xl py-6 pl-16 pr-6 text-sm font-medium focus:outline-none focus:border-[#d4a855]/50 focus:bg-white/10 transition-all placeholder:text-white/10"
+            className="w-full bg-white/5 border border-white/10 rounded-2xl py-6 pl-16 pr-6 text-sm font-medium focus:outline-none focus:border-[#BDBAB3]/50 focus:bg-white/10 transition-all placeholder:text-white/10"
           />
           <AnimatePresence>
             {astraSuggestion && (
@@ -133,10 +133,10 @@ export const NeuralFilters: React.FC = () => {
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 5 }}
-                className="absolute top-full left-0 w-full mt-3 p-4 bg-[#d4a855]/10 border border-[#d4a855]/20 rounded-xl flex items-center gap-3"
+                className="absolute top-full left-0 w-full mt-3 p-4 bg-[#BDBAB3]/10 border border-[#BDBAB3]/20 rounded-xl flex items-center gap-3"
               >
-                <Sparkles size={14} className="text-[#d4a855]" />
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#d4a855]/80">Astra Sugiere:</span>
+                <Sparkles size={14} className="text-[#BDBAB3]" />
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#BDBAB3]/80">Astra Sugiere:</span>
                 <span className="text-[10px] text-white/60 italic">"{astraSuggestion}"</span>
               </motion.div>
             )}
@@ -152,7 +152,7 @@ export const NeuralFilters: React.FC = () => {
             <motion.span 
               key={totalInvestment}
               initial={{ scale: 1.1, color: '#fff' }}
-              animate={{ scale: 1, color: '#d4a855' }}
+              animate={{ scale: 1, color: '#BDBAB3' }}
               className="text-xs font-black"
             >
               €{Math.round(totalInvestment).toLocaleString()}{labels.price_suffix}
@@ -166,11 +166,11 @@ export const NeuralFilters: React.FC = () => {
               step="500"
               value={price}
               onChange={handleSliderChange}
-              className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#d4a855]"
+              className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#BDBAB3]"
             />
             {/* Range Exit Particles (Simplified representation via glow) */}
             {price > 80000 && (
-              <div className="absolute top-0 right-0 w-4 h-1.5 bg-[#d4a855] blur-sm animate-pulse rounded-full" />
+              <div className="absolute top-0 right-0 w-4 h-1.5 bg-[#BDBAB3] blur-sm animate-pulse rounded-full" />
             )}
           </div>
           <div className="flex justify-between text-[8px] font-bold text-white/10 uppercase tracking-widest px-1">
@@ -189,7 +189,7 @@ export const NeuralFilters: React.FC = () => {
             }}
             className={`flex items-center gap-4 px-8 py-5 rounded-2xl border transition-all ${
               sClassOnly 
-                ? 'bg-[#d4a855] border-[#d4a855] text-white shadow-[0_0_30px_rgba(212,168,85,0.2)]' 
+                ? 'bg-[#BDBAB3] border-[#BDBAB3] text-white shadow-[0_0_30px_rgba(212,168,85,0.2)]' 
                 : 'bg-white/5 border-white/10 text-white/40 hover:border-white/20'
             }`}
           >
@@ -207,7 +207,7 @@ export const NeuralFilters: React.FC = () => {
           <span>•</span>
           <span>Contexto: {signal.isB2G ? 'Mesa de Contratación Pública' : 'Global V2'}</span>
         </div>
-        <div className={`italic transition-colors ${signal.isB2G ? 'text-blue-400/40' : 'text-[#d4a855]/40'}`}>
+        <div className={`italic transition-colors ${signal.isB2G ? 'text-blue-400/40' : 'text-[#BDBAB3]/40'}`}>
           {signal.isB2G ? 'Resultados validados por el Protocolo VIMUME B2G' : 'Resultados auditados por el protocolo EAR GOLD'}
         </div>
       </div>

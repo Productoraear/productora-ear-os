@@ -171,25 +171,25 @@ export default function VimumeCorporateSponsorship({
   return (
     <SponsorshipErrorBoundary fallback={<SponsorshipFallback />}>
       <Suspense fallback={<SponsorshipFallback />}>
-        <section className="relative w-full overflow-x-hidden bg-[#030305] text-white">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ecb613]/40 to-transparent" />
-      <div className="absolute top-0 right-0 h-[520px] w-[520px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#ecb613]/10 blur-[180px] pointer-events-none" />
+        <section className="relative w-full overflow-x-hidden bg-[#080807] text-white">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFEEC8]/40 to-transparent" />
+      <div className="absolute top-0 right-0 h-[520px] w-[520px] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#FFEEC8]/10 blur-[180px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-24">
         {/* Encabezado */}
         <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/5 px-5 py-2 text-[11px] font-black uppercase tracking-[0.4em] text-[#ecb613]">
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 px-5 py-2 text-[11px] font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
             <Building2 size={14} /> Apadrinamiento Corporativo RSC
           </div>
           <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.85]">
             Invierte en legado,
             <br />
-            <span className="text-[#ecb613]">desgrava hasta el {IS_RECURRING}%</span>
+            <span className="text-[#FFEEC8]">desgrava hasta el {IS_RECURRING}%</span>
           </h2>
           <p className="text-lg md:text-xl text-white/50 leading-relaxed">
             Bajo la Ley 49/2002 (Art. 20) y el RD-ley 6/2023, tu aportación al programa
             sociosanitario VIMUME es deducible en la cuota del Impuesto sobre Sociedades.
-            Cada euro moviliza <strong className="text-[#ecb613]">{SROI}x</strong> en valor
+            Cada euro moviliza <strong className="text-[#FFEEC8]">{SROI}x</strong> en valor
             social medido.
           </p>
 
@@ -197,7 +197,7 @@ export default function VimumeCorporateSponsorship({
           <button
             type="button"
             onClick={() => setIsRecurring((v) => !v)}
-            className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-xs font-mono uppercase tracking-widest text-white/80 transition-all hover:border-[#ecb613]/40"
+            className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-xs font-mono uppercase tracking-widest text-white/80 transition-all hover:border-[#FFEEC8]/40"
           >
             <span
               className={`h-2.5 w-2.5 rounded-full ${isRecurring ? 'bg-emerald-400' : 'bg-white/20'}`}
@@ -213,13 +213,13 @@ export default function VimumeCorporateSponsorship({
           {tiers.map(({ tier, breakdown }) => (
             <article
               key={tier.id}
-              className="group relative flex flex-col rounded-[2rem] border border-white/10 bg-[#050507] p-8 transition-all hover:border-[#ecb613]/40"
+              className="group relative flex flex-col rounded-[2rem] border border-white/10 bg-[#050507] p-8 transition-all hover:border-[#FFEEC8]/40"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-[#ecb613]">
+                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-[#FFEEC8]">
                   {tier.name}
                 </span>
-                <BadgeCheck className="h-5 w-5 text-[#ecb613]" />
+                <BadgeCheck className="h-5 w-5 text-[#FFEEC8]" />
               </div>
 
               <div className="mt-6 font-mono text-4xl font-bold tracking-tight">
@@ -244,10 +244,10 @@ export default function VimumeCorporateSponsorship({
                   <span className="text-right font-bold text-white">
                     {eur(breakdown.costeRealNeto)}
                   </span>
-                  <span className="flex items-center gap-1 text-[#ecb613]">
+                  <span className="flex items-center gap-1 text-[#FFEEC8]">
                     <Leaf size={12} /> SROI generado
                   </span>
-                  <span className="text-right font-bold text-[#ecb613]">
+                  <span className="text-right font-bold text-[#FFEEC8]">
                     {eur(breakdown.sroiGenerado)}
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export default function VimumeCorporateSponsorship({
               <ul className="mt-6 space-y-2.5 text-sm text-white/60">
                 {tier.esg.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ecb613]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFEEC8]" />
                     {item}
                   </li>
                 ))}
@@ -269,7 +269,7 @@ export default function VimumeCorporateSponsorship({
                 <ul className="mt-3 space-y-2 text-xs text-white/50">
                   {tier.deliverables.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <Sparkles size={12} className="mt-0.5 shrink-0 text-[#ecb613]" />
+                      <Sparkles size={12} className="mt-0.5 shrink-0 text-[#FFEEC8]" />
                       {item}
                     </li>
                   ))}
@@ -287,7 +287,7 @@ export default function VimumeCorporateSponsorship({
         <div className="mt-16 grid gap-8 rounded-[2rem] border border-white/10 bg-[#050507] p-8 lg:grid-cols-2 lg:p-12">
           <div className="space-y-6">
             <h3 className="flex items-center gap-3 text-2xl font-black uppercase italic tracking-tighter">
-              <ShieldCheck className="h-6 w-6 text-[#ecb613]" />
+              <ShieldCheck className="h-6 w-6 text-[#FFEEC8]" />
               Simulador de Retorno Corporativo
             </h3>
             <p className="text-sm text-white/50">
@@ -306,7 +306,7 @@ export default function VimumeCorporateSponsorship({
                 step={500}
                 value={customAmount}
                 onChange={(e) => setCustomAmount(Number(e.target.value))}
-                className="w-full accent-[#ecb613]"
+                className="w-full accent-[#FFEEC8]"
                 aria-label="Aportación corporativa en euros"
               />
             </label>
@@ -325,9 +325,9 @@ export default function VimumeCorporateSponsorship({
               value={eur(customBreakdown.sroiGenerado)}
               tone="cyan"
             />
-            <div className="col-span-2 rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-5">
+            <div className="col-span-2 rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-5">
               <div className="flex items-start gap-3">
-                <Quote className="h-5 w-5 shrink-0 text-[#ecb613]" />
+                <Quote className="h-5 w-5 shrink-0 text-[#FFEEC8]" />
                 <p className="text-sm italic text-white/70">{customBreakdown.resumenEjecutivo}</p>
               </div>
             </div>
@@ -359,7 +359,7 @@ function Metric({
     tone === 'emerald'
       ? 'text-emerald-400'
       : tone === 'cyan'
-        ? 'text-[#ecb613]'
+        ? 'text-[#FFEEC8]'
         : 'text-white';
   return (
     <div className="rounded-2xl border border-white/10 bg-black/40 p-5">

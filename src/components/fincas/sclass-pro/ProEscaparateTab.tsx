@@ -206,20 +206,20 @@ export function ProEscaparateTab() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300 overflow-x-hidden">
       {/* Top Value Banner */}
-      <div className="rounded-2xl border border-[#ecb613]/30 bg-gradient-to-br from-[#0c0c12] via-[#08080c] to-[#040406] p-6 lg:p-8 relative overflow-hidden shadow-2xl">
-        <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-[#ecb613]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="rounded-2xl border border-[#FFEEC8]/30 bg-gradient-to-br from-[#0c0c12] via-[#08080c] to-[#040406] p-6 lg:p-8 relative overflow-hidden shadow-2xl">
+        <div className="absolute -right-16 -bottom-16 w-80 h-80 bg-[#FFEEC8]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono tracking-wider uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono tracking-wider uppercase">
                 <Sparkles className="w-3.5 h-3.5" />
                 Escaparate B2B Soberano • 13 Módulos Canónicos
               </div>
 
               {(completedWeight === 100 || isGoldMaster) && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ecb613]/20 border border-[#ecb613] text-[#ecb613] text-xs font-mono font-bold tracking-wider uppercase shadow-[0_0_15px_rgba(236,182,19,0.35)] animate-in fade-in">
-                  <Award className="w-3.5 h-3.5 text-[#ecb613]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/20 border border-[#FFEEC8] text-[#FFEEC8] text-xs font-mono font-bold tracking-wider uppercase shadow-[0_0_15px_rgba(236,182,19,0.35)] animate-in fade-in">
+                  <Award className="w-3.5 h-3.5 text-[#FFEEC8]" />
                   <span>S_CLASS_GOLD_MASTER • 100% Homologado</span>
                 </div>
               )}
@@ -247,14 +247,14 @@ export function ProEscaparateTab() {
               type="button"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 text-xs font-mono border border-zinc-700/60 transition shadow-lg min-h-[44px]"
             >
-              <Copy className="w-4 h-4 text-[#ecb613]" />
+              <Copy className="w-4 h-4 text-[#FFEEC8]" />
               {copiedLink ? "¡URL Copiada!" : "Copiar Enlace Público"}
             </button>
             <a
               href="/edwin-agudelo"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] hover:from-[#d4a010] hover:to-[#b88c0a] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-xl min-h-[44px]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] hover:from-[#d4a010] hover:to-[#b88c0a] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition shadow-xl min-h-[44px]"
             >
               <Eye className="w-4 h-4" />
               Ver Escaparate en Vivo
@@ -269,7 +269,7 @@ export function ProEscaparateTab() {
               className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg font-mono border transition-all duration-500 ${
                 completedWeight === 100
                   ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-400 shadow-[0_0_15px_rgba(52,211,153,0.2)]"
-                  : "bg-[#ecb613]/10 border-[#ecb613]/25 text-[#ecb613]"
+                  : "bg-[#FFEEC8]/10 border-[#FFEEC8]/25 text-[#FFEEC8]"
               }`}
             >
               {completedWeight}%
@@ -289,8 +289,8 @@ export function ProEscaparateTab() {
               <div
                 className={`h-full transition-all duration-700 ${
                   completedWeight === 100
-                    ? "bg-gradient-to-r from-[#ecb613] via-emerald-400 to-emerald-300"
-                    : "bg-gradient-to-r from-[#ecb613] to-amber-500"
+                    ? "bg-gradient-to-r from-[#FFEEC8] via-emerald-400 to-emerald-300"
+                    : "bg-gradient-to-r from-[#FFEEC8] to-amber-500"
                 }`}
                 style={{ width: `${completedWeight}%` }}
               />
@@ -303,7 +303,7 @@ export function ProEscaparateTab() {
                   Estado actual: 100% S-Class Gold Master Acreditado
                 </span>
               ) : (
-                <span className="text-[#ecb613]">
+                <span className="text-[#FFEEC8]">
                   Estado actual: 80% Acreditado S-Class (Faltan 2 secciones)
                 </span>
               )}
@@ -319,7 +319,7 @@ export function ProEscaparateTab() {
           <div className="p-4 rounded-xl border border-zinc-800 bg-[#08080c]">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400 flex items-center gap-2">
-                <Sliders className="w-3.5 h-3.5 text-[#ecb613]" />
+                <Sliders className="w-3.5 h-3.5 text-[#FFEEC8]" />
                 Checklist Canónico (13 Secciones)
               </h3>
 
@@ -341,7 +341,7 @@ export function ProEscaparateTab() {
                   aria-pressed={activeSection === sec.id}
                   className={`w-full text-left p-3 min-h-[48px] rounded-lg text-xs transition flex items-center justify-between border ${
                     activeSection === sec.id
-                      ? "bg-[#ecb613]/10 border-[#ecb613]/40 text-[#ecb613] font-semibold"
+                      ? "bg-[#FFEEC8]/10 border-[#FFEEC8]/40 text-[#FFEEC8] font-semibold"
                       : "bg-zinc-900/40 border-zinc-800/60 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
                   }`}
                 >
@@ -380,7 +380,7 @@ export function ProEscaparateTab() {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="border-b border-zinc-800 pb-4">
                 <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                  <Phone className="w-5 h-5 text-[#ecb613]" />
+                  <Phone className="w-5 h-5 text-[#FFEEC8]" />
                   1. Datos de Contacto y Teléfono Visible 24/7
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
@@ -395,7 +395,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.businessName}
                     onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -405,7 +405,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -415,7 +415,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -425,7 +425,7 @@ export function ProEscaparateTab() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -435,7 +435,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                   <p className="text-[10px] text-zinc-400 font-mono">
                     Punto de partida canónico: Méntrida, Toledo (primeros 50 km exentos; 0,50 €/km posterior).
@@ -450,7 +450,7 @@ export function ProEscaparateTab() {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="border-b border-zinc-800 pb-4">
                 <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                  <Music className="w-5 h-5 text-[#ecb613]" />
+                  <Music className="w-5 h-5 text-[#FFEEC8]" />
                   2. Filosofía Artística & Biografía Soberana
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
@@ -465,7 +465,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.tagline}
                     onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -475,7 +475,7 @@ export function ProEscaparateTab() {
                     rows={6}
                     value={formData.bio}
                     onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613] leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8] leading-relaxed"
                   />
                 </div>
               </div>
@@ -487,7 +487,7 @@ export function ProEscaparateTab() {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="border-b border-zinc-800 pb-4">
                 <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-[#ecb613]" />
+                  <Zap className="w-5 h-5 text-[#FFEEC8]" />
                   3. Tarifas Oficiales y Depósito Stripe 100 €
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
@@ -506,9 +506,9 @@ export function ProEscaparateTab() {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl border border-[#ecb613]/30 bg-[#ecb613]/5 space-y-2">
-                  <div className="text-xs font-mono uppercase text-[#ecb613]">Depósito de Bloqueo de Fecha</div>
-                  <div className="text-2xl font-bold text-[#ecb613] font-['Syne']">
+                <div className="p-4 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 space-y-2">
+                  <div className="text-xs font-mono uppercase text-[#FFEEC8]">Depósito de Bloqueo de Fecha</div>
+                  <div className="text-2xl font-bold text-[#FFEEC8] font-['Syne']">
                     {formData.depositPrice.toFixed(2)} €
                   </div>
                   <div className="text-[11px] text-zinc-400">
@@ -524,7 +524,7 @@ export function ProEscaparateTab() {
                       step="0.10"
                       value={formData.kmRate}
                       onChange={(e) => setFormData({ ...formData, kmRate: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                     />
                     <span className="absolute right-3.5 top-2.5 text-xs text-zinc-400 font-mono">€ / km</span>
                   </div>
@@ -538,7 +538,7 @@ export function ProEscaparateTab() {
                       step="10"
                       value={formData.hotelSurcharge}
                       onChange={(e) => setFormData({ ...formData, hotelSurcharge: parseFloat(e.target.value) || 0 })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                     />
                     <span className="absolute right-3.5 top-2.5 text-xs text-zinc-400 font-mono">€ fijas</span>
                   </div>
@@ -581,7 +581,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.soundSystem}
                     onChange={(e) => setFormData({ ...formData, soundSystem: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
 
@@ -591,7 +591,7 @@ export function ProEscaparateTab() {
                     type="text"
                     value={formData.microphones}
                     onChange={(e) => setFormData({ ...formData, microphones: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#ecb613]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -604,7 +604,7 @@ export function ProEscaparateTab() {
               <div className="border-b border-zinc-800 pb-4 flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                    <Camera className="w-5 h-5 text-[#ecb613]" />
+                    <Camera className="w-5 h-5 text-[#FFEEC8]" />
                     8. Galería Fotográfica 4K en Fincas de Élite
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1">
@@ -631,7 +631,7 @@ export function ProEscaparateTab() {
                     key={idx}
                     className="group relative rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950 aspect-video flex flex-col items-center justify-center p-3 text-center"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#ecb613]/10 border border-[#ecb613]/30 flex items-center justify-center text-[#ecb613] mb-2">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center text-[#FFEEC8] mb-2">
                       <Camera className="w-4 h-4" />
                     </div>
                     <span className="text-xs font-mono text-zinc-300 truncate w-full">
@@ -652,7 +652,7 @@ export function ProEscaparateTab() {
               <div className="border-b border-zinc-800 pb-4 flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                    <MessageSquare className="w-5 h-5 text-[#ecb613]" />
+                    <MessageSquare className="w-5 h-5 text-[#FFEEC8]" />
                     11. Preguntas Frecuentes (FAQs Parejas)
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1">
@@ -680,7 +680,7 @@ export function ProEscaparateTab() {
                     className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-1.5"
                   >
                     <div className="text-xs font-bold text-white font-['Syne'] flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#ecb613]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8]" />
                       {faq.q}
                     </div>
                     <p className="text-xs text-zinc-300 leading-relaxed font-['Inter']">
@@ -703,7 +703,7 @@ export function ProEscaparateTab() {
             <div className="space-y-6 animate-in fade-in duration-200">
               <div className="border-b border-zinc-800 pb-4">
                 <h3 className="text-lg font-bold font-['Syne'] text-white flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-[#ecb613]" />
+                  <ShieldCheck className="w-5 h-5 text-[#FFEEC8]" />
                   Escaparate Integral Desbloqueado (ID Bodas.net: e78903 · Cero Paywalls)
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
@@ -713,7 +713,7 @@ export function ProEscaparateTab() {
 
               {/* 5 Formatos Oficiales */}
               <div className="space-y-2">
-                <div className="text-xs font-mono uppercase text-[#ecb613] font-bold">
+                <div className="text-xs font-mono uppercase text-[#FFEEC8] font-bold">
                   5 Formatos Oficiales de Actuación (Desde 350 € hasta 2.500 €)
                 </div>
                 <div className="grid grid-cols-1 gap-2.5">
@@ -721,7 +721,7 @@ export function ProEscaparateTab() {
                     <div key={fmt.id} className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-950/70 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white">{fmt.name}</span>
-                        <span className="text-xs font-mono font-bold text-[#ecb613]">Desde {fmt.basePriceEur} €</span>
+                        <span className="text-xs font-mono font-bold text-[#FFEEC8]">Desde {fmt.basePriceEur} €</span>
                       </div>
                       <p className="text-[11px] text-zinc-400">{fmt.description}</p>
                     </div>
@@ -738,7 +738,7 @@ export function ProEscaparateTab() {
                   {PRODUCTORA_EAR_E78903_PROFILE.promotions12.map((pr) => (
                     <div key={pr.id} className="p-3 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#ecb613]/15 text-[#ecb613]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/15 text-[#FFEEC8]">
                           {pr.type}
                         </span>
                         <span className="text-[11px] font-mono text-emerald-400 font-bold">{pr.valueLabel}</span>
@@ -767,7 +767,7 @@ export function ProEscaparateTab() {
               {/* Empresas Colaboradoras y Equipo */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-2">
-                  <div className="text-xs font-mono uppercase text-[#ecb613]">
+                  <div className="text-xs font-mono uppercase text-[#FFEEC8]">
                     10. Empresas Colaboradoras (Endorsements)
                   </div>
                   {PRODUCTORA_EAR_E78903_PROFILE.collaborators.map((c, idx) => (
@@ -806,7 +806,7 @@ export function ProEscaparateTab() {
               onClick={handleSave}
               type="button"
               aria-live="polite"
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] hover:from-[#d4a010] transition shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] hover:from-[#d4a010] transition shadow-lg"
             >
               <Save className="w-4 h-4" />
               {isSaved ? "¡Guardado con Éxito!" : "Guardar Cambios"}

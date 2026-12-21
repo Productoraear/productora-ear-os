@@ -36,7 +36,7 @@ export function MetricProvenanceBadge({
           isOnlineAndProbed
             ? metric.source === 'live'
               ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 font-semibold'
-              : 'bg-[#ecb613]/10 border-[#ecb613]/30 text-[#ecb613] font-semibold'
+              : 'bg-[#FFEEC8]/10 border-[#FFEEC8]/30 text-[#FFEEC8] font-semibold'
             : 'bg-zinc-900 border-zinc-800 text-zinc-500 font-medium'
         }`}
       >
@@ -45,7 +45,7 @@ export function MetricProvenanceBadge({
             isOnlineAndProbed
               ? metric.source === 'live'
                 ? 'bg-emerald-400 animate-pulse'
-                : 'bg-[#ecb613]'
+                : 'bg-[#FFEEC8]'
               : 'bg-zinc-600'
           }`}
         />

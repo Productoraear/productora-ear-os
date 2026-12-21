@@ -68,7 +68,7 @@ const jsonLd = {
 
 export default function RiderTecnicoPage() {
   return (
-    <main className="w-full overflow-x-hidden min-h-screen bg-[#030305] text-[#f5f5f7] px-6 py-12">
+    <main className="w-full overflow-x-hidden min-h-screen bg-[#080807] text-[#f5f5f7] px-6 py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -105,7 +105,7 @@ export default function RiderTecnicoPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href="/reservar/solista"
-                className="inline-flex items-center justify-center rounded-2xl bg-white text-[#030305] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
+                className="inline-flex items-center justify-center rounded-2xl bg-white text-[#080807] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
               >
                 Reservar Solista
               </Link>
@@ -150,7 +150,7 @@ export default function RiderTecnicoPage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-2xl bg-white text-[#030305] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
+              className="inline-flex items-center justify-center rounded-2xl bg-white text-[#080807] px-6 py-3 text-sm font-semibold transition-all duration-300 hover:bg-[#e5e5e7] hover:scale-[1.02]"
             >
               Reservar Solista · {TARIFA_BASE_SOLISTA_EUR} €
             </Link>

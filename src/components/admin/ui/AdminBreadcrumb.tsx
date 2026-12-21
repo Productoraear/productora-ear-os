@@ -20,7 +20,7 @@ export default function AdminBreadcrumb() {
 
   return (
     <nav aria-label="Miga de pan" className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-zinc-400">
-      <Link href="/admin" className="text-zinc-500 transition-colors hover:text-[#ecb613]">
+      <Link href="/admin" className="text-zinc-500 transition-colors hover:text-[#FFEEC8]">
         Cockpit
       </Link>
       <span aria-hidden="true" className="text-zinc-700">
@@ -33,7 +33,7 @@ export default function AdminBreadcrumb() {
       <Link
         href={crumb.sub.href}
         aria-current="page"
-        className="font-bold text-[#ecb613] transition-colors hover:text-[#ecb613]"
+        className="font-bold text-[#FFEEC8] transition-colors hover:text-[#FFEEC8]"
       >
         {crumb.sub.name}
       </Link>

@@ -853,7 +853,7 @@ export async function loadProviderWorkspace(providerSlug: string): Promise<Provi
 
   const rep = await loadProviderReviews(cleanSlug);
   const qrSvgDataUri = generateDeterministicQrSvgDataUri(valorarUrl);
-  const widgetSnippetHtml = `<a href="${siteBase}/proveedores/${encodeURIComponent(cleanSlug)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#080807;color:#FFFBF2;border:1px solid #ecb613;border-radius:2px;font-family:sans-serif;font-size:12px;text-decoration:none;">★ ${rep.totalReviews > 0 ? `${rep.avgRating}/5 (${rep.totalReviews} reseñas)` : 'Proveedor Verificado'} · Productora EAR</a>`;
+  const widgetSnippetHtml = `<a href="${siteBase}/proveedores/${encodeURIComponent(cleanSlug)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#080807;color:#FFFBF2;border:1px solid #FFEEC8;border-radius:2px;font-family:sans-serif;font-size:12px;text-decoration:none;">★ ${rep.totalReviews > 0 ? `${rep.avgRating}/5 (${rep.totalReviews} reseñas)` : 'Proveedor Verificado'} · Productora EAR</a>`;
 
   return {
     providerSlug: cleanSlug,

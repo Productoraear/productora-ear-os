@@ -41,7 +41,7 @@ export function WeddingDashboardPanel() {
                     <Heart size={200} className="text-rose-500" />
                 </div>
                 
-                <div className="relative z-10 w-48 h-48 rounded-full border-4 border-[#d4af37]/30 p-2 shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+                <div className="relative z-10 w-48 h-48 rounded-full border-4 border-[#FFEEC8]/30 p-2 shadow-[0_0_50px_rgba(212,175,55,0.2)]">
                     <div className="w-full h-full rounded-full bg-zinc-800 flex items-center justify-center overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 cursor-help group">
                          <Heart size={64} className="text-rose-400 group-hover:scale-110 transition-transform" />
                     </div>
@@ -50,7 +50,7 @@ export function WeddingDashboardPanel() {
                 <div className="relative z-10 text-center md:text-left flex-1">
                     <div className="flex flex-col md:flex-row items-center gap-4 mb-4">
                         <h2 className="text-4xl font-black text-white italic tracking-tighter uppercase">
-                            EAR <span className="text-rose-500">GESTIÓN DE</span> <span className="text-[#d4af37]">BODAS</span>
+                            EAR <span className="text-rose-500">GESTIÓN DE</span> <span className="text-[#FFEEC8]">BODAS</span>
                         </h2>
                         <span className="px-4 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-black text-zinc-400 uppercase tracking-widest italic">
                             Protocol: Adriana & Comandante
@@ -64,7 +64,7 @@ export function WeddingDashboardPanel() {
                             <span className="text-xs font-black text-white uppercase tracking-widest italic">POR DETERMINAR • 2026</span>
                         </div>
                         <div className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-2xl">
-                            <Sparkles size={18} className="text-[#d4af37]" />
+                            <Sparkles size={18} className="text-[#FFEEC8]" />
                             <span className="text-xs font-black text-white uppercase tracking-widest italic font-mono">180 Invitados</span>
                         </div>
                     </div>
@@ -74,9 +74,9 @@ export function WeddingDashboardPanel() {
                     <button className="p-4 bg-zinc-900 border border-white/10 rounded-3xl text-zinc-500 hover:text-white transition-all shadow-xl">
                         <Settings size={20} />
                     </button>
-                    <button className="p-4 bg-zinc-900 border border-white/10 rounded-3xl text-zinc-500 hover:text-[#d4af37] transition-all shadow-xl relative">
+                    <button className="p-4 bg-zinc-900 border border-white/10 rounded-3xl text-zinc-500 hover:text-[#FFEEC8] transition-all shadow-xl relative">
                         <Bell size={20} />
-                        <div className="absolute top-3 right-3 w-2 h-2 bg-[#d4af37] rounded-full animate-ping" />
+                        <div className="absolute top-3 right-3 w-2 h-2 bg-[#FFEEC8] rounded-full animate-ping" />
                     </button>
                 </div>
             </div>
@@ -121,8 +121,8 @@ export function WeddingDashboardPanel() {
                                             <div className="space-y-4">
                                                 {['Confirmación de Catering', 'Review de Vestido (Astra Neural Scan)', 'Selección de Soundtrack (VIMUME)', 'Logística de Transporte'].map((item, i) => (
                                                     <div key={i} className="flex items-center gap-4 text-xs font-bold text-zinc-300 group cursor-pointer">
-                                                        <div className="w-5 h-5 rounded border border-white/10 flex items-center justify-center group-hover:border-[#d4af37] transition-all">
-                                                            <div className="w-2 h-2 bg-[#d4af37] rounded-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+                                                        <div className="w-5 h-5 rounded border border-white/10 flex items-center justify-center group-hover:border-[#FFEEC8] transition-all">
+                                                            <div className="w-2 h-2 bg-[#FFEEC8] rounded-sm opacity-0 group-hover:opacity-100 transition-opacity" />
                                                         </div>
                                                         {item}
                                                     </div>
@@ -132,19 +132,19 @@ export function WeddingDashboardPanel() {
                                         <div className="p-10 bg-black/40 border border-white/5 rounded-[3rem] flex flex-col items-center justify-center text-center">
                                             <Camera size={48} className="text-zinc-700 mb-6" />
                                             <div className="text-[10px] font-black text-zinc-500 uppercase tracking-widest mb-2">Moodboard Táctico</div>
-                                            <button className="text-[9px] font-black text-[#d4af37] uppercase tracking-widest border-b border-[#d4af37]/20 pb-1 hover:text-white transition-colors">
+                                            <button className="text-[9px] font-black text-[#FFEEC8] uppercase tracking-widest border-b border-[#FFEEC8]/20 pb-1 hover:text-white transition-colors">
                                                 Abrir Galería de Activos
                                             </button>
                                         </div>
                                     </div>
                                     
-                                    <div className="p-10 bg-[#d4af37]/5 border border-[#d4af37]/10 rounded-[3rem]">
+                                    <div className="p-10 bg-[#FFEEC8]/5 border border-[#FFEEC8]/10 rounded-[3rem]">
                                         <div className="flex items-center gap-6 mb-4">
-                                            <Calendar className="text-[#d4af37]" />
+                                            <Calendar className="text-[#FFEEC8]" />
                                             <span className="text-xs font-black text-white uppercase italic tracking-widest">Próximo Hito: Selección de Fecha Final</span>
                                         </div>
                                         <div className="h-2 bg-zinc-900 rounded-full overflow-hidden p-0.5">
-                                            <div className="h-full bg-[#d4af37] rounded-full w-[15%]" />
+                                            <div className="h-full bg-[#FFEEC8] rounded-full w-[15%]" />
                                         </div>
                                     </div>
                                 </div>
@@ -161,7 +161,7 @@ export function WeddingDashboardPanel() {
                     
                     {/* Corner Decoration */}
                     <div className="absolute bottom-[-50px] right-[-50px] opacity-10">
-                         <Sparkles size={200} className="text-[#d4af37]" />
+                         <Sparkles size={200} className="text-[#FFEEC8]" />
                     </div>
                 </div>
             </div>

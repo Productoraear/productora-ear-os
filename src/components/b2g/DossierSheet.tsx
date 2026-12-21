@@ -17,7 +17,7 @@ function Row({ label, value, strong = false }: RowProps): React.JSX.Element {
       <th scope="row" className={`py-2 text-left ${strong ? "font-semibold" : "font-normal text-white/70"}`}>
         {label}
       </th>
-      <td className={`py-2 text-right font-mono ${strong ? "text-lg font-bold text-[#ecb613]" : ""}`}>{value}</td>
+      <td className={`py-2 text-right font-mono ${strong ? "text-lg font-bold text-[#FFEEC8]" : ""}`}>{value}</td>
     </tr>
   );
 }
@@ -32,7 +32,7 @@ export function DossierSheet({ expediente }: { expediente: ExpedienteB2G }): Rea
     >
       <header className="b2g-section mb-8 flex items-start justify-between gap-4 border-b border-white/10 pb-6">
         <div className="flex items-center gap-4">
-          <Landmark className="h-10 w-10 text-[#ecb613]" aria-hidden="true" />
+          <Landmark className="h-10 w-10 text-[#FFEEC8]" aria-hidden="true" />
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{expediente.municipio}</h1>
             <p className="text-sm text-white/70">Expediente de Contratación Menor de Servicios</p>
@@ -47,7 +47,7 @@ export function DossierSheet({ expediente }: { expediente: ExpedienteB2G }): Rea
 
       <section className="b2g-section mb-8">
         <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-          <FileText className="h-5 w-5 text-[#ecb613]" aria-hidden="true" />
+          <FileText className="h-5 w-5 text-[#FFEEC8]" aria-hidden="true" />
           Objeto del contrato
         </h2>
         <p className="text-white/85">{expediente.objeto}</p>
@@ -72,7 +72,7 @@ export function DossierSheet({ expediente }: { expediente: ExpedienteB2G }): Rea
         <ul className="space-y-2">
           {expediente.memoriasIncluidas.map((memoria) => (
             <li key={memoria} className="flex items-start gap-2 text-sm text-white/85">
-              <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ecb613]" aria-hidden="true" />
+              <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
               <span>{memoria}</span>
             </li>
           ))}

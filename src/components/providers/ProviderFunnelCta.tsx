@@ -45,7 +45,7 @@ export function ProviderFunnelCta({
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
       <Link
         href={links.simulationHref}
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-6 py-3 text-xs font-black uppercase tracking-wider text-black transition-all hover:brightness-110"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-6 py-3 text-xs font-black uppercase tracking-wider text-black transition-all hover:brightness-110"
       >
         <span>Cotizar en el Terminal</span>
         <ArrowRight size={14} strokeWidth={1.75} />
@@ -54,7 +54,7 @@ export function ProviderFunnelCta({
         href={links.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition-colors hover:border-[#ecb613]/60 hover:text-[#ecb613]"
+        className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition-colors hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8]"
       >
         <MessageCircle size={14} strokeWidth={1.75} />
         <span>WhatsApp con esta ficha</span>

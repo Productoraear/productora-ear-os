@@ -96,7 +96,7 @@ export function QronosMultiAgentPipeline({
 
           <div className="flex items-center gap-3">
             <span className="font-mono text-[10px] text-white/40 hidden sm:inline-flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-[#ecb613]" /> AMD RX 7900 XTX (24GB)
+              <Cpu className="w-3.5 h-3.5 text-[#FFEEC8]" /> AMD RX 7900 XTX (24GB)
             </span>
             {interactive && (
               <button
@@ -104,7 +104,7 @@ export function QronosMultiAgentPipeline({
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-[11px] font-mono transition-colors"
                 title="Disparar nuevo ciclo de prueba"
               >
-                <RefreshCw className="w-3 h-3 text-[#ecb613]" /> Disparar Run
+                <RefreshCw className="w-3 h-3 text-[#FFEEC8]" /> Disparar Run
               </button>
             )}
           </div>
@@ -121,14 +121,14 @@ export function QronosMultiAgentPipeline({
             <defs>
               <linearGradient id="qronos-silver-flow" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#f8fafc" />
-                <stop offset="42%" stopColor="#ecb613" />
+                <stop offset="42%" stopColor="#FFEEC8" />
                 <stop offset="70%" stopColor="#ffffff" />
-                <stop offset="100%" stopColor="#D94F4F" />
+                <stop offset="100%" stopColor="#E5412D" />
               </linearGradient>
 
               <linearGradient id="qronos-router-silver" x1="306" y1="53" x2="411" y2="123" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="28%" stopColor="#ecb613" />
+                <stop offset="28%" stopColor="#FFEEC8" />
                 <stop offset="65%" stopColor="#22222a" />
                 <stop offset="100%" stopColor="#070709" />
               </linearGradient>
@@ -145,7 +145,7 @@ export function QronosMultiAgentPipeline({
                 <path 
                   d="M2 1.5L7.5 5L2 8.5" 
                   fill="none" 
-                  stroke="#ecb613" 
+                  stroke="#FFEEC8" 
                   strokeWidth="1.6" 
                   strokeLinecap="round" 
                   strokeLinejoin="round" 
@@ -166,14 +166,14 @@ export function QronosMultiAgentPipeline({
             <circle r="2.5" fill="url(#qronos-silver-flow)">
               <animateMotion dur="1.05s" repeatCount="indefinite" begin="0s" path="M116,88 L158,88" />
             </circle>
-            <circle r="1.8" fill="#ecb613" opacity="0.75">
+            <circle r="1.8" fill="#FFEEC8" opacity="0.75">
               <animateMotion dur="1.05s" repeatCount="indefinite" begin="0.35s" path="M116,88 L158,88" />
             </circle>
 
             <circle r="2.5" fill="url(#qronos-silver-flow)">
               <animateMotion dur="0.88s" repeatCount="indefinite" begin="0.18s" path="M268,88 L306,88" />
             </circle>
-            <circle r="1.8" fill="#ecb613" opacity="0.75">
+            <circle r="1.8" fill="#FFEEC8" opacity="0.75">
               <animateMotion dur="0.88s" repeatCount="indefinite" begin="0.62s" path="M268,88 L306,88" />
             </circle>
 
@@ -182,17 +182,17 @@ export function QronosMultiAgentPipeline({
               <animateMotion dur="1.3s" repeatCount="indefinite" begin="0.08s" path="M411,88 C425,88 435,50 448,50" />
             </circle>
             {/* To Agent 2 (Call Center) */}
-            <circle r="2.2" fill="#ecb613">
+            <circle r="2.2" fill="#FFEEC8">
               <animateMotion dur="1.15s" repeatCount="indefinite" begin="0.28s" path="M411,88 L448,88" />
             </circle>
             {/* To Agent 3 (B2G Tenders) */}
-            <circle r="2.2" fill="#D94F4F">
+            <circle r="2.2" fill="#E5412D">
               <animateMotion dur="1.4s" repeatCount="indefinite" begin="0.45s" path="M411,88 C425,88 435,126 448,126" />
             </circle>
 
             {/* NODE 1: TRIGGER */}
             <g className="cursor-pointer">
-              <rect x="16" y="66" width="100" height="44" rx="8" fill="#111115" stroke={activeStep === 0 ? '#ecb613' : 'rgba(255,255,255,0.12)'} strokeWidth={activeStep === 0 ? '1.5' : '0.6'} />
+              <rect x="16" y="66" width="100" height="44" rx="8" fill="#111115" stroke={activeStep === 0 ? '#FFEEC8' : 'rgba(255,255,255,0.12)'} strokeWidth={activeStep === 0 ? '1.5' : '0.6'} />
               <text x="66" y="83" textAnchor="middle" fontSize="9" fill="rgba(255,255,255,0.4)" fontFamily="monospace" letterSpacing=".08em">TRIGGER</text>
               <text x="66" y="99" textAnchor="middle" fontSize="11.5" fill="#ffffff" fontWeight="600" fontFamily="sans-serif">Lead Hunter</text>
               <text x="66" y="121" textAnchor="middle" fontSize="8" fill="rgba(236,182,19,0.7)" fontFamily="monospace">cron · webhook</text>
@@ -200,7 +200,7 @@ export function QronosMultiAgentPipeline({
 
             {/* NODE 2: SHARED CONTEXT */}
             <g className="cursor-pointer">
-              <rect x="158" y="66" width="110" height="44" rx="8" fill="#111115" stroke={activeStep === 1 ? '#ecb613' : 'rgba(255,255,255,0.12)'} strokeWidth={activeStep === 1 ? '1.5' : '0.6'} />
+              <rect x="158" y="66" width="110" height="44" rx="8" fill="#111115" stroke={activeStep === 1 ? '#FFEEC8' : 'rgba(255,255,255,0.12)'} strokeWidth={activeStep === 1 ? '1.5' : '0.6'} />
               <text x="213" y="83" textAnchor="middle" fontSize="8.5" fill="rgba(255,255,255,0.4)" fontFamily="monospace" letterSpacing=".08em">SHARED CONTEXT</text>
               <text x="213" y="99" textAnchor="middle" fontSize="11" fill="#ffffff" fontWeight="600" fontFamily="sans-serif">ZTM Memory</text>
               <text x="213" y="121" textAnchor="middle" fontSize="8" fill="rgba(52,211,153,0.8)" fontFamily="monospace">Split 80/10/10</text>
@@ -209,11 +209,11 @@ export function QronosMultiAgentPipeline({
             {/* NODE 3: ROUTER / ORCHESTRATOR */}
             <g className="cursor-pointer">
               <rect x="306" y="53" width="105" height="70" rx="10" fill="#0c0c10" stroke="url(#qronos-router-silver)" strokeWidth="1.8" />
-              <text x="358" y="76" textAnchor="middle" fontSize="9" fill="#ecb613" fontWeight="600" fontFamily="monospace" letterSpacing=".09em">ORQUESTADOR</text>
+              <text x="358" y="76" textAnchor="middle" fontSize="9" fill="#FFEEC8" fontWeight="600" fontFamily="monospace" letterSpacing=".09em">ORQUESTADOR</text>
               <text x="358" y="95" textAnchor="middle" fontSize="12" fill="#ffffff" fontWeight="700" fontFamily="sans-serif">Qwen 27B Local</text>
-              <circle cx="346" cy="111" r="2.8" fill="#ecb613" className="pipeline-pulse" />
+              <circle cx="346" cy="111" r="2.8" fill="#FFEEC8" className="pipeline-pulse" />
               <circle cx="358" cy="111" r="2.8" fill="#ffffff" className="pipeline-pulse" style={{ animationDelay: '0.3s' }} />
-              <circle cx="370" cy="111" r="2.8" fill="#D94F4F" className="pipeline-pulse" style={{ animationDelay: '0.6s' }} />
+              <circle cx="370" cy="111" r="2.8" fill="#E5412D" className="pipeline-pulse" style={{ animationDelay: '0.6s' }} />
               <text x="358" y="137" textAnchor="middle" fontSize="8" fill="rgba(236,182,19,0.9)" fontFamily="monospace">GPU Bare-Metal</text>
             </g>
 
@@ -228,21 +228,21 @@ export function QronosMultiAgentPipeline({
             <g className="cursor-pointer">
               <rect x="448" y="73" width="124" height="30" rx="7" fill="#111116" stroke="rgba(255,255,255,0.08)" strokeWidth="0.6" />
               <text x="502" y="91.5" textAnchor="middle" fontSize="10.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Call Center Outbound</text>
-              <circle cx="560" cy="81" r="3" fill="#ecb613" className="pipeline-status-dot" />
+              <circle cx="560" cy="81" r="3" fill="#FFEEC8" className="pipeline-status-dot" />
             </g>
 
             {/* NODE 4C: AGENT 3 (B2G Tenders) */}
             <g className="cursor-pointer">
               <rect x="448" y="111" width="124" height="30" rx="7" fill="#111116" stroke="rgba(255,255,255,0.08)" strokeWidth="0.6" />
               <text x="502" y="129.5" textAnchor="middle" fontSize="10.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Licitaciones B2G</text>
-              <circle cx="560" cy="119" r="3" fill="#D94F4F" className="pipeline-status-dot" />
+              <circle cx="560" cy="119" r="3" fill="#E5412D" className="pipeline-status-dot" />
             </g>
           </svg>
         </div>
 
         {/* LIVE TERMINAL MESSAGE BAR */}
         <div className="h-12 border-t border-white/[0.06] px-4 py-2 sm:px-5 flex items-center gap-2.5 bg-black/40">
-          <span className="shrink-0 font-mono text-xs text-[#ecb613]">›</span>
+          <span className="shrink-0 font-mono text-xs text-[#FFEEC8]">›</span>
           <p className="font-mono text-[11px] sm:text-xs text-white/70 truncate animate-fade-in">
             {activeMessage}
           </p>
@@ -264,7 +264,7 @@ export function QronosMultiAgentPipeline({
           </div>
           <div className="ml-auto text-right">
             <span className="block text-[8px] sm:text-[9px] tracking-[0.1em] text-white/30 uppercase">Tarifa Solista</span>
-            <span className="text-[#ecb613] font-semibold">350,00 € (Inmutable)</span>
+            <span className="text-[#FFEEC8] font-semibold">350,00 € (Inmutable)</span>
           </div>
         </div>
       </div>

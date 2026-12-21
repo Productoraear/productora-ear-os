@@ -217,7 +217,7 @@ export default async function EdwinAgudeloPage(): Promise<React.JSX.Element> {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-[#F4F1EA] pt-24 pb-24 font-sans selection:bg-[#ecb613] selection:text-black">
+      <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-[#F4F1EA] pt-24 pb-24 font-sans selection:bg-[#FFEEC8] selection:text-black">
         <h1 className="sr-only">Edwin Agudelo · Tenor, Cantante y Mariachi de Gala</h1>
         <EdwinSinglePageNivel5 initialConfig={showcaseConfig} />
       </main>

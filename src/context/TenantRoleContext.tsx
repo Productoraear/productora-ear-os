@@ -20,7 +20,7 @@ export const ROLE_METADATA_MAP: Record<TenantRole, RoleMetadata> = {
     id: 'B2C_NOVIOS',
     title: 'Novios & Bodas Bespoke',
     badge: 'B2C • Alta Distinción',
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     description: 'Protocolo de autor, sonorización Bose 2.000W calibrada a 12 W/pax y Price-Lock 72h.',
     defaultPath: '/bodas',
     focusKeywords: ['Solista Premium 350€', 'Ensamble 6 Músicos', 'Plan B Garantizado', 'Bodas.net 5.0★'],

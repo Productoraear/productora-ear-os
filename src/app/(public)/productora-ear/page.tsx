@@ -171,7 +171,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
     };
 
     return (
-        <main className="min-h-screen bg-[#030305] text-white selection:bg-[#D94F4F] selection:text-white pt-28 pb-24 overflow-x-hidden">
+        <main className="min-h-screen bg-[#080807] text-white selection:bg-[#E5412D] selection:text-white pt-28 pb-24 overflow-x-hidden">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -184,14 +184,14 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                 <div className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-600/10 blur-[140px]" />
 
                 <div className="relative mx-auto max-w-4xl space-y-6 text-center">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-[#D94F4F]/30 bg-[#D94F4F]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#E5412D]/30 bg-[#E5412D]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E5412D]">
                         <BadgeCheck className="h-4 w-4" />
                         Operador verificado · 52 provincias
                     </div>
 
                     <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
                         Productora EAR
-                        <span className="mt-3 block bg-gradient-to-r from-[#D94F4F] via-rose-200 to-[#D94F4F] bg-clip-text font-serif text-xl font-normal italic text-transparent sm:text-3xl">
+                        <span className="mt-3 block bg-gradient-to-r from-[#E5412D] via-rose-200 to-[#E5412D] bg-clip-text font-serif text-xl font-normal italic text-transparent sm:text-3xl">
                             Bodas y eventos en toda España
                         </span>
                     </h1>
@@ -206,7 +206,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                     <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                         <a
                             href="/reservar/solista?formato=gala"
-                            className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#D94F4F] via-[#ff5f70] to-[#D94F4F] px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-[#D94F4F]/25 transition-all duration-300 ease-out hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] sm:text-base"
+                            className="inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#E5412D] via-[#ff5f70] to-[#E5412D] px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-[#E5412D]/25 transition-all duration-300 ease-out hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] sm:text-base"
                         >
                             <CreditCard className="h-5 w-5" />
                             Bloquear fecha con {DEPOSITO_STRIPE_EUR.toFixed(0)} €
@@ -217,7 +217,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#09090d]/80 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 ease-out hover:bg-white/10 sm:text-base"
                         >
-                            <MessageCircle className="h-5 w-5 text-[#D94F4F]" />
+                            <MessageCircle className="h-5 w-5 text-[#E5412D]" />
                             WhatsApp directo
                         </a>
                         <a
@@ -248,9 +248,9 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                     ].map((stat) => (
                         <div
                             key={stat.label}
-                            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#D94F4F]/40"
+                            className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#E5412D]/40"
                         >
-                            <stat.icon className="h-4 w-4 text-[#D94F4F]" />
+                            <stat.icon className="h-4 w-4 text-[#E5412D]" />
                             <dd className="mt-3 text-2xl font-extrabold text-white">{stat.value}</dd>
                             <dt className="mt-1 text-[11px] font-mono uppercase tracking-wider text-gray-500">
                                 {stat.label}
@@ -262,7 +262,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
 
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#E5412D]">
                         Cuatro verticales de producción
                     </p>
                     <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -275,10 +275,10 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                         const representative = group.landings[0];
                         const accentClass =
                             index % 3 === 0
-                                ? 'border-[#ecb613]/40 text-[#ecb613]'
+                                ? 'border-[#FFEEC8]/40 text-[#FFEEC8]'
                                 : index % 3 === 1
-                                  ? 'border-[#D94F4F]/40 text-[#D94F4F]'
-                                  : 'border-[#ecb613]/40 text-[#ecb613]';
+                                  ? 'border-[#E5412D]/40 text-[#E5412D]'
+                                  : 'border-[#FFEEC8]/40 text-[#FFEEC8]';
                         return (
                             <article
                                 key={group.vertical.slug}
@@ -302,7 +302,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                                 {representative && (
                                     <Link
                                         href={representative.path}
-                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:text-[#D94F4F]"
+                                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-colors duration-300 hover:text-[#E5412D]"
                                     >
                                         Ver ficha de referencia
                                         <ArrowRight className="h-3.5 w-3.5" />
@@ -316,7 +316,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
 
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-8">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#E5412D]">
                         Malla nacional · {EVENT_HUB.total} URLs
                     </p>
                     <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
@@ -340,7 +340,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
             <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E5412D]">
                             <ShieldCheck className="h-4 w-4" />
                             Verificación del operador
                         </div>
@@ -370,7 +370,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                     </article>
 
                     <article className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D94F4F]">
+                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E5412D]">
                             <Gauge className="h-4 w-4" />
                             Reglas del dinero y del sonido
                         </div>
@@ -411,7 +411,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
 
 
             <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="rounded-3xl border border-[#D94F4F]/30 bg-gradient-to-br from-[#D94F4F]/10 via-[#09090d]/80 to-[#09090d]/80 p-8 backdrop-blur-md sm:p-10">
+                <div className="rounded-3xl border border-[#E5412D]/30 bg-gradient-to-br from-[#E5412D]/10 via-[#09090d]/80 to-[#09090d]/80 p-8 backdrop-blur-md sm:p-10">
                     <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                         <div className="max-w-2xl space-y-3">
                             <h2 className="text-2xl font-bold text-white sm:text-3xl">
@@ -426,7 +426,7 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                         <div className="flex flex-wrap gap-3">
                             <a
                                 href="/reservar/solista?formato=gala"
-                                className="inline-flex items-center gap-2 rounded-2xl bg-[#D94F4F] px-6 py-3.5 text-sm font-extrabold text-white transition-all duration-300 ease-out hover:brightness-110"
+                                className="inline-flex items-center gap-2 rounded-2xl bg-[#E5412D] px-6 py-3.5 text-sm font-extrabold text-white transition-all duration-300 ease-out hover:brightness-110"
                             >
                                 <CreditCard className="h-4 w-4" />
                                 Bloquear fecha
@@ -448,25 +448,25 @@ export default function ProductoraEarHubPage(): React.JSX.Element {
                     <span className="uppercase tracking-wider text-gray-600">Sigue explorando</span>
                     <Link
                         href="/bodas"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#E5412D]/50 hover:text-white"
                     >
                         Bodas
                     </Link>
                     <Link
                         href="/centralita-mariachis"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#E5412D]/50 hover:text-white"
                     >
                         Centralita de Mariachis
                     </Link>
                     <Link
                         href="/fincas"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#E5412D]/50 hover:text-white"
                     >
                         Fincas
                     </Link>
                     <Link
                         href="/reservar/solista"
-                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#D94F4F]/50 hover:text-white"
+                        className="rounded-xl border border-white/10 px-3 py-2 transition-colors hover:border-[#E5412D]/50 hover:text-white"
                     >
                         Reservar
                     </Link>

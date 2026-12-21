@@ -53,9 +53,9 @@ export const ACG_SSOT = {
 } as const;
 
 export const ACG_ACCENT = {
-  oro: '#ecb613',
-  rubi: '#D94F4F',
-  cyan: '#ecb613',
+  oro: '#FFEEC8',
+  rubi: '#E5412D',
+  cyan: '#FFEEC8',
   esmeralda: '#10B981',
 } as const;
 

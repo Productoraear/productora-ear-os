@@ -64,7 +64,7 @@ export default async function FincasB2BPage() {
             data-ear-asin={FINCAS_HUB_ASIN}
             data-ear-entity-name="Red de Fincas Homologadas EAR OS"
             data-ear-category="Fincas"
-            className="w-full min-h-screen bg-[#030305] text-white overflow-x-hidden selection:bg-[#ecb613]/20 selection:text-[#ecb613]"
+            className="w-full min-h-screen bg-[#080807] text-white overflow-x-hidden selection:bg-[#FFEEC8]/20 selection:text-[#FFEEC8]"
         >
             {/* Metadatos Estructurados JSON-LD */}
             <script
@@ -77,13 +77,13 @@ export default async function FincasB2BPage() {
             {/* ════════════════════════════════════════════════════════════════════════════ */}
             <section className="w-full px-4 sm:px-6 lg:px-8 pt-8 pb-12 border-b border-white/10 relative overflow-hidden">
                 {/* Iluminación ambiental OLED */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#ecb613]/10 via-transparent to-transparent blur-3xl pointer-events-none" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#FFEEC8]/10 via-transparent to-transparent blur-3xl pointer-events-none" />
 
                 <div className="mx-auto max-w-7xl relative z-10 space-y-8">
                     {/* Badge de Protocolo B2B */}
                     <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-widest">
-                            <Sparkles size={14} className="text-[#ecb613]" />
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-widest">
+                            <Sparkles size={14} className="text-[#FFEEC8]" />
                             <span>Programa Exclusivo Propietarios de Fincas</span>
                         </div>
                         <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
@@ -96,7 +96,7 @@ export default async function FincasB2BPage() {
                     <div className="max-w-4xl space-y-4">
                         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne tracking-tight text-white leading-tight">
                             Pacto de los 100 Fundadores:{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-[#ecb613]">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-[#FFEEC8]">
                                 Igualamos tu cuota anterior
                             </span>{' '}
                             con tarifa vitalicia y 0% de fuga
@@ -110,12 +110,12 @@ export default async function FincasB2BPage() {
 
                     {/* Matriz de Indicadores Clave del Pacto */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
-                        <div className="rounded-2xl bg-[#09090d]/90 border border-[#ecb613]/30 p-5 backdrop-blur-md">
+                        <div className="rounded-2xl bg-[#09090d]/90 border border-[#FFEEC8]/30 p-5 backdrop-blur-md">
                             <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
                                 <span>Cupo Fundadores</span>
                                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                             </div>
-                            <p className="mt-2 text-3xl font-black font-syne text-[#ecb613]">
+                            <p className="mt-2 text-3xl font-black font-syne text-[#FFEEC8]">
                                 42 <span className="text-base text-zinc-500 font-mono">/ 100</span>
                             </p>
                             <p className="mt-1 text-xs text-emerald-400 font-mono font-medium">
@@ -137,7 +137,7 @@ export default async function FincasB2BPage() {
 
                         <div className="rounded-2xl bg-[#09090d]/90 border border-white/10 p-5 backdrop-blur-md">
                             <span className="text-xs font-mono text-zinc-400 uppercase">Comisión Afiliado</span>
-                            <p className="mt-2 text-3xl font-black font-syne text-[#ecb613]">10% - 15%</p>
+                            <p className="mt-2 text-3xl font-black font-syne text-[#FFEEC8]">10% - 15%</p>
                             <p className="mt-1 text-xs text-zinc-400">Liquidación SEPA ≤ 7 días</p>
                         </div>
                     </div>
@@ -146,14 +146,14 @@ export default async function FincasB2BPage() {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                         <a
                             href="#simulador-2026"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ecb613] to-amber-400 hover:from-white hover:to-white text-black px-6 py-3.5 text-xs font-black font-syne uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#ecb613]/20"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-400 hover:from-white hover:to-white text-black px-6 py-3.5 text-xs font-black font-syne uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#FFEEC8]/20"
                         >
                             <Calculator size={16} />
                             Simular Menús & Logística 2026
                         </a>
                         <a
                             href="#portal-b2b"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#ecb613]/50 text-white hover:text-[#ecb613] px-6 py-3.5 text-xs font-bold font-mono uppercase tracking-wider transition-all duration-300"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFEEC8]/50 text-white hover:text-[#FFEEC8] px-6 py-3.5 text-xs font-bold font-mono uppercase tracking-wider transition-all duration-300"
                         >
                             <Award size={16} />
                             Portal B2B & Price-Match
@@ -169,7 +169,7 @@ export default async function FincasB2BPage() {
                               message="Hola Edwin, soy propietario de finca y deseo consultar el Pacto de los 100 Fundadores con Price-Match."
                               category="Fincas Fundadores"
                               asin={FINCAS_HUB_ASIN}
-                              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] hover:bg-[#ecb613]/20 px-6 py-3.5 text-xs font-bold font-mono uppercase tracking-wider transition-all duration-300 ml-auto"
+                              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] hover:bg-[#FFEEC8]/20 px-6 py-3.5 text-xs font-bold font-mono uppercase tracking-wider transition-all duration-300 ml-auto"
                             >
                             <Phone size={14} />
                             Centralita B2B: {CENTRALITA_EAR_OS}
@@ -183,7 +183,7 @@ export default async function FincasB2BPage() {
             {/* ════════════════════════════════════════════════════════════════════════════ */}
             <section id="simulador-2026" className="scroll-mt-24 w-full px-4 sm:px-6 lg:px-8 py-16 max-w-7xl mx-auto space-y-8">
                 <div className="text-center space-y-3 max-w-3xl mx-auto">
-                    <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-widest">
+                    <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-widest">
                         <Sparkles size={14} /> Paciente Cero Hostelería · Eduardo Martínez (Ezkertza Berria &amp; Otzarreta)
                     </span>
                     <h2 className="text-3xl sm:text-4xl font-black font-syne text-white tracking-tight">
@@ -222,7 +222,7 @@ export default async function FincasB2BPage() {
                         </div>
                         <div className="text-right">
                             <span className="text-xs font-mono text-zinc-500 block">Tarifa Solista Oficial</span>
-                            <span className="text-2xl font-black font-syne text-[#ecb613]">{TARIFA_BASE_SOLISTA_EUR} €</span>
+                            <span className="text-2xl font-black font-syne text-[#FFEEC8]">{TARIFA_BASE_SOLISTA_EUR} €</span>
                         </div>
                     </div>
 
@@ -250,11 +250,11 @@ export default async function FincasB2BPage() {
             {/* ════════════════════════════════════════════════════════════════════════════ */}
             {/* 5. PORTAL B2B INTEGRAL: PRICE-MATCH, HOMOLOGACIÓN & ONBOARDING              */}
             {/* ════════════════════════════════════════════════════════════════════════════ */}
-            <section id="portal-b2b" className="scroll-mt-24 w-full border-t border-white/10 pt-10 pb-20 bg-[#030305]">
+            <section id="portal-b2b" className="scroll-mt-24 w-full border-t border-white/10 pt-10 pb-20 bg-[#080807]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
-                    <div className="rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
-                            <Building2 className="text-[#ecb613] shrink-0" size={24} />
+                            <Building2 className="text-[#FFEEC8] shrink-0" size={24} />
                             <div>
                                 <h3 className="font-syne font-bold text-white text-sm">
                                     Portal B2B de Homologación para Fincas Productora EAR

@@ -179,7 +179,7 @@ export default function NeuralConciergeFunnel2050() {
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-300 border shadow-sm ${
             isLight
               ? 'bg-white border-zinc-200 text-zinc-800 hover:border-amber-400'
-              : 'bg-zinc-900/80 border-white/10 text-zinc-300 hover:border-[#ecb613]'
+              : 'bg-zinc-900/80 border-white/10 text-zinc-300 hover:border-[#FFEEC8]'
           }`}
         >
           {isLight ? (
@@ -189,7 +189,7 @@ export default function NeuralConciergeFunnel2050() {
             </>
           ) : (
             <>
-              <Sun size={13} className="text-[#ecb613]" />
+              <Sun size={13} className="text-[#FFEEC8]" />
               <span>Modo Editorial Marfil</span>
             </>
           )}

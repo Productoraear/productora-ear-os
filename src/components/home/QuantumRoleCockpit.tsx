@@ -69,7 +69,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     shortLabel: 'Novios',
     subtitle: 'Emoción que sella el "sí, quiero"',
     badge: 'COUPLE_WEDDING',
-    accentHex: '#ecb613',
+    accentHex: '#FFEEC8',
     bgGlow: 'rgba(236,182,19,0.16)',
     freqHz: 432,
     metrics: [
@@ -88,7 +88,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     shortLabel: 'Ayuntamientos',
     subtitle: 'Soberanía cultural de tu municipio',
     badge: 'TOWNHALL_B2G',
-    accentHex: '#ecb613',
+    accentHex: '#FFEEC8',
     bgGlow: 'rgba(0,229,255,0.16)',
     freqHz: 528,
     metrics: [
@@ -107,7 +107,7 @@ const ROLES: readonly RoleSpec[] = Object.freeze([
     shortLabel: 'Artistas',
     subtitle: 'De emergente a Océano Azul',
     badge: 'SOVEREIGN_ARTIST',
-    accentHex: '#D94F4F',
+    accentHex: '#E5412D',
     bgGlow: 'rgba(255,43,68,0.16)',
     freqHz: 639,
     metrics: [

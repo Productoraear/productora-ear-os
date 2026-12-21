@@ -96,13 +96,13 @@ export default function VendorDashboardPage() {
     .reduce((sum, lead) => sum + (lead.budgetEur || 0), 0);
 
   return (
-    <main className="min-h-screen bg-[#030305] text-zinc-100 font-sans p-6 sm:p-12 overflow-x-hidden relative">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#ecb613]/5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#ecb613]/5 blur-[100px] rounded-full pointer-events-none" />
+    <main className="min-h-screen bg-[#080807] text-zinc-100 font-sans p-6 sm:p-12 overflow-x-hidden relative">
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FFEEC8]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#FFEEC8]/5 blur-[100px] rounded-full pointer-events-none" />
 
       <section className="relative z-10 max-w-6xl mx-auto space-y-12">
         <header className="space-y-3">
-          <p className="text-[10px] font-mono text-[#ecb613] font-bold tracking-widest uppercase">
+          <p className="text-[10px] font-mono text-[#FFEEC8] font-bold tracking-widest uppercase">
             Sistema Nervioso Central · Vendor
           </p>
           <h1 className="text-4xl sm:text-5xl font-syne font-black tracking-tight text-white">
@@ -118,20 +118,20 @@ export default function VendorDashboardPage() {
           <KpiCard
             label="Pendientes (SLA 24h)"
             value={String(pendingCount)}
-            icon={<Clock className="w-5 h-5 text-[#ecb613]" />}
-            valueColor="text-[#ecb613]"
+            icon={<Clock className="w-5 h-5 text-[#FFEEC8]" />}
+            valueColor="text-[#FFEEC8]"
           />
           <KpiCard
             label="Aceptadas"
             value={String(acceptedCount)}
-            icon={<CheckCircle2 className="w-5 h-5 text-[#ecb613]" />}
-            valueColor="text-[#ecb613]"
+            icon={<CheckCircle2 className="w-5 h-5 text-[#FFEEC8]" />}
+            valueColor="text-[#FFEEC8]"
           />
           <KpiCard
             label="Total Cotizado"
             value={eurFormatter.format(quotedEur)}
-            icon={<Euro className="w-5 h-5 text-[#ecb613]" />}
-            valueColor="text-[#ecb613]"
+            icon={<Euro className="w-5 h-5 text-[#FFEEC8]" />}
+            valueColor="text-[#FFEEC8]"
           />
           <KpiCard
             label="Estado del Perfil"

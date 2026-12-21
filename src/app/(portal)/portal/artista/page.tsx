@@ -62,18 +62,18 @@ export default function ArtistPortalHubPage() {
   )}`;
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#030305] text-white pt-24 pb-40 px-4 md:px-8 selection:bg-[#ecb613] selection:text-black font-sans">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#080807] text-white pt-24 pb-40 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
       <div className="max-w-7xl mx-auto space-y-10">
 
         {/* CABECERA INDUSTRIAL DEL ARTISTA */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#09090d]/80 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-xl">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.25em] font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.25em] font-bold">
               <Sparkles size={12} />
               S-CLASS ARTIST CAREER OS · CENTRO DE MANDO
             </div>
             <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white font-syne">
-              Portal del <span className="text-[#ecb613] italic">Artista Soberano</span>
+              Portal del <span className="text-[#FFEEC8] italic">Artista Soberano</span>
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
               Gestión multicanal de streaming, agenda iCal anti-overbooking, liquidaciones automáticas 100% pre-evento y agente autónomo de atención.
@@ -87,12 +87,12 @@ export default function ArtistPortalHubPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-mono uppercase tracking-wider transition-all"
             >
-              <PhoneCall size={14} className="text-[#ecb613]" />
+              <PhoneCall size={14} className="text-[#FFEEC8]" />
               <span>Gabinete Centralita</span>
             </a>
             <Link
               href="/artistas/edwin-agudelo"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a855] text-black font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition-all shadow-[0_0_20px_rgba(236,182,19,0.25)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#BDBAB3] text-black font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition-all shadow-[0_0_20px_rgba(236,182,19,0.25)]"
             >
               <span>Ver Ficha Pública</span>
               <ExternalLink size={13} />
@@ -107,7 +107,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('resumen')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'resumen'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -119,7 +119,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('ficha')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'ficha'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -131,7 +131,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('multimedia')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'multimedia'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -142,7 +142,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('cockpit')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'cockpit'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -154,7 +154,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('agenda')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'agenda'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -166,7 +166,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('liquidaciones')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'liquidaciones'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -178,7 +178,7 @@ export default function ArtistPortalHubPage() {
               onClick={() => setActiveTab('preferencias')}
               className={`px-3 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 activeTab === 'preferencias'
-                  ? 'bg-[#ecb613] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
+                  ? 'bg-[#FFEEC8] text-black font-bold shadow-[0_0_20px_rgba(236,182,19,0.35)]'
                   : 'text-zinc-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -192,7 +192,7 @@ export default function ArtistPortalHubPage() {
         {activeTab === 'resumen' && (
           <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
                 MÉTRICAS DE CARRERA EN VIVO
               </span>
               <h2 className="text-2xl font-bold font-syne text-white uppercase">
@@ -202,7 +202,7 @@ export default function ArtistPortalHubPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
               <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                 <span className="text-zinc-400 uppercase">Completitud Ficha</span>
-                <p className="text-2xl font-black text-[#ecb613]">{metrics?.completionPct ?? 0}%</p>
+                <p className="text-2xl font-black text-[#FFEEC8]">{metrics?.completionPct ?? 0}%</p>
               </div>
               <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                 <span className="text-zinc-400 uppercase">Streams Totales</span>
@@ -226,7 +226,7 @@ export default function ArtistPortalHubPage() {
             className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200"
           >
             <div className="space-y-1">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
                 PERFIL ARTÍSTICO OFICIAL
               </span>
               <h2 className="text-2xl font-bold font-syne text-white uppercase">
@@ -243,7 +243,7 @@ export default function ArtistPortalHubPage() {
                   onClick={() => setSpecialty(sp)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition ${
                     specialty === sp
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] font-bold'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold'
                       : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10'
                   }`}
                 >
@@ -259,7 +259,7 @@ export default function ArtistPortalHubPage() {
                   type="text"
                   value={artistProfile.stageName}
                   onChange={(e) => setArtistProfile({ ...artistProfile, stageName: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
               <label className="space-y-1.5">
@@ -268,7 +268,7 @@ export default function ArtistPortalHubPage() {
                   type="text"
                   value={artistProfile.baseCity}
                   onChange={(e) => setArtistProfile({ ...artistProfile, baseCity: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
               <label className="space-y-1.5">
@@ -278,7 +278,7 @@ export default function ArtistPortalHubPage() {
                   min={350}
                   value={artistProfile.baseFeeEur}
                   onChange={(e) => setArtistProfile({ ...artistProfile, baseFeeEur: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
               <label className="space-y-1.5">
@@ -287,7 +287,7 @@ export default function ArtistPortalHubPage() {
                   type="text"
                   value={artistProfile.coverageZones}
                   onChange={(e) => setArtistProfile({ ...artistProfile, coverageZones: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
               <label className="space-y-1.5 md:col-span-2">
@@ -296,7 +296,7 @@ export default function ArtistPortalHubPage() {
                   type="text"
                   value={artistProfile.riderSummary}
                   onChange={(e) => setArtistProfile({ ...artistProfile, riderSummary: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
               <label className="space-y-1.5 md:col-span-2">
@@ -305,7 +305,7 @@ export default function ArtistPortalHubPage() {
                   type="text"
                   value={artistProfile.ibanMasked}
                   onChange={(e) => setArtistProfile({ ...artistProfile, ibanMasked: e.target.value })}
-                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#ecb613] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
                 />
               </label>
             </div>
@@ -313,7 +313,7 @@ export default function ArtistPortalHubPage() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-[#ecb613] text-black font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition"
+                className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-bold text-xs font-mono uppercase tracking-wider hover:brightness-110 transition"
               >
                 Guardar ficha artística
               </button>
@@ -344,7 +344,7 @@ export default function ArtistPortalHubPage() {
         {activeTab === 'agenda' && (
           <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
                 SINCRONIZACIÓN SOBERANA DE CALENDARIO
               </span>
               <h2 className="text-2xl font-bold font-syne text-white uppercase">
@@ -358,21 +358,21 @@ export default function ArtistPortalHubPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
               <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                 <div className="text-white font-bold uppercase flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-[#ecb613]" /> Bloqueo Atómico
+                  <ShieldCheck size={16} className="text-[#FFEEC8]" /> Bloqueo Atómico
                 </div>
                 <p className="text-zinc-400">Aislamiento transaccional estricto: cero colisiones de fecha entre eventos privados y públicos.</p>
               </div>
 
               <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                 <div className="text-white font-bold uppercase flex items-center gap-2">
-                  <Lock size={16} className="text-[#ecb613]" /> Price-Lock 100 €
+                  <Lock size={16} className="text-[#FFEEC8]" /> Price-Lock 100 €
                 </div>
                 <p className="text-zinc-400">Fianza deducible del importe total garantizando el compromiso mutuo del contratante.</p>
               </div>
 
               <div className="p-4 bg-white/5 rounded-2xl border border-white/5 space-y-2">
                 <div className="text-white font-bold uppercase flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#ecb613]" /> Liquidación Previa
+                  <CheckCircle2 size={16} className="text-[#FFEEC8]" /> Liquidación Previa
                 </div>
                 <p className="text-zinc-400">100% de los honorarios abonados o custodiados antes de pisar el escenario.</p>
               </div>
@@ -383,7 +383,7 @@ export default function ArtistPortalHubPage() {
         {activeTab === 'liquidaciones' && (
           <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 sm:p-8 space-y-6 animate-in fade-in duration-200">
             <div className="space-y-1.5">
-              <span className="text-[10px] font-mono uppercase text-[#ecb613] tracking-widest font-bold">
+              <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
                 CONTRATOS FINANCIEROS Y SPLIT SOBERANO
               </span>
               <h2 className="text-2xl font-bold font-syne text-white uppercase">
@@ -406,9 +406,9 @@ export default function ArtistPortalHubPage() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 space-y-3">
+              <div className="p-5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 space-y-3">
                 <div className="text-white font-bold font-mono uppercase text-sm flex items-center justify-between">
-                  <span className="text-[#ecb613]">Membresía Pro / Club Fundadores</span>
+                  <span className="text-[#FFEEC8]">Membresía Pro / Club Fundadores</span>
                   <span className="text-emerald-400 text-xs">0% Comisión EAR OS</span>
                 </div>
                 <p className="text-zinc-300 leading-relaxed">

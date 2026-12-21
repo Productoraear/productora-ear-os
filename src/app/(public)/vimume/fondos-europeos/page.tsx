@@ -17,7 +17,7 @@ import Link from 'next/link';
 
 export default function VimumeFondosEuropeosPage() {
   return (
-    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#ecb613]/30">
+    <main className="bg-[#050505] min-h-screen text-white selection:bg-[#FFEEC8]/30">
       {/* 🇪🇺 EUROPEAN FUNDS HERO */}
       <section className="relative pt-40 pb-20 overflow-hidden border-b border-white/5">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/5 blur-[150px] rounded-full" />

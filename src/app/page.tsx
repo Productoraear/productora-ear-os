@@ -43,7 +43,7 @@ export default async function Home(): Promise<React.JSX.Element> {
   );
 
   return (
-    <div className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#ecb613] selection:text-[#080807]">
+    <div className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807]">
       <VarenoFeaturedShowcase
         config={varenoConfig}
         heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}

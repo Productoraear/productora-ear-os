@@ -168,11 +168,11 @@ export default function DiviMediaPickerModal({
         role="dialog"
         aria-modal="true"
         aria-label="Selector Multimedia Divi"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#ecb613]/50 bg-[#09090d] text-zinc-100 shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#FFEEC8]/50 bg-[#09090d] text-zinc-100 shadow-2xl"
       >
         <header className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]">
               <ImageIcon className="h-4 w-4" />
             </div>
             <div>
@@ -200,7 +200,7 @@ export default function DiviMediaPickerModal({
             onClick={() => setTab('UPLOAD')}
             className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors ${
               tab === 'UPLOAD'
-                ? 'bg-[#ecb613] text-black'
+                ? 'bg-[#FFEEC8] text-black'
                 : 'border border-white/10 bg-white/5 text-zinc-300 hover:text-white'
             }`}
           >
@@ -211,7 +211,7 @@ export default function DiviMediaPickerModal({
             onClick={() => setTab('LIBRARY')}
             className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors ${
               tab === 'LIBRARY'
-                ? 'bg-[#ecb613] text-black'
+                ? 'bg-[#FFEEC8] text-black'
                 : 'border border-white/10 bg-white/5 text-zinc-300 hover:text-white'
             }`}
           >
@@ -222,7 +222,7 @@ export default function DiviMediaPickerModal({
             onClick={() => setTab('URL')}
             className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors ${
               tab === 'URL'
-                ? 'bg-[#ecb613] text-black'
+                ? 'bg-[#FFEEC8] text-black'
                 : 'border border-white/10 bg-white/5 text-zinc-300 hover:text-white'
             }`}
           >
@@ -247,8 +247,8 @@ export default function DiviMediaPickerModal({
                 }}
                 className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
                   isDragging
-                    ? 'border-[#ecb613] bg-[#ecb613]/10'
-                    : 'border-white/15 bg-black/40 hover:border-[#ecb613]/50'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
+                    : 'border-white/15 bg-black/40 hover:border-[#FFEEC8]/50'
                 }`}
               >
                 <input
@@ -262,13 +262,13 @@ export default function DiviMediaPickerModal({
                   }}
                 />
                 {uploading ? (
-                  <div className="flex flex-col items-center gap-2 text-[#ecb613]">
+                  <div className="flex flex-col items-center gap-2 text-[#FFEEC8]">
                     <Loader2 className="h-8 w-8 animate-spin" />
                     <span className="text-xs font-semibold">Optimizando a WebP…</span>
                   </div>
                 ) : (
                   <>
-                    <Upload className="mb-3 h-8 w-8 text-[#ecb613]" />
+                    <Upload className="mb-3 h-8 w-8 text-[#FFEEC8]" />
                     <p className="text-sm font-semibold text-white">
                       Arrastra tu imagen aquí o súbela desde tu equipo
                     </p>
@@ -278,7 +278,7 @@ export default function DiviMediaPickerModal({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="mt-4 min-h-[44px] rounded-xl bg-[#ecb613] px-5 py-2 text-xs font-bold text-black hover:bg-amber-300 transition-colors"
+                      className="mt-4 min-h-[44px] rounded-xl bg-[#FFEEC8] px-5 py-2 text-xs font-bold text-black hover:bg-amber-300 transition-colors"
                     >
                       Cargar desde mi equipo
                     </button>
@@ -315,7 +315,7 @@ export default function DiviMediaPickerModal({
                       onSelect(uploadedPreviewUrl);
                       onClose();
                     }}
-                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#ecb613] px-4 text-xs font-bold text-black hover:bg-amber-300"
+                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-4 text-xs font-bold text-black hover:bg-amber-300"
                   >
                     <Check className="h-4 w-4" />
                     Usar esta imagen
@@ -334,13 +334,13 @@ export default function DiviMediaPickerModal({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar por nombre de archivo…"
-                  className="w-full rounded-xl border border-white/10 bg-black/60 py-2.5 pl-10 pr-4 text-xs text-white outline-none focus:border-[#ecb613]"
+                  className="w-full rounded-xl border border-white/10 bg-black/60 py-2.5 pl-10 pr-4 text-xs text-white outline-none focus:border-[#FFEEC8]"
                 />
               </div>
 
               {loadingLibrary ? (
                 <div className="flex items-center justify-center py-12 text-xs text-zinc-400">
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#ecb613]" />
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#FFEEC8]" />
                   Cargando biblioteca…
                 </div>
               ) : libraryError ? (
@@ -358,7 +358,7 @@ export default function DiviMediaPickerModal({
                     return (
                       <div
                         key={item.url}
-                        className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-black/50 transition-colors hover:border-[#ecb613]/60"
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-black/50 transition-colors hover:border-[#FFEEC8]/60"
                       >
                         <button
                           type="button"
@@ -411,7 +411,7 @@ export default function DiviMediaPickerModal({
                     value={directUrl}
                     onChange={(e) => setDirectUrl(e.target.value)}
                     placeholder="/images/... o https://..."
-                    className="w-full rounded-xl border border-white/10 bg-black/60 py-2.5 pl-10 pr-4 text-xs text-white outline-none focus:border-[#ecb613]"
+                    className="w-full rounded-xl border border-white/10 bg-black/60 py-2.5 pl-10 pr-4 text-xs text-white outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -426,7 +426,7 @@ export default function DiviMediaPickerModal({
                     value={altText ?? ''}
                     onChange={(e) => onAltChange(e.target.value)}
                     placeholder="Descripción breve de la imagen"
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-3 py-2.5 text-xs text-white outline-none focus:border-[#ecb613]"
+                    className="w-full rounded-xl border border-white/10 bg-black/60 px-3 py-2.5 text-xs text-white outline-none focus:border-[#FFEEC8]"
                   />
                 </div>
               ) : null}
@@ -438,7 +438,7 @@ export default function DiviMediaPickerModal({
                   onSelect(directUrl.trim());
                   onClose();
                 }}
-                className="min-h-[44px] w-full rounded-xl bg-[#ecb613] px-4 text-xs font-bold text-black hover:bg-amber-300 disabled:opacity-50"
+                className="min-h-[44px] w-full rounded-xl bg-[#FFEEC8] px-4 text-xs font-bold text-black hover:bg-amber-300 disabled:opacity-50"
               >
                 Aplicar URL
               </button>

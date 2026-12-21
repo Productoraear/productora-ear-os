@@ -17,7 +17,7 @@ export default function MariachiFaqSection() {
   return (
     <div id="preguntas-frecuentes" className="space-y-8 max-w-4xl mx-auto">
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono uppercase tracking-[0.25em]">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
           <HelpCircle size={14} />
           RESOLUCIÓN DE DUDAS // TRANSPARENCIA TOTAL
         </div>
@@ -37,7 +37,7 @@ export default function MariachiFaqSection() {
               key={idx}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isOpen
-                  ? 'bg-[#09090f] border-[#ecb613]/40 shadow-lg'
+                  ? 'bg-[#09090f] border-[#FFEEC8]/40 shadow-lg'
                   : 'bg-[#050508] border-white/10 hover:border-white/20'
               }`}
             >
@@ -50,7 +50,7 @@ export default function MariachiFaqSection() {
                 </span>
                 <ChevronDown
                   size={18}
-                  className={`text-[#ecb613] shrink-0 transition-transform duration-200 ${
+                  className={`text-[#FFEEC8] shrink-0 transition-transform duration-200 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />

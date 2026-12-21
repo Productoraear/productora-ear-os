@@ -16,7 +16,7 @@
  * progreso persiste de forma durable porque vive en las tablas canónicas; no
  * se añade ninguna tabla ni migración (degradación declarada).
  *
- * Cero `any`, fondo #030305, un acento (#ecb613), cero emojis (INV-21).
+ * Cero `any`, fondo #080807, un acento (#FFEEC8), cero emojis (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -184,7 +184,7 @@ async function OnboardingSection() {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Onboarding</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: sin identidad de artista no
@@ -211,7 +211,7 @@ async function OnboardingSection() {
       </header>
 
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin pasos completados todavía: el progreso se deriva de filas reales,
           no se marca nada por defecto (source=demo).
         </div>
@@ -227,7 +227,7 @@ async function OnboardingSection() {
         {payload.probed && (
           <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/[0.04]">
             <div
-              className="h-full rounded-full bg-[#ecb613]/70 transition-all duration-500"
+              className="h-full rounded-full bg-[#FFEEC8]/70 transition-all duration-500"
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -251,7 +251,7 @@ async function OnboardingSection() {
               <li key={step.id}>
                 <a
                   href={step.href}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition hover:border-[#ecb613]/30"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition hover:border-[#FFEEC8]/30"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/5 text-[10px] font-black text-white/40">
@@ -282,7 +282,7 @@ async function OnboardingSection() {
       </SectionCard>
 
       {/* Iconos de departamento (cero emojis, INV-21). */}
-      <div className="flex flex-wrap items-center gap-3 text-[#ecb613]/60">
+      <div className="flex flex-wrap items-center gap-3 text-[#FFEEC8]/60">
         <UserRound size={16} aria-hidden="true" />
         <Plug size={16} aria-hidden="true" />
         <FolderOpen size={16} aria-hidden="true" />

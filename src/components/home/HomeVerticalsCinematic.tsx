@@ -141,7 +141,7 @@ function ActCopy({
       aria-hidden={isActive ? undefined : true}
       className="pointer-events-none absolute inset-x-0 bottom-40 z-20 mx-auto flex max-w-3xl flex-col gap-3 px-6 sm:bottom-44 lg:bottom-32 lg:px-0"
     >
-      <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-[#ecb613]">
+      <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-[#FFEEC8]">
         {act.badgeText ?? HOME_ACT_VERTICAL_LABELS[act.verticalKey]}
       </span>
       <h2 className="max-w-2xl text-3xl font-semibold leading-[1.05] text-white sm:text-4xl lg:text-5xl">
@@ -197,11 +197,11 @@ export function HomeVerticalsCinematic({
 
   return (
     <section
-      className="relative w-full bg-[#030305]"
+      className="relative w-full bg-[#080807]"
       aria-label="Scrollytelling de las siete verticales soberanas de Productora EAR"
     >
       <div ref={trackRef} className="relative w-full" style={{ height: `${count * 100}dvh` }}>
-        <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#030305]">
+        <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#080807]">
           {acts.map((act, i) => (
             <ActBackdrop
               key={act.id}
@@ -218,11 +218,11 @@ export function HomeVerticalsCinematic({
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-[#030305]/85 via-[#030305]/25 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-[#080807]/85 via-[#080807]/25 to-transparent"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[58%] bg-gradient-to-t from-[#030305]/95 via-[#030305]/55 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[58%] bg-gradient-to-t from-[#080807]/95 via-[#080807]/55 to-transparent"
             aria-hidden="true"
           />
 
@@ -249,7 +249,7 @@ export function HomeVerticalsCinematic({
           >
             <motion.div
               style={{ scaleX: scrollYProgress }}
-              className="h-px w-full origin-left bg-[#ecb613] will-change-transform"
+              className="h-px w-full origin-left bg-[#FFEEC8] will-change-transform"
             />
           </div>
 

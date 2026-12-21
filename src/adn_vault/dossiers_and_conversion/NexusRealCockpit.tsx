@@ -62,7 +62,7 @@ export function NexusRealCockpit() {
   if (loading) {
     return (
       <div className="bg-[#0a0a0c] border border-white/10 rounded-3xl p-8 animate-pulse text-center">
-        <Activity className="w-8 h-8 text-[#ecb613] mx-auto mb-4 animate-spin" />
+        <Activity className="w-8 h-8 text-[#FFEEC8] mx-auto mb-4 animate-spin" />
         <span className="text-xs text-slate-400 font-mono uppercase tracking-widest">
           Sincronizando Telemetría Real con PostgreSQL & Bóveda...
         </span>
@@ -77,17 +77,17 @@ export function NexusRealCockpit() {
   const fleet = data?.fleetCount || 0;
 
   return (
-    <div className="bg-[#0a0a0c] border border-[#ecb613]/30 rounded-3xl p-6 md:p-8 text-white space-y-8 shadow-[0_0_50px_rgba(236,182,19,0.08)] relative overflow-hidden">
+    <div className="bg-[#0a0a0c] border border-[#FFEEC8]/30 rounded-3xl p-6 md:p-8 text-white space-y-8 shadow-[0_0_50px_rgba(236,182,19,0.08)] relative overflow-hidden">
       
       {/* GLOW DECORATIVO */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-[#ecb613]/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-[#FFEEC8]/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* HEADER COCKPIT */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-6 relative z-10">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[10px] font-mono text-[#ecb613] uppercase tracking-widest">
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest">
               Telemetría Operativa 100% Funcional · Cero Cifras Vanidosas
             </span>
           </div>
@@ -113,7 +113,7 @@ export function NexusRealCockpit() {
         <div className="bg-black/60 border border-white/5 p-5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-slate-400">
             <span className="text-xs font-mono uppercase">Materia Oscura Ingestada</span>
-            <Database className="w-4 h-4 text-[#ecb613]" />
+            <Database className="w-4 h-4 text-[#FFEEC8]" />
           </div>
           <p className="text-3xl font-black text-white">{vendors}</p>
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
@@ -169,7 +169,7 @@ export function NexusRealCockpit() {
             <span className="text-xs font-bold text-white block">Generador B2G Art. 118</span>
             <span className="text-[10px] text-slate-400">Dossier ODS 2030 con regla del 95%</span>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          <ArrowUpRight className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Link>
 
         <Link 
@@ -180,18 +180,18 @@ export function NexusRealCockpit() {
             <span className="text-xs font-bold text-white block">Campus LMS para Artistas</span>
             <span className="text-[10px] text-slate-400">Certificación y Rider Audit IA</span>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          <ArrowUpRight className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Link>
 
         <Link 
           href="/login?from=/admin/nexus"
-          className="p-4 bg-[#ecb613]/10 hover:bg-[#ecb613]/20 border border-[#ecb613]/30 rounded-2xl flex items-center justify-between group transition-all"
+          className="p-4 bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/30 rounded-2xl flex items-center justify-between group transition-all"
         >
           <div>
-            <span className="text-xs font-bold text-[#ecb613] block">Gateway de Identidad Soberana</span>
+            <span className="text-xs font-bold text-[#FFEEC8] block">Gateway de Identidad Soberana</span>
             <span className="text-[10px] text-slate-400">Gestión de Perfiles y Reclamaciones</span>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#ecb613] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+          <ArrowUpRight className="w-4 h-4 text-[#FFEEC8] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </Link>
       </div>
 

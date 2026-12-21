@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useRef } from 'react';
 import type {
@@ -46,7 +46,7 @@ function supportsOffscreenWorker(): boolean {
 }
 
 /**
- * Capa 0 · Lienzo volumétrico 2D sobre #030305.
+ * Capa 0 · Lienzo volumétrico 2D sobre #080807.
  * - Desacopla partículas en Web Worker con `OffscreenCanvas` (`transferControlToOffscreen`),
  *   con fallback limpio al hilo principal si el navegador no soporta OffscreenCanvas.
  * - Pausa el bucle rAF fuera de viewport (IntersectionObserver) y en pestaña oculta (`visibilitychange`).
@@ -376,10 +376,10 @@ export default function SovereignSpatialCanvas({
   }, [count, rgb]);
 
   return (
-    <div ref={containerRef} className={`absolute inset-0 z-0 overflow-hidden bg-[#030305] ${className ?? ''}`}>
+    <div ref={containerRef} className={`absolute inset-0 z-0 overflow-hidden bg-[#080807] ${className ?? ''}`}>
       <div
         aria-hidden="true"
-        className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_top,rgba(236,182,19,0.18),#030305_70%)] motion-reduce:block"
+        className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_top,rgba(236,182,19,0.18),#080807_70%)] motion-reduce:block"
       />
       <div ref={canvasHostRef} aria-hidden="true" className="absolute inset-0 h-full w-full motion-reduce:hidden" />
     </div>

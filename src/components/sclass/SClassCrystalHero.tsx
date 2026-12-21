@@ -84,13 +84,13 @@ export default React.memo(function SClassCrystalHero() {
   };
 
   return (
-    <section className="relative w-full max-w-full overflow-hidden bg-[#030305] text-white pt-2 sm:pt-4 pb-16 selection:bg-[#ecb613] selection:text-black">
+    <section className="relative w-full max-w-full overflow-hidden bg-[#080807] text-white pt-2 sm:pt-4 pb-16 selection:bg-[#FFEEC8] selection:text-black">
 
       {/* Background Refractive Crystal Gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-[#ecb613]/10 rounded-full blur-[140px] crystal-aura-wave" />
-        <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-[#ecb613]/5 rounded-full blur-[120px] crystal-aura-wave" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_transparent_30%,_#030305_95%)]" />
+        <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-[#FFEEC8]/10 rounded-full blur-[140px] crystal-aura-wave" />
+        <div className="absolute top-20 right-1/4 w-[400px] h-[400px] bg-[#FFEEC8]/5 rounded-full blur-[120px] crystal-aura-wave" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_transparent_30%,_#080807_95%)]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -102,8 +102,8 @@ export default React.memo(function SClassCrystalHero() {
 
           {/* Top Crystal Pill Badge */}
           <div className="crystal-pill-badge crystal-glass-fx-gold animate-in fade-in slide-in-from-top-4 duration-500">
-            <span className="w-2 h-2 rounded-full bg-[#ecb613] animate-ping" />
-            <span className="text-[11px] font-mono tracking-widest uppercase text-[#ecb613] font-bold">
+            <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
+            <span className="text-[11px] font-mono tracking-widest uppercase text-[#FFEEC8] font-bold">
               ESTÁNDAR CINEMÁTICO S-CLASS • PRODUCTORA EAR
             </span>
           </div>
@@ -111,7 +111,7 @@ export default React.memo(function SClassCrystalHero() {
           {/* Main Display Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-['Syne'] tracking-tight text-white leading-[1.08] uppercase">
             Música en Directo de Alta Fidelidad &bull;{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white italic">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white italic">
               Sin Intermediarios
             </span>
           </h1>
@@ -124,7 +124,7 @@ export default React.memo(function SClassCrystalHero() {
           {/* Quick Telemetry Spec Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
             <span className="crystal-pill-badge">
-              <Star className="w-3.5 h-3.5 text-[#ecb613] fill-[#ecb613]" />
+              <Star className="w-3.5 h-3.5 text-[#FFEEC8] fill-[#FFEEC8]" />
               5.0 ★ Novios Verificados
             </span>
             <span className="crystal-pill-badge">
@@ -132,7 +132,7 @@ export default React.memo(function SClassCrystalHero() {
               Tarifa Base 350,00 €
             </span>
             <span className="crystal-pill-badge">
-              <Volume2 className="w-3.5 h-3.5 text-[#ecb613]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#FFEEC8]" />
               &lt; 75 dB SPL Normativa
             </span>
             <span className="crystal-pill-badge">
@@ -164,7 +164,7 @@ export default React.memo(function SClassCrystalHero() {
             />
 
             {/* Dark Vignette Overlay & Atmospheric Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#030305] via-transparent to-black/60 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-black/60 pointer-events-none" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_40%,_rgba(3,3,5,0.85)_100%)] pointer-events-none" />
 
             {/* Floating Top Media Controls */}
@@ -182,7 +182,7 @@ export default React.memo(function SClassCrystalHero() {
                   className="w-9 h-9 rounded-full crystal-glass-fx hover:bg-white/10 flex items-center justify-center text-white transition active:scale-95"
                   title={isMuted ? "Activar Audio" : "Silenciar Audio"}
                 >
-                  {isMuted ? <VolumeX className="w-4 h-4 text-zinc-400" /> : <Volume2 className="w-4 h-4 text-[#ecb613]" />}
+                  {isMuted ? <VolumeX className="w-4 h-4 text-zinc-400" /> : <Volume2 className="w-4 h-4 text-[#FFEEC8]" />}
                 </button>
                 <button
                   type="button"
@@ -190,7 +190,7 @@ export default React.memo(function SClassCrystalHero() {
                   className="w-9 h-9 rounded-full crystal-glass-fx hover:bg-white/10 flex items-center justify-center text-white transition active:scale-95"
                   title={isPlaying ? "Pausar" : "Reproducir"}
                 >
-                  {isPlaying ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-[#ecb613]" />}
+                  {isPlaying ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-[#FFEEC8]" />}
                 </button>
               </div>
 
@@ -200,7 +200,7 @@ export default React.memo(function SClassCrystalHero() {
             <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col md:flex-row md:items-end justify-between gap-4 z-20">
 
               <div className="space-y-1.5 max-w-md bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/10">
-                <div className="flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase">
+                <div className="flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                   <Music className="w-3.5 h-3.5" />
                   <span>{acousticSpecs[activeAcousticMode].title}</span>
                 </div>
@@ -222,7 +222,7 @@ export default React.memo(function SClassCrystalHero() {
                     type="button"
                     onClick={() => setActiveAcousticMode(mode)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold capitalize transition-all ${activeAcousticMode === mode
-                        ? "bg-[#ecb613] text-black shadow-lg shadow-[#ecb613]/20"
+                        ? "bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20"
                         : "text-zinc-400 hover:text-white"
                       }`}
                   >
@@ -243,7 +243,7 @@ export default React.memo(function SClassCrystalHero() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ecb613] font-bold">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#FFEEC8] font-bold">
                 <Building2 className="w-4 h-4" />
                 <span>Red de Espacios Singulares Homologados</span>
               </div>
@@ -282,7 +282,7 @@ export default React.memo(function SClassCrystalHero() {
 
               <div className="lg:col-span-8 space-y-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono font-bold uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase">
                     Finca Homologada S-Class #{fincas[activeFincaIndex].id}
                   </span>
                   <span className="text-xs font-mono text-zinc-400">
@@ -313,7 +313,7 @@ export default React.memo(function SClassCrystalHero() {
                   </div>
                   <div className="p-2.5 rounded-xl bg-black/50 border border-zinc-800">
                     <span className="text-zinc-500 block text-[9px] uppercase">Comisión Afiliado</span>
-                    <span className="text-[#ecb613] font-bold">{fincas[activeFincaIndex].comisionAfiliacionPct}% Split Directo</span>
+                    <span className="text-[#FFEEC8] font-bold">{fincas[activeFincaIndex].comisionAfiliacionPct}% Split Directo</span>
                   </div>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export default React.memo(function SClassCrystalHero() {
               <div className="lg:col-span-4 flex flex-col gap-3 justify-center">
                 <Link
                   href={`/calculadora?finca=${encodeURIComponent(fincas[activeFincaIndex].name)}`}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] hover:from-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition flex items-center justify-center gap-2 shadow-lg active:scale-95"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] hover:from-[#d4a010] text-black font-semibold text-xs tracking-wider uppercase font-['Syne'] transition flex items-center justify-center gap-2 shadow-lg active:scale-95"
                 >
                   <Calendar className="w-4 h-4" />
                   Cotizar Fecha en esta Finca
@@ -348,7 +348,7 @@ export default React.memo(function SClassCrystalHero() {
         {/* ========================================================================= */}
         <div className="p-6 rounded-3xl crystal-glass-fx-gold flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#ecb613] font-bold uppercase">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] font-bold uppercase">
               <ShieldCheck className="w-4 h-4" />
               Reserva Blindada SHA-256 • Sin Sorpresas
             </div>
@@ -363,15 +363,15 @@ export default React.memo(function SClassCrystalHero() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               href="/pro"
-              className="px-4 py-3 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-[#ecb613] text-zinc-300 hover:text-white text-xs font-mono transition flex items-center gap-2"
+              className="px-4 py-3 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-[#FFEEC8] text-zinc-300 hover:text-white text-xs font-mono transition flex items-center gap-2"
             >
-              <Sliders className="w-4 h-4 text-[#ecb613]" />
+              <Sliders className="w-4 h-4 text-[#FFEEC8]" />
               Acceso Portal B2B Pro
             </Link>
 
             <Link
               href="/calculadora"
-              className="px-6 py-3.5 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-bold text-xs font-['Syne'] uppercase tracking-wider transition shadow-[0_0_25px_rgba(236,182,19,0.3)] active:scale-95 flex items-center gap-2"
+              className="px-6 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs font-['Syne'] uppercase tracking-wider transition shadow-[0_0_25px_rgba(236,182,19,0.3)] active:scale-95 flex items-center gap-2"
             >
               <span>Cotizador en 1 Clic</span>
               <ArrowRight className="w-4 h-4" />

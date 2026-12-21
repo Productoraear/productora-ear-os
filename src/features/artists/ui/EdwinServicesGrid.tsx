@@ -33,7 +33,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Mariachis para Cumpleaños',
     badge: 'Sorpresa Emocional',
     priceTag: `Desde ${formatEur(TARIFA_BASE_SOLISTA_EUR)} · Solista / grupo desde ${formatEur(MARIACHI_FORMATS[1].basePrice)}`,
-    icon: <Cake className="text-[#ecb613]" size={28} />,
+    icon: <Cake className="text-[#FFEEC8]" size={28} />,
     subtitle: 'Impacto directo en ventana, balcón, restaurante o salón',
     description: 'La sorpresa definitiva para celebrar la vida. Llegada milimétricamente cronometrada para irrumpir cantando "Las Mañanitas" en el instante exacto. Ramo de flores o sombrero charro disponible con bono.',
     highlights: [
@@ -50,7 +50,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Regalo de Boda & Compromiso',
     badge: 'Máxima Distinción',
     priceTag: `Desde ${formatEur(TARIFA_BASE_SOLISTA_EUR)} · Solista / ${formatEur(MARIACHI_FORMATS[2].basePrice)} Gala`,
-    icon: <Heart className="text-[#ecb613]" size={28} />,
+    icon: <Heart className="text-[#FFEEC8]" size={28} />,
     subtitle: 'La serenata inolvidable para la ceremonia o el cóctel',
     description: 'Un regalo de alta etiqueta para los novios. Irrupción mágica tras el "Sí, quiero", apertura del cóctel en jardines o explosión de alegría en la barra libre.',
     highlights: [
@@ -67,7 +67,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Canción & Vídeo Dedicatoria 4K',
     badge: 'Exclusivo Estudio de Grabación',
     priceTag: `Desde ${formatEur(EDWIN_CANCION_PERSONALIZADA_BASE_EUR)} · Canjeable con cupón EDWIN150`,
-    icon: <Video className="text-[#ecb613]" size={28} />,
+    icon: <Video className="text-[#FFEEC8]" size={28} />,
     subtitle: 'Composición inédita con la historia y nombres del homenajeado',
     description: 'Un regalo eterno. Edwin Agudelo compone e interpreta en estudio profesional una canción personalizada con las anécdotas, nombres y fechas de tu ser querido, entregada en vídeo 4K de alta definición.',
     highlights: [
@@ -84,7 +84,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Día de la Madre y del Padre',
     badge: 'Gratitud Familiar',
     priceTag: `Desde ${formatEur(TARIFA_BASE_SOLISTA_EUR)} · Incluye ramo floral con cupón`,
-    icon: <Users className="text-[#ecb613]" size={28} />,
+    icon: <Users className="text-[#FFEEC8]" size={28} />,
     subtitle: 'El abrazo musical que agradece toda una vida',
     description: 'Homenaje de profunda emoción para padres y abuelos. Canciones que tocan la fibra más íntima y celebran el esfuerzo de toda una familia reunida en torno a la música tradicional.',
     highlights: [
@@ -101,7 +101,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Show Cantando a Caballo',
     badge: 'Espectáculo Ecuestre Único',
     priceTag: 'Consultar Fechas y Finca',
-    icon: <Award className="text-[#ecb613]" size={28} />,
+    icon: <Award className="text-[#FFEEC8]" size={28} />,
     subtitle: 'Fusión de alta escuela ecuestre y mariachi de gala',
     description: 'Un espectáculo único en Europa. Edwin Agudelo fusiona la doma clásica con el mariachi imperial a lomos de caballos de pura raza española y aztecas.',
     highlights: [
@@ -118,7 +118,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Quinceañeras & Aniversarios de Oro',
     badge: 'Rito de Gala Tradicional',
     priceTag: `Desde ${formatEur(TARIFA_BASE_SOLISTA_EUR)} · Solista / grupo desde ${formatEur(MARIACHI_FORMATS[1].basePrice)}`,
-    icon: <Sparkles className="text-[#ecb613]" size={28} />,
+    icon: <Sparkles className="text-[#FFEEC8]" size={28} />,
     subtitle: 'El protocolo solemne y emotivo para fechas históricas',
     description: 'El homenaje más solemne y alegre para celebrar los 15 años o los 50 años de matrimonio. Entrada triunfal con el vals tradicional y entrega de recuerdos.',
     highlights: [
@@ -135,7 +135,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Serenata Virtual & Streaming HD',
     badge: 'Conexión Sin Fronteras',
     priceTag: 'Presupuesto cerrado sin desplazamiento',
-    icon: <Video className="text-[#ecb613]" size={28} />,
+    icon: <Video className="text-[#FFEEC8]" size={28} />,
     subtitle: 'Videollamada en directo con el homenajeado en cualquier parte del mundo',
     description: 'Un detalle especial para la persona que quieres, amas y admiras desde cualquier rincón del planeta. Edwin Agudelo conecta en directo vía Zoom, Meet o WhatsApp interpretando las canciones más emotivas con dedicatoria personalizada.',
     highlights: [
@@ -152,7 +152,7 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
     title: 'Canción Inédita Personalizada',
     badge: 'Obra de Autor Registrada',
     priceTag: `Desde ${formatEur(EDWIN_CANCION_PERSONALIZADA_BASE_EUR)} · Grabación en estudio`,
-    icon: <Heart className="text-[#ecb613]" size={28} />,
+    icon: <Heart className="text-[#FFEEC8]" size={28} />,
     subtitle: 'Composición musical exclusiva con los nombres y anécdotas de tu historia',
     description: 'Un regalo diferente y exclusivo que llega directo al corazón. Edwin Agudelo escribe e interpreta una canción única basada en vuestra historia de amor, gratitud o superación, grabada profesionalmente con arreglos de formación superior.',
     highlights: [
@@ -168,17 +168,17 @@ const HISTORICAL_SERVICES: HistoricalService[] = [
 
 const VALUE_PROPOSITIONS = [
   {
-    icon: <Heart size={20} className="text-[#ecb613]" />,
+    icon: <Heart size={20} className="text-[#FFEEC8]" />,
     title: 'Empatía y Repertorio a Medida',
     desc: 'Cada homenaje es único. Acordamos contigo el orden de los temas y los momentos clave para asegurar lágrimas de emoción y diversión.'
   },
   {
-    icon: <Clock size={20} className="text-[#ecb613]" />,
+    icon: <Clock size={20} className="text-[#FFEEC8]" />,
     title: 'Exclusividad en la Fecha (Sin Prisas)',
     desc: 'No solapamos actuaciones a contrarreloj. Bloqueamos el tiempo necesario para que tu evento disfrute de toda la atención que merece.'
   },
   {
-    icon: <ShieldCheck size={20} className="text-[#ecb613]" />,
+    icon: <ShieldCheck size={20} className="text-[#FFEEC8]" />,
     title: 'Garantía 0 Fallos & Trajes de Gala',
     desc: 'Botonaduras de plata auténticas, músicos de formación superior y sonido profesional sonido calibrado con precio garantizado.'
   }
@@ -216,17 +216,17 @@ export const EdwinServicesGrid: React.FC = () => {
   return (
     <section className="py-24 px-6 bg-[#050505] relative overflow-hidden">
       {/* Glow ambiental */}
-      <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-[#ecb613]/5 blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-[#FFEEC8]/5 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-20 relative z-10">
         
         {/* CABECERA */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 text-[#ecb613] text-[9px] font-black uppercase tracking-[0.4em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8] text-[9px] font-black uppercase tracking-[0.4em]">
             <Crown size={14} /> La Opción Nº 1 Más Recomendada en Google
           </div>
           <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white font-syne">
-            Servicios Exclusivos de <span className="text-[#ecb613]">Edwin Agudelo</span>
+            Servicios Exclusivos de <span className="text-[#FFEEC8]">Edwin Agudelo</span>
           </h2>
           <p className="text-white/60 text-sm md:text-base leading-relaxed">
             Desde canciones personalizadas en estudio y serenatas íntimas hasta espectáculos ecuestres a caballo. Dos décadas de trayectoria intachable en España y Europa.
@@ -238,7 +238,7 @@ export const EdwinServicesGrid: React.FC = () => {
           {VALUE_PROPOSITIONS.map((val, idx) => (
             <div 
               key={idx}
-              className="p-6 rounded-3xl bg-[#09090d] border border-white/5 space-y-3 relative overflow-hidden group hover:border-[#ecb613]/30 transition-all"
+              className="p-6 rounded-3xl bg-[#09090d] border border-white/5 space-y-3 relative overflow-hidden group hover:border-[#FFEEC8]/30 transition-all"
             >
               <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
                 {val.icon}
@@ -258,17 +258,17 @@ export const EdwinServicesGrid: React.FC = () => {
           {HISTORICAL_SERVICES.map((srv) => (
             <div
               key={srv.id}
-              className="rounded-[2.5rem] bg-[#09090d] border border-white/10 p-8 flex flex-col justify-between hover:border-[#ecb613]/40 transition-all duration-300 group hover:shadow-[0_15px_50px_rgba(236,182,19,0.1)] relative overflow-hidden"
+              className="rounded-[2.5rem] bg-[#09090d] border border-white/10 p-8 flex flex-col justify-between hover:border-[#FFEEC8]/40 transition-all duration-300 group hover:shadow-[0_15px_50px_rgba(236,182,19,0.1)] relative overflow-hidden"
             >
               {/* Resplandor hover */}
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#ecb613]/10 blur-[80px] rounded-full group-hover:opacity-100 opacity-0 transition-opacity" />
+              <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#FFEEC8]/10 blur-[80px] rounded-full group-hover:opacity-100 opacity-0 transition-opacity" />
 
               <div className="space-y-6 relative z-10">
                 <div className="flex justify-between items-start">
                   <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                     {srv.icon}
                   </div>
-                  <span className="text-[8px] font-mono font-black uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 px-3 py-1 rounded-full">
+                  <span className="text-[8px] font-mono font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-3 py-1 rounded-full">
                     {srv.badge}
                   </span>
                 </div>
@@ -278,7 +278,7 @@ export const EdwinServicesGrid: React.FC = () => {
                     {srv.title}
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono uppercase text-[#ecb613] font-bold">
+                    <span className="text-[11px] font-mono uppercase text-[#FFEEC8] font-bold">
                       {srv.priceTag}
                     </span>
                   </div>
@@ -295,7 +295,7 @@ export const EdwinServicesGrid: React.FC = () => {
                 <div className="space-y-2 pt-4 border-t border-white/5">
                   {srv.highlights.map((h, i) => (
                     <div key={i} className="flex items-center gap-2.5 text-[11px] text-white/70">
-                      <CheckCircle2 size={13} className="text-[#ecb613] shrink-0" />
+                      <CheckCircle2 size={13} className="text-[#FFEEC8] shrink-0" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -304,7 +304,7 @@ export const EdwinServicesGrid: React.FC = () => {
                 {/* Repertorio clave */}
                 <div className="p-3 bg-white/5 rounded-xl border border-white/5 space-y-1">
                   <span className="text-[8px] font-mono uppercase text-white/40 block font-bold">Repertorio & Estilo</span>
-                  <span className="text-[10px] text-[#ecb613] font-mono italic block">{srv.repertoire}</span>
+                  <span className="text-[10px] text-[#FFEEC8] font-mono italic block">{srv.repertoire}</span>
                 </div>
               </div>
 
@@ -322,7 +322,7 @@ export const EdwinServicesGrid: React.FC = () => {
 
                 <a
                   href={CENTRALITA.tel}
-                  className="w-full py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-[#ecb613] hover:text-black hover:border-[#ecb613] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95"
+                  className="w-full py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-[#FFEEC8] hover:text-black hover:border-[#FFEEC8] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95"
                 >
                   <Phone size={13} />
                   <span>Llamar al +34 693 693 048</span>
@@ -334,13 +334,13 @@ export const EdwinServicesGrid: React.FC = () => {
         </div>
 
         {/* TABLA COMPARATIVA GOOGLE TOP 10 (POR QUÉ SOMOS LA OPCIÓN Nº 1) */}
-        <div className="p-8 md:p-12 rounded-[2.5rem] bg-[#09090d] border border-[#ecb613]/20 space-y-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+        <div className="p-8 md:p-12 rounded-[2.5rem] bg-[#09090d] border border-[#FFEEC8]/20 space-y-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 text-[#ecb613] text-xs font-mono font-bold uppercase tracking-widest">
-              <Star size={14} className="fill-[#ecb613]" /> Comparativa de Calidad Real en Google España
+            <div className="inline-flex items-center gap-2 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest">
+              <Star size={14} className="fill-[#FFEEC8]" /> Comparativa de Calidad Real en Google España
             </div>
             <h3 className="text-2xl md:text-4xl font-black uppercase text-white font-syne">
-              ¿Por qué Edwin Agudelo es la <span className="text-[#ecb613]">Elección Segura</span>?
+              ¿Por qué Edwin Agudelo es la <span className="text-[#FFEEC8]">Elección Segura</span>?
             </h3>
             <p className="text-white/60 text-xs md:text-sm">
               Frente a ofertas dudosas de internet, blindamos cada contratación con contrato legal, trajes charros auténticos y puntualidad matemática.
@@ -352,7 +352,7 @@ export const EdwinServicesGrid: React.FC = () => {
               <thead>
                 <tr className="border-b border-white/10 text-white/50 font-mono uppercase text-[10px]">
                   <th className="py-4 px-4">Garantía de Servicio</th>
-                  <th className="py-4 px-4 text-[#ecb613] font-bold">👑 Edwin Agudelo / Productora EAR</th>
+                  <th className="py-4 px-4 text-[#FFEEC8] font-bold">👑 Edwin Agudelo / Productora EAR</th>
                   <th className="py-4 px-4 text-white/40">Otros Mariachis en Internet</th>
                 </tr>
               </thead>
@@ -378,7 +378,7 @@ export const EdwinServicesGrid: React.FC = () => {
             </div>
             <a
               href="tel:+34693693048"
-              className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_4px_20px_rgba(236,182,19,0.3)]"
+              className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] text-black font-black text-xs uppercase tracking-wider hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_4px_20px_rgba(236,182,19,0.3)]"
             >
               <Phone size={15} />
               <span>Llamar Directamente a Edwin</span>

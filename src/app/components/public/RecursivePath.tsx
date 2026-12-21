@@ -36,7 +36,7 @@ export function RecursivePath({
     <div className={cn("py-16 border-t border-white/5 bg-black/20 backdrop-blur-sm", className || '')}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#ecb613] mb-2">
+          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#FFEEC8] mb-2">
             {title}
           </h3>
           <p className="text-2xl font-black tracking-tighter uppercase text-white/90">
@@ -49,7 +49,7 @@ export function RecursivePath({
             <Link 
               key={i} 
               href={node.href}
-              className="group relative p-8 rounded-3xl bg-zinc-900/50 border border-white/5 hover:border-[#ecb613]/30 transition-all duration-500 overflow-hidden"
+              className="group relative p-8 rounded-3xl bg-zinc-900/50 border border-white/5 hover:border-[#FFEEC8]/30 transition-all duration-500 overflow-hidden"
             >
               <div className="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-10 transition-opacity">
                 {node.icon ? <node.icon size={80} /> : <Target size={80} />}
@@ -62,7 +62,7 @@ export function RecursivePath({
                   </span>
                 )}
                 
-                <h4 className="text-lg font-black uppercase tracking-tight group-hover:text-[#ecb613] transition-colors">
+                <h4 className="text-lg font-black uppercase tracking-tight group-hover:text-[#FFEEC8] transition-colors">
                   {node.title}
                 </h4>
                 
@@ -70,13 +70,13 @@ export function RecursivePath({
                   {node.description}
                 </p>
 
-                <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-[#ecb613] pt-4 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
+                <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-[#FFEEC8] pt-4 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
                   Profundizar Nodo <ArrowRight size={10} />
                 </div>
               </div>
 
               {/* Animación de borde */}
-              <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#ecb613] group-hover:w-full transition-all duration-700" />
+              <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#FFEEC8] group-hover:w-full transition-all duration-700" />
             </Link>
           ))}
         </div>
@@ -84,7 +84,7 @@ export function RecursivePath({
         <div className="mt-12 flex justify-center">
           <Link 
             href="/vimume" 
-            className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-[#ecb613] transition-colors"
+            className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-[#FFEEC8] transition-colors"
           >
             <Globe size={14} />
             Retornar al Ecosistema Maestro

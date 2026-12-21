@@ -30,19 +30,19 @@ import {
 export default OmegaCockpitPanel;
 export function OmegaCockpitPanel() {
   const kpis = [
-    { label: 'VALORACIÓN PROYECTADA', val: '$7.4M', color: '#d4af37', trend: '+14%' },
+    { label: 'VALORACIÓN PROYECTADA', val: '$7.4M', color: '#FFEEC8', trend: '+14%' },
     { label: 'EFICIENCIA OPERATIVA', val: '98.8%', color: '#4dff88', trend: '+2%' },
     { label: 'RETENCIÓN DE LÓGICA', val: '99.9%', color: '#4d94ff', trend: 'MAX' },
     { label: 'RIESGO SISTÉMICO', val: '0.02%', color: '#ff4d4d', trend: '-8%' },
   ];
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#d4af37] selection:text-black p-4 md:p-16 rounded-[4.5rem] border-4 border-zinc-900 overflow-hidden relative">
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#FFEEC8] selection:text-black p-4 md:p-16 rounded-[4.5rem] border-4 border-zinc-900 overflow-hidden relative">
       
       {/* OMEGA HUD OVERLAY */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-5">
          <div className="w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.1),transparent)]" />
-         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent animate-pulse" />
+         <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#FFEEC8] to-transparent animate-pulse" />
       </div>
 
       <div className="relative z-10 max-w-[1900px] mx-auto space-y-16">
@@ -50,8 +50,8 @@ export function OmegaCockpitPanel() {
         {/* TOP COMMAND BAR */}
         <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-12">
            <div className="flex items-center gap-8">
-              <div className="w-24 h-24 bg-black rounded-[2.5rem] flex items-center justify-center text-[#d4af37] border-2 border-zinc-800 shadow-[0_0_50px_rgba(0,0,0,1)] relative group cursor-wait">
-                 <div className="absolute inset-0 bg-[#d4af37]/5 rounded-[2.5rem] animate-pulse" />
+              <div className="w-24 h-24 bg-black rounded-[2.5rem] flex items-center justify-center text-[#FFEEC8] border-2 border-zinc-800 shadow-[0_0_50px_rgba(0,0,0,1)] relative group cursor-wait">
+                 <div className="absolute inset-0 bg-[#FFEEC8]/5 rounded-[2.5rem] animate-pulse" />
                  <Crown size={48} className="relative z-10 group-hover:scale-110 transition-transform" />
               </div>
               <div className="space-y-2">
@@ -62,7 +62,7 @@ export function OmegaCockpitPanel() {
                        <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Alpha Access Only</span>
                     </div>
                  </div>
-                 <p className="text-xs tracking-[0.6em] font-black uppercase text-[#d4af37]/60">Centro de Mando de la Productora EAR (Protocolo Gold)</p>
+                 <p className="text-xs tracking-[0.6em] font-black uppercase text-[#FFEEC8]/60">Centro de Mando de la Productora EAR (Protocolo Gold)</p>
               </div>
            </div>
 
@@ -91,11 +91,11 @@ export function OmegaCockpitPanel() {
                     <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:opacity-20 transition-opacity">
                        <Globe size={200} />
                     </div>
-                    <h2 className="text-4xl font-black uppercase tracking-tighter italic mb-12">Despliegue de la <br /> <span className="text-[#d4af37]">Flota EAR_OS</span></h2>
+                    <h2 className="text-4xl font-black uppercase tracking-tighter italic mb-12">Despliegue de la <br /> <span className="text-[#FFEEC8]">Flota EAR_OS</span></h2>
                     
                     <div className="space-y-10 relative z-10">
                        {[
-                         { name: 'UNIDAD VIMUME-MDR', status: 'Operational', load: 84, color: '#d4af37' },
+                         { name: 'UNIDAD VIMUME-MDR', status: 'Operational', load: 84, color: '#FFEEC8' },
                          { name: 'INFRAESTRUCTURA ALPHA', status: 'Syncing', load: 62, color: '#4d94ff' },
                          { name: 'NETWORK NEXUS-GOLD', status: 'Optimal', load: 99, color: '#4dff88' },
                        ].map((unit, i) => (
@@ -118,7 +118,7 @@ export function OmegaCockpitPanel() {
                     </div>
                  </div>
 
-                 <div className="md:col-span-4 bg-[#d4af37] rounded-[4rem] p-12 text-black flex flex-col justify-between shadow-2xl group hover:scale-[1.02] transition-transform">
+                 <div className="md:col-span-4 bg-[#FFEEC8] rounded-[4rem] p-12 text-black flex flex-col justify-between shadow-2xl group hover:scale-[1.02] transition-transform">
                     <div className="space-y-4">
                        <Shield size={64} className="opacity-80" />
                        <h3 className="text-3xl font-black uppercase tracking-tighter italic leading-none">Admin <br />Shield</h3>
@@ -134,7 +134,7 @@ export function OmegaCockpitPanel() {
               <section className="bg-zinc-900 border border-white/5 rounded-[5rem] p-16 space-y-16">
                  <div className="flex justify-between items-center">
                     <h2 className="text-3xl font-black uppercase tracking-tighter italic flex items-center gap-6">
-                       <Database className="text-[#d4af37]" /> Bóveda del CEO (Vault 00)
+                       <Database className="text-[#FFEEC8]" /> Bóveda del CEO (Vault 00)
                     </h2>
                     <button className="px-8 h-14 bg-white text-black rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-zinc-200 transition-colors">
                        Extraer Reporte 7 Cifras
@@ -143,18 +143,18 @@ export function OmegaCockpitPanel() {
 
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div className="space-y-8">
-                       <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 group hover:border-[#d4af37]/30 transition-all">
+                       <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 group hover:border-[#FFEEC8]/30 transition-all">
                           <div className="flex justify-between mb-4">
                              <BarChart3 className="text-zinc-600 group-hover:text-white" size={24} />
-                             <span className="text-[10px] font-mono text-[#d4af37]">ROI ANUAL</span>
+                             <span className="text-[10px] font-mono text-[#FFEEC8]">ROI ANUAL</span>
                           </div>
                           <div className="text-5xl font-black italic tracking-tighter text-white">340%</div>
                           <div className="text-[8px] uppercase font-black text-zinc-500 mt-2 tracking-widest">Crecimiento Orgánico EAR OS</div>
                        </div>
-                       <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 group hover:border-[#d4af37]/30 transition-all">
+                       <div className="p-10 bg-black/40 rounded-[2.5rem] border border-white/5 group hover:border-[#FFEEC8]/30 transition-all">
                           <div className="flex justify-between mb-4">
                              <TrendingUp className="text-zinc-600 group-hover:text-white" size={24} />
-                             <span className="text-[10px] font-mono text-[#d4af37]">VALOR DE MARCA</span>
+                             <span className="text-[10px] font-mono text-[#FFEEC8]">VALOR DE MARCA</span>
                           </div>
                           <div className="text-5xl font-black italic tracking-tighter text-white">HIGH-END</div>
                           <div className="text-[8px] uppercase font-black text-zinc-500 mt-2 tracking-widest">Posicionamiento Silicon Valley</div>
@@ -174,13 +174,13 @@ export function OmegaCockpitPanel() {
                           ].map((x, i) => (
                              <div key={i} className="flex justify-between items-center border-b border-white/5 pb-4">
                                 <span className="text-xs font-bold uppercase text-zinc-400">{x.label}</span>
-                                <span className="text-sm font-mono font-black text-[#d4af37]">{x.val}</span>
+                                <span className="text-sm font-mono font-black text-[#FFEEC8]">{x.val}</span>
                              </div>
                           ))}
                        </div>
                        <div className="pt-4">
                           <div className="w-full h-1 bg-zinc-800 rounded-full flex overflow-hidden">
-                             <div className="h-full bg-[#d4af37] w-[45%]" />
+                             <div className="h-full bg-[#FFEEC8] w-[45%]" />
                              <div className="h-full bg-blue-500 w-[30%]" />
                              <div className="h-full bg-white w-[25%]" />
                           </div>
@@ -196,7 +196,7 @@ export function OmegaCockpitPanel() {
               <div className="bg-black p-12 border border-white/5 rounded-[4rem] space-y-12">
                  <div className="flex items-center justify-between border-b border-white/5 pb-8">
                     <h3 className="text-xl font-black uppercase tracking-tighter flex items-center gap-4 italic">
-                       <Terminal className="text-[#d4af37]" /> System Pulse
+                       <Terminal className="text-[#FFEEC8]" /> System Pulse
                     </h3>
                     <div className="w-4 h-4 bg-[#4dff88] rounded-full shadow-[0_0_20px_#4dff88]" />
                  </div>
@@ -210,7 +210,7 @@ export function OmegaCockpitPanel() {
                     ].map((log, i) => (
                        <div key={i} className="text-[10px] font-mono space-y-1">
                           <div className="text-zinc-600">[{log.time}]</div>
-                          <div className="text-zinc-300 border-l border-[#d4af37]/30 pl-4 py-1">{log.msg}</div>
+                          <div className="text-zinc-300 border-l border-[#FFEEC8]/30 pl-4 py-1">{log.msg}</div>
                        </div>
                     ))}
                  </div>
@@ -220,13 +220,13 @@ export function OmegaCockpitPanel() {
                  </button>
               </div>
 
-              <div className="bg-gradient-to-tr from-[#d4af37] to-[#8d7522] p-16 rounded-[4.5rem] text-black space-y-8 relative overflow-hidden group shadow-[0_40px_100px_rgba(212,175,55,0.2)]">
+              <div className="bg-gradient-to-tr from-[#FFEEC8] to-[#8d7522] p-16 rounded-[4.5rem] text-black space-y-8 relative overflow-hidden group shadow-[0_40px_100px_rgba(212,175,55,0.2)]">
                  <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                  <Zap size={64} className="opacity-40 animate-pulse" />
                  <h3 className="text-4xl font-black uppercase italic tracking-tighter leading-none">Infinite <br /> Arsenal</h3>
                  <p className="text-xs font-bold leading-relaxed opacity-70">Desplegando el 100% de los activos recuperados. El sistema está en modo dominancia total.</p>
                  <div className="flex gap-4">
-                    <div className="w-12 h-12 bg-black rounded-2xl flex items-center justify-center text-[#d4af37]">
+                    <div className="w-12 h-12 bg-black rounded-2xl flex items-center justify-center text-[#FFEEC8]">
                        <Layers size={24} />
                     </div>
                     <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center">
@@ -240,7 +240,7 @@ export function OmegaCockpitPanel() {
                  <div className="text-2xl font-black tracking-tighter italic uppercase text-white">Lanzamiento EAR v3.0</div>
                  <div className="px-8 h-12 bg-zinc-800 rounded-full flex items-center justify-center gap-4 mx-auto border border-white/5">
                     <div className="w-2 h-2 bg-white rounded-full animate-ping" />
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#d4af37]">T-MINUS 12 DAYS</span>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FFEEC8]">T-MINUS 12 DAYS</span>
                  </div>
               </div>
 

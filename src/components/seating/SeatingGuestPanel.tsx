@@ -70,7 +70,7 @@ function TagDot({ tag }: { readonly tag: GuestTag }) {
 function TallyBar({ tally }: { readonly tally: SeatingGuestPanelProps['tally'] }) {
   const items = [
     { label: 'Asientos', value: tally.seated + tally.freeSeats, tone: 'text-white' },
-    { label: 'Sentados', value: tally.seated, tone: 'text-[#ecb613]' },
+    { label: 'Sentados', value: tally.seated, tone: 'text-[#FFEEC8]' },
     { label: 'RSVP', value: tally.confirmed, tone: 'text-[#57d99a]' },
     { label: 'Libres', value: tally.freeSeats, tone: 'text-[#C9C4B8]' },
   ];
@@ -120,12 +120,12 @@ function QuickAddForm({
           placeholder="Nombre del invitado"
           maxLength={40}
           aria-label="Nombre del invitado"
-          className="min-w-0 flex-1 rounded-lg border border-white/[0.14] bg-black/60 px-2.5 py-1.5 text-xs text-white outline-none placeholder:text-[#6F6B62] focus:border-[#ecb613]"
+          className="min-w-0 flex-1 rounded-lg border border-white/[0.14] bg-black/60 px-2.5 py-1.5 text-xs text-white outline-none placeholder:text-[#6F6B62] focus:border-[#FFEEC8]"
         />
         <button
           type="submit"
           aria-label="Añadir invitado a la lista"
-          className="rounded-lg bg-[#ecb613] px-2.5 py-1.5 text-black transition-colors hover:bg-[#5cf0ff]"
+          className="rounded-lg bg-[#FFEEC8] px-2.5 py-1.5 text-black transition-colors hover:bg-[#5cf0ff]"
         >
           <Plus size={13} strokeWidth={2} />
         </button>
@@ -164,7 +164,7 @@ function QuickAddForm({
                 data-testid={`quick-dietary-${dTag}`}
                 className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[8px] transition-colors ${
                   active
-                    ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                     : 'border-white/[0.10] text-[#8E8A80] hover:border-white/30 hover:text-zinc-200'
                 }`}
               >
@@ -222,7 +222,7 @@ function GuestRow({
               <span
                 key={dTag}
                 title={`${DIETARY_INFO[dTag].label} (${DIETARY_SUPPLEMENT_LABEL})`}
-                className="rounded border border-[#ecb613]/40 bg-[#ecb613]/10 px-1 py-0.2 font-mono text-[8px] font-bold text-[#ecb613]"
+                className="rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-1 py-0.2 font-mono text-[8px] font-bold text-[#FFEEC8]"
               >
                 {DIETARY_INFO[dTag].badge}
               </span>
@@ -238,7 +238,7 @@ function GuestRow({
             aria-label={`Gestionar dietas y alérgenos de ${guest.name} (suplemento ${DIETARY_SUPPLEMENT_LABEL})`}
             className={`inline-flex items-center gap-0.5 rounded border px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider transition-colors ${
               editingDietary || activeDietary.length > 0
-                ? 'border-[#ecb613]/50 text-[#ecb613]'
+                ? 'border-[#FFEEC8]/50 text-[#FFEEC8]'
                 : 'border-white/[0.14] text-[#8E8A80] hover:text-zinc-300'
             }`}
           >
@@ -264,7 +264,7 @@ function GuestRow({
             type="button"
             onClick={() => onUnseat(guest.id)}
             aria-label={`Liberar el asiento de ${guest.name} en ${seatedTable.label}`}
-            className="inline-flex items-center gap-1 rounded border border-[#ecb613]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#ecb613] transition-colors hover:border-[#ecb613]"
+            className="inline-flex items-center gap-1 rounded border border-[#FFEEC8]/40 px-1 py-0.5 font-mono text-[8px] uppercase tracking-wider text-[#FFEEC8] transition-colors hover:border-[#FFEEC8]"
           >
             {seatedTable.label}
             <X size={8} strokeWidth={2} />
@@ -276,7 +276,7 @@ function GuestRow({
             onChange={(event) => {
               if (event.target.value !== '') onSeatInFirstFree(guest.id, event.target.value);
             }}
-            className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#ecb613]"
+            className="rounded border border-white/[0.14] bg-black/60 px-1 py-0.5 font-mono text-[9px] text-white outline-none focus:border-[#FFEEC8]"
           >
             <option value="">Sentar en…</option>
             {tables.map((table) => (
@@ -291,7 +291,7 @@ function GuestRow({
           type="button"
           onClick={() => onRemoveGuest(guest.id)}
           aria-label={`Quitar a ${guest.name} de la lista`}
-          className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#D94F4F]"
+          className="rounded p-0.5 text-[#6F6B62] transition-colors hover:text-[#E5412D]"
         >
           <Trash2 size={10} strokeWidth={1.75} />
         </button>
@@ -315,7 +315,7 @@ function GuestRow({
                   title={`${DIETARY_INFO[dTag].label} · Suplemento ${DIETARY_SUPPLEMENT_LABEL}`}
                   className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[8px] transition-colors ${
                     active
-                      ? 'border-[#ecb613] bg-[#ecb613]/15 text-[#ecb613]'
+                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
                       : 'border-white/[0.10] text-[#8E8A80] hover:border-white/30 hover:text-zinc-200'
                   }`}
                 >
@@ -347,10 +347,10 @@ function PanelBody(props: SeatingGuestPanelProps) {
       <div className="space-y-2 rounded-xl border border-white/[0.10] bg-black/40 p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-1 text-[10px]">
           <span className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-[#C9C4B8]">
-            <UtensilsCrossed size={11} className="text-[#ecb613]" aria-hidden="true" />
+            <UtensilsCrossed size={11} className="text-[#FFEEC8]" aria-hidden="true" />
             Cocina y Alergias ({DIETARY_TAGS.length})
           </span>
-          <span className="font-mono font-bold tabular-nums text-[#ecb613]">{dietaryTotal} declaradas</span>
+          <span className="font-mono font-bold tabular-nums text-[#FFEEC8]">{dietaryTotal} declaradas</span>
         </div>
         <div className="grid grid-cols-1 gap-1 pt-0.5">
           {DIETARY_TAGS.map((tag) => {
@@ -361,18 +361,18 @@ function PanelBody(props: SeatingGuestPanelProps) {
                 data-testid={`guest-panel-dietary-${tag}`}
                 className={`flex items-center justify-between gap-1.5 rounded border px-1.5 py-0.5 font-mono text-[9px] ${
                   count > 0
-                    ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-zinc-100'
+                    ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-zinc-100'
                     : 'border-white/[0.06] bg-white/[0.02] text-[#8E8A80]'
                 }`}
               >
                 <span className="min-w-0 truncate">
-                  <span className={`mr-1 font-bold ${count > 0 ? 'text-[#ecb613]' : 'text-[#6F6B62]'}`}>
+                  <span className={`mr-1 font-bold ${count > 0 ? 'text-[#FFEEC8]' : 'text-[#6F6B62]'}`}>
                     [{DIETARY_INFO[tag].badge}]
                   </span>
                   {DIETARY_INFO[tag].label}
                 </span>
                 <span className="shrink-0 tabular-nums">
-                  <span className={count > 0 ? 'font-bold text-[#ecb613]' : 'text-[#6F6B62]'}>{count}x</span>
+                  <span className={count > 0 ? 'font-bold text-[#FFEEC8]' : 'text-[#6F6B62]'}>{count}x</span>
                   <span className="ml-1.5 text-[#57d99a]">{DIETARY_SUPPLEMENT_LABEL}</span>
                 </span>
               </div>
@@ -391,12 +391,12 @@ function PanelBody(props: SeatingGuestPanelProps) {
           type="button"
           onClick={props.onAutoSeat}
           disabled={pending === 0 || plan.tables.length === 0}
-          className="inline-flex items-center gap-1 rounded-lg border border-[#ecb613]/40 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#ecb613] transition-colors hover:border-[#ecb613] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#FFEEC8]/40 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8] transition-colors hover:border-[#FFEEC8] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Wand2 size={10} strokeWidth={1.75} /> Sentar automáticamente
         </button>
         {pending > 0 ? (
-          <span className="font-mono text-[9px] text-[#D94F4F]">{pending} sin asiento</span>
+          <span className="font-mono text-[9px] text-[#E5412D]">{pending} sin asiento</span>
         ) : (
           <span className="inline-flex items-center gap-1 font-mono text-[9px] text-[#57d99a]">
             <Check size={10} strokeWidth={2} /> todos colocados
@@ -443,7 +443,7 @@ export default function SeatingGuestPanel(props: SeatingGuestPanelProps) {
       {open ? (
         <section className="space-y-3 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] p-4">
           <header className="flex items-center gap-2">
-            <Users size={13} strokeWidth={1.75} className="text-[#ecb613]" aria-hidden="true" />
+            <Users size={13} strokeWidth={1.75} className="text-[#FFEEC8]" aria-hidden="true" />
             <h2 className="font-syne text-xs font-black uppercase tracking-tight text-[#F4F1EA]">Lista de invitados</h2>
             <span className="ml-auto text-xs tabular-nums text-[#8E8A80]">{tally.listed} anotados</span>
             <button
@@ -464,7 +464,7 @@ export default function SeatingGuestPanel(props: SeatingGuestPanelProps) {
           onClick={onToggle}
           aria-label={`Desplegar la lista de invitados (${tally.listed} anotados)`}
           aria-expanded={false}
-          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] px-2 py-3 text-xs text-[#C9C4B8] transition-colors duration-150 ease-out hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] lg:h-full lg:flex-col lg:py-4"
+          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] px-2 py-3 text-xs text-[#C9C4B8] transition-colors duration-150 ease-out hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] lg:h-full lg:flex-col lg:py-4"
         >
           <ChevronRight size={14} strokeWidth={1.75} />
           <span className="lg:[writing-mode:vertical-rl]">Invitados · {tally.listed}</span>

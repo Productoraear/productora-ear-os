@@ -18,14 +18,14 @@ const CircularMetric: React.FC<CircularMetricProps> = ({
   percentage, 
   label, 
   sublabel, 
-  color = '#ecb613' 
+  color = '#FFEEC8' 
 }) => {
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center text-center space-y-4 p-6 rounded-3xl bg-[#09090d] border border-white/5 relative overflow-hidden group hover:border-[#ecb613]/30 transition-all">
+    <div className="flex flex-col items-center text-center space-y-4 p-6 rounded-3xl bg-[#09090d] border border-white/5 relative overflow-hidden group hover:border-[#FFEEC8]/30 transition-all">
       <div className="relative w-36 h-36 flex items-center justify-center">
         {/* SVG Circular Progress */}
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 128 128">
@@ -61,7 +61,7 @@ const CircularMetric: React.FC<CircularMetricProps> = ({
           <span className="text-3xl font-black text-white font-mono tracking-tighter">
             {percentage}%
           </span>
-          <span className="text-[7px] font-black uppercase tracking-widest text-[#ecb613]">Verificado</span>
+          <span className="text-[7px] font-black uppercase tracking-widest text-[#FFEEC8]">Verificado</span>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Reconocimiento unánime en Madrid a Edwin Agudelo por su liderazgo artístico, integración cultural y dirección del Mariachi Imperial.',
     category: 'Galardón de Oro',
     year: '2021',
-    icon: <Trophy className="text-[#ecb613]" size={20} />
+    icon: <Trophy className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Periódico Alnavio',
@@ -92,7 +92,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Reportaje en profundidad sobre el repertorio en positivo de Edwin Agudelo, desterrando clichés machistas y elevando la poesía tradicional.',
     category: 'Prensa Escrita',
     year: '2019',
-    icon: <Newspaper className="text-[#ecb613]" size={20} />
+    icon: <Newspaper className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Gala Máximo Orgullo Hispano',
@@ -100,7 +100,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Homenaje a la trayectoria internacional y proyección de la música ranchera de autor en escenarios europeos y americanos.',
     category: 'Proyección Internacional',
     year: '2018',
-    icon: <Globe2 className="text-[#ecb613]" size={20} />
+    icon: <Globe2 className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Revista Reflejo Latino',
@@ -108,7 +108,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Crónica del macro-concierto de soporte a Ana Gabriel ante más de 8.000 personas en la Plaza de Toros de Leganés (Madrid).',
     category: 'Crítica de Conciertos',
     year: '2016',
-    icon: <Star className="text-[#ecb613]" size={20} />
+    icon: <Star className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Periódico EScolombia',
@@ -116,7 +116,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Perfil editorial sobre el recorrido de 20 años de Edwin Agudelo en España, desde sus inicios hasta la fundación de Productora EAR.',
     category: 'Reportaje Central',
     year: '2017',
-    icon: <Award className="text-[#ecb613]" size={20} />
+    icon: <Award className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Lanzamiento Oficial & Tracción Audiovisual',
@@ -124,7 +124,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Hito de diversificación artística junto a Andriu Mathyun con dirección de fotografía cinematográfica por Pablo Quispe, consolidando la versatilidad de Edwin Agudelo en ritmos latinos de gala.',
     category: 'Tracción Streaming & Cine',
     year: '2022',
-    icon: <Sparkles className="text-[#ecb613]" size={20} />
+    icon: <Sparkles className="text-[#FFEEC8]" size={20} />
   },
   {
     media: 'Consulado General de Colombia en Madrid',
@@ -132,7 +132,7 @@ const PRESS_CLIPPINGS = [
     excerpt: 'Certificación diplomática oficial concedida por el cuerpo consular en el Teatro La Latina con motivo del lanzamiento de "Mi Propia Realidad".',
     category: 'Certificación Diplomática',
     year: '2014',
-    icon: <Building2 className="text-[#ecb613]" size={20} />
+    icon: <Building2 className="text-[#FFEEC8]" size={20} />
   }
 ];
 
@@ -140,18 +140,18 @@ export const EdwinPressAndMetrics: React.FC = () => {
   return (
     <section className="py-24 px-6 bg-[#08080c] border-y border-white/5 relative overflow-hidden">
       {/* Luces difusas */}
-      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#ecb613]/5 blur-[160px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#FFEEC8]/5 blur-[160px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-24 relative z-10">
         
         {/* 1. SECCIÓN DE MÉTRICAS CIRCULARES DE SATISFACCIÓN */}
         <div className="space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#ecb613] block font-mono">
+            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#FFEEC8] block font-mono">
               Auditoría de Experiencia
             </span>
             <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">
-              Métricas de Satisfacción <span className="text-[#ecb613]">Verificadas</span>
+              Métricas de Satisfacción <span className="text-[#FFEEC8]">Verificadas</span>
             </h2>
             <p className="text-white/60 text-xs md:text-sm leading-relaxed">
               Datos consolidados a lo largo de más de dos décadas de eventos privados, bodas y galas institucionales.
@@ -163,7 +163,7 @@ export const EdwinPressAndMetrics: React.FC = () => {
               percentage={95}
               label="Satisfacción de Clientes"
               sublabel="Calificación media de 5.0★ en puntualidad, vestuario y emoción en directo."
-              color="#ecb613"
+              color="#FFEEC8"
             />
             <CircularMetric
               percentage={75}
@@ -184,7 +184,7 @@ export const EdwinPressAndMetrics: React.FC = () => {
         <div className="space-y-12 pt-8 border-t border-white/5">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div className="space-y-3">
-              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#ecb613] block font-mono">
+              <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#FFEEC8] block font-mono">
                 Cobertura en Medios & Premios
               </span>
               <h3 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">
@@ -200,17 +200,17 @@ export const EdwinPressAndMetrics: React.FC = () => {
             {PRESS_CLIPPINGS.map((clip, i) => (
               <div
                 key={i}
-                className="p-8 rounded-[2rem] bg-[#09090d] border border-white/10 space-y-4 hover:border-[#ecb613]/40 transition-all flex flex-col justify-between group"
+                className="p-8 rounded-[2rem] bg-[#09090d] border border-white/10 space-y-4 hover:border-[#FFEEC8]/40 transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 border border-[#ecb613]/20 px-2.5 py-1 rounded-full">
+                    <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 px-2.5 py-1 rounded-full">
                       {clip.category}
                     </span>
                     <span className="text-[10px] font-mono text-white/40">{clip.year}</span>
                   </div>
 
-                  <h4 className="text-base font-black text-white uppercase tracking-tight font-syne group-hover:text-[#ecb613] transition-colors">
+                  <h4 className="text-base font-black text-white uppercase tracking-tight font-syne group-hover:text-[#FFEEC8] transition-colors">
                     {clip.headline}
                   </h4>
 
@@ -224,7 +224,7 @@ export const EdwinPressAndMetrics: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between text-[9px] font-mono text-white/40">
-                  <span className="flex items-center gap-1.5 text-[#ecb613]">
+                  <span className="flex items-center gap-1.5 text-[#FFEEC8]">
                     <CheckCircle size={12} /> Archivo Histórico Verificado
                   </span>
                   {clip.icon}
@@ -238,17 +238,17 @@ export const EdwinPressAndMetrics: React.FC = () => {
         <div className="space-y-12 pt-8 border-t border-white/5">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/20 text-[#ecb613] text-[9px] font-black uppercase tracking-widest font-mono">
-                <Star size={12} className="fill-[#ecb613]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[9px] font-black uppercase tracking-widest font-mono">
+                <Star size={12} className="fill-[#FFEEC8]" />
                 <span>100% Recomendado por Parejas</span>
               </div>
               <h3 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">
-                Reseñas Verificadas & <span className="text-[#ecb613]">Auditoría S-Class</span>
+                Reseñas Verificadas & <span className="text-[#FFEEC8]">Auditoría S-Class</span>
               </h3>
             </div>
             <a
               href="/reservar/solista"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ecb613] hover:bg-[#ecb613]/90 text-black border border-[#ecb613] text-xs font-black uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#FFEEC8]/90 text-black border border-[#FFEEC8] text-xs font-black uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(236,182,19,0.3)]"
             >
               <span>Reservar Fecha con Garantía (5.0★)</span>
             </a>
@@ -287,13 +287,13 @@ export const EdwinPressAndMetrics: React.FC = () => {
             ].map((review, i) => (
               <div
                 key={i}
-                className="p-6 rounded-3xl bg-[#0a0a0f] border border-white/10 hover:border-[#ecb613]/50 transition-all flex flex-col justify-between space-y-4 shadow-xl"
+                className="p-6 rounded-3xl bg-[#0a0a0f] border border-white/10 hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between space-y-4 shadow-xl"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-[#ecb613]">
+                    <div className="flex items-center gap-1 text-[#FFEEC8]">
                       {[...Array(5)].map((_, s) => (
-                        <Star key={s} size={14} className="fill-[#ecb613]" />
+                        <Star key={s} size={14} className="fill-[#FFEEC8]" />
                       ))}
                     </div>
                     <span className="text-[10px] font-mono text-white/40">{review.fecha}</span>
@@ -312,7 +312,7 @@ export const EdwinPressAndMetrics: React.FC = () => {
                   <span className="text-[10px] font-mono font-bold text-white uppercase">
                     {review.autor}
                   </span>
-                  <span className="text-[8px] font-mono uppercase tracking-widest text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded-full">
+                  <span className="text-[8px] font-mono uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded-full">
                     Verificado
                   </span>
                 </div>

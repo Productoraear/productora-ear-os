@@ -321,7 +321,7 @@ const FIXTURE_XML_RENDERERS: Readonly<Record<FixtureKind, FixtureXmlRenderer>> =
     const cx = x + w / 2;
     const cy = y + h / 2;
     const r = Math.min(w, h) * 0.34;
-    return `<rect x="${cx - r}" y="${cy - r * 0.85}" width="${r * 2}" height="${r * 1.7}" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="#ecb613" stroke="#713f12" stroke-width="0.9"/>`;
+    return `<rect x="${cx - r}" y="${cy - r * 0.85}" width="${r * 2}" height="${r * 1.7}" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="#FFEEC8" stroke="#713f12" stroke-width="0.9"/>`;
   },
   'esparto-pouf': ({ x, y, w, h }) => {
     const cx = x + w / 2;
@@ -614,12 +614,12 @@ export default function SeatingHeaderActions({
   }, [plan, router]);
 
   return (
-    <section className="space-y-3 rounded-2xl border border-[#ecb613]/30 bg-[#ecb613]/[0.04] p-5 print:hidden">
+    <section className="space-y-3 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.04] p-5 print:hidden">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={downloadSvg}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-white/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-white/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <FileDown size={15} strokeWidth={1.75} aria-hidden="true" />
           Descargar plano y tarjetas de sitio
@@ -627,7 +627,7 @@ export default function SeatingHeaderActions({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <Printer size={15} strokeWidth={1.75} aria-hidden="true" />
           Imprimir hoja A4 de cocina
@@ -636,7 +636,7 @@ export default function SeatingHeaderActions({
         <button
           type="button"
           onClick={blockAndReserve}
-          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#ecb613] px-5 text-sm font-bold text-[#120D00] transition-colors duration-150 ease-out hover:bg-[#f7cb45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305]"
+          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#FFEEC8] px-5 text-sm font-bold text-[#120D00] transition-colors duration-150 ease-out hover:bg-[#f7cb45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
         >
           <Lock size={15} strokeWidth={2} aria-hidden="true" />
           {lockState === 'blocked' ? 'Abriendo presupuesto…' : 'Bloquear distribución y reservar fecha'}
@@ -644,7 +644,7 @@ export default function SeatingHeaderActions({
       </div>
 
       <p className="max-w-[75ch] text-xs leading-relaxed text-[#C9C4B8]">
-        <span className="font-bold text-[#ecb613]">
+        <span className="font-bold text-[#FFEEC8]">
           Herramienta Seating Planner Pro ({toolValueEur} €) incluida de cortesía
         </span>{' '}
         con tu depósito de reserva de <span className="tabular-nums text-[#F4F1EA]">{depositEur} €</span>, 100 %

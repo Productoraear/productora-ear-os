@@ -113,7 +113,7 @@ export const defaultScenes: SceneItem[] = [
     badgeText: 'SOLISTA EXCLUSIVO // BASE 350€',
     captionText: 'EL ESTÁNDAR SUPREMO DE MÚSICA EN DIRECTO',
     transition: 'zoom',
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     mediaType: 'video',
     mediaOpacity: 0.6,
     kenBurns: true,
@@ -129,7 +129,7 @@ export const defaultScenes: SceneItem[] = [
     badgeText: 'GARANTÍA DE PRECIO // SHA-256',
     captionText: 'RESERVA ATÓMICA DE FECHA SIN COMISIONES OCULTAS',
     transition: 'glitch',
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     mediaType: 'video',
     mediaOpacity: 0.55,
     kenBurns: true,
@@ -145,7 +145,7 @@ export const defaultScenes: SceneItem[] = [
     badgeText: 'WHATSAPP DIRECTO: +34 693 693 048',
     captionText: 'COTIZA TU EVENTO HOY CON PRODUCTORA EAR',
     transition: 'fade',
-    accentColor: '#ecb613',
+    accentColor: '#FFEEC8',
     mediaType: 'video',
     mediaOpacity: 0.65,
     kenBurns: true,
@@ -158,8 +158,8 @@ export const defaultEarOsPromoProps: EarOsPromoProps = {
   titleText: 'EDWIN AGUDELO',
   subtitleText: 'CONCIERTOS DE GALA S-CLASS',
   badgeText: 'SOLISTA EXCLUSIVO // BASE 350€',
-  accentColor: '#ecb613',
-  glowColor: '#ecb613',
+  accentColor: '#FFEEC8',
+  glowColor: '#FFEEC8',
   backgroundColor: '#020202',
   brightness: 1,
   contrast: 1.05,
@@ -183,7 +183,7 @@ export const defaultEarOsPromoProps: EarOsPromoProps = {
   showCaptions: true,
   captionStyle: 'hormozi',
   captionFontSize: 30,
-  captionHighlightColor: '#ecb613',
+  captionHighlightColor: '#FFEEC8',
   captionBoxBackground: true,
   damping: 180,
   mass: 1.8,
@@ -292,7 +292,7 @@ const SingleScene: React.FC<{
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const isVertical = width < height;
 
-  const accentColor = scene.accentColor || props.accentColor || '#ecb613';
+  const accentColor = scene.accentColor || props.accentColor || '#FFEEC8';
   const glowColor = props.glowColor || accentColor;
 
   // 1. Transición de Entrada de la Escena

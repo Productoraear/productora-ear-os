@@ -109,23 +109,23 @@ export default function AffiliateV2SovereignPanel() {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-[#050505] text-white">
-                <RefreshCw className="w-6 h-6 text-[#ecb613] animate-spin" aria-hidden="true" />
+                <RefreshCw className="w-6 h-6 text-[#FFEEC8] animate-spin" aria-hidden="true" />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#ecb613] selection:text-black pt-28 pb-36 px-4 md:px-8 overflow-x-hidden">
+        <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#FFEEC8] selection:text-black pt-28 pb-36 px-4 md:px-8 overflow-x-hidden">
             <div className="max-w-7xl mx-auto space-y-8">
                 {/* HEADER */}
                 <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 border-b border-white/10 pb-6">
                     <div>
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full text-[#ecb613] text-[10px] font-mono uppercase tracking-[0.25em] mb-3">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.25em] mb-3">
                             <Crown size={12} aria-hidden="true" />
                             <span>COMMISSION ENGINE · SPLIT SOBERANO 80/10/10</span>
                         </div>
                         <h1 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne tracking-tight leading-none">
-                            Panel <span className="text-[#ecb613]">Soberano</span> de Afiliado
+                            Panel <span className="text-[#FFEEC8]">Soberano</span> de Afiliado
                         </h1>
                         <p className="text-xs sm:text-sm text-zinc-400 font-light mt-2 max-w-2xl">
                             Onboarding en menos de 10 min · Liquidación dominical · Gate KYC ≥ 3.000 € · Ledger inmutable PostgreSQL.
@@ -139,13 +139,13 @@ export default function AffiliateV2SovereignPanel() {
                             onChange={(e) => setEmail(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && load(email)}
                             aria-label="Email del prescriptor"
-                            className="flex-1 lg:flex-none px-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-[#ecb613] w-full lg:w-72"
+                            className="flex-1 lg:flex-none px-4 py-2.5 bg-black/60 border border-white/10 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8] w-full lg:w-72"
                             placeholder="Email del prescriptor..."
                         />
                         <button
                             onClick={() => load(email)}
                             disabled={loading}
-                            className="p-2.5 bg-white/5 hover:bg-[#ecb613] hover:text-black border border-white/10 rounded-xl text-white transition-all cursor-pointer shrink-0"
+                            className="p-2.5 bg-white/5 hover:bg-[#FFEEC8] hover:text-black border border-white/10 rounded-xl text-white transition-all cursor-pointer shrink-0"
                             title="Recargar telemetría"
                             aria-label="Recargar telemetría del afiliado"
                         >
@@ -162,7 +162,7 @@ export default function AffiliateV2SovereignPanel() {
 
                 {/* KPIs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                    <KpiCard label="Aura Wallet" value={fmtEUR(data?.wallet.balance ?? 0)} sub="Disponible para retiro" icon={<Wallet size={18} />} accent="#ecb613" />
+                    <KpiCard label="Aura Wallet" value={fmtEUR(data?.wallet.balance ?? 0)} sub="Disponible para retiro" icon={<Wallet size={18} />} accent="#FFEEC8" />
                     <KpiCard label="Pendiente / En proceso" value={fmtEUR(metrics?.totalCommissionPending ?? 0)} sub="Liquidación domingo 23:59 GMT" icon={<Clock size={18} />} accent="#f59e0b" />
                     <KpiCard label="Total Liquidado" value={fmtEUR(metrics?.totalCommissionPaid ?? 0)} sub="Comisiones PAID acreditadas" icon={<ShieldCheck size={18} />} accent="#10b981" />
                     <KpiCard label="Rango" value={profile?.tierName ?? "Bronce"} sub={`${profile?.totalSalesGenerated ?? 0} ventas · ${profile?.commissionRate ?? 10}% comisión`} icon={<Trophy size={18} />} accent="#a78bfa" />
@@ -172,25 +172,25 @@ export default function AffiliateV2SovereignPanel() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <div className="lg:col-span-5 p-6 rounded-3xl bg-[#09090d] border border-white/10 space-y-5">
                         <div className="flex items-center gap-2">
-                            <TrendingUp size={16} className="text-[#ecb613]" />
+                            <TrendingUp size={16} className="text-[#FFEEC8]" />
                             <h3 className="text-lg font-bold text-white font-syne">Split Soberano 80/10/10</h3>
                         </div>
                         <div className="space-y-2">
-                            <SplitRow label="Artista Ejecutor" pct={80} color="#ecb613" />
-                            <SplitRow label="Infraestructura EAR OS" pct={10} color="#ecb613" />
-                            <SplitRow label="Impacto VIMUME" pct={10} color="#D94F4F" />
+                            <SplitRow label="Artista Ejecutor" pct={80} color="#FFEEC8" />
+                            <SplitRow label="Infraestructura EAR OS" pct={10} color="#FFEEC8" />
+                            <SplitRow label="Impacto VIMUME" pct={10} color="#E5412D" />
                         </div>
                         <div className="p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] text-zinc-400 font-mono leading-relaxed">
                             Tu comisión ({profile?.commissionRate ?? 10}%) se devenga sobre la cuota de infraestructura EAR OS.
-                            Ejemplo base 350 € → <span className="text-[#ecb613]">{fmtEUR(data?.metrics?.projectedNextCommission ?? 35)} €</span>.
+                            Ejemplo base 350 € → <span className="text-[#FFEEC8]">{fmtEUR(data?.metrics?.projectedNextCommission ?? 35)} €</span>.
                         </div>
                     </div>
 
-                    <div className="lg:col-span-7 p-6 rounded-3xl bg-[#09090d] border border-[#ecb613]/30 space-y-5 flex flex-col justify-between">
+                    <div className="lg:col-span-7 p-6 rounded-3xl bg-[#09090d] border border-[#FFEEC8]/30 space-y-5 flex flex-col justify-between">
                         <div className="space-y-2">
                             <div className="flex items-center gap-2">
-                                <Link2 size={16} className="text-[#ecb613]" />
-                                <span className="text-[11px] font-mono text-[#ecb613] uppercase tracking-widest font-bold">
+                                <Link2 size={16} className="text-[#FFEEC8]" />
+                                <span className="text-[11px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
                                     Enlace Canónico de Atribución
                                 </span>
                             </div>
@@ -209,13 +209,13 @@ export default function AffiliateV2SovereignPanel() {
                         )}
 
                         <div className="flex flex-col sm:flex-row gap-3">
-                            <div className="flex-1 p-3 bg-black/60 border border-white/10 rounded-2xl font-mono text-xs text-[#ecb613] truncate flex items-center">
+                            <div className="flex-1 p-3 bg-black/60 border border-white/10 rounded-2xl font-mono text-xs text-[#FFEEC8] truncate flex items-center">
                                 {data?.referralLink || "Cargando enlace..."}
                             </div>
                             <button
                                 onClick={handleCopy}
                                 disabled={!data?.referralLink}
-                                className="px-6 py-3 bg-[#ecb613] hover:bg-white text-black font-black text-xs font-mono uppercase tracking-wider rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 shadow-lg shadow-[#ecb613]/20"
+                                className="px-6 py-3 bg-[#FFEEC8] hover:bg-white text-black font-black text-xs font-mono uppercase tracking-wider rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 shadow-lg shadow-[#FFEEC8]/20"
                             >
                                 {copied ? <CheckCircle2 size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
                                 <span>{copied ? "¡Copiado!" : "Copiar"}</span>
@@ -235,15 +235,15 @@ export default function AffiliateV2SovereignPanel() {
                             {metrics?.nextTier ? (
                                 <span className="text-[10px] font-mono text-zinc-400">Próximo: {metrics.nextTier.name} ({metrics.nextTier.minSales} ventas)</span>
                             ) : (
-                                <span className="text-[10px] font-mono text-[#ecb613]">Elite Máxima</span>
+                                <span className="text-[10px] font-mono text-[#FFEEC8]">Elite Máxima</span>
                             )}
                         </div>
                         <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                            <motion.div className="h-full bg-gradient-to-r from-[#ecb613] to-amber-300" initial={{ width: 0 }} animate={{ width: `${tierProgress}%` }} transition={{ duration: 0.8 }} />
+                            <motion.div className="h-full bg-gradient-to-r from-[#FFEEC8] to-amber-300" initial={{ width: 0 }} animate={{ width: `${tierProgress}%` }} transition={{ duration: 0.8 }} />
                         </div>
                         <div className="grid grid-cols-4 gap-2">
                             {data?.tierConfig.map((t) => (
-                                <div key={t.tier} className={`p-3 rounded-xl border text-center ${profile?.tier === t.tier ? "border-[#ecb613]/60 bg-[#ecb613]/10" : "border-white/5 bg-black/20"}`}>
+                                <div key={t.tier} className={`p-3 rounded-xl border text-center ${profile?.tier === t.tier ? "border-[#FFEEC8]/60 bg-[#FFEEC8]/10" : "border-white/5 bg-black/20"}`}>
                                     <p className="text-[9px] font-mono uppercase text-zinc-400">{t.name.split("—")[0].trim()}</p>
                                     <p className="text-sm font-black text-white">{t.commissionRate}%</p>
                                     <p className="text-[9px] font-mono text-zinc-500">{t.minSales} ventas</p>
@@ -266,7 +266,7 @@ export default function AffiliateV2SovereignPanel() {
                                 value={payoutAmount}
                                 onChange={(e) => setPayoutAmount(e.target.value)}
                                 aria-label="Importe a retirar en euros"
-                                className="flex-1 p-3 bg-black/60 border border-white/10 rounded-2xl font-mono text-sm text-white focus:outline-none focus:border-[#ecb613]"
+                                className="flex-1 p-3 bg-black/60 border border-white/10 rounded-2xl font-mono text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
                                 placeholder="Importe en €"
                             />
                             <button
@@ -300,7 +300,7 @@ export default function AffiliateV2SovereignPanel() {
                                     key={t}
                                     onClick={() => setTab(t)}
                                     aria-pressed={tab === t}
-                                    className={`px-4 py-2 rounded-xl text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer ${tab === t ? "bg-[#ecb613] text-black border-[#ecb613] font-bold" : "bg-black/30 border-white/10 text-zinc-400 hover:border-white/30"}`}
+                                    className={`px-4 py-2 rounded-xl text-[10px] font-mono uppercase tracking-wider border transition-all cursor-pointer ${tab === t ? "bg-[#FFEEC8] text-black border-[#FFEEC8] font-bold" : "bg-black/30 border-white/10 text-zinc-400 hover:border-white/30"}`}
                                 >
                                     {t === "ledger" ? "Ledger" : t === "referrals" ? "Referidos" : "Payouts"}
                                 </button>
@@ -362,7 +362,7 @@ function LedgerTable({ ledgers, statusColor }: { ledgers: AffiliateV2DashboardDT
                         <p className="text-xs text-zinc-400 font-mono truncate">Ref: {l.reference || l.id}</p>
                     </div>
                     <div className="text-right shrink-0">
-                        <p className="text-lg font-bold text-[#ecb613] font-mono">+{fmtEUR(l.amount)} €</p>
+                        <p className="text-lg font-bold text-[#FFEEC8] font-mono">+{fmtEUR(l.amount)} €</p>
                         <span className="text-[10px] text-zinc-500 font-mono">{new Date(l.createdAt).toLocaleDateString("es-ES")}</span>
                     </div>
                 </div>
@@ -387,7 +387,7 @@ function ReferralsTable({ referrals, statusColor }: { referrals: AffiliateV2Dash
                         <p className="text-xs text-zinc-400 font-mono">Código: {r.referralCode}</p>
                     </div>
                     <div className="text-right shrink-0">
-                        <p className="text-lg font-bold text-[#ecb613] font-mono">{fmtEUR(r.commissionDue)} €</p>
+                        <p className="text-lg font-bold text-[#FFEEC8] font-mono">{fmtEUR(r.commissionDue)} €</p>
                         <span className="text-[10px] text-zinc-500 font-mono">
                             {r.convertedAt ? `Convertido ${new Date(r.convertedAt).toLocaleDateString("es-ES")}` : "Pendiente de conversión"}
                         </span>

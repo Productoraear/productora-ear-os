@@ -44,7 +44,7 @@ export default function AnticipationWidget({ vertical, intent = '' }: Anticipati
     // 1. Chófer VIP / Vehículos Nupciales & Traslados
     if (slug.includes('coche') || slug.includes('chofer') || slug.includes('mercedes') || slug.includes('transporte-vip')) {
       return {
-        icon: <ShieldCheck className="w-5 h-5 text-[#ecb613]" />,
+        icon: <ShieldCheck className="w-5 h-5 text-[#FFEEC8]" />,
         label: 'Flota VIP & Protocolo de Gala',
         text: '¿Dudas sobre traslados o tiempos de espera? Nuestros chóferes visten traje de gala, disponen de agua y Wi-Fi 5G a bordo y monitorizan vuelos y accesos en tiempo real.',
       };
@@ -171,7 +171,7 @@ export default function AnticipationWidget({ vertical, intent = '' }: Anticipati
         >
           <div className="bg-[#09090d]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/60 rounded-2xl p-5 relative">
             {/* Ambient Glow */}
-            <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#ecb613]/15 via-transparent to-blue-500/10 pointer-events-none" />
+            <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-[#FFEEC8]/15 via-transparent to-blue-500/10 pointer-events-none" />
 
             <button
               onClick={handleDismiss}
@@ -182,11 +182,11 @@ export default function AnticipationWidget({ vertical, intent = '' }: Anticipati
             </button>
 
             <div className="flex items-start gap-4 relative z-10">
-              <div className="w-10 h-10 rounded-full bg-[#ecb613]/10 flex items-center justify-center shrink-0 border border-[#ecb613]/30">
+              <div className="w-10 h-10 rounded-full bg-[#FFEEC8]/10 flex items-center justify-center shrink-0 border border-[#FFEEC8]/30">
                 {insight.icon}
               </div>
               <div>
-                <p className="text-[10px] text-[#ecb613] font-mono font-bold mb-1 uppercase tracking-widest flex items-center gap-1.5">
+                <p className="text-[10px] text-[#FFEEC8] font-mono font-bold mb-1 uppercase tracking-widest flex items-center gap-1.5">
                   <MessageSquare className="w-3 h-3" />
                   <span>EAR OS Anticipa — {insight.label}</span>
                 </p>

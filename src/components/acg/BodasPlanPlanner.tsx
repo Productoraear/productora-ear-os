@@ -133,14 +133,14 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
             type="button"
             onClick={handleExportDossier}
             aria-label="Exportar dossier técnico ejecutivo en formato de texto"
-            className="w-full mt-4 py-4 rounded-xl bg-[#10B981] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030305] transition-all flex items-center justify-center gap-2"
+            className="w-full mt-4 py-4 rounded-xl bg-[#10B981] text-black font-black text-sm uppercase tracking-widest hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] transition-all flex items-center justify-center gap-2"
           >
             <FileDown size={16} aria-hidden="true" focusable="false" /> Exportar Dossier Técnico Ejecutivo
           </button>
         </section>
 
         <section
-          className={`rounded-2xl border p-5 ${zonesAtRisk.length > 0 ? 'border-[#D94F4F]/40 bg-[#D94F4F]/5' : 'border-emerald-500/30 bg-emerald-950/20'}`}
+          className={`rounded-2xl border p-5 ${zonesAtRisk.length > 0 ? 'border-[#E5412D]/40 bg-[#E5412D]/5' : 'border-emerald-500/30 bg-emerald-950/20'}`}
           role="status"
           aria-live="polite"
           aria-label={riskSummaryAria}
@@ -149,7 +149,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
             {zonesAtRisk.length > 0 ? (
               <AlertTriangle
                 size={18}
-                className="text-[#D94F4F] shrink-0"
+                className="text-[#E5412D] shrink-0"
                 aria-hidden="true"
                 focusable="false"
               />
@@ -199,7 +199,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
           <div
             role="img"
             aria-label={`Plano acústico de mesas. ${zonesAtRisk.length > 0 ? `${zonesAtRisk.length} mesa(s) en riesgo de superar ${acoustic.maxSplDb} dB SPL.` : `Todas las mesas conformes por debajo de ${acoustic.maxSplDb} dB SPL.`}`}
-            className="relative w-full aspect-[4/3] rounded-2xl bg-[#030305] border border-white/10 overflow-hidden"
+            className="relative w-full aspect-[4/3] rounded-2xl bg-[#080807] border border-white/10 overflow-hidden"
           >
             {/* Escenario */}
             <div
@@ -217,13 +217,13 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
                 role="img"
                 aria-label={`${zone.label}: ${zone.splExposureDb} dB SPL${zone.isTooLoud ? ', requiere reubicación' : ', conforme'}${zone.isSeniorZone ? ', zona sénior' : ''}`}
                 className={`absolute w-14 h-14 rounded-lg border flex flex-col items-center justify-center transition-all ${zone.isTooLoud
-                    ? 'border-[#D94F4F]/60 bg-[#D94F4F]/15'
+                    ? 'border-[#E5412D]/60 bg-[#E5412D]/15'
                     : 'border-emerald-500/30 bg-emerald-950/20'
                   }`}
                 style={{ left: `${zone.x}%`, top: `${zone.y}%` }}
               >
                 <span
-                  className={`font-mono text-[9px] font-bold ${zone.isTooLoud ? 'text-[#D94F4F]' : 'text-white/70'}`}
+                  className={`font-mono text-[9px] font-bold ${zone.isTooLoud ? 'text-[#E5412D]' : 'text-white/70'}`}
                   aria-hidden="true"
                 >
                   {zone.splExposureDb} dB
@@ -249,7 +249,7 @@ export default function BodasPlanPlanner({ state }: BodasPlanPlannerProps) {
               <span className="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-500/50" aria-hidden="true" /> Conforme
             </span>
             <span className="flex items-center gap-1.5" role="listitem">
-              <span className="w-3 h-3 rounded bg-[#D94F4F]/20 border border-[#D94F4F]/60" aria-hidden="true" /> Reubicar
+              <span className="w-3 h-3 rounded bg-[#E5412D]/20 border border-[#E5412D]/60" aria-hidden="true" /> Reubicar
             </span>
             <span className="flex items-center gap-1.5" role="listitem">
               <CheckCircle2 size={12} className="text-[#10B981]" aria-hidden="true" focusable="false" /> Split 80/10/10 liquidado

@@ -199,7 +199,7 @@ export default function AgendaPanel({
                 type="date"
                 value={lockDate}
                 onChange={(event) => setLockDate(event.target.value)}
-                className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 focus:border-[#ecb613]/60 focus:outline-none"
+                className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 focus:border-[#FFEEC8]/60 focus:outline-none"
               />
             </label>
             <label className="flex min-w-0 flex-1 flex-col gap-1 text-[10px] text-zinc-500">
@@ -209,7 +209,7 @@ export default function AgendaPanel({
                 value={lockClient}
                 onChange={(event) => setLockClient(event.target.value)}
                 placeholder="Nombre del cliente"
-                className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#ecb613]/60 focus:outline-none"
+                className="min-h-[44px] rounded-lg border border-white/10 bg-[#050508] px-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-[#FFEEC8]/60 focus:outline-none"
               />
             </label>
           </div>
@@ -219,7 +219,7 @@ export default function AgendaPanel({
             disabled={!canSubmit}
             className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-xs font-bold ${
               canSubmit
-                ? 'bg-[#ecb613] text-black hover:bg-[#d8a40f]'
+                ? 'bg-[#FFEEC8] text-black hover:bg-[#d8a40f]'
                 : 'cursor-not-allowed bg-white/[0.06] text-zinc-500'
             }`}
           >
@@ -228,7 +228,7 @@ export default function AgendaPanel({
           </button>
           {lockState.message ? (
             <p
-              className={`text-[11px] ${lockState.ok ? 'text-emerald-400' : 'text-[#D94F4F]'}`}
+              className={`text-[11px] ${lockState.ok ? 'text-emerald-400' : 'text-[#E5412D]'}`}
               role="status"
             >
               {lockState.message}

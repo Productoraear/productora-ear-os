@@ -179,7 +179,7 @@ export default async function MariachiNetworkPlazaPage({
     };
 
     return (
-        <main className="w-full overflow-x-hidden bg-[#030305] text-white selection:bg-[#ecb613] selection:text-black">
+        <main className="w-full overflow-x-hidden bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -201,7 +201,7 @@ export default async function MariachiNetworkPlazaPage({
                     </Link>
                     <div className="flex items-center gap-3">
                         <span className="text-white/40">Red de agrupaciones</span>
-                        <span className="font-bold text-[#ecb613]">
+                        <span className="font-bold text-[#FFEEC8]">
                             {market.name}
                         </span>
                     </div>
@@ -211,13 +211,13 @@ export default async function MariachiNetworkPlazaPage({
             <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
                 {/* HERO */}
                 <header className="mb-16">
-                    <p className="inline-flex items-center gap-2 rounded-full border border-[#ecb613]/30 bg-[#ecb613]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
                         <Music size={13} aria-hidden="true" />
                         Plaza de red · {market.name}
                     </p>
                     <h1 className="mt-6 font-syne text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
                         Tu grupo en {market.name},
-                        <span className="block text-[#ecb613]">
+                        <span className="block text-[#FFEEC8]">
                             sin pagar por adelantado.
                         </span>
                     </h1>
@@ -232,7 +232,7 @@ export default async function MariachiNetworkPlazaPage({
                         <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090d]/80 px-4 py-2 font-mono text-xs text-white/60 backdrop-blur-md">
                             <Lock
                                 size={13}
-                                className="text-[#ecb613]"
+                                className="text-[#FFEEC8]"
                                 aria-hidden="true"
                             />
                             Invitación verificada ·{' '}
@@ -256,7 +256,7 @@ export default async function MariachiNetworkPlazaPage({
                             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
                                 Modelo de cuota fija
                             </p>
-                            <p className="mt-3 font-syne text-3xl font-black text-[#D94F4F]">
+                            <p className="mt-3 font-syne text-3xl font-black text-[#E5412D]">
                                 {euro(offer.observedAnnualCostEur)}
                             </p>
                             <p className="mt-2 text-sm leading-relaxed text-white/60">
@@ -268,11 +268,11 @@ export default async function MariachiNetworkPlazaPage({
                                 «consultar».
                             </p>
                         </div>
-                        <div className="rounded-3xl border border-[#ecb613]/30 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/60">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
+                        <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/60">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
                                 Centralita de Mariachis
                             </p>
-                            <p className="mt-3 font-syne text-3xl font-black text-[#ecb613]">
+                            <p className="mt-3 font-syne text-3xl font-black text-[#FFEEC8]">
                                 {euro(offer.fixedAnnualCostEur)} fijos
                             </p>
                             <p className="mt-2 text-sm leading-relaxed text-white/60">
@@ -288,7 +288,7 @@ export default async function MariachiNetworkPlazaPage({
                     <div className="mt-4 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs leading-relaxed text-white/50">
                         <AlertCircle
                             size={15}
-                            className="mt-0.5 shrink-0 text-[#ecb613]"
+                            className="mt-0.5 shrink-0 text-[#FFEEC8]"
                             aria-hidden="true"
                         />
                         <p>
@@ -316,11 +316,11 @@ export default async function MariachiNetworkPlazaPage({
                         {offer.valueLines.map((line) => (
                             <li
                                 key={line.label}
-                                className="flex items-start gap-3 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#ecb613]/40 hover:bg-[#0d0d13]"
+                                className="flex items-start gap-3 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#0d0d13]"
                             >
                                 <Check
                                     size={16}
-                                    className="mt-0.5 shrink-0 text-[#ecb613]"
+                                    className="mt-0.5 shrink-0 text-[#FFEEC8]"
                                     aria-hidden="true"
                                 />
                                 <div>
@@ -386,7 +386,7 @@ export default async function MariachiNetworkPlazaPage({
                                         <td className="px-5 py-3 text-right font-mono text-white">
                                             {euro(format.basePrice)}
                                         </td>
-                                        <td className="px-5 py-3 text-right font-mono text-[#ecb613]">
+                                        <td className="px-5 py-3 text-right font-mono text-[#FFEEC8]">
                                             {euro(
                                                 Math.round(
                                                     format.basePrice *
@@ -408,7 +408,7 @@ export default async function MariachiNetworkPlazaPage({
                 </section>
 
                 {/* CTA */}
-                <section className="rounded-3xl border border-[#ecb613]/25 bg-gradient-to-b from-[#ecb613]/10 to-transparent p-8 backdrop-blur-md sm:p-10">
+                <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-b from-[#FFEEC8]/10 to-transparent p-8 backdrop-blur-md sm:p-10">
                     <h2 className="font-syne text-2xl font-black tracking-tight sm:text-3xl">
                         Dos formas de entrar. Elige la tuya.
                     </h2>
@@ -420,7 +420,7 @@ export default async function MariachiNetworkPlazaPage({
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                         <Link
                             href={joinHref}
-                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#ecb613] px-6 py-4 text-sm font-black uppercase tracking-wider text-black shadow-xl shadow-[#ecb613]/20 transition-all duration-300 ease-out hover:bg-amber-300"
+                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-4 text-sm font-black uppercase tracking-wider text-black shadow-xl shadow-[#FFEEC8]/20 transition-all duration-300 ease-out hover:bg-amber-300"
                         >
                             <ShieldCheck size={16} aria-hidden="true" />
                             Activar mi perfil
@@ -430,7 +430,7 @@ export default async function MariachiNetworkPlazaPage({
                             href={whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#ecb613]/50 hover:bg-white/10"
+                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-white/10"
                         >
                             <MessageCircle size={16} aria-hidden="true" />
                             Hablar por WhatsApp
@@ -441,19 +441,19 @@ export default async function MariachiNetworkPlazaPage({
                             href={`tel:${CENTRALITA_MARIACHIS_ENTITY.officialLineRaw}`}
                             className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
                         >
-                            <PhoneCall size={12} className="text-[#ecb613]" />
+                            <PhoneCall size={12} className="text-[#FFEEC8]" />
                             {CENTRALITA_MARIACHIS_ENTITY.officialLine}
                         </a>
                         <span className="inline-flex items-center gap-1.5">
-                            <Wallet size={12} className="text-[#ecb613]" />
+                            <Wallet size={12} className="text-[#FFEEC8]" />
                             {euro(offer.depositEur)} deducible al cliente
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <TrendingUp size={12} className="text-[#ecb613]" />
+                            <TrendingUp size={12} className="text-[#FFEEC8]" />
                             {artistPct} % neto al grupo
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <Lock size={12} className="text-[#ecb613]" />
+                            <Lock size={12} className="text-[#FFEEC8]" />
                             Fecha bloqueada de forma atómica
                         </span>
                     </div>

@@ -111,7 +111,7 @@ function FormattedMessageContent({ text, isUser }: { text: string; isUser: boole
                 href={href}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
-                className="my-1.5 inline-flex items-center gap-1.5 rounded-xl border border-[#ecb613]/50 bg-[#ecb613]/15 px-4 py-2 font-mono text-xs font-bold text-[#ecb613] shadow-[0_0_15px_rgba(236,182,19,0.2)] transition-all hover:scale-105 hover:bg-[#ecb613] hover:text-black"
+                className="my-1.5 inline-flex items-center gap-1.5 rounded-xl border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 font-mono text-xs font-bold text-[#FFEEC8] shadow-[0_0_15px_rgba(236,182,19,0.2)] transition-all hover:scale-105 hover:bg-[#FFEEC8] hover:text-black"
               >
                 <span>{label}</span>
               </a>
@@ -794,7 +794,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
         {/* HUD SECRETO: Pulsación sostenida de 10 segundos (pantalla táctil o ratón) */}
         {longPressProgress !== null && (
           <div
-            className="pointer-events-none fixed z-[99999] -translate-x-1/2 -translate-y-1/2 flex items-center gap-3.5 rounded-2xl border border-[#ecb613] bg-[#060609]/95 px-5 py-3.5 shadow-[0_0_50px_rgba(236,182,19,0.5)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
+            className="pointer-events-none fixed z-[99999] -translate-x-1/2 -translate-y-1/2 flex items-center gap-3.5 rounded-2xl border border-[#FFEEC8] bg-[#060609]/95 px-5 py-3.5 shadow-[0_0_50px_rgba(236,182,19,0.5)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
             style={{
               left: longPressCoords ? `${longPressCoords.x}px` : '50%',
               top: longPressCoords ? `${Math.max(70, longPressCoords.y - 75)}px` : '50%',
@@ -811,7 +811,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
                 <path
-                  className="text-[#ecb613] transition-all duration-75"
+                  className="text-[#FFEEC8] transition-all duration-75"
                   strokeDasharray={`${longPressProgress}, 100`}
                   strokeWidth="3.5"
                   strokeLinecap="round"
@@ -826,10 +826,10 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold tracking-wider text-[#ecb613]">
+                <span className="font-mono text-xs font-bold tracking-wider text-[#FFEEC8]">
                   INDUCING OMNI-AGENTS
                 </span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ecb613] animate-ping" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFEEC8] animate-ping" />
               </div>
               <div className="mt-0.5 font-mono text-[11px] text-white/70">
                 Mantén pulsado para invocar ({Math.round(longPressProgress)}%)
@@ -841,12 +841,12 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
         {/* Botón de acceso flotante discreto */}
         <button
           onClick={() => setIsOpen(true)}
-          className="hidden lg:flex fixed bottom-[10.25rem] right-6 z-[45] items-center gap-2 rounded-full border border-[#ecb613]/40 bg-[#09090d]/90 px-4 py-2.5 text-xs font-mono text-[#ecb613] shadow-[0_0_20px_rgba(236,182,19,0.25)] backdrop-blur-md transition-all hover:scale-105 hover:border-[#ecb613] hover:bg-[#12121a]"
+          className="hidden lg:flex fixed bottom-[10.25rem] right-6 z-[45] items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#09090d]/90 px-4 py-2.5 text-xs font-mono text-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.25)] backdrop-blur-md transition-all hover:scale-105 hover:border-[#FFEEC8] hover:bg-[#12121a]"
           title="Consola de Agentes (Atajos: Ctrl + Shift + A | Mantén 10s pulsado | URL: ?agent=true)"
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ecb613] opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ecb613]"></span>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFEEC8] opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFEEC8]"></span>
           </span>
           <span className="font-bold tracking-wider">OMNI-AGENTS</span>
           <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/60">Ctrl+Shift+A</kbd>
@@ -857,12 +857,12 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#ecb613]/30 bg-[#060609] shadow-[0_0_50px_rgba(0,0,0,0.9)]">
+      <div className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#FFEEC8]/30 bg-[#060609] shadow-[0_0_50px_rgba(0,0,0,0.9)]">
         {/* HEADER S-CLASS */}
         <div className="flex items-center justify-between border-b border-white/10 bg-[#0a0a0f] px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-3 w-3 items-center justify-center rounded-full bg-[#ecb613]/20">
-              <span className="h-2 w-2 rounded-full bg-[#ecb613] animate-pulse"></span>
+            <div className="flex h-3 w-3 items-center justify-center rounded-full bg-[#FFEEC8]/20">
+              <span className="h-2 w-2 rounded-full bg-[#FFEEC8] animate-pulse"></span>
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -872,8 +872,8 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                 <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
                   ONLINE
                 </span>
-                <div className="flex items-center gap-1.5 rounded-lg border border-[#ecb613]/30 bg-[#ecb613]/10 px-2 py-0.5">
-                  <span className="text-[10px] text-[#ecb613]">
+                <div className="flex items-center gap-1.5 rounded-lg border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5">
+                  <span className="text-[10px] text-[#FFEEC8]">
                     {isAudioPlaying ? '🔊' : isAudioLoading ? '⚡' : '🎙️'} Voz:
                   </span>
                   <select
@@ -885,7 +885,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                     className="bg-transparent font-mono text-[10px] text-white focus:outline-none cursor-pointer"
                     title="Selecciona la voz para las respuestas de la flota"
                   >
-                    <option value="auto" className="bg-[#0e0e16] text-[#ecb613]">
+                    <option value="auto" className="bg-[#0e0e16] text-[#FFEEC8]">
                       ✨ Auto (según Agente)
                     </option>
                     {REGISTERED_VOICES.map((v) => (
@@ -898,7 +898,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                     </option>
                   </select>
                   {isAudioLoading && (
-                    <span className="font-mono text-[9px] text-[#ecb613] animate-pulse">
+                    <span className="font-mono text-[9px] text-[#FFEEC8] animate-pulse">
                       sintetizando...
                     </span>
                   )}
@@ -942,7 +942,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                     : 'Conserjería de Espacios, Fincas & Flota de Producción'}
                 </span>
                 <span>•</span>
-                <span className="text-[#ecb613]">Reglas SSOT Activas</span>
+                <span className="text-[#FFEEC8]">Reglas SSOT Activas</span>
               </div>
             </div>
           </div>
@@ -964,7 +964,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
               <div
                 className={`max-w-[85%] rounded-2xl px-5 py-3.5 text-sm leading-relaxed shadow-lg ${
                   m.sender === 'user'
-                    ? 'rounded-tr-sm bg-gradient-to-r from-[#ecb613] to-[#d4a010] font-sans font-medium text-black'
+                    ? 'rounded-tr-sm bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] font-sans font-medium text-black'
                     : 'rounded-tl-sm border border-white/10 bg-[#0e0e16] text-white/90'
                 }`}
               >
@@ -973,7 +973,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                 {/* VISUALIZADOR DE TRAZAS EN VIVO */}
                 {m.traces && m.traces.length > 0 && (
                   <div className="mt-3.5 border-t border-white/10 pt-3">
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#ecb613]">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
                       ⚡ Trazas de Delegación en el Bus:
                     </span>
                     <div className="mt-2 space-y-1.5">
@@ -982,7 +982,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                           key={idx}
                           className="flex items-start gap-2 rounded border border-white/5 bg-black/40 p-2 font-mono text-xs text-white/70"
                         >
-                          <span className="rounded bg-[#ecb613]/20 px-1.5 py-0.5 text-[10px] text-[#ecb613]">
+                          <span className="rounded bg-[#FFEEC8]/20 px-1.5 py-0.5 text-[10px] text-[#FFEEC8]">
                             {t.message?.to ?? 'bus'}
                           </span>
                           <span className="text-white/80">
@@ -1015,8 +1015,8 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                       }}
                       className={`ml-2 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] transition-all ${
                         currentlySpeakingMsgId === m.id && (isAudioPlaying || isAudioLoading)
-                          ? 'border-[#ecb613] bg-[#ecb613]/20 text-[#ecb613] animate-pulse'
-                          : 'border-white/10 bg-white/5 text-white/60 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-[#ecb613]'
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-[#FFEEC8] animate-pulse'
+                          : 'border-white/10 bg-white/5 text-white/60 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-[#FFEEC8]'
                       }`}
                       title={currentlySpeakingMsgId === m.id && isAudioPlaying ? 'Detener locución' : 'Escuchar locución del agente'}
                     >
@@ -1031,7 +1031,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
             </div>
           ))}
           {isSending && (
-            <div className="flex items-center gap-2 font-mono text-xs text-[#ecb613] animate-pulse">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#FFEEC8] animate-pulse">
               <span>●</span>
               <span>Omni-Supervisor coordinando a los agentes en el bus...</span>
             </div>
@@ -1043,25 +1043,25 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
         <div className="flex flex-wrap gap-2 border-t border-white/10 bg-[#09090d] px-6 py-2.5">
           <button
             onClick={() => sendMessage(`¿Cómo funciona el depósito de ${DEPOSITO_STRIPE_EUR} € de Stripe (reserva segura) y por qué es 100% deducible?`)}
-            className="rounded-full border border-[#ecb613]/40 bg-[#ecb613]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ecb613] hover:bg-[#ecb613] hover:text-black transition-colors"
+            className="rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors"
           >
             🔒 Garantía Reserva Garantizada {DEPOSITO_STRIPE_EUR} € Deducible
           </button>
           <button
             onClick={() => sendMessage('Presupuesto y disponibilidad para evento corporativo de gala con sonorización y música en vivo')}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white transition-colors"
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white transition-colors"
           >
             🏛️ Producción Eventos & Gala Corporativa
           </button>
           <button
             onClick={() => sendMessage('Especificaciones técnicas del Rider acústico Bose y cumplimiento normativo Ley 37/2003')}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white transition-colors"
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white transition-colors"
           >
             🔊 Rider Acústico & Normativa Ley 37/2003
           </button>
           <button
             onClick={() => sendMessage('Protocolo clínico VIMUME 40 Hz, certificación de impacto y deducción fiscal Ley 49/2002')}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#ecb613]/50 hover:bg-[#ecb613]/10 hover:text-white transition-colors"
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70 hover:border-[#FFEEC8]/50 hover:bg-[#FFEEC8]/10 hover:text-white transition-colors"
           >
             🧠 VIMUME Impacto Clínico & Deducción Fiscal
           </button>
@@ -1081,7 +1081,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               placeholder="Habla con el Omni-Supervisor o pide asistencia a la flota (ej. 'cotiza un bolo en Méntrida')..."
-              className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-3 font-mono text-sm text-white placeholder-white/40 focus:border-[#ecb613] focus:outline-none focus:ring-1 focus:ring-[#ecb613]"
+              className="flex-1 rounded-xl border border-white/15 bg-black/60 px-4 py-3 font-mono text-sm text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none focus:ring-1 focus:ring-[#FFEEC8]"
               disabled={isSending}
               maxLength={2000}
             />
@@ -1091,7 +1091,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
               aria-label={isListening ? 'Detener micrófono' : 'Hablar con el Omni-Supervisor'}
               title={isListening ? 'Escuchando… pulsa para detener' : 'Pulsa y habla (es-ES)'}
               className={`flex h-11 w-11 items-center justify-center rounded-xl border text-lg transition-all ${
-                isListening ? 'animate-pulse border-[#D94F4F] bg-[#D94F4F]/20 text-[#D94F4F]' : 'border-white/15 bg-black/60 text-white/70 hover:border-[#ecb613] hover:text-[#ecb613]'
+                isListening ? 'animate-pulse border-[#E5412D] bg-[#E5412D]/20 text-[#E5412D]' : 'border-white/15 bg-black/60 text-white/70 hover:border-[#FFEEC8] hover:text-[#FFEEC8]'
               }`}
             >
               🎙
@@ -1110,7 +1110,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
               title={speakReplies ? 'Voz de respuesta: ON (pulsa para silenciar)' : 'Voz de respuesta: OFF (pulsa para activar)'}
               className={`flex h-11 w-11 items-center justify-center rounded-xl border text-lg transition-all ${
                 speakReplies
-                  ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]'
+                  ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]'
                   : 'border-white/15 bg-black/60 text-white/40'
               }`}
             >
@@ -1119,14 +1119,14 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
             <button
               type="submit"
               disabled={isSending || !inputMessage.trim()}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4a010] px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-black transition-all hover:scale-105 disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-black transition-all hover:scale-105 disabled:opacity-50"
             >
               <span>ENVIAR</span>
               <span>➔</span>
             </button>
           </form>
           {(micError || isListening) && (
-            <div className={`mt-2 font-mono text-[11px] ${micError ? 'text-[#D94F4F]' : 'text-[#ecb613]'}`}>
+            <div className={`mt-2 font-mono text-[11px] ${micError ? 'text-[#E5412D]' : 'text-[#FFEEC8]'}`}>
               {micError || '🎙 Escuchando… habla ahora; se enviará solo al terminar.'}
             </div>
           )}

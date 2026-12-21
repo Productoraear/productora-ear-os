@@ -78,26 +78,26 @@ function SovereignLoginContent() {
   if (isHydrating) {
     return (
       <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-[#ecb613] animate-spin" />
+        <Loader2 className="w-8 h-8 text-[#FFEEC8] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center p-6 font-sans relative overflow-hidden selection:bg-[#FFEEC8] selection:text-black">
       
       {/* Fondo Aura Onyx */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ecb613]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#FFEEC8]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-4xl text-center space-y-10">
         
         {/* Cabecera Estratégica */}
         <div className="space-y-4">
-          <div className="w-16 h-16 bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-full flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(236,182,19,0.2)]">
-            <Lock className="w-8 h-8 text-[#ecb613]" />
+          <div className="w-16 h-16 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(236,182,19,0.2)]">
+            <Lock className="w-8 h-8 text-[#FFEEC8]" />
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            IDENTIDAD <span className="text-[#ecb613]">VIMUME</span>
+            IDENTIDAD <span className="text-[#FFEEC8]">VIMUME</span>
           </h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
             No buscamos clientes, buscamos socios estratégicos. Seré tu cómplice en cada fase de la producción, garantizando cero fricción técnica y ejecución impecable. Selecciona tu vector de entrada.
@@ -171,16 +171,16 @@ function ArchetypeCard({
       onClick={onClick}
       className={`relative group p-6 rounded-2xl border text-left transition-all duration-300 overflow-hidden cursor-pointer ${
         isSelected 
-          ? 'bg-[#ecb613]/10 border-[#ecb613]/50 shadow-[0_0_40px_rgba(236,182,19,0.15)] scale-105' 
+          ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/50 shadow-[0_0_40px_rgba(236,182,19,0.15)] scale-105' 
           : 'bg-[#0a0a0c] border-white/5 hover:border-white/20 hover:bg-white/5'
       }`}
     >
-      <div className={`absolute top-0 left-0 w-1 h-full transition-colors duration-300 ${isSelected ? 'bg-[#ecb613]' : 'bg-transparent group-hover:bg-white/20'}`} />
+      <div className={`absolute top-0 left-0 w-1 h-full transition-colors duration-300 ${isSelected ? 'bg-[#FFEEC8]' : 'bg-transparent group-hover:bg-white/20'}`} />
       <div className="flex justify-between items-center">
-        <div className={`p-3 rounded-xl ${isSelected ? 'bg-[#ecb613]/20 text-[#ecb613]' : 'bg-white/5 text-slate-400'}`}>
+        <div className={`p-3 rounded-xl ${isSelected ? 'bg-[#FFEEC8]/20 text-[#FFEEC8]' : 'bg-white/5 text-slate-400'}`}>
           {icon}
         </div>
-        {isSelected && <ArrowRight className="w-5 h-5 text-[#ecb613]" />}
+        {isSelected && <ArrowRight className="w-5 h-5 text-[#FFEEC8]" />}
       </div>
       <h3 className={`text-lg font-extrabold mt-6 tracking-wide ${isSelected ? 'text-white' : 'text-slate-300'}`}>
         {title}
@@ -194,7 +194,7 @@ export default function SovereignLogin() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-[#ecb613] animate-spin" />
+        <Loader2 className="w-8 h-8 text-[#FFEEC8] animate-spin" />
       </div>
     }>
       <SovereignLoginContent />

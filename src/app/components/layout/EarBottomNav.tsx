@@ -25,7 +25,7 @@ const EarBottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full bg-[#0A0A0A]/95 backdrop-blur-xl border-t border-[#D4AF37]/20 px-6 py-2.5 flex justify-between items-center z-40 rounded-t-2xl shadow-2xl">
+    <nav className="fixed bottom-0 left-0 w-full bg-[#11110F]/95 backdrop-blur-xl border-t border-[#FFEEC8]/20 px-6 py-2.5 flex justify-between items-center z-40 rounded-t-2xl shadow-2xl">
       {items.map((item) => {
         const isActive = pathname === item.href || pathname.startsWith(item.href);
         return (

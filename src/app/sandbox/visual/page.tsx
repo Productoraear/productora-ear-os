@@ -7,11 +7,11 @@ export const metadata = {
         "Galería S-Class de demostraciones WebGL: three, @react-three/fiber, @react-three/drei y shadergradient.",
 };
 
-const ACCENT = "#ecb613";
+const ACCENT = "#FFEEC8";
 
 export default function VisualSandboxIndexPage() {
     return (
-        <main className="min-h-screen bg-[#030305] px-6 py-16 text-white w-full overflow-x-hidden">
+        <main className="min-h-screen bg-[#080807] px-6 py-16 text-white w-full overflow-x-hidden">
             <div className="mx-auto max-w-6xl">
                 <header className="mb-14 border-b border-white/10 pb-8">
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-cyan-300">

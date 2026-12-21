@@ -362,7 +362,7 @@ function buildGeoBlockHtml(): string {
       align-items: center;
       justify-content: center;
       padding: 12px 24px;
-      background: #ecb613;
+      background: #FFEEC8;
       color: #000000;
       font-weight: 700;
       font-size: 13px;

@@ -52,7 +52,7 @@ export default function FourteenPartidasBudgetEngine({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-[#ecb613]" />
+            <Sliders className="w-4 h-4 text-[#FFEEC8]" />
             <h3 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
               Motor de las 14 Partidas Cardinales (Rebalanceo con Candados 🔒)
             </h3>
@@ -68,7 +68,7 @@ export default function FourteenPartidasBudgetEngine({
             <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400">
               Presupuesto Total
             </span>
-            <span className="font-mono text-lg font-black text-[#ecb613]">
+            <span className="font-mono text-lg font-black text-[#FFEEC8]">
               {formatEur(totalBudgetEur)}
             </span>
           </div>
@@ -99,7 +99,7 @@ export default function FourteenPartidasBudgetEngine({
             step={500}
             value={totalBudgetEur}
             onChange={(e) => onTotalBudgetChange(Number(e.target.value))}
-            className="w-full accent-[#ecb613] cursor-pointer"
+            className="w-full accent-[#FFEEC8] cursor-pointer"
           />
           <span className="font-mono text-xs font-bold text-white shrink-0 min-w-[70px] text-right">
             {formatEur(totalBudgetEur)}
@@ -118,7 +118,7 @@ export default function FourteenPartidasBudgetEngine({
               key={item.id}
               className={`p-2.5 rounded-2xl border transition-all ${
                 item.locked
-                  ? 'bg-[#ecb613]/[0.06] border-[#ecb613]/40'
+                  ? 'bg-[#FFEEC8]/[0.06] border-[#FFEEC8]/40'
                   : 'bg-white/[0.02] border-white/5 hover:border-white/15'
               }`}
             >
@@ -130,7 +130,7 @@ export default function FourteenPartidasBudgetEngine({
                     title={item.locked ? 'Partida bloqueada (clic para liberar)' : 'Bloquear partida al céntimo'}
                     className={`p-1 rounded-lg transition-colors ${
                       item.locked
-                        ? 'bg-[#ecb613] text-black shadow-[0_0_10px_rgba(236,182,19,0.4)]'
+                        ? 'bg-[#FFEEC8] text-black shadow-[0_0_10px_rgba(236,182,19,0.4)]'
                         : 'text-zinc-500 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -143,7 +143,7 @@ export default function FourteenPartidasBudgetEngine({
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-[10px] font-mono text-zinc-400">{percent}%</span>
-                  <span className="font-mono text-xs font-bold text-[#ecb613]">
+                  <span className="font-mono text-xs font-bold text-[#FFEEC8]">
                     {formatEur(amountEur)}
                   </span>
                 </div>
@@ -159,13 +159,13 @@ export default function FourteenPartidasBudgetEngine({
                   disabled={item.locked}
                   value={amountEur}
                   onChange={(e) => onPartidaAmountChange(item.id, Number(e.target.value))}
-                  className={`w-full accent-[#ecb613] cursor-pointer ${
+                  className={`w-full accent-[#FFEEC8] cursor-pointer ${
                     item.locked ? 'opacity-40 cursor-not-allowed' : ''
                   }`}
                 />
                 <Link
                   href={item.catalogHref}
-                  className="shrink-0 text-[10px] font-mono text-zinc-400 hover:text-[#ecb613] flex items-center gap-0.5 transition-colors"
+                  className="shrink-0 text-[10px] font-mono text-zinc-400 hover:text-[#FFEEC8] flex items-center gap-0.5 transition-colors"
                 >
                   <span>{item.ctaLabel}</span>
                   <ExternalLink className="w-2.5 h-2.5" />
@@ -185,12 +185,12 @@ export default function FourteenPartidasBudgetEngine({
               placeholder="Ej: Carroza de Época, Fuegos Artificiales..."
               value={customNameInput}
               onChange={(e) => setCustomNameInput(e.target.value)}
-              className="flex-1 px-3 py-1.5 rounded-xl bg-black/60 border border-white/20 text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+              className="flex-1 px-3 py-1.5 rounded-xl bg-black/60 border border-white/20 text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               autoFocus
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-xl bg-[#ecb613] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#ffd24d] transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#ffd24d] transition-colors"
             >
               Añadir
             </button>
@@ -206,9 +206,9 @@ export default function FourteenPartidasBudgetEngine({
           <button
             type="button"
             onClick={() => setIsAddingCustom(true)}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-[#ecb613] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-[#FFEEC8] transition-colors"
           >
-            <Plus className="w-3.5 h-3.5 text-[#ecb613]" />
+            <Plus className="w-3.5 h-3.5 text-[#FFEEC8]" />
             <span>¿Necesitas una partida especial? + Añadir Partida Personalizada</span>
           </button>
         )}

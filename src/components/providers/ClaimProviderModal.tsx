@@ -147,10 +147,10 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="w-full max-w-xl bg-[#0a0a0f] border border-[#ecb613]/30 rounded-[2.5rem] p-6 sm:p-10 relative overflow-hidden shadow-[0_0_80px_rgba(236,182,19,0.15)] text-white"
+          className="w-full max-w-xl bg-[#0a0a0f] border border-[#FFEEC8]/30 rounded-[2.5rem] p-6 sm:p-10 relative overflow-hidden shadow-[0_0_80px_rgba(236,182,19,0.15)] text-white"
         >
           {/* Background Glow */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ecb613]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFEEC8]/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Close Button */}
           <button
@@ -162,13 +162,13 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
 
           {/* Header */}
           <div className="space-y-2 mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-mono uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
               <ShieldCheck size={14} />
               <span>PROTOCOLO S-CLASS // VERIFICACIÓN EN 2 PASOS</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne tracking-tight">
-              Reclamar Ficha de <span className="text-[#ecb613]">{provider.name}</span>
+              Reclamar Ficha de <span className="text-[#FFEEC8]">{provider.name}</span>
             </h2>
 
             <p className="text-xs text-zinc-400 font-light leading-relaxed">
@@ -178,12 +178,12 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
 
           {/* Progress Indicator */}
           <div className="flex items-center justify-between gap-2 mb-6 p-2 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] font-mono">
-            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${step >= 1 ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-500'}`}>
+            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${step >= 1 ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-500'}`}>
               <span>1</span>
               <span>Identificación</span>
             </div>
             <div className="h-0.5 flex-1 bg-white/10" />
-            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${step >= 2 ? 'bg-[#ecb613] text-black font-bold' : 'text-zinc-500'}`}>
+            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${step >= 2 ? 'bg-[#FFEEC8] text-black font-bold' : 'text-zinc-500'}`}>
               <span>2</span>
               <span>Código 2FA</span>
             </div>
@@ -207,14 +207,14 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono uppercase text-zinc-400">Nombre del Titular / Gerente *</label>
                   <div className="relative">
-                    <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                    <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                     <input
                       required
                       type="text"
                       value={formData.contactName}
                       onChange={e => setFormData({ ...formData, contactName: e.target.value })}
                       placeholder="Ej. Roberto Sánchez"
-                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none"
+                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none"
                     />
                   </div>
                 </div>
@@ -222,14 +222,14 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono uppercase text-zinc-400">NIF / CIF de la Empresa *</label>
                   <div className="relative">
-                    <FileText size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                    <FileText size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                     <input
                       required
                       type="text"
                       value={formData.cifNif}
                       onChange={e => setFormData({ ...formData, cifNif: e.target.value })}
                       placeholder="B-12345678"
-                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -237,14 +237,14 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono uppercase text-zinc-400">Email Corporativo *</label>
                   <div className="relative">
-                    <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                    <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                     <input
                       required
                       type="email"
                       value={formData.corporateEmail}
                       onChange={e => setFormData({ ...formData, corporateEmail: e.target.value })}
                       placeholder="contacto@tuempresa.es"
-                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -252,14 +252,14 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-mono uppercase text-zinc-400">Teléfono Móvil (WhatsApp 2FA) *</label>
                   <div className="relative">
-                    <Phone size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ecb613]" />
+                    <Phone size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FFEEC8]" />
                     <input
                       required
                       type="tel"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+34 600 000 000"
-                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                      className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -274,7 +274,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                     value={formData.officialWebsite}
                     onChange={e => setFormData({ ...formData, officialWebsite: e.target.value })}
                     placeholder="https://www.tuempresa.es"
-                    className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#ecb613] outline-none font-mono"
+                    className="w-full bg-[#12121a] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-white placeholder:text-zinc-600 focus:border-[#FFEEC8] outline-none font-mono"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-black uppercase tracking-wider text-xs font-syne transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2 mt-4"
+                className="w-full py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase tracking-wider text-xs font-syne transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 mt-4"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                 <span>Enviar Código de Verificación en 2 Pasos</span>
@@ -303,7 +303,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 </p>
                 <div className="p-2.5 rounded-xl bg-black/60 border border-white/10 flex items-center justify-between font-mono text-xs">
                   <span className="text-zinc-400">Código de Demostración:</span>
-                  <span className="text-[#ecb613] font-black tracking-widest text-base">{generatedOtp}</span>
+                  <span className="text-[#FFEEC8] font-black tracking-widest text-base">{generatedOtp}</span>
                 </div>
               </div>
 
@@ -318,7 +318,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                   value={inputOtp}
                   onChange={e => setInputOtp(e.target.value.trim())}
                   placeholder="000000"
-                  className="w-48 mx-auto text-center tracking-[0.4em] text-2xl font-mono font-black bg-[#12121a] border-2 border-[#ecb613] rounded-2xl py-3 text-white focus:outline-none focus:ring-4 focus:ring-[#ecb613]/20"
+                  className="w-48 mx-auto text-center tracking-[0.4em] text-2xl font-mono font-black bg-[#12121a] border-2 border-[#FFEEC8] rounded-2xl py-3 text-white focus:outline-none focus:ring-4 focus:ring-[#FFEEC8]/20"
                 />
               </div>
 
@@ -333,7 +333,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <button
                   type="submit"
                   disabled={loading || inputOtp.length < 6}
-                  className="w-2/3 py-3.5 rounded-2xl bg-[#ecb613] hover:bg-amber-400 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#ecb613]/20 flex items-center justify-center gap-2"
+                  className="w-2/3 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 size={16} className="animate-spin" /> : <BadgeCheck size={16} />}
                   <span>Validar y Activar Ficha</span>
@@ -365,11 +365,11 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-left font-mono text-xs space-y-1.5 max-w-sm mx-auto">
                 <div className="flex justify-between text-zinc-400">
                   <span>Token de Atribución:</span>
-                  <span className="text-[#ecb613] truncate max-w-[150px]">{claimToken}</span>
+                  <span className="text-[#FFEEC8] truncate max-w-[150px]">{claimToken}</span>
                 </div>
                 <div className="flex justify-between text-zinc-400">
                   <span>Estado:</span>
-                  <span className={agentReceipt?.qualified ? 'text-[#ecb613] font-bold' : 'text-rose-300 font-bold'}>
+                  <span className={agentReceipt?.qualified ? 'text-[#FFEEC8] font-bold' : 'text-rose-300 font-bold'}>
                     {agentReceipt
                       ? agentReceipt.qualified
                         ? 'COMPLIANCE_OK_PENDIENTE_VALIDACION'
@@ -385,7 +385,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
 
               <button
                 onClick={handleResetAndClose}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#ecb613] to-amber-500 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#ecb613]/20"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20"
               >
                 Cerrar y Volver al Directorio
               </button>

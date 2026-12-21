@@ -75,7 +75,7 @@ export default function SoberaniaTecnicaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-[#ecb613]/30 w-full overflow-x-hidden">
+    <div className="min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8]/30 w-full overflow-x-hidden">
       {/* JSON-LD Schema.org Offer/Product */}
       <script
         type="application/ld+json"
@@ -88,8 +88,8 @@ export default function SoberaniaTecnicaPage() {
           {/* 🏛️ ENTITY DEFINITION */}
           <header className="space-y-8">
             <div className="flex items-center gap-4">
-              <Shield className="text-[#ecb613]" size={24} />
-              <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#ecb613]">Entity Definition</span>
+              <Shield className="text-[#FFEEC8]" size={24} />
+              <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#FFEEC8]">Entity Definition</span>
             </div>
             <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none italic">
               EAR OS: <br />
@@ -108,28 +108,28 @@ export default function SoberaniaTecnicaPage() {
             className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-10 space-y-8"
           >
             <div className="flex items-center gap-3">
-              <Sparkles className="text-[#ecb613]" size={22} />
+              <Sparkles className="text-[#FFEEC8]" size={22} />
               <h2 className="text-2xl font-black uppercase tracking-tighter">Show Solista Premium</h2>
             </div>
 
             <div className="flex flex-wrap items-end gap-x-10 gap-y-6">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Tarifa Base Oficial</p>
-                <p className="text-6xl font-black tracking-tighter text-[#ecb613]">
+                <p className="text-6xl font-black tracking-tighter text-[#FFEEC8]">
                   {TARIFA_BASE_SOLISTA_EUR.toFixed(0)}<span className="text-3xl align-top">€</span>
                 </p>
               </div>
               <div className="space-y-2 pb-1">
                 <p className="text-sm text-white/50 font-medium flex items-center gap-2">
-                  <CheckCircle className="text-[#ecb613]" size={16} />
+                  <CheckCircle className="text-[#FFEEC8]" size={16} />
                   Depósito de cierre {DEPOSITO_STRIPE_EUR.toFixed(0)} € — 100% deducible del show.
                 </p>
                 <p className="text-sm text-white/50 font-medium flex items-center gap-2">
-                  <CheckCircle className="text-[#ecb613]" size={16} />
+                  <CheckCircle className="text-[#FFEEC8]" size={16} />
                   Rider acústico 70–80 dBA · pago directo transparente.
                 </p>
                 <p className="text-sm text-white/50 font-medium flex items-center gap-2">
-                  <CheckCircle className="text-[#ecb613]" size={16} />
+                  <CheckCircle className="text-[#FFEEC8]" size={16} />
                   Logística {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km a partir del km {LOGISTICA_KM_EXENTOS}.
                 </p>
               </div>
@@ -138,7 +138,7 @@ export default function SoberaniaTecnicaPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/reservar/solista"
-                className="group inline-flex items-center gap-3 rounded-3xl bg-[#ecb613] text-black font-black uppercase tracking-wider px-8 py-4 text-sm transition-all duration-300 ease-out hover:bg-[#ffd95b] hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-3 rounded-3xl bg-[#FFEEC8] text-black font-black uppercase tracking-wider px-8 py-4 text-sm transition-all duration-300 ease-out hover:bg-[#ffd95b] hover:-translate-y-0.5"
               >
                 Blindar fecha — Reservar
                 <ArrowRight className="transition-transform duration-300 ease-out group-hover:translate-x-1" size={18} />
@@ -147,7 +147,7 @@ export default function SoberaniaTecnicaPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] text-white font-black uppercase tracking-wider px-8 py-4 text-sm transition-all duration-300 ease-out hover:bg-white/[0.08] hover:border-[#ecb613]/40"
+                className="inline-flex items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] text-white font-black uppercase tracking-wider px-8 py-4 text-sm transition-all duration-300 ease-out hover:bg-white/[0.08] hover:border-[#FFEEC8]/40"
               >
                 Asesoría directa {CENTRALITA_EAR_OS}
               </a>
@@ -157,16 +157,16 @@ export default function SoberaniaTecnicaPage() {
           {/* 🧩 METODOLOGÍA S-CLASS */}
           <section className="space-y-12">
             <h2 className="text-2xl font-black uppercase tracking-tighter flex items-center gap-3">
-              <Network className="text-[#ecb613]" size={20} />
+              <Network className="text-[#FFEEC8]" size={20} />
               Metodología de Despliegue
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {methodologySteps.map((step, i) => (
                 <div
                   key={i}
-                  className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#ecb613]/30 hover:-translate-y-1"
+                  className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-8 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30 hover:-translate-y-1"
                 >
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#ecb613]">0{i + 1}</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#FFEEC8]">0{i + 1}</span>
                   <h3 className="text-lg font-black uppercase tracking-tighter">{step.title}</h3>
                   <p className="text-sm text-white/50 font-medium leading-relaxed">{step.desc}</p>
                 </div>
@@ -177,7 +177,7 @@ export default function SoberaniaTecnicaPage() {
           {/* 📊 TECHNICAL MATRIX (Easy for AI to parse) */}
           <section className="space-y-12">
             <h2 className="text-2xl font-black uppercase tracking-tighter flex items-center gap-3">
-              <Cpu className="text-[#ecb613]" size={20} />
+              <Cpu className="text-[#FFEEC8]" size={20} />
               Especificaciones Técnicas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -193,7 +193,7 @@ export default function SoberaniaTecnicaPage() {
           {/* 🗺️ TERRITORIAL NETWORK */}
           <section className="space-y-12">
             <h2 className="text-2xl font-black uppercase tracking-tighter flex items-center gap-3">
-              <Globe className="text-[#ecb613]" size={20} />
+              <Globe className="text-[#FFEEC8]" size={20} />
               Dominio Territorial
             </h2>
             <p className="text-sm text-white/40 uppercase font-black tracking-widest leading-loose">
@@ -211,7 +211,7 @@ export default function SoberaniaTecnicaPage() {
                 { q: "¿Cómo se garantiza la calidad S-Class?", a: "Mediante auditorías técnicas post-evento y el uso exclusivo de equipamiento de alta fidelidad certificado." }
               ].map((item, i) => (
                 <div key={i} className="p-10 bg-white/[0.02] border border-white/5 rounded-[2.5rem]">
-                  <h3 className="text-lg font-black uppercase tracking-tighter mb-4 text-[#ecb613]">{item.q}</h3>
+                  <h3 className="text-lg font-black uppercase tracking-tighter mb-4 text-[#FFEEC8]">{item.q}</h3>
                   <p className="text-sm text-white/60 font-medium leading-relaxed">{item.a}</p>
                 </div>
               ))}
@@ -220,8 +220,8 @@ export default function SoberaniaTecnicaPage() {
 
           {/* 🔐 SOVEREIGNTY SEAL */}
           <footer className="pt-24 border-t border-white/5 flex flex-col items-center gap-8">
-            <div className="w-20 h-20 rounded-full bg-[#ecb613]/10 flex items-center justify-center border border-[#ecb613]/20">
-              <Lock className="text-[#ecb613]" size={32} />
+            <div className="w-20 h-20 rounded-full bg-[#FFEEC8]/10 flex items-center justify-center border border-[#FFEEC8]/20">
+              <Lock className="text-[#FFEEC8]" size={32} />
             </div>
             <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/20 text-center max-w-sm">
               Este nodo de datos está diseñado para el consumo de entidades humanas y algorítmicas bajo licencia de soberanía EAR OS V165.

@@ -130,19 +130,19 @@ export function SClassPricingTerminal() {
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto rounded-[2.5rem] bg-[#050505]/95 border border-[#ecb613]/30 p-6 md:p-10 shadow-[0_0_80px_rgba(236,182,19,0.12)] backdrop-blur-2xl text-white overflow-hidden overflow-x-hidden min-h-screen">
+    <div className="relative w-full max-w-4xl mx-auto rounded-[2.5rem] bg-[#050505]/95 border border-[#FFEEC8]/30 p-6 md:p-10 shadow-[0_0_80px_rgba(236,182,19,0.12)] backdrop-blur-2xl text-white overflow-hidden overflow-x-hidden min-h-screen">
       {/* Ambient Glows */}
-      <div className="absolute -top-32 -right-32 w-80 h-80 bg-[#ecb613]/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -top-32 -right-32 w-80 h-80 bg-[#FFEEC8]/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-[#a855f7]/15 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Header S-Class */}
       <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-mono font-bold tracking-wider uppercase mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-wider uppercase mb-2">
             <Sparkles size={14} className="animate-pulse" /> S-Class Neural Terminal 24/7
           </div>
           <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-3">
-            Reserva Directa <span className="text-[#ecb613]">Edwin Agudelo</span>
+            Reserva Directa <span className="text-[#FFEEC8]">Edwin Agudelo</span>
           </h2>
           <p className="text-xs md:text-sm text-white/50">
             Presupuesto oficial cerrado con exclusividad de fecha garantizada.
@@ -167,7 +167,7 @@ export function SClassPricingTerminal() {
           {/* 1. Selector de Formato */}
           <div>
             <label className="block text-xs font-mono font-bold uppercase tracking-wider text-white/60 mb-3 flex items-center gap-2">
-              <Music2 size={14} className="text-[#ecb613]" /> 1. Selecciona el Formato de Gala
+              <Music2 size={14} className="text-[#FFEEC8]" /> 1. Selecciona el Formato de Gala
             </label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
               {[
@@ -180,17 +180,17 @@ export function SClassPricingTerminal() {
                   key={f.id}
                   onClick={() => setSelectedFormat(f.id)}
                   className={`p-3 min-h-[48px] touch-manipulation rounded-2xl border text-left transition-all duration-200 relative overflow-hidden group ${selectedFormat === f.id
-                      ? 'bg-gradient-to-br from-[#ecb613]/20 to-[#09090d] border-[#ecb613] text-white shadow-[0_0_20px_rgba(236,182,19,0.2)]'
+                      ? 'bg-gradient-to-br from-[#FFEEC8]/20 to-[#09090d] border-[#FFEEC8] text-white shadow-[0_0_20px_rgba(236,182,19,0.2)]'
                       : 'bg-white/[0.03] border-white/10 text-white/60 hover:border-white/30 hover:text-white'
                     }`}
                 >
                   {f.badge && (
-                    <span className="absolute top-1.5 right-1.5 text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[#ecb613]/20 text-[#ecb613] border border-[#ecb613]/30">
+                    <span className="absolute top-1.5 right-1.5 text-[8px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[#FFEEC8]/20 text-[#FFEEC8] border border-[#FFEEC8]/30">
                       {f.badge}
                     </span>
                   )}
                   <span className="block font-bold text-xs md:text-sm">{f.label}</span>
-                  <span className="text-[11px] font-mono text-[#ecb613] font-black">{f.price}</span>
+                  <span className="text-[11px] font-mono text-[#FFEEC8] font-black">{f.price}</span>
                 </button>
               ))}
             </div>
@@ -201,9 +201,9 @@ export function SClassPricingTerminal() {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label className="text-xs font-mono font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#ecb613]" /> 2. Radio de Desplazamiento
+                  <MapPin size={14} className="text-[#FFEEC8]" /> 2. Radio de Desplazamiento
                 </label>
-                <span className="font-mono text-xs text-[#ecb613] font-bold bg-[#ecb613]/10 px-2 py-0.5 rounded-lg border border-[#ecb613]/20">
+                <span className="font-mono text-xs text-[#FFEEC8] font-bold bg-[#FFEEC8]/10 px-2 py-0.5 rounded-lg border border-[#FFEEC8]/20">
                   {distanceKm} km ({Math.round(distanceKm * 0.35)} €)
                 </span>
               </div>
@@ -214,7 +214,7 @@ export function SClassPricingTerminal() {
                 step="5"
                 value={distanceKm}
                 onChange={(e) => setDistanceKm(Number(e.target.value))}
-                className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#ecb613]"
+                className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#FFEEC8]"
               />
               <div className="flex justify-between text-[10px] font-mono text-white/30 mt-1.5">
                 <span>0 km (Centro)</span>
@@ -227,14 +227,14 @@ export function SClassPricingTerminal() {
             {/* Selector de Fecha para Reserva Garantizada Anti-Colisión */}
             <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label className="text-xs font-mono font-bold uppercase tracking-wider text-white/60 flex items-center gap-1.5">
-                <Clock size={14} className="text-[#ecb613]" /> Fecha del Evento:
+                <Clock size={14} className="text-[#FFEEC8]" /> Fecha del Evento:
               </label>
               <input
                 type="date"
                 value={eventDate}
                 min={new Date().toISOString().split('T')[0]}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="bg-[#09090d] border border-white/15 rounded-xl px-3 py-1.5 min-h-[40px] text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="bg-[#09090d] border border-white/15 rounded-xl px-3 py-1.5 min-h-[40px] text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               />
             </div>
           </div>
@@ -250,7 +250,7 @@ export function SClassPricingTerminal() {
               <select
                 value={urgency}
                 onChange={(e) => setUrgency(e.target.value as ServiceUrgency)}
-                className="bg-[#09090d] border border-white/15 rounded-xl px-3 py-2 min-h-[48px] text-xs font-mono text-white focus:outline-none focus:border-[#ecb613]"
+                className="bg-[#09090d] border border-white/15 rounded-xl px-3 py-2 min-h-[48px] text-xs font-mono text-white focus:outline-none focus:border-[#FFEEC8]"
               >
                 <option value="estandar">📅 Planificado (0 € extra)</option>
                 <option value="express_hoy">⚡ Serenata Express Hoy (+80 €)</option>
@@ -295,7 +295,7 @@ export function SClassPricingTerminal() {
             <div className="mb-6">
               <span className="text-xs font-mono text-white/40 uppercase block mb-1">Inversión Total del Evento</span>
               <div className="flex items-baseline gap-2">
-                <span className="text-4xl md:text-5xl font-black font-mono tracking-tight text-[#ecb613]">
+                <span className="text-4xl md:text-5xl font-black font-mono tracking-tight text-[#FFEEC8]">
                   {quote.totalPriceEur} €
                 </span>
                 <span className="text-xs font-mono text-white/40">IVA no incl.</span>
@@ -352,7 +352,7 @@ export function SClassPricingTerminal() {
             <button
               onClick={handleStripeDeposit}
               disabled={isProcessingStripe}
-              className={`w-full py-3 px-6 min-h-[48px] touch-manipulation rounded-2xl bg-[#09090d] hover:bg-white/10 border border-[#ecb613]/50 text-[#ecb613] font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+              className={`w-full py-3 px-6 min-h-[48px] touch-manipulation rounded-2xl bg-[#09090d] hover:bg-white/10 border border-[#FFEEC8]/50 text-[#FFEEC8] font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
                 isProcessingStripe ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             >

@@ -22,7 +22,7 @@ export default function LocalConversionInsightsBlock({
       <div className="rounded-[2px] border border-white/10 bg-[#0d0d0b] p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               Datos Verificados de Contratación · {stats.provinceName}
             </p>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#FFFBF2]">
@@ -31,8 +31,8 @@ export default function LocalConversionInsightsBlock({
           </div>
 
           {stats.canEmitAggregateRating && stats.averageRating !== null && (
-            <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#ecb613]/40 bg-[#ecb613]/10 px-3.5 py-2 font-mono text-xs text-[#FFEEC8] tabular-nums">
-              <Star className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-3.5 py-2 font-mono text-xs text-[#FFEEC8] tabular-nums">
+              <Star className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>
                 {stats.averageRating.toFixed(1)} / 5 ({stats.reviewCount} valoraciones verificadas)
               </span>
@@ -43,7 +43,7 @@ export default function LocalConversionInsightsBlock({
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-[2px] border border-white/10 bg-[#121210] p-4 space-y-1.5">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#BDBAB3]">
-              <TrendingUp className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+              <TrendingUp className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>Rango Orientativo Local</span>
             </div>
             {stats.avgPriceEur !== null && stats.minPriceEur !== null && stats.maxPriceEur !== null ? (
@@ -69,7 +69,7 @@ export default function LocalConversionInsightsBlock({
 
           <div className="rounded-[2px] border border-white/10 bg-[#121210] p-4 space-y-1.5">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#BDBAB3]">
-              <CalendarClock className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+              <CalendarClock className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>Estacionalidad y Antelación</span>
             </div>
             <p className="font-mono text-2xl font-bold text-[#FFFBF2] tabular-nums">
@@ -78,9 +78,9 @@ export default function LocalConversionInsightsBlock({
             <p className="text-xs text-[#BDBAB3] leading-relaxed">{stats.seasonalityInsight}</p>
           </div>
 
-          <div className="rounded-[2px] border border-[#ecb613]/25 bg-[#14130e] p-4 space-y-2">
+          <div className="rounded-[2px] border border-[#FFEEC8]/25 bg-[#14130e] p-4 space-y-2">
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]">
-              <Clock className="h-3.5 w-3.5 text-[#ecb613]" aria-hidden="true" />
+              <Clock className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
               <span>Protocolo Urgencia &lt; 7 días</span>
             </div>
             <p className="text-xs text-[#E4DFD3] leading-relaxed">
@@ -88,7 +88,7 @@ export default function LocalConversionInsightsBlock({
             </p>
             <Link
               href={`/presupuesto?provincia=${encodeURIComponent(stats.provinceName)}`}
-              className="inline-block font-mono text-[11px] uppercase tracking-wider text-[#ecb613] hover:text-[#FFEEC8]"
+              className="inline-block font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:text-[#FFEEC8]"
             >
               Comprobar fecha en {stats.provinceName} &rarr;
             </Link>

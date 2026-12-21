@@ -135,7 +135,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-white/10 pb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[10px] font-mono font-black uppercase tracking-[0.3em] text-[#ecb613] bg-[#ecb613]/10 px-3 py-1 rounded-full border border-[#ecb613]/30">
+            <span className="text-[10px] font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8] bg-[#FFEEC8]/10 px-3 py-1 rounded-full border border-[#FFEEC8]/30">
               Catálogo Audiovisual S-Class
             </span>
             <span className="text-xs text-white/40 font-mono">6 Obras Canónicas</span>
@@ -154,7 +154,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
         {VAULT_ITEMS.map((item, idx) => (
           <div
             key={item.id}
-            className="group rounded-3xl bg-[#09090d] border border-white/10 hover:border-[#ecb613]/40 p-5 space-y-4 transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.6)] flex flex-col justify-between"
+            className="group rounded-3xl bg-[#09090d] border border-white/10 hover:border-[#FFEEC8]/40 p-5 space-y-4 transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.6)] flex flex-col justify-between"
           >
             {/* MINIATURA Y BADGES */}
             <div className="space-y-3">
@@ -171,13 +171,13 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
                 
                 {/* Overlay Oscuro con Botón Play */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-600/90 group-hover:bg-[#ecb613] text-white group-hover:text-black flex items-center justify-center shadow-2xl transition-all transform group-hover:scale-110">
+                  <div className="w-12 h-12 rounded-2xl bg-purple-600/90 group-hover:bg-[#FFEEC8] text-white group-hover:text-black flex items-center justify-center shadow-2xl transition-all transform group-hover:scale-110">
                     <Play size={20} fill="currentColor" className="ml-0.5" />
                   </div>
                 </div>
 
                 {/* Badge Superior */}
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[8px] font-mono font-bold uppercase text-[#ecb613]">
+                <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[8px] font-mono font-bold uppercase text-[#FFEEC8]">
                   <span>{item.trackNumber}</span>
                   <span>•</span>
                   <span>{item.badge}</span>
@@ -198,7 +198,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
                   </span>
                   <span className="text-[9px] font-mono text-white/40">{item.year}</span>
                 </div>
-                <h4 className="text-base font-black uppercase text-white font-syne group-hover:text-[#ecb613] transition-colors line-clamp-1">
+                <h4 className="text-base font-black uppercase text-white font-syne group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
                   {item.title}
                 </h4>
                 <p className="text-xs text-white/60 line-clamp-2 leading-relaxed">
@@ -208,7 +208,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
 
               {/* CRÉDITOS TÉCNICOS */}
               <div className="text-[9px] font-mono text-white/40 bg-white/5 border border-white/5 p-2 rounded-xl flex items-center gap-1.5 truncate">
-                <Clapperboard size={12} className="text-[#ecb613] shrink-0" />
+                <Clapperboard size={12} className="text-[#FFEEC8] shrink-0" />
                 <span className="truncate">{item.credits}</span>
               </div>
             </div>
@@ -234,7 +234,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
                     playerEl.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="py-2.5 px-3 rounded-xl bg-[#ecb613]/20 hover:bg-[#ecb613] text-[#ecb613] hover:text-black border border-[#ecb613]/30 text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
+                className="py-2.5 px-3 rounded-xl bg-[#FFEEC8]/20 hover:bg-[#FFEEC8] text-[#FFEEC8] hover:text-black border border-[#FFEEC8]/30 text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
               >
                 <Music size={13} />
                 <span>Escuchar Audio</span>
@@ -273,7 +273,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
               {/* Encabezado del Modal */}
               <div className="space-y-1 pr-12">
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-mono text-[#ecb613] bg-[#ecb613]/10 px-2 py-0.5 rounded font-bold uppercase">
+                  <span className="text-[9px] font-mono text-[#FFEEC8] bg-[#FFEEC8]/10 px-2 py-0.5 rounded font-bold uppercase">
                     {activeModalVideo.genre}
                   </span>
                   <span className="text-xs text-white/40 font-mono">• {activeModalVideo.year}</span>
@@ -317,7 +317,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
 
                   <Link
                     href="/cotizador"
-                    className="px-5 py-2 rounded-xl bg-[#ecb613] hover:bg-amber-400 text-black text-xs font-black uppercase tracking-wider transition-all shadow-lg flex items-center gap-2"
+                    className="px-5 py-2 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-black uppercase tracking-wider transition-all shadow-lg flex items-center gap-2"
                   >
                     <span>Cotizar Serenata</span>
                     <ArrowRight size={14} />

@@ -100,7 +100,7 @@ export const VimumeAcousticEngine: React.FC = () => {
         <div className="rounded-[2.5rem] bg-gradient-to-b from-[#0c0a17] via-[#07060f] to-[#040407] border border-[#8b5cf6]/40 p-6 sm:p-10 space-y-8 shadow-[0_0_80px_rgba(139,92,246,0.15)] relative overflow-hidden">
       {/* Glow ambiental */}
       <div className="absolute -top-24 right-0 w-96 h-96 bg-[#8b5cf6]/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-24 left-0 w-96 h-96 bg-[#AAD6CD]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-24 left-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Header & Badges */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-white/10 relative z-10">
@@ -110,7 +110,7 @@ export const VimumeAcousticEngine: React.FC = () => {
             <span>MOTOR NEUROACÚSTICO MULTIHILO // AUDIOWORKLET DSP</span>
           </div>
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight">
-            Laboratorio Acústico <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#AAD6CD] to-[#ecb613]">Gamma 40 Hz</span>
+            Laboratorio Acústico <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8b5cf6] via-[#FFEEC8] to-[#FFEEC8]">Gamma 40 Hz</span>
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 font-light max-w-2xl leading-relaxed">
             Experimenta en tu navegador el estímulo sonoro de grado clínico. Generamos algorítmicamente tonos puros entrelazados con modulación a 40 Hz y calibración de presión sonora infranqueable (&lt; 75 dB SPL).
@@ -188,7 +188,7 @@ export const VimumeAcousticEngine: React.FC = () => {
                   onClick={() => handleModeChange('binaural')}
                   className={`p-2.5 rounded-xl border text-[10px] font-mono font-bold uppercase transition-all text-center ${
                     engineState.mode === 'binaural'
-                      ? 'bg-[#AAD6CD] text-black border-[#AAD6CD] shadow-md shadow-[#AAD6CD]/30'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md shadow-[#FFEEC8]/30'
                       : 'bg-white/[0.02] text-zinc-400 border-white/10 hover:border-white/30'
                   }`}
                 >
@@ -201,7 +201,7 @@ export const VimumeAcousticEngine: React.FC = () => {
                   onClick={() => handleModeChange('isochronic')}
                   className={`p-2.5 rounded-xl border text-[10px] font-mono font-bold uppercase transition-all text-center ${
                     engineState.mode === 'isochronic'
-                      ? 'bg-[#ecb613] text-black border-[#ecb613] shadow-md shadow-[#ecb613]/30'
+                      ? 'bg-[#FFEEC8] text-black border-[#FFEEC8] shadow-md shadow-[#FFEEC8]/30'
                       : 'bg-white/[0.02] text-zinc-400 border-white/10 hover:border-white/30'
                   }`}
                 >
@@ -258,7 +258,7 @@ export const VimumeAcousticEngine: React.FC = () => {
 
           {/* Nota Clínica */}
           <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 flex items-start gap-3">
-            <Info size={16} className="text-[#AAD6CD] shrink-0 mt-0.5" />
+            <Info size={16} className="text-[#FFEEC8] shrink-0 mt-0.5" />
             <p className="text-[11px] text-zinc-400 leading-snug">
               <strong className="text-white font-mono">Prescripción Acústica:</strong> Si usas auriculares, el modo Binaural estimula cada hemisferio independientemente (Δf = 40 Hz). En altavoces institucionales Bose S1 Pro / F1 812, el pulso Isocrónico garantiza arrastre neural a cualquier distancia sin depender de balance estéreo.
             </p>
@@ -269,12 +269,12 @@ export const VimumeAcousticEngine: React.FC = () => {
       </div>
 
       {/* Footer Banner: Protección y Protocolo Bose */}
-      <div className="p-4 rounded-2xl bg-[#ecb613]/5 border border-[#ecb613]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+      <div className="p-4 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
         <div className="flex items-center gap-2.5 text-zinc-300">
-          <ShieldCheck size={18} className="text-[#ecb613] shrink-0" />
+          <ShieldCheck size={18} className="text-[#FFEEC8] shrink-0" />
           <span>Arreglos Acústicos Bose a sonido profesional calibrado • Ponderación A calibrada &lt; 75 dB SPL • Registro Verificado</span>
         </div>
-        <span className="text-[#ecb613] font-bold shrink-0">
+        <span className="text-[#FFEEC8] font-bold shrink-0">
           ESTÁNDAR GERIÁTRICO ACREDITADO
         </span>
       </div>

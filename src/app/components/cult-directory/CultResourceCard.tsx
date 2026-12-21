@@ -115,7 +115,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
               {categoryLabels[item.category] || item.category}
             </span>
             {item.isPreferred && (
-              <span className="px-2 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#ecb613]/20 border border-[#ecb613]/50 text-[#ecb613] backdrop-blur-md flex items-center gap-1">
+              <span className="px-2 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#FFEEC8]/20 border border-[#FFEEC8]/50 text-[#FFEEC8] backdrop-blur-md flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 S-CLASS
               </span>
@@ -129,7 +129,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
             aria-label="Guardar en Mi Selección"
             className={`pointer-events-auto p-2 rounded-xl backdrop-blur-md transition-all active:scale-90 ${
               isBookmarked
-                ? 'bg-[#ecb613] text-black shadow-[0_0_12px_rgba(236,182,19,0.6)]'
+                ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.6)]'
                 : 'bg-black/60 text-zinc-400 hover:text-white border border-white/10 hover:border-white/30'
             }`}
             title={isBookmarked ? 'Guardado en Mi Selección' : 'Guardar en Mi Selección'}
@@ -143,7 +143,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
         {/* Bottom Left: Location Pin & Rating */}
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs font-mono text-zinc-300 pointer-events-none">
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/60 border border-white/10 backdrop-blur-sm">
-            <MapPin className="w-3 h-3 text-[#ecb613]" />
+            <MapPin className="w-3 h-3 text-[#FFEEC8]" />
             <span className="truncate max-w-[140px] text-zinc-200">{item.province}</span>
           </div>
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/60 border border-white/10 backdrop-blur-sm">
@@ -158,10 +158,10 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
       <div className="p-4 flex flex-col flex-1 justify-between gap-3">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-syne font-bold text-base text-white group-hover:text-[#ecb613] transition-colors line-clamp-1">
+            <h3 className="font-syne font-bold text-base text-white group-hover:text-[#FFEEC8] transition-colors line-clamp-1">
               {item.name}
             </h3>
-            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#ecb613] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-0.5" />
+            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#FFEEC8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-0.5" />
           </div>
           <p className="text-xs text-zinc-400 font-sans line-clamp-2 mt-1 leading-relaxed">
             {item.description || 'Proveedor homologado bajo protocolos de calidad, acústica garantizada y seguro de RC de 1.000.000 €.'}
@@ -171,7 +171,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
         {/* SSOT Badges Strip */}
         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-zinc-400">
           <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1">
-            <Volume2 className="w-3 h-3 text-[#ecb613]" />
+            <Volume2 className="w-3 h-3 text-[#FFEEC8]" />
             {item.soundLimitDb ? `< ${item.soundLimitDb} dB` : 'sonido calibrado'}
           </span>
           <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1">
@@ -190,7 +190,7 @@ export const CultResourceCard: React.FC<CultResourceCardProps> = ({
             <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 block">
               Tarifa S-Class
             </span>
-            <span className="font-mono text-sm font-bold text-[#ecb613]">
+            <span className="font-mono text-sm font-bold text-[#FFEEC8]">
               {item.price}
             </span>
           </div>

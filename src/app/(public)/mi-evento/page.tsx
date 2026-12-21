@@ -22,7 +22,7 @@ export default async function MiEventoPage(): Promise<React.JSX.Element> {
       <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-10">
         <header className="border-b border-white/10 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               Suite Cliente · Control Integral del Evento
             </p>
             <h1 className="mt-1 font-serif text-3xl text-[#FFFBF2] md:text-5xl">

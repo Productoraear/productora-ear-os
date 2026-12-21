@@ -57,8 +57,8 @@ export const CultBookmarksDrawer: React.FC<CultBookmarksDrawerProps> = ({
         {/* Header */}
         <div className="p-5 border-b border-zinc-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#ecb613]/10 text-[#ecb613]">
-              <Bookmark className="w-5 h-5 fill-[#ecb613]" />
+            <div className="p-2 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8]">
+              <Bookmark className="w-5 h-5 fill-[#FFEEC8]" />
             </div>
             <div>
               <h3 className="font-syne font-bold text-base text-white uppercase tracking-tight">
@@ -101,7 +101,7 @@ export const CultBookmarksDrawer: React.FC<CultBookmarksDrawerProps> = ({
                   onClose();
                   onOpenDetail(item);
                 }}
-                className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/90 hover:border-[#ecb613]/40 transition-all cursor-pointer group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/80 border border-zinc-800/90 hover:border-[#FFEEC8]/40 transition-all cursor-pointer group"
               >
                 {/* Thumbnail */}
                 <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-black shrink-0 border border-zinc-800">
@@ -115,14 +115,14 @@ export const CultBookmarksDrawer: React.FC<CultBookmarksDrawerProps> = ({
 
                 {/* Details */}
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-syne font-bold text-xs text-white truncate group-hover:text-[#ecb613] transition-colors">
+                  <h4 className="font-syne font-bold text-xs text-white truncate group-hover:text-[#FFEEC8] transition-colors">
                     {item.name}
                   </h4>
                   <div className="flex items-center gap-1 text-[11px] font-mono text-zinc-400 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#ecb613]" />
+                    <MapPin className="w-3 h-3 text-[#FFEEC8]" />
                     <span className="truncate">{item.province}</span>
                   </div>
-                  <div className="font-mono text-xs font-bold text-[#ecb613] mt-1">
+                  <div className="font-mono text-xs font-bold text-[#FFEEC8] mt-1">
                     {item.price}
                   </div>
                 </div>

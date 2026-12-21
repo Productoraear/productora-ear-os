@@ -75,10 +75,10 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
       </div>
 
       {/* ⏰ Bloque Tramo Horario & Servicio Multigremio */}
-      <div className="bg-[#ecb613]/10 border border-[#ecb613]/30 rounded-2xl p-3 space-y-1.5">
+      <div className="bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-2xl p-3 space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] uppercase text-[#ecb613] tracking-wider font-bold flex items-center gap-1.5">
-            <Clock size={13} className="text-[#ecb613]" />
+          <span className="text-[10px] uppercase text-[#FFEEC8] tracking-wider font-bold flex items-center gap-1.5">
+            <Clock size={13} className="text-[#FFEEC8]" />
             <span>Pase Horario Confirmado</span>
           </span>
           <span className="text-[10px] bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 rounded-full font-bold">
@@ -95,13 +95,13 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
         </div>
         <div className="text-[10px] text-zinc-400 flex items-center justify-between border-t border-white/5 pt-1">
           <span>Servicio: <strong className="text-white">{data.assignedProviderName}</strong></span>
-          <span className="text-[#ecb613]">+{data.bufferMinutes || 30} min buffer acceso</span>
+          <span className="text-[#FFEEC8]">+{data.bufferMinutes || 30} min buffer acceso</span>
         </div>
       </div>
 
       {/* Ficha del Destino */}
       <div className="space-y-1">
-        <span className="text-[9px] uppercase text-[#ecb613] tracking-widest block">Destino Oficial:</span>
+        <span className="text-[9px] uppercase text-[#FFEEC8] tracking-widest block">Destino Oficial:</span>
         <h4 className="font-syne font-black text-base text-white">{data.venueName}</h4>
         <p className="text-[11px] text-zinc-400 flex items-start gap-1">
           <MapPin size={12} className="text-rose-400 shrink-0 mt-0.5" />
@@ -119,7 +119,7 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
         </div>
         <div>
           <span className="text-[9px] text-zinc-500 uppercase block">Velocidad Tránsito:</span>
-          <strong className="text-xl text-[#ecb613] font-bold">
+          <strong className="text-xl text-[#FFEEC8] font-bold">
             {data.speedKmh} <span className="text-xs font-normal text-zinc-400">km/h</span>
           </strong>
         </div>
@@ -160,7 +160,7 @@ export function ClientLiveTrackingDrawer({ data, onClose }: ClientLiveTrackingDr
 
       {/* Señas de acceso confirmadas */}
       <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1 text-[10px] text-zinc-400">
-        <div className="flex items-center gap-1 text-[#ecb613] font-bold">
+        <div className="flex items-center gap-1 text-[#FFEEC8] font-bold">
           <Key size={12} />
           <span>Tus Señas de Acceso al Recinto:</span>
         </div>

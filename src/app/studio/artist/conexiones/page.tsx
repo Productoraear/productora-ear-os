@@ -20,7 +20,7 @@
  *      inicio con su mensaje. 0 errores se declara, no se oculta (AF-5).
  *   4. ESTADO HONESTO (AF-2): sin OAuth real no hay `live`; una conexión solo
  *      es `live` si `PlatformConnection` guarda credencial cifrada.
- *   5. Cero `any`, fondos #030305, un acento, cero emojis en la UI (INV-21).
+ *   5. Cero `any`, fondos #080807, un acento, cero emojis en la UI (INV-21).
  * ════════════════════════════════════════════════════════════════════════════
  */
 import { Suspense } from 'react';
@@ -175,7 +175,7 @@ async function ConexionesSection() {
 
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">
           Hub de Conexiones
         </h1>

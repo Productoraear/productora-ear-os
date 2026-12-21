@@ -59,7 +59,7 @@ export default function CareerNav({ artists, activeArtistId }: CareerNavProps) {
             disabled={artists.length === 0}
             onChange={(event) => onSelectArtist(event.target.value)}
             aria-label="Seleccionar artista"
-            className="w-full appearance-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 pr-10 text-xs font-bold text-white outline-none transition-colors hover:border-white/20 focus:border-[#ecb613] disabled:opacity-50"
+            className="w-full appearance-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 pr-10 text-xs font-bold text-white outline-none transition-colors hover:border-white/20 focus:border-[#FFEEC8] disabled:opacity-50"
           >
             {artists.length === 0 ? (
               <option value="">Sin artistas disponibles</option>
@@ -101,7 +101,7 @@ export default function CareerNav({ artists, activeArtistId }: CareerNavProps) {
 
       {/* Firma del estado del shell: símbolo inerte, no un botón. */}
       <div className="flex items-center gap-2 px-1 pt-1">
-        <Signal size={12} className="text-[#ecb613]" aria-hidden="true" />
+        <Signal size={12} className="text-[#FFEEC8]" aria-hidden="true" />
         <span className="text-[9px] font-black uppercase tracking-[0.3em] text-white/20">
           Career OS Shell
         </span>
@@ -124,13 +124,13 @@ function NavLink({
       aria-current={active ? 'page' : undefined}
       className={`group flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[11px] font-black uppercase tracking-wider transition-all ${
         active
-          ? 'border-[#ecb613]/40 bg-[#ecb613]/10 text-[#ecb613]'
+          ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-[#FFEEC8]'
           : 'border-transparent text-white/40 hover:bg-white/[0.04] hover:text-white'
       }`}
     >
       <Icon
         size={16}
-        className={active ? 'text-[#ecb613]' : 'text-white/30 group-hover:text-[#ecb613]'}
+        className={active ? 'text-[#FFEEC8]' : 'text-white/30 group-hover:text-[#FFEEC8]'}
         aria-hidden="true"
       />
       <span>{item.label}</span>

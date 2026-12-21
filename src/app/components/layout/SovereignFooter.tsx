@@ -21,19 +21,19 @@ export default function SovereignFooter() {
 
   if (isCompactFunnel) {
     return (
-      <footer className="w-full max-w-full overflow-x-hidden border-t border-white/10 bg-[#030305] pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-8 text-[#F4F1EA]">
+      <footer className="w-full max-w-full overflow-x-hidden border-t border-white/10 bg-[#080807] pt-8 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-8 text-[#F4F1EA]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 text-xs text-[#BDBAB3] sm:flex-row sm:items-center sm:px-8">
           <span>
             Productora EAR · Creemos en los eventos bien hechos: personas reales, cifras claras y memoria que perdura.
           </span>
           <div className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
-            <Link href="/confianza" className="hover:text-[#ecb613] transition-colors">
+            <Link href="/confianza" className="hover:text-[#FFEEC8] transition-colors">
               Registro de Pruebas
             </Link>
             <Link href="/aviso-legal" className="hover:text-[#F4F1EA] transition-colors">
               Aviso Legal
             </Link>
-            <a href="tel:+34693693048" className="text-[#FFEEC8] hover:text-[#ecb613]">
+            <a href="tel:+34693693048" className="text-[#FFEEC8] hover:text-[#FFEEC8]">
               +34 693 693 048
             </a>
           </div>
@@ -43,13 +43,13 @@ export default function SovereignFooter() {
   }
 
   return (
-    <footer className="w-full max-w-full overflow-x-hidden border-t border-white/10 bg-[#030305] pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-12 text-[#F4F1EA]">
+    <footer className="w-full max-w-full overflow-x-hidden border-t border-white/10 bg-[#080807] pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-12 text-[#F4F1EA]">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 space-y-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.5fr_1fr_1fr_1fr] border-b border-white/10 pb-10">
           {/* Bloque Editorial Único */}
           <div className="space-y-4 min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#ecb613]/60 font-mono text-[10px] font-semibold text-[#ecb613]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#FFEEC8]/60 font-mono text-[10px] font-semibold text-[#FFEEC8]">
                 EAR
               </span>
               <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#F4F1EA]">
@@ -62,16 +62,16 @@ export default function SovereignFooter() {
             </p>
             <a
               href="tel:+34693693048"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-white/15 px-3.5 py-2 font-mono text-xs text-[#FFEEC8] transition-colors hover:border-[#ecb613] hover:text-[#ecb613]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-white/15 px-3.5 py-2 font-mono text-xs text-[#FFEEC8] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
             >
-              <Phone strokeWidth={1.5} className="h-3.5 w-3.5 text-[#ecb613]" />
+              <Phone strokeWidth={1.5} className="h-3.5 w-3.5 text-[#FFEEC8]" />
               <span>+34 693 693 048</span>
             </a>
           </div>
 
           {/* Columna 1 */}
           <div className="space-y-3 text-xs">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
               Explorar
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
@@ -105,7 +105,7 @@ export default function SovereignFooter() {
 
           {/* Columna 2 */}
           <div className="space-y-3 text-xs">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
               Verticales
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
@@ -139,7 +139,7 @@ export default function SovereignFooter() {
 
           {/* Columna 3 */}
           <div className="space-y-3 text-xs">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ecb613]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
               Acceso Profesionales
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">

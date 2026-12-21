@@ -52,7 +52,7 @@ export const ATMOSPHERES: AtmosphereOption[] = [
     subtitle: 'Distinción Clásica & Elegancia Pura',
     description: 'Ensamble de cuerdas, show estelar de Mariachi de gala con Edwin Agudelo y mantelería de alta costura.',
     icon: '🏛️',
-    accent: '#ecb613',
+    accent: '#FFEEC8',
     glow: 'rgba(236, 182, 19, 0.25)',
     musicRecommendation: 'Mariachi Sinfónico (6+ Músicos) + Cuarteto de Cuerdas',
     acousticSpec: 'Acústica Hi-Fi Shure Axient Digital & Neumann'
@@ -235,7 +235,7 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={handleDragEnd}
-      className="absolute top-0 left-0 w-full bg-[#0d0d14] border border-[#ecb613]/30 rounded-[2.5rem] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-grab active:cursor-grabbing select-none"
+      className="absolute top-0 left-0 w-full bg-[#0d0d14] border border-[#FFEEC8]/30 rounded-[2.5rem] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] cursor-grab active:cursor-grabbing select-none"
     >
       {/* Swipe Feedback */}
       <motion.div
@@ -262,7 +262,7 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d14] via-[#0d0d14]/30 to-transparent" />
 
         <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-          <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#ecb613]/50 text-[#ecb613] text-[10px] font-black uppercase tracking-wider font-mono">
+          <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FFEEC8]/50 text-[#FFEEC8] text-[10px] font-black uppercase tracking-wider font-mono">
             {provider.categoryLabel}
           </span>
           <span className="px-3 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase tracking-wider font-mono flex items-center gap-1">
@@ -273,7 +273,7 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
 
         <div className="absolute bottom-4 right-4 px-4 py-2 rounded-2xl bg-black/90 backdrop-blur-md border border-white/20 text-right">
           <span className="text-[10px] text-white/50 block font-mono">Inversión Estimada</span>
-          <span className="text-xl font-black text-[#ecb613] font-syne">
+          <span className="text-xl font-black text-[#FFEEC8] font-syne">
             {provider.basePrice < 150 ? `${provider.basePrice}€ / persona` : `${provider.basePrice}€`}
           </span>
         </div>
@@ -286,7 +286,7 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
             <h3 className="text-xl sm:text-2xl font-black uppercase text-white font-syne tracking-tight">
               {provider.name}
             </h3>
-            <div className="flex items-center gap-1 text-[#ecb613] text-xs font-mono font-bold">
+            <div className="flex items-center gap-1 text-[#FFEEC8] text-xs font-mono font-bold">
               <Star size={14} className="fill-current" />
               <span>{provider.rating.toFixed(1)}</span>
               <span className="text-white/40">({provider.reviews} opiniones)</span>
@@ -294,10 +294,10 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
           </div>
 
           <div className="flex items-center gap-2 text-xs text-white/60 font-mono">
-            <MapPin size={13} className="text-[#ecb613]" />
+            <MapPin size={13} className="text-[#FFEEC8]" />
             <span>{provider.province}</span>
             {provider.distanceKm !== undefined && (
-              <span className="text-[#ecb613]">· a {provider.distanceKm} km</span>
+              <span className="text-[#FFEEC8]">· a {provider.distanceKm} km</span>
             )}
           </div>
         </div>
@@ -309,14 +309,14 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
         <div className="space-y-1.5 pt-2 border-t border-white/5">
           {provider.services.map((srv, idx) => (
             <div key={idx} className="flex items-center gap-2 text-xs text-white/70 font-mono">
-              <CheckCircle2 size={12} className="text-[#ecb613] shrink-0" />
+              <CheckCircle2 size={12} className="text-[#FFEEC8] shrink-0" />
               <span className="truncate">{srv}</span>
             </div>
           ))}
         </div>
 
         <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/80 font-mono flex items-center gap-2">
-          <Sparkles size={14} className="text-[#ecb613] shrink-0" />
+          <Sparkles size={14} className="text-[#FFEEC8] shrink-0" />
           <span className="truncate">{provider.sla}</span>
         </div>
 
@@ -340,7 +340,7 @@ const ProviderCard: React.FC<SwipeCardProps> = ({ provider, onSwipe, onContactWh
 
           <button
             onClick={() => onSwipe('right')}
-            className="py-3 px-4 rounded-xl bg-[#ecb613] hover:bg-white text-black text-xs font-black uppercase flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#ecb613]/20 cursor-pointer"
+            className="py-3 px-4 rounded-xl bg-[#FFEEC8] hover:bg-white text-black text-xs font-black uppercase flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
           >
             <Heart size={14} className="fill-current" />
             <span>Guardar</span>
@@ -755,7 +755,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
   }, [selectedAtmosphere]);
 
   return (
-    <div className="w-full bg-[#050505] text-white selection:bg-[#ecb613]/30 font-sans relative overflow-hidden py-10 px-4 md:px-8">
+    <div className="w-full bg-[#050505] text-white selection:bg-[#FFEEC8]/30 font-sans relative overflow-hidden py-10 px-4 md:px-8">
 
       {/* Ambient Lighting */}
       <div
@@ -768,7 +768,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
         {/* 🌟 STEP INDICATOR */}
         <div className="flex items-center justify-between max-w-2xl mx-auto border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 1 ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-white/40'
+            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 1 ? 'bg-[#FFEEC8] text-black' : 'bg-white/10 text-white/40'
               }`}>
               1
             </span>
@@ -778,7 +778,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
           <div className="w-8 sm:w-16 h-0.5 bg-white/10" />
 
           <div className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 2 ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-white/40'
+            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 2 ? 'bg-[#FFEEC8] text-black' : 'bg-white/10 text-white/40'
               }`}>
               2
             </span>
@@ -788,7 +788,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
           <div className="w-8 sm:w-16 h-0.5 bg-white/10" />
 
           <div className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 3 ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-white/40'
+            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 3 ? 'bg-[#FFEEC8] text-black' : 'bg-white/10 text-white/40'
               }`}>
               3
             </span>
@@ -798,7 +798,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
           <div className="w-8 sm:w-16 h-0.5 bg-white/10" />
 
           <div className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 4 ? 'bg-[#ecb613] text-black' : 'bg-white/10 text-white/40'
+            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all ${currentStep >= 4 ? 'bg-[#FFEEC8] text-black' : 'bg-white/10 text-white/40'
               }`}>
               4
             </span>
@@ -815,7 +815,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             animate={{ opacity: 1, y: 0 }}
             className="space-y-8 text-center"
           >
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-[10px] font-black tracking-[0.4em] uppercase font-mono">
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-black tracking-[0.4em] uppercase font-mono">
               <Sparkles size={14} />
               <span>Asistente Personalizado de Bodas</span>
             </div>
@@ -823,7 +823,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             <div className="space-y-4 max-w-3xl mx-auto">
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white font-syne leading-tight">
                 No contrates a ciegas para el día <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-amber-200 to-white">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-white">
                   más importante de vuestra vida
                 </span>
               </h2>
@@ -834,9 +834,9 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             </div>
 
             {/* Expansive Textbox */}
-            <div className="max-w-3xl mx-auto bg-[#0a0a0f] border border-white/10 focus-within:border-[#ecb613]/50 rounded-3xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.8)] space-y-6 text-left transition-all">
+            <div className="max-w-3xl mx-auto bg-[#0a0a0f] border border-white/10 focus-within:border-[#FFEEC8]/50 rounded-3xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.8)] space-y-6 text-left transition-all">
               <div className="space-y-1.5">
-                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#ecb613]">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#FFEEC8]">
                   ¿Cómo imagináis vuestra celebración?
                 </label>
                 <p className="text-xs text-white/50">
@@ -849,7 +849,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                 onChange={(e) => setUserInput(e.target.value)}
                 rows={4}
                 placeholder="Ej: Nos casamos el próximo otoño en Madrid con unos 130 invitados. Queremos una ceremonia emotiva con música en directo, un cóctel animado con un Mariachi de gala sorpresa y una fiesta con un DJ que mantenga a todo el mundo bailando..."
-                className="w-full bg-black/60 border border-white/10 p-5 rounded-2xl text-white placeholder-white/20 text-sm sm:text-base focus:border-[#ecb613] outline-none transition-all resize-none font-medium leading-relaxed"
+                className="w-full bg-black/60 border border-white/10 p-5 rounded-2xl text-white placeholder-white/20 text-sm sm:text-base focus:border-[#FFEEC8] outline-none transition-all resize-none font-medium leading-relaxed"
               />
 
               {adviceGenerated && (
@@ -886,7 +886,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-white/5">
                 <div className="flex items-center gap-2 text-[11px] font-mono text-white/40">
-                  <ShieldCheck size={14} className="text-[#ecb613]" />
+                  <ShieldCheck size={14} className="text-[#FFEEC8]" />
                   <span>Sin compromiso · Atención directa de profesionales homologados</span>
                 </div>
 
@@ -908,7 +908,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                         setCurrentStep(2);
                       }
                     }}
-                    className="w-full sm:w-auto px-8 py-4 bg-[#ecb613] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 transition-all cursor-pointer hover:scale-105"
+                    className="w-full sm:w-auto px-8 py-4 bg-[#FFEEC8] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 transition-all cursor-pointer hover:scale-105"
                   >
                     <span>{currentIntent.primaryActionLabel}</span>
                     <ArrowRight size={16} />
@@ -930,7 +930,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             className="space-y-10"
           >
             <div className="text-center space-y-2 max-w-2xl mx-auto">
-              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#ecb613]">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
                 Paso 2 de 4
               </span>
               <h2 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne">
@@ -949,13 +949,13 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                   <div
                     key={atm.id}
                     onClick={() => setSelectedAtmosphere(atm.id)}
-                    className={`p-6 sm:p-8 rounded-[2.5rem] bg-[#0c0c14] border transition-all cursor-pointer space-y-4 relative overflow-hidden group shadow-xl ${isSelected ? 'border-[#ecb613] shadow-[0_15px_40px_rgba(236,182,19,0.15)] bg-gradient-to-b from-[#161208] to-[#0c0c14]' : 'border-white/10 hover:border-white/30'
+                    className={`p-6 sm:p-8 rounded-[2.5rem] bg-[#0c0c14] border transition-all cursor-pointer space-y-4 relative overflow-hidden group shadow-xl ${isSelected ? 'border-[#FFEEC8] shadow-[0_15px_40px_rgba(236,182,19,0.15)] bg-gradient-to-b from-[#161208] to-[#0c0c14]' : 'border-white/10 hover:border-white/30'
                       }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="text-4xl">{atm.icon}</div>
                       {isSelected && (
-                        <span className="px-3.5 py-1 rounded-full bg-[#ecb613] text-black text-[10px] font-black uppercase font-mono tracking-wider">
+                        <span className="px-3.5 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] font-black uppercase font-mono tracking-wider">
                           ✓ Seleccionada
                         </span>
                       )}
@@ -963,7 +963,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
 
                     <div>
                       <h3 className="text-2xl font-black uppercase text-white font-syne">{atm.name}</h3>
-                      <span className="text-xs font-mono text-[#ecb613] uppercase tracking-wider block font-bold">{atm.subtitle}</span>
+                      <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">{atm.subtitle}</span>
                     </div>
 
                     <p className="text-xs text-white/70 leading-relaxed font-light">
@@ -971,7 +971,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                     </p>
 
                     <div className="p-3 rounded-xl bg-white/5 border border-white/5 space-y-1 text-[11px] font-mono text-white/80">
-                      <div className="text-[#ecb613] font-bold">🎵 Música recomendada: {atm.musicRecommendation}</div>
+                      <div className="text-[#FFEEC8] font-bold">🎵 Música recomendada: {atm.musicRecommendation}</div>
                       <div className="text-white/50">🔊 {atm.acousticSpec}</div>
                     </div>
                   </div>
@@ -984,7 +984,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
                 <div>
                   <h3 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
-                    <Sliders size={20} className="text-[#ecb613]" />
+                    <Sliders size={20} className="text-[#FFEEC8]" />
                     <span>Ubicación y Estimación de Invitados</span>
                   </h3>
                   <p className="text-xs text-white/50 font-mono">
@@ -997,7 +997,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                   disabled={geoLocating}
                   className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-white flex items-center gap-2 transition-all cursor-pointer"
                 >
-                  <MapPin size={14} className="text-[#ecb613]" />
+                  <MapPin size={14} className="text-[#FFEEC8]" />
                   <span>{geoLocating ? 'Detectando...' : userCoords ? '✓ Ubicación Detectada' : 'Usar mi ubicación'}</span>
                 </button>
               </div>
@@ -1008,7 +1008,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                   <select
                     value={province}
                     onChange={(e) => setProvince(e.target.value)}
-                    className="w-full bg-black/60 border border-white/10 p-3.5 rounded-xl text-xs text-white outline-none focus:border-[#ecb613] font-mono capitalize"
+                    className="w-full bg-black/60 border border-white/10 p-3.5 rounded-xl text-xs text-white outline-none focus:border-[#FFEEC8] font-mono capitalize"
                   >
                     {PROVINCIAS.map(p => (
                       <option key={p} value={p} className="bg-black text-white capitalize">{p}</option>
@@ -1019,7 +1019,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs font-mono">
                     <span className="text-white/60 uppercase font-bold">Presupuesto Estimado</span>
-                    <span className="text-[#ecb613] font-bold">{totalBudget.toLocaleString()} €</span>
+                    <span className="text-[#FFEEC8] font-bold">{totalBudget.toLocaleString()} €</span>
                   </div>
                   <input
                     type="range"
@@ -1028,7 +1028,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                     step={500}
                     value={totalBudget}
                     onChange={(e) => setTotalBudget(Number(e.target.value))}
-                    className="w-full accent-[#ecb613] cursor-pointer"
+                    className="w-full accent-[#FFEEC8] cursor-pointer"
                   />
                 </div>
 
@@ -1060,7 +1060,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
 
                 <button
                   onClick={() => setCurrentStep(3)}
-                  className="px-10 py-4 bg-[#ecb613] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center gap-2 shadow-xl transition-all cursor-pointer hover:scale-105"
+                  className="px-10 py-4 bg-[#FFEEC8] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center gap-2 shadow-xl transition-all cursor-pointer hover:scale-105"
                 >
                   <span>Ver Artistas y Proveedores Disponibles</span>
                   <ArrowRight size={16} />
@@ -1080,7 +1080,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             className="space-y-8 max-w-xl mx-auto"
           >
             <div className="text-center space-y-2">
-              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#ecb613]">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
                 Paso 3 de 4
               </span>
               <h2 className="text-3xl font-black uppercase text-white font-syne">
@@ -1102,8 +1102,8 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                     onContactWhatsApp={() => handleContactWhatsApp(availableProviders[currentIndex])}
                   />
                 ) : (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[#0c0c14] border border-[#ecb613]/40 rounded-[2.5rem] space-y-6">
-                    <div className="w-16 h-16 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/40 flex items-center justify-center text-[#ecb613]">
+                  <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[#0c0c14] border border-[#FFEEC8]/40 rounded-[2.5rem] space-y-6">
+                    <div className="w-16 h-16 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 flex items-center justify-center text-[#FFEEC8]">
                       <CheckCircle2 size={36} />
                     </div>
                     <div className="space-y-2">
@@ -1114,7 +1114,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                     </div>
                     <button
                       onClick={() => setCurrentStep(4)}
-                      className="px-8 py-4 bg-[#ecb613] text-black font-black text-xs uppercase tracking-widest rounded-2xl shadow-xl hover:bg-white transition-all cursor-pointer"
+                      className="px-8 py-4 bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-widest rounded-2xl shadow-xl hover:bg-white transition-all cursor-pointer"
                     >
                       Ver mi Plan Nupcial Completo
                     </button>
@@ -1145,7 +1145,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
 
               <button
                 onClick={() => handleSwipe('right')}
-                className="w-16 h-16 rounded-full bg-[#ecb613] hover:bg-white text-black flex items-center justify-center shadow-2xl shadow-[#ecb613]/30 transition-all cursor-pointer active:scale-95 hover:scale-105"
+                className="w-16 h-16 rounded-full bg-[#FFEEC8] hover:bg-white text-black flex items-center justify-center shadow-2xl shadow-[#FFEEC8]/30 transition-all cursor-pointer active:scale-95 hover:scale-105"
                 title="Guardar en mi boda"
               >
                 <Heart size={24} className="fill-current" />
@@ -1155,7 +1155,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             <div className="text-center pt-2">
               <button
                 onClick={() => setCurrentStep(4)}
-                className="text-xs font-mono text-white/50 hover:text-[#ecb613] transition-colors cursor-pointer"
+                className="text-xs font-mono text-white/50 hover:text-[#FFEEC8] transition-colors cursor-pointer"
               >
                 {matchedProviders.length > 0
                   ? `Ver mi selección actual (${matchedProviders.length} servicios guardados) →`
@@ -1175,7 +1175,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             className="space-y-8 max-w-4xl mx-auto"
           >
             <div className="text-center space-y-2">
-              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#ecb613]">
+              <span className="text-xs font-mono font-black uppercase tracking-[0.4em] text-[#FFEEC8]">
                 Paso 4 de 4
               </span>
               <h2 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne">
@@ -1193,7 +1193,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                   <p className="text-sm text-white/60">No habéis añadido servicios individuales a la selección.</p>
                   <button
                     onClick={() => { setCurrentIndex(0); setCurrentStep(3); }}
-                    className="px-6 py-3 bg-[#ecb613] text-black font-black text-xs uppercase rounded-xl cursor-pointer"
+                    className="px-6 py-3 bg-[#FFEEC8] text-black font-black text-xs uppercase rounded-xl cursor-pointer"
                   >
                     Ver Artistas Disponibles
                   </button>
@@ -1202,13 +1202,13 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                 matchedProviders.map((p) => (
                   <div
                     key={p.id}
-                    className="p-6 rounded-3xl bg-[#0c0c14] border border-[#ecb613]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl"
+                    className="p-6 rounded-3xl bg-[#0c0c14] border border-[#FFEEC8]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl"
                   >
                     <div className="flex items-center gap-4">
                       <img src={p.img} alt={p.name} className="w-16 h-16 rounded-2xl object-cover border border-white/10" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-[#ecb613] font-mono font-bold uppercase">
+                          <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-[#FFEEC8] font-mono font-bold uppercase">
                             {p.categoryLabel}
                           </span>
                           <span className="text-xs font-mono text-emerald-400">⭐ {p.rating}</span>
@@ -1219,7 +1219,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
                     </div>
 
                     <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-0 pt-3 sm:pt-0 border-white/5">
-                      <span className="text-lg font-black text-[#ecb613] font-syne">
+                      <span className="text-lg font-black text-[#FFEEC8] font-syne">
                         {p.basePrice < 150 ? `${p.basePrice}€/pax` : `${p.basePrice}€`}
                       </span>
                       <button
@@ -1236,7 +1236,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
             </div>
 
             {/* Booking & Dossier Block */}
-            <div className="p-8 rounded-[2.5rem] bg-gradient-to-b from-[#100d04] via-[#0c0c14] to-[#0c0c14] border border-[#ecb613]/60 text-center space-y-6 shadow-2xl">
+            <div className="p-8 rounded-[2.5rem] bg-gradient-to-b from-[#100d04] via-[#0c0c14] to-[#0c0c14] border border-[#FFEEC8]/60 text-center space-y-6 shadow-2xl">
               <div className="space-y-2">
                 <h3 className="text-2xl font-black uppercase text-white font-syne">
                   Consultar Disponibilidad de Fecha con Asesor Nupcial
@@ -1278,7 +1278,7 @@ export const ThermodynamicNeuralTunnel: React.FC<ThermodynamicNeuralTunnelProps>
 
                 <button
                   onClick={() => { setDownloadedDossier(true); handleLeadSubmit(); }}
-                  className="w-full sm:w-auto px-8 py-4.5 bg-[#ecb613] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-4.5 bg-[#FFEEC8] hover:bg-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer"
                 >
                   <Download size={16} />
                   <span>{downloadedDossier ? '✓ Dossier Solicitado' : 'Descargar Propuesta en PDF'}</span>

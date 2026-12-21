@@ -180,23 +180,23 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ecb613] selection:text-black">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black">
       
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           1. HERO S-CLASS: ALQUILER DE VEHÍCULOS CON CONDUCTOR
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#ecb613]/10 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#FFEEC8]/10 blur-[130px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] text-xs font-semibold uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-semibold uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             Flota Oficial Homologada · Quality VIP Solutions & Productora EAR
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
             Alquiler de Vehículos de Lujo con Conductor & <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ecb613] via-[#ffd471] to-[#ecb613]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffd471] to-[#FFEEC8]">
               Servicio de Chófer VIP
             </span>
           </h1>
@@ -208,7 +208,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
           <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
             <a
               href="#calculadora-reserva"
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-base hover:brightness-110 transition-all shadow-xl shadow-[#ecb613]/20 flex items-center gap-2"
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-bold text-base hover:brightness-110 transition-all shadow-xl shadow-[#FFEEC8]/20 flex items-center gap-2"
             >
               <Lock className="w-5 h-5" /> Bloquear Tarifa (10 € / 72h)
             </a>
@@ -222,29 +222,29 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-base hover:bg-white/10 transition-all flex items-center gap-2"
             >
-              <PhoneCall className="w-5 h-5 text-[#ecb613]" /> Concierge 24/7 ({SOVEREIGN_DEMAND_CHANNEL.telDisplay})
+              <PhoneCall className="w-5 h-5 text-[#FFEEC8]" /> Concierge 24/7 ({SOVEREIGN_DEMAND_CHANNEL.telDisplay})
             </a>
           </div>
 
           {/* Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Shield className="w-6 h-6 text-[#ecb613] mb-2" />
+              <Shield className="w-6 h-6 text-[#FFEEC8] mb-2" />
               <h4 className="text-sm font-bold text-white">Chóferes de Etiqueta</h4>
               <p className="text-xs text-neutral-400">Uniforme, bilingües y formación en protocolo y seguridad.</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Clock className="w-6 h-6 text-[#ecb613] mb-2" />
+              <Clock className="w-6 h-6 text-[#FFEEC8] mb-2" />
               <h4 className="text-sm font-bold text-white">60 Minutos de Cortesía</h4>
               <p className="text-xs text-neutral-400">En recogidas de aeropuerto Barajas T1-T4 y Terminal FBO.</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <Zap className="w-6 h-6 text-[#ecb613] mb-2" />
+              <Zap className="w-6 h-6 text-[#FFEEC8] mb-2" />
               <h4 className="text-sm font-bold text-white">Wi-Fi 5G & Minibar</h4>
               <p className="text-xs text-neutral-400">Agua mineral, toallitas refrescantes y tomas 230V a bordo.</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-              <FileText className="w-6 h-6 text-[#ecb613] mb-2" />
+              <FileText className="w-6 h-6 text-[#FFEEC8] mb-2" />
               <h4 className="text-sm font-bold text-white">Garantía Mercantil NIF</h4>
               <p className="text-xs text-neutral-400">Facturación oficial: QUALITY VIP SOLUTIONS, SL (B87910311).</p>
             </div>
@@ -256,13 +256,13 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
           2. MOTOR DE RESERVA & STRIPE PRICE-LOCK
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section id="calculadora-reserva" className="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className="bg-gradient-to-b from-[#111] to-[#0a0a0a] border border-[#ecb613]/40 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-b from-[#111] to-[#11110F] border border-[#FFEEC8]/40 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-            <Lock className="w-48 h-48 text-[#ecb613]" />
+            <Lock className="w-48 h-48 text-[#FFEEC8]" />
           </div>
 
           <div className="relative z-10">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#ecb613] mb-2">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#FFEEC8] mb-2">
               <CreditCard className="w-4 h-4" />
               <span>Pasarela Transaccional Stripe Price-Lock 72h</span>
             </div>
@@ -296,18 +296,18 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                         onClick={() => setSelectedVehicle(vKey)}
                         className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                           isSelected
-                            ? 'bg-[#ecb613]/10 border-[#ecb613] text-white shadow-md'
+                            ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white shadow-md'
                             : 'bg-white/[0.02] border-white/10 text-neutral-400 hover:border-white/20'
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <Car className={`w-4 h-4 ${isSelected ? 'text-[#ecb613]' : 'text-neutral-500'}`} />
+                          <Car className={`w-4 h-4 ${isSelected ? 'text-[#FFEEC8]' : 'text-neutral-500'}`} />
                           <div>
                             <div className="text-xs font-bold text-white">{car.name}</div>
                             <div className="text-[10px] text-neutral-500">{car.pax} · {car.luggage}</div>
                           </div>
                         </div>
-                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#ecb613]' : 'text-neutral-400'}`}>
+                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#FFEEC8]' : 'text-neutral-400'}`}>
                           {car.rates[selectedService]} €
                         </span>
                       </button>
@@ -336,7 +336,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                         onClick={() => setSelectedService(srv.id as any)}
                         className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition-all ${
                           isSelected
-                            ? 'bg-[#ecb613]/10 border-[#ecb613] text-white shadow-md'
+                            ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] text-white shadow-md'
                             : 'bg-white/[0.02] border-white/10 text-neutral-400 hover:border-white/20'
                         }`}
                       >
@@ -344,7 +344,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                           <div className="text-xs font-bold text-white">{srv.label}</div>
                           <div className="text-[10px] text-neutral-500">{srv.desc}</div>
                         </div>
-                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#ecb613]' : 'text-neutral-400'}`}>
+                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#FFEEC8]' : 'text-neutral-400'}`}>
                           {currentVehicle.rates[srv.id as keyof typeof currentVehicle.rates]} €
                         </span>
                       </button>
@@ -359,7 +359,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
               <div>
                 <span className="text-[11px] text-neutral-400 font-mono uppercase block">Tarifa Oficial Calculada</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-[#ecb613] font-mono">{calculatedTotal} €</span>
+                  <span className="text-3xl sm:text-4xl font-black text-[#FFEEC8] font-mono">{calculatedTotal} €</span>
                   <span className="text-xs text-neutral-400">(IVA e impuestos incluidos)</span>
                 </div>
                 <span className="text-[11px] text-neutral-500 mt-1 block">
@@ -371,7 +371,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                 <button
                   disabled={isPending}
                   onClick={() => handleCheckout('LOCK_10EUR')}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#ecb613] to-[#d4af37] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#ecb613]/20 disabled:opacity-50"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-[#FFEEC8] text-black font-bold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 disabled:opacity-50"
                 >
                   {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
                   Bloquear Vehículo (10€ / 72h)
@@ -396,7 +396,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section id="flota" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-mono text-[#ecb613] uppercase tracking-widest">Modelos Disponibles</span>
+          <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Modelos Disponibles</span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-2">
             Flota de Representación Mercedes-Benz & Maybach
           </h2>
@@ -406,7 +406,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
           {fleetCards.map((car) => (
             <div 
               key={car.id}
-              className="bg-[#0d0d0d] border border-white/10 rounded-3xl overflow-hidden hover:border-[#ecb613]/50 transition-all flex flex-col justify-between group"
+              className="bg-[#0d0d0d] border border-white/10 rounded-3xl overflow-hidden hover:border-[#FFEEC8]/50 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-neutral-900">
@@ -419,15 +419,15 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                   
                   <div className="absolute top-4 left-4 flex gap-2">
                     <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#ecb613]" /> {car.pax}
+                      <Users className="w-3.5 h-3.5 text-[#FFEEC8]" /> {car.pax}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5 text-[#ecb613]" /> {car.luggage}
+                      <Briefcase className="w-3.5 h-3.5 text-[#FFEEC8]" /> {car.luggage}
                     </span>
                   </div>
 
                   <div className="absolute bottom-4 right-4">
-                    <span className="px-3 py-1.5 rounded-xl bg-[#ecb613] text-black text-xs font-bold shadow-lg">
+                    <span className="px-3 py-1.5 rounded-xl bg-[#FFEEC8] text-black text-xs font-bold shadow-lg">
                       {car.priceFrom}
                     </span>
                   </div>
@@ -440,14 +440,14 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                   <div className="space-y-2 mb-6">
                     {car.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-300">
-                        <CheckCircle2 className="w-4 h-4 text-[#ecb613] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#FFEEC8] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-neutral-400">
-                    <span className="text-[#ecb613] font-semibold">Uso recomendado: </span>
+                    <span className="text-[#FFEEC8] font-semibold">Uso recomendado: </span>
                     {car.idealFor}
                   </div>
                 </div>
@@ -457,7 +457,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
                 <a
                   href="#calculadora-reserva"
                   onClick={() => setSelectedVehicle(car.id as any)}
-                  className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-[#ecb613] hover:text-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 border border-white/10 hover:border-[#ecb613]"
+                  className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-[#FFEEC8] hover:text-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 border border-white/10 hover:border-[#FFEEC8]"
                 >
                   <Lock className="w-4 h-4" /> Configurar y Bloquear Tarifa (10 €)
                 </a>

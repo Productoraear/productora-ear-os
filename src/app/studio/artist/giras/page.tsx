@@ -168,7 +168,7 @@ async function GirasSection({ error }: { error?: string }) {
   const artistId = resolveOwnerArtistId();
   if (artistId === null) {
     return (
-      <div className="rounded-3xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-8">
+      <div className="rounded-3xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-8">
         <h1 className="text-2xl font-black uppercase italic tracking-tighter">Giras y Bookings</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50">
           CAREER_OWNER_ARTIST_ID no está configurada: no se declaran fechas ni rider
@@ -206,7 +206,7 @@ async function GirasSection({ error }: { error?: string }) {
         </div>
       )}
       {payload.source === 'demo' && (
-        <div className="rounded-2xl border border-[#ecb613]/20 bg-[#ecb613]/5 p-4 text-xs leading-relaxed text-[#ecb613]">
+        <div className="rounded-2xl border border-[#FFEEC8]/20 bg-[#FFEEC8]/5 p-4 text-xs leading-relaxed text-[#FFEEC8]">
           Sin fechas declaradas: no se generan KPIs de directo (source=demo).
         </div>
       )}
@@ -239,7 +239,7 @@ async function GirasSection({ error }: { error?: string }) {
         title="Caché en cartera (no cancelado)"
         footer={`Suma de feeCents de los bolos no cancelados. El depósito Price-Lock es deducible y no resta del caché (INV-03).`}
       >
-        <p className="text-3xl font-black italic tracking-tighter text-[#ecb613]">
+        <p className="text-3xl font-black italic tracking-tighter text-[#FFEEC8]">
           {disabled ? '—' : formatCents(cashTotal)}
         </p>
       </SectionCard>
@@ -321,13 +321,13 @@ async function GirasSection({ error }: { error?: string }) {
                       </span>
                     )}
                     {gig.depositCents > 0 && (
-                      <span className="text-[#ecb613]">Depósito {formatCents(gig.depositCents)}</span>
+                      <span className="text-[#FFEEC8]">Depósito {formatCents(gig.depositCents)}</span>
                     )}
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-right font-mono">
-                    <span className="block text-lg font-black text-[#ecb613]">{formatCents(gig.feeCents)}</span>
+                    <span className="block text-lg font-black text-[#FFEEC8]">{formatCents(gig.feeCents)}</span>
                     <span className="text-[8px] uppercase tracking-widest text-white/30">caché</span>
                   </span>
                   <form action={setGigStatusAction} className="flex items-center gap-1.5">

@@ -46,7 +46,7 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
       gradient.addColorStop(1, '#050508');
     } else {
       gradient.addColorStop(0, '#0a0d14');
-      gradient.addColorStop(1, '#030305');
+      gradient.addColorStop(1, '#080807');
     }
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
@@ -83,7 +83,7 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
 
     // Stage surface (OLED Premium Wood Finish)
     ctx.fillStyle = '#121216';
-    ctx.strokeStyle = '#ecb613';
+    ctx.strokeStyle = '#FFEEC8';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     if (ctx.roundRect) {
@@ -125,12 +125,12 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
     const fohX = width / 2 - fohW / 2;
     const fohY = stageY + stageH + 12;
     ctx.fillStyle = '#27272a';
-    ctx.strokeStyle = '#ecb613';
+    ctx.strokeStyle = '#FFEEC8';
     ctx.lineWidth = 1.5;
     ctx.fillRect(fohX, fohY, fohW, fohH);
     ctx.strokeRect(fohX, fohY, fohW, fohH);
     ctx.font = 'bold 8px JetBrains Mono, monospace';
-    ctx.fillStyle = '#ecb613';
+    ctx.fillStyle = '#FFEEC8';
     ctx.textAlign = 'center';
     ctx.fillText(activeMixerName, width / 2, fohY + 13);
 
@@ -160,7 +160,7 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
       const py = stageY + (m.y / 100) * stageH;
       const isSelected = m.id === selectedId;
 
-      let sectionColor = '#ecb613';
+      let sectionColor = '#FFEEC8';
       if (m.section === 'MARIACHI') sectionColor = '#06b6d4';
       if (m.section === 'STRINGS') sectionColor = '#a855f7';
       if (m.section === 'BRASS') sectionColor = '#f97316';
@@ -177,7 +177,7 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
         ctx.arc(px, py, 20, 0, 2 * Math.PI);
         ctx.fillStyle = 'rgba(236, 182, 19, 0.35)';
         ctx.fill();
-        ctx.strokeStyle = '#ecb613';
+        ctx.strokeStyle = '#FFEEC8';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
@@ -208,7 +208,7 @@ export const InteractiveStageCanvas: React.FC<Props> = ({
       // Text labels for soloist, selected, or first few members
       if (isSelected || m.section === 'VOICE_SOLO' || m.channel <= 3) {
         ctx.font = 'bold 9px JetBrains Mono, monospace';
-        ctx.fillStyle = isSelected ? '#ecb613' : '#e4e4e7';
+        ctx.fillStyle = isSelected ? '#FFEEC8' : '#e4e4e7';
         ctx.fillText('CH' + m.channel + ' ' + m.instrument, px, py - 16);
       }
     });

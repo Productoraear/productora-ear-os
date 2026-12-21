@@ -218,12 +218,12 @@ export function SovereignIntentHubView({
   );
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#030305] text-white min-h-screen pt-24 pb-24 px-4 sm:px-6 lg:px-8">
+    <main className="w-full overflow-x-hidden bg-[#080807] text-white min-h-screen pt-24 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* CABECERA CONTEXTUAL DE INTENCIÓN */}
         <header className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ecb613]/10 border border-[#ecb613]/30 text-[#ecb613] font-mono text-xs uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-xs uppercase tracking-wider">
               <MapPin size={14} strokeWidth={1.75} />
               <span>Cobertura Verificada · {location}{province && province !== location ? ` (${province})` : ''}</span>
             </div>
@@ -242,7 +242,7 @@ export function SovereignIntentHubView({
           {/* REGLA DE ORIGEN LOGÍSTICO DIFERENCIADA (EDWIN VS RESTO DE PROVEEDORES) */}
           <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#ecb613] font-bold flex items-center gap-1.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8] font-bold flex items-center gap-1.5">
                 <UserCheck size={14} strokeWidth={1.75} />
                 <span>Regla de Origen Logístico y Tarifario:</span>
               </div>
@@ -259,7 +259,7 @@ export function SovereignIntentHubView({
                 onClick={() => setPricingScope('EDWIN_AGUDELO_HUB_MENTRIDA')}
                 className={`px-3 py-2 rounded-xl font-mono text-[11px] font-bold border transition-all ${
                   isEdwinScope
-                    ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                     : 'bg-black/40 text-white/60 border-white/10 hover:text-white'
                 }`}
               >
@@ -270,7 +270,7 @@ export function SovereignIntentHubView({
                 onClick={() => setPricingScope('PROVEEDOR_SEDE_PROPIA')}
                 className={`px-3 py-2 rounded-xl font-mono text-[11px] font-bold border transition-all ${
                   !isEdwinScope
-                    ? 'bg-[#ecb613] text-black border-[#ecb613]'
+                    ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
                     : 'bg-black/40 text-white/60 border-white/10 hover:text-white'
                 }`}
               >
@@ -288,7 +288,7 @@ export function SovereignIntentHubView({
               onClick={() => setActiveTab('calculator')}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors ${
                 activeTab === 'calculator'
-                  ? 'bg-[#ecb613] text-black font-bold'
+                  ? 'bg-[#FFEEC8] text-black font-bold'
                   : 'bg-white/[0.03] text-white/70 hover:text-white border border-white/10'
               }`}
             >
@@ -303,7 +303,7 @@ export function SovereignIntentHubView({
               onClick={() => setActiveTab('catalog')}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors ${
                 activeTab === 'catalog'
-                  ? 'bg-[#ecb613] text-black font-bold'
+                  ? 'bg-[#FFEEC8] text-black font-bold'
                   : 'bg-white/[0.03] text-white/70 hover:text-white border border-white/10'
               }`}
             >
@@ -318,7 +318,7 @@ export function SovereignIntentHubView({
               onClick={() => setActiveTab('acoustics')}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors ${
                 activeTab === 'acoustics'
-                  ? 'bg-[#ecb613] text-black font-bold'
+                  ? 'bg-[#FFEEC8] text-black font-bold'
                   : 'bg-white/[0.03] text-white/70 hover:text-white border border-white/10'
               }`}
             >
@@ -333,7 +333,7 @@ export function SovereignIntentHubView({
               onClick={() => setActiveTab('hubs')}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider flex items-center gap-2 transition-colors ${
                 activeTab === 'hubs'
-                  ? 'bg-[#ecb613] text-black font-bold'
+                  ? 'bg-[#FFEEC8] text-black font-bold'
                   : 'bg-white/[0.03] text-white/70 hover:text-white border border-white/10'
               }`}
             >
@@ -360,7 +360,7 @@ export function SovereignIntentHubView({
                       : `Calcula sobre las condiciones declaradas por el proveedor desde su propia sede registrada hasta ${location}.`}
                   </p>
                 </div>
-                <Sliders size={18} strokeWidth={1.75} className="text-[#ecb613]" />
+                <Sliders size={18} strokeWidth={1.75} className="text-[#FFEEC8]" />
               </div>
 
               {/* Selector de Vertical */}
@@ -383,7 +383,7 @@ export function SovereignIntentHubView({
                       onClick={() => setSelectedVertical(v.id)}
                       className={`py-2.5 px-3 rounded-xl font-mono text-xs font-bold border transition-colors ${
                         selectedVertical === v.id
-                          ? 'bg-[#ecb613]/15 border-[#ecb613] text-[#ecb613]'
+                          ? 'bg-[#FFEEC8]/15 border-[#FFEEC8] text-[#FFEEC8]'
                           : 'bg-white/[0.02] border-white/10 text-white/70 hover:border-white/20'
                       }`}
                     >
@@ -397,7 +397,7 @@ export function SovereignIntentHubView({
               {!isEdwinScope && (
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
                   <div className="flex justify-between text-xs font-mono">
-                    <span className="text-[#ecb613]">TARIFA BASE DECLARADA EN LA FICHA DEL PROVEEDOR</span>
+                    <span className="text-[#FFEEC8]">TARIFA BASE DECLARADA EN LA FICHA DEL PROVEEDOR</span>
                     <span className="text-white font-bold">{customProviderBaseEur} €</span>
                   </div>
                   <input
@@ -407,7 +407,7 @@ export function SovereignIntentHubView({
                     step={50}
                     value={customProviderBaseEur}
                     onChange={(e) => setCustomProviderBaseEur(Number(e.target.value))}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                   <p className="text-[11px] text-white/50">
                     Cada proveedor del directorio define su propio caché mínimo, suplementos, calendario y preguntas frecuentes.
@@ -465,7 +465,7 @@ export function SovereignIntentHubView({
                     step={10}
                     value={guestsPax}
                     onChange={(e) => setGuestsPax(Number(e.target.value))}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                 </div>
 
@@ -485,7 +485,7 @@ export function SovereignIntentHubView({
                     step={5}
                     value={distanceKm}
                     onChange={(e) => setDistanceKm(Number(e.target.value))}
-                    className="w-full accent-[#ecb613]"
+                    className="w-full accent-[#FFEEC8]"
                   />
                 </div>
               </div>
@@ -500,16 +500,16 @@ export function SovereignIntentHubView({
                   type="checkbox"
                   checked={lateNight || distanceKm > 200}
                   onChange={(e) => setLateNight(e.target.checked)}
-                  className="h-5 w-5 accent-[#ecb613]"
+                  className="h-5 w-5 accent-[#FFEEC8]"
                 />
               </div>
             </div>
 
             {/* Columna Derecha: Desglose en Céntimos + CTAs de Conversión */}
-            <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#050507] border border-[#ecb613]/40 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[#050507] border border-[#FFEEC8]/40 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#ecb613]">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                     {isEdwinScope ? 'Liquidación Oficial Edwin Agudelo' : 'Estimación según Ficha del Proveedor'}
                   </span>
                   <span className="text-xs font-mono text-white/50">Origen: {isEdwinScope ? 'Hub Méntrida' : 'Sede Propia'}</span>
@@ -558,7 +558,7 @@ export function SovereignIntentHubView({
               <div className="space-y-3 pt-2">
                 <Link
                   href={`/presupuesto?location=${encodeURIComponent(location)}&vertical=${selectedVertical.toLowerCase()}&totalCents=${calculation.totalCents}`}
-                  className="w-full py-3.5 px-5 rounded-2xl bg-[#ecb613] hover:bg-[#d9a40e] text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3.5 px-5 rounded-2xl bg-[#FFEEC8] hover:bg-[#d9a40e] text-black font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                 >
                   <span>Bloquear Fecha con Depósito 100,00 € (Deducible)</span>
                   <ArrowRight size={15} strokeWidth={1.75} />
@@ -570,13 +570,13 @@ export function SovereignIntentHubView({
                   rel="noopener noreferrer"
                   className="w-full py-3 px-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-white font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
                 >
-                  <MessageCircle size={15} strokeWidth={1.75} className="text-[#ecb613]" />
+                  <MessageCircle size={15} strokeWidth={1.75} className="text-[#FFEEC8]" />
                   <span>Asesoría Rápida WhatsApp ({OFFICIAL_PHONE_DISPLAY})</span>
                 </a>
 
                 <Link
                   href={canonicalDestination.href}
-                  className="w-full py-2.5 px-4 rounded-xl text-center block font-mono text-xs text-[#ecb613] hover:underline"
+                  className="w-full py-2.5 px-4 rounded-xl text-center block font-mono text-xs text-[#FFEEC8] hover:underline"
                 >
                   {canonicalDestination.label} →
                 </Link>
@@ -594,36 +594,36 @@ export function SovereignIntentHubView({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <Link
                 href="/artistas"
-                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#ecb613]/40 transition-colors space-y-2"
+                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#FFEEC8]/40 transition-colors space-y-2"
               >
-                <Music size={20} strokeWidth={1.75} className="text-[#ecb613]" />
+                <Music size={20} strokeWidth={1.75} className="text-[#FFEEC8]" />
                 <div className="font-bold text-white">Catálogo de Artistas</div>
                 <p className="text-xs text-white/60">Solistas, mariachis, DJs y bandas con Panel 360 y condiciones propias.</p>
               </Link>
 
               <Link
                 href="/fincas"
-                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#ecb613]/40 transition-colors space-y-2"
+                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#FFEEC8]/40 transition-colors space-y-2"
               >
-                <Building2 size={20} strokeWidth={1.75} className="text-[#ecb613]" />
+                <Building2 size={20} strokeWidth={1.75} className="text-[#FFEEC8]" />
                 <div className="font-bold text-white">Explorador de Fincas</div>
                 <p className="text-xs text-white/60">Espacios homologados con simulador de menús 2026 desde su sede.</p>
               </Link>
 
               <Link
                 href="/proveedores"
-                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#ecb613]/40 transition-colors space-y-2"
+                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#FFEEC8]/40 transition-colors space-y-2"
               >
-                <Sliders size={20} strokeWidth={1.75} className="text-[#ecb613]" />
+                <Sliders size={20} strokeWidth={1.75} className="text-[#FFEEC8]" />
                 <div className="font-bold text-white">Directorio Multiservicio</div>
                 <p className="text-xs text-white/60">Sonido Bose F1, pantallas LED, catering, foto y transporte VIP.</p>
               </Link>
 
               <Link
                 href="/b2g"
-                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#ecb613]/40 transition-colors space-y-2"
+                className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#FFEEC8]/40 transition-colors space-y-2"
               >
-                <ShieldCheck size={20} strokeWidth={1.75} className="text-[#ecb613]" />
+                <ShieldCheck size={20} strokeWidth={1.75} className="text-[#FFEEC8]" />
                 <div className="font-bold text-white">Ayuntamientos B2G & VIMUME</div>
                 <p className="text-xs text-white/60">Contratos menores &lt;14.250 € (Art. 118 LCSP) y SROI 4.85x.</p>
               </Link>
@@ -634,8 +634,8 @@ export function SovereignIntentHubView({
         {/* PESTAÑA 3: GARANTÍA DE MATCH BILATERAL DE EXPECTATIVAS & ACÚSTICA */}
         {activeTab === 'acoustics' && (
           <section className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-white/10 space-y-6">
-            <div className="p-5 rounded-2xl bg-[#ecb613]/10 border border-[#ecb613]/30 space-y-2">
-              <div className="flex items-center gap-2 text-[#ecb613] font-mono text-xs font-bold uppercase">
+            <div className="p-5 rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 space-y-2">
+              <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
                 <CheckCircle2 size={16} strokeWidth={1.75} />
                 <span>Garantía de Match Bilateral de Expectativas</span>
               </div>
@@ -645,22 +645,22 @@ export function SovereignIntentHubView({
             </div>
 
             <div className="flex items-center gap-3 pt-2">
-              <Volume2 size={22} strokeWidth={1.75} className="text-[#ecb613]" />
+              <Volume2 size={22} strokeWidth={1.75} className="text-[#FFEEC8]" />
               <h2 className="text-2xl font-bold text-white">Planificación Acústica Preventiva (Ley 37/2003 del Ruido)</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
               <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                <div className="text-[#ecb613] font-bold">CÓCTEL / GALA SOLISTA</div>
+                <div className="text-[#FFEEC8] font-bold">CÓCTEL / GALA SOLISTA</div>
                 <div className="text-2xl font-bold text-white">70 – 80 dBA</div>
                 <p className="text-white/60 font-sans">Cobertura direccional cilíndrica Bose F1 calibrada para conversación cómoda de los invitados.</p>
               </div>
               <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                <div className="text-[#ecb613] font-bold">BODAS & FINCAS</div>
+                <div className="text-[#FFEEC8] font-bold">BODAS & FINCAS</div>
                 <div className="text-2xl font-bold text-white">80 – 90 dBA</div>
                 <p className="text-white/60 font-sans">Dimensionamiento previo de sonido profesional calibrado adaptado a las condiciones acústicas declaradas por cada espacio.</p>
               </div>
               <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                <div className="text-[#ecb613] font-bold">RESIDENCIAS VIMUME 40 HZ</div>
+                <div className="text-[#FFEEC8] font-bold">RESIDENCIAS VIMUME 40 HZ</div>
                 <div className="text-2xl font-bold text-white">65 – 75 dBA</div>
                 <p className="text-white/60 font-sans">Protocolo neuroacústico no invasivo de salud pública (&lt;75 dB SPL).</p>
               </div>
@@ -682,10 +682,10 @@ export function SovereignIntentHubView({
                 <Link
                   key={hub.id}
                   href={hub.route}
-                  className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#ecb613]/40 transition-colors flex flex-col justify-between space-y-3"
+                  className="p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-[#FFEEC8]/40 transition-colors flex flex-col justify-between space-y-3"
                 >
                   <div className="space-y-1.5">
-                    <div className="font-mono text-xs text-[#ecb613] font-bold">{hub.title}</div>
+                    <div className="font-mono text-xs text-[#FFEEC8] font-bold">{hub.title}</div>
                     <p className="text-xs text-white/70 leading-relaxed">{hub.summary}</p>
                   </div>
                   <div className="flex flex-wrap gap-1 pt-2 border-t border-white/5">

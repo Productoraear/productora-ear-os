@@ -92,7 +92,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
       aria-label="Cotizador instantáneo Edwin Agudelo"
       className="bg-[#0a0a0f] border border-white/10 rounded-3xl p-6 max-w-lg w-full text-white shadow-2xl"
     >
-      <h3 className="text-xl font-black mb-1 uppercase text-[#ecb613] flex items-center gap-2">
+      <h3 className="text-xl font-black mb-1 uppercase text-[#FFEEC8] flex items-center gap-2">
         <Calculator size={20} aria-hidden="true" focusable="false" /> Cotización Instantánea
       </h3>
       <p className="text-[11px] text-white/40 mb-6 font-mono">
@@ -101,7 +101,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
 
       {/* Tarifa estándar canónica y suelo alcanzable con cupón */}
       <div className="grid grid-cols-2 gap-3 mb-6">
-        <div className="p-4 rounded-xl border border-[#ecb613]/40 bg-[#ecb613]/5">
+        <div className="p-4 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/5">
           <span className="block text-[10px] text-white/50 uppercase tracking-wider font-bold">
             Tarifa estándar mínima
           </span>
@@ -135,13 +135,13 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
             onChange={(e) => setCupon(e.target.value.toUpperCase())}
             placeholder="EAR-EZKERTZA-1234"
             aria-describedby="edwin-cupon-estado"
-            className="flex-1 min-w-0 bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono uppercase focus:outline-none focus:border-[#ecb613] focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+            className="flex-1 min-w-0 bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono uppercase focus:outline-none focus:border-[#FFEEC8] focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
           />
           {cuponAplicado ? (
             <button
               type="button"
               onClick={quitarCupon}
-              className="px-4 py-3 rounded-xl border border-white/10 bg-black/50 text-white/70 text-xs font-mono font-bold hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              className="px-4 py-3 rounded-xl border border-white/10 bg-black/50 text-white/70 text-xs font-mono font-bold hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
             >
               Quitar
             </button>
@@ -150,7 +150,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
               type="button"
               onClick={aplicarCupon}
               disabled={cupon.trim().length === 0}
-              className="px-4 py-3 rounded-xl bg-[#ecb613] text-black text-xs font-mono font-black uppercase disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+              className="px-4 py-3 rounded-xl bg-[#FFEEC8] text-black text-xs font-mono font-black uppercase disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
             >
               Aplicar
             </button>
@@ -177,7 +177,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
             </span>
           )}
           {cuponAplicado && !validacion.valido && (
-            <span className="text-[#D94F4F] flex items-start gap-1.5">
+            <span className="text-[#E5412D] flex items-start gap-1.5">
               <AlertTriangle
                 size={12}
                 className="shrink-0 mt-0.5"
@@ -212,7 +212,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
               aria-valuemax={500}
               aria-valuenow={distanciaKm}
               aria-valuetext={`${distanciaKm} kilómetros`}
-              className="flex-1 accent-[#ecb613] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] rounded"
+              className="flex-1 accent-[#FFEEC8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] rounded"
             />
             <span className="w-20 text-right font-mono text-sm text-white">{distanciaKm} km</span>
           </div>
@@ -237,7 +237,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
             type="time"
             value={horaFin}
             onChange={(e) => setHoraFin(e.target.value)}
-            className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#ecb613] focus-visible:ring-2 focus-visible:ring-[#ecb613]"
+            className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#FFEEC8] focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
           />
           <p className="text-[10px] text-white/40 mt-2">
             {CONDICIONES_CONTRATO_SOLISTA.suplementoHotel}
@@ -293,7 +293,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
           </span>
         </div>
 
-        <div className="flex justify-between gap-3 text-[#ecb613] font-bold">
+        <div className="flex justify-between gap-3 text-[#FFEEC8] font-bold">
           <span>Reserva hoy ({(RESERVA_PCT * 100).toFixed(0)}%)</span>
           <span className="shrink-0">{eur(quote.reservaEur)}</span>
         </div>
@@ -342,7 +342,7 @@ export function EdwinPricingEngine({ afiliados = [], fechaEvento = '' }: EdwinPr
       <button
         type="button"
         aria-label={`Bloquear fecha con reserva de ${quote.reservaEur} euros`}
-        className="w-full py-4 bg-[#ecb613] hover:brightness-110 text-black font-black uppercase text-sm rounded-xl transition-all shadow-lg shadow-[#ecb613]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ecb613] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0f]"
+        className="w-full py-4 bg-[#FFEEC8] hover:brightness-110 text-black font-black uppercase text-sm rounded-xl transition-all shadow-lg shadow-[#FFEEC8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0f]"
       >
         Bloquear Fecha · Reserva {eur(quote.reservaEur)}
       </button>

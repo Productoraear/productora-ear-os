@@ -245,7 +245,7 @@ export function ProviderProfileDrawer({
   const renderInput = (def: ProviderFieldDef): React.ReactElement => {
     const value = valueOf(def.key);
     const baseClass =
-      'w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613] transition-colors duration-300';
+      'w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8] transition-colors duration-300';
 
     if (def.type === 'boolean') {
       return (
@@ -318,7 +318,7 @@ export function ProviderProfileDrawer({
               onClick={() => setActiveGroup(entry.group.id)}
               className={`w-full text-left px-4 py-2 text-[11px] font-mono transition-colors duration-300 border-l-2 ${
                 isActive
-                  ? 'text-[#ecb613] bg-[#ecb613]/10 border-[#ecb613]'
+                  ? 'text-[#FFEEC8] bg-[#FFEEC8]/10 border-[#FFEEC8]'
                   : 'text-zinc-400 hover:text-white border-transparent'
               }`}
             >
@@ -356,7 +356,7 @@ export function ProviderProfileDrawer({
                       <span className="text-[10px] text-red-400/80 uppercase">privado</span>
                     )}
                     {def.requiredForSale === true && def.sensitive !== true && (
-                      <span className="text-[10px] text-[#ecb613]/80 uppercase">venta</span>
+                      <span className="text-[10px] text-[#FFEEC8]/80 uppercase">venta</span>
                     )}
                   </span>
                   {renderInput(def)}
@@ -391,7 +391,7 @@ export function ProviderProfileDrawer({
                 key={method.kind}
                 className="rounded-2xl bg-[#09090d]/80 border border-white/10 px-4 py-3 flex flex-wrap items-center gap-3"
               >
-                <span className="font-mono text-xs text-[#ecb613] uppercase w-28">{method.kind}</span>
+                <span className="font-mono text-xs text-[#FFEEC8] uppercase w-28">{method.kind}</span>
                 <span className="text-sm text-white">{method.label}</span>
                 <span className="text-[11px] font-mono text-zinc-500 truncate max-w-[220px]">
                   {method.reference ?? 'sin dato de cobro'}
@@ -409,7 +409,7 @@ export function ProviderProfileDrawer({
                   <button
                     type="button"
                     onClick={() => void handleTogglePayment(method)}
-                    className="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-white hover:border-[#ecb613]/50 transition-colors duration-300"
+                    className="px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-colors duration-300"
                   >
                     {method.isActive ? 'Desactivar' : 'Activar'}
                   </button>
@@ -445,7 +445,7 @@ export function ProviderProfileDrawer({
                   label: preset ? preset.label : previous.label,
                 }));
               }}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
             >
               {PAYMENT_KIND_LABELS.map((item) => (
                 <option key={item.value} value={item.value}>
@@ -462,7 +462,7 @@ export function ProviderProfileDrawer({
               onChange={(event) =>
                 setPaymentDraft((previous) => ({ ...previous, label: event.target.value }))
               }
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block space-y-1">
@@ -473,7 +473,7 @@ export function ProviderProfileDrawer({
               onChange={(event) =>
                 setPaymentDraft((previous) => ({ ...previous, holder: event.target.value }))
               }
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block space-y-1">
@@ -484,7 +484,7 @@ export function ProviderProfileDrawer({
               onChange={(event) =>
                 setPaymentDraft((previous) => ({ ...previous, reference: event.target.value }))
               }
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8]"
             />
           </label>
           <label className="block space-y-1 md:col-span-2">
@@ -495,7 +495,7 @@ export function ProviderProfileDrawer({
               onChange={(event) =>
                 setPaymentDraft((previous) => ({ ...previous, instructions: event.target.value }))
               }
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ecb613] resize-y"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#FFEEC8] resize-y"
             />
           </label>
         </div>
@@ -527,7 +527,7 @@ export function ProviderProfileDrawer({
             type="button"
             onClick={() => void handleSavePayment()}
             disabled={saving || paymentDraft.label.trim().length === 0}
-            className="ml-auto px-4 py-2 rounded-xl bg-[#ecb613] text-black font-bold font-mono text-xs hover:bg-[#d8a510] disabled:opacity-40 transition-colors duration-300 flex items-center gap-2"
+            className="ml-auto px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs hover:bg-[#d8a510] disabled:opacity-40 transition-colors duration-300 flex items-center gap-2"
           >
             {saving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -546,7 +546,7 @@ export function ProviderProfileDrawer({
       <div className="w-full max-w-6xl h-full bg-[#050508] border-l border-white/10 flex flex-col">
         <header className="flex flex-wrap items-start justify-between gap-4 px-6 py-5 border-b border-white/10">
           <div className="min-w-0">
-            <p className="text-[11px] font-mono uppercase tracking-widest text-[#ecb613]">
+            <p className="text-[11px] font-mono uppercase tracking-widest text-[#FFEEC8]">
               Perfil del proveedor · {resolvedCategory}
             </p>
             <h2 className="text-lg sm:text-xl font-bold font-syne text-white truncate">
@@ -562,7 +562,7 @@ export function ProviderProfileDrawer({
               type="button"
               onClick={() => void handleSave()}
               disabled={saving || loading || dirty.length === 0}
-              className="px-4 py-2 rounded-xl bg-[#ecb613] text-black font-bold font-mono text-xs hover:bg-[#d8a510] disabled:opacity-40 transition-colors duration-300 flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs hover:bg-[#d8a510] disabled:opacity-40 transition-colors duration-300 flex items-center gap-2"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Guardar{dirty.length > 0 ? ` (${dirty.length})` : ''}
@@ -570,7 +570,7 @@ export function ProviderProfileDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#ecb613]/50 transition-colors duration-300"
+              className="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-[#FFEEC8]/50 transition-colors duration-300"
               aria-label="Cerrar"
             >
               <X className="w-4 h-4" />
@@ -584,7 +584,7 @@ export function ProviderProfileDrawer({
             onClick={() => setTab('campos')}
             className={`px-3 py-1.5 rounded-lg font-mono text-xs flex items-center gap-2 border transition-colors duration-300 ${
               tab === 'campos'
-                ? 'bg-[#ecb613]/15 text-[#ecb613] border-[#ecb613]/40'
+                ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] border-[#FFEEC8]/40'
                 : 'text-zinc-400 border-transparent hover:text-white'
             }`}
           >
@@ -595,7 +595,7 @@ export function ProviderProfileDrawer({
             onClick={() => setTab('cobros')}
             className={`px-3 py-1.5 rounded-lg font-mono text-xs flex items-center gap-2 border transition-colors duration-300 ${
               tab === 'cobros'
-                ? 'bg-[#ecb613]/15 text-[#ecb613] border-[#ecb613]/40'
+                ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] border-[#FFEEC8]/40'
                 : 'text-zinc-400 border-transparent hover:text-white'
             }`}
           >
@@ -608,7 +608,7 @@ export function ProviderProfileDrawer({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar campo (etiqueta o clave)"
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ecb613]"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8]"
             />
           </div>
         </div>
