@@ -359,7 +359,7 @@ export async function POST(request: Request) {
       });
     }
 
-    if (isOtzarreta || sovereignTurn.executedTools.quote || sovereignTurn.executedTools.storefront) {
+    if (isOtzarreta || sovereignTurn.executedTools.storefront) {
       reply = sovereignTurn.replyText;
     }
 
@@ -501,25 +501,40 @@ ${priceRule}
    - Turnos previos en este hilo: ${history.length}
    - Teléfono / WhatsApp oficial: ${CENTRALITA_EAR_OS}${providerBlock}${taxonomyBlock}${b2gRoleBlock}`;
 
-    let romuDeterministicUsed = false;
-    if (
-      romuState.output &&
-      (romuState.analysis.isEdwinRoute ||
-        romuState.analysis.stage === 'DISCOVERY' ||
-        romuState.analysis.stage === 'OBJECTION' ||
-        romuState.analysis.stage === 'ISLANDS_CONSULT')
-    ) {
-      reply = romuState.output.reply;
-      romuDeterministicUsed = true;
+    const romuDeterministicUsed = false;
+
+    // Nivel 1 (DEFAULT): Google Gemini (`gemini-2.5-flash`) con contexto RAG + SSOT real.
+    const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    if (!reply && geminiKey && geminiKey.length > 10) {
+      try {
+        const genAI = new GoogleGenerativeAI(geminiKey);
+        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+        const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
+          { role: 'user', parts: [{ text: systemPrompt }] },
+          { role: 'model', parts: [{ text: 'Entendido. Respondo como Maître de Sala con ese contrato.' }] },
+        ];
+        for (const turn of history) {
+          geminiHistory.push({
+            role: turn.role === 'user' ? 'user' : 'model',
+            parts: [{ text: turn.content }],
+          });
+        }
+        const chat = model.startChat({ history: geminiHistory });
+        const result = await chat.sendMessage(`Mensaje del cliente: "${message}"`);
+        const text = result.response.text().trim();
+        if (text) reply = text;
+      } catch (err: unknown) {
+        console.warn('⚠️ [CONCIERGE_GEMINI_FALLBACK]:', err);
+      }
     }
 
+    // Nivel 2 (Respaldo): DeepSeek si Gemini falla o no tiene clave.
     if (!reply && isDeepSeekConfigured()) {
       try {
         const dsRes = await runDeepSeekChat({
           model: 'deepseek-chat',
           system: systemPrompt,
           prompt: `Mensaje del cliente: "${message}"`,
-          // 🧵 Memoria de sesión real: el modelo recibe los turnos previos.
           history,
           temperature: 0.3,
         });
@@ -531,30 +546,7 @@ ${priceRule}
       }
     }
 
-    const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-    if (!reply && geminiKey && geminiKey.length > 10) {
-      try {
-        const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
-        // Gemini usa roles 'user' | 'model': el system prompt viaja como primer
-        // turno y el historial se traduce a su vocabulario (multi-turno real).
-        const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
-          { role: 'user', parts: [{ text: systemPrompt }] },
-          { role: 'model', parts: [{ text: 'Entendido. Respondo con ese contrato.' }] },
-        ];
-        for (const turn of history) {
-          geminiHistory.push({
-            role: turn.role === 'user' ? 'user' : 'model',
-            parts: [{ text: turn.content }],
-          });
-        }
-        const chat = model.startChat({ history: geminiHistory });
-        const result = await chat.sendMessage(`Mensaje del cliente: "${message}"`);
-        reply = result.response.text();
-      } catch (err: unknown) {
-        console.warn('⚠️ [CONCIERGE_GEMINI_FALLBACK]:', err);
-      }
-    }
+    // Eliminado fallback determinista `romuState.output.reply` (plantilla rígida Nochevieja Barcelona).
 
     if (!reply) {
       if (isProviderFicha) {

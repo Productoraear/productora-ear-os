@@ -981,7 +981,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const multiService = isEzkertzaFichaContext
       ? null
       : runMultiServiceConciergeMatch(message);
-    if (multiService?.isMultiServiceQuery) {
+    if (multiService?.isMultiServiceQuery && multiService.matches.length > 0) {
       return NextResponse.json({
         success: true,
         ok: true,
@@ -1630,10 +1630,10 @@ export async function POST(req: Request): Promise<NextResponse> {
           deadlineAt: turnDeadlineAt - SYNTHESIS_BUDGET_MS,
         });
 
-    const multiVaultRagBlock: string =
-      pageContext.kind === 'venue' || (typeof pathname === 'string' && pathname.includes('ezkertza'))
-        ? assembleMultiVaultRAGContext(message, typeof pathname === 'string' ? pathname : '/ezkertza-berria')
-        : '';
+    const multiVaultRagBlock: string = assembleMultiVaultRAGContext(
+      message,
+      typeof pathname === 'string' && pathname.length > 0 ? pathname : '/',
+    );
     const unifiedTurn = runUnifiedConciergeTurn({
       message,
       history,
@@ -1647,6 +1647,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       output: unifiedTurn.deterministicOutput,
     };
     const romuPromptBlock = unifiedTurn.systemPromptBlock;
+    const ssotRagGuardBlock = `\n\n[SSOT & CONTACT-GATE EAR OS]\n- Mariachi / Solista Edwin Agudelo base: ${TARIFA_BASE_SOLISTA_EUR} € (franquicia 100 km gratis, luego 0,50 €/km; pernocta +80 € si > ${LOGISTICA_KM_HOTEL} km o fin >= 01:00).\n- Reserva / fianza Price-Lock: ${DEPOSITO_STRIPE_EUR} €.\n- Centralita oficial (único contacto público permitido para proveedores GHOST_UNCLAIMED / no verificados): ${CENTRALITA_EAR_OS}.\n- Responde siempre en español natural como Maître de Sala de Productora EAR, adaptando la respuesta exactamente a la ciudad, servicio, fecha e invitados del cliente. PROHIBIDO inventar datos o mencionar teléfonos privados de proveedores no verificados.`;
     const systemPrompt: string = `${buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,
@@ -1670,7 +1671,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       turnCount: history.length,
       objectionLabel: consultation.objection ? OBJECTION_LABEL[consultation.objection] : '',
       webGrounding: grounding?.block ?? '',
-      pageContextBlock: buildPageContextBlock(pageContext) + multiVaultRagBlock,
+      pageContextBlock: buildPageContextBlock(pageContext) + multiVaultRagBlock + ssotRagGuardBlock,
       // Hechos deterministas de los motores (si el planificador los invocó).
       toolFactsBlock: toolExecution?.promptBlock ?? '',
       // Anclaje tipado de la entidad en pantalla (anti-sesgo del roster).
@@ -1681,69 +1682,16 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const untrustedMessage: string = wrapUntrustedMessage(message);
 
-    if (
-      romuState.output &&
-      (romuState.analysis.isEdwinRoute ||
-        romuState.analysis.stage === 'OBJECTION' ||
-        romuState.analysis.stage === 'ISLANDS_CONSULT' ||
-        (romuState.analysis.stage === 'DISCOVERY' && !multiService?.isMultiServiceQuery))
-    ) {
-      aiReply = romuState.output.reply;
-      replySource = 'deterministic_fallback';
-    }
-
-    // Nivel 1: DeepSeek Cloud (Máxima inteligencia analítica y comprensión semántica del español)
-    if (!aiReply && isDeepSeekConfigured()) {
-      try {
-        const dsRes = await runDeepSeekChat({
-          model: 'deepseek-chat',
-          system: systemPrompt,
-          prompt: untrustedMessage,
-          history,
-          temperature: 0.3,
-          // Budgeted: la síntesis recibe el margen que queda del turno, con
-          // SYNTHESIS_BUDGET_MS como tope propio.
-          timeoutMs: SYNTHESIS_BUDGET_MS,
-          deadlineAt: turnDeadlineAt,
-        });
-        if (dsRes.available && dsRes.content.trim()) {
-          aiReply = dsRes.content.trim();
-          replySource = 'deepseek';
-        } else {
-          providerFailures.push('deepseek_unavailable');
-        }
-      } catch (dsErr: unknown) {
-        providerFailures.push('deepseek_error');
-        console.warn('⚠️ [OMNI_CHAT_DEEPSEEK_FALLBACK]:', dsErr);
-      }
-    } else {
-      providerFailures.push('deepseek_unconfigured');
-    }
-
-    // Nivel 1-bis: respuesta ya redactada por el planificador de herramientas.
-    // Es un texto del MISMO proveedor y el MISMO turno (mensaje + contexto de
-    // página), así que se reutiliza antes de gastar otra conexión en Gemini.
-    if (!aiReply && plannerAnswer.length > 0) {
-      aiReply = plannerAnswer;
-      replySource = 'deepseek_planner';
-    }
-
-    // Nivel 2: Google Gemini Flash si DeepSeek no responde o no tiene clave.
-    // El SDK acepta `timeout` en `sendMessage` (aborta la petición de verdad, no
-    // sólo la promesa), así que el techo se aplica con su propio reloj. Ese
-    // margen es el que QUEDA del turno, nunca otro presupuesto completo: con
-    // ambos proveedores colgados, dos topes encadenados desbordaban el techo (S3).
-    const geminiBudgetMs: number = Math.max(0, turnDeadlineAt - Date.now());
-    if (!aiReply && geminiKey && geminiKey.length > 10 && geminiBudgetMs >= GEMINI_MIN_BUDGET_MS) {
+    // Nivel 1 (DEFAULT): Google Gemini (`gemini-2.5-flash`) con contexto RAG + SSOT real.
+    const geminiBudgetMs: number = Math.max(GEMINI_MIN_BUDGET_MS, turnDeadlineAt - Date.now());
+    if (!aiReply && geminiKey && geminiKey.length > 10) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
-        // Gemini usa roles 'user' | 'model': el system prompt viaja como primer turno
-        // y el historial real del hilo se reconstruye para no perder el contexto.
         const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
           { role: 'user', parts: [{ text: systemPrompt }] },
-          { role: 'model', parts: [{ text: 'Entendido. Aplico la doctrina consultiva de EAR OS y la memoria del hilo al pie de la letra.' }] },
+          { role: 'model', parts: [{ text: 'Entendido. Respondo como Maître de Sala de Productora EAR usando exclusivamente datos reales del SSOT, RAG y Contact-Gate.' }] },
         ];
         for (const turn of history) {
           geminiHistory.push({
@@ -1763,12 +1711,49 @@ export async function POST(req: Request): Promise<NextResponse> {
         } else {
           providerFailures.push('gemini_empty');
         }
-      } catch (geminiErr: unknown) {
+      } catch (gemErr: unknown) {
         providerFailures.push('gemini_error');
-        console.warn('⚠️ [OMNI_CHAT_GEMINI_FALLBACK]:', geminiErr);
+        console.warn('⚠️ [OMNI_CHAT_GEMINI_FALLBACK]:', gemErr);
+      }
+    } else if (!geminiKey || geminiKey.length <= 10) {
+      providerFailures.push('gemini_unconfigured');
+    }
+
+    // Nivel 2 (Respaldo): DeepSeek Cloud si Gemini falla o no tiene clave.
+    if (!aiReply && isDeepSeekConfigured()) {
+      try {
+        const dsRes = await runDeepSeekChat({
+          model: 'deepseek-chat',
+          system: systemPrompt,
+          prompt: untrustedMessage,
+          history,
+          temperature: 0.3,
+          timeoutMs: SYNTHESIS_BUDGET_MS,
+          deadlineAt: turnDeadlineAt,
+        });
+        if (dsRes.available && dsRes.content.trim()) {
+          aiReply = dsRes.content.trim();
+          replySource = 'deepseek';
+        } else {
+          providerFailures.push('deepseek_unavailable');
+        }
+      } catch (dsErr: unknown) {
+        providerFailures.push('deepseek_error');
+        console.warn('⚠️ [OMNI_CHAT_DEEPSEEK_FALLBACK]:', dsErr);
       }
     } else if (!aiReply) {
-      providerFailures.push(geminiBudgetMs <= 0 ? 'gemini_deadline' : 'gemini_unconfigured');
+      providerFailures.push('deepseek_unconfigured');
+    }
+
+    // Nivel 2-bis: respuesta ya redactada por el planificador de herramientas.
+    if (!aiReply && plannerAnswer.length > 0) {
+      aiReply = plannerAnswer;
+      replySource = 'deepseek_planner';
+    }
+
+    if (!aiReply && romuState.output && (romuState.analysis.isEdwinRoute || romuState.analysis.stage === 'ISLANDS_CONSULT')) {
+      aiReply = romuState.output.reply;
+      replySource = 'deterministic_fallback';
     }
 
     // 10. Fallback Determinista S-Class Multidominio (Limpio y sin loro)

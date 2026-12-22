@@ -752,7 +752,19 @@ ${buildAgentMinimumStandardBlock()}`;
     { role: 'user', content: userQuery },
   ];
 
-  // 1. OpenRouter (Claude Haiku 4.5 — verificado 200 OK en producción local)
+  // 1. Google Gemini (gemini-2.5-flash — MOTOR PRIMARIO POR DEFECTO)
+  if (geminiKey) {
+    try {
+      const reply = await callGeminiProvider(geminiKey, systemPrompt, history, userQuery);
+      if (reply) {
+        return { reply, engine: 'gemini' };
+      }
+    } catch (err) {
+      console.warn('[concierge] Gemini no disponible, escalando a respaldo:', err instanceof Error ? err.message : 'error');
+    }
+  }
+
+  // 2. Respaldo: OpenRouter (Claude Haiku 4.5)
   if (openRouterKey) {
     try {
       const reply = await callOpenAICompatibleProvider(
@@ -773,7 +785,7 @@ ${buildAgentMinimumStandardBlock()}`;
     }
   }
 
-  // 2. DeepSeek (deepseek-chat)
+  // 3. Respaldo: DeepSeek (deepseek-chat)
   if (deepseekKey) {
     try {
       const reply = await callOpenAICompatibleProvider(
@@ -786,19 +798,7 @@ ${buildAgentMinimumStandardBlock()}`;
         return { reply, engine: 'deepseek' };
       }
     } catch (err) {
-      console.warn('[concierge] DeepSeek no disponible, escalando en cascada:', err instanceof Error ? err.message : 'error');
-    }
-  }
-
-  // 3. Google Gemini (gemini-2.5-flash)
-  if (geminiKey) {
-    try {
-      const reply = await callGeminiProvider(geminiKey, systemPrompt, history, userQuery);
-      if (reply) {
-        return { reply, engine: 'gemini' };
-      }
-    } catch (err) {
-      console.warn('[concierge] Gemini no disponible, pasando a fallback semántico:', err instanceof Error ? err.message : 'error');
+      console.warn('[concierge] DeepSeek no disponible, pasando a fallback semántico:', err instanceof Error ? err.message : 'error');
     }
   }
 
