@@ -37,4 +37,23 @@ assert.equal(result.quality.indexable, false, 'Tier C debe tener indexable === f
 assert.equal(result.quality.inSitemap, false);
 assert.equal(result.quality.inMatchmaker, false);
 
-console.log('VERIFY_PROVIDERS_SLUG_GATE=PASS (8/8)');
+// Caso real reportado en producción: `google-store-bd2933`
+const googleStoreResult = mapProviderFichaToPublicResult({
+  key: 'oro:bd29334c720a6770c7e8f124',
+  slug: 'google-store-bd2933',
+  name: 'Google Store',
+  category: 'servicios',
+  province: 'Madrid',
+  municipality: null,
+  phone: '+34 600000001',
+  priceEur: null,
+  rating: null,
+  verified: false,
+  completeness: 50,
+});
+assert.ok(googleStoreResult);
+assert.equal(googleStoreResult.provider.slug, 'google-store-bd2933');
+assert.equal(googleStoreResult.provider.phone, null);
+assert.equal(googleStoreResult.quality.indexable, false);
+
+console.log('VERIFY_PROVIDERS_SLUG_GATE=PASS (12/12)');

@@ -503,12 +503,12 @@ ${priceRule}
 
     const romuDeterministicUsed = false;
 
-    // Nivel 1 (DEFAULT): Google Gemini (`gemini-2.5-flash`) con contexto RAG + SSOT real.
+    // Nivel 1 (DEFAULT): Google Gemini (`gemini-3.5-flash-lite`) con contexto RAG + SSOT real.
     const geminiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     if (!reply && geminiKey && geminiKey.length > 10) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
         const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
           { role: 'user', parts: [{ text: systemPrompt }] },
           { role: 'model', parts: [{ text: 'Entendido. Respondo como Maître de Sala con ese contrato.' }] },

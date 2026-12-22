@@ -1682,12 +1682,12 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const untrustedMessage: string = wrapUntrustedMessage(message);
 
-    // Nivel 1 (DEFAULT): Google Gemini (`gemini-2.5-flash`) con contexto RAG + SSOT real.
+    // Nivel 1 (DEFAULT): Google Gemini (`gemini-3.5-flash-lite`) con contexto RAG + SSOT real.
     const geminiBudgetMs: number = Math.max(GEMINI_MIN_BUDGET_MS, turnDeadlineAt - Date.now());
     if (!aiReply && geminiKey && geminiKey.length > 10) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
 
         const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
           { role: 'user', parts: [{ text: systemPrompt }] },
@@ -1790,9 +1790,24 @@ export async function POST(req: Request): Promise<NextResponse> {
             : '') +
           `[💬 Consultar disponibilidad y condiciones por WhatsApp ➔](${waUrl})`;
       } else if (explicitDate) {
-        aiReply = `Para el **${explicitDate.formattedSpanish}**, compruebo la agenda real de **Edwin Agudelo** antes de afirmar disponibilidad: el bloqueo definitivo se hace con el depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible).\n\n` +
-          `¿Para qué localidad y horario sería el evento? Indícamelo y te calculo el presupuesto con el desplazamiento exacto.\n\n` +
-          `[💬 Consultar por WhatsApp Oficial (+34 693 693 048) ➔](${waUrl})`;
+        const mentionsEdwin = lower.includes('edwin');
+        const mentionsMariachi = lower.includes('mariachi');
+        const serviceLabel = mentionsEdwin
+          ? '**Edwin Agudelo**'
+          : mentionsMariachi
+            ? '**mariachi / música en directo**'
+            : `**${taxonomy.label || 'el servicio solicitado'}**`;
+        const locationText =
+          detectedCity && detectedCity.trim().length > 0 && detectedCity !== 'España'
+            ? ` en **${detectedCity}**`
+            : '';
+        aiReply =
+          `Para el **${explicitDate.formattedSpanish}**${locationText}, reviso disponibilidad real de ${serviceLabel} antes de confirmarte fecha y presupuesto cerrado. ` +
+          `La reserva se bloquea con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total).\n\n` +
+          (locationText
+            ? `Indícame el horario aproximado y te calculo el presupuesto exacto con desplazamiento (100 km exentos desde Hub Méntrida, luego 0,50 €/km).\n\n`
+            : `¿Para qué localidad y horario sería el evento? Indícamelo y te calculo el presupuesto con el desplazamiento exacto.\n\n`) +
+          `[💬 Consultar disponibilidad por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
       } else if (calculatedQuote) {
         const cleanTotal = calculatedQuote.total % 1 === 0 ? calculatedQuote.total : calculatedQuote.total.toFixed(2);
         const cleanBase = calculatedQuote.base % 1 === 0 ? calculatedQuote.base : calculatedQuote.base.toFixed(2);

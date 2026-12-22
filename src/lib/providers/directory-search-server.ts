@@ -1780,7 +1780,12 @@ export async function findProviderBySlugServer(
   if (!clean) return null;
   try {
     const row = await prisma.providerFicha.findFirst({
-      where: { slug: clean },
+      where: {
+        OR: [
+          { slug: { equals: clean, mode: 'insensitive' } },
+          { key: clean },
+        ],
+      },
       select: {
         key: true,
         slug: true,

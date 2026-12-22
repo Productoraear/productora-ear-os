@@ -601,7 +601,7 @@ async function callGeminiProvider(
   history: ReadonlyArray<{ readonly role: 'user' | 'assistant'; readonly content: string }>,
   userQuery: string,
 ): Promise<string | null> {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -638,7 +638,7 @@ async function callGeminiProvider(
 
 /**
  * Generador LLM Neural S-Class con cascada resiliente de proveedores reales:
- * OpenRouter (Claude Haiku 4.5) -> DeepSeek (deepseek-chat) -> Gemini (gemini-2.5-flash).
+ * Gemini (gemini-3.5-flash-lite) -> OpenRouter (Claude Haiku 4.5) -> DeepSeek (deepseek-chat).
  */
 async function generateNeuralConciergeResponse(
   userQuery: string,
@@ -752,7 +752,7 @@ ${buildAgentMinimumStandardBlock()}`;
     { role: 'user', content: userQuery },
   ];
 
-  // 1. Google Gemini (gemini-2.5-flash — MOTOR PRIMARIO POR DEFECTO)
+  // 1. Google Gemini (gemini-3.5-flash-lite — MOTOR PRIMARIO POR DEFECTO)
   if (geminiKey) {
     try {
       const reply = await callGeminiProvider(geminiKey, systemPrompt, history, userQuery);
