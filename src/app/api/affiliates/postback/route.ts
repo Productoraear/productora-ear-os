@@ -8,6 +8,11 @@ import {
   resolveAttributionPrecedence,
   verifyS2sPostbackSignature,
 } from '@/lib/affiliates/affiliate-pro-engine';
+import {
+  SUB_ID_PATTERN,
+  buildDeduplicationKey,
+  generateClickId,
+} from '@/lib/affiliates/affiliate-attribution-engine';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -17,11 +22,18 @@ const PostbackPayloadSchema = z
     schemaVersion: z.literal(AFFILIATE_SCHEMA_VERSION).default(AFFILIATE_SCHEMA_VERSION),
     event: z.enum(['CLICK', 'CONVERSION']),
     ref: z.string().trim().min(2).max(60).optional(),
+    campaignId: z.string().trim().min(1).max(64).optional(),
+    clickId: z.string().trim().min(8).max(96).optional(),
     couponCode: z.string().trim().min(2).max(40).optional(),
     orderId: z.string().trim().min(1).max(120).optional(),
     landingPath: z.string().trim().max(240).default('/'),
     subId1: z.string().trim().max(64).optional(),
     subId2: z.string().trim().max(64).optional(),
+    sub1: z.string().regex(SUB_ID_PATTERN).optional(),
+    sub2: z.string().regex(SUB_ID_PATTERN).optional(),
+    sub3: z.string().regex(SUB_ID_PATTERN).optional(),
+    sub4: z.string().regex(SUB_ID_PATTERN).optional(),
+    sub5: z.string().regex(SUB_ID_PATTERN).optional(),
     channel: z.string().trim().max(32).default('s2s'),
   })
   .strict();
@@ -38,7 +50,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json(
       {
         ok: false,
-        errorCode: 'INVALID_S2S_SIGNATURE',
+        errorCode: 'INVALID_HMAC_SIGNATURE',
         error: 'Firma HMAC-SHA256 ausente o inválida.',
         traceId,
       },
@@ -51,7 +63,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     bodyJson = JSON.parse(rawBody);
   } catch {
     return NextResponse.json(
-      { ok: false, errorCode: 'VALIDATION_ERROR', error: 'JSON inválido.', traceId },
+      { ok: false, errorCode: 'INVALID_POSTBACK_SCHEMA', error: 'JSON inválido.', traceId },
       { status: 400 },
     );
   }
@@ -59,7 +71,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const parsed = PostbackPayloadSchema.safeParse(bodyJson);
   if (!parsed.success) {
     return NextResponse.json(
-      { ok: false, errorCode: 'VALIDATION_ERROR', error: 'Payload S2S inválido.', traceId },
+      { ok: false, errorCode: 'INVALID_POSTBACK_SCHEMA', error: 'Payload S2S inválido.', traceId },
       { status: 400 },
     );
   }
@@ -67,56 +79,92 @@ export async function POST(request: Request): Promise<NextResponse> {
   const data = parsed.data;
   const forwardedIp = (request.headers.get('x-forwarded-for') ?? '0.0.0.0').split(',')[0].trim();
   const ipHash = hashPiiIdentifier(forwardedIp);
-  let persisted = false;
+  const effectiveClickId = data.clickId ?? generateClickId();
+  let attributed = false;
+  let deduplicated = false;
 
   try {
     if (data.event === 'CLICK' && data.ref) {
-      await prisma.affiliateClick.create({
-        data: {
-          affiliateId: data.ref.toUpperCase(),
-          subId1: data.subId1 ?? null,
-          subId2: data.subId2 ?? null,
-          channel: data.channel,
-          ipHash,
-          landingPath: data.landingPath,
-        },
+      const existingClick = await prisma.affiliateClick.findUnique({
+        where: { clickId: effectiveClickId },
+        select: { id: true },
       });
-      await prisma.affiliateActivityLog.create({
-        data: {
-          affiliateId: data.ref.toUpperCase(),
-          action: 'S2S_POSTBACK',
-          actor: 'S2S_HMAC',
-          traceId,
-          summary: `CLICK registrado en canal=${data.channel}`,
-        },
-      });
-      persisted = true;
+      if (existingClick) {
+        deduplicated = true;
+      } else {
+        await prisma.affiliateClick.create({
+          data: {
+            clickId: effectiveClickId,
+            affiliateId: data.ref.toUpperCase(),
+            campaignId: data.campaignId ?? null,
+            subId1: data.subId1 ?? data.sub1 ?? null,
+            subId2: data.subId2 ?? data.sub2 ?? null,
+            sub1: data.sub1 ?? data.subId1 ?? null,
+            sub2: data.sub2 ?? data.subId2 ?? null,
+            sub3: data.sub3 ?? null,
+            sub4: data.sub4 ?? null,
+            sub5: data.sub5 ?? null,
+            channel: data.channel,
+            ipHash,
+            landingPath: data.landingPath,
+          },
+        });
+        await prisma.affiliateActivityLog.create({
+          data: {
+            affiliateId: data.ref.toUpperCase(),
+            action: 'S2S_POSTBACK',
+            actor: 'S2S_HMAC',
+            traceId,
+            summary: `CLICK registrado canal=${data.channel} cid=${effectiveClickId.slice(0, 20)}`,
+          },
+        });
+        attributed = true;
+      }
     } else if (data.event === 'CONVERSION' && data.orderId) {
-      const resolution = resolveAttributionPrecedence({
-        orderId: data.orderId,
-        couponAffiliateId: data.couponCode ? data.couponCode.toUpperCase() : null,
-        referralAffiliateId: data.ref ? data.ref.toUpperCase() : null,
+      const dedupKey = buildDeduplicationKey({
+        campaignId: data.campaignId,
+        orderRef: data.orderId,
+        clickId: effectiveClickId,
       });
-      await prisma.affiliateActivityLog.create({
-        data: {
-          affiliateId: resolution.affiliateId,
+      const existingConv = await prisma.affiliateActivityLog.findFirst({
+        where: {
           orderId: data.orderId,
           action: 'S2S_POSTBACK',
-          actor: 'S2S_HMAC',
-          traceId,
-          summary: `CONVERSION resuelta source=${resolution.source}`,
+          summary: { contains: dedupKey },
         },
+        select: { id: true },
       });
-      persisted = true;
+
+      if (existingConv) {
+        deduplicated = true;
+      } else {
+        const resolution = resolveAttributionPrecedence({
+          orderId: data.orderId,
+          couponAffiliateId: data.couponCode ? data.couponCode.toUpperCase() : null,
+          referralAffiliateId: data.ref ? data.ref.toUpperCase() : null,
+        });
+        await prisma.affiliateActivityLog.create({
+          data: {
+            affiliateId: resolution.affiliateId,
+            orderId: data.orderId,
+            action: 'S2S_POSTBACK',
+            actor: 'S2S_HMAC',
+            traceId,
+            summary: `CONVERSION source=${resolution.source} dedup=${dedupKey}`,
+          },
+        });
+        attributed = Boolean(resolution.affiliateId);
+      }
     }
   } catch {
-    persisted = false;
+    attributed = false;
   }
 
   return NextResponse.json({
     ok: true,
-    event: data.event,
-    persisted,
+    attributed,
+    clickId: effectiveClickId,
+    deduplicated,
     traceId,
   });
 }

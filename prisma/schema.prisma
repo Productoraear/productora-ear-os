@@ -2519,6 +2519,9 @@ model AffiliateCampaign {
   adminClickAllow     String   @default("UNIQUE") // UNIQUE | MULTIPLE
   adminClickBatchSize Int      @default(10)
   adminClickFeeCents  Int      @default(0)
+  // RFC-005 · Bloque 8C.2 — Modelo y ventana de atribución configurable por campaña
+  attributionModel    String   @default("LAST_CLICK") // FIRST_CLICK | LAST_CLICK | LINEAR_SPLIT
+  windowDays          Int      @default(90)
   createdAt           DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -2545,10 +2548,17 @@ model AffiliateRule {
 
 model AffiliateClick {
   id          String   @id @default(cuid())
+  // RFC-005 · Bloque 8C.2 — Tracking first-party (ClickID único + sub1..sub5)
+  clickId     String?  @unique
   affiliateId String
   campaignId  String?
   subId1      String?
   subId2      String?
+  sub1        String?
+  sub2        String?
+  sub3        String?
+  sub4        String?
+  sub5        String?
   channel     String   @default("web")
   ipHash      String   // SHA-256 hash only (never plaintext IP)
   landingPath String
@@ -2556,6 +2566,7 @@ model AffiliateClick {
 
   @@index([affiliateId, createdAt], name: "idx_aff_click_affiliate_date")
   @@index([ipHash, affiliateId, createdAt], name: "idx_aff_click_ip_hash_dedup")
+  @@index([campaignId, createdAt], name: "idx_aff_click_campaign_date")
   @@map("affiliate_clicks")
 }
 

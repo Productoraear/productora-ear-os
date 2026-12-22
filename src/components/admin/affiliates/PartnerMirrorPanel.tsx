@@ -50,22 +50,38 @@ export default function PartnerMirrorPanel({
   const [studioCampaign, setStudioCampaign] = useState('Bodas 2027');
   const [studioUsedToday, setStudioUsedToday] = useState(0);
   const [studioOutput, setStudioOutput] = useState<string>('');
+  const [sub1, setSub1] = useState('');
+  const [sub2, setSub2] = useState('');
+  const [sub3, setSub3] = useState('');
+  const [sub4, setSub4] = useState('');
+  const [sub5, setSub5] = useState('');
   const maxDaily = 5;
 
   const effectiveCode = (previewMode ? previewAffiliate?.code : partnerCode) || 'EAR-PARTNER-01';
   const effectiveTier = (previewMode ? previewAffiliate?.tier : partnerTier) || 'BRONZE';
   const effectiveKyc = previewMode ? Boolean(previewAffiliate?.kycVerified) : kycVerified;
 
-  const link = useMemo(
-    () =>
-      buildAffiliateDeepLink({
-        affiliateCode: effectiveCode,
-        targetPath: '/presupuesto',
-        mode: 'short',
-        canal: 'wa',
-      }),
-    [effectiveCode],
-  );
+  const link = useMemo(() => {
+    const base = buildAffiliateDeepLink({
+      affiliateCode: effectiveCode,
+      targetPath: '/presupuesto',
+      mode: 'short',
+      canal: 'wa',
+    });
+    const urlObj = new URL(base);
+    const entries: readonly [string, string][] = [
+      ['sub1', sub1],
+      ['sub2', sub2],
+      ['sub3', sub3],
+      ['sub4', sub4],
+      ['sub5', sub5],
+    ];
+    for (const [k, raw] of entries) {
+      const clean = raw.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+      if (clean) urlObj.searchParams.set(k, clean);
+    }
+    return urlObj.toString();
+  }, [effectiveCode, sub1, sub2, sub3, sub4, sub5]);
 
   const qrSvg = useMemo(
     () => buildDeterministicQrSvg(link, `EAR · ${effectiveCode.toUpperCase()}`),
@@ -219,6 +235,25 @@ export default function PartnerMirrorPanel({
           )}
           <div className="rounded border border-[#2B2A26] bg-[#11110F] p-3 font-mono text-[11px] break-all text-[#FFEEC8]">
             {link}
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {([
+              ['sub1', sub1, setSub1, 'meta_ads'],
+              ['sub2', sub2, setSub2, 'reels'],
+              ['sub3', sub3, setSub3, 'madrid'],
+              ['sub4', sub4, setSub4, 'finca_a'],
+              ['sub5', sub5, setSub5, 'v2'],
+            ] as const).map(([label, val, setter, ph]) => (
+              <label key={label} className="space-y-0.5 text-[10px] text-[#BDBAB3]">
+                <span className="font-mono uppercase">{label}</span>
+                <input
+                  value={val}
+                  onChange={(e) => setter(e.target.value.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64))}
+                  placeholder={ph}
+                  className="w-full rounded border border-[#2B2A26] bg-[#1A1A17] px-2 py-1 font-mono text-[11px] text-[#FFFBF2]"
+                />
+              </label>
+            ))}
           </div>
           <div className="flex flex-wrap gap-2">
             <button

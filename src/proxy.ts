@@ -70,6 +70,48 @@ const FIREBASE_SESSION_COOKIE = '__session';
 const EAR_ADMIN_TOKEN_COOKIE = 'ear_admin_token';
 const EAR_ROLE_COOKIE = 'ear_role';
 const AFFILIATE_COOKIE = 'ear_affiliate_code';
+const AFFILIATE_CLICK_ID_COOKIE = 'ear_aff_cid';
+const AFFILIATE_WINDOW_SECONDS = 90 * 86_400;
+const SUB_ID_SAFE_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+
+const AFFILIATE_CLICK_COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: process.env.NODE_ENV === 'production',
+  path: '/',
+  maxAge: AFFILIATE_WINDOW_SECONDS,
+};
+
+async function createSignedClickCookieValue(clickId: string): Promise<string> {
+  const secret = process.env.AFFILIATE_S2S_SECRET || process.env.N8N_DISPATCH_SECRET || '';
+  if (!secret || secret.length < 8) {
+    return clickId;
+  }
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(clickId));
+  const sigHex = Array.from(new Uint8Array(sigBuf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return `${clickId}.${sigHex}`;
+}
+
+function collectSafeSubParams(searchParams: URLSearchParams): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const key of ['sub1', 'sub2', 'sub3', 'sub4', 'sub5'] as const) {
+    const val = searchParams.get(key)?.trim();
+    if (val && SUB_ID_SAFE_RE.test(val)) {
+      out[key] = val;
+    }
+  }
+  return out;
+}
 
 const AFFILIATE_COOKIE_OPTIONS = {
   httpOnly: false,
@@ -156,6 +198,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/empresarios',
   '/reclamar-perfil',
   '/afiliados',
+  '/f',
   '/directorio',
   '/academia',
   '/rider-tecnico',
@@ -487,7 +530,7 @@ function buildGeoBlockHtml(): string {
 </html>`;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const url = request.nextUrl;
   const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || url.host;
 
@@ -695,22 +738,31 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  // 7. Interceptar URLs de referidos / afiliados (ej. productoraear.com/f/MIRAFLORES)
+  // 7. Interceptar URLs de referidos / afiliados (ej. productoraear.com/f/MIRAFLORES?sub1=meta_ads)
   if (url.pathname.startsWith('/f/')) {
-    const affiliateCode = url.pathname.replace('/f/', '').toUpperCase();
+    const affiliateCode = url.pathname.replace('/f/', '').split('/')[0].toUpperCase();
+    const redirectUrl = new URL(`/bodas?aff=${encodeURIComponent(affiliateCode)}`, request.url);
+    const safeSubs = collectSafeSubParams(url.searchParams);
+    for (const [k, v] of Object.entries(safeSubs)) {
+      redirectUrl.searchParams.set(k, v);
+    }
+    const clickId = `ear_cid_${crypto.randomUUID()}`;
+    const signedClickVal = await createSignedClickCookieValue(clickId);
 
-    const redirectUrl = new URL(`/bodas?aff=${affiliateCode}`, request.url);
     const response = NextResponse.redirect(redirectUrl);
-
     response.cookies.set(AFFILIATE_COOKIE, affiliateCode, AFFILIATE_COOKIE_OPTIONS);
+    response.cookies.set(AFFILIATE_CLICK_ID_COOKIE, signedClickVal, AFFILIATE_CLICK_COOKIE_OPTIONS);
     response.headers.set('x-ear-vertical', vertical.id);
+    response.headers.set('x-ear-click-id', clickId);
 
     return response;
   }
 
-  // 8. Interceptar links directos de fincas (/fincas/[slug]?ref=[code])
+  // 8. Interceptar links directos de fincas (/fincas/[slug]?ref=[code]&sub1=...)
   if (url.searchParams.has('ref')) {
     const affiliateCode = url.searchParams.get('ref')!.toUpperCase();
+    const clickId = `ear_cid_${crypto.randomUUID()}`;
+    const signedClickVal = await createSignedClickCookieValue(clickId);
     const response = NextResponse.next({
       request: {
         headers: requestHeaders,
@@ -718,7 +770,9 @@ export function proxy(request: NextRequest) {
     });
 
     response.cookies.set(AFFILIATE_COOKIE, affiliateCode, AFFILIATE_COOKIE_OPTIONS);
+    response.cookies.set(AFFILIATE_CLICK_ID_COOKIE, signedClickVal, AFFILIATE_CLICK_COOKIE_OPTIONS);
     response.headers.set('x-ear-vertical', vertical.id);
+    response.headers.set('x-ear-click-id', clickId);
 
     return response;
   }
