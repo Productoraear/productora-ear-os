@@ -13,6 +13,10 @@ import {
   buildDeduplicationKey,
   generateClickId,
 } from '@/lib/affiliates/affiliate-attribution-engine';
+import {
+  CLICK_FLOOD_WINDOW_SECONDS,
+  evaluateRealtimeFraud,
+} from '@/lib/affiliates/affiliate-enterprise-guard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -34,6 +38,11 @@ const PostbackPayloadSchema = z
     sub3: z.string().regex(SUB_ID_PATTERN).optional(),
     sub4: z.string().regex(SUB_ID_PATTERN).optional(),
     sub5: z.string().regex(SUB_ID_PATTERN).optional(),
+    referrerUrl: z.string().trim().max(400).optional(),
+    utmSource: z.string().trim().max(80).optional(),
+    utmMedium: z.string().trim().max(80).optional(),
+    utmTerm: z.string().trim().max(120).optional(),
+    utmCampaign: z.string().trim().max(120).optional(),
     channel: z.string().trim().max(32).default('s2s'),
   })
   .strict();
@@ -138,22 +147,70 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (existingConv) {
         deduplicated = true;
       } else {
+        const since60s = new Date(Date.now() - CLICK_FLOOD_WINDOW_SECONDS * 1000);
+        const [clickRecord, recentClicksIn60s] = await Promise.all([
+          data.clickId
+            ? prisma.affiliateClick.findUnique({
+                where: { clickId: data.clickId },
+                select: { createdAt: true },
+              })
+            : Promise.resolve(null),
+          prisma.affiliateClick.count({
+            where: { ipHash, createdAt: { gte: since60s } },
+          }),
+        ]);
+        const fraud = evaluateRealtimeFraud({
+          clickedAt: clickRecord?.createdAt ?? null,
+          conversionAt: new Date(),
+          recentClicksIn60s,
+          referrerUrl: data.referrerUrl ?? null,
+          utmSource: data.utmSource ?? null,
+          utmMedium: data.utmMedium ?? null,
+          utmTerm: data.utmTerm ?? null,
+          utmCampaign: data.utmCampaign ?? null,
+        });
+
         const resolution = resolveAttributionPrecedence({
           orderId: data.orderId,
           couponAffiliateId: data.couponCode ? data.couponCode.toUpperCase() : null,
           referralAffiliateId: data.ref ? data.ref.toUpperCase() : null,
         });
-        await prisma.affiliateActivityLog.create({
-          data: {
-            affiliateId: resolution.affiliateId,
-            orderId: data.orderId,
-            action: 'S2S_POSTBACK',
-            actor: 'S2S_HMAC',
-            traceId,
-            summary: `CONVERSION source=${resolution.source} dedup=${dedupKey}`,
-          },
-        });
-        attributed = Boolean(resolution.affiliateId);
+
+        if (fraud.riskLevel === 'HIGH_RISK') {
+          await prisma.affiliateFraudFlag.create({
+            data: {
+              affiliateId: resolution.affiliateId,
+              orderId: data.orderId,
+              flagType: fraud.flags[0] ?? 'CLICK_FLOOD',
+              trustScore: Math.max(0, 100 + fraud.trustScoreDelta),
+              traceId,
+              reason: fraud.reasons.join(' | ').slice(0, 300),
+            },
+          });
+          await prisma.affiliateActivityLog.create({
+            data: {
+              affiliateId: resolution.affiliateId,
+              orderId: data.orderId,
+              action: 'FRAUD_HOLD_REVIEW',
+              actor: 'S2S_HMAC',
+              traceId,
+              summary: `CONVERSION retenida (${fraud.recommendedStatus}) flags=${fraud.flags.join(',')} dedup=${dedupKey}`,
+            },
+          });
+          attributed = false;
+        } else {
+          await prisma.affiliateActivityLog.create({
+            data: {
+              affiliateId: resolution.affiliateId,
+              orderId: data.orderId,
+              action: 'S2S_POSTBACK',
+              actor: 'S2S_HMAC',
+              traceId,
+              summary: `CONVERSION source=${resolution.source} dedup=${dedupKey}`,
+            },
+          });
+          attributed = Boolean(resolution.affiliateId);
+        }
       }
     }
   } catch {

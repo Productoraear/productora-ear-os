@@ -2528,6 +2528,8 @@ model AffiliateCampaign {
   // RFC-005 · Bloque 8C.2 — Modelo y ventana de atribución configurable por campaña
   attributionModel    String   @default("LAST_CLICK") // FIRST_CLICK | LAST_CLICK | LINEAR_SPLIT
   windowDays          Int      @default(90)
+  // RFC-005 · Bloque 8C.4 — Exigencia de contrato versionado por campaña
+  requiresContract    Boolean  @default(false)
   createdAt           DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -2748,4 +2750,63 @@ model AffiliatePayoutBatch {
 
   @@index([status, createdAt], name: "idx_aff_payout_batch_status_date")
   @@map("affiliate_payout_batches")
+}
+
+// ==================================================
+// RFC-005 · BLOQUE 8C.4 — DEAL REGISTRATION B2B/B2G Y CONTRATOS VERSIONADOS
+// ==================================================
+model AffiliateDealRegistration {
+  id                   String    @id @default(cuid())
+  affiliateId          String
+  vertical             String    // BODA_FINCA | CORPORATE_B2B | VIMUME | B2G_AYUNTAMIENTO
+  organizationName     String
+  leadDedupeHash       String    // SHA-256(email o CIF normalizado — nunca PII en claro a otros afiliados)
+  contactMasked        String
+  estimatedBudgetCents Int
+  b2gThresholdAlert    Boolean   @default(false)
+  notes                String?   @db.Text
+  status               String    @default("PENDING_REVIEW") // PENDING_REVIEW | APPROVED_PROTECTED | REJECTED | WON_CREDITED
+  protectionDays       Int       @default(90)
+  protectedUntil       DateTime?
+  linkedOrderId        String?
+  decisionReason       String?
+  decidedBy            String?
+  decidedAt            DateTime?
+  traceId              String
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([leadDedupeHash, status], name: "idx_aff_deal_hash_status")
+  @@index([affiliateId, createdAt], name: "idx_aff_deal_affiliate_date")
+  @@index([status, protectedUntil], name: "idx_aff_deal_status_until")
+  @@map("affiliate_deal_registrations")
+}
+
+model AffiliateContractVersion {
+  id           String   @id @default(cuid())
+  campaignId   String?
+  termsVersion String   @unique
+  title        String
+  bodyText     String   @db.Text
+  bodySha256   String
+  isActive     Boolean  @default(true)
+  publishedAt  DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([campaignId, isActive], name: "idx_aff_contract_campaign_active")
+  @@map("affiliate_contract_versions")
+}
+
+model AffiliateContractAcceptance {
+  id             String   @id @default(cuid())
+  affiliateId    String
+  termsVersion   String
+  contractSha256 String
+  ipHash         String   // SHA-256 de IP (sin PII cruda)
+  userAgent      String?
+  acceptedAt     DateTime @default(now())
+
+  @@unique([affiliateId, termsVersion], name: "uniq_aff_contract_acceptance")
+  @@index([termsVersion], name: "idx_aff_contract_acc_version")
+  @@map("affiliate_contract_acceptances")
 }

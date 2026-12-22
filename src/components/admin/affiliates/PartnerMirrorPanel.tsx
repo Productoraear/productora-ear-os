@@ -55,7 +55,70 @@ export default function PartnerMirrorPanel({
   const [sub3, setSub3] = useState('');
   const [sub4, setSub4] = useState('');
   const [sub5, setSub5] = useState('');
+  // RFC-005 · Bloque 8C.4 — Contrato versionado + Registro de oportunidad B2B/B2G
+  const [contractAccepted, setContractAccepted] = useState(false);
+  const [contractMsg, setContractMsg] = useState<string | null>(null);
+  const [dealVertical, setDealVertical] = useState<'BODA_FINCA' | 'CORPORATE_B2B' | 'VIMUME' | 'B2G_AYUNTAMIENTO'>('BODA_FINCA');
+  const [dealOrg, setDealOrg] = useState('');
+  const [dealContact, setDealContact] = useState('');
+  const [dealBudgetEur, setDealBudgetEur] = useState('5000');
+  const [dealMsg, setDealMsg] = useState<string | null>(null);
   const maxDaily = 5;
+
+  const acceptTerms = async () => {
+    setContractMsg(null);
+    try {
+      const res = await fetch('/api/affiliates/contracts/accept', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({ schemaVersion: 1, termsVersion: 'EAR-AFF-v2026.1' }),
+      });
+      if (res.ok) {
+        setContractAccepted(true);
+        setContractMsg('Contrato EAR-AFF-v2026.1 aceptado y firmado.');
+      } else {
+        setContractMsg(`No se pudo firmar (HTTP ${res.status}). Inicia sesión como partner.`);
+      }
+    } catch {
+      setContractMsg('Error de red al aceptar contrato.');
+    }
+  };
+
+  const submitDeal = async () => {
+    setDealMsg(null);
+    try {
+      const res = await fetch('/api/affiliates/deals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          schemaVersion: 1,
+          vertical: dealVertical,
+          organizationName: dealOrg.trim(),
+          contactEmailOrCif: dealContact.trim(),
+          estimatedBudgetCents: Math.round(Number(dealBudgetEur) * 100),
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        dealId?: string;
+        b2gThresholdAlert?: boolean;
+        errorCode?: string;
+        error?: string;
+      };
+      if (res.ok) {
+        setDealMsg(
+          `Registrado ${json.dealId ?? ''} (PENDING_REVIEW)${json.b2gThresholdAlert ? ' · AVISO Art. 118 LCSP (>14.250 €)' : ''}`,
+        );
+        setDealOrg('');
+        setDealContact('');
+      } else {
+        setDealMsg(`BLOQUEADO (${res.status} · ${json.errorCode ?? 'ERROR'}): ${json.error ?? 'Revisa datos'}`);
+      }
+    } catch {
+      setDealMsg('Error de red registrando oportunidad.');
+    }
+  };
 
   const effectiveCode = (previewMode ? previewAffiliate?.code : partnerCode) || 'EAR-PARTNER-01';
   const effectiveTier = (previewMode ? previewAffiliate?.tier : partnerTier) || 'BRONZE';
@@ -382,6 +445,74 @@ export default function PartnerMirrorPanel({
       <p className="text-[11px] text-[#BDBAB3] font-mono">
         Cobro disponible: Compensar cuota auraWallet o Retirar a IBAN ≥ 50,00 € · Soporte Centralita {CENTRALITA_EAR_OS}
       </p>
+
+      {/* RFC-005 · Bloque 8C.4 — Aceptación de contrato + Deal Registration B2B/B2G */}
+      <div className="grid gap-4 border-t border-[#2B2A26] pt-4 lg:grid-cols-2">
+        <div className="space-y-2 rounded-xl border border-[#2B2A26] bg-[#080807] p-4 text-xs">
+          <p className="font-bold text-[#FFEEC8]">Contrato Versionado (EAR-AFF-v2026.1)</p>
+          <p className="text-[11px] text-[#BDBAB3]">
+            Prohibido Brand Bidding sobre &quot;Edwin Agudelo&quot; o &quot;Productora EAR&quot;. Ventana de protección de deals 60–90 días.
+          </p>
+          <button
+            type="button"
+            disabled={previewMode || contractAccepted}
+            onClick={() => void acceptTerms()}
+            className="rounded bg-[#FFEEC8] px-3 py-1.5 font-bold text-[#080807] disabled:opacity-50"
+          >
+            {contractAccepted ? 'Contrato aceptado' : 'Aceptar y firmar términos'}
+          </button>
+          {contractMsg ? <p className="font-mono text-[10px] text-[#FFEEC8]">{contractMsg}</p> : null}
+        </div>
+
+        <div className="space-y-2 rounded-xl border border-[#2B2A26] bg-[#080807] p-4 text-xs">
+          <p className="font-bold text-[#FFEEC8]">Registrar Oportunidad B2B / Finca / B2G</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <select
+              disabled={previewMode}
+              value={dealVertical}
+              onChange={(e) => setDealVertical(e.target.value as 'BODA_FINCA' | 'CORPORATE_B2B' | 'VIMUME' | 'B2G_AYUNTAMIENTO')}
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2 py-1.5"
+            >
+              <option value="BODA_FINCA">Boda / Finca</option>
+              <option value="CORPORATE_B2B">Corporate B2B</option>
+              <option value="VIMUME">VIMUME</option>
+              <option value="B2G_AYUNTAMIENTO">Ayuntamiento B2G</option>
+            </select>
+            <input
+              disabled={previewMode}
+              type="number"
+              min="1"
+              value={dealBudgetEur}
+              onChange={(e) => setDealBudgetEur(e.target.value)}
+              placeholder="Presupuesto €"
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2 py-1.5 font-mono"
+            />
+            <input
+              disabled={previewMode}
+              value={dealOrg}
+              onChange={(e) => setDealOrg(e.target.value)}
+              placeholder="Organización / Finca / Ayuntamiento"
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2 py-1.5"
+            />
+            <input
+              disabled={previewMode}
+              value={dealContact}
+              onChange={(e) => setDealContact(e.target.value)}
+              placeholder="Email o CIF (se cifra en SHA-256)"
+              className="rounded border border-[#2B2A26] bg-[#1A1A17] px-2 py-1.5"
+            />
+          </div>
+          <button
+            type="button"
+            disabled={previewMode}
+            onClick={() => void submitDeal()}
+            className="rounded border border-[#FFEEC8]/40 px-3 py-1.5 font-semibold text-[#FFEEC8] disabled:opacity-50"
+          >
+            Proteger oportunidad (60–90 días)
+          </button>
+          {dealMsg ? <p className="font-mono text-[10px] text-[#FFEEC8]">{dealMsg}</p> : null}
+        </div>
+      </div>
     </section>
   );
 }

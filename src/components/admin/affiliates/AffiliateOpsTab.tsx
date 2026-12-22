@@ -73,6 +73,28 @@ export default function AffiliateOpsTab({
   const [clawbackCount, setClawbackCount] = useState<number>(0);
   const [sepaMsg, setSepaMsg] = useState<string | null>(null);
   const [sepaBusy, setSepaBusy] = useState(false);
+  const [dealsCount, setDealsCount] = useState(0);
+  const [fraudFlagsCount, setFraudFlagsCount] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/affiliates/deals', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; deals?: unknown[]; fraudFlags?: unknown[] } | null) => {
+        if (!active || !data?.ok) return;
+        setDealsCount(Array.isArray(data.deals) ? data.deals.length : 0);
+        setFraudFlagsCount(Array.isArray(data.fraudFlags) ? data.fraudFlags.length : 0);
+      })
+      .catch(() => {
+        // fail-closed visual
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const runSepaBatch = async (mode: 'PREVIEW' | 'GENERATE_SEPA_XML') => {
     setSepaBusy(true);
@@ -453,6 +475,30 @@ export default function AffiliateOpsTab({
             {sepaMsg}
           </p>
         ) : null}
+      </section>
+
+      {/* RFC-005 · Bloque 8C.4 — Deal Registrations B2B/B2G y Alertas Antifraude en Tiempo Real */}
+      <section className="rounded-xl border border-[#2B2A26] bg-[#11110F] p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-bold text-[#FFEEC8]">Deal Registrations B2B/B2G &amp; Antifraude en Tiempo Real</h3>
+          <p className="text-xs text-[#BDBAB3]">
+            Protección 60–90 días con deduplicación SHA-256, alerta Art. 118 LCSP (&gt;14.250 €), detección de clic &lt;5s, ráfaga &gt;20/60s y Brand Bidding.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 font-mono text-xs">
+          <span className="rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-1.5 text-[#FFFBF2]">
+            Deals: {dealsCount}
+          </span>
+          <span
+            className={`rounded border px-3 py-1.5 font-bold ${
+              fraudFlagsCount > 0
+                ? 'border-[#E5412D]/50 bg-[#E5412D]/15 text-[#E5412D]'
+                : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+            }`}
+          >
+            Alertas fraude abiertas: {fraudFlagsCount}
+          </span>
+        </div>
       </section>
     </div>
   );
