@@ -1715,3 +1715,89 @@ export function findProviderBySlugStatic(
 
   return { provider, quality };
 }
+
+export interface ProviderFichaSlugRow {
+  readonly key: string;
+  readonly slug: string | null;
+  readonly name: string;
+  readonly category: string | null;
+  readonly province: string | null;
+  readonly municipality: string | null;
+  readonly phone: string | null;
+  readonly priceEur: number | null;
+  readonly rating: number | null;
+  readonly verified: boolean;
+  readonly completeness: number;
+}
+
+/**
+ * Proyecta una fila `ProviderFicha` de PostgreSQL a `ProviderItem` público bajo Contact-Gate:
+ * - Jamás expone el teléfono directo real (`phone: null` hasta verificación/reclamación).
+ * - Calcula el tier de calidad real (`indexable: false` para fichas Tier B/C).
+ */
+export function mapProviderFichaToPublicResult(
+  ficha: ProviderFichaSlugRow,
+): { provider: ProviderItem; quality: ListingQualityResult } {
+  const safeSlug = ficha.slug?.trim() || normalizeStaticSlug(ficha.name) || ficha.key;
+  const raw: ProviderItem = {
+    id: ficha.key,
+    slug: safeSlug,
+    name: ficha.name,
+    category: ficha.category?.trim() || 'Servicios',
+    province: ficha.province?.trim() || '',
+    municipality: ficha.municipality?.trim() || '',
+    description: '',
+    price: typeof ficha.priceEur === 'number' && ficha.priceEur > 0 ? `${ficha.priceEur} €` : 'Consultar',
+    img: '',
+    gallery: [],
+    rating: typeof ficha.rating === 'number' ? ficha.rating : undefined,
+    reviews: undefined,
+    verified: ficha.verified,
+    isClaimed: ficha.verified,
+    isPreferred: false,
+    status: ficha.verified ? 'ACTIVE_VERIFIED' : 'GHOST_UNCLAIMED',
+    // Contact-Gate estricto: jamás exponer el teléfono directo en fichas de BD no reclamadas.
+    phone: null,
+  };
+
+  const [sanitized] = sanitizePublicDirectoryProviders([raw]);
+  const provider: ProviderItem = {
+    ...(sanitized ?? raw),
+    phone: null,
+  };
+  const quality = evaluateProviderQualityTier(provider);
+  return { provider, quality };
+}
+
+/**
+ * Lookup exacto en PostgreSQL (`ProviderFicha`) por `slug` (fallback tras caché estático JSON).
+ * Siempre sanitiza bajo Contact-Gate y devuelve `null` si no existe o la BD no está accesible.
+ */
+export async function findProviderBySlugServer(
+  rawSlug: string,
+): Promise<{ provider: ProviderItem; quality: ListingQualityResult } | null> {
+  const clean = rawSlug.trim();
+  if (!clean) return null;
+  try {
+    const row = await prisma.providerFicha.findFirst({
+      where: { slug: clean },
+      select: {
+        key: true,
+        slug: true,
+        name: true,
+        category: true,
+        province: true,
+        municipality: true,
+        phone: true,
+        priceEur: true,
+        rating: true,
+        verified: true,
+        completeness: true,
+      },
+    });
+    if (!row) return null;
+    return mapProviderFichaToPublicResult(row);
+  } catch {
+    return null;
+  }
+}

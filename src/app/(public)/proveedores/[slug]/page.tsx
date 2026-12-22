@@ -25,6 +25,7 @@ import {
 } from '@/lib/providers/marketplace-rules';
 import {
   evaluateProviderQualityTier,
+  findProviderBySlugServer,
   findProviderBySlugStatic,
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
@@ -65,6 +66,12 @@ async function resolveProviderBySlug(
   const staticHit = findProviderBySlugStatic(cleanSlug);
   if (staticHit) {
     return staticHit;
+  }
+
+  // Direct exact lookup in PostgreSQL (`ProviderFicha`) for ingested GHOST_UNCLAIMED listings
+  const dbHit = await findProviderBySlugServer(cleanSlug);
+  if (dbHit) {
+    return dbHit;
   }
 
   const byQuery = await searchProvidersServer({
