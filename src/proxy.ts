@@ -688,8 +688,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/mariachis', request.url), 301);
   }
 
-  // 5.9. Proveedores dinámicos: emitir HTTP 404 real ANTES del streaming de
-  //      Next.js cuando el slug no existe en el directorio (RFC-004 · Bloque 2).
+  // 5.9. Proveedores dinámicos: solo rechazar slugs vacíos/malformados antes del render.
+  //      Los slugs sintácticamente válidos pasan a `proveedores/[slug]/page.tsx`
+  //      (force-dynamic), que resuelve JSON estático + `findProviderBySlugServer()` en
+  //      PostgreSQL (`ProviderFicha`) y emite `notFound()` real si tampoco existe en BD.
   if (url.pathname.startsWith('/proveedores/')) {
     const segs = url.pathname.split('/').filter(Boolean);
     if (segs.length === 2) {
@@ -700,16 +702,14 @@ export async function proxy(request: NextRequest) {
         decoded = null;
       }
       const slugToken = decoded ? normalizeProviderSlugToken(decoded) : '';
-      const known = getKnownProviderSlugs();
-      const rawLower = decoded ? decoded.toLowerCase() : '';
-      if (!slugToken || (known !== null && !known.has(slugToken) && !known.has(rawLower))) {
+      if (!slugToken) {
         return new NextResponse(buildProviderNotFoundHtml(), {
           status: 404,
           headers: {
             'content-type': 'text/html; charset=utf-8',
             'x-robots-tag': 'noindex, nofollow',
             'x-ear-vertical': vertical.id,
-            'x-ear-not-found': 'provider-slug-missing',
+            'x-ear-not-found': 'provider-slug-invalid',
           },
         });
       }

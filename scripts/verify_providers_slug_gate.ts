@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   mapProviderFichaToPublicResult,
   type ProviderFichaSlugRow,
@@ -56,4 +58,11 @@ assert.equal(googleStoreResult.provider.slug, 'google-store-bd2933');
 assert.equal(googleStoreResult.provider.phone, null);
 assert.equal(googleStoreResult.quality.indexable, false);
 
-console.log('VERIFY_PROVIDERS_SLUG_GATE=PASS (12/12)');
+// Verificar que src/proxy.ts no bloquea slugs dinámicos válidos de BD con `provider-slug-missing`
+const proxySource = fs.readFileSync(path.join(process.cwd(), 'src/proxy.ts'), 'utf8');
+assert.ok(
+  !proxySource.includes('provider-slug-missing'),
+  'src/proxy.ts no debe emitir x-ear-not-found: provider-slug-missing antes de page.tsx',
+);
+
+console.log('VERIFY_PROVIDERS_SLUG_GATE=PASS (13/13)');
