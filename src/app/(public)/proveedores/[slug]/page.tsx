@@ -125,9 +125,6 @@ export async function generateMetadata({
     notFound();
   }
   const { provider, quality } = resolved;
-  if (quality.tier === 'C') {
-    notFound();
-  }
   const config = getVarenoEditorialConfig();
   const publicName = resolvePublicListingName(provider, config.antiBypassInitialsMode);
   const location = [provider.municipality, provider.province].filter(Boolean).join(', ');
@@ -163,10 +160,7 @@ export default async function ProviderDetailEditorialPage({
     notFound();
   }
   const { provider, quality } = resolved;
-  if (quality.tier === 'C') {
-    notFound();
-  }
-  const isTierB = quality.tier === 'B';
+  const isTierB = quality.tier === 'B' || quality.tier === 'C';
 
   const config = getVarenoEditorialConfig();
   const isFree = isFreeDirectoryListing(provider);

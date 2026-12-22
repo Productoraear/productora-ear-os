@@ -6,9 +6,10 @@ import {
 
 /**
  * Verifica que una ficha `GHOST_UNCLAIMED` Tier C proveniente de `ProviderFicha`:
- *  1. Resuelve sin `null`.
+ *  1. Resuelve sin `null` (permite HTTP 200 bajo Contact-Gate sin `404`).
  *  2. Jamás expone el teléfono directo real (`phone === null`).
- *  3. Queda marcada como `indexable === false` (Contact-Gate + `noindex, follow`).
+ *  3. Queda marcada como `indexable === false` (`robots: noindex, follow`),
+ *     fuera del sitemap y fuera del matchmaker.
  */
 const ghostFicha: ProviderFichaSlugRow = {
   key: 'oro:test1234567890',
@@ -26,13 +27,13 @@ const ghostFicha: ProviderFichaSlugRow = {
 
 const result = mapProviderFichaToPublicResult(ghostFicha);
 
-assert.ok(result, 'La ficha GHOST_UNCLAIMED debe resolver sin null');
+assert.ok(result, 'La ficha GHOST_UNCLAIMED Tier C debe resolver sin null (HTTP 200)');
 assert.equal(result.provider.slug, 'ficha-ghost-demo-62dcff');
 assert.equal(result.provider.phone, null, 'Contact-Gate: phone directo debe ser null');
 assert.equal(result.provider.verified, false);
 assert.equal(result.provider.isClaimed, false);
 assert.equal(result.quality.tier, 'C');
-assert.equal(result.quality.indexable, false, 'Tier C debe tener indexable === false');
+assert.equal(result.quality.indexable, false, 'Tier C debe tener indexable === false (noindex)');
 assert.equal(result.quality.inSitemap, false);
 assert.equal(result.quality.inMatchmaker, false);
 
