@@ -71,6 +71,43 @@ export default function AffiliateOpsTab({
   const [rejectMsg, setRejectMsg] = useState<string | null>(null);
   const [clawbackDebtCents, setClawbackDebtCents] = useState<number>(0);
   const [clawbackCount, setClawbackCount] = useState<number>(0);
+  const [sepaMsg, setSepaMsg] = useState<string | null>(null);
+  const [sepaBusy, setSepaBusy] = useState(false);
+
+  const runSepaBatch = async (mode: 'PREVIEW' | 'GENERATE_SEPA_XML') => {
+    setSepaBusy(true);
+    setSepaMsg(null);
+    try {
+      const res = await fetch('/api/admin/affiliates/payout-batches', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({ schemaVersion: 1, mode }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        batchId?: string;
+        recipientCount?: number;
+        totalCents?: number;
+        xmlFilename?: string;
+        error?: string;
+        errorCode?: string;
+      };
+      if (!res.ok) {
+        setSepaMsg(`BLOQUEADO (${res.status} · ${json.errorCode ?? 'ERROR'}): ${json.error ?? 'No elegible'}`);
+      } else {
+        setSepaMsg(
+          mode === 'PREVIEW'
+            ? `PREVIEW · Elegibles: ${json.recipientCount ?? 0} · Total: ${((json.totalCents ?? 0) / 100).toFixed(2)} €`
+            : `EXPORTED · ${json.xmlFilename ?? json.batchId} (${json.recipientCount ?? 0} pagos · ${((json.totalCents ?? 0) / 100).toFixed(2)} €)`,
+        );
+      }
+    } catch {
+      setSepaMsg('Error de red al consultar remesas SEPA.');
+    } finally {
+      setSepaBusy(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -381,6 +418,41 @@ export default function AffiliateOpsTab({
             Saldo deudor total: {(clawbackDebtCents / 100).toFixed(2)} €
           </span>
         </div>
+      </section>
+
+      {/* RFC-005 · Bloque 8C.3 — Remesas SEPA XML pain.001.001.03 (HITL 0%) */}
+      <section className="rounded-xl border border-[#2B2A26] bg-[#11110F] p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#FFEEC8]">Remesas SEPA XML (pain.001.001.03) · Gate Fiscal NIF/CIF</h3>
+            <p className="text-xs text-[#BDBAB3]">
+              Exige KYC + NIF/CIF verificado + IBAN válido + sin freeze 72h + sin Escrow 48h + clawback 0,00 € + neto &ge; 50,00 €. Confirmación humana obligatoria (HITL 0%).
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={sepaBusy}
+              onClick={() => void runSepaBatch('PREVIEW')}
+              className="rounded border border-[#FFEEC8]/40 px-3 py-2 text-xs font-semibold text-[#FFEEC8] disabled:opacity-50"
+            >
+              Previsualizar elegibles
+            </button>
+            <button
+              type="button"
+              disabled={sepaBusy}
+              onClick={() => void runSepaBatch('GENERATE_SEPA_XML')}
+              className="rounded bg-[#FFEEC8] px-3 py-2 text-xs font-bold text-[#080807] disabled:opacity-50"
+            >
+              Generar Remesa SEPA XML
+            </button>
+          </div>
+        </div>
+        {sepaMsg ? (
+          <p className="rounded border border-[#2B2A26] bg-[#080807] px-3 py-2 font-mono text-xs text-[#FFEEC8]">
+            {sepaMsg}
+          </p>
+        ) : null}
       </section>
     </div>
   );

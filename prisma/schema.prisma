@@ -1136,6 +1136,12 @@ model AffiliateProfile {
   sponsorAffiliateId    String?
   // RFC-005 · Bloque 8C.1 — Saldo deudor por clawbacks (reembolsos/disputas sobre comisiones ya pagadas)
   clawbackBalanceCents  Int           @default(0)
+  // RFC-005 · Bloque 8C.3 — Gate fiscal para remesas SEPA pain.001 y autofacturación
+  taxId                 String?
+  taxIdVerified         Boolean       @default(false)
+  taxCountry            String        @default("ES")
+  legalName             String?
+  ibanChangedAt         DateTime?
   createdAt             DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -2615,6 +2621,9 @@ model AffiliateOrderAttribution {
   holdUntil         DateTime?
   lockedAt          DateTime?
   lockedBy          String?
+  // RFC-005 · Bloque 8C.3 — Vinculación a lote SEPA y autofactura
+  payoutBatchId     String?
+  selfInvoiceNumber String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -2715,4 +2724,28 @@ model AffiliateClawbackLedger {
   @@index([orderId], name: "idx_aff_clawback_order")
   @@index([entryType, status], name: "idx_aff_clawback_type_status")
   @@map("affiliate_clawback_ledger")
+}
+
+// ==================================================
+// RFC-005 · BLOQUE 8C.3 — LOTES DE REMESA SEPA pain.001.001.03 (HITL 0%)
+// ==================================================
+model AffiliatePayoutBatch {
+  id                String    @id @default(cuid())
+  batchNumber       String    @unique
+  selfInvoicePrefix String
+  status            String    @default("EXPORTED") // EXPORTED | PAID
+  executionDate     String    // YYYY-MM-DD
+  recipientCount    Int       @default(0)
+  totalCents        Int       @default(0)
+  xmlFilename       String
+  xmlSha256         String
+  xmlPayload        String    @db.Text
+  createdBy         String    @default("ADMIN")
+  paidAt            DateTime?
+  paidBy            String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([status, createdAt], name: "idx_aff_payout_batch_status_date")
+  @@map("affiliate_payout_batches")
 }
