@@ -199,6 +199,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/reclamar-perfil',
   '/afiliados',
   '/f',
+  '/despeinadas',
   '/directorio',
   '/academia',
   '/rider-tecnico',
