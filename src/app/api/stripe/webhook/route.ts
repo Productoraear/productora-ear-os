@@ -44,6 +44,7 @@ import {
   type EidasContractTerms,
 } from '@/lib/security/eidas-audit-trail';
 import { STRIPE_MASTER_CATALOG } from '@/config/stripe-products';
+import { applyOrderClawback } from '@/lib/affiliates/affiliate-clawback-engine';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -921,6 +922,98 @@ export async function POST(req: NextRequest) {
       const pi = event.data.object as Stripe.PaymentIntent;
       console.log(`[STRIPE WEBHOOK] payment_intent.succeeded | id=${pi.id} | amount=${pi.amount}`);
       return NextResponse.json({ received: true });
+    }
+
+    case 'charge.refunded': {
+      const charge = event.data.object as Stripe.Charge;
+      const traceId = randomUUID();
+      const orderRef =
+        charge.metadata?.orderId ||
+        charge.metadata?.stripeSessionId ||
+        (typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.id);
+      const totalOrderCents = Math.round(charge.amount);
+      const refundedCents = Math.round(charge.amount_refunded);
+      if (hasPrismaDataSourceUrl() && totalOrderCents > 0 && refundedCents > 0) {
+        const outcome = await applyOrderClawback({
+          prisma,
+          stripeEventId: event.id,
+          orderRef,
+          refundedCents,
+          totalOrderCents,
+          entryType: 'REFUND',
+          reason: `Stripe charge.refunded (${refundedCents}/${totalOrderCents} cts)`,
+          actor: 'STRIPE_WEBHOOK',
+          traceId,
+        });
+        console.log(
+          `[STRIPE CLAWBACK] charge.refunded event=${event.id} order=${orderRef.slice(0, 48)} delta=${outcome.appliedCents}cts idempotent=${String(outcome.idempotent)} traceId=${traceId}`,
+        );
+        return NextResponse.json({ received: true, clawback: outcome, traceId });
+      }
+      return NextResponse.json({ received: true, clawback: 'SKIPPED_NO_DB_OR_ZERO', traceId });
+    }
+
+    case 'charge.dispute.created': {
+      const dispute = event.data.object as Stripe.Dispute;
+      const traceId = randomUUID();
+      const orderRef =
+        dispute.metadata?.orderId ||
+        (typeof dispute.payment_intent === 'string'
+          ? dispute.payment_intent
+          : typeof dispute.charge === 'string'
+            ? dispute.charge
+            : dispute.id);
+      const totalOrderCents = Math.round(dispute.amount);
+      if (hasPrismaDataSourceUrl() && totalOrderCents > 0) {
+        const outcome = await applyOrderClawback({
+          prisma,
+          stripeEventId: event.id,
+          orderRef,
+          refundedCents: totalOrderCents,
+          totalOrderCents,
+          entryType: 'DISPUTE_HOLD',
+          reason: `Stripe charge.dispute.created (${dispute.reason})`,
+          actor: 'STRIPE_WEBHOOK',
+          traceId,
+        });
+        console.log(
+          `[STRIPE CLAWBACK] charge.dispute.created event=${event.id} order=${orderRef.slice(0, 48)} delta=${outcome.appliedCents}cts traceId=${traceId}`,
+        );
+        return NextResponse.json({ received: true, clawback: outcome, traceId });
+      }
+      return NextResponse.json({ received: true, clawback: 'SKIPPED_NO_DB_OR_ZERO', traceId });
+    }
+
+    case 'charge.dispute.closed': {
+      const dispute = event.data.object as Stripe.Dispute;
+      const traceId = randomUUID();
+      const orderRef =
+        dispute.metadata?.orderId ||
+        (typeof dispute.payment_intent === 'string'
+          ? dispute.payment_intent
+          : typeof dispute.charge === 'string'
+            ? dispute.charge
+            : dispute.id);
+      const totalOrderCents = Math.round(dispute.amount);
+      if (hasPrismaDataSourceUrl() && totalOrderCents > 0) {
+        const entryType = dispute.status === 'won' ? 'DISPUTE_WON_REINSTATE' : 'DISPUTE_LOST';
+        const outcome = await applyOrderClawback({
+          prisma,
+          stripeEventId: event.id,
+          orderRef,
+          refundedCents: totalOrderCents,
+          totalOrderCents,
+          entryType,
+          reason: `Stripe charge.dispute.closed status=${dispute.status}`,
+          actor: 'STRIPE_WEBHOOK',
+          traceId,
+        });
+        console.log(
+          `[STRIPE CLAWBACK] charge.dispute.closed status=${dispute.status} event=${event.id} delta=${outcome.appliedCents}cts traceId=${traceId}`,
+        );
+        return NextResponse.json({ received: true, clawback: outcome, traceId });
+      }
+      return NextResponse.json({ received: true, clawback: 'SKIPPED_NO_DB_OR_ZERO', traceId });
     }
 
     default:

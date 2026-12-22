@@ -41,6 +41,7 @@ export interface PayoutExportCandidate {
   readonly ibanRaw: string;
   readonly bic: string;
   readonly amountCents: number;
+  readonly clawbackBalanceCents?: number;
 }
 
 /**
@@ -57,6 +58,7 @@ export function filterExportablePayouts(
     if (evaluateIbanFreeze72h(c.ibanChangedAt, now).frozen) return false;
     if (!c.kycVerified) return false;
     if (!validatePayoutIban(c.ibanRaw).valid) return false;
+    if ((c.clawbackBalanceCents ?? 0) > 0) return false;
     return c.amountCents >= MIN_PAYOUT_CENTS;
   });
 }

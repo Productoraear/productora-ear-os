@@ -1134,6 +1134,8 @@ model AffiliateProfile {
   depositRequired       Boolean       @default(false)
   shareSalesMode        String        @default("ALL_AFFILIATES") // DISABLE_ALL | ALL_AFFILIATES | MY_AFFILIATES
   sponsorAffiliateId    String?
+  // RFC-005 · Bloque 8C.1 — Saldo deudor por clawbacks (reembolsos/disputas sobre comisiones ya pagadas)
+  clawbackBalanceCents  Int           @default(0)
   createdAt             DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -2672,4 +2674,34 @@ model AffiliateInboundCommission {
 
   @@index([status], name: "idx_aff_inbound_status")
   @@map("affiliate_inbound_commissions")
+}
+
+// ==================================================
+// RFC-005 · BLOQUE 8C.1 — LEDGER INMUTABLE DE CLAWBACKS (DOBLE ENTRADA)
+// ==================================================
+// Append-only: nunca se borran ni mutan asientos. Cada evento Stripe
+// (`charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`)
+// se deduplica por `stripeEventId` único en BD.
+model AffiliateClawbackLedger {
+  id                String   @id @default(cuid())
+  stripeEventId     String   @unique
+  attributionId     String?
+  orderId           String
+  affiliateId       String
+  entryType         String   // REFUND | DISPUTE_HOLD | DISPUTE_WON_REINSTATE | DISPUTE_LOST | MANUAL_REVERSAL
+  status            String   @default("APPLIED") // APPLIED | REINSTATED | NO_OP
+  deltaCents        Int      // Positivo = descuento/deuda al afiliado; Negativo = reintegro (disputa ganada)
+  refundedCents     Int      @default(0)
+  totalOrderCents   Int      @default(0)
+  commissionCents   Int      @default(0)
+  appliedToDebt     Boolean  @default(false) // true si recayó sobre orden PAID_LOCKED
+  reason            String
+  actor             String   @default("STRIPE_WEBHOOK")
+  traceId           String
+  createdAt         DateTime @default(now())
+
+  @@index([affiliateId, createdAt], name: "idx_aff_clawback_affiliate_date")
+  @@index([orderId], name: "idx_aff_clawback_order")
+  @@index([entryType, status], name: "idx_aff_clawback_type_status")
+  @@map("affiliate_clawback_ledger")
 }

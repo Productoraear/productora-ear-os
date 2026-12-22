@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Bot, ChevronDown, ChevronRight, Download, Send, ShieldAlert, TrendingUp } from 'lucide-react';
 import type { AffiliateDrawerRecord } from '@/lib/affiliates/affiliate-pro-contracts';
 import {
@@ -69,6 +69,28 @@ export default function AffiliateOpsTab({
   const [rejectId, setRejectId] = useState('');
   const [rejectReason, setRejectReason] = useState('');
   const [rejectMsg, setRejectMsg] = useState<string | null>(null);
+  const [clawbackDebtCents, setClawbackDebtCents] = useState<number>(0);
+  const [clawbackCount, setClawbackCount] = useState<number>(0);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/affiliates/clawbacks', {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; totalNegativeBalanceCents?: number; items?: unknown[] } | null) => {
+        if (!active || !data?.ok) return;
+        setClawbackDebtCents(data.totalNegativeBalanceCents ?? 0);
+        setClawbackCount(Array.isArray(data.items) ? data.items.length : 0);
+      })
+      .catch(() => {
+        // fail-closed visual: keep 0
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const series = useMemo(
     () => buildDailyTrendsSeries({ days, clickDatesIso: [], conversionDatesIso: [] }),
@@ -335,6 +357,30 @@ export default function AffiliateOpsTab({
         <p className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#BDBAB3]">
           <ShieldAlert className="h-3 w-3" /> Solo recomendación: ningún valor cambia hasta que el admin guarde manualmente.
         </p>
+      </section>
+
+      {/* RFC-005 · Bloque 8C.1 — Indicador de Clawbacks y Saldo Deudor */}
+      <section className="rounded-xl border border-[#2B2A26] bg-[#11110F] p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-bold text-[#FFEEC8]">Ledger Inmutable de Clawbacks (Reembolsos &amp; Disputas Stripe)</h3>
+          <p className="text-xs text-[#BDBAB3]">
+            Los afiliados con saldo deudor quedan bloqueados automáticamente en exportación CSV / payouts hasta compensar la deuda.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 font-mono text-xs">
+          <span className="rounded border border-[#2B2A26] bg-[#1A1A17] px-3 py-1.5 text-[#FFFBF2]">
+            Asientos: {clawbackCount}
+          </span>
+          <span
+            className={`rounded border px-3 py-1.5 font-bold ${
+              clawbackDebtCents > 0
+                ? 'border-[#E5412D]/50 bg-[#E5412D]/15 text-[#E5412D]'
+                : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+            }`}
+          >
+            Saldo deudor total: {(clawbackDebtCents / 100).toFixed(2)} €
+          </span>
+        </div>
       </section>
     </div>
   );

@@ -48,6 +48,15 @@ export async function GET(request: Request): Promise<NextResponse> {
         where: { status: 'APPROVED' },
         take: 1000,
       });
+      const affiliateIds = [...new Set(attrs.map((a) => a.affiliateId).filter((id): id is string => Boolean(id)))];
+      const profiles =
+        affiliateIds.length > 0
+          ? await prisma.affiliateProfile.findMany({
+              where: { id: { in: affiliateIds } },
+              select: { id: true, clawbackBalanceCents: true },
+            })
+          : [];
+      const debtByAffiliate = new Map(profiles.map((p) => [p.id, p.clawbackBalanceCents]));
       const candidates: PayoutExportCandidate[] = attrs.map((a) => ({
         affiliateCode: a.affiliateId ?? 'SIN_CODIGO',
         holderLabel: a.affiliateId ?? 'Partner',
@@ -58,6 +67,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         ibanRaw: '',
         bic: '',
         amountCents: a.commissionCents,
+        clawbackBalanceCents: a.affiliateId ? (debtByAffiliate.get(a.affiliateId) ?? 0) : 0,
       }));
       const eligible = filterExportablePayouts(candidates);
       csv = buildSafeCsv(
