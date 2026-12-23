@@ -1771,3 +1771,31 @@ textarea::placeholder {
     filter: none;
   }
 }
+
+/* ── Paleta Tide Scoped (Opción A: solo /vimume y /b2g, Vareno intacto) ── */
+[data-theme='tide'] {
+  --tide-bg: #0A0F14;
+  --tide-surface: #0F3D3E;
+  --tide-teal: #2E6F73;
+  --tide-aqua: #7FB3B8;
+  --tide-sand: #EADCC8;
+  --tide-ember: #C6601F;
+
+  background-color: var(--tide-bg);
+  color: var(--tide-sand);
+}
+
+[data-theme='tide'] .tide-surface {
+  background-color: var(--tide-surface);
+  border-color: var(--tide-teal);
+  color: var(--tide-sand);
+}
+
+[data-theme='tide'] .tide-accent {
+  color: var(--tide-aqua);
+}
+
+[data-theme='tide'] .tide-cta {
+  background-color: var(--tide-ember);
+  color: #FFFBF2;
+}

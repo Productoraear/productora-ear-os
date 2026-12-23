@@ -17,5 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function VimumeLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <div data-theme="tide" className="min-h-screen bg-[var(--tide-bg)] text-[var(--tide-sand)]">
+      {children}
+    </div>
+  );
 }

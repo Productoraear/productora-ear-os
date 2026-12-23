@@ -24,11 +24,11 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
     path: "/proveedores",
-    title: "Directorio de Proveedores en España | Productora EAR",
-    description: "Directorio de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+    title: "Proveedores de Bodas y Eventos en España | Productora EAR",
+    description: "Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.",
   }),
-  title: "Directorio de Proveedores en España | Productora EAR",
-  description: "Directorio de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  title: "Proveedores de Bodas y Eventos en España | Productora EAR",
+  description: "Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.",
   alternates: {
     canonical: "https://www.productoraear.com/proveedores",
   },
@@ -143,8 +143,8 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
               Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
             </h1>
           </div>
-          <p className="font-mono text-[11px] text-[#BDBAB3]">
-            Centralita directa para consultas sin depósito: +34 693 693 048
+          <p className="font-mono text-[11px] text-[#BDBAB3] max-w-md sm:text-right">
+            Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores · Fianza de reserva 100 € en Stripe · Presupuesto 72 h · Centralita +34 693 693 048
           </p>
         </div>
       </section>

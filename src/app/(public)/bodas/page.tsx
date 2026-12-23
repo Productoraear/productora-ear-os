@@ -191,7 +191,7 @@ export default function BodasPage() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-[#BDBAB3] text-base sm:text-lg max-w-xl leading-relaxed text-pretty"
             >
-              Orquestamos los <strong className="text-white">6 pilares</strong> de una celebración legendaria —música en directo, catering de autor, escenografía monumental y blindaje técnico— con la precisión de una producción de gala y la emoción de un instante irrepetible.
+              DJ para bodas, wedding planners, coches de boda, catering, pantallas LED y música en directo con <strong className="text-white">precio claro desde el primer minuto</strong>: solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos, 0,50 €/km adicional). Reserva protegida con fianza de <strong className="text-white">100 € en Stripe</strong> (50 % en actuaciones directas de Edwin Agudelo), enlace compartible <strong className="text-white">72 h</strong> y soporte en <strong className="text-[#FFEEC8]">+34 693 693 048</strong>.
             </motion.p>
 
             <motion.div

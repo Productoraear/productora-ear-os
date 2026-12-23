@@ -35,11 +35,11 @@ const CANONICAL_URL = 'https://productoraear.com/mariachis';
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
     path: "/mariachis",
-    title: "Mariachis en Vivo en España en España | Productora EAR",
-    description: "Mariachis en Vivo en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+    title: "Mariachis en Vivo en España | Productora EAR",
+    description: "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
   }),
-  title: "Mariachis en Vivo en España en España | Productora EAR",
-  description: "Mariachis en Vivo en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  title: "Mariachis en Vivo en España | Productora EAR",
+  description: "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
   alternates: {
     canonical: "https://www.productoraear.com/mariachis",
   },
@@ -191,12 +191,13 @@ export default function MariachisPage() {
           </h1>
 
           <p className="max-w-3xl text-sm sm:text-base md:text-xl text-white/80 font-sans leading-relaxed font-light">
-            Sin llamadas a ciegas ni regateos interminables. Selecciona tu agrupación de mariachis (5, 9 o 13 músicos) —y si buscas formato solista visita{' '}
+            Precio claro desde el primer minuto, sin esperar días ni pedir diez presupuestos. Formato solista desde{' '}
+            <strong className="text-[#FFEEC8] font-semibold">350 €</strong> (100 km incluidos, 0,50 €/km adicional —{' '}
             <a href="/reservar/solista" className="text-[#FFEEC8] underline">
               /reservar/solista
             </a>
-            — y asegura tu fecha en segundos con un
-            <strong className="text-white font-semibold"> depósito de 100 € en Stripe</strong> (100% deducible de la liquidación final).
+            ) o agrupación de 5, 9 o 13 músicos. Asegura tu fecha con{' '}
+            <strong className="text-white font-semibold">fianza de 100 € custodiada en Stripe</strong> (50 % en actuaciones directas de Edwin Agudelo), presupuesto compartible durante <strong className="text-white font-semibold">72 h</strong> y soporte en <strong className="text-[#FFEEC8] font-semibold">+34 693 693 048</strong>.
           </p>
 
           {/* Badges de Lujo Biselados (Couture Glass) */}

@@ -29,11 +29,11 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
     path: "/presupuesto",
-    title: "Configurador de Presupuesto en España | Productora EAR",
-    description: "Configurador de Presupuesto con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+    title: "Configurador de Presupuesto Cerrado | Productora EAR",
+    description: "Calcula DJ, pantallas LED, catering y música sin esperar días: solista desde 350 € (100 km incluidos), fianza 100 € en Stripe y enlace compartible 72 h.",
   }),
-  title: "Configurador de Presupuesto en España | Productora EAR",
-  description: "Configurador de Presupuesto con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+  title: "Configurador de Presupuesto Cerrado | Productora EAR",
+  description: "Calcula DJ, pantallas LED, catering y música sin esperar días: solista desde 350 € (100 km incluidos), fianza 100 € en Stripe y enlace compartible 72 h.",
   alternates: {
     canonical: "https://www.productoraear.com/presupuesto",
   },
@@ -274,8 +274,8 @@ export default async function PresupuestoPage({
               Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
             </h1>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[#BDBAB3]">
-            Desglose claro por partidas antes de reservar. Ventana operativa de 2 horas y cobertura en las 52 provincias.
+          <p className="max-w-lg text-xs sm:text-sm text-[#BDBAB3]">
+            Precio claro desde el primer minuto, sin esperar días ni pedir diez presupuestos: solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos, 0,50 €/km adicional). Fianza protegida de <strong className="text-[#FFFBF2]">100 €</strong> en Stripe (50 % en actuaciones directas de Edwin Agudelo), enlace compartible <strong className="text-[#FFFBF2]">72 h</strong> y soporte en <strong className="text-[#FFEEC8]">+34 693 693 048</strong>.
           </p>
         </header>
 

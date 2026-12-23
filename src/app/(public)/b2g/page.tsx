@@ -119,7 +119,10 @@ const b2gSchema = {
 
 export default function B2GPage() {
   return (
-    <main className="w-full max-w-full overflow-x-hidden">
+    <main
+      data-theme="tide"
+      className="w-full max-w-full overflow-x-hidden bg-[var(--tide-bg)] text-[var(--tide-sand)]"
+    >
       <B2GFaqJsonLd />
       <script
         type="application/ld+json"
@@ -137,14 +140,14 @@ export default function B2GPage() {
             ctaHref: '/presupuesto',
           }}
         />
-        <div className="rounded-none bg-[#11110F] border border-[#2B2A26] p-8 sm:p-12 transition-all duration-500 hover:border-[#FFEEC8]/40">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#BDBAB3]">
+        <div className="rounded-none bg-[var(--tide-surface)] border border-[var(--tide-teal)] p-8 sm:p-12 transition-all duration-500 hover:border-[var(--tide-aqua)]/70">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[var(--tide-aqua)]">
             Tarifa Oficial Garantizada
           </p>
-          <h2 className="mt-3 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
+          <h2 className="mt-3 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[var(--tide-sand)]">
             Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €
           </h2>
-          <p className="mt-4 max-w-2xl text-sm sm:text-base text-white/70">
+          <p className="mt-4 max-w-2xl text-sm sm:text-base text-[var(--tide-sand)]/85">
             Reserva blindada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
             Facturación electrónica FACe con códigos DIR3 y memorias ODS 2030 incluidas.
           </p>
@@ -152,7 +155,7 @@ export default function B2GPage() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-[2px] bg-[#FFEEC8] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] transition-all duration-300 hover:bg-[#FFEEC8]"
+              className="inline-flex items-center justify-center rounded-[2px] bg-[var(--tide-ember)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFBF2] transition-all duration-300 hover:brightness-110"
             >
               Reservar Tarifa Solista — {TARIFA_BASE_SOLISTA_EUR} €
             </a>
