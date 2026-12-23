@@ -308,3 +308,6 @@ n8n-workflows/live_export/
 # T3 · dumps de build/lint (ruido, no evidencia contractual)
 .antigravity/evidence/build_tail.txt
 .antigravity/evidence/t2_lint.txt
+
+# Artefactos locales de evidencia de propiedad intelectual (nunca trackear)
+dist-ip/
