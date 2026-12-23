@@ -1,4 +1,4 @@
-# EAR OS — Sonda única de certificación en producción (PowerShell 5.1)
+﻿# EAR OS — Sonda única de certificación en producción (PowerShell 5.1)
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File scripts\verify_prod_level5_all.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\verify_prod_level5_all.ps1 -BaseUrl "https://www.productoraear.com"
@@ -8,6 +8,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $base = $BaseUrl.TrimEnd('/')
 $passed = 0
 $failed = 0
@@ -53,7 +54,8 @@ function Invoke-HttpRaw {
   $req.AllowAutoRedirect = $AllowRedirect
   $req.UserAgent = 'EAR-OS-Prod-Probe/1.0'
 
-  if ($null -ne $JsonBody) {
+  $hasBodyMethod = @('POST', 'PUT', 'PATCH') -contains $Method.ToUpperInvariant()
+  if ($hasBodyMethod -and -not [string]::IsNullOrEmpty($JsonBody)) {
     $bytes = [System.Text.Encoding]::UTF8.GetBytes($JsonBody)
     $req.ContentType = 'application/json; charset=utf-8'
     $req.ContentLength = $bytes.Length
@@ -74,9 +76,13 @@ function Invoke-HttpRaw {
   }
   $sw.Stop()
 
-  $reader = New-Object System.IO.StreamReader($resp.GetResponseStream(), [System.Text.Encoding]::UTF8)
-  $body = $reader.ReadToEnd()
-  $reader.Close()
+  $body = ''
+  $respStream = $resp.GetResponseStream()
+  if ($null -ne $respStream) {
+    $reader = New-Object System.IO.StreamReader($respStream, [System.Text.Encoding]::UTF8)
+    $body = $reader.ReadToEnd()
+    $reader.Close()
+  }
   $status = [int]$resp.StatusCode
   $headers = $resp.Headers
   $resp.Close()
@@ -109,7 +115,7 @@ $conciergeProbes = @(
   @{
     Name = 'Fecha + 01:30 (430 EUR, hotel +80)'
     Payload = @{ message = 'Quiero reservar a Edwin Agudelo el 15 de agosto de 2027 en Toledo terminando a las 01:30'; pathname = '/' }
-    Check = { param($d, $t, $ms) ($ms -lt $SlaMs) -and ($t -match '430') -and ($t -match '80') -and ($t -notmatch 'horario aproximado') }
+    Check = { param($d, $t, $ms) ($ms -lt $SlaMs) -and ($t -match '430(?:\s|\u20AC|,00)*') -and ($t -match '(?<!\d)80(?:\s|\u20AC|,00)*') -and ($t -notmatch 'horario aproximado') }
   },
   @{
     Name = 'Aislamiento /proveedores/alba-pifarre-lleida'
@@ -133,17 +139,30 @@ foreach ($p in $conciergeProbes) {
   $res = Invoke-HttpRaw -Url $chatUrl -Method 'POST' -JsonBody $json -TimeoutSec 15
   $ok = $false
   $detail = "HTTP=$($res.Status)"
+  $replyPreview = ''
   if ($res.Status -eq 200) {
     try {
       $data = $res.Body | ConvertFrom-Json
       $replyText = [string]($data.reply)
+      $replyPreview = ($replyText -replace '\s+', ' ').Trim()
+      if ($replyPreview.Length -gt 200) { $replyPreview = $replyPreview.Substring(0, 200) }
       $ok = [bool](& $p.Check $data $replyText $res.Ms)
       $detail = "HTTP=200 agent=$($data.agentUsed) slaOk=$($res.Ms -lt $SlaMs)"
     } catch {
       $detail = "JSON_PARSE_ERROR"
+      $raw = ([string]$res.Body -replace '\s+', ' ').Trim()
+      if ($raw.Length -gt 200) { $raw = $raw.Substring(0, 200) }
+      $replyPreview = $raw
     }
+  } else {
+    $raw = ([string]$res.Body -replace '\s+', ' ').Trim()
+    if ($raw.Length -gt 200) { $raw = $raw.Substring(0, 200) }
+    $replyPreview = $raw
   }
   Add-CheckResult -Group 'CONCIERGE' -Name $p.Name -Ok $ok -Detail $detail -LatencyMs $res.Ms
+  if (-not $ok -and -not [string]::IsNullOrEmpty($replyPreview)) {
+    Write-Output "     REPLY_SNIPPET: $replyPreview"
+  }
 }
 
 # ------------------------------------------------------------------------------
