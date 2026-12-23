@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   ClawbackEventInputSchema,
   computeDisputeWonReinstateDelta,
   computeIncrementalClawbackCents,
   isPayoutBlockedByClawback,
   netCommissionAgainstClawbackDebt,
+  resolveOriginalCommissionCents,
 } from '../src/lib/affiliates/affiliate-clawback-engine';
 import { filterExportablePayouts } from '../src/lib/affiliates/affiliate-ops-engine';
 
@@ -181,6 +184,35 @@ check('ClawbackEventInputSchema rechaza floats y claves desconocidas (.strict)',
     extra: 'evil',
   });
   assert.equal(badExtra.success, false);
+});
+
+check('Regresión #1/#2/#3: PAID_LOCKED no infla originalCommissionCents + Serializable + updateMany condicional', () => {
+  // En PAID_LOCKED los clawbacks previos fueron a deuda del perfil, no a la atribución
+  assert.equal(
+    resolveOriginalCommissionCents({
+      status: 'PAID_LOCKED',
+      attributionCommissionCents: 10_000,
+      alreadyClawedBackCents: 5_000,
+    }),
+    10_000,
+  );
+  // En APPROVED los clawbacks previos sí se descontaron de la atribución
+  assert.equal(
+    resolveOriginalCommissionCents({
+      status: 'APPROVED',
+      attributionCommissionCents: 5_000,
+      alreadyClawedBackCents: 5_000,
+    }),
+    10_000,
+  );
+
+  const src = fs.readFileSync(
+    path.join(process.cwd(), 'src/lib/affiliates/affiliate-clawback-engine.ts'),
+    'utf8',
+  );
+  assert.ok(src.includes("isolationLevel: 'Serializable'"));
+  assert.ok(src.includes("status: { not: 'PAID_LOCKED' }"));
+  assert.ok(src.includes('updatedAttr.count === 0'));
 });
 
 console.log(`VERIFY_8C1_CLAWBACK=PASS (${passed}/${passed})`);

@@ -124,6 +124,25 @@ export function computeDisputeWonReinstateDelta(params: {
 }
 
 /**
+ * Calcula la comisión original sin inflar el valor cuando la orden ya está `PAID_LOCKED`:
+ * en `PAID_LOCKED`, los clawbacks previos se aplicaron a `clawbackBalanceCents` del perfil
+ * y NO se descontaron de `attribution.commissionCents`.
+ */
+export function resolveOriginalCommissionCents(params: {
+  readonly status: string;
+  readonly attributionCommissionCents: number;
+  readonly alreadyClawedBackCents: number;
+}): number {
+  if (params.status === 'PAID_LOCKED') {
+    return params.attributionCommissionCents;
+  }
+  return Math.max(
+    params.attributionCommissionCents,
+    params.attributionCommissionCents + params.alreadyClawedBackCents,
+  );
+}
+
+/**
  * Bloquea cualquier payout/exportación si el afiliado tiene saldo deudor por clawbacks.
  */
 export function isPayoutBlockedByClawback(clawbackBalanceCents: number): boolean {
@@ -191,230 +210,244 @@ export async function applyOrderClawback(
     traceId,
   } = params;
 
-  // 1. Idempotencia estricta por stripeEventId
-  const existingEvent = await prisma.affiliateClawbackLedger.findUnique({
-    where: { stripeEventId },
-    select: { id: true, deltaCents: true, appliedToDebt: true, status: true },
-  });
-  if (existingEvent) {
-    return {
-      ok: true,
-      idempotent: true,
-      clawbackId: existingEvent.id,
-      appliedCents: existingEvent.deltaCents,
-      appliedToDebt: existingEvent.appliedToDebt,
-      attributionStatusAfter: existingEvent.status,
-    };
-  }
+  // Todo el ciclo lectura -> cálculo -> guarda condicional -> escritura corre bajo Serializable
+  // para erradicar condiciones de carrera TOCTOU entre webhooks concurrentes y MARK_PAID.
+  return prisma.$transaction(
+    async (tx): Promise<ApplyOrderClawbackOutcome> => {
+      // 1. Idempotencia estricta por stripeEventId
+      const existingEvent = await tx.affiliateClawbackLedger.findUnique({
+        where: { stripeEventId },
+        select: { id: true, deltaCents: true, appliedToDebt: true, status: true },
+      });
+      if (existingEvent) {
+        return {
+          ok: true,
+          idempotent: true,
+          clawbackId: existingEvent.id,
+          appliedCents: existingEvent.deltaCents,
+          appliedToDebt: existingEvent.appliedToDebt,
+          attributionStatusAfter: existingEvent.status,
+        };
+      }
 
-  // 2. Localizar atribución previa por orderId exacto
-  const attribution = await prisma.affiliateOrderAttribution.findUnique({
-    where: { orderId: orderRef },
-  });
+      // 2. Localizar atribución previa por orderId exacto
+      const attribution = await tx.affiliateOrderAttribution.findUnique({
+        where: { orderId: orderRef },
+      });
 
-  if (!attribution || !attribution.affiliateId) {
-    return {
-      ok: true,
-      idempotent: false,
-      noAttribution: true,
-      clawbackId: null,
-      appliedCents: 0,
-      appliedToDebt: false,
-      attributionStatusAfter: null,
-    };
-  }
+      if (!attribution || !attribution.affiliateId) {
+        return {
+          ok: true,
+          idempotent: false,
+          noAttribution: true,
+          clawbackId: null,
+          appliedCents: 0,
+          appliedToDebt: false,
+          attributionStatusAfter: null,
+        };
+      }
 
-  const affiliateId = attribution.affiliateId;
-  const previousEntries = await prisma.affiliateClawbackLedger.findMany({
-    where: { orderId: orderRef },
-    select: { entryType: true, deltaCents: true },
-  });
+      const affiliateId = attribution.affiliateId;
+      const previousEntries = await tx.affiliateClawbackLedger.findMany({
+        where: { orderId: orderRef },
+        select: { entryType: true, deltaCents: true },
+      });
 
-  const alreadyClawedBackCents = previousEntries.reduce((sum, row) => sum + row.deltaCents, 0);
-  const originalCommissionCents = Math.max(attribution.commissionCents, attribution.commissionCents + alreadyClawedBackCents);
+      const alreadyClawedBackCents = previousEntries.reduce((sum, row) => sum + row.deltaCents, 0);
+      const originalCommissionCents = resolveOriginalCommissionCents({
+        status: attribution.status,
+        attributionCommissionCents: attribution.commissionCents,
+        alreadyClawedBackCents,
+      });
 
-  // 3. Caso especial: disputa ganada -> reintegro exacto de la retención previa
-  if (entryType === 'DISPUTE_WON_REINSTATE') {
-    const heldCents = previousEntries
-      .filter((e) => e.entryType === 'DISPUTE_HOLD')
-      .reduce((sum, e) => sum + e.deltaCents, 0);
-    const alreadyReinstatedCents = Math.abs(
-      previousEntries
-        .filter((e) => e.entryType === 'DISPUTE_WON_REINSTATE')
-        .reduce((sum, e) => sum + e.deltaCents, 0),
-    );
-    const reinstateDelta = computeDisputeWonReinstateDelta({ heldCents, alreadyReinstatedCents });
-    const wasPaidLocked = attribution.status === 'PAID_LOCKED';
+      // 3. Caso especial: disputa ganada -> reintegro exacto de la retención previa
+      if (entryType === 'DISPUTE_WON_REINSTATE') {
+        const heldCents = previousEntries
+          .filter((e) => e.entryType === 'DISPUTE_HOLD')
+          .reduce((sum, e) => sum + e.deltaCents, 0);
+        const alreadyReinstatedCents = Math.abs(
+          previousEntries
+            .filter((e) => e.entryType === 'DISPUTE_WON_REINSTATE')
+            .reduce((sum, e) => sum + e.deltaCents, 0),
+        );
+        const reinstateDelta = computeDisputeWonReinstateDelta({ heldCents, alreadyReinstatedCents });
+        let appliedToDebt = attribution.status === 'PAID_LOCKED';
 
-    const created = await prisma.$transaction(async (tx) => {
+        if (reinstateDelta < 0) {
+          const creditCents = Math.abs(reinstateDelta);
+          if (!appliedToDebt) {
+            const updatedAttr = await tx.affiliateOrderAttribution.updateMany({
+              where: { id: attribution.id, status: { not: 'PAID_LOCKED' } },
+              data: {
+                commissionCents: attribution.commissionCents + creditCents,
+                status: 'APPROVED',
+              },
+            });
+            if (updatedAttr.count === 0) {
+              appliedToDebt = true;
+            }
+          }
+          if (appliedToDebt) {
+            const prof = await tx.affiliateProfile.findUnique({
+              where: { id: affiliateId },
+              select: { clawbackBalanceCents: true },
+            });
+            if (prof) {
+              const nextDebt = Math.max(0, prof.clawbackBalanceCents - creditCents);
+              await tx.affiliateProfile.update({
+                where: { id: affiliateId },
+                data: { clawbackBalanceCents: nextDebt },
+              });
+            }
+          }
+        }
+
+        const entry = await tx.affiliateClawbackLedger.create({
+          data: {
+            stripeEventId,
+            attributionId: attribution.id,
+            orderId: orderRef,
+            affiliateId,
+            entryType: 'DISPUTE_WON_REINSTATE',
+            status: reinstateDelta === 0 ? 'NO_OP' : 'REINSTATED',
+            deltaCents: reinstateDelta,
+            refundedCents: 0,
+            totalOrderCents,
+            commissionCents: originalCommissionCents,
+            appliedToDebt,
+            reason: reason.slice(0, 240),
+            actor,
+            traceId,
+          },
+        });
+
+        await tx.affiliateActivityLog.create({
+          data: {
+            affiliateId,
+            orderId: orderRef,
+            action: 'DISPUTE_WON_REINSTATE',
+            actor,
+            traceId,
+            summary: `Disputa ganada: reintegro ${Math.abs(reinstateDelta)} cts (orden ${orderRef.slice(0, 48)}).`,
+          },
+        });
+
+        return {
+          ok: true,
+          idempotent: false,
+          clawbackId: entry.id,
+          appliedCents: entry.deltaCents,
+          appliedToDebt,
+          attributionStatusAfter: appliedToDebt ? 'PAID_LOCKED' : 'APPROVED',
+        };
+      }
+
+      // 4. Caso estándar: REFUND | DISPUTE_HOLD | DISPUTE_LOST | MANUAL_REVERSAL
+      const calc = computeIncrementalClawbackCents({
+        commissionCents: originalCommissionCents,
+        totalOrderCents,
+        cumulativeRefundedCents: refundedCents,
+        alreadyClawedBackCents: Math.max(0, alreadyClawedBackCents),
+      });
+
+      if (!calc.ok) {
+        return {
+          ok: false,
+          idempotent: false,
+          errorCode: calc.errorCode,
+          clawbackId: null,
+          appliedCents: 0,
+          appliedToDebt: false,
+          attributionStatusAfter: attribution.status,
+        };
+      }
+
+      if (
+        typeof params.manualCommissionCents === 'number' &&
+        params.manualCommissionCents > originalCommissionCents
+      ) {
+        return {
+          ok: false,
+          idempotent: false,
+          errorCode: 'EXCEEDS_COMMISSION_CENTS',
+          clawbackId: null,
+          appliedCents: 0,
+          appliedToDebt: false,
+          attributionStatusAfter: attribution.status,
+        };
+      }
+
+      let isPaidLocked = attribution.status === 'PAID_LOCKED';
+      let nextAttrStatus = isPaidLocked
+        ? 'PAID_LOCKED'
+        : calc.fullyReversed
+          ? 'REVERSED'
+          : attribution.status;
+
+      if (calc.deltaCents > 0) {
+        if (!isPaidLocked) {
+          // Guarda condicional: impide sobrescribir una orden que pasó a PAID_LOCKED en paralelo.
+          const updatedAttr = await tx.affiliateOrderAttribution.updateMany({
+            where: { id: attribution.id, status: { not: 'PAID_LOCKED' } },
+            data: {
+              commissionCents: Math.max(0, attribution.commissionCents - calc.deltaCents),
+              status: nextAttrStatus,
+            },
+          });
+          if (updatedAttr.count === 0) {
+            isPaidLocked = true;
+            nextAttrStatus = 'PAID_LOCKED';
+          }
+        }
+        if (isPaidLocked) {
+          // Órdenes ya liquidadas jamás se mutan: el saldo se traslada a deuda cobrable.
+          await tx.affiliateProfile.update({
+            where: { id: affiliateId },
+            data: { clawbackBalanceCents: { increment: calc.deltaCents } },
+          });
+        }
+      }
+
+      const appliedToDebt = isPaidLocked && calc.deltaCents > 0;
       const entry = await tx.affiliateClawbackLedger.create({
         data: {
           stripeEventId,
           attributionId: attribution.id,
           orderId: orderRef,
           affiliateId,
-          entryType: 'DISPUTE_WON_REINSTATE',
-          status: reinstateDelta === 0 ? 'NO_OP' : 'REINSTATED',
-          deltaCents: reinstateDelta,
-          refundedCents: 0,
+          entryType,
+          status: calc.deltaCents > 0 ? 'APPLIED' : 'NO_OP',
+          deltaCents: calc.deltaCents,
+          refundedCents,
           totalOrderCents,
           commissionCents: originalCommissionCents,
-          appliedToDebt: wasPaidLocked,
+          appliedToDebt,
           reason: reason.slice(0, 240),
           actor,
           traceId,
         },
       });
 
-      if (reinstateDelta < 0) {
-        const creditCents = Math.abs(reinstateDelta);
-        if (wasPaidLocked) {
-          const prof = await tx.affiliateProfile.findUnique({
-            where: { id: affiliateId },
-            select: { clawbackBalanceCents: true },
-          });
-          if (prof) {
-            const nextDebt = Math.max(0, prof.clawbackBalanceCents - creditCents);
-            await tx.affiliateProfile.update({
-              where: { id: affiliateId },
-              data: { clawbackBalanceCents: nextDebt },
-            });
-          }
-        } else {
-          await tx.affiliateOrderAttribution.update({
-            where: { id: attribution.id },
-            data: {
-              commissionCents: attribution.commissionCents + creditCents,
-              status: 'APPROVED',
-            },
-          });
-        }
-      }
-
       await tx.affiliateActivityLog.create({
         data: {
           affiliateId,
           orderId: orderRef,
-          action: 'DISPUTE_WON_REINSTATE',
+          action: entryType,
           actor,
           traceId,
-          summary: `Disputa ganada: reintegro ${Math.abs(reinstateDelta)} cts (orden ${orderRef.slice(0, 48)}).`,
+          summary: `Clawback ${entryType}: ${calc.deltaCents} cts (deuda=${String(isPaidLocked)}, estado=${nextAttrStatus}).`,
         },
       });
 
-      return entry;
-    });
-
-    return {
-      ok: true,
-      idempotent: false,
-      clawbackId: created.id,
-      appliedCents: created.deltaCents,
-      appliedToDebt: wasPaidLocked,
-      attributionStatusAfter: wasPaidLocked ? 'PAID_LOCKED' : 'APPROVED',
-    };
-  }
-
-  // 4. Caso estándar: REFUND | DISPUTE_HOLD | DISPUTE_LOST | MANUAL_REVERSAL
-  const calc = computeIncrementalClawbackCents({
-    commissionCents: originalCommissionCents,
-    totalOrderCents,
-    cumulativeRefundedCents: refundedCents,
-    alreadyClawedBackCents: Math.max(0, alreadyClawedBackCents),
-  });
-
-  if (!calc.ok) {
-    return {
-      ok: false,
-      idempotent: false,
-      errorCode: calc.errorCode,
-      clawbackId: null,
-      appliedCents: 0,
-      appliedToDebt: false,
-      attributionStatusAfter: attribution.status,
-    };
-  }
-
-  if (
-    typeof params.manualCommissionCents === 'number' &&
-    params.manualCommissionCents > originalCommissionCents
-  ) {
-    return {
-      ok: false,
-      idempotent: false,
-      errorCode: 'EXCEEDS_COMMISSION_CENTS',
-      clawbackId: null,
-      appliedCents: 0,
-      appliedToDebt: false,
-      attributionStatusAfter: attribution.status,
-    };
-  }
-
-  const isPaidLocked = attribution.status === 'PAID_LOCKED';
-  const nextAttrStatus = isPaidLocked
-    ? 'PAID_LOCKED'
-    : calc.fullyReversed
-      ? 'REVERSED'
-      : attribution.status;
-
-  const created = await prisma.$transaction(async (tx) => {
-    const entry = await tx.affiliateClawbackLedger.create({
-      data: {
-        stripeEventId,
-        attributionId: attribution.id,
-        orderId: orderRef,
-        affiliateId,
-        entryType,
-        status: calc.deltaCents > 0 ? 'APPLIED' : 'NO_OP',
-        deltaCents: calc.deltaCents,
-        refundedCents,
-        totalOrderCents,
-        commissionCents: originalCommissionCents,
-        appliedToDebt: isPaidLocked && calc.deltaCents > 0,
-        reason: reason.slice(0, 240),
-        actor,
-        traceId,
-      },
-    });
-
-    if (calc.deltaCents > 0) {
-      if (isPaidLocked) {
-        // Órdenes ya liquidadas jamás se mutan: el saldo se traslada a deuda cobrable.
-        await tx.affiliateProfile.update({
-          where: { id: affiliateId },
-          data: { clawbackBalanceCents: { increment: calc.deltaCents } },
-        });
-      } else {
-        await tx.affiliateOrderAttribution.update({
-          where: { id: attribution.id },
-          data: {
-            commissionCents: Math.max(0, attribution.commissionCents - calc.deltaCents),
-            status: nextAttrStatus,
-          },
-        });
-      }
-    }
-
-    await tx.affiliateActivityLog.create({
-      data: {
-        affiliateId,
-        orderId: orderRef,
-        action: entryType,
-        actor,
-        traceId,
-        summary: `Clawback ${entryType}: ${calc.deltaCents} cts (deuda=${String(isPaidLocked)}, estado=${nextAttrStatus}).`,
-      },
-    });
-
-    return entry;
-  });
-
-  return {
-    ok: true,
-    idempotent: false,
-    clawbackId: created.id,
-    appliedCents: created.deltaCents,
-    appliedToDebt: isPaidLocked && calc.deltaCents > 0,
-    attributionStatusAfter: nextAttrStatus,
-  };
+      return {
+        ok: true,
+        idempotent: false,
+        clawbackId: entry.id,
+        appliedCents: entry.deltaCents,
+        appliedToDebt,
+        attributionStatusAfter: nextAttrStatus,
+      };
+    },
+    { isolationLevel: 'Serializable' },
+  );
 }

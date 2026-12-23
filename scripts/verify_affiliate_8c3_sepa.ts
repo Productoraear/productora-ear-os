@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   CreatePayoutBatchSchema,
   buildSepaPain001Xml,
@@ -138,6 +140,23 @@ check('Doble MARK_PAID conceptual: transición única EXPORTED -> PAID', () => {
   const transition = (status: 'EXPORTED' | 'PAID') => (status === 'PAID' ? { ok: false, http: 409, code: 'BATCH_ALREADY_PAID' } : { ok: true, http: 200, next: 'PAID' });
   assert.deepEqual(transition('EXPORTED'), { ok: true, http: 200, next: 'PAID' });
   assert.deepEqual(transition('PAID'), { ok: false, http: 409, code: 'BATCH_ALREADY_PAID' });
+});
+
+check('Regresión #4/#5: Serializable + updateMany condicional en MARK_PAID y GENERATE_SEPA_XML', () => {
+  const routeSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/app/api/admin/affiliates/payout-batches/route.ts'),
+    'utf8',
+  );
+  const serializableMatches = routeSrc.match(/isolationLevel:\s*'Serializable'/g) ?? [];
+  assert.ok(
+    serializableMatches.length >= 2,
+    'MARK_PAID y GENERATE_SEPA_XML deben ejecutarse en transacciones Serializable',
+  );
+  assert.ok(routeSrc.includes("where: { id: existing.id, status: 'EXPORTED' }"));
+  assert.ok(routeSrc.includes('claimed.count === 0'));
+  assert.ok(routeSrc.includes('loadGroupedCandidates(tx)'));
+  assert.ok(routeSrc.includes('payoutBatchId: null'));
+  assert.ok(routeSrc.includes('reserved.count !== line.attributionIds.length'));
 });
 
 console.log(`VERIFY_8C3_SEPA=PASS (${passed}/${passed})`);

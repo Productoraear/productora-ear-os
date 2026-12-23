@@ -24,8 +24,17 @@ const EAR_DEBTOR_NAME = process.env.EAR_SEPA_DEBTOR_NAME || 'PRODUCTORA EAR SL';
 const EAR_DEBTOR_IBAN = process.env.EAR_SEPA_DEBTOR_IBAN || 'ES9121000418450200051332';
 const EAR_DEBTOR_BIC = process.env.EAR_SEPA_DEBTOR_BIC || 'CAIXESBBXXX';
 
-async function loadGroupedCandidates(): Promise<SepaBatchCandidate[]> {
-  const attrs = await prisma.affiliateOrderAttribution.findMany({
+type SepaDbClient = Pick<typeof prisma, 'affiliateOrderAttribution' | 'affiliateProfile'>;
+
+class SepaBatchConflictError extends Error {
+  constructor(readonly errorCode: string, message: string) {
+    super(message);
+    this.name = 'SepaBatchConflictError';
+  }
+}
+
+async function loadGroupedCandidates(db: SepaDbClient = prisma): Promise<SepaBatchCandidate[]> {
+  const attrs = await db.affiliateOrderAttribution.findMany({
     where: { status: 'APPROVED', payoutBatchId: null },
     take: 2000,
   });
@@ -33,7 +42,7 @@ async function loadGroupedCandidates(): Promise<SepaBatchCandidate[]> {
   const affiliateIds = [...new Set(attrs.map((a) => a.affiliateId).filter((id): id is string => Boolean(id)))];
   if (affiliateIds.length === 0) return [];
 
-  const profiles = await prisma.affiliateProfile.findMany({
+  const profiles = await db.affiliateProfile.findMany({
     where: { id: { in: affiliateIds } },
     select: {
       id: true,
@@ -165,65 +174,76 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const existing = await prisma.affiliatePayoutBatch.findUnique({
-      where: { id: input.batchId },
-      select: { id: true, status: true, batchNumber: true, totalCents: true, recipientCount: true },
-    });
-    if (!existing) {
+    const markPaidOutcome = await prisma.$transaction(
+      async (tx) => {
+        const existing = await tx.affiliatePayoutBatch.findUnique({
+          where: { id: input.batchId },
+          select: { id: true, status: true, batchNumber: true, totalCents: true, recipientCount: true },
+        });
+        if (!existing) {
+          return { kind: 'NOT_FOUND' as const };
+        }
+        // Transición atómica condicional EXPORTED -> PAID (evita doble PAID/log concurrente).
+        const claimed = await tx.affiliatePayoutBatch.updateMany({
+          where: { id: existing.id, status: 'EXPORTED' },
+          data: { status: 'PAID', paidAt: new Date(), paidBy: 'ADMIN' },
+        });
+        if (claimed.count === 0) {
+          return { kind: 'ALREADY_PAID' as const };
+        }
+
+        await tx.affiliateOrderAttribution.updateMany({
+          where: { payoutBatchId: existing.id },
+          data: { status: 'PAID_LOCKED', lockedAt: new Date(), lockedBy: 'ADMIN' },
+        });
+        await tx.affiliateActivityLog.create({
+          data: {
+            action: 'PAYOUT_BATCH_PAID',
+            actor: 'ADMIN',
+            traceId,
+            summary: `Lote ${existing.batchNumber} confirmado PAID (${existing.totalCents} cts · ${existing.recipientCount} beneficiarios).`,
+          },
+        });
+
+        return { kind: 'PAID' as const, batch: existing };
+      },
+      { isolationLevel: 'Serializable' },
+    );
+
+    if (markPaidOutcome.kind === 'NOT_FOUND') {
       return NextResponse.json(
         { ok: false, errorCode: 'NO_ELIGIBLE_PAYOUTS', error: 'Lote no encontrado.', traceId },
         { status: 400 },
       );
     }
-    if (existing.status === 'PAID') {
+    if (markPaidOutcome.kind === 'ALREADY_PAID') {
       return NextResponse.json(
         { ok: false, errorCode: 'BATCH_ALREADY_PAID', error: 'El lote ya estaba marcado como PAID.', traceId },
         { status: 409 },
       );
     }
 
-    await prisma.$transaction([
-      prisma.affiliatePayoutBatch.update({
-        where: { id: existing.id },
-        data: { status: 'PAID', paidAt: new Date(), paidBy: 'ADMIN' },
-      }),
-      prisma.affiliateOrderAttribution.updateMany({
-        where: { payoutBatchId: existing.id },
-        data: { status: 'PAID_LOCKED', lockedAt: new Date(), lockedBy: 'ADMIN' },
-      }),
-      prisma.affiliateActivityLog.create({
-        data: {
-          action: 'PAYOUT_BATCH_PAID',
-          actor: 'ADMIN',
-          traceId,
-          summary: `Lote ${existing.batchNumber} confirmado PAID (${existing.totalCents} cts · ${existing.recipientCount} beneficiarios).`,
-        },
-      }),
-    ]);
-
     return NextResponse.json(
       {
         ok: true,
-        batchId: existing.id,
-        recipientCount: existing.recipientCount,
-        totalCents: existing.totalCents,
+        batchId: markPaidOutcome.batch.id,
+        recipientCount: markPaidOutcome.batch.recipientCount,
+        totalCents: markPaidOutcome.batch.totalCents,
         traceId,
       },
       { status: 200 },
     );
   }
 
-  let candidates: SepaBatchCandidate[] = [];
-  try {
-    candidates = await loadGroupedCandidates();
-  } catch {
-    candidates = [];
-  }
-
-  const { eligible, rejected } = filterEligibleSepaCandidates(candidates);
-  const totalEligibleCents = eligible.reduce((s, c) => s + c.amountCents, 0);
-
   if (input.mode === 'PREVIEW') {
+    let candidates: SepaBatchCandidate[] = [];
+    try {
+      candidates = await loadGroupedCandidates();
+    } catch {
+      candidates = [];
+    }
+    const { eligible, rejected } = filterEligibleSepaCandidates(candidates);
+    const totalEligibleCents = eligible.reduce((s, c) => s + c.amountCents, 0);
     return NextResponse.json(
       {
         ok: true,
@@ -237,7 +257,123 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  if (eligible.length === 0) {
+  const year = Number(executionDate.slice(0, 4));
+  let createdBatch: {
+    id: string;
+    recipientCount: number;
+    totalCents: number;
+    xmlFilename: string;
+  } | null = null;
+
+  try {
+    createdBatch = await prisma.$transaction(
+      async (tx) => {
+        const candidates = await loadGroupedCandidates(tx);
+        const { eligible } = filterEligibleSepaCandidates(candidates);
+        if (eligible.length === 0) {
+          return null;
+        }
+
+        const countThisYear = await tx.affiliatePayoutBatch.count();
+        const batchNumber = `SEPA-${year}-${String(countThisYear + 1).padStart(4, '0')}`;
+        const xmlFilename = `ear-sepa-${batchNumber.toLowerCase()}.xml`;
+
+        const lines = eligible.map((e, idx) => {
+          const invoiceNum = formatSelfInvoiceNumber(year, countThisYear * 100 + idx + 1);
+          return {
+            endToEndId: `${batchNumber}-${idx + 1}`,
+            creditorName: e.legalName,
+            creditorIban: e.ibanRaw,
+            creditorBic: e.bic,
+            amountCents: e.amountCents,
+            remittanceInfo: `Liquidacion afiliados ${invoiceNum}`,
+            affiliateId: e.affiliateId,
+            attributionIds: e.attributionIds,
+            invoiceNum,
+          };
+        });
+
+        const xmlRes = buildSepaPain001Xml({
+          msgId: batchNumber,
+          executionDate,
+          debtorName: EAR_DEBTOR_NAME,
+          debtorIban: EAR_DEBTOR_IBAN,
+          debtorBic: EAR_DEBTOR_BIC,
+          items: lines,
+        });
+
+        const batch = await tx.affiliatePayoutBatch.create({
+          data: {
+            batchNumber,
+            selfInvoicePrefix: `LIQ-${year}`,
+            status: 'EXPORTED',
+            executionDate,
+            recipientCount: xmlRes.nbOfTxs,
+            totalCents: xmlRes.totalCents,
+            xmlFilename,
+            xmlSha256: xmlRes.sha256,
+            xmlPayload: xmlRes.xml,
+            createdBy: 'ADMIN',
+          },
+        });
+
+        for (const line of lines) {
+          // Reserva atómica: exige payoutBatchId IS NULL y status APPROVED, abortando si hubo colisión.
+          const reserved = await tx.affiliateOrderAttribution.updateMany({
+            where: {
+              id: { in: [...line.attributionIds] },
+              payoutBatchId: null,
+              status: 'APPROVED',
+            },
+            data: { payoutBatchId: batch.id, selfInvoiceNumber: line.invoiceNum },
+          });
+          if (reserved.count !== line.attributionIds.length) {
+            throw new SepaBatchConflictError(
+              'ATTRIBUTIONS_ALREADY_RESERVED',
+              'Conflicto concurrente: alguna atribución ya fue reservada en otra remesa SEPA.',
+            );
+          }
+        }
+
+        await tx.affiliateActivityLog.create({
+          data: {
+            action: 'PAYOUT_BATCH_EXPORTED',
+            actor: 'ADMIN',
+            traceId,
+            summary: `Remesa SEPA ${batchNumber} generada (${xmlRes.nbOfTxs} pagos · ${xmlRes.totalCents} cts · sha=${xmlRes.sha256.slice(0, 12)}).`,
+          },
+        });
+
+        return batch;
+      },
+      { isolationLevel: 'Serializable' },
+    );
+  } catch (err: unknown) {
+    if (err instanceof SepaBatchConflictError) {
+      return NextResponse.json(
+        { ok: false, errorCode: err.errorCode, error: err.message, traceId },
+        { status: 409 },
+      );
+    }
+    const prismaCode =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : '';
+    if (prismaCode === 'P2034') {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: 'BATCH_CONFLICT_RETRY',
+          error: 'Conflicto de serialización en remesa SEPA concurrente. Reintenta la operación.',
+          traceId,
+        },
+        { status: 409 },
+      );
+    }
+    throw err;
+  }
+
+  if (!createdBatch) {
     return NextResponse.json(
       {
         ok: false,
@@ -249,80 +385,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  const year = Number(executionDate.slice(0, 4));
-  const countThisYear = await prisma.affiliatePayoutBatch.count();
-  const batchNumber = `SEPA-${year}-${String(countThisYear + 1).padStart(4, '0')}`;
-  const xmlFilename = `ear-sepa-${batchNumber.toLowerCase()}.xml`;
-
-  const lines = eligible.map((e, idx) => {
-    const invoiceNum = formatSelfInvoiceNumber(year, countThisYear * 100 + idx + 1);
-    return {
-      endToEndId: `${batchNumber}-${idx + 1}`,
-      creditorName: e.legalName,
-      creditorIban: e.ibanRaw,
-      creditorBic: e.bic,
-      amountCents: e.amountCents,
-      remittanceInfo: `Liquidacion afiliados ${invoiceNum}`,
-      affiliateId: e.affiliateId,
-      attributionIds: e.attributionIds,
-      invoiceNum,
-    };
-  });
-
-  const xmlRes = buildSepaPain001Xml({
-    msgId: batchNumber,
-    executionDate,
-    debtorName: EAR_DEBTOR_NAME,
-    debtorIban: EAR_DEBTOR_IBAN,
-    debtorBic: EAR_DEBTOR_BIC,
-    items: lines,
-  });
-
-  const created = await prisma.$transaction(
-    async (tx) => {
-      const batch = await tx.affiliatePayoutBatch.create({
-        data: {
-          batchNumber,
-          selfInvoicePrefix: `LIQ-${year}`,
-          status: 'EXPORTED',
-          executionDate,
-          recipientCount: xmlRes.nbOfTxs,
-          totalCents: xmlRes.totalCents,
-          xmlFilename,
-          xmlSha256: xmlRes.sha256,
-          xmlPayload: xmlRes.xml,
-          createdBy: 'ADMIN',
-        },
-      });
-
-      for (const line of lines) {
-        await tx.affiliateOrderAttribution.updateMany({
-          where: { id: { in: [...line.attributionIds] } },
-          data: { payoutBatchId: batch.id, selfInvoiceNumber: line.invoiceNum },
-        });
-      }
-
-      await tx.affiliateActivityLog.create({
-        data: {
-          action: 'PAYOUT_BATCH_EXPORTED',
-          actor: 'ADMIN',
-          traceId,
-          summary: `Remesa SEPA ${batchNumber} generada (${xmlRes.nbOfTxs} pagos · ${xmlRes.totalCents} cts · sha=${xmlRes.sha256.slice(0, 12)}).`,
-        },
-      });
-
-      return batch;
-    },
-    { isolationLevel: 'Serializable' },
-  );
-
   return NextResponse.json(
     {
       ok: true,
-      batchId: created.id,
-      recipientCount: created.recipientCount,
-      totalCents: created.totalCents,
-      xmlFilename: created.xmlFilename,
+      batchId: createdBatch.id,
+      recipientCount: createdBatch.recipientCount,
+      totalCents: createdBatch.totalCents,
+      xmlFilename: createdBatch.xmlFilename,
       traceId,
     },
     { status: 200, headers: { 'Cache-Control': 'no-store' } },
