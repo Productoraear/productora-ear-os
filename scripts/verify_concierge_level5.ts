@@ -10,7 +10,7 @@ import { CENTRALITA_EAR_OS } from '../src/lib/constants/ear-os-ssot';
  *  1. Precedencia de Edwin Agudelo sobre `concierge-multi-service`.
  *  2. Regla 138: sin hora de madrugada ni > 200 km, `hotel === 0` (`endHour` default = 22).
  *  3. Regla 086: Islas Baleares / Canarias bloquean cobro instantáneo y derivan a Centralita.
- *  4. Regla 139: SLA < 2,5 s con `AbortSignal.timeout(2200)` / `GEMINI_SLA_TIMEOUT_MS = 2_200`.
+ *  4. Regla 139: SLA < 2,0 s con `AbortSignal.timeout(geminiBudgetMs)` / `GEMINI_SLA_TIMEOUT_MS = 1_750`.
  */
 
 let passed = 0;
@@ -64,11 +64,15 @@ check('Regla 086: evaluateIslandTerritory bloquea Baleares y Canarias con Centra
   assert.ok(routeSrc.includes('island-logistics-guard'));
 });
 
-check('Regla 139: SLA < 2,5 s con GEMINI_SLA_TIMEOUT_MS = 2_200 y AbortSignal.timeout', () => {
-  assert.ok(routeSrc.includes('CHAT_TURN_BUDGET_MS = 2_400'));
-  assert.ok(routeSrc.includes('GEMINI_SLA_TIMEOUT_MS = 2_200'));
+check('Regla 139: SLA < 2,0 s con GEMINI_SLA_TIMEOUT_MS = 1_750 y CHAT_TURN_BUDGET_MS = 1_950', () => {
+  assert.ok(routeSrc.includes('CHAT_TURN_BUDGET_MS = 1_950'));
+  assert.ok(routeSrc.includes('GEMINI_SLA_TIMEOUT_MS = 1_750'));
   assert.ok(routeSrc.includes('AbortSignal.timeout(geminiBudgetMs)'));
   assert.ok(routeSrc.includes('maxOutputTokens: 320'));
+  assert.ok(
+    routeSrc.includes('if (isAvailabilityLookupOnly && (!capability.canCrossCheckLiveCalendar || nextDate === null))'),
+    'isAvailabilityLookupOnly en modo informativo debe responder determinista sin llamar a Gemini'
+  );
 });
 
 check('Regla 138 post-validación: bloquea alucinación de +80 € en texto Gemini', () => {

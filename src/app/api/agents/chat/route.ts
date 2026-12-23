@@ -146,14 +146,14 @@ type ChatReplySource = 'deepseek' | 'deepseek_planner' | 'gemini' | 'determinist
  * de configuración sin margen. Antes: planner 8 s + iCal 6 s + búsqueda 4,5 s +
  * síntesis 8 s + Gemini ≈8 s, secuenciales y sin techo ⇒ 28-38 s en producción.
  */
-const CHAT_TURN_BUDGET_MS = 2_400;
-/** Tope del planificador de herramientas: omitido por SLA < 2,5 s (Regla 139). */
+const CHAT_TURN_BUDGET_MS = 1_950;
+/** Tope del planificador de herramientas: omitido por SLA < 2,0 s (Regla 139). */
 const TOOL_PLANNER_BUDGET_MS: number = 0;
 /** Presupuesto de red de la síntesis de respaldo (DeepSeek). */
-const SYNTHESIS_BUDGET_MS = 1_200;
-/** Suelo para intentar Gemini / DeepSeek dentro del SLA de 2,5 s (Regla 139). */
-const GEMINI_MIN_BUDGET_MS = 600;
-const GEMINI_SLA_TIMEOUT_MS = 2_200;
+const SYNTHESIS_BUDGET_MS = 1_000;
+/** Suelo para intentar Gemini / DeepSeek dentro del SLA de 2,0 s (Regla 139). */
+const GEMINI_MIN_BUDGET_MS = 500;
+const GEMINI_SLA_TIMEOUT_MS = 1_750;
 
 interface ImpossibleCalendarDate {
   readonly day: number;
@@ -1080,6 +1080,29 @@ export async function POST(req: Request): Promise<NextResponse> {
     });
     const capability: AssistantCapabilityContract = resolvedCapabilities.contract;
 
+    // Fast-path ultra-rápido (< 20 ms): en modo informativo sin agenda en vivo,
+    // devolver la derivación honesta a Centralita antes de tocar BD de hilos, RAG o LLMs.
+    if (
+      !capability.canCrossCheckLiveCalendar &&
+      /\b(calendario\s+real|pr[oó]ximo\s+(?:s[aá]bado|domingo|viernes)|libre\s+en\s+su\s+calendario|qu[eé]\s+d[ií]a\s+tiene\s+libre|pr[oó]xima\s+fecha\s+libre)\b/i.test(message) &&
+      !message.match(/(\d+)\s*(km|kilometros|kilómetros)/i) &&
+      !resolveCityDistance(message.toLowerCase())
+    ) {
+      const availWaUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent('Hola, quiero consultar la próxima fecha libre (sábado o domingo) de Edwin Agudelo.')}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply:
+          `No invento huecos libres ni aplico desplazamientos sin verificar la agenda real de **Edwin Agudelo**.\n\n` +
+          `Puedes comprobar el próximo sábado o domingo disponible directamente en producción a través de nuestra Centralita (${CENTRALITA_EAR_OS}). Si además me indicas la localidad y la hora aproximada, te calculo el desglose exacto desde Hub Méntrida (100 km exentos, luego 0,50 €/km).\n\n` +
+          `[💬 Consultar próxima fecha libre por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${availWaUrl})`,
+        agentUsed: 'omni-supervisor-daemon',
+        replySource: 'deterministic_fallback',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
     // ── MODO INFORMATIVO (`CHATBOT_INFO`): CANDADOS DUROS ────────────────────
     // El interruptor ya devuelve `canTriggerProactiveAutomation=false` y
     // `canRememberSession=false`, pero el candado se declara aquí de forma
@@ -1566,6 +1589,24 @@ export async function POST(req: Request): Promise<NextResponse> {
           },
         });
       }
+    }
+
+    // Fast-path determinista (< 50 ms): en modo informativo sin agenda en vivo,
+    // nunca ejecutamos buses de agentes, RAG de disco, grounding web, Gemini ni DeepSeek.
+    if (isAvailabilityLookupOnly && (!capability.canCrossCheckLiveCalendar || nextDate === null)) {
+      const availWaUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent('Hola, quiero consultar la próxima fecha libre (sábado o domingo) de Edwin Agudelo.')}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply:
+          `No invento huecos libres ni aplico desplazamientos sin verificar la agenda real de **Edwin Agudelo**.\n\n` +
+          `Puedes comprobar el próximo sábado o domingo disponible directamente en producción a través de nuestra Centralita (${CENTRALITA_EAR_OS}). Si además me indicas la localidad y la hora aproximada, te calculo el desglose exacto desde Hub Méntrida (100 km exentos, luego 0,50 €/km).\n\n` +
+          `[💬 Consultar próxima fecha libre por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${availWaUrl})`,
+        agentUsed: 'omni-supervisor-daemon',
+        replySource: 'deterministic_fallback',
+        latencyMs: Date.now() - startedAt,
+        traces,
+      });
     }
 
     // 4. Cotización SSOT Logística y Tarifas (SOLO para música/solista, jamás cuando
