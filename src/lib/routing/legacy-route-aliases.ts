@@ -58,6 +58,10 @@ export const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = Object.fre
   '/calendario/catering/restaurante-otzarreta': '/ezkertza-berria',
   '/bodas/guipuzcoa/restaurante-otzarreta': '/ezkertza-berria',
 
+  // — Despeinadas Estilistas (Méntrida) → landing dedicada canónica —
+  '/proveedores/despeinadas': '/despeinadas',
+  '/proveedores/despeinadas-estilistas': '/despeinadas',
+
   // — Checkout legado → embudo de reserva canonico (la query se preserva) —
   '/checkout/presupuesto': '/reservar',
 
