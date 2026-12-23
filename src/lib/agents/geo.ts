@@ -142,6 +142,12 @@ export const GEO_COMMON_NOUN_STOPWORDS = new Set<string>([
   'fiestas',
   'policia',
   'policía',
+  'real',
+  'libre',
+  'calendario',
+  'fecha',
+  'evento',
+  'eventos',
 ]);
 
 const EXPLICIT_MUNICIPALITY_CONTEXT_RE =

@@ -57,6 +57,9 @@ import type {
   EventType,
 } from '@/lib/agents/consultationTypes';
 import {
+  evaluateIslandTerritory,
+} from '@/lib/providers/islands-highticket-rules';
+import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   LOGISTICA_KM_HOTEL,
@@ -143,17 +146,14 @@ type ChatReplySource = 'deepseek' | 'deepseek_planner' | 'gemini' | 'determinist
  * de configuración sin margen. Antes: planner 8 s + iCal 6 s + búsqueda 4,5 s +
  * síntesis 8 s + Gemini ≈8 s, secuenciales y sin techo ⇒ 28-38 s en producción.
  */
-const CHAT_TURN_BUDGET_MS = 10_000;
-/** Tope del planificador de herramientas: si tarda más, se omite (fail-open). */
-const TOOL_PLANNER_BUDGET_MS = 2_500;
-/** Presupuesto de red de la síntesis principal (DeepSeek). */
-const SYNTHESIS_BUDGET_MS = 5_500;
-/**
- * Suelo para intentar Gemini cuando DeepSeek ya consumió su parte. Si el margen
- * restante baja de este valor no se abre la conexión: pagar 5,5 s de espera para
- * un turno que va a responder igual por plantilla es peor que responder ya.
- */
-const GEMINI_MIN_BUDGET_MS = 1_200;
+const CHAT_TURN_BUDGET_MS = 2_400;
+/** Tope del planificador de herramientas: omitido por SLA < 2,5 s (Regla 139). */
+const TOOL_PLANNER_BUDGET_MS: number = 0;
+/** Presupuesto de red de la síntesis de respaldo (DeepSeek). */
+const SYNTHESIS_BUDGET_MS = 1_200;
+/** Suelo para intentar Gemini / DeepSeek dentro del SLA de 2,5 s (Regla 139). */
+const GEMINI_MIN_BUDGET_MS = 600;
+const GEMINI_SLA_TIMEOUT_MS = 2_200;
 
 interface ImpossibleCalendarDate {
   readonly day: number;
@@ -978,9 +978,68 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
-    const multiService = isEzkertzaFichaContext
-      ? null
-      : runMultiServiceConciergeMatch(message);
+    // Regla 086: Islas (Baleares / Canarias) -> respuesta determinista instantánea (< 5ms)
+    // derivando a Consulta Previa de Logística en Centralita +34 693 693 048 sin precios inventados.
+    const islandEvalEarly = evaluateIslandTerritory(message);
+    if (islandEvalEarly.isIslandTerritory) {
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply:
+          `**${islandEvalEarly.headline}**\n\n` +
+          `${islandEvalEarly.message}\n\n` +
+          `No activamos reserva instantánea ni tarifas automáticas en ${islandEvalEarly.archipelago} para confirmar vuelos, transporte técnico y equipo local con precisión.\n\n` +
+          `[💬 Solicitar Consulta Previa de Logística (${CENTRALITA_EAR_OS}) ➔](${islandEvalEarly.centralitaWaUrl})`,
+        agentUsed: 'island-logistics-guard',
+        replySource: 'deterministic_fallback',
+        islandTerritory: islandEvalEarly,
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
+    // Guardia B2G Art. 118 LCSP (> 14.250 € preventivo / 15.000 € legal):
+    // Jamás permitir pago directo con tarjeta ni recortar el importe con Math.min.
+    const isB2gEntityQuery =
+      /\b(ayuntamiento|concejalia|concejal[ií]a|contrato\s*menor|b2g|licitaci[oó]n|lcsp|dir3|facturae|diputaci[oó]n)\b/i.test(message);
+    if (isB2gEntityQuery) {
+      const eurMatches = Array.from(message.matchAll(/(\d{1,3}(?:\.\d{3})+|\d{4,6})(?:,\d{1,2})?\s*(?:€|euros?)/gi));
+      const parsedB2gAmountEur = eurMatches
+        .map((m) => Number(m[1].replace(/\./g, '')))
+        .find((n) => Number.isFinite(n) && n > 0) ?? null;
+      if (parsedB2gAmountEur !== null && parsedB2gAmountEur > 14250) {
+        const formattedAmt = parsedB2gAmountEur.toLocaleString('es-ES');
+        return NextResponse.json({
+          success: true,
+          ok: true,
+          reply:
+            `**Aviso Legal B2G · Límite Contrato Menor (Art. 118 LCSP)**\n\n` +
+            `Un expediente de **${formattedAmt} €** supera el techo preventivo de **14.250 €** (límite legal de **15.000 €** sin IVA para servicios bajo Art. 118 LCSP). ` +
+            `Por cumplimiento normativo, **no es posible tramitarlo como contrato menor ni abonarlo directamente con tarjeta bancaria**.\n\n` +
+            `Debe canalizarse mediante **tramitación administrativa / licitación pública** (con código **DIR3** y factura electrónica **FACe**). ` +
+            `Nuestro equipo institucional prepara el dossier técnico y el procedimiento adecuado:\n\n` +
+            `[💬 Coordinar expediente B2G en Centralita (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(`Expediente B2G ${formattedAmt} EUR - consulta procedimiento Art. 118 LCSP`)})`,
+          agentUsed: 'b2g-lcsp-ceiling-guard',
+          replySource: 'deterministic_fallback',
+          b2gCeilingExceeded: true,
+          cardPaymentBlocked: true,
+          amountEur: parsedB2gAmountEur,
+          latencyMs: Date.now() - startedAt,
+          traces: [],
+        });
+      }
+    }
+
+    // Precedencia estricta: consultas que mencionan explícitamente Edwin / Agudelo / solista
+    // NUNCA deben ser interceptadas por `concierge-multi-service`.
+    const mentionsEdwinEntity =
+      /\b(edwin|agudelo|solista)\b/i.test(message) ||
+      (typeof pathname === 'string' && /\/artistas\/edwin-agudelo|\/reservar\/solista/i.test(pathname));
+
+    const multiService =
+      isEzkertzaFichaContext || mentionsEdwinEntity
+        ? null
+        : runMultiServiceConciergeMatch(message);
     if (multiService?.isMultiServiceQuery && multiService.matches.length > 0) {
       return NextResponse.json({
         success: true,
@@ -988,6 +1047,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         reply: multiService.humanReply,
         multiService,
         agentUsed: 'concierge-multi-service',
+        latencyMs: Date.now() - startedAt,
         traces: [],
       });
     }
@@ -1288,7 +1348,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     // MISMO mensaje y contexto de página. Si la síntesis principal no llega dentro
     // del techo, se reutiliza en vez de encadenar otro LLM (o caer a plantilla).
     let plannerAnswer: string = '';
-    if (isDeepSeekConfigured()) {
+    if (TOOL_PLANNER_BUDGET_MS > 0 && isDeepSeekConfigured()) {
       try {
         const plannerRes = await runDeepSeekChat({
           model: 'deepseek-chat',
@@ -1416,19 +1476,37 @@ export async function POST(req: Request): Promise<NextResponse> {
       distanceKm = DEFAULT_DISTANCE_KM;
     }
 
-    // 2. Detección de Hora de Fin / Madrugada (mensaje actual -> memoria -> 2:00)
-    const hourMatch: RegExpMatchArray | null = message.match(/(\d{1,2})(?::\d{2})?\s*(am|a\.m\.|h|horas)?\b/i);
-    const atMatch: RegExpMatchArray | null = message.match(/(?:a las|hasta las|terminando a las)\s*(\d{1,2})/i);
-    const explicitHour: number | null = atMatch
-      ? Number(atMatch[1])
-      : hourMatch && /:\d{2}|am|h/i.test(hourMatch[0])
-        ? Number(hourMatch[1])
-        : null;
+    // 2. Detección precisa de Hora de Fin (`00:59`, `01:30`, `20:00`, `20h`, `a las 21`)
+    const colonTimeMatch: RegExpMatchArray | null = message.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+    const unitHourMatch: RegExpMatchArray | null = message.match(/\b([01]?\d|2[0-3])\s*(am|a\.m\.|pm|p\.m\.|h|hs|horas)\b/i);
+    const atMatch: RegExpMatchArray | null = message.match(/(?:a las|hasta las|terminando a las|acaba a las|finaliza a las)\s*([01]?\d|2[0-3])\b/i);
+    let explicitHour: number | null = null;
+    let explicitMinute: number = 0;
+    if (colonTimeMatch) {
+      explicitHour = Number(colonTimeMatch[1]);
+      explicitMinute = Number(colonTimeMatch[2]);
+    } else if (atMatch) {
+      explicitHour = Number(atMatch[1]);
+    } else if (unitHourMatch) {
+      let h = Number(unitHourMatch[1]);
+      if (/pm|p\.m\./i.test(unitHourMatch[2]) && h < 12) h += 12;
+      if (/am|a\.m\./i.test(unitHourMatch[2]) && h === 12) h = 0;
+      explicitHour = h;
+    }
     const boundedHour: number | null =
       explicitHour !== null && Number.isInteger(explicitHour) && explicitHour >= 0 && explicitHour <= 23
         ? explicitHour
         : null;
-    const endHour: number = boundedHour ?? memorySlots.endHour ?? 2;
+    const explicitTimeLabel: string | null =
+      boundedHour !== null
+        ? `${String(boundedHour).padStart(2, '0')}:${String(explicitMinute).padStart(2, '0')}`
+        : null;
+    // Regla 138: por defecto hora de tarde/noche (22:00), JAMÁS madrugada (02:00) para evitar +80 € alucinados.
+    const endHour: number = boundedHour ?? memorySlots.endHour ?? 22;
+    const isAvailabilityLookupOnly: boolean =
+      /\b(calendario\s+real|pr[oó]ximo\s+(?:s[aá]bado|domingo|viernes)|libre\s+en\s+su\s+calendario|qu[eé]\s+d[ií]a\s+tiene\s+libre|pr[oó]xima\s+fecha\s+libre)\b/i.test(message) &&
+      !resolvedCity &&
+      !kmMatch;
 
     // 3. Consulta de Disponibilidad Real (Fechas Explícitas vs Próximo Domingo)
     //    Solo en modo operativo: el cruce con la agenda en vivo es una
@@ -1512,6 +1590,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const quoteKeywords: readonly string[] = ['km', 'distancia', 'toledo', 'precio', 'cotiz', 'tarifa', 'cuanto', 'cuánto', 'cuesta', 'costar', 'coste', 'presupuesto', 'serenata', 'solista', 'bolo', 'actuaci', 'sonido', 'equipo'];
     const shouldQuoteSoloist: boolean =
       !rejectsSoloist &&
+      !isAvailabilityLookupOnly &&
       (asksExplicitlyForMusic ||
         (!isVenueOrProviderQuery &&
           (quoteKeywords.some((k: string) => lower.includes(k)) ||
@@ -1647,7 +1726,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       output: unifiedTurn.deterministicOutput,
     };
     const romuPromptBlock = unifiedTurn.systemPromptBlock;
-    const ssotRagGuardBlock = `\n\n[SSOT & CONTACT-GATE EAR OS]\n- Mariachi / Solista Edwin Agudelo base: ${TARIFA_BASE_SOLISTA_EUR} € (franquicia 100 km gratis, luego 0,50 €/km; pernocta +80 € si > ${LOGISTICA_KM_HOTEL} km o fin >= 01:00).\n- Reserva / fianza Price-Lock: ${DEPOSITO_STRIPE_EUR} €.\n- Centralita oficial (único contacto público permitido para proveedores GHOST_UNCLAIMED / no verificados): ${CENTRALITA_EAR_OS}.\n- Responde siempre en español natural como Maître de Sala de Productora EAR, adaptando la respuesta exactamente a la ciudad, servicio, fecha e invitados del cliente. PROHIBIDO inventar datos o mencionar teléfonos privados de proveedores no verificados.`;
+    const deterministicQuoteBlock = calculatedQuote
+      ? `\n- DESGLOSE DETERMINISTA OBLIGATORIO (Regla 138 — PROHIBIDO ALTERAR NI SUMAR 80 € SI hotelSupplement=0):\n  * base=${calculatedQuote.base} €\n  * travelCost=${calculatedQuote.logistica} € (${distanceKm ?? 0} km desde Hub Méntrida, franquicia 100 km gratis, luego 0,50 €/km)\n  * hotelSupplement=${calculatedQuote.hotel} € (solo aplica si distancia > ${LOGISTICA_KM_HOTEL} km o hora fin >= 01:00)\n  * TOTAL EXACTO=${calculatedQuote.total} €\n  * depósito Price-Lock=${calculatedQuote.deposito} € (100% deducible)`
+      : '';
+    const ssotRagGuardBlock = `\n\n[SSOT & CONTACT-GATE EAR OS]\n- Mariachi / Solista Edwin Agudelo base: ${TARIFA_BASE_SOLISTA_EUR} € (franquicia 100 km gratis, luego 0,50 €/km; pernocta +80 € si > ${LOGISTICA_KM_HOTEL} km o fin >= 01:00).\n- Reserva / fianza Price-Lock: ${DEPOSITO_STRIPE_EUR} €.\n- Centralita oficial (único contacto público permitido para proveedores GHOST_UNCLAIMED / no verificados): ${CENTRALITA_EAR_OS}.${deterministicQuoteBlock}\n- Responde siempre en español natural y conciso como Maître de Sala de Productora EAR, adaptando la respuesta exactamente a la ciudad, servicio, fecha e invitados del cliente. PROHIBIDO inventar datos o mencionar teléfonos privados de proveedores no verificados.`;
     const systemPrompt: string = `${buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,
@@ -1682,16 +1764,22 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const untrustedMessage: string = wrapUntrustedMessage(message);
 
-    // Nivel 1 (DEFAULT): Google Gemini (`gemini-3.5-flash-lite`) con contexto RAG + SSOT real.
-    const geminiBudgetMs: number = Math.max(GEMINI_MIN_BUDGET_MS, turnDeadlineAt - Date.now());
-    if (!aiReply && geminiKey && geminiKey.length > 10) {
+    // Nivel 1 (DEFAULT): Google Gemini (`gemini-3.5-flash-lite`) acotado a SLA < 2,5 s (Regla 139).
+    const geminiBudgetMs: number = Math.min(GEMINI_SLA_TIMEOUT_MS, Math.max(GEMINI_MIN_BUDGET_MS, turnDeadlineAt - Date.now()));
+    if (!aiReply && geminiKey && geminiKey.length > 10 && Date.now() < turnDeadlineAt - 200) {
       try {
         const genAI = new GoogleGenerativeAI(geminiKey);
-        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
+        const model = genAI.getGenerativeModel({
+          model: 'gemini-3.5-flash-lite',
+          generationConfig: {
+            maxOutputTokens: 320,
+            temperature: 0.25,
+          },
+        });
 
         const geminiHistory: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [
           { role: 'user', parts: [{ text: systemPrompt }] },
-          { role: 'model', parts: [{ text: 'Entendido. Respondo como Maître de Sala de Productora EAR usando exclusivamente datos reales del SSOT, RAG y Contact-Gate.' }] },
+          { role: 'model', parts: [{ text: 'Entendido. Respondo como Maître de Sala de Productora EAR usando exclusivamente datos reales del SSOT, RAG, cifras exactas y Contact-Gate.' }] },
         ];
         for (const turn of history) {
           geminiHistory.push({
@@ -1701,13 +1789,39 @@ export async function POST(req: Request): Promise<NextResponse> {
         }
 
         const chat = model.startChat({ history: geminiHistory });
-        const result = await chat.sendMessage(untrustedMessage, {
-          timeout: geminiBudgetMs,
-        });
+        const timeoutSignal = AbortSignal.timeout(geminiBudgetMs);
+        const result = await Promise.race([
+          chat.sendMessage(untrustedMessage, { timeout: geminiBudgetMs }),
+          new Promise<never>((_, reject) => {
+            timeoutSignal.addEventListener(
+              'abort',
+              () => reject(new Error(`GEMINI_SLA_TIMEOUT_${geminiBudgetMs}MS`)),
+              { once: true },
+            );
+          }),
+        ]);
         const geminiText = result.response.text().trim();
         if (geminiText.length > 0) {
-          aiReply = geminiText;
-          replySource = 'gemini';
+          // Post-validación matemática (Regla 138): si hay cotización determinista y el texto
+          // alucina un suplemento de 80 € o un total erróneo (ej. 430 € cuando total=350 €),
+          // descartar respuesta de LLM para usar el desglose determinista exacto.
+          let mathMismatch = false;
+          if (calculatedQuote && mentionsEdwinEntity) {
+            const citedTotal = calculatedQuote.total;
+            const forbiddenHotelTotal =
+              calculatedQuote.hotel === 0 ? Math.round(citedTotal + 80) : -1;
+            const euroNums = Array.from(geminiText.matchAll(/(\d{3,4}(?:[.,]\d{1,2})?)\s*(?:€|euros?)/gi))
+              .map((m) => Number(m[1].replace(',', '.')));
+            if (forbiddenHotelTotal > 0 && euroNums.some((n) => Math.abs(n - forbiddenHotelTotal) < 0.5)) {
+              mathMismatch = true;
+            }
+          }
+          if (mathMismatch) {
+            providerFailures.push('gemini_math_mismatch');
+          } else {
+            aiReply = geminiText;
+            replySource = 'gemini';
+          }
         } else {
           providerFailures.push('gemini_empty');
         }
@@ -1719,8 +1833,9 @@ export async function POST(req: Request): Promise<NextResponse> {
       providerFailures.push('gemini_unconfigured');
     }
 
-    // Nivel 2 (Respaldo): DeepSeek Cloud si Gemini falla o no tiene clave.
-    if (!aiReply && isDeepSeekConfigured()) {
+    // Nivel 2 (Respaldo): DeepSeek Cloud solo si queda margen dentro del SLA de 2,5 s.
+    const deepseekRemainingMs: number = turnDeadlineAt - Date.now();
+    if (!aiReply && isDeepSeekConfigured() && deepseekRemainingMs >= GEMINI_MIN_BUDGET_MS) {
       try {
         const dsRes = await runDeepSeekChat({
           model: 'deepseek-chat',
@@ -1728,7 +1843,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           prompt: untrustedMessage,
           history,
           temperature: 0.3,
-          timeoutMs: SYNTHESIS_BUDGET_MS,
+          timeoutMs: Math.min(SYNTHESIS_BUDGET_MS, deepseekRemainingMs),
           deadlineAt: turnDeadlineAt,
         });
         if (dsRes.available && dsRes.content.trim()) {
@@ -1769,7 +1884,11 @@ export async function POST(req: Request): Promise<NextResponse> {
           explicitDate,
         });
       } else if (pageContext.kind === 'provider') {
-        const highlights: string = pageContext.facts.slice(0, 3).join('\n\n');
+        // Aislamiento estricto en ficha de proveedor: jamás mencionar competidores ("Alternativa verificada...").
+        const isolatedFacts = pageContext.facts.filter(
+          (fact) => !/alternativa\s+verificada/i.test(fact),
+        );
+        const highlights: string = isolatedFacts.slice(0, 3).join('\n\n');
         const pending: string = pageContext.missing.slice(0, 2).join(', ');
         const categoryLabel: string =
           pageContext.category !== null && pageContext.category.length > 0
@@ -1789,6 +1908,39 @@ export async function POST(req: Request): Promise<NextResponse> {
             ? `Respecto a **Edwin Agudelo**, compruebo su agenda real para esa fecha antes de confirmarte nada.\n\n`
             : '') +
           `[💬 Consultar disponibilidad y condiciones por WhatsApp ➔](${waUrl})`;
+      } else if (isAvailabilityLookupOnly) {
+        if (nextDate) {
+          aiReply =
+            `La próxima fecha libre disponible en el calendario real de **Edwin Agudelo** es el **${nextDate.formattedSpanish}**.\n\n` +
+            `¿Para qué localidad y horario sería el evento? Con esos datos te paso la propuesta completa y el desglose exacto desde Hub Méntrida (100 km exentos, luego 0,50 €/km).\n\n` +
+            `[💬 Confirmar disponibilidad por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
+        } else {
+          aiReply =
+            `No invento huecos libres ni aplico desplazamientos sin verificar la agenda real de **Edwin Agudelo**.\n\n` +
+            `Puedes comprobar el próximo sábado o domingo disponible directamente en producción a través de nuestra Centralita (${CENTRALITA_EAR_OS}). Si además me indicas la localidad y la hora aproximada, te calculo el desglose exacto desde Hub Méntrida (100 km exentos, luego 0,50 €/km).\n\n` +
+            `[💬 Consultar próxima fecha libre por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
+        }
+      } else if (explicitDate && explicitTimeLabel && calculatedQuote) {
+        const cleanTotal = calculatedQuote.total % 1 === 0 ? calculatedQuote.total : calculatedQuote.total.toFixed(2);
+        const cleanBase = calculatedQuote.base % 1 === 0 ? calculatedQuote.base : calculatedQuote.base.toFixed(2);
+        const cleanLogistica = calculatedQuote.logistica % 1 === 0 ? calculatedQuote.logistica : calculatedQuote.logistica.toFixed(2);
+        const cleanHotel = calculatedQuote.hotel % 1 === 0 ? calculatedQuote.hotel : calculatedQuote.hotel.toFixed(2);
+        const serviceLabel = lower.includes('edwin') || lower.includes('solista')
+          ? '**Edwin Agudelo (Solista & Dirección Musical)**'
+          : lower.includes('mariachi')
+            ? '**Mariachi / Música en directo**'
+            : `**${taxonomy.label || 'Música en directo'}**`;
+        aiReply =
+          `Propuesta para el **${explicitDate.formattedSpanish}** a las **${explicitTimeLabel}** en **${detectedCity}** (${serviceLabel}):\n\n` +
+          `• **Formato:** actuación en directo con sonorización calibrada, repertorio clásico/personalizado y comprobación de agenda real.\n` +
+          `• **Tarifa base:** **${cleanBase} €**\n` +
+          `• **Desplazamiento (${distanceKm ?? 0} km desde Hub Méntrida):** **${cleanLogistica} €** (100 km exentos, luego 0,50 €/km)\n` +
+          (calculatedQuote.hotel > 0
+            ? `• **Suplemento hotel/nocturnidad:** **${cleanHotel} €** (aplica por fin >= 01:00 o distancia > ${LOGISTICA_KM_HOTEL} km)\n`
+            : `• **Suplemento hotel/nocturnidad:** **0 €** (no aplica para las ${explicitTimeLabel} y ${distanceKm ?? 0} km)\n`) +
+          `• **TOTAL:** **${cleanTotal} €** · Señal Price-Lock: **${DEPOSITO_STRIPE_EUR} €** (100% deducible)\n\n` +
+          `[🔒 Bloquear fecha (${cleanTotal} €) con depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
+          `[💬 Confirmar propuesta por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
       } else if (explicitDate) {
         const mentionsEdwin = lower.includes('edwin');
         const mentionsMariachi = lower.includes('mariachi');

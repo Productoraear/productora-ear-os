@@ -416,7 +416,8 @@ export function resolvePageContext(input: { pathname?: unknown; message?: unknow
       if (matches.length > 0) {
         const primary: ProviderFicha = matches[0];
         const baseCtx: PageContext = buildProviderContext(primary, pathname ?? `/proveedores/${primary.slug}`, source);
-        if (matches.length === 1) return baseCtx;
+        const isSingleProviderPage = Boolean(pathname && pathname.startsWith('/proveedores/'));
+        if (matches.length === 1 || isSingleProviderPage) return baseCtx;
         const extraFacts: string[] = matches.slice(1).map((item: ProviderFicha) => {
           const loc: string = [item.municipality, item.province].filter(Boolean).join(', ');
           const price: string = item.priceEur !== null ? ` · desde ${item.priceEur} €` : item.priceRange ? ` · ${item.priceRange}` : '';
