@@ -209,7 +209,7 @@ export default function CompararPage() {
               </Link>
 
               <Link
-                href="/cotizador?mode=comparison"
+                href="/presupuesto?mode=comparison"
                 className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white font-syne font-bold text-xs uppercase tracking-wider hover:bg-white/10 hover:border-[#FFEEC8]/40 transition-all flex items-center justify-center gap-2"
               >
                 <Cpu size={16} />

@@ -38,8 +38,8 @@ export const PositiveFrictionModal: React.FC = () => {
     marketplaceFeedback.track('lead_started', {
       metadata: { action: 'dossier_requested', items: items.map(i => i.serviceId) }
     });
-    // Redirigir al cotizador o portal con la pre-selección
-    window.location.href = '/cotizador?items=' + items.map(i => i.serviceId).join(',');
+    // Redirigir al configurador de presupuesto con la pre-selección
+    window.location.href = '/presupuesto?items=' + items.map(i => i.serviceId).join(',');
   };
 
   return (

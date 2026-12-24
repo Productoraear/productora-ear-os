@@ -218,7 +218,7 @@ export function InstantNeuralTunnelModal({
           </div>
 
           <Link
-            href="/cotizador"
+            href="/presupuesto"
             onClick={handleClose}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors"
           >

@@ -288,7 +288,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href={`/cotizador?universo=${encodeURIComponent(content.verticalKey)}`}
+              href={`/presupuesto?universo=${encodeURIComponent(content.verticalKey)}`}
               className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:border-white/30 transition-colors"
             >
               Calcular Presupuesto Express
@@ -790,7 +790,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
               <ArrowRight className="h-3.5 w-3.5 text-[#FFEEC8]" />
             </Link>
             <Link
-              href={`/cotizador?universo=${encodeURIComponent(content.verticalKey)}&provincia=${encodeURIComponent(province)}`}
+              href={`/presupuesto?universo=${encodeURIComponent(content.verticalKey)}&provincia=${encodeURIComponent(province)}`}
               className="flex items-center justify-between rounded-2xl border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-4 py-3 text-xs font-bold text-[#f5d97a] hover:bg-[#FFEEC8]/20 transition-colors"
             >
               <span>Presupuesto en {province}</span>

@@ -310,7 +310,7 @@ export function VarenoFeaturedShowcase({
       <section
         id="hero-principal"
         aria-label="Productora EAR · Escaparate Principal"
-        className="relative min-h-[100dvh] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
+        className="relative min-h-[min(calc(100dvh-156px),540px)] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
       >
         <div className="absolute inset-0">
           <img
@@ -337,7 +337,7 @@ export function VarenoFeaturedShowcase({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/55 to-[#080807]/75"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col justify-between px-[20px] pt-8 pb-10 sm:pt-14 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
+        <div className="relative z-10 mx-auto flex min-h-[min(calc(100dvh-156px),540px)] max-w-[1440px] flex-col justify-between px-[20px] pt-5 pb-6 sm:pt-7 sm:pb-7 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]/85">
             <div className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#FFEEC8] animate-pulse" aria-hidden="true" />

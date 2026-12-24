@@ -13,7 +13,7 @@ export const ArtistPricingMatrix: React.FC = () => {
       name: 'Espectáculo Premium Gala',
       price: '750€',
       duration: '90 minutos (2 Pases)',
-      features: ['Formación Premium (8 integrantes)', 'Trajes de gala tradicionales bordados', 'Peticiones de canciones ilimitadas', 'Microfonía inalámbrica premium', 'Desplazamiento incluido (hasta 50km)'],
+      features: ['Formación Premium (8 integrantes)', 'Trajes de gala tradicionales bordados', 'Peticiones de canciones ilimitadas', 'Microfonía inalámbrica premium', 'Desplazamiento incluido (hasta 100 km)'],
       featured: true,
     },
     {
@@ -25,7 +25,7 @@ export const ArtistPricingMatrix: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-8">
+    <div id="reserva" className="space-y-8 scroll-mt-24">
       <div className="text-center space-y-2">
         <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne">Tarifas y Cachés</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold max-w-md mx-auto leading-relaxed">
@@ -74,7 +74,7 @@ export const ArtistPricingMatrix: React.FC = () => {
 
             <div className="pt-6 mt-6 border-t border-white/5 space-y-2.5">
               <a
-                href={`/cotizador?items=cuarteto-gala&service=${encodeURIComponent(tier.name)}`}
+                href={`/presupuesto?rol=boda&service=${encodeURIComponent(tier.name)}`}
                 className={`w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 min-h-[44px] transition-all ${
                   tier.featured
                     ? 'bg-[#FFEEC8] text-black shadow-lg shadow-[#FFEEC8]/20 active:scale-95'

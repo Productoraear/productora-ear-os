@@ -163,7 +163,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
         </section>
 
         {/* Dynamic Content */}
-        <section className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center transition-colors duration-500 hover:border-white/10">
+        <section id="repertorio" className="scroll-mt-24 bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center transition-colors duration-500 hover:border-white/10">
           <div className="space-y-6">
             <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
               Formaciones y Repertorio

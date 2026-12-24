@@ -459,7 +459,7 @@ export default function TinderMatcherClient() {
                   </button>
 
                   <a
-                    href="#cotizador-pro"
+                    href="#configurador-partidas"
                     className="w-full py-3.5 bg-white/5 hover:bg-white/10 text-white font-bold uppercase text-xs tracking-widest rounded-2xl transition-all flex items-center justify-center gap-2 border border-white/10"
                   >
                     <BookOpen size={16} />

@@ -42,7 +42,7 @@ export default function CinematicParticleHero({
   ctaLabel = 'Reservar fecha ahora',
   ctaHref = '/reservar',
   secondaryLabel = 'Calcular presupuesto',
-  secondaryHref = '/cotizador',
+  secondaryHref = '/presupuesto',
   particleCount = 56,
   className,
 }: CinematicParticleHeroProps) {

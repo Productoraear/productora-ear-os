@@ -35,8 +35,8 @@ export default async function Home(): Promise<React.JSX.Element> {
 
   return (
     <div className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807]">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 pb-4">
-        <div className="border-y border-[#2B2A26] bg-[#11110F] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#BDBAB3]">
+      <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 pb-2">
+        <div className="border-y border-[#2B2A26] bg-[#11110F] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#BDBAB3]">
           <span>
             Precio claro desde el primer minuto: solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos, 0,50 €/km adicional) · sin pedir diez presupuestos.
           </span>

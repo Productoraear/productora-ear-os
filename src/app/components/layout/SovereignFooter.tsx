@@ -144,6 +144,11 @@ export default function SovereignFooter() {
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
               <li>
+                <Link href="/alianzas" className="hover:text-[#F4F1EA] transition-colors">
+                  Alianzas y Fincas
+                </Link>
+              </li>
+              <li>
                 <Link href="/reclamar-perfil" className="hover:text-[#F4F1EA] transition-colors">
                   Reclamar Perfil
                 </Link>

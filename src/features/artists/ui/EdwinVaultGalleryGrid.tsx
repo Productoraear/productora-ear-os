@@ -316,7 +316,7 @@ export const EdwinVaultGalleryGrid: React.FC<EdwinVaultGalleryGridProps> = ({ on
                   </a>
 
                   <Link
-                    href="/cotizador"
+                    href="/presupuesto"
                     className="px-5 py-2 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black text-xs font-black uppercase tracking-wider transition-all shadow-lg flex items-center gap-2"
                   >
                     <span>Cotizar Serenata</span>

@@ -254,8 +254,8 @@ export default async function PresupuestoPage({
     showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
-    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-32 pb-24">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-10">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-[88px] pb-24">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-6">
         <SceneRule
           scene={{
             id: 'pres-01',
@@ -265,12 +265,12 @@ export default async function PresupuestoPage({
             ctaHref: '/proveedores',
           }}
         />
-        <header className="border-b border-[#2B2A26] pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <header className="border-b border-[#2B2A26] pb-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
               01 · Configurador Editorial de Evento
             </p>
-            <h1 className="mt-1 font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
+            <h1 className="mt-1 font-serif uppercase text-[clamp(36px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] text-[#FFFBF2]">
               Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
             </h1>
           </div>

@@ -33,7 +33,7 @@ export interface SovereignDockProps {
 }
 
 export const DEFAULT_DOCK_ITEMS: readonly DockItem[] = [
-  { id: 'presupuesto', label: 'Calcular Presupuesto', icon: Calculator, href: '/cotizador' },
+  { id: 'presupuesto', label: 'Calcular Presupuesto', icon: Calculator, href: '/presupuesto' },
   { id: 'otzarreta', label: 'Ver Otzarreta', icon: Home, href: '/otzarreta' },
   { id: 'maitre', label: 'Hablar con Maître 24/7', icon: MessageCircle, action: 'open-concierge' },
   { id: 'fianza', label: `Fianza Stripe ${DEPOSITO_STRIPE_EUR.toFixed(0)}€`, icon: CreditCard, href: '/reservar' },

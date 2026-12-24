@@ -168,7 +168,7 @@ export interface SpotlightLink {
  */
 export const SPOTLIGHT_LINKS: SpotlightLink[] = [
   { id: 'vimume', label: 'VIMUME OS', hint: 'Neuroacústica 40 Hz', href: '/vimume', accent: 'cyan' },
-  { id: 'alianzas', label: 'Alianzas', hint: 'Red de fincas y partners', href: '/alianzas', accent: 'ruby' },
+  { id: 'proveedores', label: 'Proveedores', hint: 'Directorio verificado', href: '/proveedores', accent: 'ruby' },
   { id: 'presupuesto', label: 'Presupuesto', hint: 'Configurador completo', href: '/presupuesto', accent: 'gold' },
 ];
 
@@ -251,11 +251,11 @@ export function resolveRoleNavigationFolders(
             icon: Building2,
           },
           {
-            title: 'Partners y Comisiones',
-            desc: 'Red de agencias, planners y proveedores asociados',
-            href: '/alianzas',
-            badge: '5 % Partner',
-            icon: Award,
+            title: 'Configurador Corporativo B2B',
+            desc: 'Presupuesto cerrado para galas, congresos y equipos',
+            href: '/presupuesto?rol=empresa',
+            badge: 'B2B',
+            icon: Sliders,
           },
         ],
       },

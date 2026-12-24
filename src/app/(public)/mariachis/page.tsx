@@ -160,12 +160,12 @@ export default function MariachisPage() {
       </div>
 
       {/* BLOQUE 2: HERO SECTION TRANSACCIONAL DE GALA (AWWWARDS COUTURE EDITION) */}
-      <section className="relative px-6 pt-20 pb-20 md:pt-32 md:pb-32 border-b border-white/10 awwwards-mesh-gradient overflow-hidden">
+      <section className="relative px-6 pt-10 pb-12 md:pt-12 md:pb-14 border-b border-white/10 awwwards-mesh-gradient overflow-hidden">
         {/* Halos Orgánicos Respiratorios */}
         <div className="absolute top-0 right-0 h-[700px] w-[700px] translate-x-1/4 -translate-y-1/4 rounded-full bg-[#FFEEC8]/15 blur-[200px] pointer-events-none animate-breathing-halo" />
         <div className="absolute bottom-0 left-0 h-[500px] w-[500px] -translate-x-1/4 translate-y-1/4 rounded-full bg-[#FFEEC8]/10 blur-[180px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto space-y-8 relative z-10">
+        <div className="max-w-7xl mx-auto space-y-5 relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-xl text-[#FFEEC8] text-[11px] font-mono uppercase tracking-[0.3em] shadow-lg shadow-black/50">
               <Sparkles size={14} className="text-[#FFEEC8] animate-pulse" />
@@ -180,22 +180,22 @@ export default function MariachisPage() {
             </div>
           </div>
 
-          <h1 className="font-syne text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tight leading-[0.92]">
+          <h1 className="font-syne text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.94]">
             Contrata Tu Mariachi <br />
             <span className="text-metallic-gold">
               Con Precio Cerrado
             </span> <br />
-            <span className="text-white/90 text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-normal">
+            <span className="text-white/90 text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-normal">
               y Despacho Logístico Inteligente
             </span>
           </h1>
 
-          <p className="max-w-3xl text-sm sm:text-base md:text-xl text-white/80 font-sans leading-relaxed font-light">
+          <p className="max-w-3xl text-sm sm:text-base md:text-lg text-white/80 font-sans leading-relaxed font-light">
             Precio claro desde el primer minuto, sin esperar días ni pedir diez presupuestos. Formato solista desde{' '}
             <strong className="text-[#FFEEC8] font-semibold">350 €</strong> (100 km incluidos, 0,50 €/km adicional —{' '}
-            <a href="/reservar/solista" className="text-[#FFEEC8] underline">
-              /reservar/solista
-            </a>
+            <Link href="/reservar/solista" className="text-[#FFEEC8] underline underline-offset-2 hover:text-white transition-colors">
+              reservar formato solista
+            </Link>
             ) o agrupación de 5, 9 o 13 músicos. Asegura tu fecha con{' '}
             <strong className="text-white font-semibold">fianza de 100 € custodiada en Stripe</strong> (50 % en actuaciones directas de Edwin Agudelo), presupuesto compartible durante <strong className="text-white font-semibold">72 h</strong> y soporte en <strong className="text-[#FFEEC8] font-semibold">+34 693 693 048</strong>.
           </p>
@@ -238,14 +238,14 @@ export default function MariachisPage() {
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <a
               href="#cotizador-uber"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-[#FFEEC8] hover:brightness-110 text-black font-syne text-xs uppercase font-black tracking-widest transition-all duration-300 shadow-2xl shadow-[#FFEEC8]/30 hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-[#FFEEC8] hover:brightness-110 text-black font-syne text-xs uppercase font-black tracking-widest transition-all duration-300 shadow-2xl shadow-[#FFEEC8]/30 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Elegir Pack y Reservar en 1 Clic</span>
               <ArrowRight size={16} />
             </a>
             <a
               href="#ver-por-donde-va"
-              className="inline-flex items-center gap-2.5 px-7 py-5 rounded-2xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/35 text-[#FFEEC8] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/35 text-[#FFEEC8] font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <Zap size={16} />
               <span>Ver por dónde va (Radar Uber)</span>
@@ -257,7 +257,7 @@ export default function MariachisPage() {
               surface="inline"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/20 hover:border-white/40 text-white font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
+              className="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/20 hover:border-white/40 text-white font-syne text-xs uppercase font-bold tracking-wider transition-all duration-300 backdrop-blur-md"
             >
               <MessageCircle size={16} className="text-emerald-400" />
               <span>Centralita WhatsApp 24/7</span>
@@ -291,7 +291,7 @@ export default function MariachisPage() {
                 </div>
                 <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1">
                   <span className="text-[#FFEEC8] font-bold block uppercase text-[10px]">Para Músicos &amp; Mariachis:</span>
-                  <p className="text-zinc-300 text-[11px]">Área Privada (`/studio/artist`), calendario sin duplicados, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
+                  <p className="text-zinc-300 text-[11px]">Área Privada para Artistas, calendario sin duplicados, contratos con seguro RC 1M€ y cobro del 80% neto directo a tu cuenta.</p>
                 </div>
               </div>
             </div>

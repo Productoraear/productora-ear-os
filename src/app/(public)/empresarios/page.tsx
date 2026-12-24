@@ -336,7 +336,7 @@ export default function EmpresariosPage() {
                 </div>
 
                 <Link
-                  href={`/cotizador?category=B2B&format=${format.id}`}
+                  href={`/presupuesto?rol=empresa&format=${format.id}`}
                   className="w-full py-3.5 px-6 rounded-2xl bg-white/5 hover:bg-[#FFEEC8] hover:text-black text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/10 group-hover:border-transparent transition-all min-h-[44px]"
                 >
                   <span>Solicitar Disponibilidad</span>

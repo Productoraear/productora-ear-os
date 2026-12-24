@@ -12,7 +12,6 @@ import {
   Building2,
   Calculator,
   ChevronDown,
-  Handshake,
   Menu,
   MessageCircle,
   Music,
@@ -218,23 +217,23 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
         { label: 'Reservar solista', href: '/reservar/solista', icon: Music },
         { label: 'Parejas', href: '/bodas/parejas', icon: Sparkles },
         { label: 'Fincas', href: '/fincas', icon: Building2 },
-        { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
+        { label: 'Presupuesto', href: '/presupuesto', icon: Calculator },
       ];
     }
     if (isArtistas) {
       return [
         { label: 'Solista 350 €', href: '/reservar/solista', icon: Music },
         { label: 'Rider técnico', href: '/rider-tecnico', icon: Sliders },
-        { label: 'Mariachis', href: '/simulacion-mariachis', icon: Users },
-        { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
+        { label: 'Mariachis', href: '/mariachis', icon: Users },
+        { label: 'Presupuesto', href: '/presupuesto', icon: Calculator },
       ];
     }
     if (isProveedor) {
       return [
         { label: 'Mi panel', href: '/portal/proveedor', icon: ShieldCheck },
         { label: 'Fincas', href: '/fincas', icon: Building2 },
-        { label: 'Alianzas', href: '/alianzas', icon: Handshake },
-        { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
+        { label: 'Reclamar', href: '/reclamar-perfil', icon: Sparkles },
+        { label: 'Presupuesto', href: '/presupuesto', icon: Calculator },
       ];
     }
     if (isB2G) {
@@ -242,15 +241,15 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
         { label: 'Instituciones', href: '/instituciones', icon: Building2 },
         { label: 'VIMUME', href: '/vimume', icon: Activity },
         { label: 'Soberanía', href: '/soberania-tecnica', icon: ShieldCheck },
-        { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
+        { label: 'Presupuesto', href: '/presupuesto?rol=b2g', icon: Calculator },
       ];
     }
     if (isFincas) {
       return [
         { label: 'Reservar solista', href: '/reservar/solista', icon: Music },
         { label: 'Proveedores', href: '/proveedores', icon: Users },
-        { label: 'Alianzas', href: '/alianzas', icon: Handshake },
-        { label: 'Presupuesto', href: '/calculadora', icon: Calculator },
+        { label: 'Bodas', href: '/bodas', icon: Sparkles },
+        { label: 'Presupuesto', href: '/presupuesto', icon: Calculator },
       ];
     }
     return [

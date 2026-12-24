@@ -81,7 +81,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
           {/* CTA principal */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <a
-              href="#reservar"
+              href="#reserva"
               className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FFEEC8] text-[#080807] text-[11px] font-black uppercase tracking-[0.2em] font-mono transition-all duration-300 ease-out hover:bg-[#f5c93a] hover:shadow-[0_0_40px_-8px_rgba(236,182,19,0.6)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] overflow-hidden"
             >
               <span

@@ -143,8 +143,8 @@ export default function AffiliateClaimPage() {
                         </div>
                         
                         <div className="pt-6 border-t border-zinc-900">
-                            <a href="/admin/afiliados" className="text-sm font-mono text-[#FFEEC8] hover:underline uppercase tracking-widest">
-                                Ir al Dashboard de Liquidaciones
+                            <a href="/afiliados" className="text-sm font-mono text-[#FFEEC8] hover:underline uppercase tracking-widest">
+                                Ir al Portal de Afiliados
                             </a>
                         </div>
                     </div>

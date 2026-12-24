@@ -135,7 +135,7 @@ const topProvincesBanquetes = [
 
 export default function BodasPage() {
   return (
-    <main className="min-h-screen bg-[#060507] text-white pt-24 pb-20 px-4 md:px-8 font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden relative">
+    <main className="min-h-screen bg-[#060507] text-white pt-20 pb-20 px-4 md:px-8 font-sans selection:bg-[#FFEEC8]/30 overflow-x-hidden relative">
 
       {/* FLUIDO WEBGL S-CLASS: Shaders reactivos al cursor (Nivel Awwwards) */}
       <VanguardFluidBackground
@@ -152,10 +152,10 @@ export default function BodasPage() {
       <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-20 relative z-10 text-[#FFFBF2]">
 
         {/* 1. HERO EDITORIAL CINEMATOGRÁFICO — SPLIT LAYOUT (Nivel Awwwards) */}
-        <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pt-4 lg:pt-6">
+        <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2 lg:pt-4">
 
           {/* COLUMNA EDITORIAL: tipografía de autor, hairlines y prueba social real */}
-          <div className="lg:col-span-6 text-left space-y-7">
+          <div className="lg:col-span-6 text-left space-y-5">
 
             {/* Hairline superior con sello de autor */}
             <motion.div
@@ -204,7 +204,7 @@ export default function BodasPage() {
                 href={CENTRALITA.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-5 bg-gradient-to-r from-[#FFEEC8] via-[#f5d77f] to-[#FFEEC8] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.03] cursor-pointer"
+                className="px-6 py-3.5 bg-gradient-to-r from-[#FFEEC8] via-[#f5d77f] to-[#FFEEC8] hover:from-white hover:to-white text-black font-black text-xs uppercase tracking-widest rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_10px_35px_rgba(236,182,19,0.4)] hover:scale-[1.03] cursor-pointer"
               >
                 <Calendar size={18} />
                 <span>Consultar Fecha con Asesor Nupcial</span>
@@ -212,7 +212,7 @@ export default function BodasPage() {
 
               <Link
                 href="/artistas/edwin-agudelo"
-                className="px-8 py-5 bg-white/5 hover:bg-white/10 text-white font-black text-xs uppercase tracking-widest rounded-2xl border border-white/15 flex items-center justify-center gap-3 transition-all duration-300 cursor-pointer backdrop-blur-xl hover:border-[#FFEEC8]/50"
+                className="px-6 py-3.5 bg-white/5 hover:bg-white/10 text-white font-black text-xs uppercase tracking-widest rounded-2xl border border-white/15 flex items-center justify-center gap-3 transition-all duration-300 cursor-pointer backdrop-blur-xl hover:border-[#FFEEC8]/50"
               >
                 <Music size={18} className="text-[#FFEEC8]" />
                 <span>Show Solista Premium</span>
@@ -257,7 +257,7 @@ export default function BodasPage() {
               {/* Halo dorado tras el marco */}
               <div className="absolute -inset-6 bg-gradient-radial from-[#FFEEC8]/22 via-[#FFEEC8]/5 to-transparent blur-3xl pointer-events-none" />
 
-              <div className="group relative aspect-[3/4] rounded-[2px] overflow-hidden border border-white/15 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
+              <div className="group relative aspect-[4/5] max-h-[500px] lg:max-h-[540px] w-full rounded-[2px] overflow-hidden border border-white/15 shadow-[0_35px_90px_rgba(0,0,0,0.85)]">
                 {WEDDING_REEL_URL ? (
                   <video
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"

@@ -9,7 +9,7 @@ export const SovereignNav = () => (
     </div>
     <div className="flex flex-col gap-6">
       {[
-        { icon: LayoutDashboard, href: '/dashboard', label: 'Centro de Mando' },
+        { icon: LayoutDashboard, href: '/admin', label: 'Centro de Mando' },
         { icon: Music, href: '/artistas', label: 'Flota Artística' },
         { icon: Zap, href: '/infraestructura', label: 'Infraestructura S-Class' },
         { icon: Database, href: '/vimume', label: 'Vimume' },

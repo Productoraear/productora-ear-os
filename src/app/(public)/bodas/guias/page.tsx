@@ -106,8 +106,8 @@ export default function GuiasNupcialesHub() {
             La teoría está en las guías. La ejecución perfecta está en la infraestructura EAR OS. Cuando estés lista para delegar la presión, nosotros orquestaremos la obra maestra.
           </p>
           <div className="flex flex-col md:flex-row justify-center gap-6">
-            <Link href="/cotizador" className="px-12 py-6 bg-[#BDBAB3] text-black font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white transition-all">
-              Asegurar Fecha S-Class
+            <Link href="/presupuesto" className="px-12 py-6 bg-[#BDBAB3] text-black font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white transition-all">
+              Calcular Presupuesto
             </Link>
             <Link href="/artistas/edwin-agudelo" className="px-12 py-6 border border-white/20 text-white font-black uppercase tracking-[0.2em] text-[10px] rounded-full hover:bg-white/5 transition-all">
               Auditar Dossier Artístico

@@ -182,7 +182,7 @@ export default function EventLandingScreen({ model }: EventLandingScreenProps) {
           <Link href="/confianza" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
             Registro público de pruebas
           </Link>
-          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
+          <Link href="/presupuesto" className="min-h-[44px] min-w-[44px] inline-flex items-center px-1 transition-colors duration-300 hover:text-[#FFEEC8]">
             Precios
           </Link>
           <span className="font-mono text-xs sm:text-sm">

@@ -105,10 +105,10 @@ const PROFILE_CONFIG: Record<ProfileContext, {
     phases: [
       { id: 'intention', label: '01. Intención', desc: 'Captura de mapa de calor emocional: atmosferas de gala, fiesta rompedora o íntimo acústico.' },
       { id: 'engineering', label: '02. Ingeniería', desc: 'Cálculo de potencia acústica (sonido calibrado), radio de cobertura Haversine y rider técnico automático.' },
-      { id: 'sovereignty', label: '03. Soberanía', desc: 'reserva garantizada 72h SHA-256 con depósito de 10 € en Stripe. Presupuesto inmutable y trazable.' },
+      { id: 'sovereignty', label: '03. Garantía', desc: 'Presupuesto protegido 72 h con depósito deducible de 100 € en Stripe. Trazable y sin sorpresas.' },
     ],
-    optionA: { label: 'Cotización Bespoke', desc: 'Diseña tu experiencia de gala con presupuesto exacto.', href: '/cotizador?mode=bespoke&role=cliente' },
-    optionB: { label: 'Producción B2B / Técnica', desc: 'Line Array, ArtNet DMX y rider profesional completo.', href: '/cotizador' },
+    optionA: { label: 'Cotización a Medida', desc: 'Diseña tu experiencia de gala con presupuesto exacto.', href: '/presupuesto?mode=bespoke&role=cliente' },
+    optionB: { label: 'Producción B2B / Técnica', desc: 'Line Array, ArtNet DMX y rider profesional completo.', href: '/presupuesto?rol=empresa' },
   },
 };
 

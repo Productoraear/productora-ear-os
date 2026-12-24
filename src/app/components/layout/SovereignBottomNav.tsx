@@ -22,7 +22,7 @@ const SovereignBottomNav = () => {
         { name: 'Producción', href: '/eventos', icon: <Briefcase className="w-5 h-5" /> },
         { name: 'Artistas', href: '/artistas', icon: <Music className="w-5 h-5" /> },
         { name: 'Vimume', href: '/vimume', icon: <LayoutGrid className="w-5 h-5" /> },
-        { name: 'Panel', href: '/dashboard', icon: <Wallet className="w-5 h-5" /> },
+        { name: 'Panel', href: '/portal/proveedor', icon: <Wallet className="w-5 h-5" /> },
       ];
 
   return (

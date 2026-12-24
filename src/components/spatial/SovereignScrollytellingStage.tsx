@@ -501,7 +501,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
 
             <nav aria-label="Ruta directa de cierre en 3 clics" className="flex flex-wrap items-center gap-1.5">
               <Link
-                href="/cotizador"
+                href="/presupuesto"
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-200 hover:text-[#FFEEC8] transition-colors"
               >
                 <span>Cotizador</span>

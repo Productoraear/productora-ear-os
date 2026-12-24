@@ -365,7 +365,7 @@ export const EdwinLegacyPlayer: React.FC = () => {
                 </a>
               )}
               <Link
-                href="/cotizador"
+                href="/presupuesto"
                 className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FFEEC8] to-amber-400 text-black text-xs font-black uppercase tracking-wider hover:opacity-90 transition-all shadow-lg flex items-center gap-2"
               >
                 <span>Cotizar Actuación</span>

@@ -84,7 +84,7 @@ export function EdwinSinglePageNivel5({
       {/* HERO FULL-BLEED LIMPIO (PORTADA FIJA 07, SIN CALCULADORA TAPANDO LA FOTO) */}
       <section
         aria-label="Portada oficial de Edwin Agudelo"
-        className="relative min-h-[76svh] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
+        className="relative min-h-[min(64svh,540px)] w-full overflow-hidden border-b border-white/10 bg-[#080807]"
       >
         <img
           src="/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-07.webp"
@@ -95,7 +95,7 @@ export function EdwinSinglePageNivel5({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/45 to-[#080807]/65"
         />
-        <div className="relative z-10 mx-auto flex min-h-[76svh] max-w-6xl flex-col justify-end px-6 py-12 sm:px-10">
+        <div className="relative z-10 mx-auto flex min-h-[min(64svh,540px)] max-w-6xl flex-col justify-end px-6 py-10 sm:px-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FFEEC8]">
             Roster Oficial · Productora EAR
           </p>
@@ -335,7 +335,7 @@ export function EdwinSinglePageNivel5({
             href="#top"
             className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#BDBAB3] hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
           >
-            ↑ Volver arriba (#top)
+            ↑ Volver arriba
           </a>
         </div>
       </div>

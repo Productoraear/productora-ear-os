@@ -672,7 +672,7 @@ export default function ArtistasNationalCatalogClient() {
                   <span className="text-xs font-black text-[#FFEEC8]">550 €</span>
                 </a>
                 <a
-                  href="/mariachis#packs"
+                  href="/mariachis#precios"
                   className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Mariachi 6p en /mariachis (600 €)"
                 >
@@ -680,7 +680,7 @@ export default function ArtistasNationalCatalogClient() {
                   <span className="text-xs font-black text-[#FFEEC8]">600 €</span>
                 </a>
                 <a
-                  href="/mariachis#packs"
+                  href="/mariachis#precios"
                   className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Mariachi 9p en /mariachis (900 €)"
                 >
@@ -688,7 +688,7 @@ export default function ArtistasNationalCatalogClient() {
                   <span className="text-xs font-black text-[#FFEEC8]">900 €</span>
                 </a>
                 <a
-                  href="/mariachis#packs"
+                  href="/mariachis#precios"
                   className="p-2.5 rounded-xl bg-black/60 border border-slate-800 hover:border-[#FFEEC8]/60 transition block group"
                   title="Ver Pack Gran Ensamble 13p en /mariachis (1.300 €)"
                 >

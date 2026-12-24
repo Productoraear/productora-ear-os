@@ -122,8 +122,8 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           }),
         }}
       />
-      <section className="mx-auto max-w-[1440px] px-4 pt-28 pb-4 sm:px-8">
-        <div className="mb-4">
+      <section className="mx-auto max-w-[1440px] px-4 pt-[88px] pb-3 sm:px-8">
+        <div className="mb-3">
           <SceneRule
             scene={{
               id: 'prov-01',
@@ -139,7 +139,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFEEC8]">
               Catálogo Verificado · 52 Provincias
             </p>
-            <h1 className="mt-2 font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2]">
+            <h1 className="mt-1.5 font-serif uppercase text-[clamp(36px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] text-[#FFFBF2]">
               Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
             </h1>
           </div>

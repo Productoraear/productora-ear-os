@@ -174,10 +174,10 @@ export default function B2GInstitutionalPortal() {
       </aside>
 
       {/* ── HERO ARISTOCRÁTICO B2G ── */}
-      <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 lg:px-10 border-b border-[#2B2A26]">
+      <section className="relative overflow-hidden pt-5 pb-8 sm:pt-7 sm:pb-10 px-4 sm:px-6 lg:px-10 border-b border-[#2B2A26]">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[450px] w-[850px] max-w-full bg-gradient-radial from-[#BDBAB3]/10 via-[#FFEEC8]/5 to-transparent blur-[130px]" />
 
-        <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-6">
+        <div className="relative mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 space-y-4">
           <SceneRule
             scene={{
               id: 'b2g-01',
@@ -194,7 +194,7 @@ export default function B2GInstitutionalPortal() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] text-[#FFFBF2] break-words">
+              <h1 className="font-serif uppercase text-[clamp(34px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] text-[#FFFBF2] break-words">
                 Contratación Directa <br />
                 <span className="italic text-[#FFEEC8]">
                   Ayuntamientos y B2G

@@ -240,9 +240,9 @@ export default function VimumePortalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] pt-24 pb-20 px-5 md:px-12 lg:px-16">
+    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] pt-[88px] pb-20 px-5 md:px-12 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
-        <div className="mb-6 pt-4">
+        <div className="mb-4 pt-2">
           <SceneRule
             scene={{
               id: 'vimume-01',
@@ -254,25 +254,25 @@ export default function VimumePortalPage() {
           />
         </div>
         {/* CABECERA VIMUME CON IDENTIDAD SOCIAL */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-4 text-xs font-mono font-medium border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-3 text-xs font-mono font-medium border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
             <Brain size={13} />
             <span>VIAJE MUSICAL POR LA MEMORIA · NEUROACÚSTICA NO FARMACOLÓGICA</span>
           </div>
 
-          <h1 className="font-serif uppercase text-[clamp(44px,6.4vw,92px)] leading-[0.9] tracking-[-0.035em] mb-4 text-[#FFFBF2]">
+          <h1 className="font-serif uppercase text-[clamp(34px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] mb-3 text-[#FFFBF2]">
             Música con Propósito{' '}
             <span className="italic text-[#FFEEC8]">
               Clínico y Social
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#BDBAB3] max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-[#BDBAB3] max-w-2xl mx-auto leading-relaxed mb-5">
             El 10% de cada evento producido por Productora EAR financia sesiones de estimulación neuroacústica en residencias de mayores y personas con deterioro cognitivo.
           </p>
 
           {/* MANIFIESTO DE RIGOR ÉTICO Y TRANSPARENCIA (CERO VENTA DE HUMO) */}
-          <div className="p-5 rounded-[2px] bg-[#0d0d0b] border border-[#FFEEC8]/30 text-left max-w-3xl mx-auto mb-10">
+          <div className="p-4 rounded-[2px] bg-[#0d0d0b] border border-[#FFEEC8]/30 text-left max-w-3xl mx-auto mb-6">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] mb-2">
               <ShieldCheck size={16} />
               <span>MANIFIESTO ÉTICO VIMUME · RIGOR CIENTÍFICO SIN ENGAÑOS</span>

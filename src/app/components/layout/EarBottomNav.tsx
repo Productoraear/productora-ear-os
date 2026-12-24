@@ -18,10 +18,10 @@ const EarBottomNav: React.FC = () => {
 
   const items = [
     { id: 'servicios', label: 'MATCHMAKER', href: '/servicios', icon: Sparkles },
-    { id: 'cotizador', label: 'COTIZADOR', href: '/cotizador', icon: SlidersHorizontal },
+    { id: 'cotizador', label: 'PRESUPUESTO', href: '/presupuesto', icon: SlidersHorizontal },
     { id: 'artistas', label: 'ARTISTAS', href: '/artistas', icon: Users },
     { id: 'arsenal', label: 'ARSENAL', href: '/arsenal', icon: Shield },
-    { id: 'admin', label: 'NEXUS', href: '/admin/nexus', icon: Terminal },
+    { id: 'contacto', label: 'CONTACTO', href: '/contacto', icon: Terminal },
   ];
 
   return (

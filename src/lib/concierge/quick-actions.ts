@@ -90,7 +90,7 @@ const ACTION_SOLISTA: ConciergeQuickAction = {
     id: 'qa-solista',
     label: `Presupuesto Solista (${SOLISTA_TARIFF_LABEL} · suelo ${SOLISTA_FLOOR_LABEL})`,
     icon: 'mic',
-    href: '/presupuesto#terminal-costes',
+    href: '/presupuesto#configurador-partidas',
 };
 
 const ACTION_MARIACHIS: ConciergeQuickAction = {

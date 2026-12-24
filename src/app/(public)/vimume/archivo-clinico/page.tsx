@@ -57,7 +57,7 @@ export default function ArchivoClinicoPage() {
             Contacto Clínico: +34 693 693 048
           </a>
           <a
-            href="/cotizador"
+            href="/presupuesto"
             className="inline-flex items-center justify-center px-6 py-3 border border-zinc-700 text-white font-semibold rounded hover:bg-zinc-900 transition"
           >
             Solicitar Protocolo para Centro

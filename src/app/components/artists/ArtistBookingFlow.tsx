@@ -150,10 +150,10 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
           </p>
           <div className="pt-4 flex flex-col sm:flex-row justify-center gap-3">
             <a
-              href={`/cotizador?items=cuarteto-gala&date=${eventDate}`}
+              href={`/presupuesto?rol=boda&date=${eventDate}`}
               className="py-3 px-6 rounded-xl bg-[#FFEEC8] text-black font-black text-xs uppercase tracking-wider min-h-[44px] flex items-center justify-center gap-2 shadow-lg shadow-[#FFEEC8]/20 active:scale-95 transition-all"
             >
-              <span>Ver Desglose en Cotizador</span>
+              <span>Ver Desglose en Presupuesto</span>
             </a>
             {flowType === 'B2G' && (
               <span className="inline-flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#FFEEC8] bg-[#FFEEC8]/10 px-4 py-3 rounded-xl border border-[#FFEEC8]/25 cursor-pointer hover:bg-white hover:text-black transition-all min-h-[44px]">

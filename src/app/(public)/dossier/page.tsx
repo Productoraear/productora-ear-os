@@ -77,24 +77,24 @@ export default function DossierHub() {
     {
       title: 'Ensamble de Mariachis (6+)',
       desc: 'Formación de gala bajo protocolo profesional.',
-      href: '/artistas/edwin-agudelo#mariachi'
+      href: '/artistas/edwin-agudelo#formatos'
     },
     {
       title: 'Espectáculo Ecuestre',
       desc: 'Doma clásica y tradición musical en un formato único.',
-      href: '/artistas/edwin-agudelo#caballo'
+      href: '/artistas/edwin-agudelo#formatos'
     },
     {
       title: 'Ensamble Monumental',
       desc: 'Infraestructura sonora masiva para grandes audiencias.',
-      href: '/artistas/edwin-agudelo#banda'
+      href: '/artistas/edwin-agudelo#formatos'
     }
   ];
 
   return (
     <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#FFEEC8] selection:text-black pb-32">
       {/* HERO SECTION */}
-      <section className="relative pt-40 pb-20 overflow-hidden">
+      <section className="relative pt-24 pb-14 overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FFEEC8]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">

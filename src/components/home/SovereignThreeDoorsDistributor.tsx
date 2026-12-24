@@ -74,7 +74,7 @@ const DOORS_CONFIG: readonly DoorItem[] = Object.freeze([
   {
     id: 'door-produccion',
     code: 'TECNICA',
-    href: '/produccion',
+    href: '/proveedores?categoria=tecnica',
     kicker: 'PUERTA 03 · PRODUCCIÓN TÉCNICA',
     title: 'Ingeniería Escénica, Luces & Sonido Cristalino',
     atmosphere:
@@ -354,11 +354,11 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
           <Link href="/artistas" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Artistas
           </Link>
-          <Link href="/produccion" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
+          <Link href="/proveedores?categoria=tecnica" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Producción
           </Link>
-          <Link href="/cotizador" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
-            Cotizador
+          <Link href="/presupuesto" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
+            Presupuesto
           </Link>
           <Link href="/seating-planner" className="min-h-[44px] min-w-[44px] px-1.5 inline-flex items-center justify-center whitespace-nowrap hover:text-[#FFEEC8] transition-colors">
             Seating Planner

@@ -62,21 +62,21 @@ export default function NeuralClientCompanion() {
     },
     HOT: {
       label: 'Caliente (Configuración & Presupuesto)',
-      badge: 'PRICE-LOCK 72H SHA-256',
+      badge: 'PRESUPUESTO 72 H',
       color: '#f97316',
       icon: <Flame className="w-4 h-4 text-orange-500" />,
-      description: 'Calibra la acústica (12 W/pax), selecciona tu equipamiento técnico y asegura la fecha de tu evento.',
-      ctaLabel: 'Ir al Cotizador Inteligente',
-      ctaHref: '/cotizador'
+      description: 'Ajusta el sonido para tu aforo, selecciona tu equipamiento técnico y asegura la fecha de tu evento.',
+      ctaLabel: 'Ir al Configurador de Presupuesto',
+      ctaHref: '/presupuesto'
     },
     FIRE: {
-      label: 'Fuego (Cierre & Bloqueo Atómico)',
-      badge: 'STRIPE 100€ PRICE-LOCK',
+      label: 'Cierre y Bloqueo de Fecha',
+      badge: 'FIANZA 100 € STRIPE',
       color: '#E5412D',
       icon: <Zap className="w-4 h-4 text-rose-500" />,
       description: 'Tu fecha está disponible. Garantiza la exclusividad con un depósito seguro de 100,00 € en Stripe.',
-      ctaLabel: 'Bloquear Exclusividad',
-      ctaHref: '/cotizador?step=checkout'
+      ctaLabel: 'Bloquear Fecha',
+      ctaHref: '/presupuesto?step=checkout'
     }
   };
 
