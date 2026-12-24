@@ -73,16 +73,16 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
 
         <div className="col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-[#FFEEC8]">5.0 / 5</span>
-            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Gastronomía & Parrilla</span>
+            <span className="text-lg font-black font-syne text-[#FFEEC8]">{rating.toFixed(1)} / 5</span>
+            <span className="text-xs font-mono text-zinc-400 uppercase block">Valoración Global</span>
           </div>
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-emerald-400">5.0 / 5</span>
-            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Atención de Dirección</span>
+            <span className="text-lg font-black font-syne text-emerald-400">{reviews.length}</span>
+            <span className="text-xs font-mono text-zinc-400 uppercase block">Reseñas Publicadas</span>
           </div>
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-blue-400">4.9 / 5</span>
-            <span className="text-[10px] font-mono text-zinc-400 uppercase block">Instalaciones & Jardines</span>
+            <span className="text-lg font-black font-syne text-blue-400">Centralita</span>
+            <span className="text-xs font-mono text-zinc-400 uppercase block">Contacto Protegido</span>
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                     </div>
                     <div>
                       <h4 className="text-sm font-bold text-white font-syne flex items-center gap-1.5">
-                        <span>{rev.author}</span>
+                        <span>{maskContactInfo(sanitizeCommercialIdentity(rev.author || 'Cliente'))}</span>
                         {rev.verified && (
                           <span title="Pareja Verificada EAR">
                             <ShieldCheck size={14} className="text-emerald-400" />
@@ -186,9 +186,9 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+              <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-500">
                 <span className="flex items-center gap-1 text-emerald-400 font-bold">
-                  <CheckCircle2 size={12} /> Boda Celebrada con Éxito
+                  <CheckCircle2 size={12} /> Opinión Registrada
                 </span>
                 <span>{sanitizeCommercialIdentity(providerName)}</span>
               </div>

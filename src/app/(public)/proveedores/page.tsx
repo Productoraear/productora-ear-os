@@ -19,21 +19,47 @@ import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
+import { CATERING_BRASAS_SEMANTIC_MATRIX } from '@/lib/constants/catering-seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  ...buildCanonicalMetadata({
-    path: "/proveedores",
-    title: "Proveedores de Bodas y Eventos en España | Productora EAR",
-    description: "Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.",
-  }),
-  title: "Proveedores de Bodas y Eventos en España | Productora EAR",
-  description: "Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.",
-  alternates: {
-    canonical: "https://www.productoraear.com/proveedores",
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: ProveedoresPageProps): Promise<Metadata> {
+  const resolved = await searchParams;
+  const rawCat = (
+    firstParam(resolved.cat) ||
+    firstParam(resolved.categoria) ||
+    firstParam(resolved.category) ||
+    firstParam(resolved.subsector) ||
+    firstParam(resolved.vertical)
+  ).toLowerCase();
+  const isCatering = rawCat.includes('catering') || rawCat.includes('brasa') || rawCat.includes('banquet');
+  const title = isCatering
+    ? 'Catering, Brasas y Banquetes para Eventos | Productora EAR'
+    : 'Proveedores de Bodas y Eventos en España | Productora EAR';
+  const description = isCatering
+    ? 'Catering de autor, parrilladas y banquetes verificados para bodas y eventos en toda España. Presupuesto claro y centralita +34 693 693 048.'
+    : 'Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.';
+
+  return {
+    ...buildCanonicalMetadata({
+      path: '/proveedores',
+      title,
+      description,
+    }),
+    title,
+    description,
+    ...(isCatering
+      ? {
+          keywords: CATERING_BRASAS_SEMANTIC_MATRIX.slice(0, 12).map((node) => node.entity),
+        }
+      : {}),
+    alternates: {
+      canonical: 'https://www.productoraear.com/proveedores',
+    },
+  };
+}
 
 interface ProveedoresPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

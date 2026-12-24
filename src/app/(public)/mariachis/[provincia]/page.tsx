@@ -17,6 +17,7 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import { MARIACHI_FAQS } from '@/lib/constants/mariachi-faqs';
+import { MARIACHI_SEMANTIC_MATRIX } from '@/lib/constants/mariachi-seo';
 import {
   MARIACHI_FORMAT_BY_ID,
   type MariachiFormat,
@@ -72,9 +73,13 @@ export async function generateMetadata({
   }
 
   const placeLabel = formatProvinceTitle(decoded);
+  const seoKeywords = MARIACHI_SEMANTIC_MATRIX.slice(0, 10).map(
+    (node) => `${node.entity} en ${placeLabel}`,
+  );
   return {
     title: `Mariachis en ${placeLabel} | Contratación Directa | Productora EAR`,
     description: `Contratación de mariachi profesional en ${placeLabel} con Edwin Agudelo y formaciones oficiales. Tarifa desde ${TARIFA_BASE_SOLISTA_EUR} € y depósito de ${DEPOSITO_STRIPE_EUR} € deducible.`,
+    keywords: seoKeywords,
     alternates: { canonical: `${BASE_URL}/mariachis/${decoded}` },
   };
 }

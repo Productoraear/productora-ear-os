@@ -30,6 +30,10 @@ import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
+import {
+  ProviderNavigableReviews,
+  type ReviewItem,
+} from '@/components/providers/ProviderNavigableReviews';
 
 export const dynamic = 'force-dynamic';
 
@@ -209,6 +213,27 @@ export default async function ProviderDetailEditorialPage({
   const calendarHref = `/calendario/${encodeURIComponent(
     normalizeSlugToken(provider.category || 'servicios')
   )}/${encodeURIComponent(slug)}`;
+
+  const verifiedReviews: ReviewItem[] = (() => {
+    const raw = (provider as { reviews_list?: unknown }).reviews_list;
+    if (!Array.isArray(raw)) return [];
+    const out: ReviewItem[] = [];
+    for (const entry of raw) {
+      if (!entry || typeof entry !== 'object') continue;
+      const obj = entry as Record<string, unknown>;
+      const comment = typeof obj.comment === 'string' ? obj.comment.trim() : '';
+      if (!comment) continue;
+      out.push({
+        author: typeof obj.author === 'string' && obj.author.trim() ? obj.author.trim() : 'Cliente',
+        date: typeof obj.date === 'string' ? obj.date : '',
+        rating: typeof obj.rating === 'number' && obj.rating >= 1 && obj.rating <= 5 ? Math.round(obj.rating) : 5,
+        comment,
+        source: typeof obj.source === 'string' ? obj.source : 'Verificada',
+        verified: Boolean(obj.verified),
+      });
+    }
+    return out;
+  })();
 
   return (
     <main className="min-h-screen bg-[#080807] pt-24 pb-24 text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-black">
@@ -506,6 +531,17 @@ export default async function ProviderDetailEditorialPage({
               >
                 Abrir configurador en {provider.province || 'España'}
               </Link>
+            </div>
+          )}
+
+          {verifiedReviews.length > 0 && (
+            <div className="mt-8">
+              <ProviderNavigableReviews
+                providerName={publicName}
+                reviews={verifiedReviews}
+                rating={typeof provider.rating === 'number' ? provider.rating : 0}
+                reviewCount={typeof provider.reviews === 'number' ? provider.reviews : verifiedReviews.length}
+              />
             </div>
           )}
         </div>

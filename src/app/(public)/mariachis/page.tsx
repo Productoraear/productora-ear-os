@@ -29,6 +29,8 @@ import QuantumColibri from '@/components/brand/QuantumColibri';
 import IntegrityAuditBadge from '@/components/telemetry/IntegrityAuditBadge';
 import ThemeToggle from '@/components/layout/ThemeToggle';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
+import MariachiReviews from '@/components/mariachi/MariachiReviews';
+import TrustStats from '@/app/components/TrustStats';
 
 const CANONICAL_URL = 'https://productoraear.com/mariachis';
 
@@ -325,6 +327,12 @@ export default function MariachisPage() {
       {/* BLOQUE 3: ESCAPARATE ARTISTA DESTACADO (EDWIN AGUDELO — MARIACHI IMPERIAL) */}
       <section className="max-w-7xl mx-auto px-6 py-16">
         <MariachiEscaparateEdwin />
+      </section>
+
+      {/* BLOQUE 3b: TRANSPARENCIA OPERATIVA Y RESEÑAS CONTRASTADAS */}
+      <TrustStats />
+      <section className="max-w-7xl mx-auto px-6 py-16 border-t border-white/5">
+        <MariachiReviews />
       </section>
 
       {/* BLOQUE 4 & 5: CONSOLA DE DESPACHO UBER EN TIEMPO REAL & REPERTORIO */}
