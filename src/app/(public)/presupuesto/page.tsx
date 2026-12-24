@@ -23,6 +23,7 @@ import {
   type DynamicRoleContext,
 } from '@/components/presupuesto/DynamicRoleBreakdownPanel';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
+import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 
 export const dynamic = 'force-dynamic';
 
@@ -316,6 +317,8 @@ export default async function PresupuestoPage({
           initialQuoteToken={quoteTokenParam}
           initialSessionId={sessionIdParam}
         />
+
+        <IntentFaqAccordion vertical="bodas_eventos_gala" />
       </div>
     </main>
   );

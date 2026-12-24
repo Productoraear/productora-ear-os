@@ -17,6 +17,7 @@ import {
 } from '@/lib/providers/directory-search-server';
 import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
+import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
 
 export const dynamic = 'force-dynamic';
@@ -170,6 +171,9 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         />
       </div>
       <LocalConversionInsightsBlock stats={localStats} />
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <IntentFaqAccordion vertical="bodas_eventos_gala" />
+      </div>
     </>
   );
 }

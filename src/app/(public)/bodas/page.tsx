@@ -29,6 +29,8 @@ import VanguardFluidBackground from '@/components/sclass/VanguardFluidBackground
 import HolographicTiltCard from '@/components/sclass/HolographicTiltCard';
 import { WeddingTaxonomyExplorer } from '@/features/wedding/ui/WeddingTaxonomyExplorer';
 import { HanakuraZenWeddingLogin } from '@/components/wedding/HanakuraZenWeddingLogin';
+import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
+import { LocalBusinessSchema } from '@/app/components/seo/LocalBusinessSchema';
 
 // Marco cinematográfico del hero: imagen auténtica y emocional (Edwin Agudelo cantando a los novios en directo).
 const HERO_WEDDING_IMAGE =
@@ -641,6 +643,13 @@ export default function BodasPage() {
             ))}
           </div>
         </section>
+
+        <LocalBusinessSchema
+          city="España"
+          serviceName="Bodas y Celebraciones"
+          canonicalPath="/bodas"
+        />
+        <IntentFaqAccordion vertical="bodas_eventos_gala" />
 
       </div>
     </main>
