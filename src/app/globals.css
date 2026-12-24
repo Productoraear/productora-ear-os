@@ -494,7 +494,7 @@
     background-color: #FFEEC8;
     color: #050505;
     font-family: var(--font-montserrat);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.15em;
@@ -560,7 +560,7 @@
     border: 1px solid rgba(0, 229, 255, 0.3);
     color: var(--color-ear-cyan);
     font-family: var(--font-montserrat);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.15em;
@@ -1798,4 +1798,46 @@ textarea::placeholder {
 [data-theme='tide'] .tide-cta {
   background-color: var(--tide-ember);
   color: #FFFBF2;
+}
+
+/* ── Suelo Tipográfico Proporcional (mínimo absoluto 12px en toda la UI) ──
+ * Garantiza legibilidad WCAG sin tocar 875 archivos ni alterar layouts:
+ *   6px–10px  → 12px   (0.75rem)
+ *   11px      → 12.5px (0.78125rem)
+ *   text-xs   → 13px   (0.8125rem)
+ *   text-sm   → 14px   (0.875rem, nativo)
+ */
+.text-\[6px\],
+.text-\[7px\],
+.text-\[7\.5px\],
+.text-\[8px\],
+.text-\[8\.5px\],
+.text-\[9px\],
+.text-\[9\.5px\],
+.text-\[10px\] {
+  font-size: 0.75rem !important;
+}
+
+.text-\[11px\] {
+  font-size: 0.78125rem !important;
+}
+
+.text-xs {
+  font-size: 0.8125rem !important;
+}
+
+@media (min-width: 640px) {
+  .sm\:text-\[9px\],
+  .sm\:text-\[10px\] {
+    font-size: 0.75rem !important;
+  }
+  .sm\:text-\[11px\] {
+    font-size: 0.78125rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:text-\[11px\] {
+    font-size: 0.78125rem !important;
+  }
 }

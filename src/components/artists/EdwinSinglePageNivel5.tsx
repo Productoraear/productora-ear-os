@@ -99,9 +99,9 @@ export function EdwinSinglePageNivel5({
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#FFEEC8]">
             Roster Oficial · Productora EAR
           </p>
-          <h1 className="mt-2 font-serif text-5xl sm:text-7xl leading-[0.95] text-[#F4F1EA]">
+          <h2 className="mt-2 font-serif text-5xl sm:text-7xl leading-[0.95] text-[#F4F1EA]">
             {E.nombre}
-          </h1>
+          </h2>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#BDBAB3]">
             {chapter01?.subtitle || E.titular}
           </p>
