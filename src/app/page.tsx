@@ -35,16 +35,6 @@ export default async function Home(): Promise<React.JSX.Element> {
 
   return (
     <div className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807]">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-12 lg:px-16 pb-2">
-        <div className="border-y border-[#2B2A26] bg-[#11110F] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#BDBAB3]">
-          <span>
-            Precio claro desde el primer minuto: solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos, 0,50 €/km adicional) · sin pedir diez presupuestos.
-          </span>
-          <span>
-            Reserva protegida: fianza <strong className="text-[#FFFBF2]">100 €</strong> en Stripe (50 % en actuaciones directas de Edwin Agudelo) · enlace compartible <strong className="text-[#FFFBF2]">72 h</strong> · Centralita <strong className="text-[#FFEEC8]">+34 693 693 048</strong>
-          </span>
-        </div>
-      </div>
       <VarenoFeaturedShowcase
         config={varenoConfig}
         heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}

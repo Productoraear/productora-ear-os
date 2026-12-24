@@ -8,6 +8,7 @@ import { FocusPullFrame } from '@/components/ui/ViewfinderPrimitives';
 import {
   SceneRule,
 } from '@/components/home/SceneDirectorProvider';
+import { ScrollytellingCashTunnel } from '@/components/home/ScrollytellingCashTunnel';
 import {
   ALL_SECTOR_ITEMS,
   CORE_SEARCH_CATEGORIES,
@@ -295,18 +296,7 @@ export function VarenoFeaturedShowcase({
 
   return (
     <div className="bg-[#080807] text-[#FFFBF2]">
-      <div className="px-[20px] pt-4 min-[810px]:px-[48px] min-[1200px]:px-[64px]">
-        <SceneRule
-          scene={{
-            id: 'sc-01',
-            slug: 'sc-01-opening-hero',
-            label: 'OPENING · HERO',
-            ctaLabel: 'Diseñar presupuesto',
-            ctaHref: '/presupuesto?rol=boda',
-          }}
-        />
-      </div>
-      {/* 02 · HERO FULL-BLEED (1 img · 1 H1 · 1 H2 · 3 CTAs) */}
+      {/* 01 · HERO FULL-BLEED (1 img · 1 H1 · 1 H2 · 2 CTAs) */}
       <section
         id="hero-principal"
         aria-label="Productora EAR · Escaparate Principal"
@@ -390,6 +380,8 @@ export function VarenoFeaturedShowcase({
           )}
         </div>
       </section>
+
+      {config.showParallaxJourney && <ScrollytellingCashTunnel />}
 
       {/* 02 · CONCIERGE & RADAR DE DISPONIBILIDAD */}
       <div className="px-[20px] pt-8 min-[810px]:px-[48px] min-[1200px]:px-[64px]">

@@ -87,7 +87,7 @@ const ACTS: readonly CashTunnelAct[] = Object.freeze([
     slug: 'musica-directo',
     eyebrow: 'Acto 02 · Música en Directo',
     title: 'Solista de gala con la fecha blindada.',
-    body: 'Edwin Agudelo, voz y guitarra en directo. La tarifa nace del SSOT y el Reserva Garantizada deja la agenda cerrada en el instante en que se paga la fianza.',
+    body: 'Edwin Agudelo, voz y guitarra en directo. La tarifa oficial queda cerrada por contrato y la fianza deducible bloquea la fecha al instante.',
     metricLabel: 'Tarifa solista',
     metricValue: `${eur(TARIFA_BASE_SOLISTA_EUR)} – ${eur(TARIFA_ESTANDAR_SOLISTA_EUR)}`,
     image: '/images/cinematic/acto-02-directo.webp',

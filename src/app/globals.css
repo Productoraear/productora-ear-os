@@ -1754,11 +1754,17 @@ textarea::placeholder {
     transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .ear-public-media-item[data-af-inview='false'] {
-  filter: none;
+  filter: blur(6px);
+  opacity: 0.92;
 }
 .ear-public-media-item[data-af-inview='true'],
 .ear-public-media-item:hover {
-  filter: none;
+  filter: blur(0px);
+  opacity: 1;
+}
+#hero-principal .ear-public-media-item {
+  filter: none !important;
+  opacity: 1 !important;
 }
 .ear-public-media-item:hover {
   transition-duration: 0.2s;
