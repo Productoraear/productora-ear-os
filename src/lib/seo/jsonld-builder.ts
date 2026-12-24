@@ -1,3 +1,9 @@
+import {
+  CENTRALITA_EAR_OS,
+  DEPOSITO_STRIPE_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+
 /**
  * ════════════════════════════════════════════════════════════════════════════
  * EAR OS · RFC-004 BLOQUE 1 — SERIALIZADOR SEGURO DE JSON-LD
@@ -62,5 +68,66 @@ export function buildBreadcrumbJsonLd(items: readonly BreadcrumbEntry[]): JsonLd
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+export interface ServiceBreadcrumbGraphInput {
+  readonly breadcrumbs: readonly BreadcrumbEntry[];
+  readonly serviceName: string;
+  readonly serviceDescription: string;
+  readonly canonicalUrl: string;
+  readonly areaServed: string;
+  readonly minPriceEur?: number;
+  readonly priceCurrency?: 'EUR';
+}
+
+/**
+ * Construye un `@graph` limpio con exactamente 2 nodos únicos (`BreadcrumbList` + `Service`)
+ * leyendo precios y centralita desde el SSOT en solo lectura. Cero reseñas inventadas.
+ */
+export function buildServiceBreadcrumbGraph(input: ServiceBreadcrumbGraphInput): JsonLdObject {
+  const priceEur =
+    typeof input.minPriceEur === 'number' && Number.isFinite(input.minPriceEur) && input.minPriceEur > 0
+      ? input.minPriceEur
+      : TARIFA_BASE_SOLISTA_EUR;
+  const currency = input.priceCurrency ?? 'EUR';
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: input.breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      },
+      {
+        '@type': 'Service',
+        '@id': `${input.canonicalUrl}#service`,
+        name: input.serviceName,
+        description: input.serviceDescription,
+        url: input.canonicalUrl,
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: input.areaServed,
+        },
+        provider: {
+          '@type': 'Organization',
+          name: 'Productora EAR',
+          telephone: CENTRALITA_EAR_OS,
+        },
+        offers: {
+          '@type': 'Offer',
+          url: input.canonicalUrl,
+          priceCurrency: currency,
+          price: priceEur.toFixed(2),
+          availability: 'https://schema.org/InStock',
+          description: `Tarifa desde ${priceEur} € con fianza deducible de ${DEPOSITO_STRIPE_EUR} € en Stripe.`,
+        },
+      },
+    ],
   };
 }

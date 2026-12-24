@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDown,
@@ -690,6 +691,17 @@ export default function PresupuestoExperienceShell({
         {activePath === 'detallado' && detailedSlot ? (
           <div className="min-w-0 space-y-4">{detailedSlot}</div>
         ) : null}
+      </div>
+
+      {/* Efecto Cascada™: enlace discreto hacia /afiliados */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-mono text-zinc-400">
+        <span>¿Organizas bodas, gestionas una finca o recomiendas proveedores?</span>
+        <Link
+          href="/afiliados?sub1=presupuesto"
+          className="text-[#FFEEC8] hover:underline underline-offset-4 transition-colors"
+        >
+          Conoce el programa de colaboradores →
+        </Link>
       </div>
     </div>
   );

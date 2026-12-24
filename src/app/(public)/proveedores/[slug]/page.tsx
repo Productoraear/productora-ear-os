@@ -36,6 +36,7 @@ import {
 } from '@/components/providers/ProviderNavigableReviews';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
+import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
 
 export const dynamic = 'force-dynamic';
 
@@ -245,6 +246,21 @@ export default async function ProviderDetailEditorialPage({
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildBreadcrumbJsonLd([
+              { name: 'Inicio', url: 'https://www.productoraear.com/' },
+              { name: 'Proveedores', url: 'https://www.productoraear.com/proveedores' },
+              {
+                name: publicName,
+                url: `https://www.productoraear.com/proveedores/${encodeURIComponent(slug)}`,
+              },
+            ]),
+          ),
+        }}
+      />
 
       {/* 01 · EL ESPACIO / PRESENTACIÓN */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -353,6 +369,7 @@ export default async function ProviderDetailEditorialPage({
                   province={provider.province || undefined}
                   vertical={normalizeSlugToken(provider.category || 'proveedor')}
                   entitySlug={slug}
+                  step="provider_detail_hero"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Phone, ShieldCheck, XCircle } from 'lucide-react';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
@@ -275,13 +276,20 @@ export function BeliefLadderBand({
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}
-          <a
+          <MariachiCtaLink
             href={TEL_HREF}
+            channel="call"
+            intent={`belief_ladder_call_${vertical}`}
+            surface="inline"
+            origin={`/${vertical}`}
+            vertical={vertical}
+            province={locationLabel}
+            step="belief_ladder"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-black/40 px-4 py-2.5 font-mono text-xs text-[#F4F1EA] transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
           >
             <Phone className="h-3.5 w-3.5 text-[#FFEEC8]" aria-hidden="true" />
             <span>{CENTRALITA_DISPLAY}</span>
-          </a>
+          </MariachiCtaLink>
         </div>
       </div>
 
@@ -333,6 +341,16 @@ export function BeliefLadderBand({
             </p>
           </div>
         ))}
+      </div>
+      {/* Efecto Cascada™: bucle discreto hacia /afiliados */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-mono text-[#BDBAB3]">
+        <span>¿Recomiendas eventos o conoces una finca o artista?</span>
+        <Link
+          href={`/afiliados?sub1=${encodeURIComponent(vertical)}`}
+          className="text-[#FFEEC8] hover:underline underline-offset-4 transition-colors"
+        >
+          Programa de colaboradores →
+        </Link>
       </div>
     </section>
   );

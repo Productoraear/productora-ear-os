@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import BodasProvinciaLanding from '@/components/bodas/BodasProvinciaLanding';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
+import { buildServiceBreadcrumbGraph, serializeJsonLd } from '@/lib/seo/jsonld-builder';
 
 export const dynamic = 'force-static';
 
@@ -30,8 +31,24 @@ export default async function Page(props: { params: Promise<{ provincia: string 
   const { provincia } = await props.params;
   const prov = PROVINCIAS_52_GRAPH[provincia];
   if (!prov) notFound();
+  const canonicalUrl = `https://www.productoraear.com/bodas/${provincia}`;
+  const geoGraph = buildServiceBreadcrumbGraph({
+    breadcrumbs: [
+      { name: 'Inicio', url: 'https://www.productoraear.com/' },
+      { name: 'Bodas', url: 'https://www.productoraear.com/bodas' },
+      { name: `Bodas en ${prov.name}`, url: canonicalUrl },
+    ],
+    serviceName: `Bodas y Producción en ${prov.name}`,
+    serviceDescription: `Organiza tu boda en ${prov.name}: DJ, música en directo, sonido profesional y fincas con presupuesto cerrado y reserva online.`,
+    canonicalUrl,
+    areaServed: prov.name,
+  });
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(geoGraph) }}
+      />
       <BodasProvinciaLanding provincia={provincia} />
       <div className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-16">
         <BeliefLadderBand vertical="boda" locationLabel={prov.name} />

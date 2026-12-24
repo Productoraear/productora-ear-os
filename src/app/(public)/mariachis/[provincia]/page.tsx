@@ -30,6 +30,7 @@ import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
+import { buildServiceBreadcrumbGraph, serializeJsonLd } from '@/lib/seo/jsonld-builder';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com';
@@ -345,49 +346,24 @@ export default async function MariachiOccasionOrProvincePage({
     category: 'Música',
     categoryLabel: 'Mariachis y Música en Directo',
   });
-  const provinceJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'MusicGroup',
-        name: `Mariachi Productora EAR en ${provinceName}`,
-        url: `${BASE_URL}/artistas/edwin-agudelo`,
-        areaServed: provinceName,
-      },
-      {
-        '@type': 'Service',
-        name: `Contratación de Mariachis en ${provinceName}`,
-        url: `${BASE_URL}/mariachis/${decoded}`,
-        provider: {
-          '@type': 'Organization',
-          name: 'Productora EAR',
-          telephone: `+${cleanDigits}`,
-        },
-        ...(localStats.canEmitAggregateRating && localStats.averageRating !== null
-          ? {
-              aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: localStats.averageRating.toFixed(1),
-                reviewCount: localStats.reviewCount,
-              },
-            }
-          : {}),
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'EUR',
-          price: TARIFA_BASE_SOLISTA_EUR.toFixed(2),
-          availability: 'https://schema.org/InStock',
-        },
-      },
+  const provinceCanonicalUrl = `${BASE_URL}/mariachis/${decoded}`;
+  const provinceJsonLd = buildServiceBreadcrumbGraph({
+    breadcrumbs: [
+      { name: 'Inicio', url: `${BASE_URL}/` },
+      { name: 'Mariachis', url: `${BASE_URL}/mariachis` },
+      { name: `Mariachis en ${provinceName}`, url: provinceCanonicalUrl },
     ],
-  };
+    serviceName: `Contratación de Mariachis en ${provinceName}`,
+    serviceDescription: `Contratación de mariachi profesional en ${provinceName} con Edwin Agudelo y formaciones oficiales. Tarifa desde ${TARIFA_BASE_SOLISTA_EUR} € y depósito deducible.`,
+    canonicalUrl: provinceCanonicalUrl,
+    areaServed: provinceName,
+  });
 
   return (
     <main className="min-h-screen bg-[#080807] text-[#F4F1EA] pt-28 pb-24 px-5 sm:px-8">
       <script
         type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(provinceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(provinceJsonLd) }}
       />
       <div className="mx-auto max-w-5xl space-y-10">
         <header className="space-y-4 border-b border-white/10 pb-8">
@@ -425,6 +401,7 @@ export default async function MariachiOccasionOrProvincePage({
               province={provinceName}
               vertical="mariachi"
               entitySlug={decoded}
+              step="mariachi_province_hero"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs font-mono text-emerald-300"

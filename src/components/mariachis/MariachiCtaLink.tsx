@@ -20,6 +20,7 @@ export interface MariachiCtaLinkProps {
   vertical?: string;
   entitySlug?: string;
   urgency?: LeadUrgency;
+  step?: string;
   target?: React.HTMLAttributeAnchorTarget;
   rel?: string;
   className?: string;
@@ -75,6 +76,7 @@ function dispatchLeadIntentBeacon(params: {
   vertical?: string;
   entitySlug?: string;
   urgency?: LeadUrgency;
+  step?: string;
 }): void {
   if (typeof window === 'undefined') return;
   const safeOrigin = /^\/[A-Za-z0-9\-._~/%]*$/.test(params.origin) ? params.origin : '/';
@@ -104,6 +106,9 @@ function dispatchLeadIntentBeacon(params: {
   }
 
   if (params.urgency) body.urgency = params.urgency;
+
+  const safeStep = sanitizeToken(params.step, 40, /^[a-z0-9_-]+$/);
+  if (safeStep) body.step = safeStep;
 
   const payload = JSON.stringify(body);
 
@@ -136,6 +141,7 @@ export default function MariachiCtaLink({
   vertical,
   entitySlug,
   urgency,
+  step,
   target,
   rel,
   className,
@@ -165,6 +171,7 @@ export default function MariachiCtaLink({
           vertical,
           entitySlug,
           urgency,
+          step,
         });
       }}
     >
