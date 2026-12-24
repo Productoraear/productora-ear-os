@@ -1844,16 +1844,25 @@ export async function POST(req: Request): Promise<NextResponse> {
         const geminiText = result.response.text().trim();
         if (geminiText.length > 0) {
           // Post-validación matemática (Regla 138): si hay cotización determinista y el texto
-          // alucina un suplemento de 80 € o un total erróneo (ej. 430 € cuando total=350 €),
-          // descartar respuesta de LLM para usar el desglose determinista exacto.
+          // alucina un suplemento de 80 € (cuando hotel=0) U omite el total/suplemento obligatorio,
+          // descartar respuesta de LLM para garantizar el desglose determinista exacto.
           let mathMismatch = false;
           if (calculatedQuote && mentionsEdwinEntity) {
             const citedTotal = calculatedQuote.total;
             const forbiddenHotelTotal =
               calculatedQuote.hotel === 0 ? Math.round(citedTotal + 80) : -1;
-            const euroNums = Array.from(geminiText.matchAll(/(\d{3,4}(?:[.,]\d{1,2})?)\s*(?:€|euros?)/gi))
+            const euroNums = Array.from(geminiText.matchAll(/(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|euros?)/gi))
               .map((m) => Number(m[1].replace(',', '.')));
             if (forbiddenHotelTotal > 0 && euroNums.some((n) => Math.abs(n - forbiddenHotelTotal) < 0.5)) {
+              mathMismatch = true;
+            }
+            if (!euroNums.some((n) => Math.abs(n - citedTotal) < 0.5)) {
+              mathMismatch = true;
+            }
+            if (calculatedQuote.hotel > 0 && !euroNums.some((n) => Math.abs(n - calculatedQuote.hotel) < 0.5)) {
+              mathMismatch = true;
+            }
+            if (calculatedQuote.logistica > 0 && !euroNums.some((n) => Math.abs(n - calculatedQuote.logistica) < 0.5)) {
               mathMismatch = true;
             }
           }
@@ -2072,6 +2081,43 @@ export async function POST(req: Request): Promise<NextResponse> {
             `[💬 Hablar con producción por WhatsApp (+34 693 693 048) ➔](${waUrl})`
           : `${contextLine}${consultation.nextQuestion}\n\n` +
             `[💬 Hablar con producción por WhatsApp (+34 693 693 048) ➔](${waUrl})`;
+      }
+    }
+
+    // Blindaje final determinista para cualquier ruta (Gemini / DeepSeek / planner / fallback):
+    // cuando exista cotización cerrada de logistics-pricer, impedir que se omitan Base,
+    // Desplazamiento, Suplemento hotel/nocturnidad (si aplica) o TOTAL en €.
+    const ctxKind: string = pageContext.kind;
+    if (
+      calculatedQuote &&
+      !isAvailabilityLookupOnly &&
+      !isFincaContext &&
+      ctxKind !== 'provider' &&
+      ctxKind !== 'venue'
+    ) {
+      const fmtEur = (n: number): string => (n % 1 === 0 ? String(n) : n.toFixed(2));
+      const cleanBase = fmtEur(calculatedQuote.base);
+      const cleanLogistica = fmtEur(calculatedQuote.logistica);
+      const cleanHotel = fmtEur(calculatedQuote.hotel);
+      const cleanTotal = fmtEur(calculatedQuote.total);
+      const hasTotal = new RegExp(`(?<!\\d)${cleanTotal.replace('.', '[.,]')}(?!\\d)`).test(aiReply);
+      const hasBase = new RegExp(`(?<!\\d)${cleanBase.replace('.', '[.,]')}(?!\\d)`).test(aiReply);
+      const hasLogistica = new RegExp(`(?<!\\d)${cleanLogistica.replace('.', '[.,]')}(?!\\d)`).test(aiReply);
+      const hasHotel =
+        calculatedQuote.hotel <= 0 ||
+        new RegExp(`(?<!\\d)${cleanHotel.replace('.', '[.,]')}(?!\\d)`).test(aiReply);
+
+      if (!hasTotal || !hasBase || !hasLogistica || !hasHotel) {
+        const hotelLine =
+          calculatedQuote.hotel > 0
+            ? `• **Suplemento hotel/nocturnidad:** **${cleanHotel} €** (aplica por fin >= 01:00 o distancia > ${LOGISTICA_KM_HOTEL} km)\n`
+            : '';
+        aiReply +=
+          `\n\n**Desglose determinista oficial:**\n` +
+          `• **Base:** **${cleanBase} €**\n` +
+          `• **Desplazamiento (${distanceKm ?? 0} km desde Hub Méntrida):** **${cleanLogistica} €**\n` +
+          hotelLine +
+          `• **TOTAL:** **${cleanTotal} €** · Señal deducible: **${DEPOSITO_STRIPE_EUR} €**`;
       }
     }
 
