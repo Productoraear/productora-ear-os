@@ -29,6 +29,7 @@ import {
 import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com';
@@ -403,7 +404,7 @@ export default async function MariachiOccasionOrProvincePage({
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href="/presupuesto?artista=edwin-agudelo"
+              href={`/presupuesto?artista=edwin-agudelo&vertical=mariachi&provincia=${encodeURIComponent(provinceName)}&province=${encodeURIComponent(provinceName)}&entitySlug=${encodeURIComponent(decoded)}`}
               className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807]"
             >
               Calcular presupuesto en {provinceName}
@@ -415,14 +416,21 @@ export default async function MariachiOccasionOrProvincePage({
             >
               Ver Edwin Agudelo
             </Link>
-            <a
+            <MariachiCtaLink
               href={waHref}
+              channel="whatsapp"
+              intent="mariachi_province_wa"
+              surface="inline"
+              origin={`/mariachis/${decoded}`}
+              province={provinceName}
+              vertical="mariachi"
+              entitySlug={decoded}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs font-mono text-emerald-300"
             >
               Centralita {CENTRALITA_EAR_OS}
-            </a>
+            </MariachiCtaLink>
           </div>
         </header>
 

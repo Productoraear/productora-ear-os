@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /**
- * Esquema estricto de intención de lead (cero PII: sin teléfonos, emails ni nombres).
+ * Esquema estricto de intención de lead (cero PII: sin teléfonos, emails, nombres ni texto libre).
  */
 const LeadIntentSchema = z
   .object({
@@ -16,6 +16,20 @@ const LeadIntentSchema = z
     intent: z.string().trim().min(2).max(80).regex(/^[a-zA-Z0-9_.-]+$/).optional(),
     surface: z.enum(['floating_cta', 'mobile_dock', 'inline']).optional(),
     origin: z.string().trim().min(1).max(180).regex(/^\/[A-Za-z0-9\-._~/%]*$/).optional(),
+    urgency: z.enum(['alta', 'media', 'exploracion']).optional(),
+    whyNow: z
+      .enum([
+        'fecha_proxima',
+        'bloquear_sabado',
+        'comparando_opciones',
+        'presupuesto_interno',
+        'evento_corporativo',
+      ])
+      .optional(),
+    vertical: z.string().trim().min(2).max(40).regex(/^[a-z0-9_-]+$/).optional(),
+    province: z.string().trim().min(2).max(60).regex(/^[a-zA-ZÀ-ÿ0-9\s_-]+$/).optional(),
+    entitySlug: z.string().trim().min(2).max(100).regex(/^[a-z0-9_-]+$/).optional(),
+    step: z.string().trim().min(2).max(40).regex(/^[a-z0-9_-]+$/).optional(),
   })
   .strict();
 
@@ -42,6 +56,12 @@ export async function POST(req: Request): Promise<NextResponse> {
     intent: parsed.data.intent ?? null,
     surface: parsed.data.surface ?? null,
     origin: parsed.data.origin ?? parsed.data.url ?? '/',
+    urgency: parsed.data.urgency ?? null,
+    whyNow: parsed.data.whyNow ?? null,
+    vertical: parsed.data.vertical ?? null,
+    province: parsed.data.province ?? null,
+    entitySlug: parsed.data.entitySlug ?? null,
+    step: parsed.data.step ?? null,
     timestamp: new Date().toISOString(),
   });
 

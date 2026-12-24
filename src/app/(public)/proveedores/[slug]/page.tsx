@@ -35,6 +35,7 @@ import {
   type ReviewItem,
 } from '@/components/providers/ProviderNavigableReviews';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
+import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -343,15 +344,22 @@ export default async function ProviderDetailEditorialPage({
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <a
+                <MariachiCtaLink
                   href={whatsappUrl}
+                  channel="whatsapp"
+                  intent="provider_detail_wa"
+                  surface="inline"
+                  origin={`/proveedores/${slug}`}
+                  province={provider.province || undefined}
+                  vertical={normalizeSlugToken(provider.category || 'proveedor')}
+                  entitySlug={slug}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"
                 >
                   Solicitar disponibilidad a Productora EAR
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </MariachiCtaLink>
                 <Link
                   href={calendarHref}
                   className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFBF2] transition hover:border-[#FFEEC8]/60"
@@ -527,7 +535,7 @@ export default async function ProviderDetailEditorialPage({
                 </p>
               </div>
               <Link
-                href={`/presupuesto?provincia=${encodeURIComponent(provider.province || '')}&proveedor=${encodeURIComponent(slug)}`}
+                href={`/presupuesto?provincia=${encodeURIComponent(provider.province || '')}&province=${encodeURIComponent(provider.province || '')}&vertical=${encodeURIComponent(normalizeSlugToken(provider.category || 'proveedor'))}&proveedor=${encodeURIComponent(slug)}&entitySlug=${encodeURIComponent(slug)}`}
                 className="inline-flex items-center justify-center rounded-[2px] bg-white/10 px-4 py-2 text-xs font-semibold text-[#FFFBF2] hover:bg-white/20"
               >
                 Abrir configurador en {provider.province || 'España'}

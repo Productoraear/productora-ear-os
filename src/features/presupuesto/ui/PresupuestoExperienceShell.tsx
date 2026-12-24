@@ -25,6 +25,74 @@ import {
   readConfiguratorDraft,
   updateConfiguratorDraft,
 } from '@/lib/presupuesto/shared-selection-store';
+import {
+  DEPOSITO_STRIPE_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
+} from '@/lib/constants/ear-os-ssot';
+
+type LeadUrgencyOption = 'alta' | 'media' | 'exploracion';
+type WhyNowOption =
+  | 'fecha_proxima'
+  | 'bloquear_sabado'
+  | 'comparando_opciones'
+  | 'presupuesto_interno'
+  | 'evento_corporativo';
+
+const URGENCY_CHOICES: readonly {
+  readonly id: WhyNowOption;
+  readonly urgency: LeadUrgencyOption;
+  readonly label: string;
+}[] = [
+  { id: 'fecha_proxima', urgency: 'alta', label: 'Fecha próxima (< 30 días)' },
+  { id: 'bloquear_sabado', urgency: 'alta', label: 'Quiero asegurar sábado' },
+  { id: 'presupuesto_interno', urgency: 'media', label: 'Validar con pareja / dirección' },
+  { id: 'comparando_opciones', urgency: 'exploracion', label: 'Solo explorando opciones' },
+];
+
+function sendQualificationBeacon(payload: {
+  urgency: LeadUrgencyOption;
+  whyNow: WhyNowOption;
+  vertical?: string;
+  province?: string;
+  entitySlug?: string;
+}): void {
+  if (typeof window === 'undefined') return;
+  const body: Record<string, string> = {
+    event: 'urgency_selected',
+    origin: '/presupuesto',
+    url: '/presupuesto',
+    step: 'paso_01_cualificacion',
+    urgency: payload.urgency,
+    whyNow: payload.whyNow,
+  };
+  if (payload.vertical && /^[a-z0-9_-]{2,40}$/.test(payload.vertical)) {
+    body.vertical = payload.vertical;
+  }
+  if (payload.province && /^[a-zA-ZÀ-ÿ0-9\s_-]{2,60}$/.test(payload.province)) {
+    body.province = payload.province;
+  }
+  if (payload.entitySlug && /^[a-z0-9_-]{2,100}$/.test(payload.entitySlug)) {
+    body.entitySlug = payload.entitySlug;
+  }
+  const serialized = JSON.stringify(body);
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      const sent = navigator.sendBeacon(
+        '/api/telemetry/lead-intent',
+        new Blob([serialized], { type: 'application/json' }),
+      );
+      if (sent) return;
+    }
+  } catch {
+    // fallback keepalive
+  }
+  void fetch('/api/telemetry/lead-intent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: serialized,
+    keepalive: true,
+  }).catch(() => {});
+}
 
 export type PresupuestoPathId = 'rapido' | 'estilo' | 'detallado';
 
@@ -77,6 +145,13 @@ export default function PresupuestoExperienceShell({
   const [preselectionState, setPreselectionState] = useState<
     'pending' | 'confirmed' | 'cleared'
   >('pending');
+  const [selectedWhyNow, setSelectedWhyNow] = useState<WhyNowOption | null>(null);
+  const [handoffContext, setHandoffContext] = useState<{
+    province?: string;
+    vertical?: string;
+    entitySlug?: string;
+    eventDate?: string;
+  }>({});
 
   const heroRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -86,6 +161,26 @@ export default function PresupuestoExperienceShell({
     const draft = readConfiguratorDraft();
     if (draft?.optionMode) {
       setSelectedOptionMode(draft.optionMode);
+    }
+    if (typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      const province = (sp.get('province') || sp.get('provincia') || preselection?.province || '').trim().slice(0, 60);
+      const vertical = (sp.get('vertical') || sp.get('rol') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+      const entitySlug = (sp.get('entitySlug') || sp.get('proveedor') || sp.get('artista') || preselection?.slug || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 100);
+      const eventDate = (sp.get('eventDate') || sp.get('fecha') || '').trim().slice(0, 20);
+      const nextCtx = {
+        ...(province ? { province } : {}),
+        ...(vertical ? { vertical } : {}),
+        ...(entitySlug ? { entitySlug } : {}),
+        ...(eventDate ? { eventDate } : {}),
+      };
+      setHandoffContext(nextCtx);
+      if (province || entitySlug) {
+        updateConfiguratorDraft({
+          ...(province ? { province } : {}),
+          ...(entitySlug ? { preselectedSlug: entitySlug } : {}),
+        });
+      }
     }
     if (preselection) {
       if (
@@ -275,6 +370,94 @@ export default function PresupuestoExperienceShell({
             >
               Ver opciones de presupuesto <ArrowDown size={15} aria-hidden="true" />
             </a>
+          </div>
+
+          {/* Orden de presentación por tipo de oferta + Handoff sin repetición */}
+          <div
+            data-ear-module="offer-presentation-order"
+            className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#0b0b0d] p-4 text-left space-y-3"
+          >
+            {handoffContext.vertical === 'mariachi' || preselection?.kind === 'artista' ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
+                  Servicio acotado · Tarifa visible desde {TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)
+                </span>
+                <span className="text-zinc-300">
+                  Fianza deducible {DEPOSITO_STRIPE_EUR} € en Stripe · Validez 72 h
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
+                  Pack multi-servicio · Alcance y garantía primero
+                </span>
+                <span className="text-zinc-300">
+                  Contrato único · Seguro RC · Desglose cerrado antes de reservar
+                </span>
+              </div>
+            )}
+
+            {(handoffContext.province || handoffContext.vertical || handoffContext.eventDate || handoffContext.entitySlug) && (
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono text-zinc-300">
+                <span className="text-zinc-400">Datos conservados:</span>
+                {handoffContext.province && (
+                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                    {handoffContext.province}
+                  </span>
+                )}
+                {handoffContext.vertical && (
+                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                    {handoffContext.vertical}
+                  </span>
+                )}
+                {handoffContext.eventDate && (
+                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                    {handoffContext.eventDate}
+                  </span>
+                )}
+                {handoffContext.entitySlug && (
+                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFEEC8]">
+                    {handoffContext.entitySlug}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Cualificación ligera opcional (0 PII, no bloqueante) */}
+            <div className="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="text-xs font-mono text-zinc-400">
+                ¿Por qué ahora? (opcional):
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {URGENCY_CHOICES.map((choice) => {
+                  const active = selectedWhyNow === choice.id;
+                  return (
+                    <button
+                      key={choice.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedWhyNow(choice.id);
+                        sendQualificationBeacon({
+                          urgency: choice.urgency,
+                          whyNow: choice.id,
+                          vertical: handoffContext.vertical,
+                          province: handoffContext.province,
+                          entitySlug: handoffContext.entitySlug,
+                        });
+                      }}
+                      className={`rounded-lg border px-2.5 py-1 text-xs font-mono transition-colors cursor-pointer ${
+                        active
+                          ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#080807] font-bold'
+                          : 'border-white/15 bg-white/5 text-zinc-300 hover:border-[#FFEEC8]/50 hover:text-white'
+                      }`}
+                    >
+                      {choice.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </motion.div>
       </section>
