@@ -34,6 +34,7 @@ import {
   ProviderNavigableReviews,
   type ReviewItem,
 } from '@/components/providers/ProviderNavigableReviews';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 export const dynamic = 'force-dynamic';
 
@@ -544,6 +545,13 @@ export default async function ProviderDetailEditorialPage({
               />
             </div>
           )}
+
+          <div className="mt-8">
+            <BeliefLadderBand
+              vertical="proveedor_ficha"
+              locationLabel={provider.province || undefined}
+            />
+          </div>
         </div>
       </section>
     </main>

@@ -31,6 +31,7 @@ import { WeddingTaxonomyExplorer } from '@/features/wedding/ui/WeddingTaxonomyEx
 import { HanakuraZenWeddingLogin } from '@/components/wedding/HanakuraZenWeddingLogin';
 import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 import { LocalBusinessSchema } from '@/app/components/seo/LocalBusinessSchema';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 // Marco cinematográfico del hero: imagen auténtica y emocional (Edwin Agudelo cantando a los novios en directo).
 const HERO_WEDDING_IMAGE =
@@ -649,6 +650,7 @@ export default function BodasPage() {
           serviceName="Bodas y Celebraciones"
           canonicalPath="/bodas"
         />
+        <BeliefLadderBand vertical="boda" />
         <IntentFaqAccordion vertical="bodas_eventos_gala" />
 
       </div>

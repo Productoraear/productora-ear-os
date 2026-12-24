@@ -20,6 +20,7 @@ import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsigh
 import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
 import { CATERING_BRASAS_SEMANTIC_MATRIX } from '@/lib/constants/catering-seo';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 export const dynamic = 'force-dynamic';
 
@@ -197,7 +198,11 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         />
       </div>
       <LocalConversionInsightsBlock stats={localStats} />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-6 pb-8">
+        <BeliefLadderBand
+          vertical="proveedor_ficha"
+          locationLabel={initialProvince || undefined}
+        />
         <IntentFaqAccordion vertical="bodas_eventos_gala" />
       </div>
     </>

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import BodasProvinciaLanding from '@/components/bodas/BodasProvinciaLanding';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 export const dynamic = 'force-static';
 
@@ -27,6 +28,14 @@ export async function generateMetadata(props: { params: Promise<{ provincia: str
 }
 export default async function Page(props: { params: Promise<{ provincia: string }> }) {
   const { provincia } = await props.params;
-  if (!PROVINCIAS_52_GRAPH[provincia]) notFound();
-  return <BodasProvinciaLanding provincia={provincia} />;
+  const prov = PROVINCIAS_52_GRAPH[provincia];
+  if (!prov) notFound();
+  return (
+    <>
+      <BodasProvinciaLanding provincia={provincia} />
+      <div className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-16">
+        <BeliefLadderBand vertical="boda" locationLabel={prov.name} />
+      </div>
+    </>
+  );
 }

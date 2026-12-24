@@ -31,6 +31,7 @@ import ThemeToggle from '@/components/layout/ThemeToggle';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import MariachiReviews from '@/components/mariachi/MariachiReviews';
 import TrustStats from '@/app/components/TrustStats';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 const CANONICAL_URL = 'https://productoraear.com/mariachis';
 
@@ -331,6 +332,9 @@ export default function MariachisPage() {
 
       {/* BLOQUE 3b: TRANSPARENCIA OPERATIVA Y RESEÑAS CONTRASTADAS */}
       <TrustStats />
+      <section className="max-w-7xl mx-auto px-6 py-12 border-t border-white/5">
+        <BeliefLadderBand vertical="mariachi" />
+      </section>
       <section className="max-w-7xl mx-auto px-6 py-16 border-t border-white/5">
         <MariachiReviews />
       </section>

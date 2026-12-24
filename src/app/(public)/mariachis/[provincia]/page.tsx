@@ -28,6 +28,7 @@ import {
 } from '@/lib/mariachi/mariachiLandingCatalog';
 import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
 import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || 'https://www.productoraear.com';
@@ -426,6 +427,8 @@ export default async function MariachiOccasionOrProvincePage({
         </header>
 
         <LocalConversionInsightsBlock stats={localStats} />
+
+        <BeliefLadderBand vertical="mariachi" locationLabel={provinceName} />
 
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-[#FFFBF2]">
