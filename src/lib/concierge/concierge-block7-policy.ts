@@ -178,10 +178,17 @@ export function sanitizeConciergePublicReply(
     return reply.trim();
   }
   let cleaned = reply
+    .replace(/\bPrice-?Lock\b/gi, 'señal deducible')
     .replace(/\bS-Class\b/gi, 'de alta gama')
     .replace(/\bSSOT\b/gi, 'tarifa oficial')
     .replace(/\bSHA-256\b/gi, 'verificación segura')
+    .replace(/\bSplit\s+Soberano\b/gi, 'reparto transparente')
     .replace(/\bW\/pax\b/gi, 'potencia calibrada')
+    .replace(/\bdB\s*SPL\b/gi, 'nivel sonoro calibrado')
+    .replace(/\bLey\s+37\/2003\b/gi, 'normativa acústica')
+    .replace(/\brider\s+ac[uú]stico\b/gi, 'ficha de sonido')
+    .replace(/\bCAD\s*2D\b/gi, 'diseño de mesas')
+    .replace(/\bLCSP\b/gi, 'contratación pública')
     .replace(/\bOtzarreta\b/gi, 'Ezkertza Berria')
     .replace(/\bZarautz\b/gi, 'Derio (Bizkaia)')
     .replace(/\bPENDING_ACK\b/gi, 'pendiente de confirmación')

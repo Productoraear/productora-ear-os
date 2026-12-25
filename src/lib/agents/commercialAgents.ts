@@ -12,7 +12,6 @@ import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 // ─── Anclas de dominio (División Comercial) ─────────────────────────────────
 const VENUE_FEE_PER_PAX_EUR = 5;
 const FINCA_REFERRAL_PCT = 15;
-const RANCHERA_EXCLUSIVA_EUR = 180;
 
 /** 1. lead-intake-dispatcher: enruta el lead y califica para cierre. */
 const leadIntakeDispatcherHandler: AgentHandler = async (msg): Promise<import('./agentBus').AgentReply> => {
@@ -29,7 +28,7 @@ const leadIntakeDispatcherHandler: AgentHandler = async (msg): Promise<import('.
   });
 
   const followUps: FollowUp[] = [];
-  if (budget >= 500) {
+  if (budget >= 500 && Boolean(msg.payload.readyToBook)) {
     followUps.push({
       to: 'sales-closer',
       intent: 'prepare_price_lock',
@@ -39,31 +38,27 @@ const leadIntakeDispatcherHandler: AgentHandler = async (msg): Promise<import('.
 
   return {
     ok: true,
-    summary: `Lead de ${clientName} enrutado a n8n y ${budget >= 500 ? 'calificado para cierre' : 'registrado en CRM'}.`,
+    summary: `Lead de ${clientName} enrutado a n8n y ${budget >= 500 && Boolean(msg.payload.readyToBook) ? 'calificado para cierre' : 'registrado en CRM'}.`,
     followUps,
   };
 };
 
-/** 2. retention-reactivator: oferta de fidelización escalonada. */
+/** 2. retention-reactivator: reactivación sin descuentos (solo valor y prioridad de agenda). */
 const retentionReactivatorHandler: AgentHandler = async (msg): Promise<import('./agentBus').AgentReply> => {
   const clientName = String(msg.payload.clientName ?? 'Cliente');
   const daysSinceLastBooking = Number(msg.payload.daysSinceLastBooking ?? 180);
-  const lastSpendEur = Number(msg.payload.lastSpendEur ?? 0);
-
-  const discountPct = daysSinceLastBooking >= 365 ? 10 : daysSinceLastBooking >= 180 ? 5 : 0;
-  const discountEur = roundEur((lastSpendEur * discountPct) / 100);
 
   void dispatchToN8n('retention-reactivation', {
     clientName,
     daysSinceLastBooking,
-    discountPct,
-    discountEur,
+    discountPct: 0,
+    discountEur: 0,
     timestamp: msg.createdAt,
   });
 
   return {
     ok: true,
-    summary: `Reactivación de ${clientName}: ${discountPct}% de descuento fidelidad (${discountEur} €) tras ${daysSinceLastBooking} días.`,
+    summary: `Reactivación de ${clientName}: seguimiento de cortesía sin descuento tras ${daysSinceLastBooking} días (tarifa oficial intacta).`,
   };
 };
 
@@ -100,7 +95,7 @@ const crossSellOrchestratorHandler: AgentHandler = async (msg): Promise<import('
 
   const upsells: string[] = [];
   if (baseService.toLowerCase().includes('solista')) {
-    upsells.push(`Ranchera exclusiva personalizada (${RANCHERA_EXCLUSIVA_EUR} €)`);
+    upsells.push('Ranchera exclusiva personalizada (tarifa a confirmar por producción)');
     upsells.push('Upgrade a Mariachi de Gala (6 integrantes)');
   }
   if (pax >= 80) upsells.push('Cuarteto de Gala / Trío Sinfónico');

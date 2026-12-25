@@ -10,6 +10,7 @@
  */
 
 import { KNOWN_GOOD_SSOT_HASH } from '@/lib/security/ssotIntegrityGuard';
+import { SAFE_LCSP_CEILING_EUR, SPLIT_SOBERANO } from '@/lib/constants/ear-os-ssot';
 
 export const SENTINEL_HASH_SSOT = KNOWN_GOOD_SSOT_HASH;
 
@@ -50,7 +51,7 @@ export const EAR_OS_SEVEN_FRONTS: readonly BusinessFrontDefinition[] = Object.fr
     code: 3,
     name: 'Licitaciones Públicas & Festivales (B2G)',
     category: 'B2G Sector Público',
-    patientZeroRef: 'Contratos Menores Art. 118 LCSP (< 14.500 €) · Festejos Populares',
+    patientZeroRef: `Contratos Menores Art. 118 LCSP (<= ${SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €) · Festejos Populares`,
     sovereignPrinciple: 'Memoria técnica automática, factura electrónica Facturae y sellado CE / IP65.',
     operationalStatus: 'REINFORCED',
   },
@@ -78,7 +79,7 @@ export const EAR_OS_SEVEN_FRONTS: readonly BusinessFrontDefinition[] = Object.fr
     name: 'Red de Proveedores & Split Soberano 80/10/10',
     category: 'Marketplace Soberano',
     patientZeroRef: 'Stripe Connect Custom · Liquidación directa bilateral',
-    sovereignPrinciple: '80% proveedor, 10% infraestructura EAR OS, 10% fondo de contingencia.',
+    sovereignPrinciple: `${Math.round(SPLIT_SOBERANO.artista * 100)}% proveedor, ${Math.round(SPLIT_SOBERANO.earOs * 100)}% infraestructura EAR OS, ${Math.round(SPLIT_SOBERANO.vimume * 100)}% Obra Social VIMUME.`,
     operationalStatus: 'SOVEREIGN',
   },
   {

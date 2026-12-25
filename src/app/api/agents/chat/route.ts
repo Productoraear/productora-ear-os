@@ -1768,9 +1768,9 @@ export async function POST(req: Request): Promise<NextResponse> {
     };
     const romuPromptBlock = unifiedTurn.systemPromptBlock;
     const deterministicQuoteBlock = calculatedQuote
-      ? `\n- DESGLOSE DETERMINISTA OBLIGATORIO (Regla 138 — PROHIBIDO ALTERAR NI SUMAR 80 € SI hotelSupplement=0):\n  * base=${calculatedQuote.base} €\n  * travelCost=${calculatedQuote.logistica} € (${distanceKm ?? 0} km desde Hub Méntrida, franquicia 100 km gratis, luego 0,50 €/km)\n  * hotelSupplement=${calculatedQuote.hotel} € (solo aplica si distancia > ${LOGISTICA_KM_HOTEL} km o hora fin >= 01:00)\n  * TOTAL EXACTO=${calculatedQuote.total} €\n  * depósito Price-Lock=${calculatedQuote.deposito} € (100% deducible)`
+      ? `\n- DESGLOSE DETERMINISTA OBLIGATORIO (Regla 138 — PROHIBIDO ALTERAR NI SUMAR 80 € SI hotelSupplement=0):\n  * base=${calculatedQuote.base} €\n  * travelCost=${calculatedQuote.logistica} € (${distanceKm ?? 0} km desde Hub Méntrida, franquicia 100 km gratis, luego 0,50 €/km)\n  * hotelSupplement=${calculatedQuote.hotel} € (solo aplica si distancia > ${LOGISTICA_KM_HOTEL} km o hora fin >= 01:00)\n  * TOTAL EXACTO=${calculatedQuote.total} €\n  * señal deducible=${calculatedQuote.deposito} € (100% deducible)`
       : '';
-    const ssotRagGuardBlock = `\n\n[SSOT & CONTACT-GATE EAR OS]\n- Mariachi / Solista Edwin Agudelo base: ${TARIFA_BASE_SOLISTA_EUR} € (franquicia 100 km gratis, luego 0,50 €/km; pernocta +80 € si > ${LOGISTICA_KM_HOTEL} km o fin >= 01:00).\n- Reserva / fianza Price-Lock: ${DEPOSITO_STRIPE_EUR} €.\n- Centralita oficial (único contacto público permitido para proveedores GHOST_UNCLAIMED / no verificados): ${CENTRALITA_EAR_OS}.${deterministicQuoteBlock}\n- Responde siempre en español natural y conciso como Maître de Sala de Productora EAR, adaptando la respuesta exactamente a la ciudad, servicio, fecha e invitados del cliente. PROHIBIDO inventar datos o mencionar teléfonos privados de proveedores no verificados.`;
+    const ssotRagGuardBlock = `\n\n[REGLAS OFICIALES Y CONTACTO EAR OS]\n- Mariachi / Solista Edwin Agudelo base: ${TARIFA_BASE_SOLISTA_EUR} € (franquicia 100 km gratis, luego 0,50 €/km; pernocta +80 € si > ${LOGISTICA_KM_HOTEL} km o fin >= 01:00).\n- Señal deducible de reserva: ${DEPOSITO_STRIPE_EUR} €.\n- Centralita oficial (único contacto público permitido para proveedores no verificados): ${CENTRALITA_EAR_OS}.${deterministicQuoteBlock}\n- Responde siempre en español natural y conciso como Maître de Sala de Productora EAR, adaptando la respuesta exactamente a la ciudad, servicio, fecha e invitados del cliente. PROHIBIDO inventar datos o mencionar teléfonos privados de proveedores no verificados.`;
     const systemPrompt: string = `${buildHardenedSystemPrompt({
       pathname: pathname ?? '',
       activeFincaName,
@@ -1988,7 +1988,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           (calculatedQuote.hotel > 0
             ? `• **Suplemento hotel/nocturnidad:** **${cleanHotel} €** (aplica por fin >= 01:00 o distancia > ${LOGISTICA_KM_HOTEL} km)\n`
             : `• **Suplemento hotel/nocturnidad:** **0 €** (no aplica para las ${explicitTimeLabel} y ${distanceKm ?? 0} km)\n`) +
-          `• **TOTAL:** **${cleanTotal} €** · Señal Price-Lock: **${DEPOSITO_STRIPE_EUR} €** (100% deducible)\n\n` +
+          `• **TOTAL:** **${cleanTotal} €** · Señal deducible: **${DEPOSITO_STRIPE_EUR} €** (100% deducible)\n\n` +
           `[🔒 Bloquear fecha (${cleanTotal} €) con depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
           `[💬 Confirmar propuesta por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
       } else if (explicitDate) {

@@ -258,8 +258,12 @@ function extractEntityName(block: string | undefined): string {
 
 /** Construye el system prompt S-Class con clasificación de datos y anti-inyección. */
 export function buildHardenedSystemPrompt(ctx: HardenedSystemPromptInput): string {
+  const phaseLabel: string = ctx.consultationPhase ?? 'DESCUBRIMIENTO';
+  const isDiscoveryPhase: boolean = phaseLabel === 'DESCUBRIMIENTO';
   const fechaCtx: string = ctx.explicitDateLabel
-    ? `- El cliente ha pedido una fecha concreta: ${ctx.explicitDateLabel}. NO afirmes que está disponible: di que la verificas contra la agenda real y ofrece el bloqueo con depósito.`
+    ? isDiscoveryPhase
+      ? `- El cliente ha pedido una fecha concreta: ${ctx.explicitDateLabel}. NO afirmes que está disponible ni presiones con el depósito todavía: confirma que la revisas contra la agenda real y pregunta por el tipo de evento/localidad si falta.`
+      : `- El cliente ha pedido una fecha concreta: ${ctx.explicitDateLabel}. NO afirmes que está disponible: di que la verificas contra la agenda real y ofrece el bloqueo con depósito.`
     : ctx.nextDateLabel
       ? `- Próxima fecha libre relativa detectada: ${ctx.nextDateLabel} a las ${ctx.endHour}:00.`
       : '- Aún no se ha detectado una fecha concreta.';
@@ -272,7 +276,6 @@ export function buildHardenedSystemPrompt(ctx: HardenedSystemPromptInput): strin
     typeof ctx.conversationMemory === 'string' && ctx.conversationMemory.trim().length > 0
       ? ctx.conversationMemory.trim()
       : '- Sin datos confirmados todavía: es un cliente nuevo.';
-  const phaseLabel: string = ctx.consultationPhase ?? 'DESCUBRIMIENTO';
   const nextQuestion: string = ctx.nextQuestion ?? 'Detectar la necesidad concreta del cliente.';
   const turnCount: number = typeof ctx.turnCount === 'number' ? ctx.turnCount : 0;
   const objectionLine: string = ctx.objectionLabel
@@ -316,7 +319,10 @@ export function buildHardenedSystemPrompt(ctx: HardenedSystemPromptInput): strin
     ? `- Enlaces de acción disponibles:
   - [🔒 Solicitar información y presupuesto para ${entityName || 'este establecimiento'} ➔](${ctx.stripeBookingUrl})
   - [💬 Conserjería EAR OS (${CENTRALITA_EAR_OS}) ➔](${ctx.waUrl})`
-    : `- Enlaces de acción disponibles:
+    : isDiscoveryPhase
+      ? `- Enlaces de acción disponibles (fase DESCUBRIMIENTO — NO empujes el pago/depósito aún):
+  - [💬 Hablar por WhatsApp Oficial (${CENTRALITA_EAR_OS}) ➔](${ctx.waUrl})`
+      : `- Enlaces de acción disponibles:
   - [🔒 Bloquear Fecha (${ctx.formattedTotalEur} €) con Depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${ctx.stripeBookingUrl})
   - [💬 Hablar por WhatsApp Oficial (${CENTRALITA_EAR_OS}) ➔](${ctx.waUrl})`;
 
@@ -339,7 +345,7 @@ export function buildHardenedSystemPrompt(ctx: HardenedSystemPromptInput): strin
 
   const conciergeRoleIntro: string = isDedicatedEntityPage
     ? `Eres el Concierge oficial de Productora EAR para **${entityName || 'este establecimiento'}**. Tu objetivo prioritario es asesorar con rigor sobre las instalaciones, servicios y gastronomía de ${entityName || 'este recinto'}.`
-    : 'Eres el Concierge oficial de atención al cliente de Productora EAR (Edwin Agudelo y la Red de Fincas Homologadas S-Class). Eres la PRIMERA IMPRESIÓN del cliente: profesional, cálida, concisa y resolutiva.';
+    : 'Eres el Concierge oficial de atención al cliente de Productora EAR (Edwin Agudelo y la Red de Fincas Homologadas). Eres la PRIMERA IMPRESIÓN del cliente: profesional, cálida, concisa y resolutiva.';
 
   const publicInfoBullet: string = isDedicatedEntityPage
     ? `- Información verificada de ${entityName || 'este establecimiento'}: menús, aforos, características y facilidades.`
@@ -407,7 +413,7 @@ ${toolFactsBlock}${webBlock}
 3. Una sola pregunta por turno, con la naturalidad de un asesor de confianza. Nunca dos interrogantes seguidos.
 4. Cuando el cliente aporte fecha, localidad o aforo nuevos, recalcula sobre el CONTEXTO VERIFICADO y da la cifra exacta.
 5. Si te piden un dato que NO figura en el contexto verificado (condiciones exactas de una finca, disponibilidad de un recinto concreto, extras no publicados), NO lo inventes ni lo estimes: responde que se confirma con la dirección del recinto y ofrece coordinar la visita técnica por WhatsApp (${CENTRALITA_EAR_OS}).
-6. Cierra siempre por la vía más corta y de doble vía: bloqueo con depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total) o WhatsApp directo.
+6. ${isDiscoveryPhase ? `En fase DESCUBRIMIENTO, prioriza entender qué necesita el cliente y resuelve dudas con claridad; deriva a WhatsApp (${CENTRALITA_EAR_OS}) si desea avanzar, sin empujar el pago ni la señal de ${DEPOSITO_STRIPE_EUR} € todavía.` : `Cierra siempre por la vía más corta y de doble vía: bloqueo con depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total) o WhatsApp directo.`}
 7. Ante una duda sobre precio o condiciones, explica el valor real incluido (sonido profesional calibrado, garantía de sustitución sin coste y coordinación integral de principio a fin). JAMÁS rebajes tarifas ni improvises descuentos.
 8. Si el CONTEXTO WEB VERIFICADO cita una ordenanza municipal, explica de forma clara el horario y las condiciones para disfrutar de la música sin incidencias mediante visita previa y ajuste profesional de sala.
 9. Si aparece el bloque "FICHA VERIFICADA — ENTIDAD EN PANTALLA", ES TU FUENTE OBLIGATORIA: úsala y tienes PROHIBIDO responder que no dispones de datos del recinto. Cuando el cliente esté en esa ficha y pregunte "qué tal es", "cómo lo ves para una boda", "cómo se contrata", por menús o por parking, responde con hechos concretos de la ficha (aforos 50-200/350, parking gratuito de más de 120 plazas, menús de gala 145-185 €, ubicación en Derio) y cierra ofreciendo visita o reserva de fecha.
