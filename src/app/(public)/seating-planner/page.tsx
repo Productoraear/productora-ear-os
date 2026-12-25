@@ -77,6 +77,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
   const venueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? presetVenueCapacity;
   const shapeParam = firstValue(params.tipo);
   const shape: TableShape = shapeParam !== null && isTableShapeValue(shapeParam) ? shapeParam : 'round';
+  const presupuestoHref = `/presupuesto?pax=${pax}${venueCapacity > 0 ? `&aforo=${venueCapacity}` : ''}`;
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#080807] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
@@ -108,10 +109,10 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
                 Abrir el plano táctil
               </a>
               <Link
-                href="/presupuesto"
+                href={presupuestoHref}
                 className="hallmark-btn-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 active:bg-white/[0.1] motion-reduce:transition-none"
               >
-                Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
+                Pasar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -194,10 +195,10 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
           </p>
           <Link
-            href="/presupuesto"
+            href={presupuestoHref}
             className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
           >
-            Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
+            Llevar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </section>
       </div>

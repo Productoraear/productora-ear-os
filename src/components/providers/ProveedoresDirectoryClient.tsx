@@ -592,6 +592,7 @@ export function ProveedoresDirectoryClient({
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [activeModalProvider, setActiveModalProvider] = useState<ProviderItem | null>(null);
+  const [priceRange, setPriceRange] = useState<'all' | 'lt500' | '500to1500' | 'gt1500'>('all');
   const [eventType, setEventType] = useState<MarketplaceEventType>('todos');
   const [viewMode, setViewMode] = useState<DirectoryViewMode>(initialViewMode);
   const [facets, setFacets] = useState<FacetState>(EMPTY_FACETS);
@@ -653,7 +654,7 @@ export function ProveedoresDirectoryClient({
     window.history.replaceState(null, '', newUrl);
   };
 
-  const pageSize = 24;
+  const pageSize = 9;
 
   useEffect(() => {
     const currentKey = buildFilterKey(
@@ -978,6 +979,20 @@ export function ProveedoresDirectoryClient({
           }
         }
 
+        if (priceRange !== 'all') {
+          const numericPrice =
+            typeof p.basePrice === 'number' && p.basePrice > 0
+              ? p.basePrice
+              : typeof p.price === 'number'
+                ? p.price
+                : Number(String(p.price || '').replace(/[^\d]/g, ''));
+          if (Number.isFinite(numericPrice) && numericPrice > 0) {
+            if (priceRange === 'lt500' && numericPrice > 500) return false;
+            if (priceRange === '500to1500' && (numericPrice < 500 || numericPrice > 1500)) return false;
+            if (priceRange === 'gt1500' && numericPrice <= 1500) return false;
+          }
+        }
+
         return true;
       })
       .sort((a, b) => {
@@ -986,7 +1001,7 @@ export function ProveedoresDirectoryClient({
         return 0;
       })
       .map(normalizeDirectoryProvider);
-  }, [providersData, selectedCategory, selectedProvince, searchQuery]);
+  }, [providersData, selectedCategory, selectedProvince, searchQuery, priceRange]);
 
   const effectiveTotal = searchQuery.trim()
     ? filteredProviders.length
@@ -1009,234 +1024,77 @@ export function ProveedoresDirectoryClient({
 
   return (
     <div
-      className={`min-h-screen w-full overflow-x-hidden ${
+      className={`w-full overflow-x-hidden ${
         isAirbnb
           ? 'bg-[#FFFFFF] text-[#222222]'
           : 'bg-[#080807] text-white font-sans selection:bg-[#BDBAB3] selection:text-black'
       }`}
     >
-      <header className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 pt-24 md:pt-28 pb-4 mb-4 space-y-3">
-        <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-neutral-400">
-          <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
-            Inicio
-          </Link>
-          <span>/</span>
-          <Link href="/proveedores" className="hover:underline font-bold text-black dark:text-white">
-            Proveedores
-          </Link>
-          {selectedCategory !== 'ALL' && (
-            <>
-              <span>/</span>
-              <span className="text-[#FFEEC8] uppercase font-bold">
-                {({
-                  finca: 'Fincas y Espacios',
-                  musica: 'Música y Espectáculos',
-                  catering: 'Catering y Gastronomía',
-                  foto: 'Foto y Vídeo',
-                  sonido: 'Sonido e Iluminación',
-                  servicios: 'Servicios Complementarios',
-                } as Record<string, string>)[selectedCategory] ?? selectedCategory}
-              </span>
-            </>
-          )}
-          {selectedSubcategory && selectedSubcategory !== 'all' && (
-            <>
-              <span>/</span>
-              <span className="text-[#FFEEC8] uppercase font-bold">
-                {({
-                  masia: 'Masías',
-                  masias: 'Masías',
-                  finca: 'Fincas',
-                  fincas: 'Fincas',
-                  cortijo: 'Cortijos',
-                  hacienda: 'Haciendas',
-                  palacio: 'Palacios',
-                  castillo: 'Castillos',
-                  hotel: 'Hoteles',
-                  bodega: 'Bodegas',
-                  carpa: 'Carpas',
-                  salon: 'Salones',
-                  restaurante: 'Restaurantes',
-                  mariachi: 'Mariachis',
-                  solista: 'Solistas',
-                  dj: 'DJs',
-                } as Record<string, string>)[selectedSubcategory] ?? selectedSubcategory}
-              </span>
-            </>
-          )}
-          {selectedProvince && (
-            <>
-              <span>/</span>
-              <span className="text-[#E5412D] uppercase font-bold">{selectedProvince}</span>
-            </>
-          )}
-        </nav>
-
-        {isAirbnb ? (
-          <div className="py-4 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0F2] text-[#FF385C] text-xs font-bold uppercase tracking-wider mb-2">
-                  <Sparkles size={13} className="text-[#FF385C]" /> Directorio nacional ·{' '}
-                  {PROVIDERS_B2C_TOTAL.toLocaleString()} fichas
-                </span>
-                <h2 className="font-serif text-2xl sm:text-3xl uppercase tracking-[-0.03em] text-[#222222]">
-                  Encuentra proveedor o espacio para tu evento
-                </h2>
-                <p className="text-[#717171] text-sm max-w-2xl mt-1">
-                  El seguro de RC y el rider acústico se acreditan ficha a ficha. La reserva
-                  protegida de 100 € se formaliza en Stripe (reserva segura).
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 text-xs font-mono text-[#717171]">
-                <span className="px-3 py-1.5 rounded-full bg-[#F7F7F7] border border-[#EBEBEB] flex items-center gap-1.5 font-bold">
-                  <ShieldCheck size={14} className="text-[#FF385C]" /> Sello por ficha
-                </span>
-                <a
-                  href={CENTRALITA.tel}
-                  className="px-3 py-1.5 rounded-full bg-[#FFF0F2] border border-[#FFD9E0] text-[#FF385C] flex items-center gap-1.5 font-bold hover:bg-[#FFE3E8] transition-colors"
-                >
-                  <PhoneCall size={13} /> {CENTRALITA.display}
-                </a>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Suspense fallback={null}>
-                <AirbnbFloatingPillSearchBar
-                  onSearchChange={({ category, province }) => {
-                    if (category) handleCategorySelect(category);
-                    if (province !== undefined) setSelectedProvince(province);
-                    setCurrentPage(1);
-                  }}
-                />
-              </Suspense>
-            </div>
-          </div>
-        ) : (
-          <div className="bg-[#11110F] border border-[#2B2A26] rounded-none p-5 sm:p-6 relative overflow-hidden transition-colors">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-[2px] border border-[#2B2A26] bg-[#1A1A17] text-[#FFEEC8] text-[10px] font-mono font-bold uppercase tracking-[0.08em]">
-                  <Sparkles size={12} className="text-[#FFEEC8]" /> Productora EAR · Directorio Nacional
-                </div>
-                <h2 className="font-serif text-[clamp(36px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] uppercase text-[#FFFBF2]">
-                  Directorio de Proveedores con Sello Verificado
-                </h2>
-                <p className="text-neutral-400 text-xs sm:text-sm max-w-3xl font-light leading-relaxed">
-                  Selección de profesionales de España. El seguro de RC de 1.000.000 €, la cobertura acústica y la reserva protegida de 100,00 € se acreditan ficha a ficha: solo las fichas con acreditación completada muestran el distintivo de proveedor verificado.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap md:flex-col items-start md:items-end gap-2 font-mono text-[10px] text-neutral-300 shrink-0">
-                <span className="px-2.5 py-1 rounded-lg bg-black/60 border border-white/10 flex items-center gap-1.5">
-                  <ShieldCheck size={12} className="text-emerald-400" /> RC acreditada por ficha
-                </span>
-                <span className="px-2.5 py-1 rounded-[2px] bg-[#151512] border border-[#4A473F] text-[#D6D3CC] flex items-center gap-1.5">
-                  <Lock size={12} className="text-[#FFEEC8] shrink-0" /> Presupuesto gratis · Contacto directo 10 € (deducible) · Bloqueo de fecha 100 € (sin cargo si no hay disponibilidad)
-                </span>
-                <a
-                  href={CENTRALITA.tel}
-                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 hover:border-[#E5412D] text-[#E5412D] flex items-center gap-1.5 transition-colors"
-                >
-                  <PhoneCall size={12} /> {CENTRALITA.display}
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
-
-      <div className="max-w-7xl mx-auto px-4 space-y-8 overflow-x-hidden">
-        {!isAirbnb && (
-          <Suspense fallback={null}>
-            <AirbnbNeuralBookingBar />
-          </Suspense>
-        )}
-
-        <BentoFilterBar
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelectCategory={handleCategorySelect}
-          subcategories={
-            selectedCategory === 'finca'
-              ? FINCA_SUBCATEGORIES
-              : selectedCategory === 'musica'
-                ? MUSICA_SUBCATEGORIES
-                : undefined
-          }
-          selectedSubcategory={selectedSubcategory}
-          onSelectSubcategory={handleSubcategorySelect}
-          searchQuery={searchQuery}
-          onSearchChange={handleSearchChange}
-          selectedProvince={selectedProvince}
-          onProvinceChange={(prov) => {
-            setSelectedProvince(prov);
-            setCurrentPage(1);
-          }}
-          provincesList={provincesList}
-          totalResults={effectiveTotal}
-        />
-
-        <ProveedoresWave1Bar
-          viewMode={viewMode}
-          onViewModeChange={handleViewModeChange}
-          facets={facets}
-          onFacetsChange={(next) => {
-            setFacets(next);
-            setCurrentPage(1);
-          }}
-          selectedCategory={selectedCategory}
-          selectedProvince={selectedProvince}
-          providersSample={filteredProviders}
-          onSelectProvider={(p) => openModal(p)}
-        />
-
-        {/* FILTRO TIPO DE EVENTO + TOGGLE MAPA 52 PROVINCIAS + COMPARADOR GRATUITAS */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#07070B] px-4 py-3 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Tipo de evento">
-            {(
-              [
-                ['todos', 'Todos los eventos'],
-                ['boda', 'Boda'],
-                ['empresa', 'Empresa'],
-                ['ayuntamiento', 'Ayuntamiento'],
-                ['privado', 'Privado'],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setEventType(key)}
-                className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-                  eventType === key
-                    ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050507] font-semibold'
-                    : 'border-white/15 bg-black/40 text-neutral-300 hover:border-white/30'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleViewModeChange(showMapView ? 'grid' : 'map')}
-              className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-                showMapView
-                  ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
-                  : 'border-white/15 text-neutral-300 hover:border-white/30'
-              }`}
-            >
-              {showMapView ? 'Ocultar mapa 52 provincias' : 'Vista mapa 52 provincias'}
-            </button>
-
-            <span className="rounded-full border border-white/10 bg-black/40 px-3 py-1 font-mono text-[11px] text-neutral-300 tabular-nums">
-              Comparador gratuitas: {comparatorItems.length}/3
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 space-y-6 overflow-x-hidden">
+        {/* 3 FILTROS VISIBLES LIMPIOS: PROVINCIA · CATEGORÍA · RANGO DE PRECIO */}
+        <div
+          aria-label="Filtros del directorio"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-[#11110F] p-4"
+        >
+          <label className="flex flex-col gap-1.5 text-xs">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFEEC8]">
+              Provincia
             </span>
-          </div>
+            <select
+              aria-label="Filtrar por provincia"
+              value={selectedProvince}
+              onChange={(e) => {
+                setSelectedProvince(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+            >
+              <option value="">Todas las provincias</option>
+              {provincesList.map((prov) => (
+                <option key={prov} value={prov}>
+                  {prov}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1.5 text-xs">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFEEC8]">
+              Categoría
+            </span>
+            <select
+              aria-label="Filtrar por categoría"
+              value={selectedCategory}
+              onChange={(e) => handleCategorySelect(e.target.value)}
+              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+            >
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1.5 text-xs">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFEEC8]">
+              Rango de precio
+            </span>
+            <select
+              aria-label="Filtrar por rango de precio"
+              value={priceRange}
+              onChange={(e) => {
+                setPriceRange(e.target.value as 'all' | 'lt500' | '500to1500' | 'gt1500');
+                setCurrentPage(1);
+              }}
+              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+            >
+              <option value="all">Todos los presupuestos</option>
+              <option value="lt500">Hasta 500 €</option>
+              <option value="500to1500">500 € – 1.500 €</option>
+              <option value="gt1500">Más de 1.500 €</option>
+            </select>
+          </label>
         </div>
 
         {showMapView ? (
@@ -1397,34 +1255,51 @@ export function ProveedoresDirectoryClient({
             </div>
           </div>
         ) : (
-          <div
-            className={
-              viewMode === 'list'
-                ? 'grid grid-cols-1 gap-4 w-full min-w-0'
-                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full min-w-0'
-            }
-          >
-            {paginatedProviders.map((provider) => (
-              <div key={provider.id} className="min-w-0 w-full h-full">
-                {isAirbnb ? (
-                  <AirbnbVendorListingCard
-                    vendor={provider}
-                    onSelect={() => openModal(provider)}
-                    onClaim={(p) =>
-                      setClaimModalProvider({ ...p, id: String(p.id), phone: p.phone ?? undefined })
-                    }
-                  />
-                ) : (
-                  <SClassVendorBodasCard
-                    vendor={provider}
-                    onSelect={() => openModal(provider)}
-                    onClaim={(p) =>
-                      setClaimModalProvider({ ...p, id: String(p.id), phone: p.phone ?? undefined })
-                    }
-                  />
-                )}
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full min-w-0">
+            {paginatedProviders.map((provider) => {
+              const cardImg =
+                provider.img ||
+                (Array.isArray(provider.gallery) && provider.gallery[0]) ||
+                getClientFallbackImage(provider.category || 'servicios', String(provider.id));
+              const cardHref = provider.slug ? `/proveedores/${provider.slug}` : '/presupuesto';
+              return (
+                <article
+                  key={provider.id}
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#11110F] transition-colors hover:border-[#FFEEC8]/50"
+                >
+                  <div>
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#1A1A17]">
+                      <img
+                        src={cardImg}
+                        alt={provider.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="p-4 space-y-1.5">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]">
+                        {provider.province || 'España'} · {provider.category || 'Eventos'}
+                      </p>
+                      <h2 className="font-serif text-lg leading-snug text-[#FFFBF2] line-clamp-1">
+                        {provider.name}
+                      </h2>
+                      <p className="text-xs text-[#C9C4B8] line-clamp-1">
+                        {provider.price || 'Presupuesto a medida'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-4 pb-4">
+                    <Link
+                      href={cardHref}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+                    >
+                      Ver ficha y presupuesto
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
 

@@ -255,28 +255,19 @@ export default async function PresupuestoPage({
     showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
-    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-[88px] pb-24">
+    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-24 pb-24">
       <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-6">
-        <SceneRule
-          scene={{
-            id: 'pres-01',
-            slug: 'pres-01-configurador',
-            label: 'PRESUPUESTO · 5 PASOS',
-            ctaLabel: 'Explorar catálogo',
-            ctaHref: '/proveedores',
-          }}
-        />
-        <header className="border-b border-[#2B2A26] pb-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <header className="border-b border-[#2B2A26] pb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
-              01 · Configurador Editorial de Evento
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+              Configurador paso a paso · Resumen en vivo
             </p>
-            <h1 className="mt-1 font-serif uppercase text-[clamp(36px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] text-[#FFFBF2]">
+            <h1 className="mt-1 font-serif uppercase text-[clamp(30px,4vw,52px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
               Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
             </h1>
           </div>
-          <p className="max-w-lg text-xs sm:text-sm text-[#BDBAB3]">
-            Precio claro desde el primer minuto, sin esperar días ni pedir diez presupuestos: solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos, 0,50 €/km adicional). Fianza protegida de <strong className="text-[#FFFBF2]">100 €</strong> en Stripe (50 % en actuaciones directas de Edwin Agudelo), enlace compartible <strong className="text-[#FFFBF2]">72 h</strong> y soporte en <strong className="text-[#FFEEC8]">+34 693 693 048</strong>.
+          <p className="max-w-md text-xs sm:text-sm text-[#BDBAB3]">
+            Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
           </p>
         </header>
 
@@ -306,19 +297,33 @@ export default async function PresupuestoPage({
           }
         />
 
-        <DynamicRoleBreakdownPanel
-          initialRole={initialRole}
-          initialProvince={provinceParam}
-          initialDate={dateParam}
-          initialPax={initialPax}
-          initialBudgetEur={initialBudgetEur}
-          initialArtistSlug={artistParam}
-          initialProviderSlug={providerParam}
-          initialQuoteToken={quoteTokenParam}
-          initialSessionId={sessionIdParam}
-        />
+        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
+            Ver desglose avanzado por partidas y rol de evento
+          </summary>
+          <div className="mt-5">
+            <DynamicRoleBreakdownPanel
+              initialRole={initialRole}
+              initialProvince={provinceParam}
+              initialDate={dateParam}
+              initialPax={initialPax}
+              initialBudgetEur={initialBudgetEur}
+              initialArtistSlug={artistParam}
+              initialProviderSlug={providerParam}
+              initialQuoteToken={quoteTokenParam}
+              initialSessionId={sessionIdParam}
+            />
+          </div>
+        </details>
 
-        <IntentFaqAccordion vertical="bodas_eventos_gala" />
+        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
+            Preguntas frecuentes sobre tarifas y reserva
+          </summary>
+          <div className="mt-4">
+            <IntentFaqAccordion vertical="bodas_eventos_gala" />
+          </div>
+        </details>
       </div>
     </main>
   );

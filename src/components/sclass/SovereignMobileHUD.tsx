@@ -634,13 +634,40 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
         )}
       </AnimatePresence>
 
-      {/* ─── DOCK Único (z-80) · 3 items: Menú · Agente IA · Contacto (Astra eliminado) ─── */}
+      {/* ─── DOCK Único (z-80) · Barra móvil limpia: Presupuesto + WhatsApp + Menú (sin solapar el chat) ─── */}
       <nav
         aria-label="Navegación móvil unificada"
-        className="fixed inset-x-0 bottom-0 z-[80] px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-[80] pr-20 pl-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:hidden"
       >
-        <div className="mx-auto flex max-w-sm items-stretch gap-0.5 rounded-[26px] border border-white/10 bg-[#09090d]/95 px-1.5 py-1.5 shadow-[0_-14px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
-          {/* 1 · MENÚ — abre el panel exclusivo ear-mobile-menu-sheet */}
+        <div className="mx-auto flex max-w-sm items-stretch gap-1 rounded-[22px] border border-white/10 bg-[#09090d]/95 px-2 py-1.5 shadow-[0_-14px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
+          <Link
+            href="/presupuesto"
+            onClick={closeSheet}
+            className={dockItemClass(pathname === '/presupuesto')}
+          >
+            <Calculator size={17} strokeWidth={2} className="text-[#FFEEC8]" />
+            <span className="text-[#FFEEC8]">Presupuesto</span>
+          </Link>
+
+          <a
+            href={waLink('Hola, consulto disponibilidad y presupuesto para mi evento.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              dispatchCallCenterIntake({
+                channel: 'whatsapp',
+                intent: 'mobile_whatsapp_bar',
+                surface: 'mobile_dock',
+                origin: pathname,
+              });
+            }}
+            aria-label={`WhatsApp oficial ${CENTRALITA_EAR_OS}`}
+            className={dockItemClass(false)}
+          >
+            <MessageCircle size={17} strokeWidth={2} className="text-[#25D366]" />
+            <span>WhatsApp</span>
+          </a>
+
           <button
             type="button"
             onClick={() => toggleSheet('menu')}
@@ -649,40 +676,11 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
             className={dockItemClass(sheet === 'menu')}
           >
             {sheet === 'menu' ? (
-              <X size={18} strokeWidth={2.2} />
+              <X size={17} strokeWidth={2.2} />
             ) : (
-              <Menu size={18} strokeWidth={2.2} />
+              <Menu size={17} strokeWidth={2.2} />
             )}
             <span>Menú</span>
-          </button>
-
-          {/* 2 · AGENTE IA CONSERJERÍA — apertura instantánea del asistente */}
-          <button
-            type="button"
-            onClick={openConcierge}
-            aria-label="Abrir Agente IA Productora EAR"
-            className={dockItemClass(false)}
-          >
-            <span className="relative flex items-center justify-center">
-              <Bot size={18} strokeWidth={2.2} className="text-[#FFEEC8]" />
-              <span className="absolute -top-1 -right-1 flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-            </span>
-            <span className="text-[#FFEEC8]">Agente</span>
-          </button>
-
-          {/* 3 · CONTACTO DIRECTO */}
-          <button
-            type="button"
-            onClick={() => toggleSheet('contact')}
-            aria-expanded={sheet === 'contact'}
-            aria-label="Contacto directo"
-            className={dockItemClass(sheet === 'contact')}
-          >
-            <Phone size={18} strokeWidth={2.2} />
-            <span>Contacto</span>
           </button>
         </div>
       </nav>

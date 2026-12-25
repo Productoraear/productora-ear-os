@@ -15,6 +15,12 @@ export default function SovereignFooter() {
     return null;
   }
 
+  const isInstitutionalOrHealth = Boolean(
+    pathname?.startsWith('/b2g') ||
+      pathname?.startsWith('/ayuntamientos') ||
+      pathname?.startsWith('/vimume'),
+  );
+
   const isCompactFunnel = Boolean(
     pathname?.startsWith('/reservar') || pathname?.startsWith('/presupuesto')
   );
@@ -57,8 +63,9 @@ export default function SovereignFooter() {
               </span>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#BDBAB3]">
-              Organización, dirección técnica y contratación directa para bodas,
-              eventos corporativos, galas privadas y ayuntamientos en toda España.
+              {isInstitutionalOrHealth
+                ? 'Organización, dirección técnica y producción cultural para ayuntamientos, instituciones públicas y programas sociales en toda España.'
+                : 'Organización, dirección técnica y contratación directa para bodas, eventos corporativos, galas privadas y ayuntamientos en toda España.'}
             </p>
             <a
               href="tel:+34693693048"
@@ -86,13 +93,8 @@ export default function SovereignFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/artistas/edwin-agudelo" className="hover:text-[#F4F1EA] transition-colors">
-                  Edwin Agudelo
-                </Link>
-              </li>
-              <li>
-                <Link href="/servicios" className="hover:text-[#F4F1EA] transition-colors">
-                  Servicios
+                <Link href="/seating-planner" className="hover:text-[#F4F1EA] transition-colors">
+                  Mesas
                 </Link>
               </li>
             </ul>
@@ -104,19 +106,16 @@ export default function SovereignFooter() {
               Verticales
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
-              <li>
-                <Link href="/bodas" className="hover:text-[#F4F1EA] transition-colors">
-                  Bodas
-                </Link>
-              </li>
+              {!isInstitutionalOrHealth && (
+                <li>
+                  <Link href="/bodas" className="hover:text-[#F4F1EA] transition-colors">
+                    Bodas
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/mariachis" className="hover:text-[#F4F1EA] transition-colors">
                   Mariachis y Música
-                </Link>
-              </li>
-              <li>
-                <Link href="/empresarios" className="hover:text-[#F4F1EA] transition-colors">
-                  Empresas B2B
                 </Link>
               </li>
               <li>
@@ -135,7 +134,7 @@ export default function SovereignFooter() {
           {/* Columna 3 */}
           <div className="space-y-3 text-xs">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
-              Acceso Profesionales
+              Profesionales y Legal
             </p>
             <ul className="space-y-2 text-[#BDBAB3]">
               <li>
@@ -149,28 +148,13 @@ export default function SovereignFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-[#F4F1EA] transition-colors">
-                  Acceso Profesionales
-                </Link>
-              </li>
-              <li>
                 <Link href="/confianza" className="hover:text-[#F4F1EA] transition-colors">
                   Registro de Pruebas
                 </Link>
               </li>
               <li>
                 <Link href="/aviso-legal" className="hover:text-[#F4F1EA] transition-colors">
-                  Aviso Legal
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacidad" className="hover:text-[#F4F1EA] transition-colors">
-                  Privacidad
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies" className="hover:text-[#F4F1EA] transition-colors">
-                  Cookies
+                  Aviso Legal y Privacidad
                 </Link>
               </li>
             </ul>

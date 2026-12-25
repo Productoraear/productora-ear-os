@@ -889,6 +889,13 @@ export default function SeatingPlanner({
           </span>
         ) : null}
 
+        <a
+          href={`/presupuesto?pax=${plan.pax}${plan.venueCapacity > 0 ? `&aforo=${plan.venueCapacity}` : ''}`}
+          className="ml-auto inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/60 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors"
+        >
+          Cotizar {plan.pax} invitados →
+        </a>
+
         <span className="ml-auto text-[#8E8A80]">
           {storageState === 'saved'
             ? 'Autoguardado en este navegador'

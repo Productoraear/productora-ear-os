@@ -47,17 +47,17 @@ export default function NotFound() {
 
         <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-white/10">
           <Link
-            href="/"
-            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
-          >
-            <span>Inicio</span>
-            <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
-          </Link>
-          <Link
             href="/proveedores"
             className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
           >
             <span>Proveedores</span>
+            <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            href="/mariachis"
+            className="inline-flex items-center justify-between rounded-[2px] border border-white/15 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#F4F1EA] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
+          >
+            <span>Mariachis</span>
             <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
           </Link>
           <Link

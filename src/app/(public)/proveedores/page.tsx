@@ -110,7 +110,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
     province: initialProvince || null,
     q: initialQuery || null,
     page: initialPage,
-    limit: 24,
+    limit: 9,
   });
 
   const localStats = await getLocalConversionStats({
@@ -150,29 +150,18 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           }),
         }}
       />
-      <section className="mx-auto max-w-[1440px] px-4 pt-[88px] pb-3 sm:px-8">
-        <div className="mb-3">
-          <SceneRule
-            scene={{
-              id: 'prov-01',
-              slug: 'prov-01-catalogo',
-              label: 'CATÁLOGO · DIRECTORIO',
-              ctaLabel: 'Calcular presupuesto',
-              ctaHref: '/presupuesto',
-            }}
-          />
-        </div>
-        <div className="border-b border-[#2B2A26] pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-[1440px] px-4 pt-24 pb-3 sm:px-8">
+        <div className="border-b border-[#2B2A26] pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FFEEC8]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8]">
               Catálogo Verificado · 52 Provincias
             </p>
-            <h1 className="mt-1.5 font-serif uppercase text-[clamp(36px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] text-[#FFFBF2]">
+            <h1 className="mt-1 font-serif uppercase text-[clamp(30px,4vw,52px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
               Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
             </h1>
           </div>
-          <p className="font-mono text-[11px] text-[#BDBAB3] max-w-md sm:text-right">
-            Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores · Fianza de reserva 100 € en Stripe · Presupuesto 72 h · Centralita +34 693 693 048
+          <p className="text-xs text-[#BDBAB3] max-w-md sm:text-right">
+            Filtra por provincia, categoría o presupuesto y solicita propuesta directa sin intermediarios.
           </p>
         </div>
       </section>
@@ -186,24 +175,20 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialProviders={initialProviders}
         initialTotal={searchResult.total}
       />
-      <div className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8">
-        <SceneRule
-          scene={{
-            id: 'prov-02',
-            slug: 'prov-02-metricas-locales',
-            label: 'MÉTRICAS · TERRITORIO',
-            ctaLabel: 'Abrir Mi Evento',
-            ctaHref: '/mi-evento',
-          }}
-        />
-      </div>
-      <LocalConversionInsightsBlock stats={localStats} />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-6 pb-8">
-        <BeliefLadderBand
-          vertical="proveedor_ficha"
-          locationLabel={initialProvince || undefined}
-        />
-        <IntentFaqAccordion vertical="bodas_eventos_gala" />
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8">
+        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
+            Preguntas frecuentes, garantías y cobertura territorial
+          </summary>
+          <div className="mt-6 space-y-6">
+            <LocalConversionInsightsBlock stats={localStats} />
+            <BeliefLadderBand
+              vertical="proveedor_ficha"
+              locationLabel={initialProvince || undefined}
+            />
+            <IntentFaqAccordion vertical="bodas_eventos_gala" />
+          </div>
+        </details>
       </div>
     </>
   );
