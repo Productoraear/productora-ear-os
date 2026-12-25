@@ -262,11 +262,11 @@ export default async function PresupuestoPage({
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
               Configurador paso a paso · Resumen en vivo
             </p>
-            <h1 className="mt-1 font-serif uppercase text-[clamp(30px,4vw,52px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
-              Presupuesto <span className="italic text-[#FFEEC8]">transparente</span>
+            <h1 className="mt-1 font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
+              Presupuesto <em className="italic text-[#FFEEC8]">transparente</em>
             </h1>
           </div>
-          <p className="max-w-md text-xs sm:text-sm text-[#BDBAB3]">
+          <p className="font-sans max-w-md text-sm leading-[1.6] text-[#BDBAB3]">
             Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
           </p>
         </header>
@@ -297,7 +297,7 @@ export default async function PresupuestoPage({
           }
         />
 
-        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
           <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
             Ver desglose avanzado por partidas y rol de evento
           </summary>
@@ -316,7 +316,7 @@ export default async function PresupuestoPage({
           </div>
         </details>
 
-        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
           <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
             Preguntas frecuentes sobre tarifas y reserva
           </summary>

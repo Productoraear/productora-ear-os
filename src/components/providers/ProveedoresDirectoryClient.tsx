@@ -1034,7 +1034,7 @@ export function ProveedoresDirectoryClient({
         {/* 3 FILTROS VISIBLES LIMPIOS: PROVINCIA · CATEGORÍA · RANGO DE PRECIO */}
         <div
           aria-label="Filtros del directorio"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-[#11110F] p-4"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[2px] border border-white/10 bg-[#11110F] p-4"
         >
           <label className="flex flex-col gap-1.5 text-xs">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFEEC8]">
@@ -1047,7 +1047,7 @@ export function ProveedoresDirectoryClient({
                 setSelectedProvince(e.target.value);
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+              className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
             >
               <option value="">Todas las provincias</option>
               {provincesList.map((prov) => (
@@ -1066,7 +1066,7 @@ export function ProveedoresDirectoryClient({
               aria-label="Filtrar por categoría"
               value={selectedCategory}
               onChange={(e) => handleCategorySelect(e.target.value)}
-              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+              className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -1087,7 +1087,7 @@ export function ProveedoresDirectoryClient({
                 setPriceRange(e.target.value as 'all' | 'lt500' | '500to1500' | 'gt1500');
                 setCurrentPage(1);
               }}
-              className="rounded-lg border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
+              className="rounded-[2px] border border-white/15 bg-[#080807] px-3 py-2.5 text-sm text-[#FFFBF2] focus:border-[#FFEEC8] focus:outline-none"
             >
               <option value="all">Todos los presupuestos</option>
               <option value="lt500">Hasta 500 €</option>
@@ -1265,7 +1265,7 @@ export function ProveedoresDirectoryClient({
               return (
                 <article
                   key={provider.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#11110F] transition-colors hover:border-[#FFEEC8]/50"
+                  className="flex flex-col justify-between overflow-hidden rounded-[2px] border border-white/10 bg-[#11110F] transition-colors hover:border-[#FFEEC8]/50"
                 >
                   <div>
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#1A1A17]">
@@ -1273,6 +1273,12 @@ export function ProveedoresDirectoryClient({
                         src={cardImg}
                         alt={provider.name}
                         loading="lazy"
+                        onError={(e) => {
+                          const fallback = getClientFallbackImage(provider.category || 'servicios', String(provider.id));
+                          if (e.currentTarget.src !== fallback) {
+                            e.currentTarget.src = fallback;
+                          }
+                        }}
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -1280,10 +1286,10 @@ export function ProveedoresDirectoryClient({
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]">
                         {provider.province || 'España'} · {provider.category || 'Eventos'}
                       </p>
-                      <h2 className="font-serif text-lg leading-snug text-[#FFFBF2] line-clamp-1">
+                      <h2 className="font-serif text-xl leading-snug text-[#FFFBF2] line-clamp-1">
                         {provider.name}
                       </h2>
-                      <p className="text-xs text-[#C9C4B8] line-clamp-1">
+                      <p className="font-sans text-xs text-[#C9C4B8] line-clamp-1">
                         {provider.price || 'Presupuesto a medida'}
                       </p>
                     </div>
@@ -1291,7 +1297,7 @@ export function ProveedoresDirectoryClient({
                   <div className="px-4 pb-4">
                     <Link
                       href={cardHref}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
                     >
                       Ver ficha y presupuesto
                       <ArrowRight size={13} aria-hidden="true" />

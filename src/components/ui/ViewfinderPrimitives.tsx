@@ -579,11 +579,5 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
   }, [isPrivate, pathname]);
 
   if (isPrivate) return null;
-  return (
-    <>
-      <ViewfinderCursor />
-      <ScrollTelemetryRuler />
-      <PublicCommandPalette />
-    </>
-  );
+  return <PublicCommandPalette />;
 }

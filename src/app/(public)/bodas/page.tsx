@@ -21,8 +21,7 @@ import { CENTRALITA } from '@/lib/phone-constants';
 import { LocalBusinessSchema } from '@/app/components/seo/LocalBusinessSchema';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 
-const HERO_WEDDING_IMAGE =
-  'https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg';
+const HERO_WEDDING_IMAGE = '/images/banana/finca_luxury_gala.jpg';
 
 interface WeddingBlock {
   id: string;
@@ -105,10 +104,10 @@ export default function BodasPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#FFEEC8]">
               Bodas y celebraciones · Toda España
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif leading-[1.04] tracking-tight text-[#FFFBF2]">
-              Música en directo y producción de boda con precio cerrado
+            <h1 className="font-serif text-[clamp(38px,5.2vw,72px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
+              Música en directo y producción de <em className="italic text-[#FFEEC8]">boda</em> con precio cerrado
             </h1>
-            <p className="text-[#C9C4B8] text-base max-w-xl leading-relaxed">
+            <p className="font-sans text-[#C9C4B8] text-base sm:text-lg max-w-xl leading-[1.6]">
               Solista desde <strong className="text-[#FFEEC8]">350 €</strong> (100 km incluidos), mariachis de gala, sonido profesional y red verificada de fincas y catering con señal deducible de <strong className="text-[#FFFBF2]">100 €</strong>.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -177,10 +176,10 @@ export default function BodasPage() {
               <Link
                 key={block.id}
                 href={block.ctaHref}
-                className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11110F] p-5 hover:border-[#FFEEC8]/60 transition-colors"
+                className="group flex flex-col justify-between rounded-[2px] border border-white/10 bg-[#11110F] p-5 hover:border-[#FFEEC8]/60 transition-colors"
               >
                 <div className="space-y-3">
-                  <div className="inline-flex p-2.5 rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25">
+                  <div className="inline-flex p-2.5 rounded-[2px] bg-[#FFEEC8]/10 border border-[#FFEEC8]/25">
                     {block.icon}
                   </div>
                   <h3 className="font-serif text-xl text-[#FFFBF2] group-hover:text-[#FFEEC8] transition-colors">
@@ -198,7 +197,7 @@ export default function BodasPage() {
         </section>
 
         {/* 3. DIRECTORIO POR PROVINCIA Y GARANTÍAS (COLAPSABLE SIN ANIDAR DETAILS) */}
-        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-6">
+        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-6">
           <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.16em] text-[#FFEEC8] select-none">
             Explorar espacios por provincia, garantías y preguntas frecuentes
           </summary>

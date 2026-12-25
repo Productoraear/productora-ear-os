@@ -358,11 +358,18 @@
   h5,
   h6 {
     font-family: var(--font-serif), 'Instrument Serif', Georgia, serif;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
+  h1 {
+    text-transform: none;
+    line-height: 1.02;
+  }
+
   p {
+    font-family: var(--font-sans), 'Geist', sans-serif;
+    line-height: 1.6;
     text-wrap: pretty;
   }
 

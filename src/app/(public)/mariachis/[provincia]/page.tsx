@@ -328,7 +328,7 @@ export default async function MariachiOccasionOrProvincePage({
                 <Link
                   key={item.slug}
                   href={`/mariachis/${item.slug}`}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
+                  className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
                 >
                   {item.navLabel}
                 </Link>
@@ -371,10 +371,10 @@ export default async function MariachiOccasionOrProvincePage({
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Cobertura Nacional · {provinceName}</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#FFFBF2]">
-            Mariachis en {provinceName} con Contratación Directa
+          <h1 className="font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
+            Mariachis en <em className="italic text-[#FFEEC8]">{provinceName}</em> con contratación directa
           </h1>
-          <p className="max-w-2xl text-base text-[#C9C4B8] leading-relaxed">
+          <p className="font-sans max-w-2xl text-base sm:text-lg text-[#C9C4B8] leading-[1.6]">
             Reserva solista o formación completa en {provinceName} desde {TARIFA_BASE_SOLISTA_EUR} €
             con depósito de {DEPOSITO_STRIPE_EUR} € deducible, vestuario de gran gala y sonido propio calibrado.
           </p>
@@ -424,7 +424,7 @@ export default async function MariachiOccasionOrProvincePage({
               <Link
                 key={item.slug}
                 href={`/mariachis/${item.slug}`}
-                className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
+                className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
               >
                 {item.navLabel}
               </Link>

@@ -251,11 +251,10 @@ export function resolvePublicProviderDisplayName(input: ProviderIdentityGateInpu
   }
 
   const catKey = String(input.category ?? '').toLowerCase().trim();
-  const catLabel = CATEGORY_DISPLAY_LABELS[catKey] || (input.category ? String(input.category).toUpperCase() : 'Proveedor Homologado');
+  const catLabel = CATEGORY_DISPLAY_LABELS[catKey] || (input.category ? String(input.category) : 'Servicios para eventos');
   const loc = String(input.municipality || input.province || 'España').split(',')[0].trim() || 'España';
-  const code = formatProtectedProviderCode(input.id ?? input.slug, cleanRealName);
 
-  return `Proveedor Homologado #${code} · ${catLabel} (${loc})`;
+  return `${catLabel} · ${loc}`;
 }
 
 /**

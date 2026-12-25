@@ -280,56 +280,7 @@ interface SceneRuleProps {
   readonly scene: SceneDescriptor;
 }
 
-export function SceneRule({ scene }: SceneRuleProps): React.JSX.Element {
-  const ctx = useOptionalSceneDirector();
-  const markerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = markerRef.current;
-    if (!ctx || !el) return;
-    ctx.registerScene(scene, el);
-    return () => {
-      ctx.unregisterScene(scene.id);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene.id, scene.slug, scene.label, scene.ctaHref, scene.ctaLabel]);
-
-  const idx0 = ctx ? ctx.scenes.findIndex((s) => s.id === scene.id) : -1;
-  const displayIndex = idx0 >= 0 ? idx0 + 1 : 1;
-  const displayTotal = ctx ? ctx.totalScenes : 18;
-  const isActive = ctx ? ctx.activeSceneIndex === displayIndex : false;
-  const code = formatSceneCode(displayIndex, displayTotal);
-
-  return (
-    <div
-      id={scene.slug}
-      ref={markerRef}
-      className="mx-auto mb-5 max-w-[1440px] border-t border-[#2B2A26] pt-2.5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em]">
-        <button
-          type="button"
-          onClick={() => ctx?.toggleScrubber()}
-          className="inline-flex items-center gap-2 text-[#FFFBF2] hover:text-[#FFEEC8] transition-colors"
-          aria-label={`Abrir índice de escenas (${code})`}
-        >
-          <span
-            className="h-1.5 w-1.5 rounded-full transition-colors"
-            style={{ backgroundColor: isActive ? '#FFEEC8' : '#A6A299' }}
-          />
-          <span className="tabular-nums">{code}</span>
-        </button>
-
-        <span className="text-[#D6D3CC]">{scene.label}</span>
-
-        <Link
-          href={scene.ctaHref}
-          className="inline-flex items-center gap-1 text-[#FFFBF2] hover:text-[#FFEEC8] transition-colors"
-        >
-          <span>{scene.ctaLabel}</span>
-          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
+export function SceneRule({ scene }: SceneRuleProps): React.JSX.Element | null {
+  void scene;
+  return null;
 }

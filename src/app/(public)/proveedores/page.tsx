@@ -156,11 +156,11 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8]">
               Catálogo Verificado · 52 Provincias
             </p>
-            <h1 className="mt-1 font-serif uppercase text-[clamp(30px,4vw,52px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
-              Fincas, artistas y <span className="italic text-[#FFEEC8]">proveedores</span>
+            <h1 className="mt-1 font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
+              Fincas, artistas y <em className="italic text-[#FFEEC8]">proveedores</em>
             </h1>
           </div>
-          <p className="text-xs text-[#BDBAB3] max-w-md sm:text-right">
+          <p className="font-sans text-sm leading-[1.6] text-[#BDBAB3] max-w-md sm:text-right">
             Filtra por provincia, categoría o presupuesto y solicita propuesta directa sin intermediarios.
           </p>
         </div>
@@ -176,7 +176,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialTotal={searchResult.total}
       />
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8">
-        <details className="rounded-2xl border border-white/10 bg-[#11110F] p-5">
+        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
           <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
             Preguntas frecuentes, garantías y cobertura territorial
           </summary>
