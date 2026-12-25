@@ -33,7 +33,7 @@ export function SovereignHomeClosingSection() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-[11px] font-mono uppercase tracking-widest mb-3">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Compromiso S-Class · Cero Comisiones de Agencia</span>
+            <span>Compromiso de alta gama · Cero Comisiones de Agencia</span>
           </div>
 
           <h2 className="text-[20px] font-bold font-syne text-white tracking-tight mb-2 leading-snug">

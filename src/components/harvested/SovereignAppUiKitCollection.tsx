@@ -175,7 +175,7 @@ export function SovereignAppUiKitCollection() {
               App UI Kit Collection · EAR OS v13.0
             </h1>
             <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-3xl font-sans">
-              La biblioteca completa de 64 componentes modulares React 19 y 10 pantallas autónomas gobernadas por los contratos canónicos del SSOT.
+              La biblioteca completa de 64 componentes modulares React 19 y 10 pantallas autónomas gobernadas por los contratos canónicos del oficial.
             </p>
           </div>
 
@@ -283,7 +283,7 @@ export function SovereignAppUiKitCollection() {
                 {selectedKit === 'checkout' && (
                   <div className="space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
-                      <span className="text-amber-400 font-bold">Vista Previa: Pasarela Price-Lock SHA-256</span>
+                      <span className="text-amber-400 font-bold">Vista Previa: Pasarela reserva garantizada</span>
                       <Link href="/checkout" className="text-zinc-400 hover:text-white underline">
                         Abrir Pantalla Completa →
                       </Link>
@@ -313,7 +313,7 @@ export function SovereignAppUiKitCollection() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
                       <span className="text-amber-400 font-bold">Desglose Soberano Inmutable 80/10/10</span>
-                      <span className="text-zinc-500">SSOT Verificado</span>
+                      <span className="text-zinc-500">oficial Verificado</span>
                     </div>
                     <div className="grid grid-cols-3 gap-4 text-center font-mono text-xs">
                       <div className="p-4 rounded-xl bg-zinc-950 border border-emerald-500/20">

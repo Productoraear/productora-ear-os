@@ -1043,7 +1043,7 @@ export function VarenoFeaturedShowcase({
               Expedientes listos para ayuntamientos y facturación FACe
             </h2>
             <p className="text-sm text-[#C9C4B8]">
-              Contratos menores (Art. 118 LCSP), memoria justificativa, códigos CPV culturales,
+              Contratos menores (normativa de contratación pública), memoria justificativa, códigos CPV culturales,
               validación DIR3 y facturación electrónica lista para intervención municipal.
             </p>
           </div>

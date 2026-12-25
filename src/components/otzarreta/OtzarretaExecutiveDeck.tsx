@@ -98,7 +98,7 @@ export function OtzarretaExecutiveDeck(): React.JSX.Element {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-semibold">
-            Dossier Confidencial S-Class · Derio (Bizkaia)
+            Dossier Confidencial de alta gama · Derio (Bizkaia)
           </span>
         </div>
         <div className="flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8]">

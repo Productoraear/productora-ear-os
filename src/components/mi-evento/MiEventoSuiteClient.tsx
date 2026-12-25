@@ -304,7 +304,7 @@ export function MiEventoSuiteClient({
                     : 'border-white/15 bg-[#080807] text-[#BDBAB3] hover:border-white/30'
                 }`}
               >
-                {m === 'BODA' ? 'Boda / Privado' : m === 'EMPRESA_B2B' ? 'Empresa B2B' : 'B2G Art. 118 LCSP'}
+                {m === 'BODA' ? 'Boda / Privado' : m === 'EMPRESA_B2B' ? 'Empresa B2B' : 'B2G normativa de contratación pública'}
               </button>
             ))}
             <button
@@ -1028,7 +1028,7 @@ export function MiEventoSuiteClient({
 
         return (
           <section
-            aria-label="Expediente PLACSP de 4 bloques LCSP"
+            aria-label="Expediente PLACSP de 4 bloques contratación pública"
             className="mt-8 rounded-[2px] border border-[#FFEEC8]/40 bg-[#0d0d0b] p-6 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">

@@ -410,7 +410,7 @@ export default async function ArtistPolymorphicStorefrontPage({ params }: Props)
             ))}
           </div>
           <p className="text-[11px] text-white/40 font-light">
-            Precios canónicos del SSOT (sin IVA). Fianza Stripe (reserva segura) de {quote.depositEur} € 100 % deducible y pago directo transparente
+            Precios canónicos del oficial (sin IVA). Fianza Stripe (reserva segura) de {quote.depositEur} € 100 % deducible y pago directo transparente
             {Math.round(SPLIT_SOBERANO.artista * 100)}/{Math.round(SPLIT_SOBERANO.earOs * 100)}/{Math.round(SPLIT_SOBERANO.vimume * 100)} en toda contratación.
           </p>
         </section>

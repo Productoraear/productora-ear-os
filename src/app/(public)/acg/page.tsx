@@ -246,7 +246,7 @@ export default function AcgPage() {
         <section className="mt-10 pt-10 border-t border-white/10">
           <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
-              Smoke Tests S-Class · {totalRoutes} API Routes Críticas
+              Smoke Tests de alta gama · {totalRoutes} API Routes Críticas
             </p>
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#10B981]">
               {criticalRoutes.length} / {totalRoutes} critical · curl + status 200/201/400

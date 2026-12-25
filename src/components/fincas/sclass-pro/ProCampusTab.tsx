@@ -288,7 +288,7 @@ export function ProCampusTab() {
               Bóveda de Crecimiento &amp; Playbooks de Cierre
             </div>
             <h2 className="text-2xl lg:text-3xl font-bold font-['Syne'] text-white">
-              Campus S-Class &bull; Inteligencia Absorbida y Negocio Real
+              Campus de alta gama &bull; Inteligencia Absorbida y Negocio Real
             </h2>
             <p className="text-sm text-zinc-400 max-w-2xl leading-relaxed">
               Amortizando al 1000% los 2.245,76 € invertidos en directorios: 61 activos desduplicados,

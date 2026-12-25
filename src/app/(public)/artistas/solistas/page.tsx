@@ -116,7 +116,7 @@ export default function SolistasPage() {
           </div>
 
           <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-foreground font-syne">
-            Cantantes <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-foreground/80">Solistas</span> S-Class
+            Cantantes <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-foreground/80">Solistas</span> de alta gama
           </h1>
 
           <p className="text-muted-foreground text-lg md:text-xl italic leading-relaxed max-w-2xl mx-auto">
@@ -197,7 +197,7 @@ export default function SolistasPage() {
               <div className="w-12 h-12 bg-muted rounded-xl flex items-center justify-center text-[#FFEEC8] transition-transform duration-500 hover:scale-110 hover:rotate-3">
                 <Trophy size={24} />
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight font-syne text-foreground">Ficha de Calidad S-Class</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight font-syne text-foreground">Ficha de Calidad de alta gama</h3>
 
               <div className="space-y-4 border-t border-border pt-4">
                 {qualitySpecs.map((spec, i) => (

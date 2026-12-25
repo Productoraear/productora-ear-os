@@ -157,7 +157,7 @@ export default function ArtistDashboardPage() {
               <BoltIcon className="w-4 h-4" /> Portal de Artistas & Creadores · EAR OS Incubadora
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-syne tracking-tight">
-              Escalera de Valor & Cabina <span className="text-[#FFEEC8]">S-Class</span>
+              Escalera de Valor & Cabina <span className="text-[#FFEEC8]">de alta gama</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
               De la captación gratuita en cabina a la liquidación directa de cachés ({SPLIT_SOBERANO.artista * 100}/{SPLIT_SOBERANO.earOs * 100}/{SPLIT_SOBERANO.vimume * 100}) y defensa de regalías ante SGAE con firma digital verificada. Tarifa Solista {TARIFA_BASE_SOLISTA_EUR} € y depósito Stripe {DEPOSITO_STRIPE_EUR} €.
@@ -346,7 +346,7 @@ export default function ArtistDashboardPage() {
                 <SparklesIcon className="w-4 h-4" /> Paso Siguiente en la Escalera de Valor
               </div>
               <h3 className="text-2xl font-bold text-white font-syne">
-                Desbloquea la Categoría Pro S-Class (10 €/mes)
+                Desbloquea la Categoría Pro de alta gama (10 €/mes)
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
                 Elimina el Blur-Lock de tu perfil, recibe reservas directas con pago directo transparente y emite expedientes oficiales de reclamación ante SGAE.
@@ -375,7 +375,7 @@ export default function ArtistDashboardPage() {
             {/* Beneficios S-Class Pro */}
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
-                <CheckBadgeIcon className="w-4 h-4" /> Operativa S-Class Completa
+                <CheckBadgeIcon className="w-4 h-4" /> Operativa de alta gama Completa
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
                 Monetización & Defensa Total para Artistas

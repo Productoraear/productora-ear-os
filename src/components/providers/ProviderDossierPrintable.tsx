@@ -69,7 +69,7 @@ export function ProviderDossierPrintable({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 print:text-amber-700 text-xs font-mono uppercase tracking-wider mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Proveedor Homologado · Protocolo S-Class
+              Proveedor Homologado · Protocolo de alta gama
             </div>
             <h1 className="text-3xl font-extrabold text-white print:text-black tracking-tight font-syne">
               {sanitizeCommercialIdentity(data.nombreComercial)}

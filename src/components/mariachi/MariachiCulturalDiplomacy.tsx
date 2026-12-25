@@ -118,7 +118,7 @@ export default function MariachiCulturalDiplomacy() {
                         <p>
                             No prometemos despachos en minutos ni cifras sin fuente. Cada propuesta institucional nace de un
                             presupuesto desglosado validado con 2-3 proveedores reales, del rider acústico que corresponde al
-                            contexto (festejos, plaza, residencia) y de la figura legal correcta: contrato menor Art. 118 LCSP y factura FACe.
+                            contexto (festejos, plaza, residencia) y de la figura legal correcta: contrato menor normativa de contratación pública y factura FACe.
                         </p>
                     </div>
                 </div>

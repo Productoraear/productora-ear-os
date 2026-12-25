@@ -62,7 +62,7 @@ export default React.memo(function TheSignal() {
         className="relative z-10 text-center max-w-5xl mx-auto space-y-8"
       >
         <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] mx-auto">
-          <Radio size={14} className="animate-pulse" /> Protocolo The Ear Signal S-Class
+          <Radio size={14} className="animate-pulse" /> Protocolo The Ear Signal de alta gama
         </div>
 
         <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-none uppercase italic">
@@ -217,7 +217,7 @@ export default React.memo(function TheSignal() {
             animate={{ opacity: 1, x: 0 }}
             className="max-w-2xl mx-auto text-left border-l-4 border-[#FFEEC8] pl-10 md:pl-16 py-6"
           >
-            <span className="text-[#FFEEC8] font-black text-[11px] uppercase tracking-[0.5em] mb-6 block">Manifiesto de Ingreso S-Class</span>
+            <span className="text-[#FFEEC8] font-black text-[11px] uppercase tracking-[0.5em] mb-6 block">Manifiesto de Ingreso de alta gama</span>
             <h2 className="text-3xl md:text-6xl font-black text-white mb-8 leading-none tracking-tighter uppercase italic">
               ANTES DE APLICAR,<br />ENTIENDE ESTO:
             </h2>
@@ -228,7 +228,7 @@ export default React.memo(function TheSignal() {
               onClick={() => setMode('artist_form')}
               className="px-10 py-5 bg-[#FFEEC8] text-black font-black uppercase tracking-[0.3em] hover:bg-white transition-all rounded-xl shadow-[0_20px_50px_rgba(236,182,19,0.3)] text-[10px]"
             >
-              ACEPTO EL DESAFÍO S-CLASS
+              ACEPTO EL DESAFÍO de alta gama
             </button>
           </motion.div>
         </div>

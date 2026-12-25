@@ -12,7 +12,7 @@ export default async function MapaWebPage() {
     <div className="min-h-screen bg-[#080807] text-white p-6 sm:p-12 font-sans">
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="inline-block px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] font-mono text-xs font-bold uppercase tracking-wider">
-          Navegación S-Class Interactiva Directa
+          Navegación de alta gama Interactiva Directa
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold font-syne text-[#FFEEC8]">
           Índice Maestro de Productora EAR

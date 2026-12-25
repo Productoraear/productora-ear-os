@@ -114,7 +114,7 @@ export default function AfiliadosPage() {
         <header className="text-center space-y-6 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-[#FFEEC8]/15 hover:border-[#FFEEC8]/50">
             <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-pulse" />
-            Alianzas Estratégicas S-Class
+            Alianzas Estratégicas de alta gama
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
             Prescriptores &amp; Afiliados <span className="text-[#FFEEC8]">EAR OS</span>
@@ -123,14 +123,14 @@ export default function AfiliadosPage() {
             Recomienda artistas solistas, sonorización homologada y espectáculos de gala.
             Comisión directa del{' '}
             <strong className="text-white font-semibold">{comisionPctLabel}%</strong>{' '}
-            sobre honorarios brutos concertados, con liquidación en {LIQUIDACION_HORAS}h y trazabilidad SSOT.
+            sobre honorarios brutos concertados, con liquidación en {LIQUIDACION_HORAS}h y trazabilidad oficial.
           </p>
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="group rounded-3xl bg-[#09090d]/80 border border-white/10 p-8 backdrop-blur-md transition-all duration-300 hover:border-[#FFEEC8]/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#FFEEC8]/10">
             <div className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8] mb-3 transition-transform duration-300 group-hover:translate-x-0.5">
-              01 · Transparencia SSOT
+              01 · Transparencia oficial
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Tarifas Transparentes</h3>
             <p className="text-sm text-neutral-400 leading-relaxed mb-4">
@@ -279,7 +279,7 @@ export default function AfiliadosPage() {
 
         <section className="rounded-3xl bg-gradient-to-b from-[#09090d] to-black border border-white/10 p-8 sm:p-12 text-center space-y-8 transition-all duration-300 hover:border-[#FFEEC8]/30">
           <div className="max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl font-black text-white">Activa tu Alianza S-Class Hoy Mismo</h2>
+            <h2 className="text-3xl font-black text-white">Activa tu Alianza de alta gama Hoy Mismo</h2>
             <p className="text-sm sm:text-base text-neutral-400">
               Contacta directamente con la Dirección de EAR OS para registrar tu código de prescriptor
               y recibir material promocional exclusivo.

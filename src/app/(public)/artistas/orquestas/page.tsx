@@ -106,14 +106,14 @@ export default function OrquestasPage() {
               <Users size={12} /> Academia Diamante Rojo V2
             </span>
             <span className="text-white/20 text-[9px] font-black uppercase tracking-widest font-mono">
-              S-CLASS ENSAMBLES
+              de alta gama ENSAMBLES
             </span>
           </div>
 
           <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
             Orquestas{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">
-              S-Class
+              de alta gama
             </span>
           </h1>
 
@@ -137,7 +137,7 @@ export default function OrquestasPage() {
                   Curaduría Militar de Escena
                 </span>
                 <span className="text-white/30 text-[9px] font-black uppercase tracking-widest font-mono">
-                  S-CLASS STANDARDS
+                  de alta gama STANDARDS
                 </span>
               </div>
 

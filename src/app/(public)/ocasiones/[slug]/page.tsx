@@ -127,7 +127,7 @@ export default async function OccasionHubPage(props: Props) {
                 Roster Verificado
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight italic text-white">
-                Artistas e Infraestructura <span className="text-[#BDBAB3]">S-Class</span>
+                Artistas e Infraestructura <span className="text-[#BDBAB3]">de alta gama</span>
               </h2>
             </div>
             <a
@@ -152,7 +152,7 @@ export default async function OccasionHubPage(props: Props) {
                   Edwin Agudelo
                 </h3>
                 <p className="text-zinc-400 text-xs leading-relaxed">
-                  Formaciones de autor de 1 a 16 músicos para {occasion.title.toLowerCase()}. Producción acústica S-Class y protocolo de gala.
+                  Formaciones de autor de 1 a 16 músicos para {occasion.title.toLowerCase()}. Producción acústica de alta gama y protocolo de gala.
                 </p>
                 <div className="text-sm font-mono text-white pt-2">
                   Tarifa Solista desde{' '}
@@ -214,7 +214,7 @@ export default async function OccasionHubPage(props: Props) {
                   Pliegos & Póliza RC 1M€
                 </h3>
                 <p className="text-zinc-400 text-xs leading-relaxed">
-                  Contratación formal adaptada a la LCSP, facturación electrónica FACe y cobertura de seguridad social en regla.
+                  Contratación formal adaptada a la contratación pública, facturación electrónica FACe y cobertura de seguridad social en regla.
                 </p>
                 <div className="text-sm font-mono text-emerald-400 pt-2 font-bold">
                   ✓ Homologación B2G / B2B Certificada

@@ -779,7 +779,7 @@ export default function SovereignScrollytellingStage(): React.JSX.Element {
             <div className="text-center mb-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-[11px] font-bold uppercase tracking-wider mb-2">
                 <Music className="w-3.5 h-3.5" />
-                <span>Edwin Agudelo &amp; Roster S-Class de Gala</span>
+                <span>Edwin Agudelo &amp; Roster de alta gama de Gala</span>
               </div>
               <h2 className="font-[family-name:var(--font-src-syne)] font-black text-2xl sm:text-4xl text-white uppercase tracking-tight">
                 100 km de Transporte Incluidos a Cualquiera de las 52 Provincias

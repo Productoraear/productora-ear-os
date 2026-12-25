@@ -108,7 +108,7 @@ export default async function EduardoMartinezMasterPage({
         <section className="text-center space-y-6 max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 via-[#FFEEC8]/10 to-amber-500/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono tracking-wider shadow-[0_0_20px_rgba(236,182,19,0.08)]">
             <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
-            <span>PROPUESTA ESTRATÉGICA S-CLASS · EDUARDO MARTÍNEZ & EDWIN AGUDELO</span>
+            <span>PROPUESTA ESTRATÉGICA de alta gama · EDUARDO MARTÍNEZ & EDWIN AGUDELO</span>
           </div>
 
           <div className="flex justify-center mb-2">
@@ -129,7 +129,7 @@ export default async function EduardoMartinezMasterPage({
           <p className="text-zinc-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed font-sans">
             El caserío definitivo para bodas inolvidables: <strong>350 comensales</strong> en comedores climatizados e insonorizados,
             jardines botánicos con carpa y oficiante civil, parking privado gratuito de <strong>150 plazas</strong> y la auténtica parrilla al
-            carbón de encina de <strong>Eduardo (Dirección Gastronómica de Ezkertza Berria)</strong>, con sonorización homologada Bose S-Class de Productora EAR.
+            carbón de encina de <strong>Eduardo (Dirección Gastronómica de Ezkertza Berria)</strong>, con sonorización homologada Bose de alta gama de Productora EAR.
           </p>
 
           {/* Quick Metrics Bar */}
@@ -370,7 +370,7 @@ export default async function EduardoMartinezMasterPage({
               <div className="space-y-5">
                 <div className="flex items-center justify-between border-b border-[#FFEEC8]/30 pb-4">
                   <div>
-                    <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">TECNOLOGÍA PROPIA S-CLASS</span>
+                    <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-wider">TECNOLOGÍA PROPIA de alta gama</span>
                     <h3 className="text-2xl font-bold text-white">EAR OS Engine (Activo Soberano)</h3>
                   </div>
                   <div className="px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold">
@@ -530,7 +530,7 @@ export default async function EduardoMartinezMasterPage({
 
                 <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
                   <div className="text-xs font-mono text-[#FFEEC8] uppercase font-bold">La Acústica de Edwin</div>
-                  <div className="text-sm font-bold text-white">Hardware Bose S-Class (sonido profesional calibrado)</div>
+                  <div className="text-sm font-bold text-white">Hardware Bose de alta gama (sonido profesional calibrado)</div>
                   <AudioReactiveVisualizer peakDba={85.0} theme="gold" className="mt-2" />
                 </div>
               </div>
@@ -751,7 +751,7 @@ export default async function EduardoMartinezMasterPage({
               <div className="font-bold text-white text-sm mb-1 font-display">Centralita VIP Productora EAR</div>
               <p>Atención y Conserjería de Bodas: {CENTRALITA_EAR_OS}</p>
               <p className="mt-1">Director Artístico: Edwin Agudelo</p>
-              <p>Soporte Técnico de Sonorización Bose S-Class</p>
+              <p>Soporte Técnico de Sonorización Bose de alta gama</p>
             </div>
 
             <div className="text-right">

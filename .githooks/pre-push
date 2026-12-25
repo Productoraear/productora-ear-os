@@ -3,4 +3,6 @@ echo "TIER-1 PRE-PUSH: Ejecutando compuertas constitucionales..."
 node ./node_modules/tsx/dist/cli.mjs scripts/baseline_ssot_integrity.ts || exit 1
 node ./node_modules/typescript/bin/tsc --noEmit || exit 1
 node ./node_modules/tsx/dist/cli.mjs scripts/verify_pricing_ssot_unification.ts || exit 1
+node scripts/audit_no_clamp_money.cjs || exit 1
+node ./node_modules/tsx/dist/cli.mjs scripts/audit_repo_coherence.ts || exit 1
 node scripts/audit_cls_budget.cjs || exit 1

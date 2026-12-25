@@ -229,7 +229,7 @@ export function ProEscaparateTab() {
               Configuración de Escaparate y Rider de Alta Fidelidad
             </h2>
             <p className="text-sm text-zinc-400 max-w-3xl leading-relaxed">
-              Frente a los directorios tradicionales que <strong className="text-zinc-200">ocultan tu teléfono</strong> para forzar comisiones de intermediación, tu Escaparate S-Class Pro expone de forma directa y permanente tu contacto, WhatsApp, rider acústico Bose certificado y precios oficiales protegidos por Stripe.
+              Frente a los directorios tradicionales que <strong className="text-zinc-200">ocultan tu teléfono</strong> para forzar comisiones de intermediación, tu Escaparate Pro expone de forma directa y permanente tu contacto, WhatsApp, rider acústico Bose certificado y precios oficiales protegidos por Stripe.
             </p>
           </div>
 
@@ -300,11 +300,11 @@ export function ProEscaparateTab() {
               {completedWeight === 100 ? (
                 <span className="text-emerald-400 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
-                  Estado actual: 100% S-Class Gold Master Acreditado
+                  Estado actual: 100% Gold Master Acreditado
                 </span>
               ) : (
                 <span className="text-[#FFEEC8]">
-                  Estado actual: 80% Acreditado S-Class (Faltan 2 secciones)
+                  Estado actual: 80% Acreditado de alta gama (Faltan 2 secciones)
                 </span>
               )}
             </div>
@@ -491,7 +491,7 @@ export function ProEscaparateTab() {
                   3. Tarifas Oficiales y Depósito Stripe 100 €
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Reglas de negocio inmutables (S-Class). Precios blindados contra regateos.
+                  Reglas de negocio inmutables (de alta gama). Precios blindados contra regateos.
                 </p>
               </div>
 
@@ -608,7 +608,7 @@ export function ProEscaparateTab() {
                     8. Galería Fotográfica 4K en Fincas de Élite
                   </h3>
                   <p className="text-xs text-zinc-400 mt-1">
-                    Imágenes de directos reales en recintos homologados S-Class con alta definición.
+                    Imágenes de directos reales en recintos homologados de alta gama con alta definición.
                   </p>
                 </div>
 
@@ -798,7 +798,7 @@ export function ProEscaparateTab() {
               {isSaved
                 ? "✓ Sincronizado en tiempo real"
                 : completedWeight === 100
-                ? "✓ Escaparate 100% Homologado S-Class"
+                ? "✓ Escaparate 100% Homologado de alta gama"
                 : "Configuración persistente en servidor"}
             </span>
 

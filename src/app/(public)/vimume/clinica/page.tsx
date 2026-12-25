@@ -66,14 +66,14 @@ function VimumeClinicaContent() {
               AUTORIDAD CLÍNICA & <span className="text-[#FFEEC8]">PLIEGOS B2G</span>
             </h1>
             <p className="text-xs md:text-sm text-white/60">
-              Protocolo de estimulación Gamma 40Hz (MIT), generación de memorias técnicas bajo Art. 118 LCSP y fondos NextGenerationEU.
+              Protocolo de estimulación Gamma 40Hz (MIT), generación de memorias técnicas bajo normativa de contratación pública y fondos NextGenerationEU.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono">
               <ShieldCheck size={14} />
-              <span>Art. 118 LCSP (&lt;15.000€) Habilitado</span>
+              <span>normativa de contratación pública (&lt;15.000€) Habilitado</span>
             </div>
             <Link
               href="/dossier"
@@ -91,7 +91,7 @@ function VimumeClinicaContent() {
             <div className="flex items-center gap-2 mb-4">
               <Sparkles size={16} className="text-[#FFEEC8]" />
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
-                Tarifa Oficial SSOT
+                Tarifa Oficial oficial
               </span>
             </div>
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">

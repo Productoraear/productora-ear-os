@@ -189,7 +189,7 @@ function ExternalVendorEscrowCheckout({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3 py-1 bg-[#BDBAB3]/10 text-[#FFEEC8] border border-[#BDBAB3]/30 rounded-full text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#BDBAB3]" /> DIRECTORIO HOMOLOGADO S-CLASS
+                <ShieldCheck className="w-4 h-4 text-[#BDBAB3]" /> DIRECTORIO HOMOLOGADO de alta gama
               </span>
               <span className="px-3 py-1 bg-amber-500/10 text-[#FFEEC8] border border-amber-500/30 rounded-full text-xs font-mono font-bold">
                 {effectivePackTitle}
@@ -304,7 +304,7 @@ function ExternalVendorEscrowCheckout({
           <div className="rounded-3xl bg-[#08080c] border border-[#BDBAB3]/30 p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="border-b border-white/10 pb-4">
               <span className="text-[10px] font-mono text-neutral-400 block uppercase tracking-widest">
-                CUSTODIA FIDUCIARIA (ESCROW S-CLASS)
+                CUSTODIA FIDUCIARIA (ESCROW de alta gama)
               </span>
               <div className="flex justify-between items-baseline mt-2">
                 <span className="text-2xl font-bold text-white font-serif">{cleanVenueName}</span>
@@ -514,7 +514,7 @@ function EdwinAgudeloGalaCheckout() {
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="px-4 py-1.5 bg-black/60 text-[#FFEEC8] border border-[#FFEEC8]/20 rounded-full text-xs font-mono font-bold uppercase tracking-[0.2em] flex items-center gap-2 backdrop-blur-md">
-                <Sparkles className="w-4 h-4" /> VANGUARDIA S-CLASS
+                <Sparkles className="w-4 h-4" /> VANGUARDIA de alta gama
               </span>
               <span className="px-4 py-1.5 bg-emerald-950/40 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-mono backdrop-blur-md">
                 CUSTODIA: 100,00 €
@@ -526,7 +526,7 @@ function EdwinAgudeloGalaCheckout() {
             
             <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-neutral-200 to-neutral-600 font-serif leading-[1.1] mb-6 drop-shadow-2xl">
               Terminal de Gala <br />
-              <span className="bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffdb58] to-[#cc9900]">Inmersiva S-Class.</span>
+              <span className="bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-[#ffdb58] to-[#cc9900]">Inmersiva de alta gama.</span>
             </h1>
             
             <p className="text-lg text-neutral-400 font-light leading-relaxed max-w-2xl border-l-2 border-[#FFEEC8]/40 pl-6">
@@ -654,7 +654,7 @@ function EdwinAgudeloGalaCheckout() {
                     <span className="font-mono font-black text-[#BDBAB3] text-xl mt-2">{kmLogisticsCost} €</span>
                   </div>
                   <div className="p-4 rounded-xl bg-black/60 border border-white/5 flex flex-col justify-between">
-                    <span className="text-[10px] font-mono text-neutral-500 uppercase">Pernocta S-Class (&gt;{KM_HOTEL}km)</span>
+                    <span className="text-[10px] font-mono text-neutral-500 uppercase">Pernocta de alta gama (&gt;{KM_HOTEL}km)</span>
                     <span className="font-mono font-bold text-lg text-white mt-1">
                       {hotelSurcharge > 0 ? 'REQUERIDA' : 'EXENTA'}
                     </span>
@@ -785,7 +785,7 @@ function EdwinAgudeloGalaCheckout() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="w-1.5 h-6 bg-[#FFEEC8] rounded-full" />
-                    <span className="text-xs font-mono font-bold text-neutral-300 uppercase tracking-widest">Distribución Inteligente S-Class</span>
+                    <span className="text-xs font-mono font-bold text-neutral-300 uppercase tracking-widest">Distribución Inteligente de alta gama</span>
                   </div>
                   
                   <div className="space-y-2 font-mono text-xs">
@@ -903,7 +903,7 @@ function CheckoutPresupuestoContent() {
 export default function CheckoutPresupuestoPage() {
   return (
     <main className="min-h-screen bg-[#050505] text-[#f5f1e8] pt-28 pb-32 px-4 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
-      <Suspense fallback={<div className="text-center py-20 font-mono text-gray-500">Cargando Terminal S-Class...</div>}>
+      <Suspense fallback={<div className="text-center py-20 font-mono text-gray-500">Cargando Terminal de alta gama...</div>}>
         <CheckoutPresupuestoContent />
       </Suspense>
     </main>

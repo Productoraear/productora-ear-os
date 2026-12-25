@@ -201,7 +201,7 @@ export default function AuraCinematicPortfolio() {
         <div className="pt-8 sm:pt-14 text-center max-w-4xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-widest uppercase shadow-[0_0_20px_rgba(236,182,19,0.15)] animate-fade-in">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>PORTAFOLIO SOBERANO S-CLASS // ARTISTA INSIGNIA</span>
+            <span>PORTAFOLIO SOBERANO de alta gama // ARTISTA INSIGNIA</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight font-syne leading-[1.04]">

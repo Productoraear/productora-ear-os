@@ -327,7 +327,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <span className="text-xs font-mono font-semibold tracking-widest text-[#FFEEC8] uppercase">
-                Productora EAR · Infraestructura Audiovisual S-Class
+                Productora EAR · Infraestructura Audiovisual de alta gama
               </span>
               <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold text-white font-syne tracking-tight">
                 {propuesta.titulo}
@@ -364,7 +364,7 @@ export function ProposalInteractiveClient({ propuestaInicial }: ProposalInteract
         <section data-seccion="resumen" className="mt-8 rounded-2xl border border-[#FFEEC8]/20 bg-[#060609] p-6">
           <div className="flex items-center gap-2 text-sm font-bold text-[#FFEEC8] uppercase tracking-wider font-mono">
             <Sparkles className="w-4 h-4" />
-            Garantía Acústica S-Class & Operador Técnico Certificado
+            Garantía Acústica de alta gama & Operador Técnico Certificado
           </div>
           <p className="mt-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
             Equipamiento acústico homologado: microfonía inalámbrica blindada Shure Beta 87A para oficiante y novios, columnas de alta fidelidad Bose F1 Model 812 ajustadas a sonido profesional calibrado y técnico residente durante toda la celebración.

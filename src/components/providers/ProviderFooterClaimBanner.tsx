@@ -32,7 +32,7 @@ export const ProviderFooterClaimBanner: React.FC<ProviderFooterClaimBannerProps>
         <div className="space-y-2 max-w-3xl relative z-10">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] font-mono text-[10px] uppercase font-bold border border-[#FFEEC8]/40 flex items-center gap-1.5 shadow-sm">
-              <Sparkles size={13} /> DIRECTORIO PROFESIONAL // PROPUESAT S-CLASS 2026
+              <Sparkles size={13} /> DIRECTORIO PROFESIONAL // PROPUESAT de alta gama 2026
             </span>
             <span className="text-[10px] font-mono text-zinc-400">LSSI Art. 16 · RGPD Art. 6.1.f</span>
           </div>

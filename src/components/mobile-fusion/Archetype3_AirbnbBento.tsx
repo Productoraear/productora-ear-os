@@ -48,7 +48,7 @@ export default function Archetype3_AirbnbBento({ initialFormatId, initialGuestCo
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="px-3 py-1 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
-            EXPERIENCIA S-CLASS VERIFICADA
+            EXPERIENCIA de alta gama VERIFICADA
           </span>
           <div className="flex items-center gap-1 text-xs font-mono text-[#FFEEC8]">
             <Star size={14} className="fill-[#FFEEC8]" />

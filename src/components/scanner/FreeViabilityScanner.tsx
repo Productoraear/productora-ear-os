@@ -176,7 +176,7 @@ export function FreeViabilityScanner() {
 
         <div className="flex items-center gap-2 text-[12px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3.5 py-1.5 rounded-full w-fit">
           <ShieldCheck className="w-4 h-4 text-amber-400" />
-          <span>SSOT Auditado en Céntimos</span>
+          <span>oficial Auditado en Céntimos</span>
         </div>
       </div>
 

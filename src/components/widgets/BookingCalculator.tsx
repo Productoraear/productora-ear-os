@@ -150,7 +150,7 @@ function BookingCalculatorContent({ initialFormatId = 'solista-edwin-agudelo' }:
             onChange={(e) => setEvento(e.target.value)}
             className="w-full bg-black/40 border border-white/20 rounded-lg py-2 px-4 text-white focus:ring-2 focus:ring-[#FFEEC8] outline-none text-sm"
           >
-            <option value="Boda">Boda S-Class Diamond (Suelo 3.800 €)</option>
+            <option value="Boda">Boda de alta gama Diamond (Suelo 3.800 €)</option>
             <option value="Cumpleaños">Cumpleaños / Serenata / Aniversario</option>
             <option value="Corporativo">Gala Corporativa / Cena de Empresa</option>
             <option value="Fiestas">Fiestas Patronales / Festival Público</option>

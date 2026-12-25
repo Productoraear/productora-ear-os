@@ -942,7 +942,7 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
                     : 'Conserjería de Espacios, Fincas & Flota de Producción'}
                 </span>
                 <span>•</span>
-                <span className="text-[#FFEEC8]">Reglas SSOT Activas</span>
+                <span className="text-[#FFEEC8]">Reglas oficial Activas</span>
               </div>
             </div>
           </div>

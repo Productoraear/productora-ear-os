@@ -10,7 +10,7 @@ const LaserTunnelFunnel = dynamic(() => import('./LaserTunnelFunnel'), {
   ssr: false,
   loading: () => (
     <div className="w-full max-w-5xl mx-auto my-12 p-10 rounded-3xl bg-[#0c0c0c] border border-white/10 flex items-center justify-center">
-      <span className="text-xs font-mono text-neutral-400 animate-pulse">Preparando pasarela de reserva S-Class...</span>
+      <span className="text-xs font-mono text-neutral-400 animate-pulse">Preparando pasarela de reserva de alta gama...</span>
     </div>
   ),
 });
@@ -684,7 +684,7 @@ export default function SemanticBlockRenderer({ vertical, intent }: SemanticBloc
           <div className="bg-emerald-950/15 backdrop-blur-xl border border-emerald-500/20 rounded-3xl p-6 sm:p-8 space-y-4">
             <h3 className="text-base font-bold text-emerald-300 font-mono uppercase tracking-wider flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Garantía S-Class & {data.guaranteeBadge}
+              Garantía de alta gama & {data.guaranteeBadge}
             </h3>
             <ul className="space-y-3">
               {data.solutions.map((sol, i) => (

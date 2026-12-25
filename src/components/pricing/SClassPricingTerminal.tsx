@@ -139,7 +139,7 @@ export function SClassPricingTerminal() {
       <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold tracking-wider uppercase mb-2">
-            <Sparkles size={14} className="animate-pulse" /> S-Class Neural Terminal 24/7
+            <Sparkles size={14} className="animate-pulse" /> de alta gama Neural Terminal 24/7
           </div>
           <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-3">
             Reserva Directa <span className="text-[#FFEEC8]">Edwin Agudelo</span>

@@ -365,7 +365,7 @@ export default function ReclamarRegaliasPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
-            Monetización & Blindaje <span className="text-[#FFEEC8]">S-Class</span>
+            Monetización & Blindaje <span className="text-[#FFEEC8]">de alta gama</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base">
             Elige el plan adaptado a tu actividad: documenta tus ejecuciones como artista o conserva evidencia técnica auditable de la música emitida en tu establecimiento.
@@ -531,7 +531,7 @@ export default function ReclamarRegaliasPage() {
               <div className="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold uppercase">
                 Fincas & Bodas
               </div>
-              <h3 className="text-2xl font-bold text-white font-syne">Blindaje Total Fincas S-Class</h3>
+              <h3 className="text-2xl font-bold text-white font-syne">Blindaje Total Fincas de alta gama</h3>
               <p className="text-xs text-zinc-400">
                 Certificación Forense de Ejecución Pública (Art. 108 TRLPI) para bodas y eventos privados, con trazabilidad del repertorio.
               </p>
@@ -564,7 +564,7 @@ export default function ReclamarRegaliasPage() {
               disabled={billingLoading === "FINCA_BODAS_SCLASS"}
               className="mt-8 w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs font-mono uppercase tracking-wider rounded-xl shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer"
             >
-              {billingLoading === "FINCA_BODAS_SCLASS" ? "Conectando Stripe..." : "Suscribir Finca S-Class"}
+              {billingLoading === "FINCA_BODAS_SCLASS" ? "Conectando Stripe..." : "Suscribir Finca de alta gama"}
             </button>
           </div>
 

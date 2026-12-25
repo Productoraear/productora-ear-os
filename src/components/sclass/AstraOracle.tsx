@@ -202,7 +202,7 @@ export const AstraOracle: React.FC = React.memo(function AstraOracle() {
                 </div>
                 <div>
                   <h3 className="text-xs font-mono font-black uppercase tracking-[0.3em] text-[#FFEEC8]">
-                    Oráculo Astra // S-Class
+                    Oráculo Astra // de alta gama
                   </h3>
                   <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                     <Radio size={10} className="animate-pulse" />

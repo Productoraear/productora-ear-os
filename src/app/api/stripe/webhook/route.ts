@@ -30,6 +30,7 @@ import {
   recordB2bEscrowPayment,
 } from '@/lib/booking/b2b-orchestration';
 import { LIMITE_SPL_DB, UNIVERSAL_VERTICALS, type UniversalVertical } from '@/lib/constants/ear-os-ssot';
+import { assertCents } from '@/lib/ssot-v15/02-contracts/money.contract';
 import { allocateSovereignSplitCents } from '@/lib/finance/splitSettlementEngine';
 import {
   RESERVA_CONFIRMADA_50_ESTADO,
@@ -931,8 +932,8 @@ export async function POST(req: NextRequest) {
         charge.metadata?.orderId ||
         charge.metadata?.stripeSessionId ||
         (typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.id);
-      const totalOrderCents = Math.round(charge.amount);
-      const refundedCents = Math.round(charge.amount_refunded);
+      const totalOrderCents = assertCents(charge.amount ?? 0);
+      const refundedCents = assertCents(charge.amount_refunded ?? 0);
       if (hasPrismaDataSourceUrl() && totalOrderCents > 0 && refundedCents > 0) {
         const outcome = await applyOrderClawback({
           prisma,
@@ -963,7 +964,7 @@ export async function POST(req: NextRequest) {
           : typeof dispute.charge === 'string'
             ? dispute.charge
             : dispute.id);
-      const totalOrderCents = Math.round(dispute.amount);
+      const totalOrderCents = assertCents(dispute.amount ?? 0);
       if (hasPrismaDataSourceUrl() && totalOrderCents > 0) {
         const outcome = await applyOrderClawback({
           prisma,
@@ -994,7 +995,7 @@ export async function POST(req: NextRequest) {
           : typeof dispute.charge === 'string'
             ? dispute.charge
             : dispute.id);
-      const totalOrderCents = Math.round(dispute.amount);
+      const totalOrderCents = assertCents(dispute.amount ?? 0);
       if (hasPrismaDataSourceUrl() && totalOrderCents > 0) {
         const entryType = dispute.status === 'won' ? 'DISPUTE_WON_REINSTATE' : 'DISPUTE_LOST';
         const outcome = await applyOrderClawback({

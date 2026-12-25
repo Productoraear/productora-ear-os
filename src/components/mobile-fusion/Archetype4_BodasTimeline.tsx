@@ -70,7 +70,7 @@ export default function Archetype4_BodasTimeline({ initialPaxCount, initialInclu
       <div className="space-y-1">
         <div className="flex items-center justify-between">
           <span className="px-3 py-1 rounded-full bg-[#E5412D]/20 border border-[#E5412D]/40 text-[#E5412D] text-[9px] font-black uppercase font-mono tracking-widest">
-            BODAS.NET S-CLASS ARCHITECT
+            BODAS.NET de alta gama ARCHITECT
           </span>
           <span className="text-[10px] font-mono text-[#FFEEC8] font-bold">
             {selectedMilestones.length} Hitos Asignados

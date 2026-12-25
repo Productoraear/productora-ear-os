@@ -31,7 +31,7 @@ export default function CateringBrasasPage(): React.JSX.Element {
                         <span>RITUAL GASTRONÓMICO EN VIVO · MADERA DE ENCINA</span>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight font-sans">
-                        Catering de Brasas S-Class
+                        Catering de Brasas de alta gama
                     </h1>
                     <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
                         Showcooking de fuego real para fincas y bodas exclusivas. Cortes madurados, ahumados artesanales y mise en place impecable con fianza protegida.

@@ -164,7 +164,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
           <div className="space-y-2 mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
               <ShieldCheck size={14} />
-              <span>PROTOCOLO S-CLASS // VERIFICACIÓN EN 2 PASOS</span>
+              <span>PROTOCOLO de alta gama // VERIFICACIÓN EN 2 PASOS</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne tracking-tight">

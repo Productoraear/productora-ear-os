@@ -440,7 +440,7 @@ export default function ArtistCinematicProfile({
               {/* Origen y Forja de Carácter (Efecto Fénix & Hitos Innegociables) */}
               <div className="md:col-span-12 rounded-3xl border border-[#E5412D]/30 bg-gradient-to-br from-[#09090d] via-[#12080c] to-[#09090d] p-8 space-y-6 shadow-[0_0_40px_rgba(255,43,68,0.1)]">
                 <span className="rounded-full bg-[#E5412D] px-3.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
-                  Hitos Innegociables S-Class
+                  Hitos Innegociables de alta gama
                 </span>
                 <h3 className="font-syne text-2xl font-bold uppercase text-white">
                   La Cátedra del Escenario y el Efecto Fénix
@@ -904,7 +904,7 @@ export default function ArtistCinematicProfile({
               <div className="flex items-center gap-3">
                 <Radio className="text-[#FFEEC8]" size={28} />
                 <h3 className="font-syne text-2xl font-black uppercase text-white">
-                  Matriz de Cobertura y Logística S-Class
+                  Matriz de Cobertura y Logística de alta gama
                 </h3>
               </div>
 
@@ -927,7 +927,7 @@ export default function ArtistCinematicProfile({
               </div>
 
               <div className="border-t border-white/10 pt-4 flex flex-wrap items-center justify-between text-xs text-white/50 font-mono gap-3">
-                <span>Logística S-Class: Hub Central Méntrida (Toledo) • Furgonetas 14 plazas de convoy con backline integrado.</span>
+                <span>Logística de alta gama: Hub Central Méntrida (Toledo) • Furgonetas 14 plazas de convoy con backline integrado.</span>
                 <span className="text-[#FFEEC8]">0,50 €/km a partir del km 50 • Hotel (+80 €) si fin &ge; 01:00 AM o &gt; 200 km.</span>
               </div>
             </div>
@@ -986,7 +986,7 @@ export default function ArtistCinematicProfile({
                 <div className="space-y-4">
                   <Activity size={36} className="text-[#FFEEC8]" />
                   <h4 className="font-syne text-xl font-bold uppercase text-white">
-                    Homologación B2G & Techo Art. 118 LCSP
+                    Homologación B2G & Techo normativa de contratación pública
                   </h4>
                   <p className="text-xs text-white/60 leading-relaxed">
                     VIMUME está adaptado para contratación directa por Ayuntamientos, Diputaciones y Consellerías bajo la figura de Contrato Menor de Servicios (&lt; 15.000 € netos) con ajuste automático preventivo a 14.250 €.

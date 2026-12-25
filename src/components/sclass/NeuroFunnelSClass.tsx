@@ -198,7 +198,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
             <div>
               <div className="text-[10px] font-mono uppercase text-rose-300 font-bold tracking-widest flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                CONSERJE DE EMERGENCIA S-CLASS ACTIVADO
+                CONSERJE DE EMERGENCIA de alta gama ACTIVADO
               </div>
               <h4 className="text-sm font-bold text-white">
                 Tu evento es en {daysUntilEvent} días o supera los 15.000€. Bloqueamos unidad táctica inmediata.
@@ -319,7 +319,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-[10px] font-mono text-[#FFEEC8] font-bold uppercase mb-2">
                 <Sparkles size={12} />
-                <span>Auditoría de Riesgo Técnico & Calibración S-Class</span>
+                <span>Auditoría de Riesgo Técnico & Calibración de alta gama</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-black font-syne text-white">
                 {selectedSubEvent.name}
@@ -430,7 +430,7 @@ export const NeuroFunnelSClass: React.FC = React.memo(function NeuroFunnelSClass
                     <span>Fase 3: Bloqueo de Disponibilidad & Blueprint Cifrado</span>
                   </div>
                   <h4 className="text-xl font-bold font-syne text-white">
-                    Recibe la Propuesta Técnica con Reserva Garantizada SHA-256
+                    Recibe la Propuesta Técnica con Reserva Garantizada verificación digital
                   </h4>
                   <p className="text-xs text-zinc-400 font-light">
                     Te enviaremos el dossier PDF detallado con desglose horario, rider y link de reserva con señal del 30% en Stripe.

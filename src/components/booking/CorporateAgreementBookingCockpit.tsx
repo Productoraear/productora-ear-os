@@ -275,7 +275,7 @@ export function CorporateAgreementBookingCockpit() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-[11px] font-mono uppercase tracking-widest mb-2.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Hoja de Acuerdo & Reserva Oficial S-Class</span>
+              <span>Hoja de Acuerdo & Reserva Oficial de alta gama</span>
             </div>
             <h1 className="text-[20px] font-bold font-syne text-white tracking-tight leading-snug">
               Reserva & Formalización de Fecha: Gala Corporativa / Hotel
@@ -540,7 +540,7 @@ export function CorporateAgreementBookingCockpit() {
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-amber-400" />
-                <span>Condiciones del Acuerdo S-Class</span>
+                <span>Condiciones del Acuerdo de alta gama</span>
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 Idempotente ACID

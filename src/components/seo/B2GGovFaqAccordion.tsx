@@ -70,7 +70,7 @@ export const B2GGovFaqAccordion: React.FC = React.memo(function B2GGovFaqAccordi
         </div>
         <div>
           <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block font-bold">
-            Marco Normativo &amp; Preguntas Frecuentes LCSP
+            Marco Normativo &amp; Preguntas Frecuentes contratación pública
           </span>
           <h3 className="text-xl font-fraunces font-black text-white uppercase">
             Solucionario Técnico para Ayuntamientos &amp; Contratación Pública

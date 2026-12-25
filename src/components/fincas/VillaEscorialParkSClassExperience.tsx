@@ -220,7 +220,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
       {/* 👑 BREADCRUMB SOBERANO */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-2">
         <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-          <Link href="/fincas" className="hover:text-zinc-300 transition-colors">Fincas S-Class</Link>
+          <Link href="/fincas" className="hover:text-zinc-300 transition-colors">Fincas de alta gama</Link>
           <span>/</span>
           <span className="text-zinc-400">Madrid</span>
           <span>/</span>
@@ -752,7 +752,7 @@ export default function VillaEscorialParkSClassExperience({ initialTelemetry }: 
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              EXPERIENCIA DIGITAL S-CLASS
+              EXPERIENCIA DIGITAL de alta gama
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white uppercase">
               TOUR VIRTUAL 3D INTERACTIVO MATTERPORT

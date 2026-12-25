@@ -220,7 +220,7 @@ function Test1EurContent() {
           <p className="text-sm text-white/60 font-light max-w-lg mx-auto">
             La fecha del <strong className="text-white">{eventDate}</strong> con{' '}
             <strong className="text-white">Edwin Agudelo (Solista Premium pistas de estudio)</strong> ha quedado
-            bloqueada atómicamente con el sello SHA-256 inmutable.
+            bloqueada atómicamente con el sello verificación digital inmutable.
           </p>
         </div>
 
@@ -230,7 +230,7 @@ function Test1EurContent() {
             <span className="font-mono text-white">{orderIdParam || 'EAR-CONFIRMADO'}</span>
           </div>
           <div className="flex justify-between items-center text-xs text-white/50 border-b border-white/10 pb-3">
-            <span>Sello Hash SHA-256:</span>
+            <span>Sello Hash verificación digital:</span>
             <span className="font-mono text-[#FFEEC8]">{hashParam || 'CONFIRMED-SECURE-SHA256'}</span>
           </div>
           <div className="flex justify-between items-center text-xs text-white/50">
@@ -286,7 +286,7 @@ function Test1EurContent() {
       {/* Header */}
       <div className="text-center space-y-3">
         <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
-          <ShieldCheck className="w-3.5 h-3.5" /> Acuerdo Bilateral S-Class · Depósito Simbólico 1,00 €
+          <ShieldCheck className="w-3.5 h-3.5" /> Acuerdo Bilateral de alta gama · Depósito Simbólico 1,00 €
         </span>
         <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-white font-syne leading-tight">
           Bloqueo de Fecha & Pre-Contrato
@@ -369,7 +369,7 @@ function Test1EurContent() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#FFEEC8]" /> Pre-Firmado por el Artista
               </span>
               <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/20">
-                SHA-256 VERIFIED
+                verificación digital VERIFIED
               </span>
             </div>
 

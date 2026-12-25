@@ -87,7 +87,7 @@ export function AlturaRestaurantInteractiveTour() {
             <span className="text-[#FFEEC8] font-bold">02</span> 1 Evento / Día
           </div>
           <div className="px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-wider text-zinc-300">
-            <span className="text-emerald-400 font-bold">03</span> Acústica S-Class
+            <span className="text-emerald-400 font-bold">03</span> Acústica de alta gama
           </div>
         </div>
 

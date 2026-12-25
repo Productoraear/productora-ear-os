@@ -569,7 +569,7 @@ export function AIConciergeDock() {
                   id="ai-concierge-title"
                   className="text-sm font-bold text-white font-syne flex items-center gap-1.5"
                 >
-                  <span>AI CONCIERGE S-CLASS</span>
+                  <span>AI CONCIERGE de alta gama</span>
                   <span
                     className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono"
                     role="status"

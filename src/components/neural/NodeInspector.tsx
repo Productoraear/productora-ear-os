@@ -137,7 +137,7 @@ export default function NodeInspector({
         <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
           <span className="flex items-center gap-1.5">
             <Cpu size={13} style={{ color: roleDef.color }} />
-            UMBRALES OPERATIVOS (SSOT)
+            UMBRALES OPERATIVOS (oficial)
           </span>
           <span className="text-[9px] text-zinc-500 uppercase">
             {loading ? 'Sincronizando...' : 'Live 100%'}
@@ -211,7 +211,7 @@ export default function NodeInspector({
           {selectedRole === 'instituciones' && (
             <>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">
-                <span className="text-[9px] font-mono text-zinc-500 uppercase">Art. 118 LCSP Techo</span>
+                <span className="text-[9px] font-mono text-zinc-500 uppercase">normativa de contratación pública Techo</span>
                 <span className="text-sm font-bold text-cyan-400">14.990,00 €</span>
               </div>
               <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">

@@ -412,7 +412,7 @@ export default function VimumeFamiliaPage() {
             <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-white/50 text-xs">
                 <ShieldCheck size={16} className="text-emerald-400" />
-                <span>Datos protegidos bajo RGPD y encriptación SHA-256</span>
+                <span>Datos protegidos bajo RGPD y encriptación verificación digital</span>
               </div>
 
               <button

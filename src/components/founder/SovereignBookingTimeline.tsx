@@ -55,7 +55,7 @@ export function SovereignBookingTimeline() {
             <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
               Pagas únicamente la fianza deducible de{' '}
               <strong className="text-white font-mono">{DEPOSITO_STRIPE_EUR.toFixed(2)} € (cien euros)</strong> con
-              Price-Lock SHA-256. La fecha y hora quedan bloqueadas exclusivamente para tu evento en el calendario de Edwin Agudelo.
+              reserva garantizada. La fecha y hora quedan bloqueadas exclusivamente para tu evento en el calendario de Edwin Agudelo.
             </p>
           </li>
 
@@ -72,7 +72,7 @@ export function SovereignBookingTimeline() {
             </div>
             <h4 className="text-sm font-bold text-white">Check-in Acústico & Validación de Rider</h4>
             <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-              Revisamos la distancia GPS final, confirmamos la potencia requerida (12 W/pax) y verificamos que el espacio
+              Revisamos la distancia GPS final, confirmamos la potencia requerida (12 vatios por invitado) y verificamos que el espacio
               cumple con el límite legal de 75 dB SPL de la Ley 37/2003.
             </p>
           </li>

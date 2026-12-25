@@ -133,7 +133,7 @@ NUNCA (FILTRO ANTI-SLOP):
       <section className="relative pt-10 pb-8 px-4 sm:px-8 max-w-7xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D] text-[11px] font-mono font-bold tracking-widest uppercase mb-4">
           <Zap size={13} />
-          VOCABULARIO DE DISEÑO S-CLASS PARA AGENTES LOCALES
+          VOCABULARIO DE DISEÑO de alta gama PARA AGENTES LOCALES
         </div>
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-syne uppercase tracking-tight text-white leading-tight max-w-4xl mx-auto">
           BIBLIOTECA DE ESTILOS & <br />
@@ -410,7 +410,7 @@ NUNCA (FILTRO ANTI-SLOP):
                   AUDITORÍA DE SLOP EN VIVO (46 PATRONES & 7 DIMENSIONES)
                 </h3>
                 <p className="text-xs font-mono text-zinc-400 mt-1">
-                  Prueba el interruptor para contrastar un componente típico generado por IA con slop vs la versión curada S-Class.
+                  Prueba el interruptor para contrastar un componente típico generado por IA con slop vs la versión curada de alta gama.
                 </p>
               </div>
 
@@ -423,7 +423,7 @@ NUNCA (FILTRO ANTI-SLOP):
                     !slopSimulated ? 'bg-emerald-500 text-black font-bold' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
-                  IMPECABLE S-CLASS
+                  IMPECABLE de alta gama
                 </button>
                 <button
                   type="button"
@@ -463,7 +463,7 @@ NUNCA (FILTRO ANTI-SLOP):
                   ) : (
                     <>
                       <Sparkles size={12} aria-hidden="true" />
-                      <span>CERTIFICADO S-CLASS</span>
+                      <span>CERTIFICADO de alta gama</span>
                     </>
                   )}
                 </div>
@@ -483,7 +483,7 @@ NUNCA (FILTRO ANTI-SLOP):
                         onClick={() => setSlopSimulated(false)}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black font-bold shadow-lg hover:opacity-90 cursor-pointer"
                       >
-                        <span>Cambiar a Estándar S-Class</span>
+                        <span>Cambiar a Estándar de alta gama</span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </div>
@@ -510,7 +510,7 @@ NUNCA (FILTRO ANTI-SLOP):
                         }}
                         className="px-4 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono font-bold text-xs hover:bg-amber-400 transition-transform active:scale-95 shadow-[0_0_20px_rgba(236,182,19,0.3)] cursor-pointer"
                       >
-                        AUDITAR EXPEDIENTE (ART. 118 LCSP)
+                        AUDITAR EXPEDIENTE (normativa de contratación pública)
                       </button>
                       <span className="text-[10px] font-mono text-zinc-500">
                         Hub Méntrida · Km 0

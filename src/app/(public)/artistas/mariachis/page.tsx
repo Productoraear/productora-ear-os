@@ -286,7 +286,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
         <section className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block">
-              Logística S-Class
+              Logística de alta gama
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white font-syne uppercase">
               Cobertura en Toda España

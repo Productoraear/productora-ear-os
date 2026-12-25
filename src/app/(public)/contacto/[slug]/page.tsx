@@ -134,7 +134,7 @@ function ContactoSlugContent({ slug }: { slug: string }) {
               <RefreshCw className="w-6 h-6 text-primary animate-spin" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-foreground">Redirigiendo de forma segura a WhatsApp S-Class...</h3>
+              <h3 className="font-bold text-sm text-foreground">Redirigiendo de forma segura a WhatsApp de alta gama...</h3>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Si tu navegador bloquea la redirección automática, utiliza el botón táctil masivo de abajo.
               </p>

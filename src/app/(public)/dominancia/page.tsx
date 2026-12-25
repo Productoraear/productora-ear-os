@@ -161,7 +161,7 @@ https://productoraear.com/checkout?amount=100`;
           <div className="text-center space-y-4 max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_35px_rgba(236,182,19,0.2)]">
               <Crown size={14} className="animate-pulse text-[#FFEEC8]" />
-              ESTRATEGIA MAESTRA S-CLASS // WAR ROOM
+              ESTRATEGIA MAESTRA de alta gama // WAR ROOM
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight font-syne leading-[0.95]">
@@ -187,7 +187,7 @@ https://productoraear.com/checkout?amount=100`;
                 <span className="text-white font-bold text-sm">350,00 €</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
-                <span className="text-zinc-500 block text-[9px] uppercase">Acústica S-Class</span>
+                <span className="text-zinc-500 block text-[9px] uppercase">Acústica de alta gama</span>
                 <span className="text-[#FFEEC8] font-bold text-sm">12 W / pax</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
@@ -199,7 +199,7 @@ https://productoraear.com/checkout?amount=100`;
                 <span className="text-amber-300 font-bold text-sm">0,50 € / km</span>
               </div>
               <div className="p-3 bg-[#0a0a0e] border border-zinc-800 rounded-xl">
-                <span className="text-zinc-500 block text-[9px] uppercase">Techo B2G LCSP</span>
+                <span className="text-zinc-500 block text-[9px] uppercase">Techo B2G contratación pública</span>
                 <span className="text-[#E5412D] font-bold text-sm">&lt; 14.250 €</span>
               </div>
             </div>
@@ -319,7 +319,7 @@ https://productoraear.com/checkout?amount=100`;
                         <tr>
                           <td className="p-4 font-bold text-white">Cierre Transaccional</td>
                           <td className="p-4 text-zinc-400">"Pide presupuesto". Correos infinitos y llamadas tardías.</td>
-                          <td className="p-4 text-[#FFEEC8] font-bold">Depósito 100 € Stripe con reserva garantizada SHA-256 en 3 clics.</td>
+                          <td className="p-4 text-[#FFEEC8] font-bold">Depósito 100 € Stripe con reserva garantizada verificación digital en 3 clics.</td>
                         </tr>
                         <tr>
                           <td className="p-4 font-bold text-white">Propiedad del Lead</td>
@@ -414,7 +414,7 @@ https://productoraear.com/checkout?amount=100`;
                         </span>
                         <p className="text-zinc-400 text-[11px] leading-relaxed">
                           <strong className="text-red-400">Bodas.net:</strong> Semanas de intercambio de emails sin pasarela de pago nativa.<br />
-                          <strong className="text-emerald-400">EAR OS:</strong> Cierre en 60 segundos con depósito de 100 € en Stripe (reserva garantizada SHA-256).
+                          <strong className="text-emerald-400">EAR OS:</strong> Cierre en 60 segundos con depósito de 100 € en Stripe (reserva garantizada verificación digital).
                         </p>
                       </div>
 
@@ -550,7 +550,7 @@ https://productoraear.com/checkout?amount=100`;
                         <p className="text-zinc-500 text-[11px]">Primeros 100 km sin cargo. +80 € hotel si fin &ge; 1:00 AM o &gt; 200 km.</p>
                       </div>
                       <div className="p-4 rounded-xl bg-[#0d0d12] border border-zinc-800 space-y-1">
-                        <span className="text-[#E5412D] font-bold block">Licitación B2G Art. 118 LCSP</span>
+                        <span className="text-[#E5412D] font-bold block">Licitación B2G normativa de contratación pública</span>
                         <span className="text-xl font-black text-white font-syne">&lt; 14.250 €</span>
                         <p className="text-zinc-500 text-[11px]">Memoria técnica municipal con limitador acústico &lt;75 dB SPL.</p>
                       </div>
@@ -614,7 +614,7 @@ https://productoraear.com/checkout?amount=100`;
                           <ShieldCheck size={20} />
                         </div>
                         <div>
-                          <h4 className="text-base font-bold font-syne text-white">La Solución "Finca Blindada S-Class"</h4>
+                          <h4 className="text-base font-bold font-syne text-white">La Solución "Finca Blindada de alta gama"</h4>
                           <span className="text-[11px] font-mono text-emerald-400">Certificación Acústica Gratuita</span>
                         </div>
                       </div>
@@ -642,7 +642,7 @@ https://productoraear.com/checkout?amount=100`;
                     </span>
                     <p className="text-xs text-zinc-300 italic font-mono leading-relaxed bg-[#050508] p-4 rounded-xl border border-zinc-800">
                       "Estimado [Nombre del Director], no venimos a venderle publicidad ni a cobrarle cuotas como Bodas.net. 
-                      Venimos a certificar su espacio como 'Finca Acústicamente Blindada S-Class'. Le instalamos y gestionamos 
+                      Venimos a certificar su espacio como 'Finca Acústicamente Blindada de alta gama'. Le instalamos y gestionamos 
                       el sonido de ceremonias y cócteles con microfonía Shure y equipos Bose de dispersión controlada, 
                       garantizando por contrato que la música jamás superará los límites de decibelios municipales y que el 
                       100% de los invitados escuchará con nitidez absoluta. Para la finca el coste es 0 €; ustedes ganan 
@@ -782,7 +782,7 @@ https://productoraear.com/checkout?amount=100`;
 
                       <div className="p-4 rounded-xl bg-zinc-900/80 border border-emerald-500/30 space-y-2">
                         <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold tracking-wider flex items-center gap-1.5">
-                          <Zap size={13} /> RESPUESTA LETAL S-CLASS:
+                          <Zap size={13} /> RESPUESTA LETAL de alta gama:
                         </span>
                         <p className="text-xs text-white font-mono leading-relaxed">
                           "{objectionsData[activeObjection].rebuttal}"
@@ -1023,7 +1023,7 @@ https://productoraear.com/checkout?amount=100`;
           {/* ── FOOTER CALL TO ACTION ── */}
           <div className="text-center py-6 border-t border-zinc-800/60">
             <p className="text-xs font-mono text-zinc-500">
-              EAR OS V2 // SISTEMA DE DOMINANCIA TERRITORIAL S-CLASS · DISECCIÓN ATÓMICA DE MERCADO
+              EAR OS V2 // SISTEMA DE DOMINANCIA TERRITORIAL de alta gama · DISECCIÓN ATÓMICA DE MERCADO
             </p>
           </div>
 

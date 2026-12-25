@@ -104,7 +104,7 @@ export default React.memo(function SClassCrystalHero() {
           <div className="crystal-pill-badge crystal-glass-fx-gold animate-in fade-in slide-in-from-top-4 duration-500">
             <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
             <span className="text-[11px] font-mono tracking-widest uppercase text-[#FFEEC8] font-bold">
-              ESTÁNDAR CINEMÁTICO S-CLASS • PRODUCTORA EAR
+              ESTÁNDAR CINEMÁTICO de alta gama • PRODUCTORA EAR
             </span>
           </div>
 
@@ -137,7 +137,7 @@ export default React.memo(function SClassCrystalHero() {
             </span>
             <span className="crystal-pill-badge">
               <Lock className="w-3.5 h-3.5 text-amber-400" />
-              Depósito 100 € Stripe SHA-256
+              Depósito 100 € Stripe verificación digital
             </span>
           </div>
 
@@ -172,7 +172,7 @@ export default React.memo(function SClassCrystalHero() {
 
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full crystal-glass-fx text-xs font-mono text-zinc-300">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span>DIRECTO • EDWIN AGUDELO S-CLASS</span>
+                <span>DIRECTO • EDWIN AGUDELO de alta gama</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -248,7 +248,7 @@ export default React.memo(function SClassCrystalHero() {
                 <span>Red de Espacios Singulares Homologados</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold font-['Syne'] text-white">
-                Fincas Certificadas S-Class &bull; Madrid & Toledo
+                Fincas Certificadas de alta gama &bull; Madrid & Toledo
               </h2>
             </div>
 
@@ -283,7 +283,7 @@ export default React.memo(function SClassCrystalHero() {
               <div className="lg:col-span-8 space-y-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold uppercase">
-                    Finca Homologada S-Class #{fincas[activeFincaIndex].id}
+                    Finca Homologada de alta gama #{fincas[activeFincaIndex].id}
                   </span>
                   <span className="text-xs font-mono text-zinc-400">
                     {fincas[activeFincaIndex].location} ({fincas[activeFincaIndex].distanciaHubMentridaKm} km desde Méntrida)
@@ -350,7 +350,7 @@ export default React.memo(function SClassCrystalHero() {
           <div className="space-y-1.5 text-center md:text-left">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#FFEEC8] font-bold uppercase">
               <ShieldCheck className="w-4 h-4" />
-              Reserva Blindada SHA-256 • Sin Sorpresas
+              Reserva Blindada verificación digital • Sin Sorpresas
             </div>
             <h3 className="text-xl font-bold font-['Syne'] text-white">
               ¿Tienes una fecha en mente? Bloquéala con 100,00 €

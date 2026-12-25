@@ -73,7 +73,7 @@ export default function DynamicLegoSimulatorRenderer({ config }: DynamicLegoProp
         {config.header === 'minimal-glass' && (
           <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-2 flex items-center justify-between">
             <span className="text-[9px] font-mono text-white/60 uppercase tracking-widest">
-              S-CLASS MINIMAL
+              de alta gama MINIMAL
             </span>
             <span className="text-[9px] font-mono text-[#FFEEC8]">
               ● Reserva Garantizada Activo

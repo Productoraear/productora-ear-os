@@ -220,7 +220,7 @@ function BudgetAllocatorPanel(): React.JSX.Element {
           {statusText}
         </p>
         <p className="font-mono text-xs text-white/50">
-          SSOT: {eur(TARIFA_BASE_SOLISTA_EUR)} solista · {eur(DEPOSITO_STRIPE_EUR)} depósito
+          oficial: {eur(TARIFA_BASE_SOLISTA_EUR)} solista · {eur(DEPOSITO_STRIPE_EUR)} depósito
         </p>
       </div>
     </div>
@@ -374,7 +374,7 @@ function GobiernoPanel(): React.JSX.Element {
       <div>
         <h3 className="font-semibold text-xl text-white">Simulador contrato menor</h3>
         <label htmlFor="hub-b2g" className="mt-4 block text-sm text-white/70">
-          Importe (€) · límite Art. 118 LCSP: {eur(SAFE_LCSP_CEILING_EUR)}
+          Importe (€) · límite normativa de contratación pública: {eur(SAFE_LCSP_CEILING_EUR)}
         </label>
         <input
           id="hub-b2g"

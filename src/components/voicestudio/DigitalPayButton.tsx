@@ -197,7 +197,7 @@ function DigitalPayButtonContent({ details, onCheckoutComplete }: DigitalPayButt
       {success && (
         <div className="mt-4 p-4 rounded-xl border border-[#10B981]/30 bg-[#10B981]/5 text-xs font-mono text-zinc-300 space-y-1">
           <div className="flex justify-between">
-            <span className="text-zinc-400">Price Lock SHA-256</span>
+            <span className="text-zinc-400">Price Lock verificación digital</span>
             <span className="text-[#10B981]">VÁLIDO</span>
           </div>
           <p className="text-zinc-500 break-all">{success.priceLock.slice(0, 40)}…</p>

@@ -315,7 +315,7 @@ export function CartDrawer({
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FFEEC8]">
-              Cart-Drawer S-Class · Reserva Garantizada
+              Cart-Drawer de alta gama · Reserva Garantizada
             </p>
             <h2 className="truncate text-base font-bold text-white">{serviceName}</h2>
             <p className="truncate font-mono text-[11px] text-zinc-400">

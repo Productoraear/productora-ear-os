@@ -142,7 +142,7 @@ function EspacioLoginForm() {
                         <Fingerprint size={32} />
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight font-syne leading-none">
-                        Tu Espacio <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f5d77f] to-[#FFEEC8]">S-Class</span>
+                        Tu Espacio <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f5d77f] to-[#FFEEC8]">de alta gama</span>
                     </h1>
                     <p className="text-white/50 text-sm max-w-sm mx-auto">
                         Identidad de doble vía: acceso Google · Apple · Meta · Correo, sellado con verificación 2FA por WhatsApp.
@@ -332,7 +332,7 @@ function ProviderButton({ label, icon, onClick, loading }: { label: string; icon
 
 export default function EspacioLoginPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-[#050507] grid place-items-center text-[#FFEEC8] font-mono text-xs">Cargando identidad S-Class…</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-[#050507] grid place-items-center text-[#FFEEC8] font-mono text-xs">Cargando identidad de alta gama…</div>}>
             <EspacioLoginForm />
         </Suspense>
     );

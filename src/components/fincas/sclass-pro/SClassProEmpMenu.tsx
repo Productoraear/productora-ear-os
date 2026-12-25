@@ -64,7 +64,7 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
                 </h1>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/25 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
-                  Acreditado S-Class
+                  Acreditado de alta gama
                 </span>
                 <span className="text-[10px] font-mono text-zinc-400">
                   ID: 78903
@@ -153,7 +153,7 @@ export function SClassProEmpMenu({ initialTab = "dashboard" }: SClassProEmpMenuP
       <footer className="border-t border-zinc-900 bg-[#020204] py-4 px-4 lg:px-8 text-center text-xs font-mono text-zinc-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            Productora EAR • Sistema Operativo S-Class Pro v7.0
+            Productora EAR • Sistema Operativo Pro v7.0
           </div>
           <div className="flex items-center gap-4">
             <span className="text-zinc-400">Split Canónico 80/10/10</span>

@@ -53,7 +53,7 @@ export default function GuiasNupcialesHub() {
             <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 mb-8">
               <BookOpen className="text-[#BDBAB3]" size={14} />
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3]">
-                La Wiki Nupcial S-Class
+                La Wiki Nupcial de alta gama
               </span>
             </div>
             

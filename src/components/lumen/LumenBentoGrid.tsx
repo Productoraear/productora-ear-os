@@ -48,7 +48,7 @@ export function LumenBentoGrid() {
                 <Sparkles className="w-5 h-5" />
               </div>
               <span className="text-xs font-mono uppercase tracking-wider text-amber-300">
-                Solista Premium S-Class
+                Solista Premium de alta gama
               </span>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-400">
@@ -131,7 +131,7 @@ export function LumenBentoGrid() {
               100% Deducible
             </div>
             <p className="text-xs text-zinc-400 mt-2 font-sans">
-              Bloqueo pesimista de fecha en Stripe con SHA-256. Ninguna fecha se solapa ni se cancela sin garantía.
+              Bloqueo pesimista de fecha en Stripe con verificación digital. Ninguna fecha se solapa ni se cancela sin garantía.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ export function LumenBentoGrid() {
               </span>
             </div>
             <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-400">
-              Art. 118 LCSP
+              normativa de contratación pública
             </span>
           </div>
 

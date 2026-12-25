@@ -170,7 +170,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[9px] font-black uppercase font-mono tracking-widest">
-                PACIENTE CERO // ATLAS S-CLASS
+                PACIENTE CERO // ATLAS de alta gama
               </span>
               <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
                 <CheckCircle2 size={11} />
@@ -423,7 +423,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
               BLINDAJE CONTRACTUAL & RETENCIÓN
             </span>
             <h2 className="text-xl sm:text-2xl font-black uppercase text-white font-syne">
-              Garantías S-Class 360°
+              Garantías de alta gama 360°
             </h2>
           </div>
 
@@ -438,7 +438,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
             </div>
             <div className="flex items-center justify-between pb-2 border-b border-white/5">
               <span className="text-xs font-mono text-white/70">Firma Digital Criptográfica</span>
-              <span className="text-xs font-black text-blue-400 font-mono">eIDAS SHA-256</span>
+              <span className="text-xs font-black text-blue-400 font-mono">eIDAS verificación digital</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-white/70">pago directo transparente</span>
@@ -463,7 +463,7 @@ export default function AcousticAtlasSClassExperience({ isSimulator = false }: {
             </div>
 
             <p className="text-[9px] font-mono text-white/40 text-center">
-              Depósito 100% reembolsable según condiciones S-Class
+              Depósito 100% reembolsable según condiciones de alta gama
             </p>
           </div>
         </motion.div>

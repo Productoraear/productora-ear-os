@@ -72,10 +72,10 @@ export default function IntegrityAuditBadge() {
               <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
                   <Lock size={14} className="text-[#FFEEC8]" />
-                  <span>Price-Lock Criptográfico</span>
+                  <span>reserva garantizada Criptográfico</span>
                 </div>
                 <p className="text-[11px] text-white/50 leading-relaxed">
-                  Tarifas blindadas con hash SHA-256 inmutable. Cero comisiones ocultas.
+                  Tarifas blindadas con hash verificación digital inmutable. Cero comisiones ocultas.
                 </p>
               </div>
 

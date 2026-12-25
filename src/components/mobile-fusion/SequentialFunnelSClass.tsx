@@ -257,7 +257,7 @@ export default function SequentialFunnelSClass({
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-[#FFEEC8] text-black flex items-center justify-center font-black text-xs">Ω</div>
               <div>
-                <h1 className="text-[11px] font-black uppercase tracking-wider text-white">Funnel Secuencial S-Class</h1>
+                <h1 className="text-[11px] font-black uppercase tracking-wider text-white">Funnel Secuencial de alta gama</h1>
                 <span className="text-[9px] text-[#FFEEC8] font-mono">TINDER → AIRBNB → BODAS → UBER</span>
               </div>
             </div>
@@ -496,7 +496,7 @@ export default function SequentialFunnelSClass({
                   <span>{isLocking ? 'Creando sesión Stripe...' : `Bloquear Fecha · ${quote.deposit}€ Depósito`}</span>
                 </button>
                 <p className="text-[9px] text-white/40 font-mono text-center pb-4">
-                  Depósito 100% deducible · Lock atómico SHA-256 · Contratación directa transparente
+                  Depósito 100% deducible · Lock atómico verificación digital · Contratación directa transparente
                 </p>
               </div>
             )}

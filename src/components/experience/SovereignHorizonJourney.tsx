@@ -451,7 +451,7 @@ export default function SovereignHorizonJourney() {
                 </span>
               </div>
               <span className="text-[11px] font-mono text-zinc-500">
-                SSOT Canonical
+                oficial Canonical
               </span>
             </div>
 

@@ -591,9 +591,9 @@ export function GlobalLiveVisualEditor() {
           <div className="flex items-center gap-1 pl-1 border-l border-neutral-800">
             <button
               onClick={() => updateSelectedStyle('color', '#FFEEC8')}
-              aria-label="Color Oro S-Class"
+              aria-label="Color Oro de alta gama"
               className="w-3.5 h-3.5 rounded-full bg-[#FFEEC8] hover:scale-125 transition-transform"
-              title="Color Oro S-Class"
+              title="Color Oro de alta gama"
             />
             <button
               onClick={() => updateSelectedStyle('color', '#E5412D')}
@@ -743,7 +743,7 @@ export function GlobalLiveVisualEditor() {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-pulse"></span>
               <span className="text-xs font-mono font-bold tracking-wider text-[#FFEEC8] uppercase">
-                CONSTRUCTOR GLOBAL S-CLASS
+                CONSTRUCTOR GLOBAL de alta gama
               </span>
             </div>
 
@@ -822,7 +822,7 @@ export function GlobalLiveVisualEditor() {
                   className="w-full py-2 px-3 bg-gradient-to-r from-[#FFEEC8]/20 via-[#FFEEC8]/10 to-transparent hover:from-[#FFEEC8]/30 border border-[#FFEEC8]/50 rounded-xl text-xs font-mono font-bold text-[#FFEEC8] flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/5"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#FFEEC8] animate-pulse" />
-                  <span>GENERAR COPY S-CLASS CON IA (GPU)</span>
+                  <span>GENERAR COPY de alta gama CON IA (GPU)</span>
                 </button>
               )}
 
@@ -836,7 +836,7 @@ export function GlobalLiveVisualEditor() {
                     <button
                       onClick={() => handleInsertBlock('title')}
                       className="py-1 px-1.5 bg-neutral-800 hover:bg-[#FFEEC8] hover:text-black rounded text-center truncate transition-colors"
-                      title="Añadir Título H2 S-Class"
+                      title="Añadir Título H2 de alta gama"
                     >
                       + Titular
                     </button>
@@ -917,7 +917,7 @@ export function GlobalLiveVisualEditor() {
           <div role="dialog" aria-modal="true" aria-label="Generador de copywriting con IA local" className="bg-[#0b0b12] border-2 border-[#FFEEC8] p-5 rounded-2xl max-w-lg w-full text-white font-mono shadow-[0_20px_60px_rgba(0,0,0,0.9)]">
             <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
               <h3 className="text-xs font-bold text-[#FFEEC8] flex items-center gap-2 uppercase tracking-wider">
-                <Sparkles className="w-4 h-4 text-[#FFEEC8]" /> GENERADOR DE COPYWRITING S-CLASS (IA LOCAL)
+                <Sparkles className="w-4 h-4 text-[#FFEEC8]" /> GENERADOR DE COPYWRITING de alta gama (IA LOCAL)
               </h3>
               <button
                 onClick={() => setShowAiModal(false)}
@@ -943,7 +943,7 @@ export function GlobalLiveVisualEditor() {
                   : 'border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700'
                   }`}
               >
-                <div className="font-bold text-[11px]">👑 Titular Hero S-Class</div>
+                <div className="font-bold text-[11px]">👑 Titular Hero de alta gama</div>
                 <div className="text-[9px] text-neutral-500">Autoridad, Syne display</div>
               </button>
 
@@ -972,7 +972,7 @@ export function GlobalLiveVisualEditor() {
                   }`}
               >
                 <div className="font-bold text-[11px]">💳 Cierre Stripe 100€</div>
-                <div className="text-[9px] text-neutral-500">Price-Lock SHA-256</div>
+                <div className="text-[9px] text-neutral-500">reserva garantizada</div>
               </button>
 
               <button

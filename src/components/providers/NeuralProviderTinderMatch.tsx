@@ -488,7 +488,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 </div>
                             </div>
                             <div>
-                                <div className="text-[10px] text-zinc-500 uppercase">Proveedor SSOT</div>
+                                <div className="text-[10px] text-zinc-500 uppercase">Proveedor oficial</div>
                                 <div className="text-base font-bold text-white">
                                     {inspectedProvider.matchResult.providerServiceScore}%
                                 </div>

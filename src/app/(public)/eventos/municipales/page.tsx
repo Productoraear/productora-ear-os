@@ -75,9 +75,9 @@ export default function EventosMunicipalesPage() {
           <div className="w-10 h-10 rounded-2xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center">
             <Shield size={20} />
           </div>
-          <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Pliegos y Normativa B2G (LCSP)</h2>
+          <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">Pliegos y Normativa B2G (contratación pública)</h2>
           <p className="text-sm text-zinc-400 leading-relaxed font-sans">
-            Presupuestos ajustados al marco <span className="text-[#FFEEC8] font-mono font-bold">Art. 118 LCSP</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#FFEEC8] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
+            Presupuestos ajustados al marco <span className="text-[#FFEEC8] font-mono font-bold">normativa de contratación pública</span> para contratos menores con límite legal de <span className="text-white font-mono">{LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES')} €</span> y ajuste preventivo al 95% (<span className="text-[#FFEEC8] font-mono font-bold">{SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €</span>). Facturación electrónica FACe, certificados de estar al corriente de pagos y cero reparos de intervención.
           </p>
         </div>
 

@@ -283,7 +283,7 @@ export default function Archetype1_TinderDeck({ onBook, onNext }: {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[9px] text-white/50 block font-mono">POTENCIA S-CLASS</span>
+                  <span className="text-[9px] text-white/50 block font-mono">POTENCIA de alta gama</span>
                   <span className="text-xs font-bold text-emerald-400 font-mono">{currentFormat.acousticPowerWatts}W Homologados</span>
                 </div>
               </div>

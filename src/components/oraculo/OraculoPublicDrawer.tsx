@@ -234,7 +234,7 @@ export function OraculoPublicDrawer() {
                 onClick={() => setIsOpen(false)}
                 className="py-2 px-3 min-h-[48px] touch-manipulation rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-all text-center"
               >
-                <CreditCard className="w-3.5 h-3.5" /> Cotizador S-Class
+                <CreditCard className="w-3.5 h-3.5" /> Cotizador de alta gama
               </Link>
               <a
                 href="https://wa.me/34693693048?text=Hola%20Edwin,%20vengo%20del%20Or%C3%A1culo%20EAR%20OS"

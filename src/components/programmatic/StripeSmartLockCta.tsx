@@ -134,7 +134,7 @@ function StripeSmartLockCta({
         <p className="text-xs text-zinc-400 font-mono">
           {state === 'URGENCY_BYPASSED'
             ? 'El Conserje de Emergencia ha eliminado la barrera. Contacta con la Centralita directamente.'
-            : `Tu tarifa de ${priceBase} € base está protegida durante las próximas 72 horas con garantía SHA-256.`}
+            : `Tu tarifa de ${priceBase} € base está protegida durante las próximas 72 horas con garantía verificación digital.`}
         </p>
         {state === 'URGENCY_BYPASSED' && (
           <a

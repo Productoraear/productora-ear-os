@@ -374,7 +374,7 @@ export function EzkertzaVenueLanding({
                         <p className="text-xs text-gray-500 pt-2">
                             Simulador completo de banquetes y cotizador oficial en el módulo
                             inferior de la página. Suelo de menú: desde {EZKERTZA_DERIO_VENUE.menusFromEur} €
-                            + IVA por comensal (SSOT).
+                            + IVA por comensal (oficial).
                         </p>
                     </>
                 ) : (

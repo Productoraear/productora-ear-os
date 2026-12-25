@@ -387,14 +387,14 @@ export function MultiServiceMarketplaceEngine() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>MARKETPLACE MULTI-SERVICIO S-CLASS</span>
+              <span>MARKETPLACE MULTI-SERVICIO de alta gama</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display text-white tracking-tight">
               Recomendador Integral por Cercanía & Intención
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mt-1 font-sans">
               Coordina en un único expediente artistas, fincas, sonido Bose F1, catering y diseño botánico.
-              Precios canónicos SSOT con fianza deducible de {DEPOSITO_STRIPE_EUR.toFixed(2)} € y Split 80/10/10.
+              Precios canónicos oficial con fianza deducible de {DEPOSITO_STRIPE_EUR.toFixed(2)} € y Split 80/10/10.
             </p>
           </div>
 
@@ -426,10 +426,10 @@ export function MultiServiceMarketplaceEngine() {
               onChange={(e) => setSelectedIntent(e.target.value as MarketplaceIntent)}
               className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400"
             >
-              <option value="boda_gala">Boda de Gala S-Class (Rating ≥ 4.85)</option>
+              <option value="boda_gala">Boda de Gala de alta gama (Rating ≥ 4.85)</option>
               <option value="corporativo">Convención & Gala Corporativa</option>
               <option value="serenata_intima">Serenata Íntima Sorpresa</option>
-              <option value="b2g_fiestas">Festejo Patronal B2G LCSP (&lt; 14.250 €)</option>
+              <option value="b2g_fiestas">Festejo Patronal B2G contratación pública (&lt; 14.250 €)</option>
               <option value="exclusiva_1dia">Exclusiva 1 Boda por Jornada</option>
               <option value="gran_aforo">Banquetes & Gran Aforo (&gt; 300 pax)</option>
             </select>

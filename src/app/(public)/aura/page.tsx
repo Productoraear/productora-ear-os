@@ -16,14 +16,14 @@ function AuraPortfolioSkeleton(): React.JSX.Element {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      aria-label="Cargando portafolio cinemático Aura S-Class"
+      aria-label="Cargando portafolio cinemático Aura de alta gama"
     >
       <div className="relative w-16 h-16">
         <div className="absolute inset-0 rounded-full border-2 border-[#080807] border-t-[#C9A227] animate-spin motion-reduce:animate-none" />
         <div className="absolute inset-2 rounded-full border border-[#C9A227]/20 animate-pulse motion-reduce:animate-none" />
       </div>
       <p className="text-[#C9A227]/80 text-sm tracking-[0.3em] uppercase font-light animate-pulse motion-reduce:animate-none">
-        Inicializando Aura S-Class
+        Inicializando Aura de alta gama
       </p>
       <span className="sr-only">Cargando portafolio cinemático</span>
     </div>
@@ -95,7 +95,7 @@ function AuraPortfolioEmptyState(): React.JSX.Element {
         Sin producciones activas
       </p>
       <p className="text-white/60 text-sm max-w-md">
-        El portafolio cinemático está vacío por el momento. Nuevas producciones S-Class se
+        El portafolio cinemático está vacío por el momento. Nuevas producciones de alta gama se
         publicarán próximamente.
       </p>
     </div>

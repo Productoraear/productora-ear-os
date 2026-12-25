@@ -307,7 +307,7 @@ export default function VimumeFiscalCertificateModal({
                     Certificado sellado · Ref {draft.certificadoId}
                   </div>
                   <p className="text-[10px] font-mono text-zinc-500 break-all">
-                    SHA-256: {draft.firmaCriptograficaSha256}
+                    verificación digital: {draft.firmaCriptograficaSha256}
                   </p>
                 </div>
               )}

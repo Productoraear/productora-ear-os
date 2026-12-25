@@ -120,7 +120,7 @@ export default function CompararPage() {
           <div className="text-center space-y-4 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.3em] shadow-[0_0_30px_rgba(236,182,19,0.15)]">
               <Scale size={14} className="animate-pulse" />
-              MATRIZ DE TRANSPARENCIA S-CLASS // NO HOME REDIRECT
+              MATRIZ DE TRANSPARENCIA de alta gama // NO HOME REDIRECT
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-white font-syne leading-[0.95]">
@@ -146,7 +146,7 @@ export default function CompararPage() {
                 <XCircle size={18} className="text-rose-400 shrink-0" />
               </div>
               <div className="text-[#FFEEC8] bg-[#FFEEC8]/10 p-3 rounded-2xl border border-[#FFEEC8]/30 flex items-center justify-between">
-                <span>Productora EAR OS (S-Class)</span>
+                <span>Productora EAR OS (de alta gama)</span>
                 <ShieldCheck size={18} className="text-[#FFEEC8] shrink-0" />
               </div>
             </div>
@@ -174,7 +174,7 @@ export default function CompararPage() {
 
                   <div className="text-zinc-200 bg-[#FFEEC8]/5 p-3 rounded-xl border border-[#FFEEC8]/20 font-medium space-y-1">
                     <span className="text-[10px] font-mono text-[#FFEEC8] uppercase block md:hidden">
-                      EAR OS S-Class:
+                      EAR OS de alta gama:
                     </span>
                     <p className="flex items-start gap-2">
                       <CheckCircle2 size={16} className="text-[#FFEEC8] shrink-0 mt-0.5" />

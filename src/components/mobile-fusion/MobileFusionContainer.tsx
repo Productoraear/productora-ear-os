@@ -99,7 +99,7 @@ export default function MobileFusionContainer() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm sm:text-base font-black uppercase tracking-tight text-white font-syne">
-                Laboratorio Mobile-First S-Class
+                Laboratorio Mobile-First de alta gama
               </h1>
               <span className="px-2 py-0.5 rounded-full bg-[#FFEEC8]/20 text-[#FFEEC8] text-[9px] font-mono font-bold">
                 COMBO 1 ACTIVO

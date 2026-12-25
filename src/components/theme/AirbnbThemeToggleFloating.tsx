@@ -59,10 +59,10 @@ export const AirbnbThemeToggleFloating: React.FC = () => {
               ? 'bg-[#080807] text-white shadow-sm'
               : 'text-[#484848] hover:text-[#222222]'
           }`}
-          title="Activar diseño Canónico OLED S-Class"
+          title="Activar diseño Canónico OLED de alta gama"
         >
           <Moon size={13} className={!isAirbnb ? 'text-[#FFEEC8]' : ''} />
-          <span>OLED S-Class</span>
+          <span>OLED de alta gama</span>
         </button>
 
         {/* BOTÓN MODO AIRBNB */}

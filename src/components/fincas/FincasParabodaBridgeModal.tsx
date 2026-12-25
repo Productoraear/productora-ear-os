@@ -213,13 +213,13 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                 <div className="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 pt-6 pb-4 bg-[#09090d]/95 border-b border-white/10">
                     <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFEEC8]">
-                            FincasParaBoda.com · Bridge S-Class
+                            FincasParaBoda.com · Bridge de alta gama
                         </p>
                         <h2
                             id="finca-bridge-title"
                             className="mt-1 font-syne text-xl font-black text-white"
                         >
-                            Auditoría Acústica S-Class
+                            Auditoría Acústica de alta gama
                         </h2>
                     </div>
                     <button
@@ -394,7 +394,7 @@ const FincasParabodaBridgeModal: React.FC<FincasParabodaBridgeModalProps> = ({
                             <div>
                                 <p className="font-syne text-sm font-bold text-white">Lead despachado</p>
                                 <p className="mt-1 text-xs text-white/70">
-                                    Tu solicitud llegó al motor S-Class. Te contactaremos por WhatsApp.
+                                    Tu solicitud llegó al motor de alta gama. Te contactaremos por WhatsApp.
                                 </p>
                             </div>
                         </div>
@@ -453,7 +453,7 @@ export const FincasParabodaBridgeCta: React.FC<{ className?: string }> = ({
                 }
             >
                 <Sparkles size={16} aria-hidden="true" focusable="false" />
-                Conectar con FincasParaBoda.com · Auditoría Acústica S-Class
+                Conectar con FincasParaBoda.com · Auditoría Acústica de alta gama
             </button>
             <FincasParabodaBridgeModal open={open} onClose={() => setOpen(false)} />
         </>

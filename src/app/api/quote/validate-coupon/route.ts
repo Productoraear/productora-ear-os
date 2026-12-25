@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { eurToCents } from '@/lib/ssot-v15/02-contracts/money.contract';
 import { listActiveAffiliateCoupons } from '@/lib/affiliate/affiliate-registry';
 import {
   validarCuponAfiliado,
@@ -91,17 +93,18 @@ export async function POST(req: Request): Promise<NextResponse> {
       );
     }
 
-    const discountCents = Math.round(resultado.descuentoEur * 100);
+    const discountCents = eurToCents(resultado.descuentoEur);
 
     if (artistSlug === 'edwin-agudelo' && typeof baseCents === 'number') {
       const safeBaseCents = Math.round(baseCents);
       if (safeBaseCents - discountCents < SOLISTA_FLOOR_CENTS) {
+        const floorEurLabel = TARIFA_BASE_SOLISTA_EUR.toFixed(2).replace('.', ',');
         return apiError(
           400,
           'FLOOR_VIOLATION',
-          'El descuento solicitado perfora el suelo mínimo inviolable de 350,00 € para Edwin Agudelo.',
+          `El descuento solicitado perfora el suelo mínimo inviolable de ${floorEurLabel} € para Edwin Agudelo.`,
           traceId,
-          [{ path: 'baseCents', message: 'Por debajo del suelo de 350,00 €.' }]
+          [{ path: 'baseCents', message: `Por debajo del suelo de ${floorEurLabel} €.` }]
         );
       }
     }

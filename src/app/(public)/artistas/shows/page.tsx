@@ -130,7 +130,7 @@ export default function ShowsImpactoPage() {
           </div>
 
           <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
-            Shows de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">Impacto</span> S-Class
+            Shows de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">Impacto</span> de alta gama
           </h1>
 
           <p className="text-white/40 text-lg md:text-xl italic leading-relaxed max-w-2xl mx-auto">
@@ -168,7 +168,7 @@ export default function ShowsImpactoPage() {
                   Patrimonio Visual de Gran Escala
                 </span>
                 <span className="text-white/30 text-[9px] font-black uppercase tracking-widest font-mono">
-                  S-CLASS LOGISTICS
+                  de alta gama LOGISTICS
                 </span>
               </div>
 

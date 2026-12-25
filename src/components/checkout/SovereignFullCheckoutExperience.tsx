@@ -303,7 +303,7 @@ export function SovereignFullCheckoutExperience() {
                       <CreditCard className="w-5 h-5 text-amber-400" />
                       <div>
                         <div className="text-xs font-mono font-bold text-white">Tarjeta de Crédito / Débito (Stripe)</div>
-                        <div className="text-[11px] text-zinc-400">Procesado con SHA-256 e idempotencia 1:1</div>
+                        <div className="text-[11px] text-zinc-400">Procesado con verificación digital e idempotencia 1:1</div>
                       </div>
                     </div>
                     <span className="w-3 h-3 rounded-full border border-white/20 bg-amber-400" />
@@ -371,7 +371,7 @@ export function SovereignFullCheckoutExperience() {
                 </h3>
 
                 <p className="text-xs sm:text-sm text-zinc-300 max-w-md mx-auto font-sans leading-relaxed">
-                  Se ha generado tu recibo oficial y contrato digital con cifrado SHA-256. La reserva del{' '}
+                  Se ha generado tu recibo oficial y contrato digital con cifrado verificación digital. La reserva del{' '}
                   {Math.round(RESERVA_BLOQUEO_PCT * 100)} % de{' '}
                   <strong className="text-emerald-400">{fianzaStripeLabel} €</strong> se ha deducido
                   automáticamente de tu liquidación final.

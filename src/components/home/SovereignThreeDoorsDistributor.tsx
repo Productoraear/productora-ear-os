@@ -280,7 +280,7 @@ export function SovereignThreeDoorsDistributor(): React.JSX.Element {
             <ul className="space-y-1.5 font-montserrat text-xs text-zinc-300">
               <li>• Calendario atómico con bloqueo en 1 clic</li>
               <li>• Fianza deducible de {DEPOSITO_STRIPE_EUR} € (Reserva Garantizada)</li>
-              <li>• Contrato eIDAS firmado con SHA-256</li>
+              <li>• Contrato eIDAS firmado con verificación digital</li>
               <li>• Menús auditados con celíacos a 0 €</li>
             </ul>
           </div>

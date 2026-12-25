@@ -513,7 +513,7 @@ export default function VimumePortalPage() {
             </h2>
             <p className="text-xs text-zinc-400 leading-relaxed mb-6 max-w-3xl">
               Los importes, el reparto 80/10/10, la deducción de la Ley 49/2002 y el techo del
-              Art. 118 LCSP se calculan <strong>en el servidor</strong> desde la fuente única de verdad.
+              normativa de contratación pública se calculan <strong>en el servidor</strong> desde la fuente única de verdad.
               El expediente se entrega al webhook de n8n con reintentos y cola de muertos visible: si
               la entrega falla, no se finge éxito y el evento queda a la vista para reintentarlo.
             </p>
@@ -926,7 +926,7 @@ export default function VimumePortalPage() {
                             <dd className="text-[#FFEEC8] font-mono font-bold">{formatMoney(certificate.financials.totalBudget)}</dd>
                           </div>
                           <div className="flex justify-between gap-3">
-                            <dt className="text-zinc-400">Art. 118.1 LCSP</dt>
+                            <dt className="text-zinc-400">Art. 118.1 contratación pública</dt>
                             <dd className={certificate.financials.isLCSPCompliant ? 'text-[#FFEEC8] font-mono' : 'text-[#E5412D] font-mono'}>
                               {certificate.financials.isLCSPCompliant ? 'CONFORME' : 'FUERA DE TECHO'}
                             </dd>

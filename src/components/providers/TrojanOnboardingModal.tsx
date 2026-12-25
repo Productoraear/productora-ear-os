@@ -195,7 +195,7 @@ export function TrojanOnboardingModal({
               Traslado Soberano · Migración Asistida 1-Clic
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white font-syne uppercase">
-              Alta e Ingesta de Proveedor S-Class
+              Alta e Ingesta de Proveedor de alta gama
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
               Paso {step} de 3 · Equivalencia de campos de Bodas.net y blindaje de liquidaciones.

@@ -88,7 +88,7 @@ export default function StyleguidePage() {
             href="#manifiesto"
             className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white transition-colors py-3 px-6"
           >
-            Leer Manifiesto S-Class
+            Leer Manifiesto de alta gama
           </a>
         </div>
       </section>
@@ -163,7 +163,7 @@ export default function StyleguidePage() {
             <div className="space-y-2">
               <h3 className="text-lg font-francia font-bold uppercase text-[#FFEEC8]">Puntos Focales</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-light">
-                Reservado con sobriedad para el reserva garantizada SHA-256, el contratación directa transparente y las llamadas a la acción maestras.
+                Reservado con sobriedad para el reserva garantizada verificación digital, el contratación directa transparente y las llamadas a la acción maestras.
               </p>
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function StyleguidePage() {
         </p>
         <div className="pt-4 flex justify-center gap-6 text-[11px] font-bold uppercase tracking-widest">
           <Link href="/" className="text-zinc-400 hover:text-white transition-colors">Home Principal</Link>
-          <Link href="/bodas" className="text-zinc-400 hover:text-white transition-colors">Bodas S-Class</Link>
+          <Link href="/bodas" className="text-zinc-400 hover:text-white transition-colors">Bodas de alta gama</Link>
           <Link href="/artistas/dashboard" className="text-zinc-400 hover:text-white transition-colors">Talento & Riders</Link>
         </div>
       </footer>

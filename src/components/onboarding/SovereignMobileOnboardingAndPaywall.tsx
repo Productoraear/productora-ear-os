@@ -162,7 +162,7 @@ export function SovereignMobileOnboardingAndPaywall() {
                 ¿Cuál es el aforo aproximado de asistentes?
               </h2>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                El sistema dimensiona automáticamente la potencia a {WATTS_PER_PAX} W/pax sin superar el umbral de salud pública (&lt; {LIMITE_SPL_DB} dB SPL).
+                El sistema dimensiona automáticamente la potencia a {WATTS_PER_PAX} vatios por invitado sin superar el umbral de salud pública (&lt; {LIMITE_SPL_DB} dB SPL).
               </p>
 
               <div role="radiogroup" aria-label="Aforo estimado" className="grid grid-cols-2 gap-3 pt-2">
@@ -273,7 +273,7 @@ export function SovereignMobileOnboardingAndPaywall() {
               <span className="text-white font-bold">{TARIFA_BASE_SOLISTA_EUR.toFixed(2)} €</span>
             </div>
             <div className="flex justify-between text-zinc-400">
-              <span>Rider Acústico ({WATTS_PER_PAX} W/pax):</span>
+              <span>Rider Acústico ({WATTS_PER_PAX} vatios por invitado):</span>
               <span className="text-emerald-400 font-bold">&lt; {LIMITE_SPL_DB} dB SPL Certificado</span>
             </div>
             <div className="flex justify-between text-zinc-400">
@@ -450,7 +450,7 @@ export function SovereignMobileOnboardingAndPaywall() {
             >
               <div>
                 <div className="text-xs font-mono font-bold text-amber-300 uppercase">
-                  Fianza Deducible Price-Lock (Stripe)
+                  Fianza Deducible reserva garantizada (Stripe)
                 </div>
                 <div className="text-2xl font-black font-mono text-white mt-1">
                   {DEPOSITO_STRIPE_EUR.toFixed(2)} €

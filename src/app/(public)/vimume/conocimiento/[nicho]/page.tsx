@@ -122,7 +122,7 @@ export default async function VimumeNichePage({ params }: Props) {
             <div className="mb-8 p-6 rounded-2xl bg-[#09090d]/90 border border-pink-500/20 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-6 transition-all duration-300 ease-out hover:border-pink-500/50">
               <div className="space-y-1 text-left">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-pink-400 bg-pink-500/10 px-2.5 py-0.5 rounded border border-pink-500/20">
-                  Residencias / VIMUME &bull; Equipamiento SSOT
+                  Residencias / VIMUME &bull; Equipamiento oficial
                 </span>
                 <h4 className="text-base font-bold text-white">
                   {beamProduct?.name ?? 'Cabezas Móviles Beam 7R DMX'}

@@ -142,7 +142,7 @@ export default function ContactoPage() {
           <div className="flex items-center gap-4 text-[12px] font-mono text-zinc-400">
             <div className="inline-flex items-center gap-1.5 text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
-              <span>Garantía reserva garantizada SHA-256</span>
+              <span>Garantía reserva garantizada verificación digital</span>
             </div>
             <div className="hidden sm:inline-flex items-center gap-1.5 text-amber-300">
               <Lock className="w-3.5 h-3.5" />
@@ -519,7 +519,7 @@ export default function ContactoPage() {
                 >
                   <ShieldCheck className="w-4 h-4 text-cyan-400 mx-auto mb-1.5" />
                   <span className="text-[12px] font-montserrat font-semibold text-white block">
-                    Directorio S-Class
+                    Directorio de alta gama
                   </span>
                   <span className="text-[10px] text-zinc-500">Ver proveedores 2FA</span>
                 </Link>

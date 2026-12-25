@@ -74,7 +74,7 @@ export default function B2GMinisterialConsole(): React.JSX.Element {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
             <Landmark className="w-3.5 h-3.5" />
-            <span>Consola de Contratación Pública · Art. 118 LCSP</span>
+            <span>Consola de Contratación Pública · normativa de contratación pública</span>
           </div>
           <h3 className="font-[family-name:var(--font-src-syne)] font-black text-xl sm:text-2xl text-white uppercase tracking-tight">
             Expediente Exprés para Festejos &amp; Ayuntamientos
@@ -144,7 +144,7 @@ export default function B2GMinisterialConsole(): React.JSX.Element {
             onChange={(e) => setRiderSelected(e.target.value)}
             className="w-full px-3 py-2 rounded-xl bg-black/70 border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-cyan-400"
           >
-            <option value="line_array_18k">Line Array S-Class (18.000W RMS · Tiro &gt; 80m)</option>
+            <option value="line_array_18k">Line Array de alta gama (18.000W RMS · Tiro &gt; 80m)</option>
             <option value="compact_pa_8k">Sistema Compacto PA (8.000W RMS · Plazas Pequeñas)</option>
           </select>
           <p className="text-[11px] text-zinc-400 font-sans">

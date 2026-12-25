@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <p>
                 En la configuración actual, los operadores tradicionales sufren de márgenes exprimidos 
                 y fricción transaccional constante. La ausencia de protocolos estandarizados (como la norma 
-                SPL en acústica o los expedientes LCSP en el entorno B2G) los relega a una posición reactiva.
+                SPL en acústica o los expedientes contratación pública en el entorno B2G) los relega a una posición reactiva.
               </p>
               <h2>2. Ingeniería del Bypass</h2>
               <p>

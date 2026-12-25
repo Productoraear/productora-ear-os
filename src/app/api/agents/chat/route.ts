@@ -64,6 +64,8 @@ import {
   DEPOSITO_STRIPE_EUR,
   LOGISTICA_KM_HOTEL,
   CENTRALITA_EAR_OS,
+  SAFE_LCSP_CEILING_EUR,
+  LIMITE_B2G_LCSP_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import { buildGroundingNeed, groundWithWebSearch } from '@/lib/agents/webGrounding';
 import {
@@ -1007,18 +1009,20 @@ export async function POST(req: Request): Promise<NextResponse> {
       const parsedB2gAmountEur = eurMatches
         .map((m) => Number(m[1].replace(/\./g, '')))
         .find((n) => Number.isFinite(n) && n > 0) ?? null;
-      if (parsedB2gAmountEur !== null && parsedB2gAmountEur > 14250) {
+      if (parsedB2gAmountEur !== null && parsedB2gAmountEur > SAFE_LCSP_CEILING_EUR) {
         const formattedAmt = parsedB2gAmountEur.toLocaleString('es-ES');
+        const safeCeilingLabel = SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES');
+        const legalLimitLabel = LIMITE_B2G_LCSP_EUR.toLocaleString('es-ES');
         return NextResponse.json({
           success: true,
           ok: true,
           reply:
-            `**Aviso Legal B2G · Límite Contrato Menor (Art. 118 LCSP)**\n\n` +
-            `Un expediente de **${formattedAmt} €** supera el techo preventivo de **14.250 €** (límite legal de **15.000 €** sin IVA para servicios bajo Art. 118 LCSP). ` +
+            `**Aviso Legal Institucional · Límite Contrato Menor**\n\n` +
+            `Un expediente de **${formattedAmt} €** supera el techo preventivo de **${safeCeilingLabel} €** (límite legal de **${legalLimitLabel} €** sin IVA para servicios en contratación pública). ` +
             `Por cumplimiento normativo, **no es posible tramitarlo como contrato menor ni abonarlo directamente con tarjeta bancaria**.\n\n` +
             `Debe canalizarse mediante **tramitación administrativa / licitación pública** (con código **DIR3** y factura electrónica **FACe**). ` +
             `Nuestro equipo institucional prepara el dossier técnico y el procedimiento adecuado:\n\n` +
-            `[💬 Coordinar expediente B2G en Centralita (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(`Expediente B2G ${formattedAmt} EUR - consulta procedimiento Art. 118 LCSP`)})`,
+            `[💬 Coordinar expediente institucional en Centralita (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(`Expediente B2G ${formattedAmt} EUR - consulta procedimiento contratacion publica`)})`,
           agentUsed: 'b2g-lcsp-ceiling-guard',
           replySource: 'deterministic_fallback',
           b2gCeilingExceeded: true,

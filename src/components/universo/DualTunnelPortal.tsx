@@ -447,7 +447,7 @@ export function DualTunnelPortal({ content }: { readonly content: VerticalPortal
                   Diagnóstico Logístico de Valor
                 </div>
                 <div className="text-[10px] font-mono text-zinc-500">
-                  Hub {HUB_MENTRIDA_ADDRESS.municipality} · 100 km exentos · 0,50 €/km (SSOT)
+                  Hub {HUB_MENTRIDA_ADDRESS.municipality} · 100 km exentos · 0,50 €/km (oficial)
                 </div>
               </div>
             </div>

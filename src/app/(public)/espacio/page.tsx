@@ -58,7 +58,7 @@ export default function EspacioPage() {
                         </div>
 
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-black uppercase tracking-widest">
-                            <Sparkles size={13} /> Motor S-Class
+                            <Sparkles size={13} /> Motor de alta gama
                         </div>
                     </div>
                 </header>

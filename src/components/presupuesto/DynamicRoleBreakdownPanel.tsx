@@ -2109,7 +2109,7 @@ export function DynamicRoleBreakdownPanel({
             <span className="inline-flex items-center gap-1.5 text-[11px]">
               <Building2 className="h-4 w-4 shrink-0 text-[#FFEEC8]" />
               {b2gEval.minorContractEligible
-                ? 'Contrato menor Art. 118 LCSP (<= 14.250,00 € + IVA)'
+                ? 'Contrato menor normativa de contratación pública (<= 14.250,00 € + IVA)'
                 : 'Licitación abierta / Procedimiento ordinario'}
             </span>
           </div>

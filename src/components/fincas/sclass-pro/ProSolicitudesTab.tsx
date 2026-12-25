@@ -239,7 +239,7 @@ export const ProSolicitudesTab: React.FC = () => {
         <div className="p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
           <div className="text-right">
-            <span className="text-[10px] font-mono uppercase text-zinc-400 block">Velocidad de Respuesta S-Class</span>
+            <span className="text-[10px] font-mono uppercase text-zinc-400 block">Velocidad de Respuesta de alta gama</span>
             <span className="text-xs font-mono font-bold text-white">&lt; 15 min recomendada</span>
           </div>
         </div>
@@ -438,7 +438,7 @@ export const ProSolicitudesTab: React.FC = () => {
               <div className="space-y-3 pt-2 border-t border-zinc-800">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-white flex items-center gap-1.5">
-                    <Bot className="w-3.5 h-3.5 text-[#FFEEC8]" /> Copiloto IA S-Class (Ollama Local)
+                    <Bot className="w-3.5 h-3.5 text-[#FFEEC8]" /> Copiloto IA de alta gama (Ollama Local)
                   </span>
                   <div className="flex gap-1 text-[10px] font-mono">
                     <button

@@ -65,7 +65,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
         aria-label={`Ruta logística desde Méntrida Hub hasta ${selectedFinca.name}, ${state.finca.distanceKm} kilómetros`}
       >
         <title>{`Ruta logística desde Méntrida Hub hasta ${selectedFinca.name}`}</title>
-        <desc>{`Trayecto vectorial de ${state.finca.distanceKm} kilómetros desde el hub SSOT de Méntrida hasta la finca ${selectedFinca.name} en ${selectedFinca.provincia}.`}</desc>
+        <desc>{`Trayecto vectorial de ${state.finca.distanceKm} kilómetros desde el hub de Méntrida hasta la finca ${selectedFinca.name} en ${selectedFinca.provincia}.`}</desc>
         <defs>
           <linearGradient id="acg-route-grad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor={ACG_ACCENT.oro} stopOpacity="0.95" />
@@ -121,7 +121,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
                   Radar Logístico Vectorial
                 </p>
                 <p className="font-mono text-[10px] text-white/40 uppercase tracking-widest">
-                  Origen SSOT · {ACG_SSOT.HUB_MENTRIDA}
+                  Origen oficial · {ACG_SSOT.HUB_MENTRIDA}
                 </p>
               </div>
             </div>
@@ -230,7 +230,7 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
               id="acg-logistics-heading"
               className="font-mono text-[10px] text-white/40 uppercase tracking-widest"
             >
-              Desglose Logístico SSOT
+              Desglose Logístico Oficial
             </span>
           </div>
           <dl
@@ -284,8 +284,8 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           aria-live="polite"
           aria-label={
             acoustic.isB2GCompliant
-              ? `Protocolo B2G compatible: ${acoustic.maxSplDb} decibelios SPL, por debajo de 75 decibelios según el artículo 118 de la LCSP.`
-              : `Venue estándar: ${acoustic.maxSplDb} decibelios SPL. En contexto B2G o VIMUME se limitará a menos de 75 decibelios.`
+              ? `Protocolo municipal compatible: ${acoustic.maxSplDb} decibelios calibrados, por debajo del límite de 75 decibelios para eventos institucionales.`
+              : `Recinto estándar: ${acoustic.maxSplDb} decibelios calibrados. En eventos municipales o de obra social se limitará por debajo de 75 decibelios.`
           }
         >
           <ShieldCheck
@@ -295,8 +295,8 @@ export default function UberRouteRadar({ state, dispatch }: UberRouteRadarProps)
           />
           <p className="font-mono text-[11px] leading-relaxed text-white/70">
             {acoustic.isB2GCompliant
-              ? `Protocolo B2G compatible: ${acoustic.maxSplDb} dB SPL < 75 dB (Art. 118 LCSP).`
-              : `Venue estándar: ${acoustic.maxSplDb} dB SPL. En contexto B2G/VIMUME se limitará a < 75 dB.`}
+              ? `Protocolo municipal compatible: ${acoustic.maxSplDb} dB calibrados (< 75 dB, normativa institucional).`
+              : `Recinto estándar: ${acoustic.maxSplDb} dB calibrados. En eventos municipales u obra social se limitará a < 75 dB.`}
           </p>
         </div>
 

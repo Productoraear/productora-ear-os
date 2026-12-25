@@ -99,7 +99,7 @@ export default function AreaParejasPage() {
 
         <section className="mt-20 rounded-3xl bg-gradient-to-br from-[#12120f] to-[#0a0a0d] border border-[#FFEEC8]/30 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl text-center md:text-left">
-            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block font-black">reserva garantizada SHA-256</span>
+            <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block font-black">reserva garantizada verificación digital</span>
             <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">Bloquea tu fecha hoy</h2>
             <p className="text-xs sm:text-sm text-white/60 font-light">
               Depósito {DEPOSITO_STRIPE_EUR}€ 100% deducible. Si cambias de idea, reembolso automático en 24h.

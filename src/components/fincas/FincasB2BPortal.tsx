@@ -880,7 +880,7 @@ export default function FincasB2BPortal() {
                   ¿Gestiona una Finca o Espacio para Bodas en la Zona Centro?
                 </span>
                 <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
-                  Solicite la Homologación S-Class de su Espacio
+                  Solicite la Homologación de alta gama de su Espacio
                 </h3>
                 <p className="text-xs text-white/60 max-w-2xl leading-relaxed">
                   Verificamos su cuadro eléctrico, registramos sus zonas de sonido y comenzamos a canalizar parejas VIP y solicitudes corporativas de Productora EAR con liquidación semanal de comisiones.
@@ -1064,7 +1064,7 @@ export default function FincasB2BPortal() {
 
             <div className="max-w-3xl space-y-3">
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
-                Protocolo de Homologación S-Class
+                Protocolo de Homologación de alta gama
               </span>
               <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
                 Onboarding Express & Auditoría en 15 Minutos
@@ -1251,7 +1251,7 @@ export default function FincasB2BPortal() {
                         >
                           <option value={150000}>150.000 € (Insuficiente)</option>
                           <option value={300000}>300.000 € (Mínimo Homologado)</option>
-                          <option value={600000}>600.000 € (S-Class Platinum)</option>
+                          <option value={600000}>600.000 € (de alta gama Platinum)</option>
                           <option value={1000000}>1.000.000 € (Corporativo)</option>
                         </select>
                       </div>

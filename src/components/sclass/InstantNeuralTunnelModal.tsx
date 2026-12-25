@@ -133,7 +133,7 @@ export function InstantNeuralTunnelModal({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-mono font-bold text-[#FFEEC8] uppercase tracking-[0.2em] bg-[#FFEEC8]/10 px-2 py-0.5 rounded border border-[#FFEEC8]/25">
-                  HUD S-CLASS // {activeProfile.toUpperCase()}
+                  HUD de alta gama // {activeProfile.toUpperCase()}
                 </span>
                 <span className="text-[10px] font-mono font-bold text-white/80 uppercase tracking-wider">
                   {rankStatus.label} · {xpArtista} XP
@@ -146,7 +146,7 @@ export function InstantNeuralTunnelModal({
                 aria-valuenow={xpArtista}
                 aria-valuemin={0}
                 aria-valuemax={rankStatus.nextThreshold}
-                aria-label="Progreso de rango S-Class"
+                aria-label="Progreso de rango de alta gama"
               >
                 <div
                   className="h-full w-full origin-left bg-[#FFEEC8] transition-transform duration-300 motion-reduce:transition-none"

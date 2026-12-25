@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
-import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR, RESERVA_BLOQUEO_PCT } from '@/lib/constants/ear-os-ssot';
 import {
   findCanonicalProvinceName,
   normalizeBodasNetCategory,
@@ -183,7 +183,7 @@ function toMatchedCandidate(params: {
   const isEdwin = slugStr === 'edwin-agudelo' || idStr === 'edwin-agudelo';
   const estimatedPriceCents = Math.max(0, estimateProviderPriceCents(p, pax));
   const retentionHoldCents = isEdwin
-    ? Math.round(estimatedPriceCents * 0.5)
+    ? Math.round(estimatedPriceCents * RESERVA_BLOQUEO_PCT)
     : DEFAULT_HOLD_CENTS;
   const stage2RemainingCents = Math.max(0, estimatedPriceCents - retentionHoldCents);
   const rawReviews =

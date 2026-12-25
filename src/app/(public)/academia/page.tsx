@@ -168,7 +168,7 @@ export default function PublicAcademyPage() {
 
         <div className="max-w-6xl mx-auto text-center space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 border border-[#FFEEC8]/30 px-4 py-1.5 rounded-full bg-[#FFEEC8]/5 text-[#FFEEC8] text-xs font-mono tracking-widest uppercase">
-            <Trophy className="w-3.5 h-3.5" /> EAR ACADEMY :: TALENT CAMPUS S-CLASS
+            <Trophy className="w-3.5 h-3.5" /> EAR ACADEMY :: TALENT CAMPUS de alta gama
           </div>
 
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
@@ -209,7 +209,7 @@ export default function PublicAcademyPage() {
         <div className="space-y-6">
           <div>
             <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest">Motor de Captación</span>
-            <h2 className="text-2xl font-black mt-1">Embudo de Artistas S-Class</h2>
+            <h2 className="text-2xl font-black mt-1">Embudo de Artistas de alta gama</h2>
             <p className="text-slate-400 text-xs mt-1">
               Activa tu ruta de crecimiento artístico con tips accionables, ruta libre o blindaje VIP.
             </p>
@@ -229,7 +229,7 @@ export default function PublicAcademyPage() {
           <Suspense
             fallback={
               <div className="h-96 bg-[#0a0a0c] border border-[#FFEEC8]/20 rounded-3xl p-8 flex items-center justify-center animate-pulse">
-                <span className="text-slate-400 font-mono text-xs">Cargando Academia S-Class...</span>
+                <span className="text-slate-400 font-mono text-xs">Cargando Academia de alta gama...</span>
               </div>
             }
           >

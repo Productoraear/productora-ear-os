@@ -77,7 +77,7 @@ export function SovereignAiChatAndToolCallsKitView() {
               <p>{m.text}</p>
               {m.sources.length > 0 && (
                 <div className="mt-2 pt-1 border-t border-white/5 flex flex-wrap gap-1 text-[9px] font-mono text-zinc-500">
-                  <span className="text-zinc-400">Fuentes SSOT:</span>
+                  <span className="text-zinc-400">Fuentes oficial:</span>
                   {m.sources.map((s, i) => (
                     <span key={i} className="px-1.5 py-0.5 rounded bg-black/40 text-cyan-400">
                       {s}

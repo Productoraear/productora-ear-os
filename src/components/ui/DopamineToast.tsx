@@ -61,7 +61,7 @@ export const DopamineToast: React.FC<DopamineToastProps> = React.memo(({
 
             <div className="flex-1 space-y-1">
               <span className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider flex items-center gap-1">
-                <ShieldCheck size={11} /> Cierre Transaccional S-Class
+                <ShieldCheck size={11} /> Cierre Transaccional de alta gama
               </span>
               <h4 className="text-sm font-bold font-syne text-white">{title}</h4>
               <p className="text-xs text-zinc-300 font-sans leading-snug">{message}</p>

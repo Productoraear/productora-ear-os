@@ -154,7 +154,7 @@ export function SovereignArsenalCommerceHub(): React.JSX.Element {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] items-center">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
-              <ShieldCheck className="w-3.5 h-3.5" /> E-Commerce Audiovisual S-Class
+              <ShieldCheck className="w-3.5 h-3.5" /> E-Commerce Audiovisual de alta gama
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Arsenal Técnico de Élite & <span className="text-[#FFEEC8]">Stock en Tiempo Real</span>

@@ -122,7 +122,7 @@ export default function AffiliateV2SovereignPanel() {
                     <div>
                         <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.25em] mb-3">
                             <Crown size={12} aria-hidden="true" />
-                            <span>COMMISSION ENGINE · SPLIT SOBERANO 80/10/10</span>
+                            <span>COMMISSION ENGINE · reparto transparente 80/10/10</span>
                         </div>
                         <h1 className="text-3xl sm:text-5xl font-black uppercase text-white font-syne tracking-tight leading-none">
                             Panel <span className="text-[#FFEEC8]">Soberano</span> de Afiliado
@@ -173,7 +173,7 @@ export default function AffiliateV2SovereignPanel() {
                     <div className="lg:col-span-5 p-6 rounded-3xl bg-[#09090d] border border-white/10 space-y-5">
                         <div className="flex items-center gap-2">
                             <TrendingUp size={16} className="text-[#FFEEC8]" />
-                            <h3 className="text-lg font-bold text-white font-syne">Split Soberano 80/10/10</h3>
+                            <h3 className="text-lg font-bold text-white font-syne">reparto transparente 80/10/10</h3>
                         </div>
                         <div className="space-y-2">
                             <SplitRow label="Artista Ejecutor" pct={80} color="#FFEEC8" />

@@ -200,7 +200,7 @@ export const ProposalSignatureCanvas = React.memo(function ProposalSignatureCanv
         <div className="mt-3 flex items-center justify-between text-[11px] text-neutral-400">
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            Certificado SSL · Hash SHA-256 S-Class
+            Certificado SSL · Hash verificación digital de alta gama
           </span>
           <button
             onClick={handleClear}

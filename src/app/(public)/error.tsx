@@ -24,7 +24,7 @@ export default function PublicErrorFallback({
         </div>
         <h2 className="text-2xl font-semibold text-gray-900 mb-2 dark:text-white">Interrupción de Servicio</h2>
         <p className="text-gray-600 mb-8 dark:text-zinc-400">
-          Ha ocurrido una anomalía inesperada al procesar su solicitud. El Escudo S-Class ha protegido su sesión.
+          Ha ocurrido una anomalía inesperada al procesar su solicitud. El Escudo de alta gama ha protegido su sesión.
         </p>
         <div className="flex flex-col space-y-3">
           <button

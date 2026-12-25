@@ -665,7 +665,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           <section className="pt-8 border-t border-white/10 space-y-4">
             <div className="text-center space-y-1">
               <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-[0.25em] font-bold">
-                PANEL 360° S-CLASS · CONFIGURACIÓN Y RESERVA
+                PANEL 360° de alta gama · CONFIGURACIÓN Y RESERVA
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
                 Panel Transaccional <span className="text-[#FFEEC8]">360°</span>

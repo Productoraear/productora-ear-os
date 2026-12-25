@@ -67,7 +67,7 @@ export default function SpatialBentoHub(): React.JSX.Element {
       <section aria-labelledby="acto-b2g" className={card}>
         <h2 id="acto-b2g" className={`text-lg font-semibold ${theme.text}`}>Licitación municipal (B2G)</h2>
         <p className={`text-sm ${theme.muted}`}>
-          Tope preventivo {formatEur(AJUSTE_PREVENTIVO_B2G_EUR)} bajo el Art. 118 LCSP (límite legal {formatEur(LIMITE_B2G_LCSP_EUR)}).
+          Tope preventivo {formatEur(AJUSTE_PREVENTIVO_B2G_EUR)} bajo el normativa de contratación pública (límite legal {formatEur(LIMITE_B2G_LCSP_EUR)}).
         </p>
         <p className={`text-sm ${theme.muted}`}>Límite acústico de referencia: {LIMITE_SPL_DB} dB SPL (Ley 37/2003).</p>
         <p className={`flex items-center gap-2 text-xs ${theme.muted}`}>

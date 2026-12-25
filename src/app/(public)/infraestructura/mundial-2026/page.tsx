@@ -141,7 +141,7 @@ function SalesView() {
               href="/reservar/solista"
               className="inline-flex items-center gap-4 px-12 py-6 bg-blue-600 text-white font-black text-xs tracking-widest uppercase rounded-full hover:bg-white hover:text-black transition-all shadow-[0_0_40px_rgba(37,99,235,0.3)]"
             >
-              Asegurar Logística S-Class
+              Asegurar Logística de alta gama
             </Link>
             <a
               href={WHATSAPP_HREF}

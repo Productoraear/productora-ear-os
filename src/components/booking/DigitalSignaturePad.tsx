@@ -288,7 +288,7 @@ export function DigitalSignaturePad({
                 {signedHash ? (
                     <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-mono">
                         <ShieldCheck className="w-4 h-4" />
-                        <span>Firma Sellada SHA-256</span>
+                        <span>Firma Sellada verificación digital</span>
                     </div>
                 ) : (
                     <div className="text-[11px] text-gray-500 font-mono">

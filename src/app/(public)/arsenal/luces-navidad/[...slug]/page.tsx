@@ -281,7 +281,7 @@ export default async function LucesNavidadCatchAllPage({ params }: PageProps) {
           </Link>
 
           <span className="text-xs font-mono text-neutral-500">
-            Página {product.cataloguePage || '1'} / 145 · Catálogo Oficial S-Class
+            Página {product.cataloguePage || '1'} / 145 · Catálogo Oficial de alta gama
           </span>
         </div>
 

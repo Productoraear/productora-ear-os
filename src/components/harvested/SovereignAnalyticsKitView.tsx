@@ -28,7 +28,7 @@ export function SovereignAnalyticsKitView() {
             </span>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold font-display text-white">96.4%</div>
-          <p className="text-[11px] text-zinc-500 font-mono">100 € Price-Lock vs Fugas</p>
+          <p className="text-[11px] text-zinc-500 font-mono">100 € reserva garantizada vs Fugas</p>
         </div>
 
         <div className="p-5 rounded-2xl bg-zinc-950/80 border border-white/10 space-y-2">
@@ -102,11 +102,11 @@ export function SovereignAnalyticsKitView() {
         <div className="p-6 rounded-3xl bg-zinc-950/80 border border-white/10 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-white font-display">Split Soberano Inmutable</h3>
+              <h3 className="text-base font-bold text-white font-display">reparto transparente Inmutable</h3>
               <p className="text-xs text-zinc-400 font-mono">Reparto exacto sin comisiones de intermediario</p>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#FFEEC8] font-mono text-[10px]">
-              SSOT S-Class
+              oficial de alta gama
             </span>
           </div>
 

@@ -454,7 +454,7 @@ export default function LaserTunnelFunnel({ vertical, intentSlug, basePrice }: L
       <div className="text-center max-w-2xl mx-auto mb-10 relative z-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-widest mb-3">
           <Zap className="w-3.5 h-3.5 animate-pulse" />
-          Túnel de Reserva Rápida S-Class (&lt; 180 Segundos)
+          Túnel de Reserva Rápida de alta gama (&lt; 180 Segundos)
         </div>
         <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
           Selecciona tu Pack y Asegura la Fecha

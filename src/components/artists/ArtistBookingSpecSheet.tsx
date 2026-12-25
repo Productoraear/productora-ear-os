@@ -234,7 +234,7 @@ export default function ArtistBookingSpecSheet({
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#FFEEC8] uppercase tracking-wider mb-1 font-bold">
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            <span>Ficha de Contratación Homologada · EAR OS S-Class</span>
+            <span>Ficha de Contratación Homologada · EAR OS de alta gama</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
             Contratar a <span className="text-[#FFEEC8]">{artistName}</span>

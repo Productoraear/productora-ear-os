@@ -50,7 +50,7 @@ export default function ProhibitedSongsPage() {
       <section id="hero" className="relative w-full overflow-x-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-10">
           <span className="text-[#FFEEC8] text-xs font-mono tracking-[0.4em] uppercase">
-            Filtro musical S-Class
+            Filtro musical de alta gama
           </span>
           <h1 className="font-syne text-4xl sm:text-6xl font-bold tracking-tight text-white mt-4 leading-none">
             Bóveda de Canciones <span className="text-[#FFEEC8]">Prohibidas</span>

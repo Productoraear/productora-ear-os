@@ -520,7 +520,7 @@ export function PartnerShowcaseMetricsPanel({
                 Resolución nativa de jardines, vigas de roble del comedor y tomas aéreas de Derio sin distorsión vertical.
               </p>
               <div className="mt-4 pt-3 border-t border-zinc-800 text-[11px] font-mono text-zinc-500">
-                Alineado con directriz de diseño S-Class v14.
+                Alineado con directriz de diseño de alta gama v14.
               </div>
             </div>
 

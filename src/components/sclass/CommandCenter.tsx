@@ -207,7 +207,7 @@ function CommandCenter() {
             {activeTab === 'Config' && (
               <div className="p-8 text-center text-[#BDBAB3] uppercase text-[9px] font-black tracking-widest border border-[#BDBAB3]/10 rounded-2xl bg-black/40">
                 <AlertTriangle className="mx-auto mb-3 text-[#BDBAB3]/40" size={24} />
-                Acceso de administrador restringido. Configuración S-Class bloqueada.
+                Acceso de administrador restringido. Configuración de alta gama bloqueada.
               </div>
             )}
           </div>

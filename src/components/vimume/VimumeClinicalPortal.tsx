@@ -324,7 +324,7 @@ export function VimumeClinicalPortal() {
                     </div>
                     <h4 className="text-sm font-bold text-white font-syne">3. Calibración Clase 1 & Hash</h4>
                     <p className="text-xs text-zinc-300 font-light leading-relaxed">
-                      Medición previa con sonómetro homologado IEC 61672-1 Clase 1 en 5 nodos de la sala. Se emite acta criptográfica SHA-256 de conformidad ambiental para la dirección médica del centro antes del inicio de la sesión.
+                      Medición previa con sonómetro homologado IEC 61672-1 Clase 1 en 5 nodos de la sala. Se emite acta criptográfica verificación digital de conformidad ambiental para la dirección médica del centro antes del inicio de la sesión.
                     </p>
                   </div>
                 </div>
@@ -359,7 +359,7 @@ export function VimumeClinicalPortal() {
                 <div className="space-y-1">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono tracking-widest uppercase font-bold">
                     <Building2 size={13} />
-                    <span>CONTRATACIÓN MENOR ART. 118 LCSP (&lt; 15.000 €)</span>
+                    <span>CONTRATACIÓN MENOR normativa de contratación pública (&lt; 15.000 €)</span>
                   </div>
                   <h3 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne">
                     Expedientes para <span className="text-[#FFEEC8]">Ayuntamientos y Residencias</span>

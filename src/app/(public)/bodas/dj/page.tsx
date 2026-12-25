@@ -303,7 +303,7 @@ export default async function DjParaBodasMasterPage() {
               <span className="text-2xl sm:text-3xl font-black text-zinc-400 line-through">2.900 €</span>
             </div>
             <div className="sm:text-right">
-              <span className="text-xs text-[#FFEEC8] uppercase tracking-widest font-bold block">TARIFA S-CLASS EAR OS</span>
+              <span className="text-xs text-[#FFEEC8] uppercase tracking-widest font-bold block">TARIFA de alta gama EAR OS</span>
               <span className="text-3xl sm:text-4xl font-black text-white">Desde 450 €</span>
               <span className="text-[10px] text-emerald-400 block font-bold">Reserva hoy con depósito de 100 €</span>
             </div>
@@ -443,7 +443,7 @@ export default async function DjParaBodasMasterPage() {
           <div className="p-5 rounded-2xl bg-[#08080c] border border-white/10 space-y-2">
             <h3 className="font-bold text-white text-sm">¿Cómo funciona la señal de 100 € en Stripe?</h3>
             <p className="text-zinc-400 font-sans leading-relaxed">
-              El depósito de 100 € bloquea la fecha en exclusiva mediante el protocolo reserva garantizada SHA-256. El resto del importe se liquida con el DJ según las condiciones del contrato.
+              El depósito de 100 € bloquea la fecha en exclusiva mediante el protocolo reserva garantizada verificación digital. El resto del importe se liquida con el DJ según las condiciones del contrato.
             </p>
           </div>
 

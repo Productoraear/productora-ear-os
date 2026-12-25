@@ -36,7 +36,7 @@ export default function CategoriasPage() {
           >
             <div className="h-[1px] w-12 bg-[#BDBAB3]/40" />
             <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#BDBAB3]">
-              {signal.isB2G ? 'CENTRO DE CONTRATACIÓN PÚBLICA' : 'S-CLASS MARKETPLACE'}
+              {signal.isB2G ? 'CENTRO DE CONTRATACIÓN PÚBLICA' : 'de alta gama MARKETPLACE'}
             </span>
           </motion.div>
           

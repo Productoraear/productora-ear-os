@@ -625,7 +625,7 @@ export function SovereignIntentHubView({
               >
                 <ShieldCheck size={20} strokeWidth={1.75} className="text-[#FFEEC8]" />
                 <div className="font-bold text-white">Ayuntamientos B2G & VIMUME</div>
-                <p className="text-xs text-white/60">Contratos menores &lt;14.250 € (Art. 118 LCSP) y SROI 4.85x.</p>
+                <p className="text-xs text-white/60">Contratos menores &lt;14.250 € (normativa de contratación pública) y SROI 4.85x.</p>
               </Link>
             </div>
           </section>

@@ -4,6 +4,8 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { MultiServiceOrchestrator } from '@/lib/engines/multiServiceOrchestrator';
 import { waitUntil } from '@vercel/functions';
+import { DEPOSITO_STRIPE_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { eurToCents } from '@/lib/ssot-v15/02-contracts/money.contract';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -41,7 +43,7 @@ export async function POST(req: NextRequest) {
 
       return {
         category: s.category || 'PRODUCTION_SERVICE',
-        basePrice: Number(s.basePrice || s.unitPrice || 350),
+        basePrice: Number(s.basePrice || s.unitPrice || TARIFA_BASE_SOLISTA_EUR),
         name: cleanName,
         requirements: Array.isArray(s.requirements) ? s.requirements : ['Rider Estándar homologado (12 W/pax)'],
         providerId: s.providerId || undefined
@@ -57,7 +59,9 @@ export async function POST(req: NextRequest) {
       services: normalizedServices
     });
 
-    const amountInCents = data.depositOnly ? 10000 : Math.round(orchestrationResult.totalBudget * 100);
+    const amountInCents = data.depositOnly
+      ? eurToCents(DEPOSITO_STRIPE_EUR)
+      : eurToCents(orchestrationResult.totalBudget);
     const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3007';
 
     const session = await stripe.checkout.sessions.create({

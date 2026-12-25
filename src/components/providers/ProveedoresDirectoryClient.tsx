@@ -1357,7 +1357,7 @@ export function ProveedoresDirectoryClient({
           <div className="py-24 flex flex-col items-center justify-center space-y-4">
             <Loader2 className="w-8 h-8 text-[#BDBAB3] animate-spin" />
             <p className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
-              Sincronizando directorio homologado S-Class...
+              Sincronizando directorio homologado de alta gama...
             </p>
           </div>
         ) : filteredProviders.length === 0 ? (
@@ -1368,13 +1368,13 @@ export function ProveedoresDirectoryClient({
             </div>
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
-                Selección Privada & Homologación S-Class
+                Selección Privada & Homologación de alta gama
               </span>
               <h3 className="text-xl sm:text-2xl font-bold uppercase text-white font-syne tracking-tight">
                 Espacios & Servicios Disponibles bajo Petición
               </h3>
               <p className="text-neutral-400 text-xs sm:text-sm max-w-xl mx-auto mt-3 font-light leading-relaxed">
-                Por riguroso protocolo de calidad S-Class, rider acústico garantizado (sonido profesional calibrado) y seguro de RC de 1.000.000 €, los proveedores externos permanecen bajo auditoría privada y no se exponen masivamente en abierto. Nuestro equipo de concierge gestiona la auditoría técnica, disponibilidad y reserva con bloqueo de fecha criptográfico SHA-256.
+                Por riguroso protocolo de calidad de alta gama, rider acústico garantizado (sonido profesional calibrado) y seguro de RC de 1.000.000 €, los proveedores externos permanecen bajo auditoría privada y no se exponen masivamente en abierto. Nuestro equipo de concierge gestiona la auditoría técnica, disponibilidad y reserva con bloqueo de fecha criptográfico verificación digital.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center pt-2 font-mono">
@@ -1518,7 +1518,7 @@ export function ProveedoresDirectoryClient({
                     <div className="bg-gradient-to-r from-[#FFEEC8]/20 via-[#FFEEC8]/10 to-transparent border border-[#FFEEC8]/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
                       <div>
                         <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider font-bold block">
-                          ALIANZA ESTRATÉGICA S-CLASS · ACCESO EXCLUSIVO
+                          ALIANZA ESTRATÉGICA de alta gama · ACCESO EXCLUSIVO
                         </span>
                         <p className="text-sm font-bold text-white font-syne">
                           {activeModalProvider.customUrl === '/otzarreta'
@@ -1879,7 +1879,7 @@ export function ProveedoresDirectoryClient({
                             <ShieldCheck size={120} className="text-[#FFEEC8]" />
                           </div>
                           <h4 className="text-sm font-bold text-[#FFEEC8] uppercase tracking-widest font-mono mb-4 relative z-10">
-                            Protocolo Inmutable S-Class
+                            Protocolo Inmutable de alta gama
                           </h4>
                           <ul className="space-y-4 text-sm font-light text-neutral-300 relative z-10">
                             <li className="flex items-start gap-3">
@@ -1910,7 +1910,7 @@ export function ProveedoresDirectoryClient({
                 <div className="pt-6 mt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-6">
                   <div>
                     <span className="text-[10px] text-neutral-500 uppercase font-mono tracking-widest block mb-1">
-                      Cierre Automático S-Class
+                      Cierre Automático de alta gama
                     </span>
                     <span className="text-3xl font-black text-white font-mono tracking-tighter">
                       {typeof activeModalProvider.basePrice === 'number' &&

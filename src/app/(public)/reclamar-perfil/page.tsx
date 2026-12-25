@@ -196,7 +196,7 @@ function ReclamarPerfilContent() {
             {/* BENEFICIOS Y CONDICIONES INMUTABLES S-CLASS */}
             <div className="space-y-4">
               <h3 className="text-xs font-mono font-bold text-[#FFEEC8] uppercase tracking-widest flex items-center gap-1.5">
-                <Sparkles size={14} /> CONDICIONES SOBERANAS DE HOMOLOGACIÓN S-CLASS
+                <Sparkles size={14} /> CONDICIONES SOBERANAS DE HOMOLOGACIÓN de alta gama
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
@@ -217,7 +217,7 @@ function ReclamarPerfilContent() {
                 <div className="flex items-start gap-2.5 bg-black/40 p-4 rounded-2xl border border-white/5">
                   <CheckCircle2 size={18} className="text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block font-mono">Rider Acústico S-Class (sonido profesional calibrado)</strong>
+                    <strong className="text-white block font-mono">Rider Acústico de alta gama (sonido profesional calibrado)</strong>
                     <span className="text-[11px] text-slate-400">Sistemas Bose F1 812 / S1 Pro y microfonía Shure Beta 87A homologados.</span>
                   </div>
                 </div>
@@ -240,7 +240,7 @@ function ReclamarPerfilContent() {
                 <div className="space-y-1">
                   <h4 className="text-lg font-black text-white uppercase font-syne">¡Ficha Verificada con Éxito!</h4>
                   <p className="text-xs text-emerald-200/80 font-mono">
-                    {vendorData.name} ya cuenta con la insignia VERIFICADO S-CLASS en la Red Oficial de Productora EAR.
+                    {vendorData.name} ya cuenta con la insignia VERIFICADO de alta gama en la Red Oficial de Productora EAR.
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -269,11 +269,11 @@ function ReclamarPerfilContent() {
                 >
                   {isCheckoutLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" /> Verificando Ficha S-Class...
+                      <Loader2 className="w-4 h-4 animate-spin" /> Verificando Ficha de alta gama...
                     </>
                   ) : (
                     <>
-                      <ShieldCheck size={16} /> Aceptar Condiciones S-Class y Activar Ficha Gratis (0 € / mes)
+                      <ShieldCheck size={16} /> Aceptar Condiciones de alta gama y Activar Ficha Gratis (0 € / mes)
                     </>
                   )}
                 </button>

@@ -41,7 +41,7 @@ export default function Archetype5_CyberGlassDock() {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-pulse" />
           <span className="text-[10px] font-mono font-bold text-white uppercase tracking-wider">
-            EAR OS LIVE · S-CLASS
+            EAR OS LIVE · de alta gama
           </span>
         </div>
         <div className="flex items-center gap-2 text-[10px] font-mono">
@@ -148,7 +148,7 @@ export default function Archetype5_CyberGlassDock() {
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h4 className="text-base font-black uppercase text-white font-syne">
-                  Ajustes de Sonorización S-Class
+                  Ajustes de Sonorización de alta gama
                 </h4>
                 <button
                   onClick={() => setIsDrawerOpen(false)}

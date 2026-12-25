@@ -252,7 +252,7 @@ export default function LuxuryMarketplaceExperience({ isSimulator = false }: { i
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#FFEEC8] animate-ping" />
             <span className="text-[9px] font-mono font-black uppercase text-white tracking-widest">
-              S-CLASS MARKETPLACE
+              de alta gama MARKETPLACE
             </span>
           </div>
           <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">

@@ -108,11 +108,11 @@ export default function TiltReviewCard({ review, variant = 'oro', maxTilt = 9, c
           <div className={`text-xs ${theme.muted}`}>{review.context}</div>
           <div
             className={`mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold ${theme.badge}`}
-            title={hash ? `SHA-256 (${origin}): ${hash}` : 'Calculando huella SHA-256'}
+            title={hash ? `verificación digital (${origin}): ${hash}` : 'Calculando huella verificación digital'}
           >
             <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
-              SHA-256 {hash ? `${hash.slice(0, 10)}...${hash.slice(-6)}` : '...'}
+              verificación digital {hash ? `${hash.slice(0, 10)}...${hash.slice(-6)}` : '...'}
             </span>
           </div>
         </figcaption>

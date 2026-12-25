@@ -17,7 +17,7 @@ const AcademyPanel = dynamic(
             <div className="h-96 bg-[#0a0a0c] border border-[#FFEEC8]/20 rounded-3xl p-8 flex flex-col items-center justify-center animate-pulse">
                 <GraduationCap className="w-12 h-12 text-[#FFEEC8] mb-4 opacity-50" />
                 <span className="text-slate-400 font-mono text-xs uppercase tracking-widest">
-                    Cargando Campus LMS S-Class...
+                    Cargando Campus LMS de alta gama...
                 </span>
             </div>
         ),

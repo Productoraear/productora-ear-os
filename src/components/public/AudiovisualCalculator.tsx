@@ -116,7 +116,7 @@ export function AudiovisualCalculator({
                     <p className="text-3xl font-extrabold text-white">{formatEur(baseQuote)}</p>
                     <p className="text-xs text-white/50 flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
-                        Incluye tarifa base SSOT y módulos seleccionados.
+                        Incluye tarifa base oficial y módulos seleccionados.
                     </p>
                 </div>
                 <a

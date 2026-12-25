@@ -73,7 +73,7 @@ export function LumenInteractiveShowcase() {
       <div className="text-center mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-3">
           <Sliders className="w-3.5 h-3.5" />
-          Simulador Acústico & Logístico S-Class
+          Simulador Acústico & Logístico de alta gama
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight">
           Calibración de Espacio en Tiempo Real
@@ -177,7 +177,7 @@ export function LumenInteractiveShowcase() {
                   <Shield className="w-3.5 h-3.5 text-emerald-400" /> Garantía
                 </div>
                 <div className="text-lg font-bold font-mono text-white">Reserva Garantizada</div>
-                <div className="text-[10px] text-zinc-500">SHA-256 inmutable</div>
+                <div className="text-[10px] text-zinc-500">verificación digital inmutable</div>
               </div>
             </div>
 

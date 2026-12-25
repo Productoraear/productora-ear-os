@@ -66,7 +66,7 @@ export default function MariachiB2GProduction() {
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
           Un mariachi solo rara vez supera los 2.500 €. Cuando el municipio necesita escenario, sonido de plaza, luces y técnicos,
-          lo contratamos todo en un único contrato menor (Art. 118 LCSP, por debajo del umbral legal de servicios) con presupuesto desglosado y factura FACe.
+          lo contratamos todo en un único contrato menor (normativa de contratación pública, por debajo del umbral legal de servicios) con presupuesto desglosado y factura FACe.
         </p>
       </div>
 

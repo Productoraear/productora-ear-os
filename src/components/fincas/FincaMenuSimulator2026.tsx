@@ -276,7 +276,7 @@ export default function FincaMenuSimulator2026({
       <div className="mx-auto max-w-7xl mb-10 space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
           <Sparkles size={13} className="text-[#FFEEC8]" />
-          <span>Motor Gastronómico & Logístico S-Class</span>
+          <span>Motor Gastronómico & Logístico de alta gama</span>
         </div>
         <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white tracking-tight">
           Simulador de Menús 2026 & Logística en 1-Clic
@@ -327,7 +327,7 @@ export default function FincaMenuSimulator2026({
             {/* Selector de Finca Homologada */}
             <div className="space-y-2">
               <label className="block font-mono text-xs text-white/70">
-                Finca o Espacio Homologado (Catálogo S-Class):
+                Finca o Espacio Homologado (Catálogo de alta gama):
               </label>
               <select
                 value={selectedFincaId}

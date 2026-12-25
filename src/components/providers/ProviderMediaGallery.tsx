@@ -104,7 +104,7 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
                   {providerName}
                 </h4>
                 <p className="text-xs text-zinc-400 font-mono max-w-md">
-                  Especificaciones técnicas, aforos y acústica homologados bajo estándar S-Class. Material gráfico en proceso de auditoría y verificación por la central técnica.
+                  Especificaciones técnicas, aforos y acústica homologados bajo estándar de alta gama. Material gráfico en proceso de auditoría y verificación por la central técnica.
                 </p>
               </div>
             )}

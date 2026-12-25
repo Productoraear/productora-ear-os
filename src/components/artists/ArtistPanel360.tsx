@@ -363,7 +363,7 @@ export default function ArtistPanel360({
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
               <Radio className="w-3.5 h-3.5 animate-pulse text-[#FFEEC8]" />
-              Panel 360° S-Class · Artista Certificado
+              Panel 360° de alta gama · Artista Certificado
             </span>
             <span className="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold">
               contratación directa transparente Inmutable
@@ -626,8 +626,8 @@ export default function ArtistPanel360({
                   <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="block">Alerta Techo B2G LCSP Excedido</strong>
-                      Presupuesto superior al techo preventivo de 14.250,00 € (Art. 118 LCSP). Requiere
+                      <strong className="block">Alerta Techo B2G contratación pública Excedido</strong>
+                      Presupuesto superior al techo preventivo de 14.250,00 € (normativa de contratación pública). Requiere
                       licitación o fraccionamiento reglamentario.
                     </div>
                   </div>
@@ -670,7 +670,7 @@ export default function ArtistPanel360({
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">
-                      Master S-Class · 48 kHz Lossless
+                      Master de alta gama · 48 kHz Lossless
                     </span>
                     <h3 className="text-lg font-bold font-syne text-white line-clamp-1">
                       {currentTrack.title}

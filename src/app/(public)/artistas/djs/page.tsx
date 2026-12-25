@@ -141,7 +141,7 @@ export default function DJsElectronicPage() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">
               Electronic
             </span>{' '}
-            S-Class
+            de alta gama
           </h1>
 
           <p className="text-white/40 text-lg md:text-xl italic leading-relaxed max-w-2xl mx-auto">
@@ -168,7 +168,7 @@ export default function DJsElectronicPage() {
                   Curaduría Rítmica de Precisión
                 </span>
                 <span className="text-white/30 text-[9px] font-black uppercase tracking-widest font-mono">
-                  S-CLASS ENGINEERING
+                  de alta gama ENGINEERING
                 </span>
               </div>
 

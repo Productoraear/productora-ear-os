@@ -361,8 +361,8 @@ export function ProfileInteractiveHelpModal({
           onClick={handleOpen}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
-          aria-label="Abrir Guía de Acreditación S-Class y Ayuda Interactiva"
-          title="Guía de Acreditación S-Class Gold Master y Ayuda Interactiva"
+          aria-label="Abrir Guía de Acreditación de alta gama y Ayuda Interactiva"
+          title="Guía de Acreditación Gold Master y Ayuda Interactiva"
           className={`relative group inline-flex items-center justify-center w-10 h-10 min-h-[40px] min-w-[40px] rounded-xl bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20 border border-[#FFEEC8]/40 text-[#FFEEC8] hover:text-white transition shadow-[0_0_15px_rgba(236,182,19,0.25)] hover:shadow-[0_0_25px_rgba(236,182,19,0.45)] ${triggerClassName}`}
         >
           <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-ping" />
@@ -398,7 +398,7 @@ export function ProfileInteractiveHelpModal({
                       id="modal-sclass-title"
                       className="text-lg font-bold font-['Syne'] text-white tracking-tight"
                     >
-                      Guía de Acreditación S-Class Gold Master
+                      Guía de Acreditación Gold Master
                     </h2>
                     {report.isSClassCertified && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
@@ -440,7 +440,7 @@ export function ProfileInteractiveHelpModal({
                     </strong>
                   </div>
                   <span className="text-[11px] font-mono text-zinc-400">
-                    {report.completedFields} de {report.totalFields} criterios S-Class
+                    {report.completedFields} de {report.totalFields} criterios de alta gama
                   </span>
                 </div>
 
@@ -465,7 +465,7 @@ export function ProfileInteractiveHelpModal({
                 ) : (
                   <div className="text-[11px] font-mono text-zinc-400 flex items-center justify-between">
                     <span>Faltan {report.missingFields.length} campos obligatorios para el 100%</span>
-                    <span className="text-amber-400">Objetivo: 100% S-Class</span>
+                    <span className="text-amber-400">Objetivo: 100% de alta gama</span>
                   </div>
                 )}
               </div>
@@ -474,7 +474,7 @@ export function ProfileInteractiveHelpModal({
               <div className="space-y-3">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-2">
                   <FileCheck className="w-3.5 h-3.5 text-[#FFEEC8]" />
-                  Especificaciones Técnicas Obligatorias (Normativa S-Class)
+                  Especificaciones Técnicas Obligatorias (Normativa de alta gama)
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -565,7 +565,7 @@ export function ProfileInteractiveHelpModal({
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   <div>
                     <strong className="block text-white">¡Perfil Autocompletado y Guardado al 100%!</strong>
-                    Se han inyectado la galería 4K, FAQs homologadas, seguro de RC y el rider Bose. Certificación S-Class Gold Master activada.
+                    Se han inyectado la galería 4K, FAQs homologadas, seguro de RC y el rider Bose. Certificación Gold Master activada.
                   </div>
                 </div>
               )}
@@ -574,7 +574,7 @@ export function ProfileInteractiveHelpModal({
             {/* Modal Actions Footer */}
             <div className="p-4 sm:p-6 border-t border-zinc-800/80 bg-[#08080c] flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="text-[11px] font-mono text-zinc-400 w-full sm:w-auto text-center sm:text-left">
-                Depósito: 100,00 € Stripe SHA-256 · Tarifa: ≥ 350,00 €
+                Depósito: 100,00 € Stripe verificación digital · Tarifa: ≥ 350,00 €
               </div>
 
               <div className="flex items-center gap-2.5 w-full sm:w-auto">

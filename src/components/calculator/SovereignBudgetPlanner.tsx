@@ -1355,7 +1355,7 @@ export default function SovereignBudgetPlanner() {
           <div className="text-right font-mono">
             <span className={`text-[10px] block uppercase ${themeMode === 'champagne' ? 'text-zinc-500' : 'text-zinc-400'}`}>Nivel de Curador</span>
             <span className="text-xs font-black text-[#FFEEC8]">
-              {explorerCredits >= 50 ? '🌟 Curador VIP S-Class' : '🧭 Explorador Nupcial'}
+              {explorerCredits >= 50 ? '🌟 Curador VIP de alta gama' : '🧭 Explorador Nupcial'}
             </span>
           </div>
           <div className="h-8 w-[1px] bg-white/10 hidden sm:block" />

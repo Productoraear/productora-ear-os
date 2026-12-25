@@ -289,7 +289,7 @@ export default async function FincaDetailPage({ params, searchParams }: PageProp
                 <img src={coverImg} alt={publicName} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent" />
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-[#FFEEC8]/30 text-[#FFEEC8] font-mono text-[10px] uppercase">
-                  <ShieldCheck size={12} /> Finca Homologada S-Class
+                  <ShieldCheck size={12} /> Finca Homologada de alta gama
                 </span>
               </div>
 

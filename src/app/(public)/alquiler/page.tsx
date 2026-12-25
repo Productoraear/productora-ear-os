@@ -204,7 +204,7 @@ export default function AlquilerPage() {
                 <span className="text-[#FFEEC8]">▸</span> Rider acústico por contexto
               </li>
               <li className="flex items-center gap-2 transition-transform duration-300 ease-out group-hover:translate-x-0.5">
-                <span className="text-[#FFEEC8]">▸</span> Logística S-Class {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}
+                <span className="text-[#FFEEC8]">▸</span> Logística de alta gama {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km desde km {LOGISTICA_KM_EXENTOS}
               </li>
             </ul>
             <a

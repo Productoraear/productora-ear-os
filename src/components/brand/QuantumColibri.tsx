@@ -58,7 +58,7 @@ export default function QuantumColibri({
               </div>
               <div className="p-2 rounded-xl bg-white/5 border border-white/5">
                 <span className="text-white/40 block">Reserva Garantizada</span>
-                <span className="text-[#FFEEC8] font-bold">SHA-256</span>
+                <span className="text-[#FFEEC8] font-bold">verificación digital</span>
               </div>
             </div>
 

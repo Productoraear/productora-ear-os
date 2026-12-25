@@ -182,7 +182,7 @@ export function ProReviewsTab() {
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
           </div>
           <div className="text-lg font-bold font-['Syne'] text-emerald-300">
-            Acreditado S-Class
+            Acreditado de alta gama
           </div>
           <div className="text-[11px] text-zinc-400 font-mono">Sin opiniones falsas de bot</div>
         </div>
@@ -244,7 +244,7 @@ export function ProReviewsTab() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-white font-bold text-sm font-['Syne']">
                 <Code className="w-4 h-4 text-[#FFEEC8]" />
-                Distintivo Digital Acreditado S-Class
+                Distintivo Digital Acreditado de alta gama
               </div>
             </div>
             <p className="text-xs text-zinc-400 leading-relaxed">
@@ -254,7 +254,7 @@ export function ProReviewsTab() {
             <div className="p-3.5 rounded-xl bg-black border border-zinc-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-[#FFEEC8] font-bold">★ 5.0</span>
-                <span className="text-xs text-zinc-300">Productora EAR • Artista S-Class</span>
+                <span className="text-xs text-zinc-300">Productora EAR • Artista de alta gama</span>
               </div>
               <button
                 onClick={handleCopyBadge}

@@ -150,7 +150,7 @@ export function RealtimeTelemetryBanner({
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFEEC8]" />
           </span>
           <span className="font-mono text-[#FFEEC8] uppercase tracking-wider text-[11px] font-semibold">
-            Telemetría S-Class Live
+            Telemetría de alta gama Live
           </span>
         </div>
 
@@ -174,7 +174,7 @@ export function RealtimeTelemetryBanner({
 
         <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-mono text-zinc-400">
           <Fingerprint className="w-3 h-3 text-[#FFEEC8]" />
-          <span>SHA-256:</span>
+          <span>verificación digital:</span>
           <span className="text-zinc-200">{snapshot.sha256Digest.slice(0, 8)}...</span>
         </div>
       </div>
@@ -217,11 +217,11 @@ export function RealtimeTelemetryBanner({
         {/* SHA-256 Badge & Live trigger */}
         <div className="flex items-center gap-2">
           <div
-            title={`Firma Criptográfica SHA-256 de Telemetría: ${snapshot.sha256Digest}`}
+            title={`Firma Criptográfica verificación digital de Telemetría: ${snapshot.sha256Digest}`}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-zinc-700/60 text-xs font-mono text-zinc-300 shadow-md"
           >
             <Fingerprint className="w-3.5 h-3.5 text-[#FFEEC8]" />
-            <span className="text-[11px] text-zinc-400">SHA-256:</span>
+            <span className="text-[11px] text-zinc-400">verificación digital:</span>
             <span className="text-[#FFEEC8] font-semibold tracking-wider">
               {snapshot.sha256Digest.slice(0, 10)}…{snapshot.sha256Digest.slice(-6)}
             </span>
@@ -301,7 +301,7 @@ export function RealtimeTelemetryBanner({
             {formattedPax} <span className="text-xs font-normal text-zinc-400">pax</span>
           </div>
           <div className="text-[10px] font-mono text-zinc-400 mt-1">
-            {WATTS_PER_PAX} W/pax · &lt; {LIMITE_SPL_DB} dB
+            {WATTS_PER_PAX} vatios por invitado · &lt; {LIMITE_SPL_DB} dB
           </div>
         </div>
 

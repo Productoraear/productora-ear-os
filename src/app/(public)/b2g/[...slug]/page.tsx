@@ -117,7 +117,7 @@ export default async function B2GCatchAllPage({ params }: PageProps) {
               <p className="mt-2 text-2xl font-semibold text-white">
                 {TARIFA_BASE_SOLISTA_EUR} €
               </p>
-              <p className="mt-1 text-xs text-white/60">Precio oficial SSOT · IVA no incluido</p>
+              <p className="mt-1 text-xs text-white/60">Precio oficial oficial · IVA no incluido</p>
             </div>
             <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-5 transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
               <p className="text-xs uppercase tracking-widest text-white/50">Reserva</p>

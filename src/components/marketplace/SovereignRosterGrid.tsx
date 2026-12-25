@@ -443,7 +443,7 @@ export default function SovereignRosterGrid() {
         </h2>
         <p style={{ color: "rgba(255,255,255,0.6)" }} className="mt-3 max-w-2xl text-sm leading-relaxed">
           Proveedores y formatos certificados desde el Hub Central de Méntrida (Toledo). Rider acústico de sonido profesional calibrado,
-          pago directo transparente inmutable 80/10/10 y cierre transaccional con depósito Stripe de 100 € firmado SHA-256.
+          pago directo transparente inmutable 80/10/10 y cierre transaccional con depósito Stripe de 100 € firmado verificación digital.
         </p>
 
         {/* Filtros */}
@@ -531,7 +531,7 @@ export default function SovereignRosterGrid() {
         )}
 
         <p style={{ color: "rgba(255,255,255,0.38)", fontSize: 12 }} className="mt-10 max-w-4xl leading-relaxed">
-          Tarifas base desde el Hub Central de Méntrida (Toledo). Logística S-Class: +0,50 €/km a partir del km 50 ·
+          Tarifas base desde el Hub Central de Méntrida (Toledo). Logística de alta gama: +0,50 €/km a partir del km 50 ·
           Suplemento hotelero +80 € si la jornada finaliza ≥ 1:00 AM o supera los 200 km. Depósito de reserva de 100 €
           con reserva garantizada (validez 24–72 h). Teléfono oficial de retención: +34 693 693 048.
         </p>

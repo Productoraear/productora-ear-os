@@ -491,7 +491,7 @@ export function InvestorShowcaseSimulator() {
               {sc.lcspCeilingCheck && (
                 <div className="inline-flex items-center gap-1.5 text-[10px] font-mono text-cyan-400 bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-500/20">
                   <ShieldCheck className="w-3 h-3" />
-                  <span>Art. 118 LCSP &lt; 14.250 € · SROI 4.85x</span>
+                  <span>normativa de contratación pública &lt; 14.250 € · SROI 4.85x</span>
                 </div>
               )}
             </div>
@@ -614,7 +614,7 @@ export function InvestorShowcaseSimulator() {
               <div className="flex items-center justify-between text-zinc-400">
                 <span className="flex items-center gap-1.5 text-amber-400 font-bold">
                   <Lock className="w-3.5 h-3.5" />
-                  <span>Sello Criptográfico SHA-256 (Reserva Garantizada)</span>
+                  <span>Sello Criptográfico verificación digital (Reserva Garantizada)</span>
                 </span>
                 <button
                   type="button"

@@ -52,7 +52,7 @@ export default function AffiliateClaimPage() {
                         Reclama tu Código Soberano
                     </h1>
                     <p className="text-zinc-400 text-sm md:text-base max-w-xl mx-auto">
-                        Únete a la Bóveda Maestra de Crecimiento Musical. Obtén tu código único (SSOT HMAC-SHA256) y recibe un 10% de comisión vitalicia por cada reserva S-Class.
+                        Únete a la Bóveda Maestra de Crecimiento Musical. Obtén tu código único (oficial HMAC-SHA256) y recibe un 10% de comisión vitalicia por cada reserva de alta gama.
                     </p>
                 </div>
 
@@ -97,7 +97,7 @@ export default function AffiliateClaimPage() {
                                 disabled={loading}
                                 className="w-full py-4 rounded-xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-extrabold uppercase tracking-widest text-sm transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                             >
-                                {loading ? "Generando SSOT Criptográfico..." : "Reclamar Código S-Class"}
+                                {loading ? "Generando oficial Criptográfico..." : "Reclamar Código de alta gama"}
                             </button>
                         </form>
                     </div>

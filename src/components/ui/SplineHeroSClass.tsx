@@ -82,7 +82,7 @@ export function SplineHeroSClass({
               <div className="flex-1 p-6 sm:p-10 lg:p-12 relative z-10 flex flex-col justify-center space-y-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 text-[10px] font-mono uppercase tracking-widest w-fit">
                   <Sparkles size={12} className="text-[#FFEEC8]" />
-                  <span>Productora EAR · Visual & Hardware S-Class</span>
+                  <span>Productora EAR · Visual & Hardware de alta gama</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.03em] leading-[1.05] text-white font-syne">

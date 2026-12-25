@@ -110,7 +110,7 @@ export default function EncargosStudioPage() {
 
         <header className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Estudio de Producción S-Class
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Estudio de Producción de alta gama
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white font-sans">
             Canciones de Autor <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500">Inmortales.</span>

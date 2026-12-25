@@ -301,7 +301,7 @@ export function UniversalProviderSimulatorCard({
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase text-zinc-500 block">
-                Estimación Transparente SSOT
+                Estimación Transparente oficial
               </span>
               <div className="text-2xl sm:text-3xl font-black text-white font-mono">
                 {simulation.totalEstimatedEur.toLocaleString('es-ES')} €
@@ -330,7 +330,7 @@ export function UniversalProviderSimulatorCard({
 
             {simulation.acousticLogistics.hotelRequired && (
               <div className="flex justify-between text-zinc-400">
-                <span>Suplemento Hotel S-Class (&gt;200 km):</span>
+                <span>Suplemento Hotel de alta gama (&gt;200 km):</span>
                 <span>{simulation.acousticLogistics.hotelSupplementEur} €</span>
               </div>
             )}

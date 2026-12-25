@@ -123,7 +123,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
           <div className="space-y-4 mb-8 relative z-10 border-b border-white/10 pb-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3.5 py-1.5 bg-[#FFEEC8]/20 border border-[#FFEEC8]/50 text-[#FFEEC8] text-xs font-mono font-bold uppercase rounded-full flex items-center gap-1.5 shadow-md">
-                <Sparkles size={14} /> DOSSIER DE GARANTÍA EJECUTIVA S-CLASS 2026
+                <Sparkles size={14} /> DOSSIER DE GARANTÍA EJECUTIVA de alta gama 2026
               </span>
               <span className="px-3 py-1 bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold rounded-full">
                 Hub {locationTitle} · Exclusividad Homologada

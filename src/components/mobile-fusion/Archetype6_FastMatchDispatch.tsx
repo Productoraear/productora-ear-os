@@ -120,7 +120,7 @@ export default function Archetype6_FastMatchDispatch() {
           >
             <div className="flex items-center justify-center gap-1.5 text-emerald-400 font-bold text-xs font-mono">
               <CheckCircle2 size={16} />
-              <span>BLOQUEO ATÓMICO ACTIVO · SHA-256</span>
+              <span>BLOQUEO ATÓMICO ACTIVO · verificación digital</span>
             </div>
             <span className="text-[10px] text-white/70 font-mono block">
               Abriendo WhatsApp para validación inmediata...

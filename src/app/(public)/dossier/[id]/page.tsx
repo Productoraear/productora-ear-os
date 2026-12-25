@@ -116,7 +116,7 @@ export default async function DossierPage({ params, searchParams }: Props) {
             <div className="max-w-md">
               <h3 className="text-3xl font-black uppercase italic tracking-tighter mb-4 leading-none">Aprobar Propuesta Preliminar</h3>
               <p className="text-[11px] font-bold uppercase tracking-widest opacity-60">
-                Al confirmar, un analista S-Class validará la disponibilidad final y activará el protocolo de reserva.
+                Al confirmar, un analista de alta gama validará la disponibilidad final y activará el protocolo de reserva.
               </p>
             </div>
             

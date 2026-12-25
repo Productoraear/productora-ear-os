@@ -82,7 +82,7 @@ export function SovereignSettingsKitView() {
             <span>Zona de Peligro (Gobernanza)</span>
           </div>
           <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-            Prohibido modificar las invariantes del SSOT (suelo 350 €, fianza 100 €, split 80/10/10) sin sanción expresa del CEO.
+            Prohibido modificar las invariantes del oficial (suelo 350 €, fianza 100 €, split 80/10/10) sin sanción expresa del CEO.
           </p>
         </div>
       </div>

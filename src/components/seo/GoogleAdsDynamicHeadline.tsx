@@ -48,7 +48,7 @@ export const GoogleAdsDynamicHeadline: React.FC<DynamicHeadlineProps> = React.me
       {isDynamic && (
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/15 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest animate-pulse">
           <Sparkles size={12} />
-          <span>BÚSQUEDA VERIFICADA S-CLASS</span>
+          <span>BÚSQUEDA VERIFICADA de alta gama</span>
         </div>
       )}
 

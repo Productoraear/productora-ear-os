@@ -173,7 +173,7 @@ export function LiveSonometryGuard({
                 <div className="p-3.5 rounded-xl bg-black/40 border border-white/5 space-y-1">
                   <span className="text-[10px] font-mono text-gray-400 block uppercase">Índice de Conformidad</span>
                   <span className="text-lg font-bold font-mono text-emerald-400">{complianceScore.toFixed(1)}%</span>
-                  <span className="text-[9px] text-emerald-400/80 block font-mono">100% Norma LCSP</span>
+                  <span className="text-[9px] text-emerald-400/80 block font-mono">100% Norma contratación pública</span>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-black/40 border border-white/5 space-y-1">
@@ -209,7 +209,7 @@ export function LiveSonometryGuard({
           <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 relative z-10">
             <div className="text-xs text-gray-400 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Certificación válida para inspecciones de sanidad y memorias técnicas Art. 118 LCSP.</span>
+              <span>Certificación válida para inspecciones de sanidad y memorias técnicas normativa de contratación pública.</span>
             </div>
 
             <div className="flex items-center gap-3">

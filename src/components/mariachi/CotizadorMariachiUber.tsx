@@ -97,7 +97,7 @@ export default function CotizadorMariachiUber({ userSession }: Props) {
       <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
         <div>
           <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-amber-400 text-black uppercase tracking-widest">
-            S-Class Dispatch
+            de alta gama Dispatch
           </span>
           <h2 className="text-xl md:text-2xl font-bold mt-2 text-white">
             Cotizador Geodésico y Despacho Blindado

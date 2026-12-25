@@ -35,7 +35,7 @@ export default React.memo(function SovereignConciergeDock({
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
-              Garantía S-Class EAR
+              Garantía de alta gama EAR
             </span>
           </div>
           <span className="text-xs text-slate-200 font-medium truncate">

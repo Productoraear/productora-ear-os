@@ -212,7 +212,7 @@ export default async function FincasB2BPage() {
                         <div className="space-y-2">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs uppercase tracking-wider">
                                 <ShieldCheck size={13} />
-                                <span>Red Homologada S-Class</span>
+                                <span>Red Homologada de alta gama</span>
                             </div>
                             <h2 className="text-3xl sm:text-4xl font-black font-syne text-white tracking-tight">
                                 Catálogo Homologado con Blindaje Anti-Fuga

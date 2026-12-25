@@ -51,7 +51,7 @@ export default function AreaProveedorPage() {
             <span className="text-[#FFEEC8]">sin cuotas fijas</span>
           </h1>
           <p className="text-sm sm:text-base text-white/60 font-light leading-relaxed max-w-xl">
-            Reclama tu perfil verificado con teléfono real, obtén homologación S-Class y
+            Reclama tu perfil verificado con teléfono real, obtén homologación de alta gama y
             liquida cada reserva con el pago directo transparente {ARTISTA_PCT}/{EAR_PCT}/{VIMUME_PCT}. Cero fachadas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-2">

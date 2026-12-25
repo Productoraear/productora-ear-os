@@ -58,7 +58,7 @@ export const EdwinLegacyPlayer: React.FC<EdwinLegacyPlayerProps> = React.memo(fu
         <div>
           <div className="flex items-center gap-2">
             <span className="text-[9px] uppercase tracking-widest text-[#FFEEC8] font-mono font-bold">
-              AUDIO PREVIEW S-CLASS
+              AUDIO PREVIEW de alta gama
             </span>
             {isPlaying && (
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

@@ -108,7 +108,7 @@ export default async function OccasionMusicaIndexPage({ params }: Props) {
             })}
           </div>
           <p className="text-[11px] text-white/40 font-light">
-            Regla tarifaria SSOT: {DISPATCH_RULES.franchiseKm} km incluidos desde Méntrida ·
+            Regla tarifaria oficial: {DISPATCH_RULES.franchiseKm} km incluidos desde Méntrida ·
             {DISPATCH_RULES.kmRateEur.toFixed(2).replace('.', ',')} €/km adicionales · hotel
             +{DISPATCH_RULES.hotelEur} € si &gt; {DISPATCH_RULES.hotelThresholdKm} km o fin
             &gt;= {String(DISPATCH_RULES.hotelEndHour).padStart(2, '0')}:00.

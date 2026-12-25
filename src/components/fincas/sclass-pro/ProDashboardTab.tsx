@@ -57,7 +57,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] flex items-center gap-1.5">
               <Sparkles className="w-3 h-3" />
-              PORTAL EMPRESAS &bull; S-CLASS PRO V7.0
+              PORTAL EMPRESAS &bull; Pro V7.0
             </span>
             <span className="text-xs font-mono text-zinc-500">ID Proveedor: 78903</span>
           </div>
@@ -161,7 +161,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
             <span className="text-xs text-zinc-500 font-mono">completado</span>
           </div>
           <p className="text-[11px] text-zinc-400 font-sans">
-            Solicita 1 opinión más para alcanzar sello S-Class Top.
+            Solicita 1 opinión más para alcanzar sello de alta gama Top.
           </p>
         </div>
       </div>
@@ -248,7 +248,7 @@ export const ProDashboardTab: React.FC<ProDashboardTabProps> = ({ onNavigateTab,
 
           <div className="p-5 rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/30 space-y-3">
             <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
-              <ShieldCheck className="w-4 h-4" /> La Infraestructura S-Class Pro (EAR OS)
+              <ShieldCheck className="w-4 h-4" /> La Infraestructura Pro (EAR OS)
             </div>
             <ul className="text-xs space-y-2 text-zinc-300 font-sans">
               <li className="flex items-start gap-2">

@@ -40,7 +40,7 @@ export default function ArchivoClinicoPage() {
             </li>
             <li className="flex items-center gap-2">
               <span className="text-cyan-400 font-mono font-bold">•</span>
-              <span><strong>Marco de Contratación B2G:</strong> Contratos menores ajustados a Art. 118 LCSP (&lt; 15.000,00 €, ajuste preventivo 14.250,00 €).</span>
+              <span><strong>Marco de Contratación B2G:</strong> Contratos menores ajustados a normativa de contratación pública (&lt; 15.000,00 €, ajuste preventivo 14.250,00 €).</span>
             </li>
             <li className="flex items-center gap-2">
               <span className="text-cyan-400 font-mono font-bold">•</span>

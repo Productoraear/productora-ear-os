@@ -27,7 +27,7 @@ export default function VimumeGobernanzaPage() {
               animate={{ opacity: 1, x: 0 }}
               className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/20 text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em]"
             >
-              <ShieldCheck size={14} /> PRIVACIDAD & ÉTICA S-CLASS
+              <ShieldCheck size={14} /> PRIVACIDAD & ÉTICA de alta gama
             </motion.div>
             <h1 className="text-6xl md:text-[8rem] font-black uppercase tracking-tighter leading-[0.8] italic">
               GOBERNANZA <br />
