@@ -91,11 +91,6 @@ export default function SovereignFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/ezkertza-berria" className="hover:text-[#F4F1EA] transition-colors">
-                  Restaurante Ezkertza Berria
-                </Link>
-              </li>
-              <li>
                 <Link href="/servicios" className="hover:text-[#F4F1EA] transition-colors">
                   Servicios
                 </Link>

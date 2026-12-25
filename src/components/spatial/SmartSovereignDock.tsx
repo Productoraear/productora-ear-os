@@ -86,7 +86,7 @@ export function SmartSovereignDock({
       ? `Hola Centralita Oficial EAR OS, solicito disponibilidad en Restaurante Ezkertza Berria (Santo Domingo Hiribidea, 13 · Derio, Bizkaia) para ${pax} pax (${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`
       : isArtistsRoute
         ? 'Hola Centralita EAR OS, solicito disponibilidad y presupuesto artístico para mi evento.'
-        : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas · ${activeMenu.name}).`,
+        : `Hola Centralita EAR OS, solicito reserva asistida (${pax} pax · ${financialSnapshot.tableCount} mesas).`,
   )}`;
   const telHref = `tel:+${cleanVoicePhone}`;
 

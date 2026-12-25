@@ -1034,6 +1034,35 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
+    // Guard exploratorio (1_Usuario_Confuso_Home): cuando el cliente está perdido o
+    // explorando opciones SIN fecha concreta ni petición de presupuesto cerrado,
+    // no ejecutar el matchmaker de packs ni mostrar depósito de 100 €.
+    const hasExplicitDateInMsg = parseExplicitDate(message) !== null;
+    const asksClosedQuote =
+      /\b(presupuesto\s+cerrado|cu[aá]nto\s+cuesta|precio\s+(?:de|para)|cotizaci[oó]n|tarifa\s+(?:de|para)|reservar|bloquear\s+fecha)\b/i.test(
+        message,
+      );
+    const isLostOrExploringQuery =
+      !hasExplicitDateInMsg &&
+      !asksClosedQuote &&
+      /\b(qu[eé]\s+ofrec[eé]is|qu[eé]\s+hac[eé]is|qu[eé]\s+servicios\s+ten[eé]is|estoy\s+(?:un\s+poco\s+)?(?:perdido|perdida|mirando)|no\s+s[eé]\s+(?:qu[eé]|por\s+d[oó]nde)|por\s+d[oó]nde\s+empiezo|buscando\s+ideas|orientaci[oó]n|qu[eé]\s+opciones\s+ten[eé]is|c[oó]mo\s+funciona\s+esto)\b/i.test(
+        message,
+      );
+    if (isLostOrExploringQuery && !isEzkertzaFichaContext) {
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply:
+          `Resolvemos la música en directo, el sonido y la coordinación según el momento de tu evento: **ceremonia**, **cóctel**, **banquete** o **fiesta en directo**.\n` +
+          `Trabajamos con tarifas claras por escrito y equipo propio para particulares, fincas, empresas y ayuntamientos.\n` +
+          `¿Qué tipo de evento estás preparando y en qué momento te gustaría empezar?`,
+        agentUsed: 'omni-supervisor-daemon',
+        source: 'deterministic_fallback',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
     // Precedencia estricta: consultas que mencionan explícitamente Edwin / Agudelo / solista
     // NUNCA deben ser interceptadas por `concierge-multi-service`.
     const mentionsEdwinEntity =
@@ -1044,7 +1073,15 @@ export async function POST(req: Request): Promise<NextResponse> {
       isEzkertzaFichaContext || mentionsEdwinEntity
         ? null
         : runMultiServiceConciergeMatch(message);
-    if (multiService?.isMultiServiceQuery && multiService.matches.length > 0) {
+    const allowMultiServicePackReply =
+      multiService !== null &&
+      multiService.isMultiServiceQuery &&
+      multiService.matches.length > 0 &&
+      (multiService.dateHint !== null ||
+        multiService.pax !== null ||
+        multiService.requestedCategories.length >= 2 ||
+        asksClosedQuote);
+    if (allowMultiServicePackReply && multiService) {
       return NextResponse.json({
         success: true,
         ok: true,
@@ -1694,15 +1731,32 @@ export async function POST(req: Request): Promise<NextResponse> {
       traces.push(...closerTrace);
     }
 
-    // Generar enlaces de acción para el Paciente Cero
-    const bookingDateParam: string = nextDate
-      ? nextDate.dateIso
-      : memorySlots.dateIso ?? new Date().toISOString().slice(0, 10);
+    // Generar enlaces de acción para el Paciente Cero:
+    // PROHIBIDO inventar la fecha de hoy como fallback en `/reservar/solista?date=...`
+    // y PROHIBIDO empujar bloqueo de 100 € si el cliente solo está mirando o sin fecha real.
+    const confirmedBookingDateIso: string | null = explicitDate
+      ? explicitDate.dateIso
+      : memorySlots.dateIso ?? null;
+    const isJustBrowsing: boolean =
+      /\b(solo\s+(?:estoy|estamos)\s+mirando|solo\s+por\s+curiosidad|todav[ií]a\s+no\s+tengo\s+fecha|sin\s+fecha\s+(?:todav[ií]a|a[uú]n)|de\s+momento\s+solo\s+miro|a[uú]n\s+no\s+sabemos\s+fecha)\b/i.test(
+        message,
+      );
     const bookingTotalParam: number = calculatedQuote ? calculatedQuote.total : TARIFA_BASE_SOLISTA_EUR;
     // Sin kilometraje confirmado no se inventa un `km` en el enlace de reserva.
     const kmParam: string = distanceKm === null ? '' : `&km=${distanceKm}`;
-    const stripeBookingUrl = `/reservar/solista?date=${bookingDateParam}${kmParam}&city=${encodeURIComponent(detectedCity)}&total=${bookingTotalParam}&deposit=${DEPOSITO_STRIPE_EUR}`;
-    const waText = `Hola Edwin, deseo bloquear la fecha para el ${nextDate ? nextDate.formattedSpanish : memorySlots.dateLabel ?? 'evento'} en ${detectedCity} (presupuesto estimado: ${bookingTotalParam} € con depósito deducible de ${DEPOSITO_STRIPE_EUR} €).`;
+    const stripeBookingUrl: string =
+      confirmedBookingDateIso !== null && !isJustBrowsing
+        ? `/reservar/solista?date=${confirmedBookingDateIso}${kmParam}&city=${encodeURIComponent(detectedCity)}&total=${bookingTotalParam}&deposit=${DEPOSITO_STRIPE_EUR}`
+        : '';
+    const waDatePart = explicitDate
+      ? ` para el ${explicitDate.formattedSpanish}`
+      : memorySlots.dateLabel
+        ? ` para el ${memorySlots.dateLabel}`
+        : '';
+    const waText =
+      confirmedBookingDateIso !== null && !isJustBrowsing
+        ? `Hola Edwin, deseo bloquear la fecha${waDatePart} en ${detectedCity} (presupuesto estimado: ${bookingTotalParam} € con depósito deducible de ${DEPOSITO_STRIPE_EUR} €).`
+        : `Hola Edwin, estoy consultando disponibilidad y tarifas para un evento en ${detectedCity}.`;
     const waUrl = `https://wa.me/34693693048?text=${encodeURIComponent(waText)}`;
 
     // ── ANTI-SESGO DEL ROSTER (P0) ────────────────────────────────────────────
@@ -1992,8 +2046,10 @@ export async function POST(req: Request): Promise<NextResponse> {
           (calculatedQuote.hotel > 0
             ? `• **Suplemento hotel/nocturnidad:** **${cleanHotel} €** (aplica por fin >= 01:00 o distancia > ${LOGISTICA_KM_HOTEL} km)\n`
             : `• **Suplemento hotel/nocturnidad:** **0 €** (no aplica para las ${explicitTimeLabel} y ${distanceKm ?? 0} km)\n`) +
-          `• **TOTAL:** **${cleanTotal} €** · Señal deducible: **${DEPOSITO_STRIPE_EUR} €** (100% deducible)\n\n` +
-          `[🔒 Bloquear fecha (${cleanTotal} €) con depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
+          `• **TOTAL:** **${cleanTotal} €**${stripeBookingUrl.length > 0 ? ` · Señal deducible: **${DEPOSITO_STRIPE_EUR} €** (100% deducible)` : ''}\n\n` +
+          (stripeBookingUrl.length > 0
+            ? `[🔒 Bloquear fecha (${cleanTotal} €) con depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n`
+            : '') +
           `[💬 Confirmar propuesta por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
       } else if (explicitDate) {
         const mentionsEdwin = lower.includes('edwin');
@@ -2020,17 +2076,22 @@ export async function POST(req: Request): Promise<NextResponse> {
         const cleanLogistica = calculatedQuote.logistica % 1 === 0 ? calculatedQuote.logistica : calculatedQuote.logistica.toFixed(2);
         const cleanHotel = calculatedQuote.hotel % 1 === 0 ? calculatedQuote.hotel : calculatedQuote.hotel.toFixed(2);
 
-        aiReply = `La serenata como solista de **Edwin Agudelo** en **${detectedCity}** tiene un coste total de **${cleanTotal} €**:\n\n` +
+        const closingNoDateBlock =
+          stripeBookingUrl.length > 0
+            ? `Puedes bloquear la fecha ahora mismo con el depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total):\n\n` +
+              `[🔒 Bloquear Fecha (${cleanTotal} €) con Depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
+              `[💬 Confirmar por WhatsApp (+34 693 693 048) ➔](${waUrl})`
+            : `¿Qué fecha aproximada barajáis para el evento? Cuando la tengas clara, revisamos disponibilidad real sin compromiso.\n\n` +
+              `[💬 Resolver dudas por WhatsApp (+34 693 693 048) ➔](${waUrl})`;
+
+        aiReply = `La actuación como solista de **Edwin Agudelo** en **${detectedCity}** tiene una tarifa oficial de **${cleanTotal} €**:\n\n` +
           `• Tarifa base solista: **${cleanBase} €**\n` +
           `• Desplazamiento (${distanceKm} km desde Hub Méntrida): **${cleanLogistica} €**\n` +
           (calculatedQuote.hotel > 0 ? `• Suplemento hotel/nocturnidad: **${cleanHotel} €** (por finalizar de madrugada o superar ${LOGISTICA_KM_HOTEL} km).\n\n` : '\n') +
           (calculatedSplit && (lower.includes('reparto') || lower.includes('donacion') || lower.includes('donación') || lower.includes('obra social'))
             ? `• Destino transparente del presupuesto: Artista **${calculatedSplit.artista.toFixed(2)} €** · Producción y plataforma **${calculatedSplit.earOs.toFixed(2)} €** · Obra social musical **${calculatedSplit.vimume.toFixed(2)} €**\n\n`
             : '') +
-          (nextDate ? `La fecha libre más próxima en el calendario es el **${nextDate.formattedSpanish}** a las **${endHour}:00**.\n\n` : '') +
-          `Puedes bloquear la fecha ahora mismo con el depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total):\n\n` +
-          `[🔒 Bloquear Fecha (${cleanTotal} €) con Depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
-          `[💬 Confirmar por WhatsApp (+34 693 693 048) ➔](${waUrl})`;
+          closingNoDateBlock;
       } else if (isFincaContext) {
         const subject: string = activeFincaName.length > 0
           ? `**${activeFincaName}**`
@@ -2127,21 +2188,23 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     const safeReply: string = sanitizeAiOutput(aiReply);
 
-    // 📞 MODO INFORMATIVO (directiva del CEO, 2026-12-12): la respuesta se
-    // limita a los datos ya verificados en ficha y se remata con la derivación
-    // canónica —presupuesto y centralita—. El deduplicado evita repetir el
-    // bloque cuando el texto determinista ya trae la misma ruta o el teléfono.
+    // 📞 MODO INFORMATIVO (directiva del CEO, 2026-12-12): la coletilla de ficha
+    // solo se adjunta cuando el chat se abrió desde una ficha `/proveedores/[slug]`.
+    // Fuera de ficha de proveedor no se imprime "Puedo darte los datos publicados de esta ficha...".
     const phoneDigits: string = CENTRALITA_EAR_OS.replace(/\D/g, '');
+    const isProviderFichaRoute: boolean =
+      typeof pathname === 'string' && /^\/proveedores\/[^/]+/i.test(pathname.trim());
     const infoHasQuoteHref: boolean = safeReply.includes(ASSISTANT_QUOTE_HREF);
     const infoHasPhone: boolean =
       safeReply.includes(CENTRALITA_EAR_OS) || safeReply.includes(phoneDigits);
-    const infoHandoffBlock: string = infoMode
-      ? `\n\n${capability.cta.message}${
-          infoHasQuoteHref && infoHasPhone
-            ? `\n\n[💬 Hablar con la Conserjería EAR OS (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${phoneDigits})`
-            : ''
-        }`
-      : '';
+    const infoHandoffBlock: string =
+      infoMode && isProviderFichaRoute
+        ? `\n\n${capability.cta.message}${
+            infoHasQuoteHref && infoHasPhone
+              ? `\n\n[💬 Hablar con la Conserjería EAR OS (${CENTRALITA_EAR_OS}) ➔](https://wa.me/${phoneDigits})`
+              : ''
+          }`
+        : '';
     const replyText: string = `${safeReply}${infoHandoffBlock}`;
 
     // Escalado humano fail-closed conectado al deslizador 5%-90% + registro n8n.
