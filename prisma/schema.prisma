@@ -2810,3 +2810,75 @@ model AffiliateContractAcceptance {
   @@index([termsVersion], name: "idx_aff_contract_acc_version")
   @@map("affiliate_contract_acceptances")
 }
+
+// ════════════════════════════════════════════════════════════════════════════
+// SPECTOR EDITORIAL PRO · BLOQUE 1 (ADITIVO, 0 DROP)
+// ════════════════════════════════════════════════════════════════════════════
+
+model EditorialCaseStudy {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  clientName    String
+  sector        String
+  headline      String
+  problemTitle  String
+  problemBody   String   @db.Text
+  solutionTitle String
+  solutionBody  String   @db.Text
+  metricsJson   Json     @default("[]")
+  ceoQuote      String   @db.Text
+  ceoName       String
+  ceoRole       String
+  published     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([published, updatedAt], name: "idx_editorial_case_published")
+  @@map("editorial_case_studies")
+}
+
+model EditorialTeamMember {
+  id                String   @id @default(cuid())
+  name              String
+  roleLabel         String
+  bio               String   @db.Text
+  sortOrder         Int      @default(0)
+  isFeaturedContact Boolean  @default(false)
+  published         Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([published, sortOrder], name: "idx_editorial_team_published_order")
+  @@map("editorial_team_members")
+}
+
+model EditorialMetricBinding {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  label       String
+  suffix      String   @default("")
+  sourceMode  String   @default("COMPUTED_DB") // COMPUTED_DB | MANUAL_VERIFIED
+  queryKey    String   // PROVIDERS_COUNT | PROVINCES_COUNT | EVENTS_BOOKINGS_COUNT | YEARS_OPERATING
+  manualValue Int?
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder], name: "idx_editorial_metric_published_order")
+  @@map("editorial_metric_bindings")
+}
+
+model NewsletterSubscriber {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  sourceRoute    String
+  rgpdAccepted   Boolean  @default(true)
+  rgpdAcceptedAt DateTime @default(now())
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([active, createdAt], name: "idx_newsletter_active_created")
+  @@map("newsletter_subscribers")
+}
