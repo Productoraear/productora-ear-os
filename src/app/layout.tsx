@@ -4,6 +4,7 @@ import {
   Instrument_Serif,
   Geist,
   Fragment_Mono,
+  Plus_Jakarta_Sans,
   Syne,
   Montserrat,
 } from "next/font/google";
@@ -28,6 +29,13 @@ const fragmentMono = Fragment_Mono({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-fragment-mono",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
@@ -136,11 +144,11 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`dark scroll-smooth ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${syne.variable} ${montserrat.variable}`}
+      className={`dark scroll-smooth ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${plusJakartaSans.variable} ${syne.variable} ${montserrat.variable}`}
     >
       <head />
       <body
-        className={`antialiased bg-[#080807] text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-[#080807] font-sans ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${montserrat.variable} ${syne.variable}`}
+        className={`antialiased bg-[#080807] text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-[#080807] font-sans ${instrumentSerif.variable} ${geist.variable} ${fragmentMono.variable} ${plusJakartaSans.variable} ${montserrat.variable} ${syne.variable}`}
         suppressHydrationWarning
       >
         <VimumeThemeInjector />

@@ -440,11 +440,6 @@ const nextConfig: NextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/home-2", destination: "/", permanent: true },
       {
-        source: "/contacto",
-        destination: "/empresarios",
-        permanent: true,
-      },
-      {
         source: "/contacto-2",
         destination: "/empresarios",
         permanent: true,

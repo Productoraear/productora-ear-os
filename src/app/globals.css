@@ -1854,3 +1854,41 @@ textarea::placeholder {
     font-size: 0.78125rem !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * SPECTOR DESIGN SYSTEM (SCOPED — Bloque 3A)
+ * Aislado bajo .spector-root para preservar intactos /admin, /b2g y /vimume.
+ * Tokens exactos extraídos de https://spector.framer.website/about
+ * ═══════════════════════════════════════════════════════════════════════════ */
+.spector-root {
+  --spector-dark: #050609;
+  --spector-light: #FFFFFF;
+  --spector-story: #F9F9F9;
+  --spector-accent: #F94137;
+  --spector-muted: #ADADAD;
+  --spector-ink: #262A2D;
+  --spector-offwhite: #F2F2F2;
+  --font-spector-sans: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), "Plus Jakarta Sans", sans-serif;
+  --font-spector-mono: var(--font-fragment-mono, "Fragment Mono"), "Fragment Mono", monospace;
+  font-family: var(--font-spector-sans);
+}
+
+.spector-root h1,
+.spector-root h2,
+.spector-root h3,
+.spector-root h4,
+.spector-root p,
+.spector-root a,
+.spector-root button {
+  font-family: var(--font-spector-sans);
+}
+
+.spector-root .spector-mono {
+  font-family: var(--font-spector-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spector-root .spector-odometer-track {
+    transition: none !important;
+  }
+}

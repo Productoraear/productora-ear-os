@@ -1,50 +1,155 @@
-import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import React from 'react';
-import fs from 'node:fs';
-import path from 'node:path';
+import Link from 'next/link';
 import type { Metadata } from 'next';
-import { VarenoFeaturedShowcase } from '@/components/home/VarenoFeaturedShowcase';
-import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
-import {
-  PROVIDERS_GRAND_TOTAL,
-  PROVIDERS_WITH_VERIFIED_GEO,
-} from '@/lib/constants/providers-manifest';
-import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
+import { ArrowRight } from 'lucide-react';
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import { getPublicEditorialShowcase } from '@/lib/editorial/spector-showcase-service';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorHero } from '@/components/spector/SpectorHero';
+import { SpectorOdometer } from '@/components/spector/SpectorOdometer';
+import { SpectorProcess0123 } from '@/components/spector/SpectorProcess0123';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
-    path: "/",
-    title: "Eventos, DJ, Mariachis y Bodas | Productora EAR",
-    description: "Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.",
+    path: '/',
+    title: 'Eventos, DJ, Mariachis y Bodas | Productora EAR',
+    description:
+      'Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.',
   }),
-  title: "Eventos, DJ, Mariachis y Bodas | Productora EAR",
-  description: "Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.",
+  title: 'Eventos, DJ, Mariachis y Bodas | Productora EAR',
+  description:
+    'Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.',
   alternates: {
-    canonical: "https://www.productoraear.com/",
+    canonical: 'https://www.productoraear.com/',
   },
 };
 
 export const revalidate = 300;
 
+const FEATURED_VERTICALS: ReadonlyArray<{
+  code: string;
+  title: string;
+  category: string;
+  href: string;
+  img: string;
+  alt: string;
+  summary: string;
+}> = [
+  {
+    code: '01',
+    title: 'Bodas & Fincas',
+    category: 'Producción Integral',
+    href: '/bodas',
+    img: '/images/banana/finca_luxury_gala.jpg',
+    alt: 'Finca de gala iluminada para boda',
+    summary: 'Ceremonia, cóctel, banquete y fiesta coordinados bajo un único contrato.',
+  },
+  {
+    code: '02',
+    title: 'Mariachis en Directo',
+    category: 'Madrid & 52 Provincias',
+    href: '/mariachis/madrid',
+    img: '/images/banana/mariachi_gala_sunset.jpg',
+    alt: 'Actuación de mariachi de gala al atardecer',
+    summary: 'Solista desde 350 € o formación completa con vestuario de gran gala.',
+  },
+  {
+    code: '03',
+    title: 'Sonido & Escena',
+    category: 'Equipo Propio',
+    href: '/proveedores',
+    img: '/images/banana/bose_sound_gala.jpg',
+    alt: 'Equipo de sonido profesional preparado para evento',
+    summary: 'Sistemas calibrados para interiores y exteriores sin improvisaciones.',
+  },
+  {
+    code: '04',
+    title: 'Presupuesto Cerrado',
+    category: 'Sin Letra Pequeña',
+    href: '/presupuesto',
+    img: '/images/banana/catering_minimal.jpg',
+    alt: 'Detalle de evento privado y catering de autor',
+    summary: 'Desglose transparente con desplazamiento real desde Hub Méntrida.',
+  },
+];
+
 export default async function Home(): Promise<React.JSX.Element> {
-  const varenoConfig = getVarenoEditorialConfig();
-  const totalProvinces = Object.keys(PROVINCIAS_52_GRAPH).length;
-  const heroVideoExists = fs.existsSync(
-    path.join(process.cwd(), 'public', 'videos', 'hero-vareno.mp4'),
-  );
+  const showcase = await getPublicEditorialShowcase();
 
   return (
-    <div className="pt-24 relative w-full max-w-full overflow-x-clip bg-[#080807] font-sans text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807]">
-      <VarenoFeaturedShowcase
-        config={varenoConfig}
-        heroVideoSrc={heroVideoExists ? '/videos/hero-vareno.mp4' : null}
-        studioNumbers={{
-          totalProviders: PROVIDERS_GRAND_TOTAL,
-          verifiedGeoCount: PROVIDERS_WITH_VERIFIED_GEO,
-          totalProvinces,
-          averageRating: '4.7 / 5',
-        }}
+    <div className="spector-root pt-24 relative w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/" />
+      <SpectorHero variant="home" />
+
+      <section
+        className="w-full bg-[#FFFFFF] text-[#262A2D] py-20 lg:py-28 border-t border-black/10"
+        data-spector-section="featured-projects"
+      >
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-3">
+                Proyectos &amp; Verticales
+              </p>
+              <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
+                SELECCIÓN EAR
+              </h2>
+            </div>
+            <Link
+              href="/proveedores"
+              className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.08em] text-[#262A2D] hover:text-[#F94137]"
+            >
+              Ver todo el catálogo <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {FEATURED_VERTICALS.map((item) => (
+              <Link
+                key={item.code}
+                href={item.href}
+                className="group block border border-black/15 bg-[#FFFFFF] overflow-hidden"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#050609]">
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 flex items-start justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#F94137]">
+                      {item.code} / {item.category}
+                    </p>
+                    <h3 className="text-[28px] sm:text-[34px] font-normal leading-[1.1] tracking-[-0.04em] text-[#262A2D] group-hover:text-[#F94137] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-[16px] leading-[1.35] text-[#262A2D]/75">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-5 h-5 shrink-0 text-[#262A2D]/60 group-hover:text-[#F94137] transition-colors mt-2" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <SpectorOdometer
+        metrics={showcase.metrics.map((m) => ({
+          key: m.key,
+          label: m.label,
+          value: m.value,
+          suffix: m.suffix,
+        }))}
       />
+
+      <SpectorProcess0123 />
+
+      <SpectorFooter sourceRoute="/" />
     </div>
   );
 }
