@@ -37,6 +37,8 @@ import {
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 export const dynamic = 'force-dynamic';
 
@@ -239,7 +241,9 @@ export default async function ProviderDetailEditorialPage({
   })();
 
   return (
-    <main className="min-h-screen bg-[#080807] pt-24 pb-24 text-[#F4F1EA] selection:bg-[#FFEEC8] selection:text-black">
+    <div className="spector-root pt-24 min-h-screen bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/proveedores" />
+      <main className="min-h-screen bg-[#050609] pt-10 pb-20 text-[#F2F2F2] selection:bg-[#F94137] selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -579,6 +583,8 @@ export default async function ProviderDetailEditorialPage({
           </div>
         </div>
       </section>
-    </main>
+      </main>
+      <SpectorFooter sourceRoute={`/proveedores/${slug}`} />
+    </div>
   );
 }

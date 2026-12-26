@@ -1,16 +1,21 @@
 import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
-    path: "/aviso-legal",
-    title: "Aviso Legal Corporativo en España | Productora EAR",
-    description: "Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+    path: '/aviso-legal',
+    title: 'Aviso Legal Corporativo en España | Productora EAR',
+    description:
+      'Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.',
   }),
-  title: "Aviso Legal Corporativo en España | Productora EAR",
-  description: "Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+  title: 'Aviso Legal Corporativo en España | Productora EAR',
+  description:
+    'Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.',
   alternates: {
-    canonical: "https://www.productoraear.com/aviso-legal",
+    canonical: 'https://www.productoraear.com/aviso-legal',
   },
 };
 
@@ -29,7 +34,7 @@ const LEGAL_ENTITY: readonly LegalEntity[] = [
   { label: 'Razón social', value: 'Productora EAR' },
   { label: 'Actividad', value: 'Ingeniería de eventos y management artístico' },
   { label: 'Sede central', value: 'Méntrida, Toledo (España)' },
-  { label: 'Estándar operativo', value: 'EAR OS · S-Class' },
+  { label: 'Estándar operativo', value: 'EAR OS' },
 ] as const;
 
 const LEGAL_SECTIONS: readonly LegalSection[] = [
@@ -41,7 +46,7 @@ const LEGAL_SECTIONS: readonly LegalSection[] = [
   {
     id: 'propiedad-intelectual',
     heading: 'Propiedad Intelectual',
-    body: "Todo el contenido, arquitectura visual y protocolos 'S-Class' son propiedad exclusiva de Productora EAR. Queda prohibida la replicación sin autorización expresa.",
+    body: 'Todo el contenido y arquitectura visual son propiedad exclusiva de Productora EAR. Queda prohibida la replicación sin autorización expresa.',
   },
   {
     id: 'responsabilidad-operativa',
@@ -52,77 +57,60 @@ const LEGAL_SECTIONS: readonly LegalSection[] = [
 
 export default function AvisoLegalPage() {
   return (
-    <main className="min-h-screen bg-[#080807] pt-40 pb-20 px-6">
-      <div className="max-w-4xl mx-auto glass-panel p-12 lg:p-20 rounded-[4rem] border-white/5 bg-white/[0.01] transition-all duration-700 ease-out hover:border-[#BDBAB3]/20 hover:bg-white/[0.02] hover:shadow-[0_0_80px_-20px_rgba(212,168,85,0.15)]">
-        <h1 className="text-5xl font-black italic tracking-tighter uppercase mb-12">
-          Aviso <span className="text-[#BDBAB3]">Legal</span>
-        </h1>
-
-        <div className="space-y-8 text-white/60 font-medium leading-relaxed">
-          <p className="transition-colors duration-500 hover:text-white/80">
-            Información societaria y legal bajo el estándar de transparencia EAR OS.
+    <div className="spector-root pt-24 min-h-screen bg-[#FFFFFF] text-[#262A2D]">
+      <SpectorNavbar />
+      <main className="mx-auto max-w-[1040px] px-6 lg:px-10 py-16 lg:py-24 space-y-12">
+        <header className="border-b border-black/10 pb-8 space-y-3">
+          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+            Documentación Legal
           </p>
+          <h1 className="text-[40px] sm:text-[64px] lg:text-[84px] font-normal leading-[1.0] tracking-[-0.05em] text-[#262A2D]">
+            Aviso Legal
+          </h1>
+          <p className="text-[18px] leading-[1.4] text-[#262A2D]/75">
+            Información societaria y legal bajo el estándar de transparencia Productora EAR.
+          </p>
+        </header>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 border-y border-white/5 py-8">
-            {LEGAL_ENTITY.map((item) => (
-              <div
-                key={item.label}
-                className="group flex flex-col gap-1 transition-transform duration-500 ease-out hover:translate-x-1"
-              >
-                <dt className="text-[10px] font-black uppercase tracking-[0.3em] text-[#BDBAB3] transition-colors duration-500 group-hover:text-[#e8c47a]">
-                  {item.label}
-                </dt>
-                <dd className="text-sm text-white/80 font-semibold transition-colors duration-500 group-hover:text-white">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 border-b border-black/10 pb-10">
+          {LEGAL_ENTITY.map((item) => (
+            <div key={item.label} className="space-y-1">
+              <dt className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#F94137]">
+                {item.label}
+              </dt>
+              <dd className="text-[16px] text-[#262A2D] font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
 
+        <div className="space-y-8">
           {LEGAL_SECTIONS.map((section) => (
             <section
               key={section.id}
               aria-labelledby={`legal-${section.id}`}
-              className="group relative pl-0 transition-all duration-500 ease-out hover:pl-4"
+              className="space-y-2 border-t border-black/10 pt-6 first:border-t-0 first:pt-0"
             >
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 h-full w-[2px] bg-[#BDBAB3] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
-              />
-              <h3
+              <h2
                 id={`legal-${section.id}`}
-                className="text-xl font-black uppercase tracking-widest text-white transition-colors duration-500 group-hover:text-[#BDBAB3]"
+                className="text-[24px] font-normal tracking-[-0.03em] normal-case text-[#262A2D]"
               >
                 {section.heading}
-              </h3>
-              <p className="transition-colors duration-500 group-hover:text-white/80">
-                {section.body}
-              </p>
+              </h2>
+              <p className="text-[17px] leading-[1.55] text-[#262A2D]/80">{section.body}</p>
             </section>
           ))}
-
-          <div className="pt-8 border-t border-white/5">
-            <a
-              href="/contacto"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 px-8 py-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#BDBAB3] transition-all duration-500 ease-out hover:border-[#BDBAB3]/60 hover:bg-[#BDBAB3]/10 hover:text-[#e8c47a] hover:shadow-[0_0_40px_-10px_rgba(212,168,85,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BDBAB3]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] active:scale-[0.98]"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#BDBAB3]/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-              />
-              <span className="relative transition-transform duration-500 ease-out group-hover:translate-x-0.5">
-                Contactar con el equipo
-              </span>
-              <span
-                aria-hidden="true"
-                className="relative inline-block transition-transform duration-500 ease-out group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </a>
-          </div>
         </div>
-      </div>
-    </main>
+
+        <div className="pt-4 border-t border-black/10">
+          <Link
+            href="/contacto"
+            className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.08em] text-[#262A2D] hover:text-[#F94137]"
+          >
+            Contactar con el equipo →
+          </Link>
+        </div>
+      </main>
+      <SpectorFooter sourceRoute="/aviso-legal" />
+    </div>
   );
 }

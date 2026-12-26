@@ -1887,6 +1887,23 @@ textarea::placeholder {
   font-family: var(--font-spector-mono);
 }
 
+.spector-root input:not([type="checkbox"]):not([type="radio"]),
+.spector-root textarea {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.spector-root .spector-light-surface input:not([type="checkbox"]):not([type="radio"]),
+.spector-root .spector-light-surface textarea {
+  color: #262A2D !important;
+  caret-color: #262A2D;
+}
+
+.spector-root .spector-light-surface input::placeholder,
+.spector-root .spector-light-surface textarea::placeholder {
+  color: rgba(38, 42, 45, 0.5) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spector-root .spector-odometer-track {
     transition: none !important;

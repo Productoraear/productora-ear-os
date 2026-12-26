@@ -57,7 +57,7 @@ export function SpectorContactView(): React.JSX.Element {
     <div className="spector-root min-h-screen bg-[#FFFFFF] text-[#262A2D]">
       <SpectorNavbar activePath="/contacto" />
 
-      <main className="mx-auto max-w-[1440px] px-6 lg:px-10 py-16 lg:py-24 space-y-14">
+      <main className="spector-light-surface mx-auto max-w-[1440px] px-6 lg:px-10 py-16 lg:py-24 space-y-14">
         <header className="space-y-4 border-b border-black/10 pb-10">
           <h1 className="text-[48px] sm:text-[84px] lg:text-[120px] font-normal leading-[0.95] tracking-[-0.06em] uppercase text-[#262A2D]">
             HABLE<span className="text-[#F94137]">MOS</span>

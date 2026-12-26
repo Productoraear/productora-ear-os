@@ -4,15 +4,16 @@ import React from 'react';
 import Link from 'next/link';
 
 interface SpectorNavbarProps {
-  activePath?: '/' | '/proveedores' | '/nosotros' | '/presupuesto' | '/contacto';
+  activePath?: '/' | '/proveedores' | '/nosotros' | '/lab' | '/presupuesto' | '/contacto';
 }
 
 const LINKS: ReadonlyArray<{
   label: string;
-  href: '/proveedores' | '/nosotros' | '/presupuesto' | '/contacto';
+  href: '/proveedores' | '/nosotros' | '/lab' | '/presupuesto' | '/contacto';
 }> = [
   { label: 'Proyectos', href: '/proveedores' },
   { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Lab', href: '/lab' },
   { label: 'Presupuesto', href: '/presupuesto' },
   { label: 'Contacto', href: '/contacto' },
 ];
@@ -31,14 +32,14 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
           PRODUCTORA EAR<span className="text-[#F94137]">*</span>
         </Link>
 
-        <div className="flex items-center gap-4 sm:gap-8 overflow-x-auto" role="navigation" aria-label="Navegación editorial">
+        <div className="flex items-center gap-3.5 sm:gap-7 overflow-x-auto" role="navigation" aria-label="Navegación editorial">
           {LINKS.map((item) => {
             const isActive = activePath === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[14px] tracking-[-0.02em] whitespace-nowrap transition-colors ${
+                className={`text-[13px] sm:text-[14px] tracking-[-0.02em] whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-[#F94137]'
                     : 'text-[#F2F2F2]/85 hover:text-[#F94137]'

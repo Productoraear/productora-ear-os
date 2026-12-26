@@ -191,6 +191,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
           <span>© 2016-2026 Productora EAR · Hub Méntrida, España.</span>
           <div className="flex flex-wrap gap-6">
             <Link href="/nosotros" className="hover:text-[#F2F2F2]">Nosotros</Link>
+            <Link href="/lab" className="hover:text-[#F2F2F2]">Lab</Link>
             <Link href="/proveedores" className="hover:text-[#F2F2F2]">Proveedores</Link>
             <Link href="/presupuesto" className="hover:text-[#F2F2F2]">Presupuesto</Link>
             <Link href="/contacto" className="hover:text-[#F2F2F2]">Contacto</Link>

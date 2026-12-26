@@ -21,6 +21,8 @@ import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
 import { CATERING_BRASAS_SEMANTIC_MATRIX } from '@/lib/constants/catering-seo';
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 export const dynamic = 'force-dynamic';
 
@@ -129,7 +131,8 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
     .sort((a, b) => computeDynamicRankingScore(b, hourSeed) - computeDynamicRankingScore(a, hourSeed));
 
   return (
-    <>
+    <div className="spector-root pt-24 min-h-screen bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/proveedores" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -150,17 +153,17 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           }),
         }}
       />
-      <section className="mx-auto max-w-[1440px] px-4 pt-24 pb-3 sm:px-8">
-        <div className="border-b border-[#2B2A26] pb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-[1440px] px-4 pt-10 pb-4 sm:px-8">
+        <div className="border-b border-white/15 pb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.1em] text-[#F94137]">
               Catálogo Verificado · 52 Provincias
             </p>
-            <h1 className="mt-1 font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
-              Fincas, artistas y <em className="italic text-[#FFEEC8]">proveedores</em>
+            <h1 className="mt-2 text-[36px] sm:text-[58px] lg:text-[80px] font-normal leading-[1.0] tracking-[-0.05em] text-[#F2F2F2]">
+              Fincas, artistas y <span className="text-[#F94137]">proveedores</span>
             </h1>
           </div>
-          <p className="font-sans text-sm leading-[1.6] text-[#BDBAB3] max-w-md sm:text-right">
+          <p className="text-[16px] leading-[1.45] text-[#ADADAD] max-w-md sm:text-right">
             Filtra por provincia, categoría o presupuesto y solicita propuesta directa sin intermediarios.
           </p>
         </div>
@@ -176,8 +179,8 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         initialTotal={searchResult.total}
       />
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8">
-        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
-          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
+        <details className="border border-white/15 bg-[#050609] p-5">
+          <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
             Preguntas frecuentes, garantías y cobertura territorial
           </summary>
           <div className="mt-6 space-y-6">
@@ -190,6 +193,7 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
           </div>
         </details>
       </div>
-    </>
+      <SpectorFooter sourceRoute="/proveedores" />
+    </div>
   );
 }
