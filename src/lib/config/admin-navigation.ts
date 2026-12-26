@@ -154,6 +154,15 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
           'Edita fotos, textos, orden y verticales del scroll de la Home sin tocar código',
       },
       {
+        id: 'editorial-pro',
+        name: '📰 Consola Editorial CEO',
+        href: '/admin/editorial',
+        icon: FileText,
+        badge: 'REAL · BD/API',
+        description:
+          'Casos de éxito, especialistas, odómetros auditables desde PostgreSQL y suscriptores newsletter',
+      },
+      {
         id: 'command',
         name: '🛡️ Centro de Mando & Skills',
         href: '/admin/command-center',
