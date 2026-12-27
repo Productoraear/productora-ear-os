@@ -151,25 +151,25 @@ export function SovereignCartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-[120] overflow-hidden"
+      className="spector-root fixed inset-0 z-[120] overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cart-title"
     >
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#050609]/85 backdrop-blur-md transition-opacity"
         onClick={() => setIsOpen(false)}
       />
 
       <div className="fixed inset-y-0 right-0 flex w-full max-w-md pl-6 overflow-x-hidden">
-        <div className="flex w-full max-w-full flex-col justify-between border-l border-white/15 bg-[#080807] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-[#F4F1EA]">
+        <div className="flex w-full max-w-full flex-col justify-between border-l border-white/15 bg-[#050609] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-[#F2F2F2]">
           <div className="min-h-0 flex-1 flex flex-col">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between pb-4 border-b border-white/15">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FFEEC8]" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 text-[#F94137]" aria-hidden="true" />
                 <h2
                   id="cart-title"
-                  className="text-sm font-bold font-mono tracking-wider text-white uppercase"
+                  className="spector-mono text-sm font-normal tracking-[0.08em] text-[#F2F2F2] uppercase"
                 >
                   Tu Evento ({totalItemsCount})
                 </h2>
@@ -178,7 +178,7 @@ export function SovereignCartDrawer() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-2 rounded-[2px] bg-[#11110F] border border-white/15 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                className="p-2 border border-white/15 bg-[#050609] text-[#ADADAD] hover:border-[#F94137] hover:text-white transition-colors cursor-pointer"
                 aria-label="Cerrar carrito de evento"
               >
                 <X className="w-4 h-4" />
@@ -186,11 +186,11 @@ export function SovereignCartDrawer() {
             </div>
 
             {pendingItems.length > 0 && (
-              <div className="my-3 rounded-[2px] border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-3 py-2 text-[11px] leading-snug text-[#FFEEC8]">
+              <div className="my-3 border border-[#F94137]/50 bg-[#F94137]/10 px-3 py-2 text-[11px] leading-snug text-[#F2F2F2]">
                 <p className="font-semibold">
                   No esperarás en vano: respuesta garantizada en menos de 2 horas.
                 </p>
-                <p className="mt-0.5 text-[10px] text-[#E5DFCF]">
+                <p className="spector-mono mt-0.5 text-[10px] text-[#F2F2F2]/80">
                   Oleada 1 (3 proveedores, 45 min) · Oleada 2 (3 siguientes, 45 min) · Centralita{' '}
                   {CENTRALITA_EAR_OS} a las 2 h.
                 </p>
@@ -442,7 +442,7 @@ export function SovereignCartDrawer() {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleMixedCheckout()}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[2px] bg-[#FFEEC8] text-[#080807] font-bold text-xs tracking-wider uppercase hover:bg-[#FFFBF2] disabled:opacity-50 transition-colors cursor-pointer"
+                className="spector-mono w-full inline-flex items-center justify-center gap-2 py-3 bg-[#F94137] text-white font-medium text-xs tracking-[0.08em] uppercase hover:bg-[#e1372d] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

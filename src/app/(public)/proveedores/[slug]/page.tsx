@@ -42,6 +42,8 @@ import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
 import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
 import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -299,8 +301,116 @@ export default async function ProviderDetailEditorialPage({
         }}
       />
 
-      {/* 01 · EL ESPACIO / PRESENTACIÓN */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* 01 · CABECERA + LAYOUT STICKY SPECTOR PRO */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <SpectorStickySplit
+          main={
+            <div className="space-y-8">
+              <div className="overflow-hidden border border-white/15 bg-[#050609]">
+                <div className="relative min-h-[280px] sm:min-h-[380px]">
+                  {galleryImages[0] ? (
+                    <img
+                      src={galleryImages[0]}
+                      alt={`${publicName} en ${locationLabel}`}
+                      width={900}
+                      height={520}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full min-h-[280px] items-center justify-center bg-[#0A0A0E] text-xs spector-mono uppercase tracking-widest text-[#ADADAD]">
+                      Imagen en revisión editorial
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050609]/85 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 border border-[#F94137]/60 bg-[#050609]/90 px-3 py-1 spector-mono text-[11px] uppercase tracking-widest text-[#F2F2F2]">
+                    <MapPin className="h-3.5 w-3.5 text-[#F94137]" />
+                    {locationLabel}
+                  </div>
+                </div>
+                <div className="p-6 sm:p-8 space-y-4">
+                  <p className="spector-mono text-[11px] uppercase tracking-[0.18em] text-[#F94137]">
+                    01 / {isFree ? 'Ficha de Directorio' : 'Proveedor Verificado'} · {provider.category}
+                  </p>
+                  <h1 className="text-[32px] sm:text-[48px] font-normal leading-[1.02] tracking-[-0.04em] text-[#F2F2F2]">
+                    {publicName}
+                  </h1>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#ADADAD]">
+                    {provider.description ||
+                      `${publicName} ofrece servicios de ${provider.category} con cobertura en ${locationLabel}. Consulta disponibilidad real y coordinación integral a través de Productora EAR.`}
+                  </p>
+                </div>
+              </div>
+            </div>
+          }
+          aside={
+            <div className="spector-sticky-panel p-6 space-y-5">
+              <div>
+                <p className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#F94137]">
+                  Resumen y Reserva
+                </p>
+                <p className="mt-2 text-xl font-medium text-[#F2F2F2]">{publicName}</p>
+                <p className="spector-mono mt-1 text-xs text-[#ADADAD]">{locationLabel}</p>
+              </div>
+              <dl className="divide-y divide-white/10 border-y border-white/10 spector-mono text-xs">
+                <div className="flex justify-between py-2.5">
+                  <dt className="text-[#ADADAD]">Precio orientativo</dt>
+                  <dd className="text-[#F2F2F2]">{provider.price || 'Según formato'}</dd>
+                </div>
+                <div className="flex justify-between py-2.5">
+                  <dt className="text-[#ADADAD]">Señal de reserva</dt>
+                  <dd className="text-[#F94137] font-semibold">{depositPct} % deducible</dd>
+                </div>
+                <div className="flex justify-between py-2.5">
+                  <dt className="text-[#ADADAD]">Respuesta</dt>
+                  <dd className="text-[#F2F2F2]">&lt; 2 horas</dd>
+                </div>
+                <div className="flex justify-between py-2.5">
+                  <dt className="text-[#ADADAD]">Centralita</dt>
+                  <dd className="text-[#F2F2F2]">{CENTRALITA_EAR_OS}</dd>
+                </div>
+              </dl>
+              <div className="flex flex-col gap-2.5">
+                <ProviderAddToEventButton
+                  id={String(provider.id)}
+                  slug={slug}
+                  name={publicName}
+                  category={String(provider.category || 'Servicios')}
+                  unitPriceEur={parsedPriceEur}
+                  depositPct={depositPct}
+                  locationLabel={locationLabel}
+                  availabilityStatus="PENDING_PROVIDER"
+                />
+                <MariachiCtaLink
+                  href={whatsappUrl}
+                  channel="whatsapp"
+                  intent="provider_detail_wa"
+                  surface="inline"
+                  origin={`/proveedores/${slug}`}
+                  province={provider.province || undefined}
+                  vertical={normalizeSlugToken(provider.category || 'proveedor')}
+                  entitySlug={slug}
+                  step="provider_detail_sticky"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/25 px-4 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#F94137] transition-colors"
+                >
+                  Consultar disponibilidad
+                  <ArrowRight className="h-4 w-4" />
+                </MariachiCtaLink>
+                <Link
+                  href={calendarHref}
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-xs uppercase tracking-[0.08em] text-[#ADADAD] hover:text-[#F2F2F2] hover:border-white/40 transition-colors"
+                >
+                  <CalendarCheck className="h-4 w-4 text-[#F94137]" />
+                  Ver calendario
+                </Link>
+              </div>
+            </div>
+          }
+        />
+      </section>
+
+      <SpectorReveal className="mx-auto mt-10 max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {isTierB && (
           <div className="mb-6 flex flex-col gap-3 rounded-xl border border-[#FFEEC8]/35 bg-[#1A1A17] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -338,104 +448,7 @@ export default async function ProviderDetailEditorialPage({
           <span>/</span>
           <span className="text-[#FFEEC8]">{publicName}</span>
         </nav>
-
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0E]">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="relative min-h-[280px] lg:col-span-6 lg:min-h-[400px]">
-              {galleryImages[0] ? (
-                  <img
-                    src={galleryImages[0]}
-                    alt={`${publicName} en ${locationLabel}`}
-                    width={800}
-                    height={600}
-                    className="h-full w-full object-cover"
-                  />
-              ) : (
-                <div className="flex h-full min-h-[280px] items-center justify-center bg-[#101014] text-xs font-mono uppercase tracking-widest text-[#8E8A80]">
-                  Imagen en revisión editorial
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080807]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#080807]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#FFEEC8]">
-                <MapPin className="h-3.5 w-3.5 text-[#FFEEC8]" />
-                {locationLabel}
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
-                  01 · {isFree ? 'Ficha de Directorio' : 'Proveedor Verificado'} · {provider.category}
-                </p>
-                <h1 className="mt-2 font-serif text-3xl text-[#FFFBF2] sm:text-4xl">
-                  {publicName}
-                </h1>
-                {config.antiBypassInitialsMode && isFree && (
-                  <p className="mt-1 font-mono text-[11px] text-[#BDBAB3]">
-                    Identidad comercial reservada hasta confirmar disponibilidad con Productora EAR.
-                  </p>
-                )}
-
-                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-[#D6D2C7]">
-                  {typeof provider.rating === 'number' && (
-                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
-                      <Star className="h-3.5 w-3.5 text-[#FFEEC8]" />
-                      {provider.rating.toFixed(1)}
-                      {typeof provider.reviews === 'number' ? ` (${provider.reviews})` : ''}
-                    </span>
-                  )}
-                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-white/10 bg-white/5 px-2.5 py-1 font-mono">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#FFEEC8]" />
-                    {isFree ? 'Directorio Nacional' : 'Miembro Homologado'}
-                  </span>
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#D6D2C7]">
-                  {provider.description ||
-                    `${publicName} ofrece servicios de ${provider.category} con cobertura en ${locationLabel}. Consulta disponibilidad real y coordinación integral a través de Productora EAR.`}
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <ProviderAddToEventButton
-                  id={String(provider.id)}
-                  slug={slug}
-                  name={publicName}
-                  category={String(provider.category || 'Servicios')}
-                  unitPriceEur={parsedPriceEur}
-                  depositPct={depositPct}
-                  locationLabel={locationLabel}
-                  availabilityStatus="PENDING_PROVIDER"
-                />
-                <MariachiCtaLink
-                  href={whatsappUrl}
-                  channel="whatsapp"
-                  intent="provider_detail_wa"
-                  surface="inline"
-                  origin={`/proveedores/${slug}`}
-                  province={provider.province || undefined}
-                  vertical={normalizeSlugToken(provider.category || 'proveedor')}
-                  entitySlug={slug}
-                  step="provider_detail_hero"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#ffe066]"
-                >
-                  Solicitar disponibilidad a Productora EAR
-                  <ArrowRight className="h-4 w-4" />
-                </MariachiCtaLink>
-                <Link
-                  href={calendarHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFBF2] transition hover:border-[#FFEEC8]/60"
-                >
-                  <CalendarCheck className="h-4 w-4 text-[#FFEEC8]" />
-                  Ver calendario EAR OS
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </SpectorReveal>
 
       {/* 02 · RECORRIDO Y VÍDEO */}
       <section className="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">

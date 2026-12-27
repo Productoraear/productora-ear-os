@@ -7,6 +7,10 @@ import {
   CENTRALITA_EAR_OS,
 } from '@/lib/constants/ear-os-ssot';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
+import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 
 
 import { B2GFaqJsonLd } from '@/components/seo/GeoStructuredData';
@@ -119,69 +123,131 @@ const b2gSchema = {
 
 export default function B2GPage() {
   return (
-    <main
-      data-theme="tide"
-      className="w-full max-w-full overflow-x-hidden bg-[var(--tide-bg)] text-[var(--tide-sand)]"
-    >
-      <B2GFaqJsonLd />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(b2gSchema) }}
-      />
-      <B2GInstitutionalPortal />
-
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-12 lg:px-16 space-y-6">
-        <SceneRule
-          scene={{
-            id: 'b2g-02',
-            slug: 'b2g-02-tarifas-face',
-            label: 'TARIFAS · DIR3 / FACE',
-            ctaLabel: 'Solicitar expediente',
-            ctaHref: '/presupuesto',
-          }}
+    <div className="spector-root pt-24 min-h-screen w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/b2g" />
+      <main
+        data-theme="tide"
+        className="w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]"
+      >
+        <B2GFaqJsonLd />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(b2gSchema) }}
         />
-        <div className="rounded-none bg-[var(--tide-surface)] border border-[var(--tide-teal)] p-8 sm:p-12 transition-all duration-500 hover:border-[var(--tide-aqua)]/70">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[var(--tide-aqua)]">
-            Tarifa Oficial Garantizada
-          </p>
-          <h2 className="mt-3 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[var(--tide-sand)]">
-            Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €
-          </h2>
-          <p className="mt-4 max-w-2xl text-sm sm:text-base text-[var(--tide-sand)]/85">
-            Reserva blindada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
-            Facturación electrónica FACe con códigos DIR3 y memorias ODS 2030 incluidas.
-          </p>
+        <B2GInstitutionalPortal />
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
-              href="/reservar/solista"
-              className="inline-flex items-center justify-center rounded-[2px] bg-[var(--tide-ember)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFBF2] transition-all duration-300 hover:brightness-110"
-            >
-              Reservar Tarifa Solista — {TARIFA_BASE_SOLISTA_EUR} €
-            </a>
-            <a
-              href="/alquiler"
-              className="inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-[#FFEEC8]/60 hover:bg-white/10"
-            >
-              Ver Packs de Inventario
-            </a>
-            <a
-              href="/checkout"
-              className="inline-flex items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-[#FFEEC8]/60 hover:bg-white/10"
-            >
-              Checkout Seguro
-            </a>
-            <a
-              href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-[2px] border border-emerald-400/30 bg-emerald-400/10 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-emerald-200 transition-all duration-300 hover:border-emerald-400/60 hover:bg-emerald-400/20"
-            >
-              WhatsApp Directo {CENTRALITA_EAR_OS}
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+        <section id="tarifas-face" className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-10 space-y-6">
+          <SceneRule
+            scene={{
+              id: 'b2g-02',
+              slug: 'b2g-02-tarifas-face',
+              label: 'TARIFAS · DIR3 / FACE',
+              ctaLabel: 'Solicitar expediente',
+              ctaHref: '/presupuesto',
+            }}
+          />
+          <SpectorStickySplit
+            main={
+              <SpectorReveal>
+                <div className="border border-white/15 bg-[#050609] p-8 sm:p-10 space-y-6">
+                  <div>
+                    <p className="spector-mono text-xs uppercase tracking-[0.14em] text-[#F94137]">
+                      Tarifa Oficial Garantizada
+                    </p>
+                    <h2 className="mt-3 text-[32px] sm:text-[48px] font-normal uppercase leading-[0.98] tracking-[-0.04em] text-[#F2F2F2]">
+                      Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €
+                    </h2>
+                    <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#ADADAD]">
+                      Reserva blindada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
+                      Facturación electrónica FACe con códigos DIR3 y memorias ODS 2030 incluidas.
+                    </p>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="spector-table">
+                      <thead>
+                        <tr>
+                          <th>Partida institucional</th>
+                          <th>Importe base</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Contratación artística directa</td>
+                          <td>{TARIFA_BASE_SOLISTA_EUR},00 €</td>
+                        </tr>
+                        <tr>
+                          <td>Pantallas LED exterior</td>
+                          <td>2.800,00 €</td>
+                        </tr>
+                        <tr>
+                          <td>Producción fiestas patronales</td>
+                          <td>6.500,00 €</td>
+                        </tr>
+                        <tr>
+                          <td>Techo preventivo contrato menor</td>
+                          <td>14.250,00 €</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="pt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a
+                      href="/reservar/solista"
+                      className="spector-mono inline-flex items-center justify-center bg-[#F94137] px-6 py-3 text-xs uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#e1372d]"
+                    >
+                      Reservar Tarifa Directa — {TARIFA_BASE_SOLISTA_EUR} €
+                    </a>
+                    <a
+                      href="/alquiler"
+                      className="spector-mono inline-flex items-center justify-center border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#F2F2F2] transition-colors hover:border-[#F94137]"
+                    >
+                      Ver Packs de Inventario
+                    </a>
+                    <a
+                      href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="spector-mono inline-flex items-center justify-center border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#F2F2F2] transition-colors hover:border-[#F94137]"
+                    >
+                      WhatsApp Directo {CENTRALITA_EAR_OS}
+                    </a>
+                  </div>
+                </div>
+              </SpectorReveal>
+            }
+            aside={
+              <nav aria-label="Índice institucional" className="spector-sticky-panel p-5 space-y-3">
+                <p className="spector-mono text-xs uppercase tracking-[0.12em] text-[#F94137]">
+                  Índice del Expediente
+                </p>
+                <ul className="space-y-2 spector-mono text-xs text-[#ADADAD]">
+                  <li>
+                    <a href="#tarifas-face" className="hover:text-[#F2F2F2] transition-colors">
+                      01 / Tarifas DIR3 y FACe
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/presupuesto" className="hover:text-[#F2F2F2] transition-colors">
+                      02 / Solicitar expediente
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/ayuntamientos" className="hover:text-[#F2F2F2] transition-colors">
+                      03 / Ventanilla municipal
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/vimume" className="hover:text-[#F2F2F2] transition-colors">
+                      04 / Impacto social VIMUME
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            }
+          />
+        </section>
+      </main>
+      <SpectorFooter sourceRoute="/b2g" />
+    </div>
   );
 }

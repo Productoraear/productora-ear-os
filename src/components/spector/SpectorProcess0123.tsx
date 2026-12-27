@@ -1,12 +1,19 @@
 import React from 'react';
 
-interface ProcessStep {
-  num: string;
-  title: string;
-  body: string;
+export interface SpectorProcessStep {
+  readonly num: string;
+  readonly title: string;
+  readonly body: string;
 }
 
-const STEPS: ReadonlyArray<ProcessStep> = [
+interface SpectorProcess0123Props {
+  readonly eyebrow?: string;
+  readonly heading?: string;
+  readonly subtitle?: string;
+  readonly steps?: ReadonlyArray<SpectorProcessStep>;
+}
+
+const DEFAULT_STEPS: ReadonlyArray<SpectorProcessStep> = [
   {
     num: '01 /',
     title: 'Escuchamos el reto real',
@@ -29,7 +36,12 @@ const STEPS: ReadonlyArray<ProcessStep> = [
   },
 ];
 
-export function SpectorProcess0123(): React.JSX.Element {
+export function SpectorProcess0123({
+  eyebrow = 'Nuestro Proceso',
+  heading = 'ASÍ TRABAJAMOS',
+  subtitle = 'No empezamos con respuestas prefabricadas. Empezamos con las preguntas correctas y un presupuesto claro desde el primer minuto.',
+  steps = DEFAULT_STEPS,
+}: SpectorProcess0123Props = {}): React.JSX.Element {
   return (
     <section
       className="w-full bg-[#FFFFFF] text-[#262A2D] py-20 lg:py-28 border-b border-black/10"
@@ -39,21 +51,21 @@ export function SpectorProcess0123(): React.JSX.Element {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
           <div className="lg:col-span-7">
             <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-3">
-              Nuestro Proceso
+              {eyebrow}
             </p>
             <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
-              ASÍ TRABAJAMOS
+              {heading}
             </h2>
           </div>
           <div className="lg:col-span-5 flex items-end">
             <p className="text-[18px] leading-[1.3] tracking-[-0.04em] text-[#262A2D]/80">
-              No empezamos con respuestas prefabricadas. Empezamos con las preguntas correctas y un presupuesto claro desde el primer minuto.
+              {subtitle}
             </p>
           </div>
         </div>
 
         <div className="divide-y divide-black/10 border-t border-b border-black/10">
-          {STEPS.map((step) => (
+          {steps.map((step) => (
             <div
               key={step.num}
               className="grid grid-cols-1 md:grid-cols-12 gap-4 py-8 lg:py-10 items-start"

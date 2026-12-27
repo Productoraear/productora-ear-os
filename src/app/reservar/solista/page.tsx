@@ -37,6 +37,8 @@ import {
   readLandingAttribution,
   type LandingAttribution,
 } from '@/lib/reservar/landing-attribution';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 interface CalendarDay {
   day: number;
@@ -514,29 +516,9 @@ export default function SolistaReservationPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#050505] pb-32 text-[#FFFFFF] font-sans selection:bg-[#1B76B8] selection:text-white sm:pb-16">
-      {/* HEADER */}
-      <header className="border-b border-white/10 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 min-w-0">
-          <div className="flex min-w-0 items-center gap-2">
-            <ShieldCheck className="text-[#BDBAB3] shrink-0" size={20} />
-            <span className="truncate font-bold text-xs sm:text-sm tracking-widest uppercase">
-              Edwin Agudelo <span className="text-[#BDBAB3]">Directo</span>
-            </span>
-          </div>
-          <div className="flex shrink-0 items-center gap-4 text-xs font-mono text-zinc-400">
-            <div className="hidden sm:flex items-center gap-1.5">
-              <Phone size={14} className="text-[#FFEEC8]" />
-              <span>+34 693 693 048</span>
-            </div>
-            <span className="whitespace-nowrap rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-2.5 py-1 text-[10px] font-semibold text-[#BDBAB3] sm:text-[11px]">
-              Temporada 2026/2027
-            </span>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto mt-8 w-full max-w-5xl min-w-0 px-4 sm:mt-10 sm:px-6">
+    <div className="spector-root pt-24 min-h-screen w-full max-w-full overflow-x-clip bg-[#050609] pb-16 text-[#F2F2F2]">
+      <SpectorNavbar activePath="/reservar/solista" />
+      <main className="mx-auto mt-8 w-full max-w-5xl min-w-0 px-4 pb-16 sm:mt-10 sm:px-6">
 
         {/* P1 ATRIBUCIÓN: procedencia verificada de la landing de origen.
             Convierte 488 URLs de SEO en datos de venta auditables. */}
@@ -1245,6 +1227,7 @@ export default function SolistaReservationPage() {
 
         </div>
       </main>
+      <SpectorFooter sourceRoute="/reservar/solista" />
     </div>
   );
 }

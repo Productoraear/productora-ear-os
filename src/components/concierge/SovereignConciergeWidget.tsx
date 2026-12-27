@@ -1000,32 +1000,29 @@ export function SovereignConciergeWidget({
     <div
       className={
         isOpen
-          ? 'fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
-          : 'fixed bottom-[calc(var(--ear-dock-h,5rem)+6.5rem)] lg:bottom-6 right-0 sm:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
+          ? 'spector-root fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
+          : 'spector-root fixed bottom-[calc(var(--ear-dock-h,5rem)+6.5rem)] lg:bottom-6 right-0 sm:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
       }
     >
-      {/* ─── MODAL CONCIERGE VARENO ─── */}
+      {/* ─── MODAL CONCIERGE SPECTOR PRO ─── */}
       {isOpen && (
         <div
           ref={popoverRef}
           role="dialog"
           aria-modal="true"
           aria-label="Asesor Productora EAR"
-          className="pointer-events-auto mb-0 sm:mb-3 flex h-[min(78dvh,calc(100dvh-var(--ear-dock-h,5.5rem)-1.5rem))] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden rounded-none sm:rounded-[2px] border border-[#FFEEC8]/50 bg-[#080807] text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl"
+          className="pointer-events-auto mb-0 sm:mb-3 flex h-[min(78dvh,calc(100dvh-var(--ear-dock-h,5.5rem)-1.5rem))] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden border border-white/15 bg-[#050609] text-[#F2F2F2]"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-4 py-3">
+          <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-card border border-[#FFEEC8]/30 bg-[#0E0E14] text-[#FFEEC8] shadow-micro-border">
+              <div className="relative flex h-9 w-9 items-center justify-center border border-[#F94137]/50 bg-[#050609] text-[#F94137]">
                 <Bot size={18} aria-hidden="true" />
-                {/* Indicador de canal: anillo de 1 px en oro, sin pulso continuo
-                    (Floor 10) y sin punto verde de presencia no sondeada
-                    (AF-1: prohibido el verde por defecto). */}
-                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#FFEEC8] ring-2 ring-[#08080C]" />
+                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#F94137] ring-2 ring-[#050609]" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold leading-tight text-[#F4F1EA]">{routeContext.title}</h3>
-                <p className="text-xs leading-tight text-[#8E8A80]">{routeContext.badge}</p>
+                <h3 className="text-sm font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
+                <p className="spector-mono text-xs leading-tight text-[#ADADAD]">{routeContext.badge}</p>
               </div>
               <button
                 type="button"
@@ -1528,7 +1525,7 @@ export function SovereignConciergeWidget({
         </div>
       )}
 
-      {/* ─── BOTÓN FLOTANTE VARENO (SIN REBOTES CONTINUOS) ─── */}
+      {/* ─── BOTÓN FLOTANTE SPECTOR PRO ─── */}
       {!isOpen && (
         <button
           type="button"
@@ -1536,10 +1533,10 @@ export function SovereignConciergeWidget({
           data-testid="concierge-trigger"
           onClick={() => setIsOpen(true)}
           aria-label={isAdminSurface ? 'Abrir Asistente CEO' : 'Abrir Asesor Productora EAR'}
-          className="pointer-events-auto mr-4 sm:mr-0 flex min-h-[48px] items-center gap-2.5 rounded-[2px] border border-[#FFEEC8]/60 bg-[#080807]/95 px-4 py-2 text-[#F4F1EA] shadow-elevation-2 backdrop-blur-xl transition-colors hover:border-[#FFEEC8] hover:bg-[#10100E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] motion-reduce:transition-none"
+          className="pointer-events-auto mr-4 sm:mr-0 flex min-h-[48px] items-center gap-2.5 border border-[#F94137]/70 bg-[#050609]/95 px-4 py-2 text-[#F2F2F2] transition-colors hover:border-[#F94137] hover:bg-[#F94137] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F94137] motion-reduce:transition-none cursor-pointer"
         >
-          <Sparkles size={15} className="text-[#FFEEC8]" aria-hidden="true" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
+          <Sparkles size={15} className="text-[#F94137] group-hover:text-white" aria-hidden="true" />
+          <span className="spector-mono text-[11px] uppercase tracking-[0.14em]">
             {isAdminSurface ? 'Asistente CEO' : 'Asesor EAR'}
           </span>
         </button>

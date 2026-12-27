@@ -14,6 +14,9 @@ import { isTableShapeValue, readPaxFromQuery } from '@/lib/seating/seating-codec
 import type { TableShape } from '@/lib/seating/seating-plan';
 import { OTZARRETA_SEATING_PRESET } from '@/lib/constants/otzarreta-entity';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
 
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
@@ -80,8 +83,10 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
   const presupuestoHref = `/presupuesto?pax=${pax}${venueCapacity > 0 ? `&aforo=${venueCapacity}` : ''}`;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#080807] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
-      <div className="mx-auto max-w-[1440px] space-y-10">
+    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/seating-planner" />
+      <main className="px-4 pb-20 pt-8 md:px-8">
+        <div className="mx-auto max-w-[1440px] space-y-10">
         <SceneRule
           scene={{
             id: 'seat-01',
@@ -189,19 +194,23 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           </div>
         </section>
 
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-[#1E1E26] bg-[#08080C] p-6 shadow-inset-hairline">
-          <p className="flex items-center gap-2 text-xs leading-relaxed text-[#C9C4B8]">
-            <ShieldCheck size={15} className="shrink-0 text-[#57d99a]" aria-hidden="true" />
-            El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
-          </p>
-          <Link
-            href={presupuestoHref}
-            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
-          >
-            Llevar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </section>
+        <SpectorReveal>
+          <section className="flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#050609] p-6">
+            <p className="flex items-center gap-2 text-xs leading-relaxed text-[#ADADAD]">
+              <ShieldCheck size={15} className="shrink-0 text-[#F94137]" aria-hidden="true" />
+              El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
+            </p>
+            <Link
+              href={presupuestoHref}
+              className="spector-mono inline-flex items-center gap-2 bg-[#F94137] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#e1372d] transition-colors"
+            >
+              Llevar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </section>
+        </SpectorReveal>
       </div>
     </main>
+    <SpectorFooter sourceRoute="/seating-planner" />
+  </div>
   );
 }

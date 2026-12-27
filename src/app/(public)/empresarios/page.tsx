@@ -14,6 +14,15 @@ import {
   CENTRALITA_EAR_OS,
   SPLIT_SOBERANO
 } from '@/lib/constants/ear-os-ssot';
+import { getPublicEditorialShowcase } from '@/lib/editorial/spector-showcase-service';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorHero } from '@/components/spector/SpectorHero';
+import { SpectorOdometer } from '@/components/spector/SpectorOdometer';
+import { SpectorProcess0123 } from '@/components/spector/SpectorProcess0123';
+import { SpectorClients3D } from '@/components/spector/SpectorClients3D';
+import { SpectorClientStory } from '@/components/spector/SpectorClientStory';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
 
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
@@ -28,7 +37,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EmpresariosPage() {
+export default async function EmpresariosPage(): Promise<React.JSX.Element> {
+  const showcase = await getPublicEditorialShowcase();
+  const primaryStory = showcase.caseStudies[0] ?? null;
+
   const b2bFormats = [
     {
       id: 'solista-flagship',
@@ -65,7 +77,24 @@ export default function EmpresariosPage() {
   ];
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-white pt-32 pb-24 px-4 sm:px-6 md:px-8 selection:bg-[#FFEEC8] selection:text-black font-sans">
+    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/empresarios" />
+      <SpectorHero
+        variant="custom"
+        custom={{
+          eyebrow: 'Canal Empresarios y Eventos Corporativos',
+          headline: 'PRODUCCIÓN B2B',
+          accentWord: 'SIN SUBASTAS',
+          lead: 'Acompañamiento estratégico, galas corporativas, convenciones y ficha verificada dentro de nuestra red nacional con facturación formal.',
+          sideTag: 'Empresas · Agencias · Marcas',
+          sideBody: `Cero comisiones ocultas, póliza RC y coordinación técnica directa en Centralita ${CENTRALITA_EAR_OS}.`,
+          imageSrc: '/images/banana/finca_luxury_gala.jpg',
+          imageAlt: 'Evento corporativo y gala producida por Productora EAR',
+          primaryCta: { label: 'Solicitar propuesta B2B', href: '/presupuesto?rol=empresa' },
+          secondaryCta: { label: 'Hablar con dirección', href: '/contacto' },
+        }}
+      />
+      <main className="w-full overflow-x-clip bg-[#050609] text-[#F2F2F2] pt-16 pb-20 px-4 sm:px-6 md:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -307,8 +336,9 @@ export default function EmpresariosPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {b2bFormats.map((format) => (
-              <div key={format.id} className="bg-[#11110F] border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#FFEEC8]/40 transition-all shadow-xl group">
+            {b2bFormats.map((format, idx) => (
+              <SpectorReveal key={format.id} delayMs={idx * 45}>
+              <div className="spector-card-hover h-full bg-[#050609] border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6 group">
                 <div className="space-y-4">
                   <div className="flex justify-between items-start">
                     <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
@@ -343,11 +373,29 @@ export default function EmpresariosPage() {
                   <ChevronRight size={16} />
                 </Link>
               </div>
+              </SpectorReveal>
             ))}
           </div>
         </section>
 
       </div>
     </main>
+    <SpectorOdometer
+      metrics={showcase.metrics.map((m) => ({
+        key: m.key,
+        label: m.label,
+        value: m.value,
+        suffix: m.suffix,
+      }))}
+    />
+    <SpectorProcess0123
+      eyebrow="Producción Corporativa"
+      heading="RIGOR DE EJECUCIÓN"
+      subtitle="Diseñado para marcas, agencias y empresas que necesitan puntualidad, factura formal y soporte técnico."
+    />
+    <SpectorClients3D />
+    <SpectorClientStory caseStudy={primaryStory} />
+    <SpectorFooter sourceRoute="/empresarios" />
+  </div>
   );
 }

@@ -2,9 +2,28 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { ShoppingBag } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
+
+export type SpectorActivePath =
+  | '/'
+  | '/proveedores'
+  | '/nosotros'
+  | '/lab'
+  | '/presupuesto'
+  | '/contacto'
+  | '/bodas'
+  | '/artistas'
+  | '/empresarios'
+  | '/mi-evento'
+  | '/seating-planner'
+  | '/reservar/solista'
+  | '/b2g'
+  | '/ayuntamientos'
+  | '/vimume';
 
 interface SpectorNavbarProps {
-  activePath?: '/' | '/proveedores' | '/nosotros' | '/lab' | '/presupuesto' | '/contacto';
+  activePath?: SpectorActivePath;
 }
 
 const LINKS: ReadonlyArray<{
@@ -19,12 +38,14 @@ const LINKS: ReadonlyArray<{
 ];
 
 export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Element {
+  const { totalItemsCount, setIsOpen } = useCart();
+
   return (
     <div
-      className="w-full bg-[#050609]/90 backdrop-blur-[6px] border-b border-white/10"
+      className="w-full bg-[#050609]/95 backdrop-blur-[6px] border-b border-white/10"
       data-spector-navbar="true"
     >
-      <div className="mx-auto max-w-[1440px] h-14 px-4 sm:px-6 lg:px-10 flex items-center justify-center sm:justify-between gap-4">
+      <div className="mx-auto max-w-[1440px] h-14 px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
         <Link
           href="/"
           className="hidden sm:inline-block text-[14px] font-bold tracking-[0.08em] uppercase text-[#F2F2F2] whitespace-nowrap shrink-0"
@@ -32,7 +53,11 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
           PRODUCTORA EAR<span className="text-[#F94137]">*</span>
         </Link>
 
-        <div className="flex items-center gap-3.5 sm:gap-7 overflow-x-auto" role="navigation" aria-label="Navegación editorial">
+        <div
+          className="flex items-center gap-3 sm:gap-6 overflow-x-auto min-w-0"
+          role="navigation"
+          aria-label="Navegación editorial"
+        >
           {LINKS.map((item) => {
             const isActive = activePath === item.href;
             return (
@@ -50,6 +75,18 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
             );
           })}
         </div>
+
+        <button
+          type="button"
+          data-testid="spector-cart-trigger"
+          onClick={() => setIsOpen(true)}
+          aria-label={`Abrir Tu Evento (${totalItemsCount} servicios)`}
+          className="spector-mono inline-flex shrink-0 items-center gap-1.5 border border-[#F94137]/70 bg-[#F94137]/10 px-2 sm:px-3 py-1.5 text-[12px] uppercase tracking-[0.06em] text-[#F2F2F2] hover:bg-[#F94137] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+        >
+          <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Tu Evento ({totalItemsCount})</span>
+          <span className="sm:hidden">({totalItemsCount})</span>
+        </button>
       </div>
     </div>
   );

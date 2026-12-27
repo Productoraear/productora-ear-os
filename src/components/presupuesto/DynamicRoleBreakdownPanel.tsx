@@ -487,8 +487,26 @@ export function DynamicRoleBreakdownPanel({
         }
       }
 
-      // 3. Try session resume if user has an authenticated session and no explicit preselection URL
-      if (!initialArtistSlug && !initialProviderSlug && !initialBudgetEur) {
+      // 3. Try session resume ONLY if explicitly requested (?resume=1) or a prior quote session flag exists
+      // (avoids spurious HTTP 401 console errors on anonymous visits to /presupuesto).
+      const hasResumeParam =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('resume') === '1';
+      const hasSavedQuoteSession =
+        typeof window !== 'undefined' &&
+        (() => {
+          try {
+            return window.localStorage.getItem('ear_has_quote_session') === '1';
+          } catch {
+            return false;
+          }
+        })();
+      if (
+        !initialArtistSlug &&
+        !initialProviderSlug &&
+        !initialBudgetEur &&
+        (hasResumeParam || hasSavedQuoteSession)
+      ) {
         try {
           const resumeRes = await fetch('/api/quotes/lock?resume=1', {
             signal: AbortSignal.timeout(8000),
@@ -508,7 +526,9 @@ export function DynamicRoleBreakdownPanel({
         } catch {
           // Anonymous exploration falls back to local draft
         }
+      }
 
+      if (!initialArtistSlug && !initialProviderSlug && !initialBudgetEur) {
         const localCfg = readConfiguratorDraft();
         if (!cancelled && localCfg) {
           const validRole: DynamicRoleContext =
@@ -1211,6 +1231,11 @@ export function DynamicRoleBreakdownPanel({
     setQuoteStatus(json.status);
     setReservationExpiresAt(json.reservationWindow.expiresAtIso);
     setShareUrl(json.shareUrl);
+    try {
+      window.localStorage.setItem('ear_has_quote_session', '1');
+    } catch {
+      // ignore storage errors
+    }
     updateConfiguratorDraft({
       quoteToken: json.quoteToken,
       idempotencyKey: json.idempotencyKey,

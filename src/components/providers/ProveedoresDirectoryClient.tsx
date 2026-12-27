@@ -928,7 +928,7 @@ export function ProveedoresDirectoryClient({
         img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800&auto=format&fit=crop&q=80',
         isPreferred: true,
         badge: 'SHOWCOOKING DE GALA',
-        customUrl: '/arroces',
+        customUrl: '/catering-de-brasas',
       },
       {
         id: 'sclass-bbq-iberico',
@@ -943,7 +943,7 @@ export function ProveedoresDirectoryClient({
         img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80',
         isPreferred: true,
         badge: 'SERVICIO EAR OS',
-        customUrl: '/catering-brasas',
+        customUrl: '/catering-de-brasas',
       },
     ];
 
@@ -1299,7 +1299,7 @@ export function ProveedoresDirectoryClient({
                 <article
                   key={provider.id}
                   data-provider-card="true"
-                  className="flex flex-col justify-between overflow-hidden rounded-[2px] border border-white/10 bg-[#11110F] transition-colors hover:border-[#FFEEC8]/50"
+                  className="spector-card-hover flex flex-col justify-between overflow-hidden border border-white/15 bg-[#050609]"
                 >
                   <div>
                     <Link href={cardHref} className="block aspect-[16/10] w-full overflow-hidden bg-[#1A1A17]">

@@ -2,17 +2,97 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-interface SpectorHeroProps {
-  variant: 'home' | 'about';
+export interface SpectorHeroCustomConfig {
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly accentWord: string;
+  readonly lead: string;
+  readonly sideTag: string;
+  readonly sideBody: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
+  readonly primaryCta?: { readonly label: string; readonly href: string };
+  readonly secondaryCta?: { readonly label: string; readonly href: string };
 }
 
-export function SpectorHero({ variant }: SpectorHeroProps): React.JSX.Element {
+interface SpectorHeroProps {
+  variant?: 'home' | 'about' | 'custom';
+  custom?: SpectorHeroCustomConfig;
+}
+
+export function SpectorHero({ variant = 'home', custom }: SpectorHeroProps): React.JSX.Element {
+  if (variant === 'custom' && custom) {
+    return (
+      <section className="relative w-full min-h-[540px] lg:h-[650px] bg-[#050609] text-[#F2F2F2] overflow-hidden flex items-center">
+        <img
+          src={custom.imageSrc}
+          alt={custom.imageAlt}
+          width={1440}
+          height={650}
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#050609] via-[#050609]/55 to-[#050609]/40 pointer-events-none"
+        />
+        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-6 lg:px-10 py-14 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-5">
+              <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+                {custom.eyebrow}
+              </p>
+              <h1 className="text-[40px] sm:text-[68px] lg:text-[108px] font-normal leading-[0.96] tracking-[-0.06em] text-[#F2F2F2]">
+                {custom.headline}{' '}
+                <span className="text-[#F94137]">{custom.accentWord}</span>
+              </h1>
+              <p className="text-[18px] leading-[1.35] tracking-[-0.02em] text-[#F2F2F2]/85 max-w-2xl">
+                {custom.lead}
+              </p>
+              {(custom.primaryCta || custom.secondaryCta) && (
+                <div className="pt-2 flex flex-wrap gap-3">
+                  {custom.primaryCta && (
+                    <Link
+                      href={custom.primaryCta.href}
+                      className="inline-flex items-center gap-2 bg-[#F94137] hover:bg-[#e1372d] text-[#FFFFFF] px-6 py-3.5 text-[14px] font-medium transition-colors"
+                    >
+                      <span>{custom.primaryCta.label}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                  {custom.secondaryCta && (
+                    <Link
+                      href={custom.secondaryCta.href}
+                      className="inline-flex items-center gap-2 border border-white/25 bg-[#050609]/65 hover:border-[#F94137] text-[#F2F2F2] px-6 py-3.5 text-[14px] font-medium transition-colors"
+                    >
+                      <span>{custom.secondaryCta.label}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="lg:col-span-4 space-y-3 lg:border-l lg:border-[#F94137]/70 lg:pl-6">
+              <p className="spector-mono text-[12px] uppercase tracking-[0.06em] text-[#F2F2F2]/75">
+                {custom.sideTag}
+              </p>
+              <p className="text-[16px] leading-[1.35] tracking-[-0.02em] text-[#F2F2F2]/90">
+                {custom.sideBody}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (variant === 'about') {
     return (
       <section className="relative w-full min-h-[540px] lg:h-[660px] bg-[#050609] text-[#F2F2F2] overflow-hidden flex items-center">
         <img
           src="/images/banana/finca_luxury_gala.jpg"
           alt="Producción editorial de Productora EAR en gala nocturna"
+          width={1440}
+          height={660}
           className="absolute inset-0 w-full h-full object-cover object-center opacity-50 grayscale"
         />
         <div
@@ -54,6 +134,8 @@ export function SpectorHero({ variant }: SpectorHeroProps): React.JSX.Element {
       <img
         src="/images/banana/mariachi_gala_sunset.jpg"
         alt="Actuación en directo de gala al atardecer con Productora EAR"
+        width={1440}
+        height={680}
         className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
       />
       <div

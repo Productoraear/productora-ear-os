@@ -22,6 +22,8 @@ import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { SovereignWhatsAppButton } from '@/components/shared/SovereignWhatsAppButton';
 import { VimumeBovedaEvidencia } from '@/components/vimume/VimumeBovedaEvidencia';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 import type {
   DonorType,
   RscChannel,
@@ -240,8 +242,10 @@ export default function VimumePortalPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080807] text-[#FFFBF2] selection:bg-[#FFEEC8] selection:text-[#080807] pt-[88px] pb-20 px-5 md:px-12 lg:px-16">
-      <div className="max-w-[1440px] mx-auto">
+    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/vimume" />
+      <div className="pb-20 pt-8 px-5 md:px-10">
+        <div className="max-w-[1440px] mx-auto">
         <div className="mb-4 pt-2">
           <SceneRule
             scene={{
@@ -1173,6 +1177,8 @@ export default function VimumePortalPage() {
           </div>
         </div>
       </div>
+      </div>
+      <SpectorFooter sourceRoute="/vimume" />
     </div>
   );
 }

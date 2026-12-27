@@ -24,6 +24,12 @@ import {
 } from '@/components/presupuesto/DynamicRoleBreakdownPanel';
 import { SceneRule } from '@/components/home/SceneDirectorProvider';
 import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
+import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
+import { SpectorMonoBadge } from '@/components/spector/SpectorMonoBadge';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 
 export const dynamic = 'force-dynamic';
 
@@ -255,76 +261,133 @@ export default async function PresupuestoPage({
     showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
-    <main className="min-h-screen bg-[#080807] text-[#FFFBF2] pt-24 pb-24">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-16 space-y-6">
-        <header className="border-b border-[#2B2A26] pb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
-              Configurador paso a paso · Resumen en vivo
+    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/presupuesto" />
+      <main className="pb-20 pt-8">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-10 space-y-8">
+          <header className="border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SpectorMonoBadge variant="accent">
+                Configurador paso a paso · Resumen en vivo
+              </SpectorMonoBadge>
+              <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-normal leading-[0.98] tracking-[-0.05em] text-[#F2F2F2]">
+                Presupuesto <span className="text-[#F94137]">transparente</span>
+              </h1>
+            </div>
+            <p className="max-w-md text-[16px] leading-[1.5] text-[#ADADAD]">
+              Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
             </p>
-            <h1 className="mt-1 font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
-              Presupuesto <em className="italic text-[#FFEEC8]">transparente</em>
-            </h1>
-          </div>
-          <p className="font-sans max-w-md text-sm leading-[1.6] text-[#BDBAB3]">
-            Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
-          </p>
-        </header>
+          </header>
 
-        {validSeatingHash ? (
-          <div className="min-h-[120px]">
-            <SeatingPlanningBanner planHash={validSeatingHash} />
-          </div>
-        ) : null}
+          {validSeatingHash ? (
+            <div className="min-h-[120px]">
+              <SeatingPlanningBanner planHash={validSeatingHash} />
+            </div>
+          ) : null}
 
-        {validSeatingHash && seatingPax > 0 ? (
-          <div className="min-h-[160px]">
-            <SeatingValuationPanel
-              pax={seatingPax}
-              venueCapacity={seatingVenueCapacity}
-              planHash={validSeatingHash}
-            />
-          </div>
-        ) : null}
+          {validSeatingHash && seatingPax > 0 ? (
+            <div className="min-h-[160px]">
+              <SeatingValuationPanel
+                pax={seatingPax}
+                venueCapacity={seatingVenueCapacity}
+                planHash={validSeatingHash}
+              />
+            </div>
+          ) : null}
 
-        <PresupuestoExperienceShell
-          showTinderMatcher={varenoConfig.showTinderMatcher}
-          preselection={preselection}
-          optionComparison={initialBlackBoxPack.optionComparison}
-          blackBoxSlot={<BlackBoxConciergePanel initialPack={initialBlackBoxPack} />}
-          matcherSlot={
-            varenoConfig.showTinderMatcher ? <TinderMatcherClient /> : null
-          }
-        />
+          <SpectorStickySplit
+            main={
+              <div className="space-y-6">
+                <PresupuestoExperienceShell
+                  showTinderMatcher={varenoConfig.showTinderMatcher}
+                  preselection={preselection}
+                  optionComparison={initialBlackBoxPack.optionComparison}
+                  blackBoxSlot={<BlackBoxConciergePanel initialPack={initialBlackBoxPack} />}
+                  matcherSlot={
+                    varenoConfig.showTinderMatcher ? <TinderMatcherClient /> : null
+                  }
+                />
 
-        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
-          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
-            Ver desglose avanzado por partidas y rol de evento
-          </summary>
-          <div className="mt-5">
-            <DynamicRoleBreakdownPanel
-              initialRole={initialRole}
-              initialProvince={provinceParam}
-              initialDate={dateParam}
-              initialPax={initialPax}
-              initialBudgetEur={initialBudgetEur}
-              initialArtistSlug={artistParam}
-              initialProviderSlug={providerParam}
-              initialQuoteToken={quoteTokenParam}
-              initialSessionId={sessionIdParam}
-            />
-          </div>
-        </details>
+                <SpectorReveal>
+                  <details className="border border-white/15 bg-[#050609] p-5">
+                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
+                      Ver desglose avanzado por partidas y rol de evento
+                    </summary>
+                    <div className="mt-5">
+                      <DynamicRoleBreakdownPanel
+                        initialRole={initialRole}
+                        initialProvince={provinceParam}
+                        initialDate={dateParam}
+                        initialPax={initialPax}
+                        initialBudgetEur={initialBudgetEur}
+                        initialArtistSlug={artistParam}
+                        initialProviderSlug={providerParam}
+                        initialQuoteToken={quoteTokenParam}
+                        initialSessionId={sessionIdParam}
+                      />
+                    </div>
+                  </details>
+                </SpectorReveal>
 
-        <details className="rounded-[2px] border border-white/10 bg-[#11110F] p-5">
-          <summary className="cursor-pointer font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] select-none">
-            Preguntas frecuentes sobre tarifas y reserva
-          </summary>
-          <div className="mt-4">
-            <IntentFaqAccordion vertical="bodas_eventos_gala" />
-          </div>
-        </details>
-      </div>
-    </main>
+                <SpectorReveal>
+                  <details className="border border-white/15 bg-[#050609] p-5">
+                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
+                      Preguntas frecuentes sobre tarifas y reserva
+                    </summary>
+                    <div className="mt-4">
+                      <IntentFaqAccordion vertical="bodas_eventos_gala" />
+                    </div>
+                  </details>
+                </SpectorReveal>
+              </div>
+            }
+            aside={
+              <div className="spector-sticky-panel p-6 space-y-5">
+                <div>
+                  <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+                    Resumen de Garantías
+                  </p>
+                  <h2 className="mt-2 text-[22px] font-medium tracking-[-0.03em] text-[#F2F2F2]">
+                    {provinceParam} · {safePackPax} invitados
+                  </h2>
+                  <p className="mt-1 text-sm text-[#ADADAD]">
+                    Presupuesto orientativo cerrado con desglose por escrito antes de pagar.
+                  </p>
+                </div>
+                <dl className="divide-y divide-white/10 border-y border-white/10 spector-mono text-xs">
+                  <div className="flex justify-between py-2.5">
+                    <dt className="text-[#ADADAD]">Respuesta</dt>
+                    <dd className="text-[#F2F2F2]">&lt; 2 horas garantizadas</dd>
+                  </div>
+                  <div className="flex justify-between py-2.5">
+                    <dt className="text-[#ADADAD]">Señal</dt>
+                    <dd className="text-[#F2F2F2]">100 % deducible</dd>
+                  </div>
+                  <div className="flex justify-between py-2.5">
+                    <dt className="text-[#ADADAD]">Centralita</dt>
+                    <dd className="text-[#F2F2F2]">{CENTRALITA_EAR_OS}</dd>
+                  </div>
+                </dl>
+                <a
+                  href="#configurador-partidas"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 bg-[#F94137] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#e1372d] transition-colors"
+                >
+                  Ajustar partidas <ArrowRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#F94137] transition-colors"
+                >
+                  Hablar con producción
+                </a>
+              </div>
+            }
+          />
+        </div>
+      </main>
+      <SpectorFooter sourceRoute="/presupuesto" />
+    </div>
   );
 }

@@ -9,6 +9,15 @@ import {
   CENTRALITA_EAR_OS,
 } from "@/lib/constants/ear-os-ssot";
 import { SceneRule } from "@/components/home/SceneDirectorProvider";
+import { getPublicEditorialShowcase } from "@/lib/editorial/spector-showcase-service";
+import { SpectorNavbar } from "@/components/spector/SpectorNavbar";
+import { SpectorHero } from "@/components/spector/SpectorHero";
+import { SpectorOdometer } from "@/components/spector/SpectorOdometer";
+import { SpectorProcess0123 } from "@/components/spector/SpectorProcess0123";
+import { SpectorClients3D } from "@/components/spector/SpectorClients3D";
+import { SpectorClientStory } from "@/components/spector/SpectorClientStory";
+import { SpectorFooter } from "@/components/spector/SpectorFooter";
+import { SpectorReveal } from "@/components/spector/SpectorReveal";
 
 export const metadata: Metadata = {
   title: "Directorio Nacional de Artistas & Shows Auditados | EAR OS",
@@ -198,23 +207,37 @@ const artistSchema: ArtistSchemaGraph = {
   ],
 };
 
-export default function ArtistasCinematicPage(): React.JSX.Element {
-  return (
-    <main className="relative w-full max-w-full overflow-x-hidden bg-[#080807] text-white antialiased selection:bg-amber-400/30 selection:text-amber-100">
-      {/* Schema.org estructurado JSON-LD con los formatos oficiales */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(artistSchema) }}
-      />
+export default async function ArtistasCinematicPage(): Promise<React.JSX.Element> {
+  const showcase = await getPublicEditorialShowcase();
+  const primaryStory = showcase.caseStudies[0] ?? null;
 
-      {/* Capa decorativa OLED: halo radial sutil para profundidad cinematográfica */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.08),transparent_60%)]"
+  return (
+    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/artistas" />
+      <SpectorHero
+        variant="custom"
+        custom={{
+          eyebrow: 'Roster Nacional · Música en Directo',
+          headline: 'ARTISTAS DE',
+          accentWord: 'ALTO NIVEL',
+          lead: `Solistas desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos), mariachis de gala, DJs y bandas con sonido propio en toda España.`,
+          sideTag: 'Contratación Directa · Sin Intermediarios',
+          sideBody: `Audición previa, disponibilidad verificada y respaldo humano en Centralita ${CENTRALITA_EAR_OS}.`,
+          imageSrc: '/images/banana/mariachi_gala_sunset.jpg',
+          imageAlt: 'Actuación musical en directo del roster de Productora EAR',
+          primaryCta: { label: 'Reservar música en directo', href: '/reservar/solista' },
+          secondaryCta: { label: 'Calcular presupuesto', href: '/presupuesto' },
+        }}
       />
+      <main className="relative w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2] antialiased">
+        {/* Schema.org estructurado JSON-LD con los formatos oficiales */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(artistSchema) }}
+        />
 
       {/* Contenedor del catálogo con micro-animaciones de entrada */}
-      <div className="mx-auto max-w-[1440px] px-5 pt-28 md:px-12 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-5 pt-10 md:px-12 lg:px-16">
         <SceneRule
           scene={{
             id: "art-index-01",
@@ -225,9 +248,24 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
           }}
         />
       </div>
-      <div className="relative z-10 animate-[fadeIn_600ms_ease-out_both] motion-reduce:animate-none">
+      <SpectorReveal immediate className="relative z-10">
         <ArtistasNationalCatalogClient />
-      </div>
+      </SpectorReveal>
+
+      <SpectorOdometer
+        metrics={showcase.metrics.map((m) => ({
+          key: m.key,
+          label: m.label,
+          value: m.value,
+          suffix: m.suffix,
+        }))}
+      />
+
+      <SpectorProcess0123
+        eyebrow="Contratación Artística"
+        heading="DIRECTO SIN RIESGOS"
+        subtitle="Confirmamos agenda real, repertorio y equipo técnico antes de cerrar la señal."
+      />
 
       {/* Constelación Roster Oficial ArtistasEuropa.com — Diamante Rojo */}
       <section
@@ -404,5 +442,9 @@ export default function ArtistasCinematicPage(): React.JSX.Element {
         }}
       />
     </main>
+    <SpectorClients3D />
+    <SpectorClientStory caseStudy={primaryStory} />
+    <SpectorFooter sourceRoute="/artistas" />
+  </div>
   );
 }
