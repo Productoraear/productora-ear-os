@@ -17,7 +17,6 @@ import {
 import { z } from 'zod';
 import {
   isBudgetOutOfBounds,
-  runMultiServiceConciergeMatch,
 } from '@/lib/concierge/multi-service-matcher';
 import { createOmegaFleet } from '@/lib/agents/omegaFleet';
 import type { AgentId, TraceEntry } from '@/lib/agents/agentBus';
@@ -112,6 +111,13 @@ import {
 
 
 
+import {
+  BookingSlotsInputSchema,
+  buildGuidedReplyFromSlots,
+  mergeBookingSlots,
+  type BookingSlots,
+} from '@/lib/agents/bookingSlotsEngine';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -121,6 +127,8 @@ interface ChatRequestBody {
   waRef?: string;
   agent?: AgentId;
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  messages?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  bookingSlots?: unknown;
   pathname?: string;
   origin?: string;
   activeEntity?: {
@@ -822,6 +830,8 @@ export async function POST(req: Request): Promise<NextResponse> {
       providerSlug: z.string().max(160).optional(),
       activeEntity: z.unknown().optional(),
       history: z.array(z.unknown()).optional(),
+      messages: z.array(z.unknown()).optional(),
+      bookingSlots: BookingSlotsInputSchema.optional(),
       membershipTier: z.string().optional(),
     }).passthrough();
 
@@ -1034,6 +1044,23 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
+    // Memoria estructurada + Camaleón URL (Bloque 4A): unifica history/messages + bookingSlots
+    // ANTES de cualquier matcher o LLM para erradicar la amnesia entre turnos.
+    const mergedRawHistory: ConversationTurn[] = sanitizeHistory(
+      Array.isArray(body.history) && body.history.length > 0
+        ? body.history
+        : Array.isArray(body.messages)
+          ? body.messages.slice(0, -1)
+          : []
+    );
+    const parsedIncomingSlots = BookingSlotsInputSchema.safeParse(body.bookingSlots);
+    const bookingSlots: BookingSlots = mergeBookingSlots({
+      incomingSlots: parsedIncomingSlots.success ? parsedIncomingSlots.data : null,
+      history: mergedRawHistory,
+      currentMessage: message,
+      pathname: pathname || '/',
+    });
+
     // Guard exploratorio (1_Usuario_Confuso_Home): cuando el cliente está perdido o
     // explorando opciones SIN fecha concreta ni petición de presupuesto cerrado,
     // no ejecutar el matchmaker de packs ni mostrar depósito de 100 €.
@@ -1045,6 +1072,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     const isLostOrExploringQuery =
       !hasExplicitDateInMsg &&
       !asksClosedQuote &&
+      bookingSlots.vertical !== 'B2G' &&
+      mergedRawHistory.length === 0 &&
       /\b(qu[eé]\s+ofrec[eé]is|qu[eé]\s+hac[eé]is|qu[eé]\s+servicios\s+ten[eé]is|estoy\s+(?:un\s+poco\s+)?(?:perdido|perdida|mirando)|no\s+s[eé]\s+(?:qu[eé]|por\s+d[oó]nde)|por\s+d[oó]nde\s+empiezo|buscando\s+ideas|orientaci[oó]n|qu[eé]\s+opciones\s+ten[eé]is|c[oó]mo\s+funciona\s+esto)\b/i.test(
         message,
       );
@@ -1056,6 +1085,8 @@ export async function POST(req: Request): Promise<NextResponse> {
           `Resolvemos la música en directo, el sonido y la coordinación según el momento de tu evento: **ceremonia**, **cóctel**, **banquete** o **fiesta en directo**.\n` +
           `Trabajamos con tarifas claras por escrito y equipo propio para particulares, fincas, empresas y ayuntamientos.\n` +
           `¿Qué tipo de evento estás preparando y en qué momento te gustaría empezar?`,
+        bookingSlots,
+        actionLinks: [],
         agentUsed: 'omni-supervisor-daemon',
         source: 'deterministic_fallback',
         latencyMs: Date.now() - startedAt,
@@ -1063,31 +1094,64 @@ export async function POST(req: Request): Promise<NextResponse> {
       });
     }
 
-    // Precedencia estricta: consultas que mencionan explícitamente Edwin / Agudelo / solista
-    // NUNCA deben ser interceptadas por `concierge-multi-service`.
-    const mentionsEdwinEntity =
-      /\b(edwin|agudelo|solista)\b/i.test(message) ||
-      (typeof pathname === 'string' && /\/artistas\/edwin-agudelo|\/reservar\/solista/i.test(pathname));
-
-    const multiService =
-      isEzkertzaFichaContext || mentionsEdwinEntity
-        ? null
-        : runMultiServiceConciergeMatch(message);
-    const allowMultiServicePackReply =
-      multiService !== null &&
-      multiService.isMultiServiceQuery &&
-      multiService.matches.length > 0 &&
-      (multiService.dateHint !== null ||
-        multiService.pax !== null ||
-        multiService.requestedCategories.length >= 2 ||
-        asksClosedQuote);
-    if (allowMultiServicePackReply && multiService) {
+    // Camaleón URL B2G (/b2g, /ayuntamientos): prohíbe packs de boda y responde en clave institucional.
+    if (bookingSlots.vertical === 'B2G' && !isEzkertzaFichaContext) {
+      const guidedB2g = buildGuidedReplyFromSlots({ slots: bookingSlots, currentMessage: message });
       return NextResponse.json({
         success: true,
         ok: true,
-        reply: multiService.humanReply,
-        multiService,
-        agentUsed: 'concierge-multi-service',
+        reply: guidedB2g.reply,
+        bookingSlots,
+        actionLinks: guidedB2g.actionLinks,
+        agentUsed: 'b2g-chameleon-guide',
+        source: 'deterministic_fallback',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
+    // Precedencia estricta: consultas que mencionan explícitamente Edwin / Agudelo / solista
+    // o piden tarifa exacta de mariachi en una ciudad van al motor determinista de pricing.
+    const mentionsEdwinEntity =
+      /\b(edwin|agudelo|solista)\b/i.test(message) ||
+      (typeof pathname === 'string' && /\/artistas\/edwin-agudelo|\/reservar\/solista/i.test(pathname));
+    const isDirectSingleMariachiPriceLookup =
+      mergedRawHistory.length === 0 &&
+      bookingSlots.services.length <= 1 &&
+      /\b(mariachi|solista|cu[aá]nto\s+cuesta|precio|tarifa)\b/i.test(message) &&
+      !/\b(fotograf|catering|finca|pack|pieza\s+a\s+pieza|carrito)\b/i.test(message);
+
+    const wantsPacksPiecesOrPay =
+      /\b(pack|packs|pieza\s+a\s+pieza|uno\s+a\s+uno|carrito|quiero\s+pagar|pagar\s+ya|stripe|enlace\s+directo|cerrar|formalizar)\b/i.test(
+        message,
+      );
+    const hasRichMultiTurnSlots =
+      Boolean(bookingSlots.city) &&
+      Boolean(bookingSlots.date) &&
+      (bookingSlots.services.length >= 2 ||
+        mergedRawHistory.length > 0 ||
+        wantsPacksPiecesOrPay ||
+        Boolean(bookingSlots.guests) ||
+        Boolean(bookingSlots.budgetEur));
+
+    if (
+      !isEzkertzaFichaContext &&
+      !mentionsEdwinEntity &&
+      !isDirectSingleMariachiPriceLookup &&
+      (hasRichMultiTurnSlots || wantsPacksPiecesOrPay)
+    ) {
+      const guided = buildGuidedReplyFromSlots({
+        slots: bookingSlots,
+        currentMessage: message,
+      });
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        reply: guided.reply,
+        bookingSlots,
+        actionLinks: guided.actionLinks,
+        agentUsed: wantsPacksPiecesOrPay ? 'sales-closer' : 'concierge-guided-slots',
+        source: 'deterministic_fallback',
         latencyMs: Date.now() - startedAt,
         traces: [],
       });
@@ -1204,7 +1268,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     // 🧠 MEMORIA MULTI-TURNO (erradica la amnesia entre turnos) + LEAD SESSION KV.
     // El historial llega del cliente y es DATO NO CONFIABLE: se sanea antes de usarlo.
-    const clientHistory: ConversationTurn[] = sanitizeHistory(body.history);
+    const clientHistory: ConversationTurn[] = mergedRawHistory;
     const leadSessionKey: string =
       typeof body.sessionId === 'string' && body.sessionId.trim().length > 0
         ? body.sessionId.trim().slice(0, 80)
@@ -2270,9 +2334,12 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
-    const cleanFinalReply = sanitizeConciergePublicReply(replyText, {
+    const rawCleanFinalReply = sanitizeConciergePublicReply(replyText, {
       isEzkertzaFicha: isEzkertzaFichaContext,
     });
+    const cleanFinalReply = rawCleanFinalReply
+      .replace(/\[([^\]]+)\]\((?:https?:\/\/\S+|\/\S*)$/g, '$1')
+      .trim();
     if (allowSessionMemory) {
       await appendPersistentConciergeTurn(sessionIdForReply, message, cleanFinalReply);
     }
@@ -2280,6 +2347,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({
       success: true,
       reply: cleanFinalReply,
+      bookingSlots,
       source: replySource,
       fallbackReason,
       sessionId: sessionIdForReply,

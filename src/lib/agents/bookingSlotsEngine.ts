@@ -1,0 +1,447 @@
+import { z } from 'zod';
+import {
+  CENTRALITA_EAR_OS,
+  RESERVA_BLOQUEO_PCT,
+  SAFE_LCSP_CEILING_EUR,
+} from '@/lib/constants/ear-os-ssot';
+
+export type BookingVertical = 'B2G' | 'BODAS' | 'CORPORATIVO' | 'GENERAL';
+export type LeadTemperature = 'COLD' | 'WARM' | 'HOT';
+
+export interface BookingSlots {
+  currentPath: string;
+  vertical: BookingVertical;
+  leadTemp: LeadTemperature;
+  eventType: string | null;
+  city: string | null;
+  date: string | null;
+  guests: number | null;
+  endTime: string | null;
+  budgetEur: number | null;
+  services: string[];
+}
+
+export interface GuidedActionLink {
+  label: string;
+  href: string;
+  kind: string;
+}
+
+export const BookingSlotsInputSchema = z
+  .object({
+    currentPath: z.string().max(180).optional(),
+    vertical: z.enum(['B2G', 'BODAS', 'CORPORATIVO', 'GENERAL']).optional(),
+    leadTemp: z.enum(['COLD', 'WARM', 'HOT']).optional(),
+    eventType: z.string().max(80).nullable().optional(),
+    city: z.string().max(80).nullable().optional(),
+    date: z.string().max(40).nullable().optional(),
+    guests: z.number().int().min(1).max(50000).nullable().optional(),
+    endTime: z.string().max(16).nullable().optional(),
+    budgetEur: z.number().min(0).max(500000).nullable().optional(),
+    services: z.array(z.string().max(60)).max(12).optional(),
+  })
+  .strict();
+
+export type BookingSlotsInput = z.infer<typeof BookingSlotsInputSchema>;
+
+const SPANISH_MONTHS: Record<string, string> = {
+  enero: '01',
+  febrero: '02',
+  marzo: '03',
+  abril: '04',
+  mayo: '05',
+  junio: '06',
+  julio: '07',
+  agosto: '08',
+  septiembre: '09',
+  setiembre: '09',
+  octubre: '10',
+  noviembre: '11',
+  diciembre: '12',
+};
+
+const KNOWN_CITIES: ReadonlyArray<string> = [
+  'Madrid', 'Toledo', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Malaga',
+  'Zaragoza', 'Bilbao', 'Alicante', 'Murcia', 'Córdoba', 'Cordoba', 'Granada',
+  'Valladolid', 'Vigo', 'Gijón', 'Gijon', 'Vitoria', 'A Coruña', 'Coruña',
+  'Elche', 'Oviedo', 'Badalona', 'Cartagena', 'Terrassa', 'Jerez', 'Sabadell',
+  'Móstoles', 'Alcalá de Henares', 'Pamplona', 'Almería', 'Fuenlabrada',
+  'Leganés', 'Donostia', 'San Sebastián', 'Getafe', 'Burgos', 'Albacete',
+  'Santander', 'Castellón', 'Alcorcón', 'Logroño', 'Badajoz', 'Salamanca',
+  'Huelva', 'Marbella', 'Lleida', 'Tarragona', 'León', 'Cádiz', 'Jaén',
+  'Ourense', 'Lugo', 'Girona', 'Cáceres', 'Ávila', 'Avila', 'Segovia',
+  'Guadalajara', 'Cuenca', 'Ciudad Real', 'Méntrida', 'Mentrida', 'Talavera',
+  'Aranjuez', 'Illescas', 'Derio', 'Bizkaia', 'Vizcaya', 'Guipúzcoa', 'Álava',
+];
+
+const SERVICE_PATTERNS: ReadonlyArray<{ label: string; regex: RegExp }> = [
+  { label: 'Música', regex: /\b(m[uú]sica|mariachi|mariachis|solista|grupo|orquesta|dj|cantante|banda|serenata)\b/i },
+  { label: 'Fotografía', regex: /\b(foto|fotograf[ií]a|fot[oó]grafo|v[ií]deo|vide[oó]grafo|reportaje)\b/i },
+  { label: 'Sonido', regex: /\b(sonido|altavoces|equipo\s+de\s+sonido|iluminaci[oó]n|escenario|microfon[ií]a)\b/i },
+  { label: 'Finca', regex: /\b(finca|sal[oó]n|restaurante|espacio|recinto|hacienda|palacio)\b/i },
+  { label: 'Catering', regex: /\b(catering|banquete|men[uú]|paella|brasas|cocktail|c[oó]ctel)\b/i },
+  { label: 'Coordinación', regex: /\b(coordinaci[oó]n|wedding\s+planner|producci[oó]n\s+integral|organizar)\b/i },
+];
+
+export function resolveVerticalFromPathAndText(
+  pathname: string,
+  allUserText: string
+): BookingVertical {
+  const path = (pathname || '/').toLowerCase();
+  if (path.startsWith('/b2g') || path.startsWith('/ayuntamientos') || path.startsWith('/gobiernos') || path.startsWith('/licitaciones')) {
+    return 'B2G';
+  }
+  if (path.startsWith('/bodas')) {
+    return 'BODAS';
+  }
+  if (/\b(ayuntamiento|concejal[ií]a|licitaci[oó]n|contrato\s+menor|dir3|face|fiestas\s+patronales|diputaci[oó]n|p[uú]blico|institucional)\b/i.test(allUserText)) {
+    return 'B2G';
+  }
+  if (/\b(boda|bodas|novios|ceremonia|banquete|nupcial)\b/i.test(allUserText)) {
+    return 'BODAS';
+  }
+  if (/\b(empresa|corporativo|corporativa|congreso|convenci[oó]n|gala\s+de\s+empresa|team\s+building)\b/i.test(allUserText)) {
+    return 'CORPORATIVO';
+  }
+  return 'GENERAL';
+}
+
+function extractEventType(text: string): string | null {
+  if (/\b(boda|bodas|nupcial)\b/i.test(text)) return 'Boda';
+  if (/\b(ayuntamiento|fiestas\s+patronales|acto\s+municipal|festejo\s+municipal)\b/i.test(text)) return 'Evento institucional';
+  if (/\b(empresa|corporativo|congreso|convenci[oó]n|gala\s+corporativa)\b/i.test(text)) return 'Evento corporativo';
+  if (/\b(cumplea[nñ]os)\b/i.test(text)) return 'Cumpleaños';
+  if (/\b(aniversario|bodas\s+de\s+oro|bodas\s+de\s+plata)\b/i.test(text)) return 'Aniversario';
+  if (/\b(serenata|sorpresa)\b/i.test(text)) return 'Serenata / Sorpresa';
+  if (/\b(comuni[oó]n|bautizo)\b/i.test(text)) return 'Celebración familiar';
+  return null;
+}
+
+function extractCity(text: string): string | null {
+  for (const city of KNOWN_CITIES) {
+    const escaped = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rx = new RegExp(`(?:^|[^\\p{L}])${escaped}(?:$|[^\\p{L}])`, 'iu');
+    if (rx.test(text)) {
+      if (city === 'Malaga') return 'Málaga';
+      if (city === 'Cordoba') return 'Córdoba';
+      if (city === 'Gijon') return 'Gijón';
+      if (city === 'Avila') return 'Ávila';
+      if (city === 'Mentrida') return 'Méntrida';
+      return city;
+    }
+  }
+  return null;
+}
+
+function extractIsoDate(text: string): string | null {
+  const isoMatch = /\b(202[6-9]|203\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/.exec(text);
+  if (isoMatch) return isoMatch[0];
+
+  const dmyMatch = /\b(0?[1-9]|[12]\d|3[01])[\/.-](0?[1-9]|1[0-2])[\/.-](202[6-9]|203\d)\b/.exec(text);
+  if (dmyMatch) {
+    const dd = dmyMatch[1].padStart(2, '0');
+    const mm = dmyMatch[2].padStart(2, '0');
+    return `${dmyMatch[3]}-${mm}-${dd}`;
+  }
+
+  const esMatch = /\b(0?[1-9]|[12]\d|3[01])\s+de\s+([a-záéíóú]+)(?:\s+(?:de|del)\s+(202[6-9]|203\d))?\b/i.exec(text);
+  if (esMatch) {
+    const monthKey = esMatch[2].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const mm = SPANISH_MONTHS[monthKey];
+    if (mm) {
+      const dd = esMatch[1].padStart(2, '0');
+      const yyyy = esMatch[3] || String(new Date().getUTCFullYear() + 1);
+      return `${yyyy}-${mm}-${dd}`;
+    }
+  }
+  return null;
+}
+
+function extractGuests(text: string): number | null {
+  const m = /\b(\d{1,5})\s*(?:invitados?|personas?|pax|asistentes?|comensales?)\b/i.exec(text);
+  if (m) {
+    const n = Number.parseInt(m[1], 10);
+    if (Number.isFinite(n) && n > 0 && n <= 50000) return n;
+  }
+  const m2 = /\b(?:para|unas?|unos|aforo\s+de)\s+(\d{2,5})\b/i.exec(text);
+  if (m2) {
+    const n = Number.parseInt(m2[1], 10);
+    if (Number.isFinite(n) && n >= 10 && n <= 50000 && !(n >= 2024 && n <= 2035)) return n;
+  }
+  return null;
+}
+
+function extractEndTime(text: string): string | null {
+  const hhmm = /\b([01]?\d|2[0-3]):([0-5]\d)\s*(?:h|hs|am|pm)?\b/i.exec(text);
+  if (hhmm) {
+    let h = Number.parseInt(hhmm[1], 10);
+    const min = hhmm[2];
+    if (/pm\b/i.test(hhmm[0]) && h < 12) h += 12;
+    if (/am\b/i.test(hhmm[0]) && h === 12) h = 0;
+    return `${String(h).padStart(2, '0')}:${min}`;
+  }
+  const hastaLas = /\bhasta\s+las?\s+([01]?\d|2[0-3])(?:\s*(?:am|pm|de\s+la\s+madrugada|de\s+la\s+noche))?\b/i.exec(text);
+  if (hastaLas) {
+    const h = Number.parseInt(hastaLas[1], 10);
+    return `${String(h).padStart(2, '0')}:00`;
+  }
+  return null;
+}
+
+function extractBudgetEur(text: string): number | null {
+  const euroMatch = /\b(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:€|\beurs?\b|\beuros?\b)/i.exec(text);
+  if (euroMatch) {
+    const normalized = euroMatch[1].replace(/\./g, '').replace(/,/g, '');
+    const n = Number.parseInt(normalized, 10);
+    if (Number.isFinite(n) && n >= 50 && n <= 500000) return n;
+  }
+  const budgetWord = /\bpresupuesto(?:\s+(?:medio|aprox|aproximado|de|sobre|unos?))*\s+(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\b/i.exec(text);
+  if (budgetWord) {
+    const normalized = budgetWord[1].replace(/\./g, '').replace(/,/g, '');
+    const n = Number.parseInt(normalized, 10);
+    if (Number.isFinite(n) && n >= 50 && n <= 500000) return n;
+  }
+  return null;
+}
+
+function extractServices(text: string): string[] {
+  const found: string[] = [];
+  for (const item of SERVICE_PATTERNS) {
+    if (item.regex.test(text) && !found.includes(item.label)) {
+      found.push(item.label);
+    }
+  }
+  return found;
+}
+
+export function mergeBookingSlots(params: {
+  incomingSlots?: BookingSlotsInput | null;
+  history: ReadonlyArray<{ role: 'user' | 'assistant'; content: string }>;
+  currentMessage: string;
+  pathname: string;
+}): BookingSlots {
+  const userTexts = [
+    ...params.history.filter((t) => t.role === 'user').map((t) => t.content),
+    params.currentMessage,
+  ];
+  const combined = userTexts.join('\n');
+  const incoming = params.incomingSlots ?? {};
+
+  const currentPath =
+    (typeof params.pathname === 'string' && params.pathname.trim()) ||
+    incoming.currentPath ||
+    '/';
+
+  let eventType = incoming.eventType ?? null;
+  let city = incoming.city ?? null;
+  let date = incoming.date ?? null;
+  let guests = incoming.guests ?? null;
+  let endTime = incoming.endTime ?? null;
+  let budgetEur = incoming.budgetEur ?? null;
+  const serviceSet = new Set<string>(incoming.services ?? []);
+
+  for (const txt of userTexts) {
+    eventType = extractEventType(txt) ?? eventType;
+    city = extractCity(txt) ?? city;
+    date = extractIsoDate(txt) ?? date;
+    guests = extractGuests(txt) ?? guests;
+    endTime = extractEndTime(txt) ?? endTime;
+    budgetEur = extractBudgetEur(txt) ?? budgetEur;
+    for (const s of extractServices(txt)) {
+      serviceSet.add(s);
+    }
+  }
+
+  const vertical: BookingVertical =
+    currentPath.toLowerCase().startsWith('/b2g') || currentPath.toLowerCase().startsWith('/ayuntamientos')
+      ? 'B2G'
+      : resolveVerticalFromPathAndText(currentPath, combined);
+
+  if (vertical === 'B2G' && !eventType) {
+    eventType = 'Evento institucional';
+  }
+  if (vertical === 'BODAS' && !eventType) {
+    eventType = 'Boda';
+  }
+
+  const wantsPayOrBook = /\b(pagar|quiero\s+pagar|stripe|carrito|cerrar|reservar\s+ya|enlace\s+directo|formalizar|bloquear)\b/i.test(
+    params.currentMessage
+  );
+  const filledCount = [eventType, city, date, guests, endTime, budgetEur, serviceSet.size > 0 ? 's' : null].filter(Boolean).length;
+  const leadTemp: LeadTemperature =
+    wantsPayOrBook || (Boolean(city) && Boolean(date) && filledCount >= 4)
+      ? 'HOT'
+      : filledCount >= 2
+        ? 'WARM'
+        : 'COLD';
+
+  return {
+    currentPath,
+    vertical,
+    leadTemp,
+    eventType,
+    city,
+    date,
+    guests,
+    endTime,
+    budgetEur,
+    services: [...serviceSet],
+  };
+}
+
+export function buildNextStepQuestion(slots: BookingSlots): string | null {
+  if (slots.vertical === 'B2G') {
+    if (!slots.city) return '¿Para qué ayuntamiento o localidad se planifica el acto?';
+    if (!slots.date) return '¿Qué fecha aproximada tenéis prevista para la programación?';
+    if (!slots.guests) return '¿Qué aforo estimado y tipo de espacio (plaza, teatro o recinto cerrado) prevéis?';
+    if (!slots.budgetEur) return '¿Qué presupuesto orientativo manejáis para esta contratación?';
+    return null;
+  }
+
+  if (!slots.eventType) return '¿Qué tipo de evento estás organizando (boda, celebración familiar o evento de empresa)?';
+  if (!slots.city && !slots.date) return '¿En qué localidad o provincia será y qué fecha aproximada barajáis?';
+  if (!slots.city) return '¿En qué localidad o provincia se celebrará el evento?';
+  if (!slots.date) return '¿Qué fecha aproximada tenéis prevista?';
+  if (slots.services.length === 0 && !slots.budgetEur) {
+    return '¿Qué servicios necesitas (música en directo, fotografía, sonido, finca) o qué presupuesto aproximado tienes en mente?';
+  }
+  if (!slots.guests && !slots.endTime) {
+    return '¿Para cuántos invitados aproximadamente sería y hasta qué hora tenéis previsto cerrar?';
+  }
+  if (!slots.guests) {
+    return '¿Para cuántos invitados aproximadamente sería el evento?';
+  }
+  if (!slots.endTime && !slots.budgetEur) {
+    return '¿Hasta qué hora aproximada tenéis previsto cerrar y qué presupuesto orientativo manejáis?';
+  }
+  if (!slots.endTime) {
+    return '¿Hasta qué hora aproximada tenéis previsto cerrar el evento?';
+  }
+  if (!slots.budgetEur) {
+    return '¿Qué presupuesto orientativo manejáis para encajar las opciones?';
+  }
+  return null;
+}
+
+export function buildContextualActionLinks(slots: BookingSlots): GuidedActionLink[] {
+  const links: GuidedActionLink[] = [];
+
+  if (slots.vertical === 'B2G') {
+    const qs = new URLSearchParams({ vertical: 'ayuntamientos' });
+    if (slots.city) qs.set('provincia', slots.city);
+    if (slots.date) qs.set('fecha', slots.date);
+    if (slots.guests) qs.set('pax', String(slots.guests));
+    links.push({
+      label: 'Solicitar propuesta institucional',
+      href: `/presupuesto?${qs.toString()}`,
+      kind: 'b2g_quote',
+    });
+    links.push({
+      label: 'Ver expediente y cobertura municipal',
+      href: '/b2g',
+      kind: 'b2g_portal',
+    });
+    return links;
+  }
+
+  const budgetQs = new URLSearchParams();
+  if (slots.city) budgetQs.set('provincia', slots.city);
+  if (slots.date) budgetQs.set('fecha', slots.date);
+  if (slots.guests) budgetQs.set('pax', String(slots.guests));
+  if (slots.eventType) budgetQs.set('evento', slots.eventType.toLowerCase());
+  const budgetHref = budgetQs.toString() ? `/presupuesto?${budgetQs.toString()}` : '/presupuesto';
+
+  links.push({
+    label: slots.city ? `Configurar pack completo en ${slots.city}` : 'Configurar pack completo',
+    href: budgetHref,
+    kind: 'pack_configurator',
+  });
+
+  const provQs = new URLSearchParams();
+  if (slots.city) provQs.set('provincia', slots.city);
+  links.push({
+    label: slots.city ? `Elegir servicios pieza a pieza en ${slots.city}` : 'Elegir servicios pieza a pieza',
+    href: provQs.toString() ? `/proveedores?${provQs.toString()}` : '/proveedores',
+    kind: 'piece_by_piece',
+  });
+
+  const wantsMusic = slots.services.some((s) => /m[uú]sica/i.test(s));
+  if (wantsMusic || slots.leadTemp === 'HOT') {
+    const solQs = new URLSearchParams();
+    if (slots.date) solQs.set('date', slots.date);
+    if (slots.city) solQs.set('city', slots.city);
+    links.push({
+      label: slots.date ? `Reservar música en directo (${slots.date})` : 'Reservar música en directo',
+      href: solQs.toString() ? `/reservar/solista?${solQs.toString()}` : '/reservar/solista',
+      kind: 'direct_booking',
+    });
+  }
+
+  return links;
+}
+
+export function buildSlotsSummaryLine(slots: BookingSlots): string {
+  const parts: string[] = [];
+  if (slots.eventType) parts.push(slots.eventType);
+  if (slots.city) parts.push(slots.city);
+  if (slots.date) parts.push(slots.date);
+  if (slots.guests) parts.push(`${slots.guests} invitados`);
+  if (slots.endTime) parts.push(`cierre ${slots.endTime}`);
+  if (slots.budgetEur) parts.push(`presupuesto ~${slots.budgetEur.toLocaleString('es-ES')} €`);
+  if (slots.services.length > 0) parts.push(`servicios: ${slots.services.join(', ')}`);
+  return parts.join(' · ');
+}
+
+export function buildGuidedReplyFromSlots(params: {
+  slots: BookingSlots;
+  currentMessage: string;
+}): { reply: string; actionLinks: GuidedActionLink[] } {
+  const { slots, currentMessage } = params;
+  const summary = buildSlotsSummaryLine(slots);
+  const actionLinks = buildContextualActionLinks(slots);
+  const nextQuestion = buildNextStepQuestion(slots);
+
+  if (slots.vertical === 'B2G') {
+    const head = summary
+      ? `Datos registrados para tu expediente institucional (${summary}).`
+      : 'Atención técnica e institucional para ayuntamientos y administraciones públicas.';
+    const body =
+      `Preparamos presupuesto cerrado por escrito (techo de contratación directa hasta ${SAFE_LCSP_CEILING_EUR.toLocaleString('es-ES')} €) con equipo técnico propio, documentación fiscal y coordinación con el recinto.`;
+    const tail = nextQuestion
+      ? nextQuestion
+      : `Ya tienes los accesos listos abajo para configurar el expediente o hablar directamente con nuestra Centralita (${CENTRALITA_EAR_OS}).`;
+    return {
+      reply: `${head}\n\n${body}\n\n${tail}`,
+      actionLinks,
+    };
+  }
+
+  const asksPacksOrPieces = /\b(pack|packs|pieza\s+a\s+pieza|uno\s+a\s+uno|carrito|a[nñ]ad|opciones)\b/i.test(currentMessage);
+  const asksPay = /\b(pagar|quiero\s+pagar|stripe|enlace\s+directo|cerrar|formalizar|reservar\s+ya)\b/i.test(currentMessage);
+  const depositPctLabel = Math.round(RESERVA_BLOQUEO_PCT * 100);
+
+  if (asksPay) {
+    const reply =
+      `Tengo todos los datos anotados (${summary}).\n\n` +
+      `Tienes dos caminos inmediatos para formalizarlo ahora mismo:\n` +
+      `• **Reserva directa de música en directo (solista con señal del ${depositPctLabel} % deducible)** usando el botón de reserva con tu fecha ya preseleccionada.\n` +
+      `• **Pack multi-servicio o selección pieza a pieza** (${slots.services.join(' + ') || 'servicios a medida'}) desde el configurador de presupuesto con tus datos cargados.\n\n` +
+      `Si prefieres validación humana inmediata antes de pagar, nuestra Centralita (${CENTRALITA_EAR_OS}) te atiende al instante.`;
+    return { reply, actionLinks };
+  }
+
+  if (asksPacksOrPieces) {
+    const reply =
+      `Con tus datos guardados (${summary}), puedes avanzar de dos formas sin empezar de cero:\n` +
+      `1. **Pack coordinado** (combinando ${slots.services.join(' + ') || 'música y producción'} bajo un mismo presupuesto ajustado a tu horquilla).\n` +
+      `2. **Selección pieza a pieza** en nuestro catálogo filtrado${slots.city ? ` para ${slots.city}` : ''}, eligiendo cada proveedor uno a uno.\n\n` +
+      `Usa los botones de abajo para abrir directamente la opción que prefieras o dime si quieres reservar ya la música en directo.`;
+    return { reply, actionLinks };
+  }
+
+  const reply = nextQuestion
+    ? `Perfecto, ya tengo anotado: ${summary}.\n\n${nextQuestion}`
+    : `Perfecto, ya tengo el expediente completo (${summary}).\n\nPuedes abrir ahora tu configurador de pack, elegir proveedores pieza a pieza o pasar directo a la reserva con los botones de abajo.`;
+
+  return { reply, actionLinks };
+}

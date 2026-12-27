@@ -23,7 +23,13 @@ import {
   Filter,
   Sparkles
 } from 'lucide-react';
-import { DEPOSITO_STRIPE_EUR, LOGISTICA_EUR_PER_KM, LOGISTICA_KM_EXENTOS, LOGISTICA_KM_HOTEL, SUPLEMENTO_HOTEL_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  RESERVA_BLOQUEO_PCT,
+  SUPLEMENTO_HOTEL_EUR,
+} from '@/lib/constants/ear-os-ssot';
 
 import { ARTIST_FORMATS, DEFAULT_ARTIST_PROFILE_ID } from '@/lib/reservar/solista-catalog';
 import {
@@ -96,9 +102,20 @@ export default function SolistaReservationPage() {
     };
   }, []);
 
-  // Advanced Calendar State (fechas futuras vigentes)
+  // Advanced Calendar State (fechas futuras vigentes; sincronizado con ?date= / ?fecha=)
   const [selectedMonth, setSelectedMonth] = useState<number>(initialFutureDate.month);
   const [selectedDate, setSelectedDate] = useState<string>(initialFutureDate.iso);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const qsDate = (params.get('date') || params.get('fecha') || '').trim().slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(qsDate)) {
+      setSelectedDate(qsDate);
+      const parsedMonth = Number.parseInt(qsDate.slice(5, 7), 10);
+      if (parsedMonth >= 1 && parsedMonth <= 12) setSelectedMonth(parsedMonth);
+    }
+  }, []);
   const [dayTypeFilter, setDayTypeFilter] = useState<'all' | 'weekends' | 'high_demand'>('all');
 
   // S-Class Multi-Artist Selection State
@@ -240,7 +257,6 @@ export default function SolistaReservationPage() {
 
   // Base constants sincronizados con el artista seleccionado
   const BASE_RATE = selectedArtist.baseRate;
-  const DEPOSIT = DEPOSITO_STRIPE_EUR;
   const KM_RATE = LOGISTICA_EUR_PER_KM;
   const FREE_KM = LOGISTICA_KM_EXENTOS;
   const HOTEL_FEE = SUPLEMENTO_HOTEL_EUR;
@@ -261,6 +277,8 @@ export default function SolistaReservationPage() {
 
   const hotelCost = requiresHotel ? HOTEL_FEE : 0;
   const totalCost = BASE_RATE + logisticsCost + hotelCost;
+  const depositCents = Math.round(Math.round(totalCost * 100) * RESERVA_BLOQUEO_PCT);
+  const DEPOSIT = depositCents / 100;
 
   const whatsappPhone = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "34693693048";
 
@@ -1099,14 +1117,33 @@ export default function SolistaReservationPage() {
               </div>
 
               {/* SELECTED DATE CARD */}
-              <div className="bg-[#111] border border-white/10 rounded-xl p-4 mb-6">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block mb-1">
+              <div className="bg-[#111] border border-white/10 rounded-xl p-4 mb-6 space-y-3">
+                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">
                   Fecha Seleccionada para Bloqueo:
                 </span>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={16} className="text-[#BDBAB3]" />
                   <strong className="text-sm text-white capitalize">{formattedSelectedDate}</strong>
                 </div>
+                <label className="block text-[11px] font-mono text-zinc-400">
+                  Elegir fecha exacta:
+                  <input
+                    id="solista-date-input"
+                    name="fecha"
+                    type="date"
+                    value={selectedDate}
+                    min={new Date().toISOString().slice(0, 10)}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      if (/^\d{4}-\d{2}-\d{2}$/.test(next)) {
+                        setSelectedDate(next);
+                        const m = Number.parseInt(next.slice(5, 7), 10);
+                        if (m >= 1 && m <= 12) setSelectedMonth(m);
+                      }
+                    }}
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#050505] px-3 py-2 text-xs text-white focus:border-[#FFEEC8] focus:outline-none"
+                  />
+                </label>
               </div>
 
               {/* BUDGET BREAKDOWN */}
@@ -1139,11 +1176,11 @@ export default function SolistaReservationPage() {
               {/* DEPOSIT CARD */}
               <div className="mb-8 rounded-xl border border-[#BDBAB3]/20 bg-[#050505] p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0 text-sm font-bold text-white">Depósito Vinculante de Reserva (precio garantizado)</span>
+                  <span className="min-w-0 text-sm font-bold text-white">Señal de Reserva (50 % deducible)</span>
                   <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#BDBAB3]">{DEPOSIT.toFixed(2)} €</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-zinc-400">
-                  Pago seguro oficial vía Stripe. El abono de este depósito formaliza el bloqueo exclusivo de tu fecha en nuestro calendario oficial. <strong className="text-white">100% deducible del importe total:</strong> los {DEPOSITO_STRIPE_EUR.toFixed(0)} € se descuentan íntegros de la liquidación final el día del evento.
+                  Pago seguro oficial vía Stripe. El abono de esta señal del 50 % formaliza el bloqueo exclusivo de tu fecha en nuestro calendario oficial. <strong className="text-white">100 % deducible del importe total:</strong> los {DEPOSIT.toFixed(2)} € se descuentan íntegros de la liquidación final el día del evento.
                 </p>
               </div>
 
@@ -1184,7 +1221,7 @@ export default function SolistaReservationPage() {
                   disabled={depositLoading}
                   className="mb-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B76B8] px-4 py-4 text-center text-xs font-bold leading-tight tracking-wide text-white shadow-[0_0_20px_rgba(37,141,205,0.3)] transition-all hover:scale-[1.02] hover:bg-[#155E90] active:scale-[0.98] disabled:bg-[#155E90] disabled:opacity-100 disabled:cursor-not-allowed sm:text-sm"
                 >
-                  {depositLoading ? 'Asegurando bloqueo inmutable…' : 'RESERVAR FECHA CON precio garantizado (100 € DEDUCIBLES)'} <ArrowRight size={18} className="shrink-0" />
+                  {depositLoading ? 'Asegurando bloqueo exclusivo…' : `RESERVAR FECHA (${DEPOSIT.toFixed(0)} € · 50 % DEDUCIBLE)`} <ArrowRight size={18} className="shrink-0" />
                 </button>
               </div>
 

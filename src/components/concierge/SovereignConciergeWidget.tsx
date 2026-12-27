@@ -42,6 +42,7 @@ import { buildClientWhatsAppHandoffUrl } from '@/lib/whatsapp/client-handoff';
 import { resolveVoiceProfile, type VoiceProfile } from '@/lib/voice/voice-profile-engine';
 import { primeSpeechSynthesis, speakNatural, stopSpeaking } from '@/lib/voice/naturalVoice';
 import { useCart, type ExtendedServiceCategory } from '@/components/checkout/CartContext';
+import type { BookingSlots } from '@/lib/agents/bookingSlotsEngine';
 
 const CLEAN_PHONE: string = CENTRALITA_EAR_OS.replace(/\D/g, '');
 
@@ -63,6 +64,11 @@ interface ChatMessage {
     label: string;
     prompt?: string;
     href?: string;
+  }>;
+  actionLinks?: Array<{
+    label: string;
+    href: string;
+    kind?: string;
   }>;
   action?: {
     type: 'whatsapp' | 'dossier' | 'date_picker' | 'scraper' | 'add_to_cart';
@@ -121,6 +127,7 @@ interface WindowWithSpeechRecognition extends Window {
 }
 
 const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
+const TRUNCATED_MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/\S+|\/\S*)$/;
 
 function renderMessageTextWithLinks(text: string): React.ReactNode {
   const nodes: React.ReactNode[] = [];
@@ -128,19 +135,58 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
   let match: RegExpExecArray | null;
   const regex = new RegExp(MARKDOWN_LINK_REGEX.source, 'g');
 
+  const pushCleanTail = (tail: string, keyPrefix: string) => {
+    const truncated = TRUNCATED_MARKDOWN_LINK_REGEX.exec(tail);
+    if (!truncated) {
+      if (tail) nodes.push(tail);
+      return;
+    }
+    const before = tail.slice(0, truncated.index);
+    if (before) nodes.push(before);
+    const label = truncated[1].trim();
+    const rawHref = truncated[2].trim();
+    const isWa = /^https:\/\/wa\.me\/\d+/i.test(rawHref);
+    const safeHref = isWa
+      ? `https://wa.me/${CLEAN_PHONE}`
+      : rawHref.startsWith('/')
+        ? rawHref
+        : null;
+    if (safeHref) {
+      const isExternal = /^https?:\/\//i.test(safeHref);
+      nodes.push(
+        <a
+          key={`${keyPrefix}-trunc-${truncated.index}`}
+          href={safeHref}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-2.5 py-1 text-xs font-semibold text-[#FFEEC8] no-underline transition-colors hover:bg-[#FFEEC8]/25"
+        >
+          {label}
+        </a>
+      );
+    } else if (label) {
+      nodes.push(label);
+    }
+  };
+
   while ((match = regex.exec(text)) !== null) {
     const [fullMatch, label, href] = match;
     if (match.index > lastIndex) {
       nodes.push(text.slice(lastIndex, match.index));
     }
     const isExternal = /^https?:\/\//i.test(href);
+    const isCtaStyle = /^https:\/\/wa\.me\//i.test(href) || /reservar|presupuesto|bloquear|solicitar|confirmar|whatsapp/i.test(label);
     nodes.push(
       <a
         key={`md-link-${match.index}-${href}`}
         href={href}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
-        className="font-semibold text-[#FFEEC8] underline underline-offset-2 transition-colors hover:text-[#ffe066]"
+        className={
+          isCtaStyle
+            ? 'mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/45 bg-[#FFEEC8]/15 px-2.5 py-1 text-xs font-semibold text-[#FFEEC8] no-underline transition-colors hover:bg-[#FFEEC8]/25'
+            : 'font-semibold text-[#FFEEC8] underline underline-offset-2 transition-colors hover:text-[#ffe066]'
+        }
       >
         {label}
       </a>
@@ -149,10 +195,14 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
   }
 
   if (lastIndex === 0) {
+    if (TRUNCATED_MARKDOWN_LINK_REGEX.test(text)) {
+      pushCleanTail(text, 'solo');
+      return nodes;
+    }
     return text;
   }
   if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
+    pushCleanTail(text.slice(lastIndex), 'tail');
   }
   return nodes;
 }
@@ -291,6 +341,7 @@ export function SovereignConciergeWidget({
   // Conversational Chat State
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const messagesRef = useRef<ChatMessage[]>([]);
+  const bookingSlotsRef = useRef<BookingSlots | null>(null);
   const sessionIdRef = useRef<string>('');
   const lastGreetingRouteRef = useRef<string | null>(null);
   const [dismissedTopics, setDismissedTopics] = useState<string[]>([]);
@@ -332,33 +383,25 @@ export function SovereignConciergeWidget({
     entityName: null,
     category: null,
   });
-  const [homeScrollPassed, setHomeScrollPassed] = useState<boolean>(pathname !== '/');
   const isAdminSurface = pathname.startsWith('/admin');
 
   useEffect(() => {
-    if (pathname !== '/') {
-      setHomeScrollPassed(true);
-      return;
+    if (typeof window === 'undefined' || isAdminSurface) return;
+    try {
+      const raw = window.sessionStorage.getItem('ear_booking_slots_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw) as BookingSlots;
+        if (parsed && typeof parsed === 'object') {
+          bookingSlotsRef.current = parsed;
+        }
+      }
+    } catch {
+      // Silencio si sessionStorage está restringido
     }
-    const checkScroll = () => {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const hasWarmLead =
-        typeof window !== 'undefined' &&
-        (window.sessionStorage.getItem('ear_lead_temp') === 'medium' ||
-          window.sessionStorage.getItem('ear_lead_temp') === 'high');
-      setHomeScrollPassed(window.scrollY / maxScroll >= 0.4 || hasWarmLead);
-    };
-    checkScroll();
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    return () => window.removeEventListener('scroll', checkScroll);
-  }, [pathname]);
+  }, [isAdminSurface]);
 
   useEffect(() => {
     const onOpenRequest = () => {
-      setHomeScrollPassed(true);
       setIsOpen(true);
     };
     window.addEventListener('ear:open-concierge', onOpenRequest);
@@ -715,6 +758,7 @@ export function SovereignConciergeWidget({
             message: q,
             sessionId: sessionIdRef.current || undefined,
             history: historyPayload,
+            bookingSlots: bookingSlotsRef.current ?? undefined,
             pathname,
             adminAssistantMode: isAdminSurface,
             activeEntity: {
@@ -727,6 +771,19 @@ export function SovereignConciergeWidget({
 
         if (res.ok) {
           const data = await res.json();
+          if (data.bookingSlots && typeof data.bookingSlots === 'object') {
+            bookingSlotsRef.current = data.bookingSlots as BookingSlots;
+            if (typeof window !== 'undefined' && !isAdminSurface) {
+              try {
+                window.sessionStorage.setItem(
+                  'ear_booking_slots_v1',
+                  JSON.stringify(data.bookingSlots)
+                );
+              } catch {
+                // Silencio si sessionStorage está restringido
+              }
+            }
+          }
           if (typeof data.sessionId === 'string' && data.sessionId.trim()) {
             sessionIdRef.current = data.sessionId.trim();
             if (typeof window !== 'undefined') {
@@ -793,12 +850,25 @@ export function SovereignConciergeWidget({
               }
             }
 
+            const structuredActionLinks: ChatMessage['actionLinks'] = Array.isArray(data.actionLinks)
+              ? data.actionLinks
+                  .filter(
+                    (item: unknown): item is { label: string; href: string; kind?: string } =>
+                      Boolean(item) &&
+                      typeof item === 'object' &&
+                      typeof (item as { label?: unknown }).label === 'string' &&
+                      typeof (item as { href?: unknown }).href === 'string'
+                  )
+                  .slice(0, 4)
+              : undefined;
+
             const assistantMsg: ChatMessage = {
               id: `assistant-${Date.now()}`,
               role: 'assistant',
               text: data.reply,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
               quickOptions: Array.isArray(data.quickOptions) ? data.quickOptions : undefined,
+              actionLinks: structuredActionLinks && structuredActionLinks.length > 0 ? structuredActionLinks : undefined,
               action:
                 Array.isArray(data.multiService?.matches) && data.multiService.matches.length > 0
                   ? {
@@ -806,7 +876,9 @@ export function SovereignConciergeWidget({
                       label: `Ir a presupuesto (${data.multiService.totalEstimatedEur?.toLocaleString('es-ES') ?? ''} €)`,
                       url: '/presupuesto',
                     }
-                  : resolvedAction,
+                  : structuredActionLinks && structuredActionLinks.length > 0
+                    ? undefined
+                    : resolvedAction,
             };
             setMessages((prev) => {
               const next = [...prev, assistantMsg];
@@ -882,10 +954,9 @@ export function SovereignConciergeWidget({
     }
   }, [notifyWebhook, pathname, isInsigniaSurface]);
 
-  // Ocultar completamente en /portal/*, /login/* y /panel/*; visible en /admin/* en modo CEO y en público tras >=40% scroll o lead templado
+  // Ocultar completamente en /portal/*, /login/* y /panel/*; visible de inmediato en escritorio y móvil 390x844
   if (
     !mounted ||
-    (!isAdminSurface && !homeScrollPassed && !isOpen) ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/portal')
@@ -897,8 +968,8 @@ export function SovereignConciergeWidget({
     <div
       className={
         isOpen
-          ? 'fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none'
-          : 'fixed bottom-[calc(var(--ear-dock-h,5rem)+0.75rem)] lg:bottom-6 right-0 sm:right-6 z-[85] flex flex-col items-end select-none pointer-events-none'
+          ? 'fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
+          : 'fixed bottom-[calc(var(--ear-dock-h,5rem)+6.5rem)] lg:bottom-6 right-0 sm:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
       }
     >
       {/* ─── MODAL CONCIERGE VARENO ─── */}
@@ -935,6 +1006,15 @@ export function SovereignConciergeWidget({
                   };
                   setMessages([resetMsg]);
                   messagesRef.current = [resetMsg];
+                  bookingSlotsRef.current = null;
+                  if (typeof window !== 'undefined') {
+                    try {
+                      window.sessionStorage.removeItem('ear_booking_slots_v1');
+                      window.sessionStorage.removeItem('ear_concierge_history_v1');
+                    } catch {
+                      // Silencio
+                    }
+                  }
                   setInputQuery('');
                 }}
                 className="ml-auto mr-2 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-[#F4F1EA]/80 hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] transition-colors"
@@ -1083,6 +1163,50 @@ export function SovereignConciergeWidget({
                           {opt.label}
                         </button>
                       ))}
+                    </div>
+                  )}
+
+                  {Array.isArray(m.actionLinks) && m.actionLinks.length > 0 && (
+                    <div className="mt-2.5 flex flex-col gap-1.5 border-t border-white/[0.08] pt-2.5">
+                      {m.actionLinks.map((link) => {
+                        const isExternal = /^https?:\/\//i.test(link.href);
+                        const isWhatsapp = /^https:\/\/wa\.me\//i.test(link.href);
+                        if (isExternal) {
+                          return (
+                            <a
+                              key={`${link.href}-${link.label}`}
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex w-full items-center justify-between rounded-[2px] border px-2.5 py-2 text-[11px] font-semibold transition-colors ${
+                                isWhatsapp
+                                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+                                  : 'border-[#FFEEC8]/40 bg-[#FFEEC8]/15 text-[#FFEEC8] hover:bg-[#FFEEC8]/25'
+                              }`}
+                            >
+                              <span className="flex items-center gap-1.5">
+                                {isWhatsapp ? <MessageSquare size={13} /> : <ArrowRight size={13} />}
+                                {link.label}
+                              </span>
+                              <ArrowRight size={13} />
+                            </a>
+                          );
+                        }
+                        return (
+                          <button
+                            key={`${link.href}-${link.label}`}
+                            type="button"
+                            onClick={() => {
+                              setIsOpen(false);
+                              router.push(link.href);
+                            }}
+                            className="flex w-full items-center justify-between rounded-[2px] border border-[#FFEEC8]/45 bg-[#FFEEC8]/15 px-2.5 py-2 text-left text-[11px] font-semibold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/25"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowRight size={13} className="shrink-0" />
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
 

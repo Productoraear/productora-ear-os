@@ -4,7 +4,10 @@ import crypto from 'crypto';
 import { z } from 'zod';
 import { checkDateAvailability, lockDateAtomically, unlockDateAtomically } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
-import { DEPOSITO_STRIPE_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  MAX_TOTAL_ESTIMADO_EUR,
+  RESERVA_BLOQUEO_PCT,
+} from '@/lib/constants/ear-os-ssot';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { LANDING_CLUSTERS, sanitizeLandingSlug } from '@/lib/reservar/landing-attribution';
 import {
@@ -22,9 +25,6 @@ import {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Depósito vinculante en céntimos, derivado del SSOT inmutable (100,00 € → 10000 cts).
-// Prohibido hardcodear: DEPOSITO_STRIPE_EUR es la única fuente de verdad.
-const DEPOSIT_CENTS = Math.round(DEPOSITO_STRIPE_EUR * 100);
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://productoraear.com';
 
 // ── BLINDAJE DE ENTRADA (OWASP ASVS L3) ─────────────────────────────────────
@@ -57,6 +57,7 @@ interface SanitizedDepositRequest {
   distanciaKm: number;
   horaFin: string;
   totalEstimado: number;
+  totalCents: number;
   artistProfileId?: string;
   idempotencyKey?: string;
   /** Slug de la landing de origen (atribución comercial, OWASP-safe). */
@@ -241,6 +242,7 @@ function parseDepositRequest(rawBody: unknown): SanitizedDepositRequest | Deposi
     // El importe que viaja a Stripe y a la BD es el CANÓNICO recalculado, no el
     // que declaró el navegador (ambos ya coinciden al céntimo tras el guard).
     totalEstimado: canonico.totalEur,
+    totalCents: canonico.totalCents,
     artistProfileId: sanitizeToken(body.artistProfileId, 1, 64) ?? canonico.formato.id,
     idempotencyKey: sanitizeToken(body.idempotencyKey, 8, 128),
     landingSlug,
@@ -266,6 +268,7 @@ interface SolistaDepositSuccessPayload {
   readonly idempotencyUuidV5: string;
   readonly depositCents: number;
   readonly fecha: string;
+  readonly checkoutTitle: string;
   readonly landingSlug: string;
   readonly landingCluster: string;
 }
@@ -358,12 +361,17 @@ export async function POST(req: NextRequest) {
       distanciaKm,
       horaFin,
       totalEstimado,
+      totalCents,
       artistProfileId,
       idempotencyKey,
       landingSlug,
       landingCluster,
       landingFormatId,
     } = parsed;
+
+    // Sutura Comercial (SSOT): 50 % exacto en céntimos enteros (sin floats ni Math.min).
+    const depositCents = Math.round(totalCents * RESERVA_BLOQUEO_PCT);
+    const depositEur = depositCents / 100;
 
     // Atribución lista para persistir: cadena vacía = sin procedencia declarada.
     const attributionSlug = landingSlug ?? '';
@@ -377,7 +385,7 @@ export async function POST(req: NextRequest) {
     const orderId = `EAR-SOLISTA-${idempotencyKey ?? Date.now()}`;
     const priceLockHash = crypto
       .createHash('sha256')
-      .update(`${orderId}-${DEPOSIT_CENTS}-${fecha}-${stripeSecret}`)
+      .update(`${orderId}-${depositCents}-${fecha}-${stripeSecret}`)
       .digest('hex');
     const priceLockRef = { idempotencyKey: priceLockHash };
 
@@ -390,13 +398,13 @@ export async function POST(req: NextRequest) {
       entityId: lockHolder,
       operation: `solista_deposit:${operationScopeToken}`,
       eventDateIso: fecha,
-      amountCents: DEPOSIT_CENTS,
+      amountCents: depositCents,
       currency: 'EUR',
       metadata: {
         formato,
         distanciaKm,
         horaFin,
-        totalEstimadoCents: Math.round(totalEstimado * 100),
+        totalEstimadoCents: totalCents,
       },
     };
     const expectedUuidV5 = deriveIdempotencyUuidV5(idempotencyRequest);
@@ -454,7 +462,7 @@ export async function POST(req: NextRequest) {
           stripeSessionId: lockTicket,
           priceLockSha256: lockSha256,
           totalAmountEur: totalEstimado > 0 ? totalEstimado : undefined,
-          depositAmountEur: DEPOSITO_STRIPE_EUR,
+          depositAmountEur: depositEur,
           status: 'PENDING_DEPOSIT',
           location: `Reserva ${formato} · ${distanciaKm} km`,
         });
@@ -489,6 +497,7 @@ export async function POST(req: NextRequest) {
           }
         };
 
+        const checkoutTitle = `Señal de Reserva (50 %) — ${formato === 'mariachi' ? 'Mariachi de Gala' : 'Solista Edwin Agudelo'}`;
         let session: Stripe.Checkout.Session;
         try {
           session = await stripeClient.checkout.sessions.create(
@@ -502,24 +511,24 @@ export async function POST(req: NextRequest) {
                   price_data: {
                     currency: 'eur',
                     product_data: {
-                      name: `Depósito Vinculante de Reserva — ${formato === 'mariachi' ? 'Mariachi de Gala' : 'Solista S-Class'}`,
-                      description: `Bloqueo inmutable de fecha ${fecha} · Distancia ${distanciaKm} km · Fin ~${horaFin || 'N/D'} · Presupuesto total ${totalEstimado || 0} €`,
+                      name: checkoutTitle,
+                      description: `Bloqueo exclusivo de fecha ${fecha} · Distancia ${distanciaKm} km · Fin ~${horaFin || 'N/D'} · Presupuesto total ${totalEstimado || 0} €`,
                     },
-                    unit_amount: DEPOSIT_CENTS,
+                    unit_amount: depositCents,
                   },
                   quantity: 1,
                 },
               ],
               metadata: {
                 orderId,
-                tipo: 'DEPOSITO_SOLISTA_S_CLASS',
+                tipo: 'DEPOSITO_SOLISTA_50_PCT',
                 fecha,
                 formato,
                 distanciaKm: String(distanciaKm),
                 horaFin,
                 totalEstimado: String(totalEstimado),
                 artistProfileId: artistProfileId ?? '',
-                depositCents: String(DEPOSIT_CENTS),
+                depositCents: String(depositCents),
                 idempotencyKey: idempotencyKey ?? '',
                 idempotencyUuidV5: stripeIdempotencyKey,
                 priceLockIdempotencyRef: priceLockRef.idempotencyKey,
@@ -549,7 +558,7 @@ export async function POST(req: NextRequest) {
           distanciaKm,
           horaFin,
           totalEstimado,
-          depositCents: DEPOSIT_CENTS,
+          depositCents,
           artistProfileId: artistProfileId ?? '',
           idempotencyKey: idempotencyKey ?? '',
           // Atribución: n8n recibe de qué landing vino el dinero (cero leads huérfanos).
@@ -579,8 +588,9 @@ export async function POST(req: NextRequest) {
           orderId,
           priceLockHash,
           idempotencyUuidV5: stripeIdempotencyKey,
-          depositCents: DEPOSIT_CENTS,
+          depositCents,
           fecha,
+          checkoutTitle,
           landingSlug: attributionSlug,
           landingCluster: attributionCluster,
         };
