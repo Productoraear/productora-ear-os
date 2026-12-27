@@ -64,8 +64,9 @@ const DEFAULT_METRIC_BINDINGS: ReadonlyArray<{
 
 function isMissingTableError(error: unknown): boolean {
   return (
-    error instanceof Prisma.PrismaClientKnownRequestError &&
-    (error.code === 'P2021' || error.code === 'P2022')
+    (error instanceof Prisma.PrismaClientKnownRequestError &&
+      (error.code === 'P2021' || error.code === 'P2022')) ||
+    error instanceof Prisma.PrismaClientInitializationError
   );
 }
 
