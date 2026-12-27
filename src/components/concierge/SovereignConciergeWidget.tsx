@@ -69,6 +69,19 @@ interface ChatMessage {
     label: string;
     href: string;
     kind?: string;
+    category?: string;
+    cartItem?: {
+      id: string;
+      name: string;
+      category: string;
+      providerId?: string;
+      providerSlug?: string;
+      providerName?: string;
+      unitPriceEur: number;
+      depositPct?: number;
+      availabilityStatus?: 'CONFIRMED' | 'PENDING_PROVIDER';
+      description?: string;
+    };
   }>;
   action?: {
     type: 'whatsapp' | 'dossier' | 'date_picker' | 'scraper' | 'add_to_cart';
@@ -853,13 +866,32 @@ export function SovereignConciergeWidget({
             const structuredActionLinks: ChatMessage['actionLinks'] = Array.isArray(data.actionLinks)
               ? data.actionLinks
                   .filter(
-                    (item: unknown): item is { label: string; href: string; kind?: string } =>
+                    (
+                      item: unknown
+                    ): item is {
+                      label: string;
+                      href: string;
+                      kind?: string;
+                      category?: string;
+                      cartItem?: {
+                        id: string;
+                        name: string;
+                        category: string;
+                        providerId?: string;
+                        providerSlug?: string;
+                        providerName?: string;
+                        unitPriceEur: number;
+                        depositPct?: number;
+                        availabilityStatus?: 'CONFIRMED' | 'PENDING_PROVIDER';
+                        description?: string;
+                      };
+                    } =>
                       Boolean(item) &&
                       typeof item === 'object' &&
                       typeof (item as { label?: unknown }).label === 'string' &&
                       typeof (item as { href?: unknown }).href === 'string'
                   )
-                  .slice(0, 4)
+                  .slice(0, 6)
               : undefined;
 
             const assistantMsg: ChatMessage = {
@@ -1169,6 +1201,39 @@ export function SovereignConciergeWidget({
                   {Array.isArray(m.actionLinks) && m.actionLinks.length > 0 && (
                     <div className="mt-2.5 flex flex-col gap-1.5 border-t border-white/[0.08] pt-2.5">
                       {m.actionLinks.map((link) => {
+                        if (link.kind === 'add_to_cart' && link.cartItem) {
+                          return (
+                            <button
+                              key={`${link.href}-${link.label}-cart`}
+                              type="button"
+                              onClick={() => {
+                                addItem({
+                                  id: link.cartItem!.id,
+                                  name: link.cartItem!.name,
+                                  category: link.cartItem!.category as ExtendedServiceCategory,
+                                  providerId: link.cartItem!.providerId,
+                                  providerSlug: link.cartItem!.providerSlug,
+                                  providerName: link.cartItem!.providerName,
+                                  unitPriceEur: link.cartItem!.unitPriceEur,
+                                  depositPct: link.cartItem!.depositPct ?? 30,
+                                  availabilityStatus:
+                                    link.cartItem!.availabilityStatus ?? 'PENDING_PROVIDER',
+                                  description: link.cartItem!.description,
+                                  quantity: 1,
+                                });
+                                setIsOpen(false);
+                                setCartOpen(true);
+                              }}
+                              className="flex w-full items-center justify-between rounded-[2px] border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-2 text-left text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/25 cursor-pointer"
+                            >
+                              <span className="flex items-center gap-1.5">
+                                <ShoppingCart size={13} className="shrink-0" />
+                                {link.label}
+                              </span>
+                              <ArrowRight size={13} className="shrink-0" />
+                            </button>
+                          );
+                        }
                         const isExternal = /^https?:\/\//i.test(link.href);
                         const isWhatsapp = /^https:\/\/wa\.me\//i.test(link.href);
                         if (isExternal) {

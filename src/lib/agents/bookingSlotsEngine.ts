@@ -19,12 +19,28 @@ export interface BookingSlots {
   endTime: string | null;
   budgetEur: number | null;
   services: string[];
+  explicitSolistaRequested?: boolean;
+}
+
+export interface GuidedActionCartItem {
+  id: string;
+  name: string;
+  category: string;
+  providerId?: string;
+  providerSlug?: string;
+  providerName?: string;
+  unitPriceEur: number;
+  depositPct: number;
+  availabilityStatus: 'CONFIRMED' | 'PENDING_PROVIDER';
+  description?: string;
 }
 
 export interface GuidedActionLink {
   label: string;
   href: string;
   kind: string;
+  category?: string;
+  cartItem?: GuidedActionCartItem;
 }
 
 export const BookingSlotsInputSchema = z
@@ -39,6 +55,7 @@ export const BookingSlotsInputSchema = z
     endTime: z.string().max(16).nullable().optional(),
     budgetEur: z.number().min(0).max(500000).nullable().optional(),
     services: z.array(z.string().max(60)).max(12).optional(),
+    explicitSolistaRequested: z.boolean().optional(),
   })
   .strict();
 
@@ -75,13 +92,26 @@ const KNOWN_CITIES: ReadonlyArray<string> = [
 ];
 
 const SERVICE_PATTERNS: ReadonlyArray<{ label: string; regex: RegExp }> = [
-  { label: 'Música', regex: /\b(m[uú]sica|mariachi|mariachis|solista|grupo|orquesta|dj|cantante|banda|serenata)\b/i },
+  { label: 'DJ', regex: /\b(dj|djs|discom[oó]vil|pinchadiscos)\b/i },
+  { label: 'Música', regex: /\b(m[uú]sica|mariachi|mariachis|solista|grupo|orquesta|cantante|banda|serenata)\b/i },
   { label: 'Fotografía', regex: /\b(foto|fotograf[ií]a|fot[oó]grafo|v[ií]deo|vide[oó]grafo|reportaje)\b/i },
   { label: 'Sonido', regex: /\b(sonido|altavoces|equipo\s+de\s+sonido|iluminaci[oó]n|escenario|microfon[ií]a)\b/i },
   { label: 'Finca', regex: /\b(finca|sal[oó]n|restaurante|espacio|recinto|hacienda|palacio)\b/i },
   { label: 'Catering', regex: /\b(catering|banquete|men[uú]|paella|brasas|cocktail|c[oó]ctel)\b/i },
   { label: 'Coordinación', regex: /\b(coordinaci[oó]n|wedding\s+planner|producci[oó]n\s+integral|organizar)\b/i },
 ];
+
+export const SERVICE_CATEGORY_MAP: Record<string, { slug: string; label: string; cartCategory: string }> = {
+  Fotografía: { slug: 'fotografia', label: 'Fotografía', cartCategory: 'fotografia_video' },
+  Finca: { slug: 'fincas', label: 'Fincas y espacios', cartCategory: 'finca' },
+  DJ: { slug: 'dj', label: 'DJs', cartCategory: 'sonido_audiovisual' },
+  Catering: { slug: 'catering', label: 'Catering', cartCategory: 'catering_gastronomia' },
+  Sonido: { slug: 'sonido', label: 'Sonido e iluminación', cartCategory: 'sonido_audiovisual' },
+  Música: { slug: 'musica', label: 'Música en directo', cartCategory: 'artista' },
+  Coordinación: { slug: 'wedding-planner', label: 'Coordinación', cartCategory: 'coordinador_boda' },
+};
+
+const EXPLICIT_SOLISTA_REGEX = /\b(solista|edwin|agudelo|tenor|cantante\s+solista)\b/i;
 
 export function resolveVerticalFromPathAndText(
   pathname: string,
@@ -238,6 +268,7 @@ export function mergeBookingSlots(params: {
   let guests = incoming.guests ?? null;
   let endTime = incoming.endTime ?? null;
   let budgetEur = incoming.budgetEur ?? null;
+  let explicitSolistaRequested = Boolean(incoming.explicitSolistaRequested);
   const serviceSet = new Set<string>(incoming.services ?? []);
 
   for (const txt of userTexts) {
@@ -247,6 +278,9 @@ export function mergeBookingSlots(params: {
     guests = extractGuests(txt) ?? guests;
     endTime = extractEndTime(txt) ?? endTime;
     budgetEur = extractBudgetEur(txt) ?? budgetEur;
+    if (EXPLICIT_SOLISTA_REGEX.test(txt)) {
+      explicitSolistaRequested = true;
+    }
     for (const s of extractServices(txt)) {
       serviceSet.add(s);
     }
@@ -286,6 +320,7 @@ export function mergeBookingSlots(params: {
     endTime,
     budgetEur,
     services: [...serviceSet],
+    explicitSolistaRequested,
   };
 }
 
@@ -344,11 +379,31 @@ export function buildContextualActionLinks(slots: BookingSlots): GuidedActionLin
     return links;
   }
 
+  const mappedServices = slots.services
+    .map((s) => ({ raw: s, meta: SERVICE_CATEGORY_MAP[s] }))
+    .filter((entry): entry is { raw: string; meta: { slug: string; label: string; cartCategory: string } } => Boolean(entry.meta));
+
+  // Enlaces dinámicos por categoría pedida (cero sesgo a /reservar/solista)
+  for (const { meta } of mappedServices.slice(0, 3)) {
+    const provQs = new URLSearchParams();
+    if (slots.city) provQs.set('provincia', slots.city);
+    provQs.set('categoria', meta.slug);
+    links.push({
+      label: slots.city ? `Ver ${meta.label} en ${slots.city}` : `Ver ${meta.label}`,
+      href: `/proveedores?${provQs.toString()}`,
+      kind: 'category_catalog',
+      category: meta.slug,
+    });
+  }
+
   const budgetQs = new URLSearchParams();
   if (slots.city) budgetQs.set('provincia', slots.city);
   if (slots.date) budgetQs.set('fecha', slots.date);
   if (slots.guests) budgetQs.set('pax', String(slots.guests));
   if (slots.eventType) budgetQs.set('evento', slots.eventType.toLowerCase());
+  if (mappedServices.length > 0) {
+    budgetQs.set('servicios', mappedServices.map((m) => m.meta.slug).join(','));
+  }
   const budgetHref = budgetQs.toString() ? `/presupuesto?${budgetQs.toString()}` : '/presupuesto';
 
   links.push({
@@ -357,21 +412,23 @@ export function buildContextualActionLinks(slots: BookingSlots): GuidedActionLin
     kind: 'pack_configurator',
   });
 
-  const provQs = new URLSearchParams();
-  if (slots.city) provQs.set('provincia', slots.city);
-  links.push({
-    label: slots.city ? `Elegir servicios pieza a pieza en ${slots.city}` : 'Elegir servicios pieza a pieza',
-    href: provQs.toString() ? `/proveedores?${provQs.toString()}` : '/proveedores',
-    kind: 'piece_by_piece',
-  });
+  if (mappedServices.length === 0) {
+    const provQs = new URLSearchParams();
+    if (slots.city) provQs.set('provincia', slots.city);
+    links.push({
+      label: slots.city ? `Elegir servicios pieza a pieza en ${slots.city}` : 'Elegir servicios pieza a pieza',
+      href: provQs.toString() ? `/proveedores?${provQs.toString()}` : '/proveedores',
+      kind: 'piece_by_piece',
+    });
+  }
 
-  const wantsMusic = slots.services.some((s) => /m[uú]sica/i.test(s));
-  if (wantsMusic || slots.leadTemp === 'HOT') {
+  // PROHIBIDO devolver /reservar/solista salvo que el cliente solicite explícitamente un solista o a Edwin Agudelo
+  if (slots.explicitSolistaRequested === true) {
     const solQs = new URLSearchParams();
     if (slots.date) solQs.set('date', slots.date);
     if (slots.city) solQs.set('city', slots.city);
     links.push({
-      label: slots.date ? `Reservar música en directo (${slots.date})` : 'Reservar música en directo',
+      label: slots.date ? `Reservar solista Edwin Agudelo (${slots.date})` : 'Reservar solista Edwin Agudelo',
       href: solQs.toString() ? `/reservar/solista?${solQs.toString()}` : '/reservar/solista',
       kind: 'direct_booking',
     });
@@ -421,21 +478,27 @@ export function buildGuidedReplyFromSlots(params: {
   const depositPctLabel = Math.round(RESERVA_BLOQUEO_PCT * 100);
 
   if (asksPay) {
-    const reply =
-      `Tengo todos los datos anotados (${summary}).\n\n` +
-      `Tienes dos caminos inmediatos para formalizarlo ahora mismo:\n` +
-      `• **Reserva directa de música en directo (solista con señal del ${depositPctLabel} % deducible)** usando el botón de reserva con tu fecha ya preseleccionada.\n` +
-      `• **Pack multi-servicio o selección pieza a pieza** (${slots.services.join(' + ') || 'servicios a medida'}) desde el configurador de presupuesto con tus datos cargados.\n\n` +
-      `Si prefieres validación humana inmediata antes de pagar, nuestra Centralita (${CENTRALITA_EAR_OS}) te atiende al instante.`;
+    const servicesLabel = slots.services.join(' + ') || 'servicios seleccionados';
+    const reply = slots.explicitSolistaRequested
+      ? `Tengo todos los datos anotados (${summary}).\n\n` +
+        `Tienes dos caminos inmediatos para formalizarlo ahora mismo:\n` +
+        `• **Reserva directa de solista Edwin Agudelo (señal del ${depositPctLabel} % deducible)** usando el botón de reserva con tu fecha ya preseleccionada.\n` +
+        `• **Carrito mixto o pack coordinado** (${servicesLabel}) para combinar servicios confirmados (pago inmediato) y pendientes (respuesta garantizada en menos de 2 horas).\n\n` +
+        `Si prefieres validación humana inmediata antes de pagar, nuestra Centralita (${CENTRALITA_EAR_OS}) te atiende al instante.`
+      : `Tengo todos los datos anotados (${summary}).\n\n` +
+        `Puedes añadir cada servicio (${servicesLabel}) a tu evento y formalizar en un solo paso:\n` +
+        `• **Servicios confirmados:** se pagan ahora con reserva inmediata.\n` +
+        `• **Servicios pendientes de disponibilidad:** entran en cola rápida (respuesta garantizada en menos de 2 horas) sin cobro por adelantado hasta confirmación.\n\n` +
+        `Usa los botones de abajo para ir directo a cada categoría o al configurador de pack. Centralita: ${CENTRALITA_EAR_OS}.`;
     return { reply, actionLinks };
   }
 
   if (asksPacksOrPieces) {
     const reply =
       `Con tus datos guardados (${summary}), puedes avanzar de dos formas sin empezar de cero:\n` +
-      `1. **Pack coordinado** (combinando ${slots.services.join(' + ') || 'música y producción'} bajo un mismo presupuesto ajustado a tu horquilla).\n` +
-      `2. **Selección pieza a pieza** en nuestro catálogo filtrado${slots.city ? ` para ${slots.city}` : ''}, eligiendo cada proveedor uno a uno.\n\n` +
-      `Usa los botones de abajo para abrir directamente la opción que prefieras o dime si quieres reservar ya la música en directo.`;
+      `1. **Pack coordinado** (combinando ${slots.services.join(' + ') || 'los servicios que necesites'} bajo un mismo presupuesto ajustado a tu horquilla).\n` +
+      `2. **Selección pieza a pieza** en nuestro catálogo filtrado${slots.city ? ` para ${slots.city}` : ''}, añadiendo cada proveedor a tu evento.\n\n` +
+      `Usa los botones de abajo para abrir directamente cada categoría solicitada.`;
     return { reply, actionLinks };
   }
 

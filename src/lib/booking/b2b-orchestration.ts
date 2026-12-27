@@ -16,18 +16,35 @@ import path from 'node:path';
 import { createHash, createHmac } from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
-import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
-import { B2B_ACCEPTANCE_SLA_MS } from '@/lib/booking/acceptance-token';
+import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  ACCEPTANCE_SLA_MS,
+  B2B_ACCEPTANCE_SLA_MS,
+  signAcceptanceToken,
+} from '@/lib/booking/acceptance-token';
 import {
   resolveBuyBoxFallback,
   type ResolveBuyBoxFallbackResult,
 } from '@/lib/services/marketplace/buybox-matching-engine';
+import { listFichasForBuyBox } from '@/lib/providers/fichaProvider';
+import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import { normalizeBodasNetCategory } from '@/lib/constants/spain-regions-and-categories';
 
 export { resolveBuyBoxFallback };
 export type { ResolveBuyBoxFallbackResult };
 
 /** Ventana SLA oficial B2B / Festivales: 24 horas. */
 export const B2B_SLA_MS: number = B2B_ACCEPTANCE_SLA_MS;
+
+/** Constantes canónicas Bloque 4B: depósito editable % + cascada 2h n8n */
+export const DEFAULT_PROVIDER_DEPOSIT_PCT = 30;
+export const MIN_PROVIDER_DEPOSIT_PCT = 20;
+export const MAX_PROVIDER_DEPOSIT_PCT = 100;
+export const CASCADE_WAVE_DURATION_MIN = 45;
+export const CASCADE_WAVE_SIZE = 3;
+export const CASCADE_TOTAL_WINDOW_MIN = 120;
+export const CASCADE_GUARANTEE_PROMISE =
+  'No esperarás en vano: respuesta garantizada en menos de 2 horas.';
 
 const DB_CIRCUIT_BREAKER_TTL_MS = 10_000;
 
@@ -313,32 +330,225 @@ export interface ParametricDepositInput {
   readonly customDepositPct?: number | null;
 }
 
+export function computeDepositCentsByPct(params: {
+  readonly totalCents: number;
+  readonly depositPct: number;
+}): number {
+  const { totalCents, depositPct } = params;
+  if (!Number.isInteger(totalCents) || totalCents < 0) {
+    throw new Error('INVALID_TOTAL_CENTS: El importe total en céntimos debe ser un entero >= 0.');
+  }
+  if (
+    typeof depositPct !== 'number' ||
+    !Number.isFinite(depositPct) ||
+    depositPct < MIN_PROVIDER_DEPOSIT_PCT ||
+    depositPct > MAX_PROVIDER_DEPOSIT_PCT
+  ) {
+    throw new Error(
+      `INVALID_DEPOSIT_PCT: El porcentaje de señal debe estar entre ${MIN_PROVIDER_DEPOSIT_PCT} % y ${MAX_PROVIDER_DEPOSIT_PCT} %.`
+    );
+  }
+  const depositCents = Math.round((totalCents * depositPct) / 100);
+  if (depositCents > totalCents) {
+    throw new Error('DEPOSIT_EXCEEDS_TOTAL: La señal calculada no puede superar el total.');
+  }
+  return depositCents;
+}
+
 /**
- * F6 — Fianza Paramétrica Constitucional (>= 100,00 €):
- *   - Si la ficha fija importe personalizado > 0: `max(100, customDepositEur)`.
- *   - Si fija porcentaje personalizado > 0: `max(100, lineTotalEur * pct / 100)`.
- *   - En otro caso: `DEPOSITO_STRIPE_EUR` (100,00 €).
+ * F6 — Fianza Paramétrica por Porcentaje Editable (20 % – 100 %, sin 100 € fijos en terceros):
+ *   - Si la ficha fija porcentaje personalizado: calcula `computeDepositCentsByPct` en céntimos enteros.
+ *   - Si fija importe personalizado > 0: valida `depositCents <= totalCents` sin recorte silencioso.
+ *   - En otro caso: aplica `DEFAULT_PROVIDER_DEPOSIT_PCT` (30 %).
  */
 export function computeParametricDepositEur(input: ParametricDepositInput): number {
-  let candidate = DEPOSITO_STRIPE_EUR;
+  const safeTotal =
+    Number.isFinite(input.lineTotalEur) && input.lineTotalEur > 0 ? input.lineTotalEur : 0;
+  const totalCents = Math.round(safeTotal * 100);
+
+  if (
+    typeof input.customDepositPct === 'number' &&
+    Number.isFinite(input.customDepositPct)
+  ) {
+    return computeDepositCentsByPct({ totalCents, depositPct: input.customDepositPct }) / 100;
+  }
 
   if (
     typeof input.customDepositEur === 'number' &&
     Number.isFinite(input.customDepositEur) &&
     input.customDepositEur > 0
   ) {
-    candidate = input.customDepositEur;
-  } else if (
-    typeof input.customDepositPct === 'number' &&
-    Number.isFinite(input.customDepositPct) &&
-    input.customDepositPct > 0
-  ) {
-    const safeTotal =
-      Number.isFinite(input.lineTotalEur) && input.lineTotalEur > 0 ? input.lineTotalEur : 0;
-    candidate = Math.round(((safeTotal * input.customDepositPct) / 100) * 100) / 100;
+    const customCents = Math.round(input.customDepositEur * 100);
+    if (customCents > totalCents) {
+      throw new Error('DEPOSIT_EXCEEDS_TOTAL: La señal personalizada no puede superar el total.');
+    }
+    return customCents / 100;
   }
 
-  return Math.round(Math.max(DEPOSITO_STRIPE_EUR, candidate) * 100) / 100;
+  return computeDepositCentsByPct({ totalCents, depositPct: DEFAULT_PROVIDER_DEPOSIT_PCT }) / 100;
+}
+
+export interface CascadeWaveEntry {
+  readonly providerId: string;
+  readonly providerName: string;
+}
+
+export interface TwoHourCascadeWave {
+  readonly wave: 1 | 2;
+  readonly startMin: number;
+  readonly endMin: number;
+  readonly durationMin: number;
+  readonly candidates: readonly CascadeWaveEntry[];
+}
+
+export interface TwoHourCascadePlan {
+  readonly requestId: string;
+  readonly totalWindowMin: number;
+  readonly waveDurationMin: number;
+  readonly waves: readonly TwoHourCascadeWave[];
+  readonly hitlEscalationMin: number;
+  readonly hitlPhone: string;
+  readonly promise: string;
+  readonly oneClickPayUrl: string | null;
+}
+
+export function buildTwoHourCascadePlan(params: {
+  readonly requestId: string;
+  readonly primaryProviderId: string;
+  readonly primaryProviderName: string;
+  readonly category: string;
+  readonly province?: string;
+  readonly baseUrl: string;
+  readonly candidatesPool?: readonly CascadeWaveEntry[];
+}): TwoHourCascadePlan {
+  const pool: CascadeWaveEntry[] = [
+    { providerId: params.primaryProviderId, providerName: params.primaryProviderName },
+  ];
+  const seen = new Set<string>([params.primaryProviderId]);
+
+  const sourcePool = params.candidatesPool ?? [];
+  for (const c of sourcePool) {
+    if (pool.length >= CASCADE_WAVE_SIZE * 2) break;
+    if (!c.providerId || seen.has(c.providerId)) continue;
+    seen.add(c.providerId);
+    pool.push(c);
+  }
+
+  const wave1 = pool.slice(0, CASCADE_WAVE_SIZE);
+  const wave2 = pool.slice(CASCADE_WAVE_SIZE, CASCADE_WAVE_SIZE * 2);
+
+  const nowMs = Date.now();
+  const oneClickToken = signAcceptanceToken({
+    requestId: params.requestId,
+    providerId: params.primaryProviderId,
+    timestamp: nowMs,
+    slaMs: ACCEPTANCE_SLA_MS,
+  });
+  const normalizedBase = params.baseUrl.replace(/\/+$/, '');
+  const oneClickPayUrl = oneClickToken
+    ? `${normalizedBase}/reservar/aceptar?requestId=${encodeURIComponent(params.requestId)}&token=${encodeURIComponent(oneClickToken)}`
+    : null;
+
+  return {
+    requestId: params.requestId,
+    totalWindowMin: CASCADE_TOTAL_WINDOW_MIN,
+    waveDurationMin: CASCADE_WAVE_DURATION_MIN,
+    waves: [
+      {
+        wave: 1,
+        startMin: 0,
+        endMin: CASCADE_WAVE_DURATION_MIN,
+        durationMin: CASCADE_WAVE_DURATION_MIN,
+        candidates: wave1,
+      },
+      {
+        wave: 2,
+        startMin: CASCADE_WAVE_DURATION_MIN,
+        endMin: CASCADE_WAVE_DURATION_MIN * 2,
+        durationMin: CASCADE_WAVE_DURATION_MIN,
+        candidates: wave2,
+      },
+    ],
+    hitlEscalationMin: CASCADE_TOTAL_WINDOW_MIN,
+    hitlPhone: CENTRALITA_EAR_OS,
+    promise: CASCADE_GUARANTEE_PROMISE,
+    oneClickPayUrl,
+  };
+}
+
+export async function dispatchTwoHourCascade(params: {
+  readonly requestId: string;
+  readonly primaryProviderId: string;
+  readonly primaryProviderName: string;
+  readonly category: string;
+  readonly province?: string;
+  readonly eventDate: string;
+  readonly eventLocation: string;
+  readonly guests: number;
+  readonly totalCents: number;
+  readonly depositPct: number;
+  readonly depositCents: number;
+  readonly clientName: string;
+  readonly clientPhone: string;
+  readonly baseUrl: string;
+}): Promise<TwoHourCascadePlan> {
+  let pool: CascadeWaveEntry[] = [];
+  try {
+    const normalizedCat = normalizeBodasNetCategory(params.category);
+    let fichas = listFichasForBuyBox({
+      categories: normalizedCat !== 'ALL' ? [normalizedCat] : undefined,
+    });
+    if (fichas.length < CASCADE_WAVE_SIZE * 2) {
+      const allFichas = listFichasForBuyBox();
+      const seenSlugs = new Set(fichas.map((f) => f.slug));
+      fichas = [...fichas, ...allFichas.filter((f) => !seenSlugs.has(f.slug))];
+    }
+    const provNeedle = (params.province ?? '').trim().toLowerCase();
+    const matched = provNeedle
+      ? fichas.filter((f) => `${f.province} ${f.municipality} ${f.slug}`.toLowerCase().includes(provNeedle))
+      : fichas;
+    const source =
+      matched.length >= CASCADE_WAVE_SIZE * 2
+        ? matched
+        : [...matched, ...fichas.filter((f) => !matched.includes(f))];
+    pool = source.slice(0, 12).map((f) => ({
+      providerId: String(f.slug),
+      providerName: String(f.name || f.slug),
+    }));
+  } catch {
+    pool = [];
+  }
+
+  const plan = buildTwoHourCascadePlan({
+    requestId: params.requestId,
+    primaryProviderId: params.primaryProviderId,
+    primaryProviderName: params.primaryProviderName,
+    category: params.category,
+    province: params.province,
+    baseUrl: params.baseUrl,
+    candidatesPool: pool,
+  });
+
+  fireAndForgetN8n('call-center-intake', {
+    kind: 'cascade_2h_start',
+    requestId: params.requestId,
+    providerId: params.primaryProviderId,
+    providerName: params.primaryProviderName,
+    category: params.category,
+    province: params.province ?? params.eventLocation,
+    eventDate: params.eventDate,
+    eventLocation: params.eventLocation,
+    guests: params.guests,
+    totalCents: params.totalCents,
+    depositPct: params.depositPct,
+    depositCents: params.depositCents,
+    clientName: params.clientName,
+    clientPhone: params.clientPhone,
+    cascade: plan,
+    timestamp: new Date().toISOString(),
+  });
+
+  return plan;
 }
 
 export const resolveParametricDepositEur = computeParametricDepositEur;

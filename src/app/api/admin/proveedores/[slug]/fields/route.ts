@@ -104,6 +104,21 @@ export async function PUT(request: NextRequest, context: RouteContext): Promise<
     );
   }
 
+  const rawDepositPct = parsed.data.values['tar.anticipo_pct'];
+  if (typeof rawDepositPct === 'string' && rawDepositPct.trim().length > 0) {
+    const pctNum = Number(rawDepositPct.replace(',', '.').replace('%', '').trim());
+    if (!Number.isFinite(pctNum) || pctNum < 20 || pctNum > 100) {
+      return jsonWithHeaders(
+        {
+          ok: false,
+          errorCode: 'INVALID_DEPOSIT_PCT',
+          error: 'El porcentaje de señal debe estar entre 20 % y 100 %.',
+        },
+        400,
+      );
+    }
+  }
+
   const category = resolveProviderFieldCategory(parsed.data.category ?? 'finca');
   const result = await saveProviderProfileValues({
     providerSlug: slug,

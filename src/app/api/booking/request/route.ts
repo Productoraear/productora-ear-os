@@ -1,16 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { z } from 'zod';
-import { CENTRALITA_EAR_OS, DEPOSITO_RESERVA_EUR, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS, MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import {
-    B2B_ACCEPTANCE_SLA_MS,
+    ACCEPTANCE_SLA_MS,
     signAcceptanceToken,
 } from '@/lib/booking/acceptance-token';
 import {
+    CASCADE_GUARANTEE_PROMISE,
+    DEFAULT_PROVIDER_DEPOSIT_PCT,
+    MAX_PROVIDER_DEPOSIT_PCT,
+    MIN_PROVIDER_DEPOSIT_PCT,
+    computeDepositCentsByPct,
     computeParametricDepositEur,
+    dispatchTwoHourCascade,
     listBookingRequests,
     recordBookingRequest,
+    type TwoHourCascadePlan,
 } from '@/lib/booking/b2b-orchestration';
+import { loadPublicProviderProfile } from '@/lib/providers/provider-profile-store';
+import { eurToCents } from '@/lib/ssot-v15/02-contracts/money.contract';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 
 export const runtime = 'nodejs';
@@ -59,18 +68,22 @@ interface BookingRequestResponse {
     requestId: string;
     status: 'PENDING_PROVIDER';
     acceptWindowHours: number;
+    depositPct: number;
+    depositCents: number;
     depositEur: number;
     acceptUrl: string | null;
+    oneClickPayUrl: string | null;
+    cascade: TwoHourCascadePlan;
     message: string;
 }
 
-const ACCEPT_WINDOW_HOURS = 24;
+const ACCEPT_WINDOW_HOURS = 2;
 const MAX_CHILDREN_COUNT = 500;
 const MAX_MENU_NAME_LENGTH = 120;
 const MAX_DIETARY_TAGS = 10;
 const PHONE_REGEX = /^\+?\d{9,15}$/;
 const CustomDepositEurSchema = z.number().finite().positive();
-const CustomDepositPctSchema = z.number().finite().positive().max(100);
+const CustomDepositPctSchema = z.number().finite().min(MIN_PROVIDER_DEPOSIT_PCT).max(MAX_PROVIDER_DEPOSIT_PCT);
 
 interface ValidationResult {
     valid: boolean;
@@ -316,7 +329,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
         eventDate: item.eventDate,
         location: item.eventLocation,
         budgetEur: item.budgetEur,
-        depositEur: Math.max(DEPOSITO_RESERVA_EUR, item.depositEur),
+        depositEur: item.depositEur,
         status: item.status,
         createdAt: item.createdAt,
         expiresAt: item.expiresAt,
@@ -360,14 +373,53 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             );
         }
     const requestId = buildRequestId(data.providerId, data.eventDate, data.clientPhone);
-    const depositEur = Math.max(
-        DEPOSITO_RESERVA_EUR,
-        computeParametricDepositEur({
-            lineTotalEur: data.budgetEur,
-            customDepositEur: data.customDepositEur,
-            customDepositPct: data.customDepositPct,
-        })
-    );
+
+    // Resolver `tar.anticipo_pct` desde la ficha pública del proveedor si no viene explícito
+    let resolvedDepositPct = data.customDepositPct ?? DEFAULT_PROVIDER_DEPOSIT_PCT;
+    if (data.customDepositPct === undefined) {
+        try {
+            const sections = await loadPublicProviderProfile(data.providerId, data.category);
+            for (const sec of sections) {
+                for (const field of sec.fields) {
+                    if (field.key === 'tar.anticipo_pct') {
+                        const parsed = Number(field.value.replace(',', '.').replace('%', '').trim());
+                        if (Number.isFinite(parsed) && parsed >= MIN_PROVIDER_DEPOSIT_PCT && parsed <= MAX_PROVIDER_DEPOSIT_PCT) {
+                            resolvedDepositPct = parsed;
+                        }
+                    }
+                }
+            }
+        } catch {
+            resolvedDepositPct = DEFAULT_PROVIDER_DEPOSIT_PCT;
+        }
+    }
+
+    const totalCents = eurToCents(data.budgetEur);
+    let depositCents: number;
+    let depositEur: number;
+    try {
+        if (data.customDepositEur !== undefined && data.customDepositPct === undefined) {
+            depositEur = computeParametricDepositEur({
+                lineTotalEur: data.budgetEur,
+                customDepositEur: data.customDepositEur,
+            });
+            depositCents = eurToCents(depositEur);
+        } else {
+            depositCents = computeDepositCentsByPct({
+                totalCents,
+                depositPct: resolvedDepositPct,
+            });
+            depositEur = depositCents / 100;
+        }
+    } catch (calcError: unknown) {
+        const msg = calcError instanceof Error ? calcError.message : 'Error de cálculo de señal';
+        const code = msg.startsWith('DEPOSIT_EXCEEDS_TOTAL') ? 'DEPOSIT_EXCEEDS_TOTAL' : 'INVALID_DEPOSIT_PCT';
+        return NextResponse.json(
+            { ok: false, errorCode: code, error: msg },
+            { status: 400 }
+        );
+    }
+
     const nowMs = Date.now();
     const createdAt = new Date(nowMs).toISOString();
     const expiresAt = new Date(nowMs + ACCEPT_WINDOW_HOURS * 60 * 60 * 1000).toISOString();
@@ -375,7 +427,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         requestId,
         providerId: data.providerId,
         timestamp: nowMs,
-        slaMs: B2B_ACCEPTANCE_SLA_MS,
+        slaMs: ACCEPTANCE_SLA_MS,
     });
     const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || req.nextUrl.origin || 'https://productoraear.com').replace(
         /\/+$/,
@@ -410,8 +462,24 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         excludeProviderIds: [data.providerId],
     });
 
-    // Despacho no bloqueante a n8n (call-center-intake). Aquí NO se cobra: el
-    // depósito solo se habilita tras la aceptación del proveedor.
+    const cascade = await dispatchTwoHourCascade({
+        requestId,
+        primaryProviderId: data.providerId,
+        primaryProviderName: data.providerName,
+        category: data.category,
+        province: data.city ?? data.eventLocation,
+        eventDate: data.eventDate,
+        eventLocation: data.eventLocation,
+        guests: data.guests,
+        totalCents,
+        depositPct: resolvedDepositPct,
+        depositCents,
+        clientName: data.clientName,
+        clientPhone: data.clientPhone,
+        baseUrl,
+    });
+
+    // Despacho no bloqueante adicional a n8n (call-center-intake) con los metadatos de solicitud.
     fireAndForgetN8n('call-center-intake', {
         kind: 'request_to_book',
         requestId,
@@ -425,6 +493,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         menuName: data.menuName ?? null,
         dietaryTags: data.dietaryTags,
         budgetEur: data.budgetEur,
+        depositPct: resolvedDepositPct,
+        depositCents,
         depositEur,
         clientName: data.clientName,
         clientPhone: data.clientPhone,
@@ -436,15 +506,21 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         city: data.city ?? null,
         acceptWindowHours: ACCEPT_WINDOW_HOURS,
         acceptUrl,
+        oneClickPayUrl: cascade.oneClickPayUrl,
+        cascade,
     });
 
     const response: BookingRequestResponse = {
         requestId,
         status: 'PENDING_PROVIDER',
         acceptWindowHours: ACCEPT_WINDOW_HOURS,
+        depositPct: resolvedDepositPct,
+        depositCents,
         depositEur,
         acceptUrl,
-        message: 'Solicitud enviada. El proveedor dispone de 24 h para confirmar; solo entonces se habilita la fianza deducible.',
+        oneClickPayUrl: cascade.oneClickPayUrl,
+        cascade,
+        message: CASCADE_GUARANTEE_PROMISE,
     };
 
     return NextResponse.json(response, { status: 202 });

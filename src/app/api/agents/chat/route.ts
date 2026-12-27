@@ -113,10 +113,13 @@ import {
 
 import {
   BookingSlotsInputSchema,
+  SERVICE_CATEGORY_MAP,
   buildGuidedReplyFromSlots,
   mergeBookingSlots,
   type BookingSlots,
+  type GuidedActionLink,
 } from '@/lib/agents/bookingSlotsEngine';
+import { searchProvidersServer } from '@/lib/providers/directory-search-server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -1125,14 +1128,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       /\b(pack|packs|pieza\s+a\s+pieza|uno\s+a\s+uno|carrito|quiero\s+pagar|pagar\s+ya|stripe|enlace\s+directo|cerrar|formalizar)\b/i.test(
         message,
       );
+    const hasSpecificCatalogServices = bookingSlots.services.some(
+      (s) => s !== 'Coordinación' && Boolean(SERVICE_CATEGORY_MAP[s]),
+    );
     const hasRichMultiTurnSlots =
-      Boolean(bookingSlots.city) &&
-      Boolean(bookingSlots.date) &&
-      (bookingSlots.services.length >= 2 ||
-        mergedRawHistory.length > 0 ||
-        wantsPacksPiecesOrPay ||
-        Boolean(bookingSlots.guests) ||
-        Boolean(bookingSlots.budgetEur));
+      (Boolean(bookingSlots.city) &&
+        Boolean(bookingSlots.date) &&
+        (bookingSlots.services.length >= 2 ||
+          mergedRawHistory.length > 0 ||
+          wantsPacksPiecesOrPay ||
+          Boolean(bookingSlots.guests) ||
+          Boolean(bookingSlots.budgetEur))) ||
+      (hasSpecificCatalogServices &&
+        (Boolean(bookingSlots.city) || Boolean(bookingSlots.guests) || bookingSlots.services.length >= 2));
 
     if (
       !isEzkertzaFichaContext &&
@@ -1144,12 +1152,68 @@ export async function POST(req: Request): Promise<NextResponse> {
         slots: bookingSlots,
         currentMessage: message,
       });
+
+      const enrichedLinks: GuidedActionLink[] = [...guided.actionLinks];
+      const topServices = bookingSlots.services
+        .filter((s) => Boolean(SERVICE_CATEGORY_MAP[s]))
+        .slice(0, 2);
+      if (topServices.length > 0) {
+        const providerLookups = await Promise.all(
+          topServices.map(async (serviceLabel) => {
+            const meta = SERVICE_CATEGORY_MAP[serviceLabel];
+            if (!meta) return null;
+            try {
+              const found = await searchProvidersServer({
+                category: meta.slug,
+                province: bookingSlots.city || null,
+                limit: 1,
+              });
+              const first = found.providers[0];
+              if (!first || !first.slug) return null;
+              const rawPrice =
+                typeof first.basePrice === 'number' && first.basePrice > 0
+                  ? first.basePrice
+                  : typeof first.price === 'number' && first.price > 0
+                    ? first.price
+                    : typeof first.price === 'string'
+                      ? Number(first.price.replace(/[^\d]/g, '')) || 450
+                      : 450;
+              return { meta, first, unitPriceEur: rawPrice };
+            } catch {
+              return null;
+            }
+          }),
+        );
+        for (const hit of providerLookups) {
+          if (!hit) continue;
+          const slug = String(hit.first.slug);
+          enrichedLinks.push({
+            label: `Añadir ${hit.first.name} (${hit.meta.label})`,
+            href: `/proveedores/${encodeURIComponent(slug)}`,
+            kind: 'add_to_cart',
+            category: hit.meta.slug,
+            cartItem: {
+              id: `chat-${slug}`,
+              name: String(hit.first.name),
+              category: hit.meta.cartCategory,
+              providerId: String(hit.first.id),
+              providerSlug: slug,
+              providerName: String(hit.first.name),
+              unitPriceEur: hit.unitPriceEur,
+              depositPct: 30,
+              availabilityStatus: 'PENDING_PROVIDER',
+              description: `${hit.meta.label}${hit.first.province ? ` · ${hit.first.province}` : ''}`,
+            },
+          });
+        }
+      }
+
       return NextResponse.json({
         success: true,
         ok: true,
         reply: guided.reply,
         bookingSlots,
-        actionLinks: guided.actionLinks,
+        actionLinks: enrichedLinks.slice(0, 6),
         agentUsed: wantsPacksPiecesOrPay ? 'sales-closer' : 'concierge-guided-slots',
         source: 'deterministic_fallback',
         latencyMs: Date.now() - startedAt,

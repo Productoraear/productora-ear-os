@@ -40,11 +40,14 @@ export interface CartItem {
   name: string;
   category: ExtendedServiceCategory;
   providerId?: string;
+  providerSlug?: string;
   providerName?: string;
   unitPriceEur: number;
   priceEur?: number;
   priceCents?: number;
   quantity: number;
+  depositPct?: number;
+  availabilityStatus?: 'CONFIRMED' | 'PENDING_PROVIDER';
   description?: string;
   badge?: string;
   pax?: number;
@@ -99,7 +102,16 @@ export interface CartContextType {
   liquidacionEventoEur: number;
   freeLogisticsProgress: number; // 0 to 100%
   totalProvidersCount: number;
+  totalItemsCount: number;
   hasCategory: (category: EventServiceCategory) => boolean;
+
+  // Desglose mixto (confirmados pagables ya + pendientes en cola 2h)
+  confirmedItems: CartItem[];
+  pendingItems: CartItem[];
+  confirmedSubtotalCents: number;
+  confirmedDepositCents: number;
+  pendingSubtotalCents: number;
+  pendingDepositCents: number;
 
   // Milestone 3: Aritmética de Céntimos Enteros y pago directo transparente
   subtotalCents: number;
@@ -333,23 +345,43 @@ export function calculateHareNiemeyerSplit(
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const DEFAULT_CART_ITEM: CartItem = {
-  id: 'edwin-agudelo-solista',
-  name: 'Edwin Agudelo · Tenor Solista S-Class',
-  category: 'artista',
-  providerId: 'prov-edwin-agudelo',
-  providerName: 'Edwin Agudelo Tenor',
-  unitPriceEur: TARIFA_BASE_SOLISTA_EUR,
-  priceEur: TARIFA_BASE_SOLISTA_EUR,
-  priceCents: Math.round(TARIFA_BASE_SOLISTA_EUR * 100),
-  quantity: 1,
-  description: 'Voz lírica y repertorio de gala con rider Bose F1 y calibración acústica < 75 dB SPL.',
-  badge: 'Suelo Canónico',
-  metadata: { distanceKm: 45 },
-};
+const DEFAULT_THIRD_PARTY_DEPOSIT_PCT = 30;
+const MIN_DEPOSIT_PCT = 20;
+const MAX_DEPOSIT_PCT = 100;
+
+function resolveItemDepositPct(item: Pick<CartItem, 'id' | 'providerSlug' | 'providerName' | 'depositPct'>): number {
+  if (typeof item.depositPct === 'number' && Number.isFinite(item.depositPct)) {
+    if (item.depositPct >= MIN_DEPOSIT_PCT && item.depositPct <= MAX_DEPOSIT_PCT) {
+      return item.depositPct;
+    }
+  }
+  const token = `${item.id} ${item.providerSlug ?? ''} ${item.providerName ?? ''}`.toLowerCase();
+  if (token.includes('edwin') || token.includes('e78903')) {
+    return Math.round(RESERVA_BLOQUEO_PCT * 100);
+  }
+  return DEFAULT_THIRD_PARTY_DEPOSIT_PCT;
+}
+
+function resolveItemAvailability(item: Pick<CartItem, 'id' | 'providerSlug' | 'providerName' | 'availabilityStatus'>): 'CONFIRMED' | 'PENDING_PROVIDER' {
+  if (item.availabilityStatus === 'CONFIRMED' || item.availabilityStatus === 'PENDING_PROVIDER') {
+    return item.availabilityStatus;
+  }
+  const token = `${item.id} ${item.providerSlug ?? ''} ${item.providerName ?? ''}`.toLowerCase();
+  if (token.includes('edwin') || token.includes('e78903')) {
+    return 'CONFIRMED';
+  }
+  return 'PENDING_PROVIDER';
+}
+
+function computeItemDepositCents(item: CartItem): number {
+  const unitCents = item.priceCents ?? Math.round((item.unitPriceEur ?? item.priceEur ?? 0) * 100);
+  const lineTotalCents = unitCents * item.quantity;
+  const pct = resolveItemDepositPct(item);
+  return Math.min(lineTotalCents, Math.round((lineTotalCents * pct) / 100));
+}
 
 function normalizeCartItems(parsed: unknown): CartItem[] | null {
-  if (!Array.isArray(parsed) || parsed.length === 0) return null;
+  if (!Array.isArray(parsed)) return null;
   return parsed.map((item: CartItem) => {
     const unitPrice = item.unitPriceEur ?? item.priceEur ?? TARIFA_BASE_SOLISTA_EUR;
     return {
@@ -360,13 +392,15 @@ function normalizeCartItems(parsed: unknown): CartItem[] | null {
       providerId: item.providerId ?? item.id,
       providerName: item.providerName ?? item.name,
       quantity: typeof item.quantity === 'number' && item.quantity > 0 ? item.quantity : 1,
+      depositPct: resolveItemDepositPct(item),
+      availabilityStatus: resolveItemAvailability(item),
     };
   });
 }
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [items, setItems] = useState<CartItem[]>([DEFAULT_CART_ITEM]);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [lastRemovedItem, setLastRemovedItem] = useState<CartItem | null>(null);
   const isLoadedRef = useRef(false);
 
@@ -376,7 +410,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const saved = localStorage.getItem('ear_sovereign_cart');
       if (saved) {
         const normalized = normalizeCartItems(JSON.parse(saved));
-        if (normalized && normalized.length > 0) {
+        if (normalized) {
           setItems(normalized);
           isLoadedRef.current = true;
           return;
@@ -391,18 +425,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     if (!isLoadedRef.current) return;
-    // Protección contra sobreescritura accidental del carrito hidratado con el default
-    if (items.length === 1 && items[0].id === 'edwin-agudelo-solista') {
-      const existing = localStorage.getItem('ear_sovereign_cart');
-      if (existing) {
-        try {
-          const parsed = JSON.parse(existing);
-          if (Array.isArray(parsed) && parsed.length > 1) return;
-        } catch {
-          // No-op
-        }
-      }
-    }
     try {
       localStorage.setItem('ear_sovereign_cart', JSON.stringify(items));
     } catch {
@@ -420,6 +442,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       providerId: rawItem.providerId ?? rawItem.id,
       providerName: rawItem.providerName ?? rawItem.name,
       quantity: rawItem.quantity && rawItem.quantity > 0 ? rawItem.quantity : 1,
+      depositPct: resolveItemDepositPct(rawItem),
+      availabilityStatus: resolveItemAvailability(rawItem),
       description: rawItem.description ?? '',
     };
 
@@ -427,7 +451,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const existing = prev.find((i) => i.id === itemToAdd.id);
       if (existing) {
         return prev.map((i) =>
-          i.id === itemToAdd.id ? { ...i, quantity: i.quantity + itemToAdd.quantity } : i
+          i.id === itemToAdd.id
+            ? {
+                ...i,
+                quantity: i.quantity + itemToAdd.quantity,
+                depositPct: itemToAdd.depositPct,
+                availabilityStatus: itemToAdd.availabilityStatus,
+              }
+            : i
         );
       }
       return [...prev, itemToAdd];
@@ -478,21 +509,46 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [items]
   );
 
-  // Cálculos financieros derivados
-  const subtotalCents = useMemo(() => {
-    return items.reduce((acc, curr) => {
-      const unitCents = curr.priceCents ?? Math.round((curr.unitPriceEur ?? curr.priceEur ?? 0) * 100);
-      return acc + unitCents * curr.quantity;
-    }, 0);
-  }, [items]);
+  // Desglose mixto por estado de confirmación y porcentaje editable por proveedor (20 % – 100 %)
+  const confirmedItems = useMemo(
+    () => items.filter((i) => resolveItemAvailability(i) === 'CONFIRMED'),
+    [items]
+  );
+  const pendingItems = useMemo(
+    () => items.filter((i) => resolveItemAvailability(i) === 'PENDING_PROVIDER'),
+    [items]
+  );
 
+  const confirmedSubtotalCents = useMemo(
+    () =>
+      confirmedItems.reduce((acc, curr) => {
+        const unitCents = curr.priceCents ?? Math.round((curr.unitPriceEur ?? curr.priceEur ?? 0) * 100);
+        return acc + unitCents * curr.quantity;
+      }, 0),
+    [confirmedItems]
+  );
+  const pendingSubtotalCents = useMemo(
+    () =>
+      pendingItems.reduce((acc, curr) => {
+        const unitCents = curr.priceCents ?? Math.round((curr.unitPriceEur ?? curr.priceEur ?? 0) * 100);
+        return acc + unitCents * curr.quantity;
+      }, 0),
+    [pendingItems]
+  );
+
+  const confirmedDepositCents = useMemo(
+    () => confirmedItems.reduce((acc, curr) => acc + computeItemDepositCents(curr), 0),
+    [confirmedItems]
+  );
+  const pendingDepositCents = useMemo(
+    () => pendingItems.reduce((acc, curr) => acc + computeItemDepositCents(curr), 0),
+    [pendingItems]
+  );
+
+  const subtotalCents = confirmedSubtotalCents + pendingSubtotalCents;
   const subtotalEur = subtotalCents / 100;
 
-  // ── BLOQUEO DE FECHA · 50 % DE RESERVA (DIRECTIVA CEO §1.1) ─────────────────
-  // El depósito del carrito privado es el PORCENTAJE CANÓNICO del presupuesto
-  // (RESERVA_BLOQUEO_PCT = 0,5) en céntimos enteros, jamás una cifra fija.
-  // Mismo régimen que `computeArtistDepositSettlement` y `calculateDispatchQuote`.
-  const depositCents = items.length > 0 ? Math.round(subtotalCents * RESERVA_BLOQUEO_PCT) : 0;
+  const depositCents = confirmedDepositCents + pendingDepositCents;
   const fianzaStripeEur = depositCents / 100;
 
   const pendingBalanceCents = Math.max(0, subtotalCents - depositCents);
@@ -522,6 +578,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const freeLogisticsProgress = Math.min(100, Math.round((subtotalEur / 800) * 100));
   const totalProvidersCount = new Set(items.map((i) => i.providerName || i.providerId || i.name)).size;
+  const totalItemsCount = items.reduce((acc, i) => acc + i.quantity, 0);
 
   return (
     <CartContext.Provider
@@ -541,7 +598,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         liquidacionEventoEur,
         freeLogisticsProgress,
         totalProvidersCount,
+        totalItemsCount,
         hasCategory,
+        confirmedItems,
+        pendingItems,
+        confirmedSubtotalCents,
+        confirmedDepositCents,
+        pendingSubtotalCents,
+        pendingDepositCents,
         subtotalCents,
         totalCents: subtotalCents,
         depositCents,

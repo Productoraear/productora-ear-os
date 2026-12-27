@@ -15,7 +15,10 @@ import {
   Star,
 } from 'lucide-react';
 import type { ProviderItem } from '@/components/providers/BentoProviderCard';
-import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { loadPublicProviderProfile } from '@/lib/providers/provider-profile-store';
+import { DEFAULT_PROVIDER_DEPOSIT_PCT, MAX_PROVIDER_DEPOSIT_PCT, MIN_PROVIDER_DEPOSIT_PCT } from '@/lib/booking/b2b-orchestration';
+import { ProviderAddToEventButton } from './ProviderAddToEventButton';
 import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
 import {
   CONTACT_DIRECT_UNLOCK_EUR,
@@ -219,6 +222,36 @@ export default async function ProviderDetailEditorialPage({
     normalizeSlugToken(provider.category || 'servicios')
   )}/${encodeURIComponent(slug)}`;
 
+  let depositPct = DEFAULT_PROVIDER_DEPOSIT_PCT;
+  try {
+    const publicSections = await loadPublicProviderProfile(slug, provider.category || 'servicios');
+    for (const sec of publicSections) {
+      for (const f of sec.fields) {
+        if (f.key === 'tar.anticipo_pct') {
+          const parsedPct = Number(f.value.replace(',', '.').replace('%', '').trim());
+          if (
+            Number.isFinite(parsedPct) &&
+            parsedPct >= MIN_PROVIDER_DEPOSIT_PCT &&
+            parsedPct <= MAX_PROVIDER_DEPOSIT_PCT
+          ) {
+            depositPct = parsedPct;
+          }
+        }
+      }
+    }
+  } catch {
+    depositPct = DEFAULT_PROVIDER_DEPOSIT_PCT;
+  }
+
+  const parsedPriceEur =
+    typeof provider.basePrice === 'number' && provider.basePrice > 0
+      ? provider.basePrice
+      : typeof provider.price === 'number' && provider.price > 0
+        ? provider.price
+        : typeof provider.price === 'string'
+          ? Number(provider.price.replace(/[^\d]/g, '')) || 450
+          : 450;
+
   const verifiedReviews: ReviewItem[] = (() => {
     const raw = (provider as { reviews_list?: unknown }).reviews_list;
     if (!Array.isArray(raw)) return [];
@@ -364,6 +397,16 @@ export default async function ProviderDetailEditorialPage({
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
+                <ProviderAddToEventButton
+                  id={String(provider.id)}
+                  slug={slug}
+                  name={publicName}
+                  category={String(provider.category || 'Servicios')}
+                  unitPriceEur={parsedPriceEur}
+                  depositPct={depositPct}
+                  locationLabel={locationLabel}
+                  availabilityStatus="PENDING_PROVIDER"
+                />
                 <MariachiCtaLink
                   href={whatsappUrl}
                   channel="whatsapp"
@@ -436,10 +479,10 @@ export default async function ProviderDetailEditorialPage({
             </div>
             <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
               <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
-                Reserva protegida
+                Señal de reserva
               </dt>
               <dd className="mt-1 font-serif text-xl text-[#FFFBF2] tabular-nums">
-                {DEPOSITO_STRIPE_EUR} € deducibles
+                {depositPct} % deducible
               </dd>
             </div>
           </dl>

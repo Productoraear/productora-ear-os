@@ -3,10 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu } from 'lucide-react';
+import { Menu, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useSovereignRole } from '@/shared/hooks/useSovereignRole';
 import { MOBILE_MENU_EVENT } from '@/lib/config/sovereign-navigation';
+import { useCart } from '@/components/checkout/CartContext';
 
 interface NavLinkItem {
   readonly label: string;
@@ -32,6 +33,7 @@ const INSTITUTIONAL_NAV_LINKS: readonly NavLinkItem[] = [
 const SovereignNavbar = () => {
   const pathname = usePathname() || '/';
   const { isAdmin } = useSovereignRole();
+  const { totalItemsCount, setIsOpen: setCartOpen } = useCart();
 
   const isPrivateZone =
     pathname.startsWith('/admin') ||
@@ -108,15 +110,36 @@ const SovereignNavbar = () => {
               </Link>
             );
           })}
+          <button
+            type="button"
+            id="ear-cart-trigger"
+            data-testid="cart-trigger"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Abrir Tu Evento (${totalItemsCount} servicios)`}
+            className="ml-2 inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] border border-[#FFEEC8]/60 bg-[#FFEEC8]/10 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#080807] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <ShoppingBag size={13} aria-hidden="true" />
+            <span>Tu Evento ({totalItemsCount})</span>
+          </button>
           <Link
             href="/reclamar-perfil"
-            className="ml-2 px-3 py-2 rounded-[2px] border border-white/15 font-mono text-[11px] uppercase tracking-[0.1em] text-[#BDBAB3] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8] transition-colors whitespace-nowrap"
+            className="ml-1 px-3 py-2 rounded-[2px] border border-white/15 font-mono text-[11px] uppercase tracking-[0.1em] text-[#BDBAB3] hover:border-[#FFEEC8]/60 hover:text-[#FFEEC8] transition-colors whitespace-nowrap"
           >
             Soy Profesional
           </Link>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            data-testid="cart-trigger-mobile"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Abrir Tu Evento (${totalItemsCount} servicios)`}
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[2px] border border-[#FFEEC8]/60 bg-[#FFEEC8]/10 font-mono text-[10px] uppercase tracking-[0.08em] text-[#FFEEC8] whitespace-nowrap cursor-pointer"
+          >
+            <ShoppingBag size={13} aria-hidden="true" />
+            <span>Tu Evento ({totalItemsCount})</span>
+          </button>
           {isAdmin && (
             <Link
               href="/admin"

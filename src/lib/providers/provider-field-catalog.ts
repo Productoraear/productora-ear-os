@@ -268,7 +268,7 @@ const G_TARIFAS: readonly ProviderFieldDef[] = [
   f('tar.deposito_reserva_cents', 'Depósito de reserva (céntimos)', 'tarifas', 'number', { sensitive: true, hint: 'Importe entero en céntimos para pasarela' }),
   fp('tar.iva_incluido', 'IVA incluido en tarifa', 'tarifas', 'boolean'),
   f('tar.iva_pct', 'IVA aplicable (%)', 'tarifas', 'percent'),
-  f('tar.anticipo_pct', 'Anticipo exigido (%)', 'tarifas', 'percent', { requiredForSale: true }),
+  fp('tar.anticipo_pct', 'Señal de reserva editable (%)', 'tarifas', 'percent', { requiredForSale: true, hint: 'Porcentaje de señal entre 20 % y 100 % (sin importe fijo de 100 €).' }),
   f('tar.anticipo_minimo_eur', 'Anticipo mínimo (€)', 'tarifas', 'currency', { requiredForSale: true }),
   f('tar.deposito_garantia_eur', 'Depósito de garantía (€)', 'tarifas', 'currency'),
   f('tar.validez_oferta_dias', 'Validez de la oferta (días)', 'tarifas', 'number'),

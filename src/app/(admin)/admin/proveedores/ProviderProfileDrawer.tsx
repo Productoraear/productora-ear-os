@@ -144,6 +144,14 @@ export function ProviderProfileDrawer({
       setNotice('Sin cambios que guardar.');
       return;
     }
+    const stagedPct = draft['tar.anticipo_pct'];
+    if (typeof stagedPct === 'string' && stagedPct.trim().length > 0) {
+      const pctNum = Number(stagedPct.replace(',', '.').replace('%', '').trim());
+      if (!Number.isFinite(pctNum) || pctNum < 20 || pctNum > 100) {
+        setError('La señal de reserva (%) debe estar entre 20 % y 100 %.');
+        return;
+      }
+    }
     setSaving(true);
     setError(null);
     try {
@@ -541,6 +549,12 @@ export function ProviderProfileDrawer({
     </div>
   );
 
+  const depositPctValue = valueOf('tar.anticipo_pct') || '30';
+  const depositPctNum = Number(String(depositPctValue).replace(',', '.').trim());
+  const depositPctInvalid =
+    String(depositPctValue).trim().length > 0 &&
+    (!Number.isFinite(depositPctNum) || depositPctNum < 20 || depositPctNum > 100);
+
   return (
     <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-stretch justify-end font-sans">
       <div className="w-full max-w-6xl h-full bg-[#050508] border-l border-white/10 flex flex-col">
@@ -601,6 +615,34 @@ export function ProviderProfileDrawer({
           >
             <CreditCard className="w-3.5 h-3.5" /> Cobros ({methods.length})
           </button>
+          <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-1">
+            <label
+              htmlFor="admin-deposit-pct"
+              className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8] whitespace-nowrap"
+            >
+              Señal de reserva (%)
+            </label>
+            <input
+              id="admin-deposit-pct"
+              type="number"
+              min={20}
+              max={100}
+              step={5}
+              value={depositPctValue}
+              onChange={(event) => setValue('tar.anticipo_pct', event.target.value)}
+              className={`w-16 rounded border px-2 py-0.5 text-right font-mono text-xs text-white bg-black focus:outline-none ${
+                depositPctInvalid ? 'border-red-500' : 'border-zinc-700 focus:border-[#FFEEC8]'
+              }`}
+            />
+            <button
+              type="button"
+              onClick={() => void handleSave()}
+              disabled={saving || loading || depositPctInvalid || !dirty.includes('tar.anticipo_pct')}
+              className="rounded bg-[#FFEEC8] px-2 py-0.5 font-mono text-[10px] font-bold text-black disabled:opacity-40"
+            >
+              OK
+            </button>
+          </div>
           <div className="relative ml-auto w-full sm:w-72">
             <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input

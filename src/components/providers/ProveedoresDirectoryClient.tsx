@@ -19,6 +19,7 @@ import {
   PhoneCall,
   ShieldCheck,
   Shirt,
+  ShoppingBag,
   Sparkles,
   Star,
   UtensilsCrossed,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 
 import { useTheme } from '@/app/context/ThemeContext';
+import { useCart, type ExtendedServiceCategory } from '@/components/checkout/CartContext';
 import {
   discardProviderInDraft,
   selectProviderInDraft,
@@ -571,6 +573,7 @@ export function ProveedoresDirectoryClient({
 }: ProveedoresDirectoryClientProps) {
   const router = useRouter();
   const { isAirbnb } = useTheme();
+  const { addItem } = useCart();
 
   const initialKey = buildFilterKey(
     initialCategory,
@@ -1261,14 +1264,45 @@ export function ProveedoresDirectoryClient({
                 provider.img ||
                 (Array.isArray(provider.gallery) && provider.gallery[0]) ||
                 getClientFallbackImage(provider.category || 'servicios', String(provider.id));
-              const cardHref = provider.slug ? `/proveedores/${provider.slug}` : '/presupuesto';
+              const cardHref = provider.slug
+                ? `/proveedores/${encodeURIComponent(provider.slug)}`
+                : provider.customUrl
+                  ? provider.customUrl
+                  : `/proveedores/${encodeURIComponent(String(provider.id))}`;
+              const parsedCardPrice =
+                typeof provider.basePrice === 'number' && provider.basePrice > 0
+                  ? provider.basePrice
+                  : typeof provider.price === 'number' && provider.price > 0
+                    ? provider.price
+                    : typeof provider.price === 'string'
+                      ? Number(provider.price.replace(/[^\d]/g, '')) || 450
+                      : 450;
+              const catLower = String(provider.category || '').toLowerCase();
+              const cartCategory: ExtendedServiceCategory =
+                catLower.includes('finca') || catLower.includes('espacio') || catLower.includes('hotel')
+                  ? 'finca'
+                  : catLower.includes('foto') || catLower.includes('video') || catLower.includes('vídeo')
+                    ? 'fotografia_video'
+                    : catLower.includes('catering') || catLower.includes('banquet')
+                      ? 'catering_gastronomia'
+                      : catLower.includes('sonido') || catLower.includes('dj') || catLower.includes('ilumin')
+                        ? 'sonido_audiovisual'
+                        : catLower.includes('music') || catLower.includes('mariachi') || catLower.includes('artista')
+                          ? 'artista'
+                          : catLower.includes('wedding') || catLower.includes('coordin')
+                            ? 'coordinador_boda'
+                            : 'evento';
+              const isEdwinCard =
+                String(provider.slug || '').toLowerCase().includes('edwin') ||
+                String(provider.id || '').toLowerCase() === 'e78903';
               return (
                 <article
                   key={provider.id}
+                  data-provider-card="true"
                   className="flex flex-col justify-between overflow-hidden rounded-[2px] border border-white/10 bg-[#11110F] transition-colors hover:border-[#FFEEC8]/50"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#1A1A17]">
+                    <Link href={cardHref} className="block aspect-[16/10] w-full overflow-hidden bg-[#1A1A17]">
                       <img
                         src={cardImg}
                         alt={provider.name}
@@ -1281,25 +1315,49 @@ export function ProveedoresDirectoryClient({
                         }}
                         className="h-full w-full object-cover"
                       />
-                    </div>
+                    </Link>
                     <div className="p-4 space-y-1.5">
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFEEC8]">
                         {provider.province || 'España'} · {provider.category || 'Eventos'}
                       </p>
                       <h2 className="font-serif text-xl leading-snug text-[#FFFBF2] line-clamp-1">
-                        {provider.name}
+                        <Link href={cardHref} className="hover:text-[#FFEEC8] transition-colors">
+                          {provider.name}
+                        </Link>
                       </h2>
                       <p className="font-sans text-xs text-[#C9C4B8] line-clamp-1">
                         {provider.price || 'Presupuesto a medida'}
                       </p>
                     </div>
                   </div>
-                  <div className="px-4 pb-4">
+                  <div className="px-4 pb-4 flex flex-col gap-2">
+                    <button
+                      type="button"
+                      data-testid="add-to-event-btn"
+                      onClick={() =>
+                        addItem({
+                          id: `prov-${provider.slug || provider.id}`,
+                          name: provider.name,
+                          category: cartCategory,
+                          providerId: String(provider.id),
+                          providerSlug: provider.slug ? String(provider.slug) : String(provider.id),
+                          providerName: provider.name,
+                          unitPriceEur: parsedCardPrice,
+                          depositPct: isEdwinCard ? 50 : 30,
+                          availabilityStatus: isEdwinCard ? 'CONFIRMED' : 'PENDING_PROVIDER',
+                          description: `${provider.category || 'Eventos'} · ${provider.province || 'España'}`,
+                        })
+                      }
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#FFEEC8] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#080807] transition-colors hover:bg-[#FFFBF2] cursor-pointer"
+                    >
+                      <ShoppingBag size={13} aria-hidden="true" />
+                      Añadir a mi evento
+                    </button>
                     <Link
                       href={cardHref}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8] hover:text-[#080807]"
                     >
-                      Ver ficha y presupuesto
+                      Ver ficha y disponibilidad
                       <ArrowRight size={13} aria-hidden="true" />
                     </Link>
                   </div>
