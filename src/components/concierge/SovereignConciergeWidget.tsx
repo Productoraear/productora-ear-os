@@ -363,11 +363,66 @@ export function SovereignConciergeWidget({
   const [inputQuery, setInputQuery] = useState('');
   const [isSending, setIsSending] = useState(false);
 
-  // Voice Interaction State (STT & TTS)
+  // Voice Interaction State (STT & TTS — desactivada por defecto por decisión CEO #37)
   const [isListening, setIsListening] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
-  const [ttsEnabled, setTtsEnabled] = useState(true);
+  const [ttsEnabled, setTtsEnabled] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [rgpdDecided, setRgpdDecided] = useState(false);
+
+  const initialQuickOptions = useMemo<NonNullable<ChatMessage['quickOptions']>>(() => {
+    const isInstitutional =
+      pathname.startsWith('/b2g') ||
+      pathname.startsWith('/ayuntamientos') ||
+      pathname.startsWith('/vimume');
+    if (isInstitutional) {
+      return [
+        {
+          label: 'Memoria técnica / B2G',
+          prompt: 'Necesito información para contratación pública en mi Ayuntamiento',
+        },
+        {
+          label: 'Programa VIMUME (40 Hz)',
+          prompt: 'Quiero información del programa VIMUME para residencias o municipio',
+        },
+        {
+          label: 'Hablar con Dirección',
+          prompt: 'Quiero hablar con dirección técnica para un evento institucional',
+        },
+      ];
+    }
+    return [
+      {
+        label: 'Organizar boda / fiesta',
+        prompt: 'Quiero organizar una boda o fiesta y ver opciones',
+      },
+      {
+        label: 'Buscar proveedores',
+        prompt: 'Quiero buscar proveedores para mi evento',
+      },
+      {
+        label: 'Soy Ayuntamiento / Empresa',
+        prompt: 'Soy un Ayuntamiento o Empresa y necesito presupuesto institucional o corporativo',
+      },
+    ];
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem('ear_rgpd_consent');
+      setRgpdDecided(saved === 'accepted' || saved === 'rejected');
+    } catch {
+      setRgpdDecided(false);
+    }
+    const onDecided = () => setRgpdDecided(true);
+    window.addEventListener('ear:rgpd-consent-decided', onDecided);
+    window.addEventListener('ear:rgpd-consent-accepted', onDecided);
+    return () => {
+      window.removeEventListener('ear:rgpd-consent-decided', onDecided);
+      window.removeEventListener('ear:rgpd-consent-accepted', onDecided);
+    };
+  }, []);
 
   const popoverRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -544,6 +599,7 @@ export function SovereignConciergeWidget({
             id: 'initial-greeting',
             role: 'assistant',
             text: routeContext.greeting,
+            quickOptions: initialQuickOptions,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           },
         ];
@@ -560,13 +616,14 @@ export function SovereignConciergeWidget({
             id: 'initial-greeting',
             role: 'assistant',
             text: routeContext.greeting,
+            quickOptions: initialQuickOptions,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           },
         ];
       }
       return prev;
     });
-  }, [routeContext.greeting, pathname, isInsigniaSurface]);
+  }, [routeContext.greeting, pathname, isInsigniaSurface, initialQuickOptions, isAdminSurface]);
 
   // Scroll to bottom when messages update
   useEffect(() => {
@@ -1000,8 +1057,8 @@ export function SovereignConciergeWidget({
     <div
       className={
         isOpen
-          ? 'spector-root fixed inset-x-2 bottom-[calc(var(--ear-dock-h,5rem)+0.5rem)] sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
-          : 'spector-root fixed bottom-[calc(var(--ear-dock-h,5rem)+6.5rem)] lg:bottom-6 right-0 sm:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
+          ? 'spector-root fixed inset-x-2 bottom-3 sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
+          : 'spector-root fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
       }
     >
       {/* ─── MODAL CONCIERGE SPECTOR PRO ─── */}
@@ -1016,9 +1073,9 @@ export function SovereignConciergeWidget({
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="relative flex h-9 w-9 items-center justify-center border border-[#F94137]/50 bg-[#050609] text-[#F94137]">
+              <div className="relative flex h-9 w-9 items-center justify-center border border-[#E5412D]/50 bg-[#050609] text-[#E5412D]">
                 <Bot size={18} aria-hidden="true" />
-                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#F94137] ring-2 ring-[#050609]" />
+                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#E5412D] ring-2 ring-[#050609]" />
               </div>
               <div>
                 <h3 className="text-sm font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
@@ -1031,6 +1088,7 @@ export function SovereignConciergeWidget({
                     id: `greeting-${Date.now()}`,
                     role: 'assistant',
                     text: routeContext.greeting,
+                    quickOptions: initialQuickOptions,
                     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                   };
                   setMessages([resetMsg]);
@@ -1168,7 +1226,7 @@ export function SovereignConciergeWidget({
                   {m.role === 'assistant' && (
                     <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#FFEEC8]">
                       <Sparkles size={12} aria-hidden="true" />
-                      <span>Maître de sala</span>
+                      <span>Asesor EAR</span>
                     </div>
                   )}
                   <p className="whitespace-pre-wrap">{renderMessageTextWithLinks(m.text)}</p>
@@ -1525,7 +1583,7 @@ export function SovereignConciergeWidget({
         </div>
       )}
 
-      {/* ─── BOTÓN FLOTANTE SPECTOR PRO ─── */}
+      {/* ─── BOTÓN FLOTANTE ASESOR EAR ─── */}
       {!isOpen && (
         <button
           type="button"
@@ -1533,9 +1591,9 @@ export function SovereignConciergeWidget({
           data-testid="concierge-trigger"
           onClick={() => setIsOpen(true)}
           aria-label={isAdminSurface ? 'Abrir Asistente CEO' : 'Abrir Asesor Productora EAR'}
-          className="pointer-events-auto mr-4 sm:mr-0 flex min-h-[48px] items-center gap-2.5 border border-[#F94137]/70 bg-[#050609]/95 px-4 py-2 text-[#F2F2F2] transition-colors hover:border-[#F94137] hover:bg-[#F94137] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F94137] motion-reduce:transition-none cursor-pointer"
+          className={`pointer-events-auto ${rgpdDecided ? 'flex' : 'hidden lg:flex'} min-h-[42px] sm:min-h-[48px] items-center gap-2 sm:gap-2.5 rounded-[2px] border border-[#E5412D]/70 bg-[#050609]/95 px-3 py-2 sm:px-4 text-[#F2F2F2] transition-colors sm:hover:border-[#E5412D] sm:hover:bg-[#E5412D] sm:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] motion-reduce:transition-none cursor-pointer`}
         >
-          <Sparkles size={15} className="text-[#F94137] group-hover:text-white" aria-hidden="true" />
+          <Sparkles size={15} className="text-[#E5412D] group-hover:text-white" aria-hidden="true" />
           <span className="spector-mono text-[11px] uppercase tracking-[0.14em]">
             {isAdminSurface ? 'Asistente CEO' : 'Asesor EAR'}
           </span>
@@ -1550,16 +1608,16 @@ export function SovereignConciergeWidget({
             setIsOpen(false);
             stopSpeech();
           }}
-          aria-label="Cerrar el Maître de Sala"
-          className="pointer-events-auto flex min-h-[52px] items-center gap-3 rounded-pill border border-white/[0.08] bg-[#08080C]/95 px-2 py-1.5 shadow-micro-border backdrop-blur-2xl transition-colors duration-160 ease-hallmark hover:bg-[#0E0E14] hover:shadow-perimeter-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] motion-reduce:transition-none"
+          aria-label="Cerrar Asesor EAR"
+          className="pointer-events-auto flex min-h-[48px] items-center gap-3 rounded-[2px] border border-[#E5412D]/60 bg-[#050609]/95 px-3 py-1.5 backdrop-blur-2xl transition-colors hover:bg-[#E5412D]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] motion-reduce:transition-none"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#FFEEC8]/30 bg-[#0E0E14] text-[#FFEEC8]">
-            <X size={17} aria-hidden="true" />
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#E5412D]/50 bg-[#050609] text-[#E5412D]">
+            <X size={16} aria-hidden="true" />
           </span>
 
-          <span className="hidden pr-3 text-left sm:flex sm:flex-col">
-            <span className="text-[0.875rem] font-semibold leading-tight text-[#F4F1EA]">Maître de Sala</span>
-            <span className="text-xs leading-tight text-[#8E8A80]">Conversación abierta</span>
+          <span className="hidden pr-2 text-left sm:flex sm:flex-col">
+            <span className="text-[0.875rem] font-semibold leading-tight text-[#F2F2F2]">Asesor EAR</span>
+            <span className="text-xs leading-tight text-[#ADADAD]">Conversación abierta</span>
           </span>
         </button>
       )}

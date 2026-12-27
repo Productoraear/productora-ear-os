@@ -41,7 +41,7 @@ export function SpectorTeam({ members }: SpectorTeamProps): React.JSX.Element {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-3">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D] mb-3">
               Equipo EAR
             </p>
             <h3 className="text-[32px] sm:text-[56px] lg:text-[80px] font-normal leading-[1.1] tracking-[-0.06em] text-[#262A2D]">
@@ -60,7 +60,7 @@ export function SpectorTeam({ members }: SpectorTeamProps): React.JSX.Element {
               className="border border-black/15 p-8 flex flex-col justify-between gap-6 bg-[#FFFFFF]"
             >
               <div className="space-y-3">
-                <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#F94137]">
+                <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
                   {member.roleLabel}
                 </p>
                 <div className="text-[28px] font-medium tracking-[-0.04em] text-[#262A2D]">

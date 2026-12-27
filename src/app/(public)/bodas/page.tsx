@@ -128,7 +128,7 @@ export default async function BodasPage(): Promise<React.JSX.Element> {
             <SpectorReveal key={svc.num} delayMs={idx * 45}>
               <article className="spector-card-hover h-full border border-white/15 bg-[#050609] p-6 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
-                  <span className="spector-mono text-xs text-[#F94137]">{svc.num} /</span>
+                  <span className="spector-mono text-xs text-[#E5412D]">{svc.num} /</span>
                   <h3 className="text-[22px] font-medium tracking-[-0.03em] text-[#F2F2F2]">
                     {svc.title}
                   </h3>
@@ -136,7 +136,7 @@ export default async function BodasPage(): Promise<React.JSX.Element> {
                 </div>
                 <Link
                   href={svc.href}
-                  className="spector-mono inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:text-[#F94137] transition-colors"
+                  className="spector-mono inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:text-[#E5412D] transition-colors"
                 >
                   <span>{svc.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -186,7 +186,7 @@ export default async function BodasPage(): Promise<React.JSX.Element> {
 
       <section className="mx-auto max-w-[1440px] px-6 lg:px-10 py-16">
         <SpectorReveal>
-          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-5">
+          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D] mb-5">
             Cobertura por Provincia
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -204,7 +204,7 @@ export default async function BodasPage(): Promise<React.JSX.Element> {
         </SpectorReveal>
       </section>
 
-      <SpectorClients3D />
+      <SpectorClients3D includeInsigniaVenue={false} />
 
       <SpectorClientStory caseStudy={primaryStory} />
 

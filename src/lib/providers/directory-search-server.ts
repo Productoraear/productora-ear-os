@@ -602,18 +602,26 @@ async function loadCategoryPartition(category: string, requestUrl?: string): Pro
 }
 
 function isDirtyImage(u: unknown): boolean {
+  if (!u || typeof u !== 'string') return true;
+  const trimmed = u.trim();
+  const hasValidPrefix =
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('/images/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('/media/');
   return (
-    !u ||
-    typeof u !== 'string' ||
-    u.includes('.svg') ||
-    u.includes('gen_logoHeader') ||
-    u.includes('default_avatar') ||
-    u.includes('741e9617168a2484.jpg') ||
-    u.includes('c2524615ca092dc557196134bcbbcdc1') ||
-    u.includes('cobi%2fmedia%2fcct61%2fcache') ||
-    u.includes('/cct61/cache/') ||
-    u.includes('celebrents.s3.amazonaws.com') ||
-    u.includes('photo-1519741497674-611481863552')
+    !hasValidPrefix ||
+    trimmed.includes('.svg') ||
+    trimmed.includes('gen_logoHeader') ||
+    trimmed.includes('default_avatar') ||
+    trimmed.includes('741e9617168a2484.jpg') ||
+    trimmed.includes('20220604-144758-r_1_163651-173249033448427') ||
+    trimmed.includes('c2524615ca092dc557196134bcbbcdc1') ||
+    trimmed.includes('cobi%2fmedia%2fcct61%2fcache') ||
+    trimmed.includes('/cct61/cache/') ||
+    trimmed.includes('celebrents.s3.amazonaws.com') ||
+    trimmed.includes('photo-1519741497674-611481863552')
   );
 }
 

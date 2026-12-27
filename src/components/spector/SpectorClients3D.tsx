@@ -11,19 +11,31 @@ interface CarouselItem {
 }
 
 const ITEMS: ReadonlyArray<CarouselItem> = [
-  { id: 'c1', label: 'Bodas & Fincas', category: '52 Provincias', detail: 'Coordinación integral de ceremonia, cóctel y fiesta.' },
-  { id: 'c2', label: 'Mariachis de Gala', category: 'Directo', detail: 'Solista desde 350 € o formación completa con vestuario de gala.' },
-  { id: 'c3', label: 'Sonido Calibrado', category: 'Producción', detail: 'Equipos propios y montaje puntual sin improvisación.' },
-  { id: 'c4', label: 'Empresas & Galas', category: 'Corporativo', detail: 'Eventos privados con contrato claro y facturación directa.' },
-  { id: 'c5', label: 'Ayuntamientos', category: 'Institucional', detail: 'Programación cultural y expedientes preparados con rigor.' },
-  { id: 'c6', label: 'Red Verificada', category: 'Catálogo', detail: 'Proveedores y artistas con contacto directo centralizado.' },
+  { id: 'c1', label: 'Finca y Asador Ezkertza Berria', category: 'Finca Insignia · Bizkaia', detail: 'Gastronomía de brasa y producción integral en un mismo espacio.' },
+  { id: 'c2', label: 'Edwin Agudelo', category: 'Solista & Dirección', detail: 'Directo de gala desde 350 € con 100 km incluidos desde Hub Méntrida.' },
+  { id: 'c3', label: 'VIMUME (40 Hz)', category: 'Proyecto Social', detail: 'Viaje Musical por la Memoria para residencias y ayuntamientos.' },
+  { id: 'c4', label: 'Ayuntamientos (B2G)', category: 'Contratación Pública', detail: 'Programación cultural y expedientes preparados con rigor.' },
+  { id: 'c5', label: 'Eventos Corporativos', category: 'Empresas & Galas', detail: 'Eventos privados con contrato claro y facturación directa.' },
+  { id: 'c6', label: 'Bodas y Galas', category: '52 Provincias', detail: 'Coordinación integral de ceremonia, cóctel, banquete y fiesta.' },
 ];
 
-export function SpectorClients3D(): React.JSX.Element {
+const GENERAL_VENUE_ITEM: CarouselItem = {
+  id: 'c1-sound',
+  label: 'Sonido y Escena',
+  category: 'Equipo Propio',
+  detail: 'Sistemas calibrados para interiores y exteriores sin improvisación.',
+};
+
+interface SpectorClients3DProps {
+  readonly includeInsigniaVenue?: boolean;
+}
+
+export function SpectorClients3D({ includeInsigniaVenue = true }: SpectorClients3DProps = {}): React.JSX.Element {
+  const items = includeInsigniaVenue ? ITEMS : [GENERAL_VENUE_ITEM, ...ITEMS.slice(1)];
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
-  const count = ITEMS.length;
+  const count = items.length;
   const stepAngle = 360 / count;
   const radius = 340;
 
@@ -67,7 +79,7 @@ export function SpectorClients3D(): React.JSX.Element {
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="space-y-2">
-            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
               Cobertura &amp; Especialidades
             </p>
             <h3 className="text-[32px] sm:text-[56px] lg:text-[80px] font-normal leading-[1.1] tracking-[-0.06em] text-[#262A2D]">
@@ -80,7 +92,7 @@ export function SpectorClients3D(): React.JSX.Element {
               type="button"
               onClick={goPrev}
               aria-label="Anterior especialidad"
-              className="w-11 h-11 border border-[#262A2D]/20 hover:border-[#F94137] hover:text-[#F94137] inline-flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-[2px] border border-[#262A2D]/20 hover:border-[#E5412D] hover:text-[#E5412D] inline-flex items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -91,7 +103,7 @@ export function SpectorClients3D(): React.JSX.Element {
               type="button"
               onClick={goNext}
               aria-label="Siguiente especialidad"
-              className="w-11 h-11 border border-[#262A2D]/20 hover:border-[#F94137] hover:text-[#F94137] inline-flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-[2px] border border-[#262A2D]/20 hover:border-[#E5412D] hover:text-[#E5412D] inline-flex items-center justify-center transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -105,7 +117,7 @@ export function SpectorClients3D(): React.JSX.Element {
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative h-[300px] sm:h-[340px] flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#F94137]"
+          className="relative h-[300px] sm:h-[340px] flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
           style={{ perspective: '1700px' }}
           data-spector-carousel="true"
         >
@@ -116,7 +128,7 @@ export function SpectorClients3D(): React.JSX.Element {
               transform: `rotateY(-${activeIndex * stepAngle}deg)`,
             }}
           >
-            {ITEMS.map((item, idx) => {
+            {items.map((item, idx) => {
               const angle = idx * stepAngle;
               const isCurrent = idx === activeIndex;
               return (
@@ -126,7 +138,7 @@ export function SpectorClients3D(): React.JSX.Element {
                   aria-label={`Item ${idx + 1} of ${count}`}
                   className={`absolute inset-0 p-6 flex flex-col justify-between border transition-colors ${
                     isCurrent
-                      ? 'bg-[#050609] text-[#F2F2F2] border-[#F94137]'
+                      ? 'bg-[#050609] text-[#F2F2F2] border-[#E5412D]'
                       : 'bg-[#F9F9F9] text-[#262A2D] border-black/15'
                   }`}
                   style={{
@@ -135,7 +147,7 @@ export function SpectorClients3D(): React.JSX.Element {
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#F94137]">
+                    <span className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
                       0{idx + 1} / {item.category}
                     </span>
                   </div>

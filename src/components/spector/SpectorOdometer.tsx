@@ -55,7 +55,7 @@ export function SpectorOdometer({ metrics }: SpectorOdometerProps): React.JSX.El
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10 space-y-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-10">
           <div className="space-y-2">
-            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
               Cifras Auditables · PostgreSQL
             </p>
             <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
@@ -85,7 +85,7 @@ export function SpectorOdometer({ metrics }: SpectorOdometerProps): React.JSX.El
                   className="relative w-[2px] h-[102px] bg-white/10 shrink-0 overflow-hidden mt-1"
                 >
                   <div
-                    className="w-full bg-[#F94137] transition-all duration-1000"
+                    className="w-full bg-[#E5412D] transition-all duration-1000"
                     style={{ height: activated ? '100%' : '20%' }}
                   />
                 </div>
@@ -132,7 +132,7 @@ export function SpectorOdometer({ metrics }: SpectorOdometerProps): React.JSX.El
                     })}
                     {metric.suffix && (
                       <span
-                        className="text-[48px] xl:text-[56px] text-[#F94137] font-normal leading-none ml-1"
+                        className="text-[48px] xl:text-[56px] text-[#E5412D] font-normal leading-none ml-1"
                         style={{ lineHeight: `${DIGIT_HEIGHT}px` }}
                       >
                         {metric.suffix}

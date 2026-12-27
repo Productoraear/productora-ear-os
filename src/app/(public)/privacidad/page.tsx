@@ -24,7 +24,7 @@ export default function PrivacidadPage() {
       <SpectorNavbar />
       <main className="mx-auto max-w-[1040px] px-6 lg:px-10 py-16 lg:py-24 space-y-8">
         <header className="border-b border-black/10 pb-8 space-y-3">
-          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
             Documentación Legal · RGPD
           </p>
           <h1 className="text-[40px] sm:text-[64px] lg:text-[84px] font-normal leading-[1.0] tracking-[-0.05em] text-[#262A2D]">

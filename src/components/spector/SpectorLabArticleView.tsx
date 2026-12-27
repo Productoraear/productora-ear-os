@@ -21,12 +21,12 @@ export function SpectorLabArticleView({ article }: SpectorLabArticleViewProps): 
         <div className="space-y-6 border-b border-black/10 pb-12">
           <Link
             href="/lab"
-            className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.06em] text-[#262A2D]/70 hover:text-[#F94137]"
+            className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.06em] text-[#262A2D]/70 hover:text-[#E5412D]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Volver a The Lab
+            <ArrowLeft className="w-3.5 h-3.5" /> Volver a Guías EAR
           </Link>
 
-          <div className="spector-mono text-[12px] uppercase tracking-[0.06em] text-[#F94137]">
+          <div className="spector-mono text-[12px] uppercase tracking-[0.06em] text-[#E5412D]">
             {article.date} · {article.category} · {article.readTime}
           </div>
 
@@ -41,7 +41,7 @@ export function SpectorLabArticleView({ article }: SpectorLabArticleViewProps): 
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 border border-black/10 bg-[#F9F9F9] p-6">
-            <h2 className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+            <h2 className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
               Overview
             </h2>
             <ul className="space-y-3 text-[15px] leading-[1.4] text-[#262A2D]/80">
@@ -58,7 +58,7 @@ export function SpectorLabArticleView({ article }: SpectorLabArticleViewProps): 
               <p className="spector-mono text-[13px] text-[#262A2D]">{CENTRALITA_EAR_OS}</p>
               <Link
                 href="/presupuesto"
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#F94137] hover:underline pt-1"
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#E5412D] hover:underline pt-1"
               >
                 Calcular presupuesto <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -83,23 +83,23 @@ export function SpectorLabArticleView({ article }: SpectorLabArticleViewProps): 
 
         <section className="border-t border-black/10 pt-16 space-y-10" data-spector-section="more-labs">
           <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
-            MORE LABS
+            MÁS GUÍAS
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {moreLabs.map((item) => (
               <Link
                 key={item.slug}
                 href={`/lab/${item.slug}`}
-                className="group border border-black/15 p-6 space-y-4 hover:border-[#F94137] transition-colors"
+                className="group border border-black/15 p-6 space-y-4 hover:border-[#E5412D] transition-colors"
               >
-                <div className="spector-mono text-[11px] uppercase tracking-[0.06em] text-[#F94137]">
+                <div className="spector-mono text-[11px] uppercase tracking-[0.06em] text-[#E5412D]">
                   {item.date} · {item.category}
                 </div>
-                <div className="text-[22px] font-normal leading-[1.15] tracking-[-0.03em] text-[#262A2D] group-hover:text-[#F94137]">
+                <div className="text-[22px] font-normal leading-[1.15] tracking-[-0.03em] text-[#262A2D] group-hover:text-[#E5412D]">
                   {item.title}
                 </div>
                 <span className="inline-flex items-center gap-1.5 spector-mono text-[11px] uppercase tracking-[0.06em]">
-                  Leer <ArrowRight className="w-3.5 h-3.5 text-[#F94137]" />
+                  Leer <ArrowRight className="w-3.5 h-3.5 text-[#E5412D]" />
                 </span>
               </Link>
             ))}

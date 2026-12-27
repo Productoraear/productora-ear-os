@@ -442,7 +442,7 @@ export default async function ArtistasCinematicPage(): Promise<React.JSX.Element
         }}
       />
     </main>
-    <SpectorClients3D />
+    <SpectorClients3D includeInsigniaVenue={false} />
     <SpectorClientStory caseStudy={primaryStory} />
     <SpectorFooter sourceRoute="/artistas" />
   </div>

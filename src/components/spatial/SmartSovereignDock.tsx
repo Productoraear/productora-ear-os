@@ -37,7 +37,15 @@ function formatCentsToEur(cents: number): string {
   return `${euros} €`;
 }
 
-export function SmartSovereignDock({
+export function SmartSovereignDock(
+  _props: SmartSovereignDockProps = {},
+): React.JSX.Element | null {
+  // Retirado del viewport para evitar colisión con el banner RGPD y el footer
+  // en escritorio (la atención vive en Asesor EAR y Centralita +34 693 693 048).
+  return null;
+}
+
+function _LegacySmartSovereignDockUnused({
   initialPax = 120,
 }: SmartSovereignDockProps): React.JSX.Element {
   const pathname = usePathname();

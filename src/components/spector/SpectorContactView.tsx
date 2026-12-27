@@ -60,7 +60,7 @@ export function SpectorContactView(): React.JSX.Element {
       <main className="spector-light-surface mx-auto max-w-[1440px] px-6 lg:px-10 py-16 lg:py-24 space-y-14">
         <header className="space-y-4 border-b border-black/10 pb-10">
           <h1 className="text-[48px] sm:text-[84px] lg:text-[120px] font-normal leading-[0.95] tracking-[-0.06em] uppercase text-[#262A2D]">
-            HABLE<span className="text-[#F94137]">MOS</span>
+            HABLE<span className="text-[#E5412D]">MOS</span>
           </h1>
           <p className="text-[18px] leading-[1.35] tracking-[-0.03em] text-[#262A2D]/75 max-w-2xl">
             Cuéntanos tu fecha, provincia y qué tipo de celebración estás preparando. Revisamos disponibilidad real y te respondemos con un desglose claro por escrito.
@@ -86,7 +86,7 @@ export function SpectorContactView(): React.JSX.Element {
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                     placeholder="Presupuesto estimado (ej. 350 € - 1.500 €)"
-                    className="w-full border-b border-black/20 focus:border-[#F94137] py-3 text-[16px] bg-transparent outline-none"
+                    className="w-full border-b border-black/20 focus:border-[#E5412D] py-3 text-[16px] bg-transparent outline-none"
                   />
                   <input
                     type="text"
@@ -94,7 +94,7 @@ export function SpectorContactView(): React.JSX.Element {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Tu nombre"
-                    className="w-full border-b border-black/20 focus:border-[#F94137] py-3 text-[16px] bg-transparent outline-none"
+                    className="w-full border-b border-black/20 focus:border-[#E5412D] py-3 text-[16px] bg-transparent outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -104,7 +104,7 @@ export function SpectorContactView(): React.JSX.Element {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Tu email"
-                    className="w-full border-b border-black/20 focus:border-[#F94137] py-3 text-[16px] bg-transparent outline-none"
+                    className="w-full border-b border-black/20 focus:border-[#E5412D] py-3 text-[16px] bg-transparent outline-none"
                   />
                   <input
                     type="tel"
@@ -112,7 +112,7 @@ export function SpectorContactView(): React.JSX.Element {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Tu teléfono"
-                    className="w-full border-b border-black/20 focus:border-[#F94137] py-3 text-[16px] bg-transparent outline-none"
+                    className="w-full border-b border-black/20 focus:border-[#E5412D] py-3 text-[16px] bg-transparent outline-none"
                   />
                 </div>
                 <textarea
@@ -121,21 +121,21 @@ export function SpectorContactView(): React.JSX.Element {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Fecha aproximada, localidad y qué necesitas"
-                  className="w-full border-b border-black/20 focus:border-[#F94137] py-3 text-[16px] bg-transparent outline-none"
+                  className="w-full border-b border-black/20 focus:border-[#E5412D] py-3 text-[16px] bg-transparent outline-none"
                 />
 
                 {errorMsg && (
-                  <p className="spector-mono text-[12px] text-[#F94137]">{errorMsg}</p>
+                  <p className="spector-mono text-[12px] text-[#E5412D]">{errorMsg}</p>
                 )}
 
                 <div className="flex flex-wrap items-center gap-6 pt-2">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-3 text-[22px] font-medium tracking-[-0.03em] text-[#262A2D] hover:text-[#F94137] transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-3 text-[22px] font-medium tracking-[-0.03em] text-[#262A2D] hover:text-[#E5412D] transition-colors disabled:opacity-50"
                   >
                     <span>{submitting ? 'Enviando...' : 'Enviar'}</span>
-                    <ArrowRight className="w-6 h-6 text-[#F94137]" />
+                    <ArrowRight className="w-6 h-6 text-[#E5412D]" />
                   </button>
                   <p className="spector-mono text-[11px] uppercase tracking-[0.04em] text-[#262A2D]/60 max-w-xs">
                     Al enviar aceptas nuestra{' '}
@@ -155,21 +155,21 @@ export function SpectorContactView(): React.JSX.Element {
                 href={`https://wa.me/${cleanPhone}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#F94137]"
+                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#E5412D]"
               >
                 <span>WhatsApp Centralita</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href={`tel:${cleanPhone}`}
-                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#F94137]"
+                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#E5412D]"
               >
                 <span>{CENTRALITA_EAR_OS}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <Link
                 href="/presupuesto"
-                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#F94137]"
+                className="flex items-center justify-between py-3.5 spector-mono text-[13px] uppercase tracking-[0.06em] hover:text-[#E5412D]"
               >
                 <span>Calculadora de Presupuesto</span>
                 <ArrowRight className="w-4 h-4" />

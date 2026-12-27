@@ -70,6 +70,11 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
     }
   };
 
+  const isInstitutionalOrClinical =
+    sourceRoute.startsWith('/b2g') ||
+    sourceRoute.startsWith('/ayuntamientos') ||
+    sourceRoute.startsWith('/vimume');
+
   return (
     <footer
       className="w-full bg-[#050609] text-[#F2F2F2] pt-20 pb-14 border-t border-white/10"
@@ -79,7 +84,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6 space-y-4">
             <div className="text-[48px] sm:text-[72px] font-normal leading-none tracking-[-0.06em]">
-              PRODUCTORA <span className="text-[#F94137]">EAR</span>
+              PRODUCTORA <span className="text-[#E5412D]">EAR</span>
             </div>
             <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#ADADAD]">
               Dejamos cada evento mejor que el primer boceto.
@@ -87,7 +92,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
               Newsletter
             </p>
             <p className="text-[18px] leading-[1.3] tracking-[-0.03em] text-[#F2F2F2]/80">
@@ -102,12 +107,12 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@correo.com"
                   aria-label="Email newsletter"
-                  className="flex-1 bg-transparent border-b border-white/25 focus:border-[#F94137] py-3 text-[16px] text-[#F2F2F2] placeholder:text-white/40 outline-none"
+                  className="flex-1 bg-transparent border-b border-white/25 focus:border-[#E5412D] py-3 text-[16px] text-[#F2F2F2] placeholder:text-white/40 outline-none"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#F94137] hover:bg-[#e1372d] text-[#FFFFFF] text-[14px] font-medium disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-[2px] px-6 py-3 bg-[#E5412D] hover:bg-[#c93523] text-[#FFFFFF] text-[14px] font-medium disabled:opacity-50"
                 >
                   <span>{submitting ? 'Enviando...' : 'Suscribirme'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -133,7 +138,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
                 <p
                   role="status"
                   className={`spector-mono text-[12px] ${
-                    newsletterMsg.kind === 'ok' ? 'text-emerald-400' : 'text-[#F94137]'
+                    newsletterMsg.kind === 'ok' ? 'text-emerald-400' : 'text-[#E5412D]'
                   }`}
                 >
                   {newsletterMsg.text}
@@ -150,7 +155,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
             onClick={() => void handleCopy('email', PUBLIC_EMAIL)}
             className="text-left group space-y-1 cursor-pointer"
           >
-            <div className="text-[28px] sm:text-[36px] font-normal tracking-[-0.04em] text-[#F2F2F2] group-hover:text-[#F94137] transition-colors">
+            <div className="text-[28px] sm:text-[36px] font-normal tracking-[-0.04em] text-[#F2F2F2] group-hover:text-[#E5412D] transition-colors">
               {PUBLIC_EMAIL}
             </div>
             <span className="spector-mono text-[12px] uppercase tracking-[0.06em] text-[#ADADAD] inline-flex items-center gap-1.5">
@@ -171,7 +176,7 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
             onClick={() => void handleCopy('phone', CENTRALITA_EAR_OS)}
             className="text-left group space-y-1 cursor-pointer"
           >
-            <div className="text-[28px] sm:text-[36px] font-normal tracking-[-0.04em] text-[#F2F2F2] group-hover:text-[#F94137] transition-colors">
+            <div className="text-[28px] sm:text-[36px] font-normal tracking-[-0.04em] text-[#F2F2F2] group-hover:text-[#E5412D] transition-colors">
               {CENTRALITA_EAR_OS}
             </div>
             <span className="spector-mono text-[12px] uppercase tracking-[0.06em] text-[#ADADAD] inline-flex items-center gap-1.5">
@@ -189,12 +194,27 @@ export function SpectorFooter({ sourceRoute = '/' }: SpectorFooterProps): React.
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 spector-mono text-[12px] text-[#ADADAD]">
           <span>© 2016-2026 Productora EAR · Hub Méntrida, España.</span>
-          <div className="flex flex-wrap gap-6">
-            <Link href="/nosotros" className="hover:text-[#F2F2F2]">Nosotros</Link>
-            <Link href="/lab" className="hover:text-[#F2F2F2]">Lab</Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-2.5">
             <Link href="/proveedores" className="hover:text-[#F2F2F2]">Proveedores</Link>
+            <Link href="/vimume" className="hover:text-[#F2F2F2]">Proyectos (VIMUME)</Link>
+            {!isInstitutionalOrClinical && (
+              <Link href="/bodas" className="hover:text-[#F2F2F2]">Bodas</Link>
+            )}
+            {!isInstitutionalOrClinical && (
+              <Link href="/mariachis/madrid" className="hover:text-[#F2F2F2]">Mariachis</Link>
+            )}
+            {!isInstitutionalOrClinical && (
+              <Link href="/seating-planner" className="hover:text-[#F2F2F2]">Mesas</Link>
+            )}
+            <Link href="/empresarios" className="hover:text-[#F2F2F2]">Empresas</Link>
+            <Link href="/b2g" className="hover:text-[#F2F2F2]">Ayuntamientos (B2G)</Link>
+            <Link href="/lab" className="hover:text-[#F2F2F2]">Guías EAR</Link>
+            <Link href="/nosotros" className="hover:text-[#F2F2F2]">Nosotros</Link>
             <Link href="/presupuesto" className="hover:text-[#F2F2F2]">Presupuesto</Link>
-            <Link href="/contacto" className="hover:text-[#F2F2F2]">Contacto</Link>
+            <Link href="/confianza" className="hover:text-[#F2F2F2]">Registro de Pruebas</Link>
+            <Link href="/aviso-legal" className="hover:text-[#F2F2F2]">Aviso Legal</Link>
+            <Link href="/privacidad" className="hover:text-[#F2F2F2]">Privacidad</Link>
+            <Link href="/cookies" className="hover:text-[#F2F2F2]">Cookies</Link>
           </div>
         </div>
       </div>

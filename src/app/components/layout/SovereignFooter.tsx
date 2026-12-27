@@ -15,6 +15,31 @@ export default function SovereignFooter() {
     return null;
   }
 
+  // Las rutas públicas que ya renderizan <SpectorFooter /> no duplican <footer>.
+  const hasSpectorFooter =
+    pathname === '/' ||
+    pathname?.startsWith('/nosotros') ||
+    pathname?.startsWith('/contacto') ||
+    pathname?.startsWith('/proveedores') ||
+    pathname?.startsWith('/presupuesto') ||
+    pathname?.startsWith('/reservar') ||
+    pathname?.startsWith('/bodas') ||
+    pathname?.startsWith('/artistas') ||
+    pathname?.startsWith('/empresarios') ||
+    pathname?.startsWith('/mi-evento') ||
+    pathname?.startsWith('/seating-planner') ||
+    pathname?.startsWith('/lab') ||
+    pathname?.startsWith('/b2g') ||
+    pathname?.startsWith('/ayuntamientos') ||
+    pathname?.startsWith('/vimume') ||
+    pathname?.startsWith('/aviso-legal') ||
+    pathname?.startsWith('/privacidad') ||
+    pathname?.startsWith('/cookies');
+
+  if (hasSpectorFooter) {
+    return null;
+  }
+
   const isInstitutionalOrHealth = Boolean(
     pathname?.startsWith('/b2g') ||
       pathname?.startsWith('/ayuntamientos') ||

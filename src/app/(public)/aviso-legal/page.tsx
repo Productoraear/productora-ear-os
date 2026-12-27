@@ -61,7 +61,7 @@ export default function AvisoLegalPage() {
       <SpectorNavbar />
       <main className="mx-auto max-w-[1040px] px-6 lg:px-10 py-16 lg:py-24 space-y-12">
         <header className="border-b border-black/10 pb-8 space-y-3">
-          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+          <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
             Documentación Legal
           </p>
           <h1 className="text-[40px] sm:text-[64px] lg:text-[84px] font-normal leading-[1.0] tracking-[-0.05em] text-[#262A2D]">
@@ -75,7 +75,7 @@ export default function AvisoLegalPage() {
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 border-b border-black/10 pb-10">
           {LEGAL_ENTITY.map((item) => (
             <div key={item.label} className="space-y-1">
-              <dt className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#F94137]">
+              <dt className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
                 {item.label}
               </dt>
               <dd className="text-[16px] text-[#262A2D] font-medium">{item.value}</dd>
@@ -104,7 +104,7 @@ export default function AvisoLegalPage() {
         <div className="pt-4 border-t border-black/10">
           <Link
             href="/contacto"
-            className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.08em] text-[#262A2D] hover:text-[#F94137]"
+            className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.08em] text-[#262A2D] hover:text-[#E5412D]"
           >
             Contactar con el equipo →
           </Link>

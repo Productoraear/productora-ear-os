@@ -312,19 +312,14 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     };
   }, [sheet]);
 
-  // DIRECTIVA SUPREMA P0 (CEO 2026-12-04) · HOME SIN MENÚ:
-  // En la raíz `/` el HUD móvil (dock + hamburguesa + drawer) se retira por
-  // completo: la Home sólo muestra los 7 accesos y un pie mínimo con `wa.me`.
-  // El HUD público no interfiere en paneles privados ni en embudos con Mobile
-  // HUD propio (/cotizador, /presupuesto, /calculadora, /reservar).
+  // El HUD público no interfiere en paneles privados ni en embudos cerrados.
+  // La barra inferior fija móvil queda eliminada (decisión CEO 2026-12-28);
+  // el drawer deslizable sí permanece disponible desde el botón ☰ de la cabecera única.
   if (
-    pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/cotizador') ||
-    pathname.startsWith('/presupuesto') ||
-    pathname.startsWith('/calculadora') ||
-    pathname.startsWith('/reservar')
+    pathname.startsWith('/calculadora')
   ) {
     return null;
   }
@@ -361,7 +356,7 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-x-0 bottom-[calc(var(--ear-dock-h)+0.25rem)] z-[70] mx-auto w-full max-w-lg px-2 lg:hidden"
+            className="fixed inset-x-0 bottom-[calc(var(--ear-dock-h,0px)+0.5rem)] z-[70] mx-auto w-full max-w-lg px-2 lg:hidden"
           >
             <div className="max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-[#07070b]/95 shadow-[0_0_80px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
               <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-white/10 bg-[#07070b]/95 px-4 py-3 backdrop-blur-xl">
@@ -403,6 +398,41 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
                         ⌘K
                       </kbd>
                     </button>
+
+                    <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-400">
+                      Navegación principal
+                    </p>
+                    <div className="mb-4 flex flex-col gap-1.5">
+                      {[
+                        { label: 'Proveedores', href: '/proveedores' },
+                        { label: 'Proyectos (VIMUME)', href: '/vimume' },
+                        { label: 'Nosotros', href: '/nosotros' },
+                        { label: 'Presupuesto', href: '/presupuesto' },
+                        { label: 'Contacto', href: '/contacto' },
+                        { label: 'Soy Profesional', href: '/reclamar-perfil' },
+                      ].map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={closeSheet}
+                          className="flex min-h-[46px] items-center justify-between rounded-[2px] border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={openConcierge}
+                        className="mt-1 flex min-h-[48px] w-full items-center justify-between rounded-[2px] border border-[#E5412D]/70 bg-[#E5412D]/15 px-3.5 py-2.5 text-sm font-semibold text-[#F2F2F2] transition-colors hover:bg-[#E5412D] hover:text-white"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Bot size={15} aria-hidden="true" />
+                          <span>Abrir Asesor EAR</span>
+                        </span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </button>
+                    </div>
 
                     <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-400">
                       Accesos rápidos
@@ -634,57 +664,8 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
         )}
       </AnimatePresence>
 
-      {/* ─── DOCK Único (z-80) · Barra móvil limpia: Presupuesto + WhatsApp + Menú (sin solapar el chat) ─── */}
-      <nav
-        aria-label="Navegación móvil unificada"
-        className="fixed inset-x-0 bottom-0 z-[80] pr-20 pl-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:hidden"
-      >
-        <div className="mx-auto flex max-w-sm items-stretch gap-1 rounded-[22px] border border-white/10 bg-[#09090d]/95 px-2 py-1.5 shadow-[0_-14px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
-          <Link
-            href="/presupuesto"
-            onClick={closeSheet}
-            className={dockItemClass(pathname === '/presupuesto')}
-          >
-            <Calculator size={17} strokeWidth={2} className="text-[#FFEEC8]" />
-            <span className="text-[#FFEEC8]">Presupuesto</span>
-          </Link>
-
-          <a
-            href={waLink('Hola, consulto disponibilidad y presupuesto para mi evento.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              dispatchCallCenterIntake({
-                channel: 'whatsapp',
-                intent: 'mobile_whatsapp_bar',
-                surface: 'mobile_dock',
-                origin: pathname,
-              });
-            }}
-            aria-label={`WhatsApp oficial ${CENTRALITA_EAR_OS}`}
-            className={dockItemClass(false)}
-          >
-            <MessageCircle size={17} strokeWidth={2} className="text-[#25D366]" />
-            <span>WhatsApp</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => toggleSheet('menu')}
-            aria-expanded={sheet === 'menu'}
-            aria-controls="ear-mobile-menu-sheet"
-            className={dockItemClass(sheet === 'menu')}
-          >
-            {sheet === 'menu' ? (
-              <X size={17} strokeWidth={2.2} />
-            ) : (
-              <Menu size={17} strokeWidth={2.2} />
-            )}
-            <span>Menú</span>
-          </button>
-        </div>
-      </nav>
-
+      {/* Barra inferior móvil fija eliminada (decisión CEO 2026-12-28):
+          la navegación móvil vive en la cabecera superior única ([Logo] · [(N)] · [☰]). */}
     </>
   );
 });

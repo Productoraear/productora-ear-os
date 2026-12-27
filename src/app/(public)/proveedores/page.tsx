@@ -156,11 +156,11 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
       <section className="mx-auto max-w-[1440px] px-4 pt-10 pb-4 sm:px-8">
         <div className="border-b border-white/15 pb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="spector-mono text-[12px] uppercase tracking-[0.1em] text-[#F94137]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.1em] text-[#E5412D]">
               Catálogo Verificado · 52 Provincias
             </p>
             <h1 className="mt-2 text-[36px] sm:text-[58px] lg:text-[80px] font-normal leading-[1.0] tracking-[-0.05em] text-[#F2F2F2]">
-              Fincas, artistas y <span className="text-[#F94137]">proveedores</span>
+              Fincas, artistas y <span className="text-[#E5412D]">proveedores</span>
             </h1>
           </div>
           <p className="text-[16px] leading-[1.45] text-[#ADADAD] max-w-md sm:text-right">

@@ -265,19 +265,19 @@ export default async function PresupuestoPage({
       <SpectorNavbar activePath="/presupuesto" />
       <main className="pb-20 pt-8">
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 space-y-8">
-          <header className="border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="min-h-[136px] border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <SpectorMonoBadge variant="accent">
                 Configurador paso a paso · Resumen en vivo
               </SpectorMonoBadge>
               <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-normal leading-[0.98] tracking-[-0.05em] text-[#F2F2F2]">
-                Presupuesto <span className="text-[#F94137]">transparente</span>
+                Presupuesto <span className="text-[#E5412D]">transparente</span>
               </h1>
             </div>
             <p className="max-w-md text-[16px] leading-[1.5] text-[#ADADAD]">
               Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
             </p>
-          </header>
+          </div>
 
           {validSeatingHash ? (
             <div className="min-h-[120px]">
@@ -297,7 +297,7 @@ export default async function PresupuestoPage({
 
           <SpectorStickySplit
             main={
-              <div className="space-y-6">
+              <div className="space-y-6 min-h-[720px]">
                 <PresupuestoExperienceShell
                   showTinderMatcher={varenoConfig.showTinderMatcher}
                   preselection={preselection}
@@ -344,7 +344,7 @@ export default async function PresupuestoPage({
             aside={
               <div className="spector-sticky-panel p-6 space-y-5">
                 <div>
-                  <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137]">
+                  <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
                     Resumen de Garantías
                   </p>
                   <h2 className="mt-2 text-[22px] font-medium tracking-[-0.03em] text-[#F2F2F2]">
@@ -370,7 +370,7 @@ export default async function PresupuestoPage({
                 </dl>
                 <a
                   href="#configurador-partidas"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 bg-[#F94137] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#e1372d] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#c93523] transition-colors"
                 >
                   Ajustar partidas <ArrowRight size={14} aria-hidden="true" />
                 </a>
@@ -378,7 +378,7 @@ export default async function PresupuestoPage({
                   href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#F94137] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#E5412D] transition-colors"
                 >
                   Hablar con producción
                 </a>

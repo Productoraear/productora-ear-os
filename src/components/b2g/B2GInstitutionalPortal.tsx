@@ -753,8 +753,8 @@ export default function B2GInstitutionalPortal() {
 
       </div>
 
-      {/* ── FOOTER B2G ── */}
-      <footer className="border-t border-white/10 bg-[#070709] px-4 sm:px-6 py-10 text-xs text-white/50 font-mono">
+      {/* ── CIERRE B2G ── */}
+      <div className="border-t border-white/10 bg-[#070709] px-4 sm:px-6 py-10 text-xs text-white/50 font-mono">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <strong className="text-white font-syne uppercase">Productora EAR Instituciones (B2G Hub)</strong>
@@ -774,7 +774,7 @@ export default function B2GInstitutionalPortal() {
             </a>
           </div>
         </div>
-      </footer>
+      </div>
 
     </div>
   );

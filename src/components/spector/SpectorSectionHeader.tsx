@@ -23,7 +23,7 @@ export function SpectorSectionHeader({
       className={`grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b ${borderClass} ${className}`}
     >
       <div className="lg:col-span-7">
-        <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-3">
+        <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D] mb-3">
           {eyebrow}
         </p>
         <h2 className="text-[34px] sm:text-[56px] lg:text-[84px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">

@@ -166,7 +166,7 @@ export function SovereignCartDrawer() {
           <div className="min-h-0 flex-1 flex flex-col">
             <div className="flex items-center justify-between pb-4 border-b border-white/15">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#F94137]" aria-hidden="true" />
+                <Sparkles className="w-4 h-4 text-[#E5412D]" aria-hidden="true" />
                 <h2
                   id="cart-title"
                   className="spector-mono text-sm font-normal tracking-[0.08em] text-[#F2F2F2] uppercase"
@@ -178,7 +178,7 @@ export function SovereignCartDrawer() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-2 border border-white/15 bg-[#050609] text-[#ADADAD] hover:border-[#F94137] hover:text-white transition-colors cursor-pointer"
+                className="p-2 border border-white/15 bg-[#050609] text-[#ADADAD] hover:border-[#E5412D] hover:text-white transition-colors cursor-pointer"
                 aria-label="Cerrar carrito de evento"
               >
                 <X className="w-4 h-4" />
@@ -186,7 +186,7 @@ export function SovereignCartDrawer() {
             </div>
 
             {pendingItems.length > 0 && (
-              <div className="my-3 border border-[#F94137]/50 bg-[#F94137]/10 px-3 py-2 text-[11px] leading-snug text-[#F2F2F2]">
+              <div className="my-3 border border-[#E5412D]/50 bg-[#E5412D]/10 px-3 py-2 text-[11px] leading-snug text-[#F2F2F2]">
                 <p className="font-semibold">
                   No esperarás en vano: respuesta garantizada en menos de 2 horas.
                 </p>
@@ -442,7 +442,7 @@ export function SovereignCartDrawer() {
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleMixedCheckout()}
-                className="spector-mono w-full inline-flex items-center justify-center gap-2 py-3 bg-[#F94137] text-white font-medium text-xs tracking-[0.08em] uppercase hover:bg-[#e1372d] disabled:opacity-50 transition-colors cursor-pointer"
+                className="spector-mono w-full inline-flex items-center justify-center gap-2 py-3 bg-[#E5412D] text-white font-medium text-xs tracking-[0.08em] uppercase hover:bg-[#c93523] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -50,7 +50,7 @@ export function SpectorProcess0123({
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
           <div className="lg:col-span-7">
-            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#F94137] mb-3">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D] mb-3">
               {eyebrow}
             </p>
             <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
@@ -70,7 +70,7 @@ export function SpectorProcess0123({
               key={step.num}
               className="grid grid-cols-1 md:grid-cols-12 gap-4 py-8 lg:py-10 items-start"
             >
-              <div className="md:col-span-2 spector-mono text-[14px] text-[#F94137]">
+              <div className="md:col-span-2 spector-mono text-[14px] text-[#E5412D]">
                 {step.num}
               </div>
               <div className="md:col-span-4 text-[24px] sm:text-[28px] font-medium tracking-[-0.04em] text-[#262A2D]">

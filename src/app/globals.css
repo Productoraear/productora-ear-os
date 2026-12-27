@@ -948,11 +948,11 @@ div[class*="netlify-identity"],
   --hero-scale: 1;
   /* Zona segura inferior ÚNICA del móvil: alto real del SovereignMobileHUD dock.
      Todo elemento flotante (pricer, concierge, avisos) se ancla por encima. */
-  --ear-dock-h: calc(5.5rem + env(safe-area-inset-bottom));
+  --ear-dock-h: 0px;
 }
 
-/* El dock móvil es `fixed`: se reserva su altura para que nunca tape contenido
-   ni el pie de página. En escritorio no existe dock => 0. */
+/* El dock inferior móvil queda eliminado por decisión CEO (2026-12-28):
+   la barra superior única alberga Logo, Carrito y Menú sin solapar contenido. */
 @media (max-width: 1023px) {
   body {
     padding-bottom: var(--ear-dock-h);
@@ -1864,7 +1864,7 @@ textarea::placeholder {
   --spector-dark: #050609;
   --spector-light: #FFFFFF;
   --spector-story: #F9F9F9;
-  --spector-accent: #F94137;
+  --spector-accent: #E5412D;
   --spector-muted: #ADADAD;
   --spector-ink: #262A2D;
   --spector-offwhite: #F2F2F2;
@@ -1905,7 +1905,7 @@ textarea::placeholder {
 }
 
 .spector-root .spector-card-hover:hover {
-  border-color: rgba(249, 65, 55, 0.7);
+  border-color: rgba(229, 65, 45, 0.7);
   transform: translateY(-2px);
 }
 

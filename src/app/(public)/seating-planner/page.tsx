@@ -197,12 +197,12 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
         <SpectorReveal>
           <section className="flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#050609] p-6">
             <p className="flex items-center gap-2 text-xs leading-relaxed text-[#ADADAD]">
-              <ShieldCheck size={15} className="shrink-0 text-[#F94137]" aria-hidden="true" />
+              <ShieldCheck size={15} className="shrink-0 text-[#E5412D]" aria-hidden="true" />
               El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
             </p>
             <Link
               href={presupuestoHref}
-              className="spector-mono inline-flex items-center gap-2 bg-[#F94137] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#e1372d] transition-colors"
+              className="spector-mono inline-flex items-center gap-2 bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#c93523] transition-colors"
             >
               Llevar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
             </Link>

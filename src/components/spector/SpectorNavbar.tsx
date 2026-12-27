@@ -24,21 +24,28 @@ export type SpectorActivePath =
 
 interface SpectorNavbarProps {
   activePath?: SpectorActivePath;
+  standalone?: boolean;
 }
 
 const LINKS: ReadonlyArray<{
   label: string;
-  href: '/proveedores' | '/nosotros' | '/lab' | '/presupuesto' | '/contacto';
+  href: '/proveedores' | '/vimume' | '/nosotros' | '/presupuesto' | '/contacto';
 }> = [
-  { label: 'Proyectos', href: '/proveedores' },
+  { label: 'Proveedores', href: '/proveedores' },
+  { label: 'Proyectos', href: '/vimume' },
   { label: 'Nosotros', href: '/nosotros' },
-  { label: 'Lab', href: '/lab' },
   { label: 'Presupuesto', href: '/presupuesto' },
   { label: 'Contacto', href: '/contacto' },
 ];
 
-export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Element {
+export function SpectorNavbar({ activePath, standalone = false }: SpectorNavbarProps): React.JSX.Element | null {
   const { totalItemsCount, setIsOpen } = useCart();
+
+  // SovereignNavbar ya renderiza la única cabecera unificada Spector PRO en el layout global.
+  // Evita apilar dos barras de navegación en las páginas públicas.
+  if (!standalone) {
+    return null;
+  }
 
   return (
     <div
@@ -50,7 +57,7 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
           href="/"
           className="hidden sm:inline-block text-[14px] font-bold tracking-[0.08em] uppercase text-[#F2F2F2] whitespace-nowrap shrink-0"
         >
-          PRODUCTORA EAR<span className="text-[#F94137]">*</span>
+          {activePath === '/vimume' ? 'VIMUME' : 'PRODUCTORA EAR'}
         </Link>
 
         <div
@@ -66,8 +73,8 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
                 href={item.href}
                 className={`text-[13px] sm:text-[14px] tracking-[-0.02em] whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-[#F94137]'
-                    : 'text-[#F2F2F2]/85 hover:text-[#F94137]'
+                    ? 'text-[#E5412D]'
+                    : 'text-[#F2F2F2]/85 hover:text-[#E5412D]'
                 }`}
               >
                 {item.label}
@@ -81,7 +88,7 @@ export function SpectorNavbar({ activePath }: SpectorNavbarProps): React.JSX.Ele
           data-testid="spector-cart-trigger"
           onClick={() => setIsOpen(true)}
           aria-label={`Abrir Tu Evento (${totalItemsCount} servicios)`}
-          className="spector-mono inline-flex shrink-0 items-center gap-1.5 border border-[#F94137]/70 bg-[#F94137]/10 px-2 sm:px-3 py-1.5 text-[12px] uppercase tracking-[0.06em] text-[#F2F2F2] hover:bg-[#F94137] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+          className="spector-mono inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border border-[#E5412D]/70 bg-[#E5412D]/10 px-2 sm:px-3 py-1.5 text-[12px] uppercase tracking-[0.06em] text-[#F2F2F2] hover:bg-[#E5412D] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
         >
           <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Tu Evento ({totalItemsCount})</span>

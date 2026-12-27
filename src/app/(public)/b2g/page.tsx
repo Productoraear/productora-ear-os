@@ -123,20 +123,34 @@ const b2gSchema = {
 
 export default function B2GPage() {
   return (
-    <div className="spector-root pt-24 min-h-screen w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-24 min-h-screen w-full max-w-full overflow-x-clip bg-[#FFFFFF] text-[#262A2D]">
       <SpectorNavbar activePath="/b2g" />
       <main
-        data-theme="tide"
-        className="w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]"
+        className="w-full max-w-full overflow-x-clip bg-[#FFFFFF] text-[#262A2D]"
       >
         <B2GFaqJsonLd />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(b2gSchema) }}
         />
-        <B2GInstitutionalPortal />
+        <div className="bg-[#FFFFFF] border-b border-black/10 px-5 md:px-10 py-10">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="spector-mono text-[12px] uppercase tracking-[0.12em] text-[#E5412D]">
+              Contratación Pública · Ayuntamientos y Diputaciones
+            </p>
+            <h1 className="mt-2 text-[36px] sm:text-[56px] lg:text-[72px] font-normal leading-[0.98] tracking-[-0.04em] text-[#262A2D]">
+              Portal B2G Institucional
+            </h1>
+            <p className="mt-3 max-w-2xl text-[16px] sm:text-[18px] leading-[1.45] text-[#262A2D]/75">
+              Contratos menores Art. 118 LCSP hasta 14.250 €, facturación electrónica FACe con códigos DIR3 y producción técnica homologada.
+            </p>
+          </div>
+        </div>
+        <div className="bg-[#050609] text-[#F2F2F2]">
+          <B2GInstitutionalPortal />
+        </div>
 
-        <section id="tarifas-face" className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-10 space-y-6">
+        <section id="tarifas-face" className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-10 space-y-6 bg-[#FFFFFF] text-[#262A2D]">
           <SceneRule
             scene={{
               id: 'b2g-02',
@@ -149,43 +163,43 @@ export default function B2GPage() {
           <SpectorStickySplit
             main={
               <SpectorReveal>
-                <div className="border border-white/15 bg-[#050609] p-8 sm:p-10 space-y-6">
+                <div className="border border-black/15 bg-[#F9F9F9] p-8 sm:p-10 space-y-6 text-[#262A2D]">
                   <div>
-                    <p className="spector-mono text-xs uppercase tracking-[0.14em] text-[#F94137]">
+                    <p className="spector-mono text-xs uppercase tracking-[0.14em] text-[#E5412D]">
                       Tarifa Oficial Garantizada
                     </p>
-                    <h2 className="mt-3 text-[32px] sm:text-[48px] font-normal uppercase leading-[0.98] tracking-[-0.04em] text-[#F2F2F2]">
+                    <h2 className="mt-3 text-[32px] sm:text-[48px] font-normal uppercase leading-[0.98] tracking-[-0.04em] text-[#262A2D]">
                       Contratación directa desde {TARIFA_BASE_SOLISTA_EUR} €
                     </h2>
-                    <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#ADADAD]">
+                    <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#262A2D]/75">
                       Reserva blindada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
                       Facturación electrónica FACe con códigos DIR3 y memorias ODS 2030 incluidas.
                     </p>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="spector-table">
+                    <table className="w-full border-collapse spector-mono text-[13px]">
                       <thead>
-                        <tr>
-                          <th>Partida institucional</th>
-                          <th>Importe base</th>
+                        <tr className="border-b border-black/15 text-[#262A2D]/65 uppercase tracking-[0.08em]">
+                          <th className="py-3 px-2 text-left font-normal">Partida institucional</th>
+                          <th className="py-3 px-2 text-left font-normal">Importe base</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody className="divide-y divide-black/10 text-[#262A2D]">
                         <tr>
-                          <td>Contratación artística directa</td>
-                          <td>{TARIFA_BASE_SOLISTA_EUR},00 €</td>
+                          <td className="py-3 px-2">Contratación artística directa</td>
+                          <td className="py-3 px-2">{TARIFA_BASE_SOLISTA_EUR},00 €</td>
                         </tr>
                         <tr>
-                          <td>Pantallas LED exterior</td>
-                          <td>2.800,00 €</td>
+                          <td className="py-3 px-2">Pantallas LED exterior</td>
+                          <td className="py-3 px-2">2.800,00 €</td>
                         </tr>
                         <tr>
-                          <td>Producción fiestas patronales</td>
-                          <td>6.500,00 €</td>
+                          <td className="py-3 px-2">Producción fiestas patronales</td>
+                          <td className="py-3 px-2">6.500,00 €</td>
                         </tr>
                         <tr>
-                          <td>Techo preventivo contrato menor</td>
-                          <td>14.250,00 €</td>
+                          <td className="py-3 px-2">Techo preventivo contrato menor</td>
+                          <td className="py-3 px-2">14.250,00 €</td>
                         </tr>
                       </tbody>
                     </table>
@@ -193,13 +207,13 @@ export default function B2GPage() {
                   <div className="pt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <a
                       href="/reservar/solista"
-                      className="spector-mono inline-flex items-center justify-center bg-[#F94137] px-6 py-3 text-xs uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#e1372d]"
+                      className="spector-mono inline-flex items-center justify-center rounded-[2px] bg-[#E5412D] px-6 py-3 text-xs uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#c93523]"
                     >
                       Reservar Tarifa Directa — {TARIFA_BASE_SOLISTA_EUR} €
                     </a>
                     <a
                       href="/alquiler"
-                      className="spector-mono inline-flex items-center justify-center border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#F2F2F2] transition-colors hover:border-[#F94137]"
+                      className="spector-mono inline-flex items-center justify-center rounded-[2px] border border-black/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#262A2D] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
                     >
                       Ver Packs de Inventario
                     </a>
@@ -207,7 +221,7 @@ export default function B2GPage() {
                       href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="spector-mono inline-flex items-center justify-center border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#F2F2F2] transition-colors hover:border-[#F94137]"
+                      className="spector-mono inline-flex items-center justify-center rounded-[2px] border border-black/20 px-6 py-3 text-xs uppercase tracking-[0.1em] text-[#262A2D] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
                     >
                       WhatsApp Directo {CENTRALITA_EAR_OS}
                     </a>
@@ -216,28 +230,28 @@ export default function B2GPage() {
               </SpectorReveal>
             }
             aside={
-              <nav aria-label="Índice institucional" className="spector-sticky-panel p-5 space-y-3">
-                <p className="spector-mono text-xs uppercase tracking-[0.12em] text-[#F94137]">
+              <nav aria-label="Índice institucional" className="border border-black/15 bg-[#F9F9F9] p-5 space-y-3 text-[#262A2D]">
+                <p className="spector-mono text-xs uppercase tracking-[0.12em] text-[#E5412D]">
                   Índice del Expediente
                 </p>
-                <ul className="space-y-2 spector-mono text-xs text-[#ADADAD]">
+                <ul className="space-y-2 spector-mono text-xs text-[#262A2D]/75">
                   <li>
-                    <a href="#tarifas-face" className="hover:text-[#F2F2F2] transition-colors">
+                    <a href="#tarifas-face" className="hover:text-[#E5412D] transition-colors">
                       01 / Tarifas DIR3 y FACe
                     </a>
                   </li>
                   <li>
-                    <a href="/presupuesto" className="hover:text-[#F2F2F2] transition-colors">
+                    <a href="/presupuesto" className="hover:text-[#E5412D] transition-colors">
                       02 / Solicitar expediente
                     </a>
                   </li>
                   <li>
-                    <a href="/ayuntamientos" className="hover:text-[#F2F2F2] transition-colors">
+                    <a href="/ayuntamientos" className="hover:text-[#E5412D] transition-colors">
                       03 / Ventanilla municipal
                     </a>
                   </li>
                   <li>
-                    <a href="/vimume" className="hover:text-[#F2F2F2] transition-colors">
+                    <a href="/vimume" className="hover:text-[#E5412D] transition-colors">
                       04 / Impacto social VIMUME
                     </a>
                   </li>

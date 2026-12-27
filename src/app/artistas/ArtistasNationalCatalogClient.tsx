@@ -630,8 +630,11 @@ export default function ArtistasNationalCatalogClient() {
             <div className="lg:col-span-4 relative group">
               <div className="relative aspect-[4/3] sm:aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#FFEEC8]/80 shadow-xl bg-black">
                 <img
-                  src="https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg"
+                  src="/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-02.webp"
                   alt="Edwin Agudelo Cantante Solista Premium Productora EAR"
+                  onError={(e) => {
+                    e.currentTarget.src = '/images/banana/mariachi_gala_sunset.jpg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
@@ -950,13 +953,10 @@ export default function ArtistasNationalCatalogClient() {
 }
 
 const FALLBACK_ARTIST_IMAGES = [
-  'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1525994886773-080587e161c2?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop'
+  '/images/banana/mariachi_gala_sunset.jpg',
+  '/images/banana/finca_luxury_gala.jpg',
+  '/images/banana/bose_sound_gala.jpg',
+  '/images/edwin-agudelo/edwin-agudelo-mariachis-madrid-02.webp',
 ];
 
 function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: () => void }) {
@@ -966,8 +966,16 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
   const fallbackImg = FALLBACK_ARTIST_IMAGES[charCodeSum % FALLBACK_ARTIST_IMAGES.length];
 
   const rawImg = artist.img || (artist.imageUrls && artist.imageUrls[0]) || (artist.gallery && artist.gallery[0]);
+  const hasValidImgPrefix =
+    Boolean(rawImg) &&
+    (rawImg!.startsWith('http://') ||
+      rawImg!.startsWith('https://') ||
+      rawImg!.startsWith('/images/') ||
+      rawImg!.startsWith('/assets/'));
   const isForbiddenImg =
     !rawImg ||
+    !hasValidImgPrefix ||
+    rawImg.includes('20220604-144758-r_1_163651-173249033448427') ||
     rawImg.includes('photo-1519741497674-611481863552') ||
     rawImg.includes('c2524615ca092dc557196134bcbbcdc1') ||
     rawImg.includes('celebrents.s3.amazonaws.com') ||

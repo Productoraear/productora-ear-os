@@ -393,7 +393,7 @@ export default async function EmpresariosPage(): Promise<React.JSX.Element> {
       heading="RIGOR DE EJECUCIÓN"
       subtitle="Diseñado para marcas, agencias y empresas que necesitan puntualidad, factura formal y soporte técnico."
     />
-    <SpectorClients3D />
+    <SpectorClients3D includeInsigniaVenue={false} />
     <SpectorClientStory caseStudy={primaryStory} />
     <SpectorFooter sourceRoute="/empresarios" />
   </div>

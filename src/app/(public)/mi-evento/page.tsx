@@ -31,19 +31,19 @@ export default async function MiEventoPage(): Promise<React.JSX.Element> {
       <SpectorNavbar activePath="/mi-evento" />
       <main className="pt-10 pb-20">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 space-y-10">
-          <header className="border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <SpectorMonoBadge variant="accent">
                 Suite Cliente · Control Integral del Evento
               </SpectorMonoBadge>
               <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-normal leading-[0.98] tracking-[-0.05em] text-[#F2F2F2]">
-                Tu evento en un <span className="text-[#F94137]">centro vivo</span>
+                Tu evento en un <span className="text-[#E5412D]">centro vivo</span>
               </h1>
             </div>
             <p className="max-w-md text-[16px] leading-[1.5] text-[#ADADAD]">
               Empieza sin crear cuenta y sincroniza cuando quieras con tu presupuesto, mesas y álbum QR.
             </p>
-          </header>
+          </div>
 
           <SpectorReveal immediate>
             <MiEventoSuiteClient initialState={initialState} />

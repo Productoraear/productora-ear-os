@@ -13,7 +13,7 @@ export function SpectorMonoBadge({
 }: SpectorMonoBadgeProps): React.JSX.Element {
   const styleClass =
     variant === 'accent'
-      ? 'border-[#F94137]/60 bg-[#F94137]/10 text-[#F94137]'
+      ? 'border-[#E5412D]/60 bg-[#E5412D]/10 text-[#E5412D]'
       : variant === 'light'
         ? 'border-black/15 bg-black/5 text-[#262A2D]'
         : 'border-white/15 bg-white/5 text-[#F2F2F2]';

@@ -242,9 +242,9 @@ export default function VimumePortalPage() {
   };
 
   return (
-    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#FFFFFF] text-[#262A2D]">
       <SpectorNavbar activePath="/vimume" />
-      <div className="pb-20 pt-8 px-5 md:px-10">
+      <div className="pb-12 pt-8 px-5 md:px-10 bg-[#FFFFFF] text-[#262A2D]">
         <div className="max-w-[1440px] mx-auto">
         <div className="mb-4 pt-2">
           <SceneRule
@@ -259,35 +259,35 @@ export default function VimumePortalPage() {
         </div>
         {/* CABECERA VIMUME CON IDENTIDAD SOCIAL */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-3 text-xs font-mono font-medium border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 text-[#FFEEC8]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] mb-3 text-xs font-mono font-medium border border-[#E5412D]/40 bg-[#E5412D]/10 text-[#E5412D]">
             <Brain size={13} />
             <span>VIAJE MUSICAL POR LA MEMORIA · NEUROACÚSTICA NO FARMACOLÓGICA</span>
           </div>
 
-          <h1 className="font-serif uppercase text-[clamp(34px,4.8vw,64px)] leading-[0.92] tracking-[-0.035em] mb-3 text-[#FFFBF2]">
+          <h1 className="text-[clamp(34px,4.8vw,64px)] font-normal leading-[0.96] tracking-[-0.04em] mb-3 text-[#262A2D]">
             Música con Propósito{' '}
-            <span className="italic text-[#FFEEC8]">
+            <span className="text-[#E5412D]">
               Clínico y Social
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#BDBAB3] max-w-2xl mx-auto leading-relaxed mb-5">
+          <p className="text-sm sm:text-base text-[#262A2D]/75 max-w-2xl mx-auto leading-relaxed mb-5">
             El 10% de cada evento producido por Productora EAR financia sesiones de estimulación neuroacústica en residencias de mayores y personas con deterioro cognitivo.
           </p>
 
           {/* MANIFIESTO DE RIGOR ÉTICO Y TRANSPARENCIA (CERO VENTA DE HUMO) */}
-          <div className="p-4 rounded-[2px] bg-[#0d0d0b] border border-[#FFEEC8]/30 text-left max-w-3xl mx-auto mb-6">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FFEEC8] mb-2">
+          <div className="p-5 bg-[#F9F9F9] border border-black/15 text-left max-w-3xl mx-auto mb-6">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E5412D] mb-2">
               <ShieldCheck size={16} />
               <span>MANIFIESTO ÉTICO VIMUME · RIGOR CIENTÍFICO SIN ENGAÑOS</span>
             </div>
-            <p className="text-xs text-[#BDBAB3] leading-relaxed">
+            <p className="text-xs text-[#262A2D]/80 leading-relaxed">
               En EAR OS y VIMUME <strong>no vendemos milagros ni prometemos curaciones</strong>. La estimulación neuroacústica de 40 Hz es una <strong>línea de investigación no farmacológica</strong> orientada al bienestar emocional, la reducción de agitación y la reconexión de recuerdos mediante la música. Cualquier previsión clínica es una hipótesis de trabajo guiada por profesionales, jamás una promesa médica garantizada.
             </p>
           </div>
 
           {/* Vídeo Oficial de Edwin Agudelo (De Artista a Empresario Social) */}
-          <div className="max-w-3xl mx-auto rounded-[2px] overflow-hidden border border-white/15 bg-black/80 aspect-[3/2] mb-12">
+          <div className="max-w-3xl mx-auto overflow-hidden border border-black/15 bg-black aspect-[3/2] mb-10">
             <iframe
               src="https://www.youtube-nocookie.com/embed/qHvmCs0j0OQ?rel=0&modestbranding=1"
               title="De Artista a Empresario con Propósito Social · Edwin Agudelo VIMUME"
@@ -297,6 +297,12 @@ export default function VimumePortalPage() {
             ></iframe>
           </div>
         </div>
+        </div>
+      </div>
+
+      {/* Contenedor oscuro de alto contraste para módulos interactivos y certificados */}
+      <div className="bg-[#050609] text-[#F2F2F2] px-5 md:px-10 py-14">
+        <div className="max-w-[1440px] mx-auto">
 
         {/* 🔬 BÓVEDA DE EVIDENCIA CLÍNICA, MOTOR 40 HZ Y LABORATORIO ACÚSTICO */}
         <div className="mb-4">
