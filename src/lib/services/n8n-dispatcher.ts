@@ -19,6 +19,12 @@
  */
 
 import { newTraceContext, traceHeaders } from '@/lib/observability/trace-context';
+import {
+    N8N_SIGNATURE_HEADER,
+    N8N_TIMESTAMP_HEADER,
+    computeN8nSignature,
+    resolveN8nSecrets,
+} from '@/lib/security/n8nHmacBridge';
 
 export type N8nWebhookSlug =
     | 'b2b-quote'
@@ -97,6 +103,23 @@ function sleep(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export function buildSignedN8nHeaders(
+    rawBody: string,
+    env: Readonly<Record<string, string | undefined>> = process.env
+): Record<string, string> {
+    const secret = resolveN8nSecrets(env)[0];
+    if (!secret) {
+        console.warn('[n8n-dispatcher] N8N_DISPATCH_SECRET no configurado; despacho saliente sin firma HMAC.');
+        return {};
+    }
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = computeN8nSignature(secret, timestamp, rawBody);
+    return {
+        [N8N_TIMESTAMP_HEADER]: timestamp,
+        [N8N_SIGNATURE_HEADER]: signature,
+    };
+}
+
 function attemptFetch(slug: N8nWebhookSlug, payload: Record<string, unknown>): Promise<{ delivered: boolean; status: number | null }> {
     const url = buildN8nWebhookUrl(slug);
     const controller = new AbortController();
@@ -106,13 +129,19 @@ function attemptFetch(slug: N8nWebhookSlug, payload: Record<string, unknown>): P
     // cruzar timestamps a mano. Se abre una traza nueva por intento para que un
     // reintento no comparta span con el fallido.
     const trace = newTraceContext();
+    const rawBody = JSON.stringify(payload);
+    const hmacHeaders = buildSignedN8nHeaders(rawBody);
 
     return (async () => {
         try {
             const res = await fetch(url, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', ...traceHeaders(trace) },
-                body: JSON.stringify(payload),
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...traceHeaders(trace),
+                    ...hmacHeaders,
+                },
+                body: rawBody,
                 signal: controller.signal
             });
             const delivered = res.ok || res.status === 200 || res.status === 202;

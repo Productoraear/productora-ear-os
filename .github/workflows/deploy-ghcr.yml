@@ -201,18 +201,6 @@ jobs:
               ;;
           esac
 
-      - name: Trigger Coolify Redeploy
-        if: success() && steps.build_and_push.outcome == 'success'
-        env:
-          COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
-        run: |
-          if [ -z "$COOLIFY_WEBHOOK_URL" ]; then
-            echo "::warning::Secret COOLIFY_WEBHOOK_URL no esta configurado en el repositorio; no se pudo lanzar el redespliegue automatico en Coolify."
-            exit 1
-          fi
-          curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL"
-          echo "Trigger Coolify Redeploy enviado tras push exitoso de :latest a GHCR."
-
   production-smoke:
     # Puerta dura y JUEZ UNICO del despliegue: el run no puede quedar verde si
     # produccion no sirve la ruta y el SHA exacto construido en este run (VERDICT=FRESH).

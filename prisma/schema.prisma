@@ -637,22 +637,23 @@ model LiveTelemetryPing {
 }
 
 model ProductionEvent {
-  id           String   @id @default(cuid())
-  title        String
-  eventDate    DateTime
-  eventType    String   @default("WEDDING")
-  status       String   @default("DRAFT")
-  totalBudget  Float    @default(0)
-  clientEmail  String?
-  clientName   String?
-  clientPhone  String?
-  location     String?
-  guestCount   Int      @default(100)
-  serviceLines Json     @default("[]")
-  stakeholders Json     @default("[]")
-  metadata     Json?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String   @id @default(cuid())
+  title         String
+  eventDate     DateTime
+  eventType     String   @default("WEDDING")
+  status        String   @default("DRAFT")
+  totalBudget   Float    @default(0)
+  clientEmail   String?
+  clientName    String?
+  clientPhone   String?
+  location      String?
+  guestCount    Int      @default(100)
+  serviceLines  Json     @default("[]")
+  stakeholders  Json     @default("[]")
+  metadata      Json?
+  activeLockKey String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model calendarBlock {
@@ -2881,4 +2882,49 @@ model NewsletterSubscriber {
 
   @@index([active, createdAt], name: "idx_newsletter_active_created")
   @@map("newsletter_subscribers")
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// BLOQUE 6 (P0): PERSISTENCIA CASCADA UNITARIA REQ-* (ADITIVO, 0 DROP)
+// ════════════════════════════════════════════════════════════════════════════
+
+model BookingRequest {
+  id                   String    @id @default(cuid())
+  requestId            String    @unique
+  providerId           String
+  providerName         String
+  category             String
+  eventDate            String
+  eventLocation        String
+  guests               Int       @default(100)
+  budgetEur            Float     @default(0)
+  depositPct           Int?
+  depositCents         Int?
+  depositEur           Float     @default(100)
+  clientName           String
+  clientPhone          String
+  notes                String?   @db.Text
+  startTime            String?
+  durationHours        Int?
+  eventType            String?
+  venueAddress         String?
+  city                 String?
+  status               String    @default("PENDIENTE_PROVEEDOR")
+  expiresAt            DateTime
+  acceptedAt           DateTime?
+  rejectedAt           DateTime?
+  checkoutUrl          String?   @db.Text
+  stripeSessionId      String?   @unique
+  fallbackProviderId   String?
+  fallbackProviderName String?
+  excludeProviderIds   String[]  @default([])
+  cascadeJson          Json?
+  oneClickPayUrl       String?   @db.Text
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([status], name: "idx_booking_request_status")
+  @@index([providerId, status], name: "idx_booking_request_provider_status")
+  @@index([eventDate], name: "idx_booking_request_date")
+  @@map("booking_requests")
 }

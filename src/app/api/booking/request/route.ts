@@ -437,31 +437,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         ? `${baseUrl}/booking/accept?token=${encodeURIComponent(acceptanceToken)}`
         : null;
 
-    await recordBookingRequest({
-        id: requestId,
-        requestId,
-        providerId: data.providerId,
-        providerName: data.providerName,
-        category: data.category,
-        eventDate: data.eventDate,
-        eventLocation: data.eventLocation,
-        guests: data.guests,
-        budgetEur: data.budgetEur,
-        depositEur,
-        clientName: data.clientName,
-        clientPhone: data.clientPhone,
-        notes: data.notes,
-        startTime: data.startTime,
-        durationHours: data.durationHours,
-        eventType: data.eventType,
-        venueAddress: data.venueAddress,
-        city: data.city,
-        status: 'PENDIENTE_PROVEEDOR',
-        createdAt,
-        expiresAt,
-        excludeProviderIds: [data.providerId],
-    });
-
     const cascade = await dispatchTwoHourCascade({
         requestId,
         primaryProviderId: data.providerId,
@@ -477,6 +452,35 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         clientName: data.clientName,
         clientPhone: data.clientPhone,
         baseUrl,
+    });
+
+    await recordBookingRequest({
+        id: requestId,
+        requestId,
+        providerId: data.providerId,
+        providerName: data.providerName,
+        category: data.category,
+        eventDate: data.eventDate,
+        eventLocation: data.eventLocation,
+        guests: data.guests,
+        budgetEur: data.budgetEur,
+        depositPct: resolvedDepositPct,
+        depositCents,
+        depositEur,
+        clientName: data.clientName,
+        clientPhone: data.clientPhone,
+        notes: data.notes,
+        startTime: data.startTime,
+        durationHours: data.durationHours,
+        eventType: data.eventType,
+        venueAddress: data.venueAddress,
+        city: data.city,
+        status: 'PENDIENTE_PROVEEDOR',
+        createdAt,
+        expiresAt,
+        excludeProviderIds: [data.providerId],
+        cascade,
+        oneClickPayUrl: cascade.oneClickPayUrl,
     });
 
     // Despacho no bloqueante adicional a n8n (call-center-intake) con los metadatos de solicitud.

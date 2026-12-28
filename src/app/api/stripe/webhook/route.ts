@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
   checkDateAvailability,
+  confirmDateLockPaid,
   lockDateAtomically,
   unlockDateAtomically,
 } from '@/lib/availability/atomicDateLockEngine';
@@ -443,12 +444,15 @@ export async function POST(req: NextRequest) {
       // 2. FLUJO DE COMISIONES Y SPLIT 80/10/10 (Commission Ledger)
       // P0: el split se calcula sobre el TOTAL del show (350 € => 280/35/35),
       // NO sobre el depósito de 100 €. El depósito es solo la tranche de cierre.
+      const isSolistaDeposit50 =
+        metadata.tipo === 'DEPOSITO_SOLISTA_50_PCT' ||
+        metadata.tipo === 'DEPOSITO_SOLISTA_S_CLASS';
       const isB2bEscrow =
         metadata.tipo === 'B2B_FESTIVAL_2PC_ESCROW' ||
         (Boolean(metadata.b2bOrderId) && amountTotal >= LEDGER_SSOT.DEPOSIT_STRIPE_EUR);
 
-      if (metadata.quoteHash || amountTotal === LEDGER_SSOT.DEPOSIT_STRIPE_EUR || isB2bEscrow) {
-        const quoteHash = metadata.quoteHash || 'DIRECT_DEPOSIT';
+      if (metadata.quoteHash || amountTotal === LEDGER_SSOT.DEPOSIT_STRIPE_EUR || isB2bEscrow || isSolistaDeposit50) {
+        const quoteHash = metadata.quoteHash || metadata.priceLockHash || 'DIRECT_DEPOSIT';
         const parsedTotalShow = metadata.totalEstimado ? Number(metadata.totalEstimado) : 0;
         const splitBase = Number.isFinite(parsedTotalShow) && parsedTotalShow > 0 ? parsedTotalShow : amountTotal;
         const splitBaseCents = Math.max(1, Math.round(splitBase * 100));
@@ -561,25 +565,38 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // 2bis. FLUJO DEPOSITO SOLISTA S-CLASS: materializar el bloqueo ACID de fecha
-      if (metadata.tipo === 'DEPOSITO_SOLISTA_S_CLASS' && metadata.fecha) {
-        tasks.push(
-          lockDateAtomically({
+      // 2bis. FLUJO DEPOSITO SOLISTA (50 % / compat legacy S-CLASS): promover el lock ACID a PAID_CONFIRMED
+      if (
+        (metadata.tipo === 'DEPOSITO_SOLISTA_50_PCT' || metadata.tipo === 'DEPOSITO_SOLISTA_S_CLASS') &&
+        metadata.fecha
+      ) {
+        const artistSlug = metadata.artistProfileId || metadata.entitySlug || 'edwin-agudelo';
+        const parsedTotalEur = Number(metadata.totalEstimado);
+        criticalTasks.push(
+          confirmDateLockPaid({
             eventDate: metadata.fecha,
+            artistProfileId: artistSlug,
+            entityKind: 'artista',
+            entitySlug: artistSlug,
             clientName: clientEmail,
-            location: metadata.formato || 'Reserva Solista S-Class',
+            clientEmail,
+            location: metadata.formato || 'Reserva Solista Edwin Agudelo',
             stripeSessionId: session.id,
-          })
-            .then((lockResult) => {
-              if (lockResult.success) {
-                console.log(`🔒 [ATOMIC DATE LOCK] Fecha ${metadata.fecha} bloqueada (productionId=${lockResult.productionId})`);
-              } else {
-                console.warn(`⚠️ [ATOMIC DATE LOCK] No se pudo bloquear ${metadata.fecha}: ${lockResult.reason}`);
-              }
-            })
-            .catch((err: unknown) =>
-              console.warn('[ATOMIC DATE LOCK] Fallo resiliente:', err instanceof Error ? err.message : String(err))
-            )
+            priceLockSha256: metadata.priceLockHash || undefined,
+            totalAmountEur: Number.isFinite(parsedTotalEur) && parsedTotalEur > 0 ? parsedTotalEur : undefined,
+            depositAmountEur: amountTotal,
+            status: 'PAID_CONFIRMED',
+          }).then((lockResult) => {
+            if (lockResult.success) {
+              console.log(
+                `🔒 [ATOMIC DATE LOCK] Fecha ${metadata.fecha} promovida a PAID_CONFIRMED (productionId=${lockResult.productionId})`,
+              );
+            } else {
+              console.warn(
+                `⚠️ [ATOMIC DATE LOCK] Colisión al confirmar ${metadata.fecha}: ${lockResult.reason}`,
+              );
+            }
+          }),
         );
       }
 

@@ -14,6 +14,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash, createHmac } from 'node:crypto';
+import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
@@ -139,6 +140,8 @@ export interface PersistedBookingRequest {
   readonly eventLocation: string;
   readonly guests: number;
   readonly budgetEur: number;
+  readonly depositPct?: number | null;
+  readonly depositCents?: number | null;
   readonly depositEur: number;
   readonly clientName: string;
   readonly clientPhone: string;
@@ -163,6 +166,8 @@ export interface PersistedBookingRequest {
   readonly fallbackProviderId?: string | null;
   readonly fallbackProviderName?: string | null;
   readonly excludeProviderIds?: readonly string[];
+  readonly cascade?: TwoHourCascadePlan | null;
+  readonly oneClickPayUrl?: string | null;
 }
 
 interface OfflineB2bStoreData {
@@ -1329,87 +1334,113 @@ export async function saveB2bCheckoutSession(params: {
   });
 }
 
+function isConcurrencyError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const code = (err as { code?: unknown }).code;
+  if (code === 'P2002' || code === 'P2034') return true;
+  const message = err instanceof Error ? err.message : String(err);
+  return /could not serialize access|deadlock detected|B2B_LINE_CONFLICT|B2B_LINE_ALREADY_CONFIRMED|BOOKING_CONFLICT/i.test(
+    message
+  );
+}
+
 export async function acknowledgeAndPersistB2bLine(params: {
   readonly orderId: string;
   readonly lineId: string;
   readonly channel: B2bAckChannel;
   readonly command: string;
+  readonly providerId?: string;
 }): Promise<B2bOrderLike | null> {
   if (canUsePrisma()) {
     try {
-      const txResult = await prisma.$transaction(async (tx) => {
-        const dbOrder = await tx.b2bBookingOrder.findFirst({
-          where: { OR: [{ id: params.orderId }, { requestId: params.orderId }] },
-          include: { lines: true },
-        });
-        if (!dbOrder) return null;
+      const txResult = await prisma.$transaction(
+        async (tx) => {
+          const dbOrder = await tx.b2bBookingOrder.findFirst({
+            where: { OR: [{ id: params.orderId }, { requestId: params.orderId }] },
+            include: { lines: true },
+          });
+          if (!dbOrder) return null;
 
-        const mappedBefore = mapPrismaOrderToLike(dbOrder);
-        const validated = acknowledgeBookingLine({
-          order: mappedBefore,
-          lineId: params.lineId,
-          channel: params.channel,
-          command: params.command,
-        });
-
-        const nowDate = new Date();
-        const lineUpdate = await tx.b2bBookingLine.updateMany({
-          where: {
-            id: params.lineId,
-            orderId: dbOrder.id,
-            status: { in: ['PENDING', 'CONFIRMED'] },
-          },
-          data: {
-            status: 'CONFIRMED',
-            ackChannel: params.channel,
-            acceptedAt: nowDate,
-          },
-        });
-        if (lineUpdate.count === 0) {
-          throw new Error(
-            `B2B_LINE_NOT_PENDING: No se puede confirmar la línea ${params.lineId} en el pedido ${dbOrder.id}.`
-          );
-        }
-
-        const freshLines = await tx.b2bBookingLine.findMany({ where: { orderId: dbOrder.id } });
-        const allConfirmed = freshLines.length > 0 && freshLines.every((l) => l.status === 'CONFIRMED');
-        const nextStatus = allConfirmed ? 'CONFIRMED' : 'PARTIAL_ACK';
-
-        const orderUpdate = await tx.b2bBookingOrder.updateMany({
-          where: {
-            id: dbOrder.id,
-            status: { notIn: ['PAID_ESCROW', 'CONTRACT_ISSUED', 'CANCELLED'] },
-          },
-          data: { status: nextStatus },
-        });
-        if (orderUpdate.count === 0) {
-          throw new Error(`B2B_ORDER_LOCKED: El pedido ${dbOrder.id} ya no admite mutaciones 2PC.`);
-        }
-
-        await tx.b2bBookingAuditLog.create({
-          data: {
-            orderId: dbOrder.id,
+          const mappedBefore = mapPrismaOrderToLike(dbOrder);
+          const validated = acknowledgeBookingLine({
+            order: mappedBefore,
             lineId: params.lineId,
-            action: 'LINE_CONFIRMED',
-            actor: params.channel,
-            sha256: buildAuditSha256({
+            channel: params.channel,
+            command: params.command,
+          });
+
+          const nowDate = new Date();
+          const lineUpdate = await tx.b2bBookingLine.updateMany({
+            where: {
+              id: params.lineId,
+              orderId: dbOrder.id,
+              status: 'PENDING',
+              ...(params.providerId ? { providerId: params.providerId } : {}),
+            },
+            data: {
+              status: 'CONFIRMED',
+              ackChannel: params.channel,
+              acceptedAt: nowDate,
+            },
+          });
+          if (lineUpdate.count === 0) {
+            throw new Error(
+              `B2B_LINE_ALREADY_CONFIRMED: La línea ${params.lineId} ya fue confirmada o reasignada en el pedido ${dbOrder.id}.`
+            );
+          }
+
+          const freshLines = await tx.b2bBookingLine.findMany({ where: { orderId: dbOrder.id } });
+          const allConfirmed = freshLines.length > 0 && freshLines.every((l) => l.status === 'CONFIRMED');
+          const nextStatus = allConfirmed ? 'CONFIRMED' : 'PARTIAL_ACK';
+
+          const orderUpdate = await tx.b2bBookingOrder.updateMany({
+            where: {
+              id: dbOrder.id,
+              status: { notIn: ['PAID_ESCROW', 'CONTRACT_ISSUED', 'CANCELLED'] },
+            },
+            data: { status: nextStatus },
+          });
+          if (orderUpdate.count === 0) {
+            throw new Error(`B2B_ORDER_LOCKED: El pedido ${dbOrder.id} ya no admite mutaciones 2PC.`);
+          }
+
+          await tx.b2bBookingAuditLog.create({
+            data: {
               orderId: dbOrder.id,
               lineId: params.lineId,
               action: 'LINE_CONFIRMED',
               actor: params.channel,
-              command: params.command.trim(),
-            }),
-          },
-        });
+              sha256: buildAuditSha256({
+                orderId: dbOrder.id,
+                lineId: params.lineId,
+                action: 'LINE_CONFIRMED',
+                actor: params.channel,
+                command: params.command.trim(),
+              }),
+            },
+          });
 
-        const refreshed = await tx.b2bBookingOrder.findUnique({
-          where: { id: dbOrder.id },
-          include: { lines: true },
-        });
-        return refreshed ? mapPrismaOrderToLike(refreshed) : validated;
-      });
+          const refreshed = await tx.b2bBookingOrder.findUnique({
+            where: { id: dbOrder.id },
+            include: { lines: true },
+          });
+          return refreshed ? mapPrismaOrderToLike(refreshed) : validated;
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+          maxWait: 5000,
+          timeout: 10000,
+        }
+      );
       return txResult;
     } catch (err) {
+      if (isConcurrencyError(err)) {
+        throw new Error(
+          err instanceof Error && err.message.startsWith('B2B_LINE_ALREADY_CONFIRMED')
+            ? err.message
+            : `B2B_LINE_CONFLICT: Colisión concurrente confirmando línea ${params.lineId}.`
+        );
+      }
       if (isDbConnectivityError(err)) {
         tripDbCircuit();
       } else {
@@ -1943,12 +1974,160 @@ export async function recordB2bEscrowPayment(params: {
 }
 
 // ============================================================================
-// PERSISTENCIA DURABLE DE SOLICITUDES UNITARIAS (REQ-*)
+// PERSISTENCIA DURABLE EN POSTGRESQL DE SOLICITUDES UNITARIAS (REQ-*)
 // ============================================================================
+
+function mapPrismaBookingRequest(row: {
+  id: string;
+  requestId: string;
+  providerId: string;
+  providerName: string;
+  category: string;
+  eventDate: string;
+  eventLocation: string;
+  guests: number;
+  budgetEur: number;
+  depositPct: number | null;
+  depositCents: number | null;
+  depositEur: number;
+  clientName: string;
+  clientPhone: string;
+  notes: string | null;
+  startTime: string | null;
+  durationHours: number | null;
+  eventType: string | null;
+  venueAddress: string | null;
+  city: string | null;
+  status: string;
+  createdAt: Date;
+  expiresAt: Date;
+  acceptedAt: Date | null;
+  rejectedAt: Date | null;
+  checkoutUrl: string | null;
+  stripeSessionId: string | null;
+  fallbackProviderId: string | null;
+  fallbackProviderName: string | null;
+  excludeProviderIds: string[];
+  cascadeJson: Prisma.JsonValue | null;
+  oneClickPayUrl: string | null;
+}): PersistedBookingRequest {
+  return {
+    id: row.id,
+    requestId: row.requestId,
+    providerId: row.providerId,
+    providerName: row.providerName,
+    category: row.category,
+    eventDate: row.eventDate,
+    eventLocation: row.eventLocation,
+    guests: row.guests,
+    budgetEur: row.budgetEur,
+    depositPct: row.depositPct,
+    depositCents: row.depositCents,
+    depositEur: row.depositEur,
+    clientName: row.clientName,
+    clientPhone: row.clientPhone,
+    notes: row.notes ?? undefined,
+    startTime: row.startTime ?? undefined,
+    durationHours: row.durationHours ?? undefined,
+    eventType: row.eventType ?? undefined,
+    venueAddress: row.venueAddress ?? undefined,
+    city: row.city ?? undefined,
+    status: row.status as PersistedBookingRequest['status'],
+    createdAt: row.createdAt.toISOString(),
+    expiresAt: row.expiresAt.toISOString(),
+    acceptedAt: row.acceptedAt ? row.acceptedAt.toISOString() : null,
+    rejectedAt: row.rejectedAt ? row.rejectedAt.toISOString() : null,
+    checkoutUrl: row.checkoutUrl ?? null,
+    stripeSessionId: row.stripeSessionId ?? null,
+    fallbackProviderId: row.fallbackProviderId ?? null,
+    fallbackProviderName: row.fallbackProviderName ?? null,
+    excludeProviderIds: row.excludeProviderIds ?? [],
+    cascade:
+      row.cascadeJson && typeof row.cascadeJson === 'object'
+        ? (row.cascadeJson as unknown as TwoHourCascadePlan)
+        : null,
+    oneClickPayUrl: row.oneClickPayUrl ?? null,
+  };
+}
 
 export async function recordBookingRequest(
   record: PersistedBookingRequest
 ): Promise<PersistedBookingRequest> {
+  if (canUsePrisma()) {
+    try {
+      const expiresDate = new Date(record.expiresAt);
+      const saved = await prisma.bookingRequest.upsert({
+        where: { requestId: record.requestId },
+        create: {
+          requestId: record.requestId,
+          providerId: record.providerId,
+          providerName: record.providerName,
+          category: record.category,
+          eventDate: record.eventDate,
+          eventLocation: record.eventLocation,
+          guests: record.guests,
+          budgetEur: record.budgetEur,
+          depositPct: record.depositPct ?? null,
+          depositCents: record.depositCents ?? null,
+          depositEur: record.depositEur,
+          clientName: record.clientName,
+          clientPhone: record.clientPhone,
+          notes: record.notes ?? null,
+          startTime: record.startTime ?? null,
+          durationHours: record.durationHours ?? null,
+          eventType: record.eventType ?? null,
+          venueAddress: record.venueAddress ?? null,
+          city: record.city ?? null,
+          status: record.status,
+          expiresAt: Number.isNaN(expiresDate.getTime())
+            ? new Date(Date.now() + 2 * 60 * 60 * 1000)
+            : expiresDate,
+          acceptedAt: record.acceptedAt ? new Date(record.acceptedAt) : null,
+          rejectedAt: record.rejectedAt ? new Date(record.rejectedAt) : null,
+          checkoutUrl: record.checkoutUrl ?? null,
+          stripeSessionId: record.stripeSessionId ?? null,
+          fallbackProviderId: record.fallbackProviderId ?? null,
+          fallbackProviderName: record.fallbackProviderName ?? null,
+          excludeProviderIds: record.excludeProviderIds ? [...record.excludeProviderIds] : [],
+          cascadeJson: record.cascade
+            ? (record.cascade as unknown as Prisma.InputJsonValue)
+            : Prisma.JsonNull,
+          oneClickPayUrl: record.oneClickPayUrl ?? null,
+        },
+        update: {
+          providerName: record.providerName,
+          category: record.category,
+          eventDate: record.eventDate,
+          eventLocation: record.eventLocation,
+          guests: record.guests,
+          budgetEur: record.budgetEur,
+          depositPct: record.depositPct ?? undefined,
+          depositCents: record.depositCents ?? undefined,
+          depositEur: record.depositEur,
+          clientName: record.clientName,
+          clientPhone: record.clientPhone,
+          notes: record.notes ?? undefined,
+          startTime: record.startTime ?? undefined,
+          durationHours: record.durationHours ?? undefined,
+          eventType: record.eventType ?? undefined,
+          venueAddress: record.venueAddress ?? undefined,
+          city: record.city ?? undefined,
+          cascadeJson: record.cascade
+            ? (record.cascade as unknown as Prisma.InputJsonValue)
+            : undefined,
+          oneClickPayUrl: record.oneClickPayUrl ?? undefined,
+        },
+      });
+      return mapPrismaBookingRequest(saved);
+    } catch (err) {
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
   return enqueueMutation(async () => {
     await loadStoreFromDisk();
     const existing = cache.data.bookingRequests.find((r) => r.requestId === record.requestId);
@@ -1973,6 +2152,19 @@ export async function recordBookingRequest(
 export async function getBookingRequest(
   requestId: string
 ): Promise<PersistedBookingRequest | null> {
+  if (canUsePrisma()) {
+    try {
+      const row = await prisma.bookingRequest.findUnique({ where: { requestId } });
+      if (row) return mapPrismaBookingRequest(row);
+    } catch (err) {
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
   await loadStoreFromDisk();
   return cache.data.bookingRequests.find((r) => r.requestId === requestId) ?? null;
 }
@@ -1980,11 +2172,32 @@ export async function getBookingRequest(
 export async function listBookingRequests(
   limit: number = 20
 ): Promise<readonly PersistedBookingRequest[]> {
+  const safeLimit = Math.max(1, Math.min(limit, 100));
+  if (canUsePrisma()) {
+    try {
+      const rows = await prisma.bookingRequest.findMany({
+        orderBy: { createdAt: 'desc' },
+        take: safeLimit,
+      });
+      return rows.map(mapPrismaBookingRequest);
+    } catch (err) {
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
   await loadStoreFromDisk();
-  return cache.data.bookingRequests.slice(0, Math.max(1, Math.min(limit, 100)));
+  return cache.data.bookingRequests.slice(0, safeLimit);
 }
 
-export async function markBookingRequestAccepted(params: {
+/**
+ * Reclamo atómico y `Serializable` de una solicitud unitaria `REQ-*`.
+ * Garantiza 1 ganador (200) y N-1 rechazados (`BOOKING_CONFLICT` → 409).
+ */
+export async function claimBookingRequestAcceptanceAtomically(params: {
   readonly requestId: string;
   readonly providerId: string;
   readonly depositEur: number;
@@ -1992,15 +2205,112 @@ export async function markBookingRequestAccepted(params: {
   readonly stripeSessionId?: string | null;
   readonly acceptedAt?: string;
 }): Promise<PersistedBookingRequest> {
+  const nowIso = params.acceptedAt ?? new Date().toISOString();
+  const nowDate = new Date(nowIso);
+  const safeDeposit = Math.max(DEPOSITO_STRIPE_EUR, params.depositEur);
+
+  if (canUsePrisma()) {
+    try {
+      return await prisma.$transaction(
+        async (tx) => {
+          const existing = await tx.bookingRequest.findUnique({
+            where: { requestId: params.requestId },
+          });
+
+          if (!existing) {
+            const created = await tx.bookingRequest.create({
+              data: {
+                requestId: params.requestId,
+                providerId: params.providerId,
+                providerName: params.providerId,
+                category: 'servicios',
+                eventDate: nowIso.slice(0, 10),
+                eventLocation: 'España',
+                guests: 100,
+                budgetEur: 350,
+                depositEur: safeDeposit,
+                clientName: 'Cliente EAR',
+                clientPhone: '',
+                status: 'ACCEPTED_BY_PROVIDER',
+                expiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000),
+                acceptedAt: nowDate,
+                checkoutUrl: params.checkoutUrl,
+                stripeSessionId: params.stripeSessionId ?? null,
+              },
+            });
+            return mapPrismaBookingRequest(created);
+          }
+
+          if (existing.providerId !== params.providerId) {
+            throw new Error(`BOOKING_CONFLICT: Solicitud ${params.requestId} reasignada a otro proveedor.`);
+          }
+
+          const updated = await tx.bookingRequest.updateMany({
+            where: {
+              requestId: params.requestId,
+              providerId: params.providerId,
+              status: { in: ['PENDIENTE_PROVEEDOR', 'PENDING_PROVIDER'] },
+            },
+            data: {
+              status: 'ACCEPTED_BY_PROVIDER',
+              depositEur: safeDeposit,
+              acceptedAt: nowDate,
+              checkoutUrl: params.checkoutUrl,
+              stripeSessionId: params.stripeSessionId ?? null,
+            },
+          });
+
+          if (updated.count === 0) {
+            throw new Error(
+              `BOOKING_CONFLICT: La solicitud ${params.requestId} ya fue aceptada, rechazada o bloqueada.`
+            );
+          }
+
+          const refreshed = await tx.bookingRequest.findUnique({
+            where: { requestId: params.requestId },
+          });
+          if (!refreshed) {
+            throw new Error(`BOOKING_CONFLICT: Solicitud ${params.requestId} no disponible tras reclamo.`);
+          }
+          return mapPrismaBookingRequest(refreshed);
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+          maxWait: 5000,
+          timeout: 10000,
+        }
+      );
+    } catch (err) {
+      if (isConcurrencyError(err)) {
+        throw new Error(
+          err instanceof Error && err.message.startsWith('BOOKING_CONFLICT')
+            ? err.message
+            : `BOOKING_CONFLICT: Colisión concurrente aceptando ${params.requestId}.`
+        );
+      }
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
   return enqueueMutation(async () => {
     await loadStoreFromDisk();
-    const nowIso = params.acceptedAt ?? new Date().toISOString();
     const existing = cache.data.bookingRequests.find((r) => r.requestId === params.requestId);
+    if (existing) {
+      if (existing.providerId !== params.providerId || existing.status !== 'PENDIENTE_PROVEEDOR') {
+        throw new Error(
+          `BOOKING_CONFLICT: La solicitud ${params.requestId} ya no está pendiente para este proveedor.`
+        );
+      }
+    }
     const updated: PersistedBookingRequest = existing
       ? {
           ...existing,
           providerId: params.providerId,
-          depositEur: Math.max(DEPOSITO_STRIPE_EUR, params.depositEur),
+          depositEur: safeDeposit,
           status: 'ACCEPTED_BY_PROVIDER',
           acceptedAt: nowIso,
           checkoutUrl: params.checkoutUrl,
@@ -2016,7 +2326,83 @@ export async function markBookingRequestAccepted(params: {
           eventLocation: 'España',
           guests: 100,
           budgetEur: 350,
-          depositEur: Math.max(DEPOSITO_STRIPE_EUR, params.depositEur),
+          depositEur: safeDeposit,
+          clientName: 'Cliente EAR',
+          clientPhone: '',
+          status: 'ACCEPTED_BY_PROVIDER',
+          createdAt: nowIso,
+          expiresAt: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+          acceptedAt: nowIso,
+          checkoutUrl: params.checkoutUrl,
+          stripeSessionId: params.stripeSessionId ?? null,
+        };
+    cache.data.bookingRequests = [
+      updated,
+      ...cache.data.bookingRequests.filter((r) => r.requestId !== params.requestId),
+    ].slice(0, 200);
+    await persistStoreToDisk();
+    return updated;
+  });
+}
+
+export async function markBookingRequestAccepted(params: {
+  readonly requestId: string;
+  readonly providerId: string;
+  readonly depositEur: number;
+  readonly checkoutUrl: string;
+  readonly stripeSessionId?: string | null;
+  readonly acceptedAt?: string;
+}): Promise<PersistedBookingRequest> {
+  const nowIso = params.acceptedAt ?? new Date().toISOString();
+  const safeDeposit = Math.max(DEPOSITO_STRIPE_EUR, params.depositEur);
+
+  if (canUsePrisma()) {
+    try {
+      const updated = await prisma.bookingRequest.update({
+        where: { requestId: params.requestId },
+        data: {
+          providerId: params.providerId,
+          depositEur: safeDeposit,
+          status: 'ACCEPTED_BY_PROVIDER',
+          acceptedAt: new Date(nowIso),
+          checkoutUrl: params.checkoutUrl,
+          stripeSessionId: params.stripeSessionId ?? null,
+        },
+      });
+      return mapPrismaBookingRequest(updated);
+    } catch (err) {
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  return enqueueMutation(async () => {
+    await loadStoreFromDisk();
+    const existing = cache.data.bookingRequests.find((r) => r.requestId === params.requestId);
+    const updated: PersistedBookingRequest = existing
+      ? {
+          ...existing,
+          providerId: params.providerId,
+          depositEur: safeDeposit,
+          status: 'ACCEPTED_BY_PROVIDER',
+          acceptedAt: nowIso,
+          checkoutUrl: params.checkoutUrl,
+          stripeSessionId: params.stripeSessionId ?? existing.stripeSessionId ?? null,
+        }
+      : {
+          id: params.requestId,
+          requestId: params.requestId,
+          providerId: params.providerId,
+          providerName: params.providerId,
+          category: 'servicios',
+          eventDate: nowIso.slice(0, 10),
+          eventLocation: 'España',
+          guests: 100,
+          budgetEur: 350,
+          depositEur: safeDeposit,
           clientName: 'Cliente EAR',
           clientPhone: '',
           status: 'ACCEPTED_BY_PROVIDER',
@@ -2043,6 +2429,85 @@ export async function markBookingRequestRejected(params: {
   readonly fallbackProviderName?: string | null;
   readonly excludeProviderIds?: readonly string[];
 }): Promise<PersistedBookingRequest | null> {
+  if (canUsePrisma()) {
+    try {
+      const txOut = await prisma.$transaction(
+        async (tx) => {
+          const existing = await tx.bookingRequest.findUnique({
+            where: { requestId: params.requestId },
+          });
+          const nowDate = new Date();
+          if (!existing) {
+            const created = await tx.bookingRequest.create({
+              data: {
+                requestId: params.requestId,
+                providerId: params.fallbackProviderId ?? params.providerId,
+                providerName: params.fallbackProviderName ?? params.providerId,
+                category: 'sonido',
+                eventDate: nowDate.toISOString().slice(0, 10),
+                eventLocation: 'España',
+                guests: 100,
+                budgetEur: 350,
+                depositEur: DEPOSITO_STRIPE_EUR,
+                clientName: 'Cliente EAR',
+                clientPhone: '',
+                status: params.fallbackProviderId ? 'PENDIENTE_PROVEEDOR' : 'REJECTED_BY_PROVIDER',
+                expiresAt: new Date(Date.now() + B2B_SLA_MS),
+                rejectedAt: nowDate,
+                fallbackProviderId: params.fallbackProviderId ?? null,
+                fallbackProviderName: params.fallbackProviderName ?? null,
+                excludeProviderIds: params.excludeProviderIds
+                  ? [...params.excludeProviderIds]
+                  : [params.providerId],
+              },
+            });
+            return mapPrismaBookingRequest(created);
+          }
+
+          if (
+            existing.status === 'ACCEPTED_BY_PROVIDER' ||
+            existing.status === 'FIANZA_STRIPE_LOCKED' ||
+            existing.status === 'REJECTED_BY_PROVIDER' ||
+            existing.status === 'EXPIRADO'
+          ) {
+            return mapPrismaBookingRequest(existing);
+          }
+
+          const updated = await tx.bookingRequest.update({
+            where: { requestId: params.requestId },
+            data: {
+              providerId: params.fallbackProviderId ?? existing.providerId,
+              providerName: params.fallbackProviderName ?? existing.providerName,
+              status: params.fallbackProviderId ? 'PENDIENTE_PROVEEDOR' : 'REJECTED_BY_PROVIDER',
+              rejectedAt: nowDate,
+              expiresAt: params.fallbackProviderId
+                ? new Date(Date.now() + B2B_SLA_MS)
+                : existing.expiresAt,
+              fallbackProviderId: params.fallbackProviderId ?? null,
+              fallbackProviderName: params.fallbackProviderName ?? null,
+              excludeProviderIds: params.excludeProviderIds
+                ? [...params.excludeProviderIds]
+                : Array.from(new Set([...(existing.excludeProviderIds ?? []), params.providerId])),
+            },
+          });
+          return mapPrismaBookingRequest(updated);
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+          maxWait: 5000,
+          timeout: 10000,
+        }
+      );
+      return txOut;
+    } catch (err) {
+      if (isDbConnectivityError(err)) {
+        tripDbCircuit();
+      } else {
+        throw err;
+      }
+    }
+  }
+
   return enqueueMutation(async () => {
     await loadStoreFromDisk();
     const existing = cache.data.bookingRequests.find((r) => r.requestId === params.requestId);

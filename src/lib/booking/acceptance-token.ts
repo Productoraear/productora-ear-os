@@ -34,9 +34,9 @@ export type TokenVerification =
 
 function resolveSecret(): string | null {
     const secret =
-        process.env.BOOKING_TOKEN_SECRET ??
-        process.env.SESSION_SECRET ??
-        'ear_os_acceptance_token_hmac_secret_2026_sclass';
+        process.env.BOOKING_TOKEN_SECRET?.trim() ||
+        process.env.SESSION_SECRET?.trim() ||
+        null;
     return secret && secret.length >= 16 ? secret : null;
 }
 

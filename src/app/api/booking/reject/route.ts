@@ -17,20 +17,16 @@ import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const RejectBodySchema = z
-    .object({
-        token: z.string().trim().min(1).optional(),
-        orderId: z.string().trim().min(1).optional(),
-        lineId: z.string().trim().min(1).optional(),
-        requestId: z.string().trim().min(1).optional(),
-        providerId: z.string().trim().min(1).optional(),
-        category: z.string().trim().max(120).optional(),
-        destinationText: z.string().trim().max(240).optional(),
-        reason: z.enum(['RECHAZO', 'SLA_EXPIRED']).optional().default('RECHAZO'),
-    })
-    .refine((d) => Boolean(d.token || d.providerId), {
-        message: 'Se requiere token o providerId para procesar el rechazo.',
-    });
+const RejectBodySchema = z.object({
+    token: z.string().trim().min(1, 'Token HMAC firmado requerido para rechazar.'),
+    orderId: z.string().trim().min(1).optional(),
+    lineId: z.string().trim().min(1).optional(),
+    requestId: z.string().trim().min(1).optional(),
+    providerId: z.string().trim().min(1).optional(),
+    category: z.string().trim().max(120).optional(),
+    destinationText: z.string().trim().max(240).optional(),
+    reason: z.enum(['RECHAZO', 'SLA_EXPIRED']).optional().default('RECHAZO'),
+});
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
     try {

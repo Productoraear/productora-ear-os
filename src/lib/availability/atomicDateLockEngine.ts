@@ -21,6 +21,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { reserveEntitySlot, releaseEntitySlot } from '@/lib/calendar/entity-calendar-store';
@@ -788,6 +789,27 @@ async function lockDateAtomicallyOffline(
  * Opera con transacciones interactivas de PostgreSQL (Prisma ACID) o deriva al
  * motor offline serializado (`.data/offline-date-locks.json`) ante caída de DB.
  */
+function buildActiveLockKey(
+  scope: string | null | undefined,
+  dateStr: string,
+  timeSlot?: string | null
+): string {
+  const normalizedScope = (scope && scope.trim().length > 0 ? scope.trim() : 'global').toLowerCase();
+  const normalizedSlot = (timeSlot && timeSlot.trim().length > 0 ? timeSlot.trim() : 'FULL_DAY').toUpperCase();
+  return `${normalizedScope}::${dateStr}::${normalizedSlot}`;
+}
+
+function isLockContentionError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const code = (error as { code?: unknown }).code;
+  if (code === 'P2002' || code === 'P2034') return true;
+  const message = error instanceof Error ? error.message : String(error);
+  return /could not serialize access|unique constraint|deadlock detected/i.test(message);
+}
+
+/**
+ * Bloqueo ACID con aislamiento `Serializable` y clave única `activeLockKey`.
+ */
 export async function lockDateAtomically(
   input: AtomicLockInput
 ): Promise<AtomicLockResult> {
@@ -804,6 +826,9 @@ export async function lockDateAtomically(
   const { start, end, dateStr } = range;
   const scope = entityScope(input);
   const normalizedEntitySlug = input.entitySlug?.trim().toLowerCase() ?? null;
+  const targetStatus = input.status || 'PAID_CONFIRMED';
+  const isActiveLock = targetStatus !== 'CANCELLED' && targetStatus !== 'DRAFT';
+  const activeLockKey = isActiveLock ? buildActiveLockKey(scope, dateStr, input.timeSlot) : null;
 
   // ⚡ Fast-path si el circuit breaker está activo
   if (isDbCircuitOpen()) {
@@ -811,132 +836,157 @@ export async function lockDateAtomically(
   }
 
   try {
-    const lockResult = await prisma.$transaction(async (tx) => {
-      // 0. Idempotencia Stripe
-      if (input.stripeSessionId) {
-        const existingBySession = await tx.productionEvent.findFirst({
-          where: { metadata: { path: ['stripeSessionId'], equals: input.stripeSessionId } },
+    const lockResult = await prisma.$transaction(
+      async (tx) => {
+        // 0. Idempotencia Stripe
+        if (input.stripeSessionId) {
+          const existingBySession = await tx.productionEvent.findFirst({
+            where: { metadata: { path: ['stripeSessionId'], equals: input.stripeSessionId } },
+          });
+          if (existingBySession) {
+            const meta = existingBySession.metadata as Record<string, unknown> | null;
+            return {
+              success: true,
+              reason: 'LOCKED',
+              productionId: existingBySession.id,
+              lockId: existingBySession.id,
+              priceLockSha256: typeof meta?.priceLockSha256 === 'string' ? meta.priceLockSha256 : undefined,
+              storageMode: 'PRIMARY_POSTGRES' as const,
+            };
+          }
+        }
+
+        // 1. Re-verificar calendarBlock
+        const existingBlock = await tx.calendarBlock.findFirst({
+          where: {
+            date: { gte: start, lte: end },
+            ...(input.artistProfileId ? { artistProfileId: input.artistProfileId } : {}),
+          },
         });
-        if (existingBySession) {
-          const meta = existingBySession.metadata as Record<string, unknown> | null;
+
+        if (existingBlock) {
           return {
-            success: true,
-            reason: 'LOCKED',
-            productionId: existingBySession.id,
-            lockId: existingBySession.id,
-            priceLockSha256: typeof meta?.priceLockSha256 === 'string' ? meta.priceLockSha256 : undefined,
+            success: false,
+            reason: 'CALENDAR_BLOCKED',
+            blockId: existingBlock.id,
             storageMode: 'PRIMARY_POSTGRES' as const,
           };
         }
-      }
 
-      // 1. Re-verificar calendarBlock
-      const existingBlock = await tx.calendarBlock.findFirst({
-        where: {
-          date: { gte: start, lte: end },
-          ...(input.artistProfileId ? { artistProfileId: input.artistProfileId } : {}),
-        },
-      });
+        // 1b. Comprobación directa por clave única activa
+        if (activeLockKey) {
+          const existingByKey = await tx.productionEvent.findUnique({
+            where: { activeLockKey },
+          });
+          if (existingByKey) {
+            return {
+              success: false,
+              reason: 'PRODUCTION_COLLISION',
+              productionId: existingByKey.id,
+              storageMode: 'PRIMARY_POSTGRES' as const,
+            };
+          }
+        }
 
-      if (existingBlock) {
-        return {
-          success: false,
-          reason: 'CALENDAR_BLOCKED',
-          blockId: existingBlock.id,
-          storageMode: 'PRIMARY_POSTGRES' as const,
-        };
-      }
-
-      // 2. Re-verificar colisión en ProductionEvent
-      const activeEvents = await tx.productionEvent.findMany({
-        where: {
-          eventDate: { gte: start, lte: end },
-          status: { notIn: ['CANCELLED', 'DRAFT'] },
-          ...(input.productionEventId ? { id: { not: input.productionEventId } } : {}),
-          ...(normalizedEntitySlug
-            ? { metadata: { path: ['entitySlug'], equals: normalizedEntitySlug } }
-            : {}),
-        },
-      });
-
-      if (activeEvents.length >= 6) {
-        return {
-          success: false,
-          reason: 'MAX_DAILY_CAP_REACHED',
-          storageMode: 'PRIMARY_POSTGRES' as const,
-        };
-      }
-
-      if (input.timeSlot) {
-        const slotCollision = activeEvents.find((e) => {
-          const meta =
-            e.metadata && typeof e.metadata === 'object' ? (e.metadata as Record<string, unknown>) : null;
-          if (!meta) return true;
-          const s = meta.timeSlot || meta.horaTramo;
-          return !s || s === input.timeSlot;
+        // 2. Re-verificar colisión en ProductionEvent
+        const activeEvents = await tx.productionEvent.findMany({
+          where: {
+            eventDate: { gte: start, lte: end },
+            status: { notIn: ['CANCELLED', 'DRAFT'] },
+            ...(input.productionEventId ? { id: { not: input.productionEventId } } : {}),
+            ...(normalizedEntitySlug
+              ? { metadata: { path: ['entitySlug'], equals: normalizedEntitySlug } }
+              : {}),
+          },
         });
 
-        if (slotCollision) {
+        if (activeEvents.length >= 6) {
+          return {
+            success: false,
+            reason: 'MAX_DAILY_CAP_REACHED',
+            storageMode: 'PRIMARY_POSTGRES' as const,
+          };
+        }
+
+        if (input.timeSlot) {
+          const slotCollision = activeEvents.find((e) => {
+            const meta =
+              e.metadata && typeof e.metadata === 'object' ? (e.metadata as Record<string, unknown>) : null;
+            if (!meta) return true;
+            const s = meta.timeSlot || meta.horaTramo;
+            return !s || s === input.timeSlot;
+          });
+
+          if (slotCollision) {
+            return {
+              success: false,
+              reason: 'PRODUCTION_COLLISION',
+              productionId: slotCollision.id,
+              storageMode: 'PRIMARY_POSTGRES' as const,
+            };
+          }
+        } else if (activeEvents.length > 0) {
           return {
             success: false,
             reason: 'PRODUCTION_COLLISION',
-            productionId: slotCollision.id,
+            productionId: activeEvents[0].id,
             storageMode: 'PRIMARY_POSTGRES' as const,
           };
         }
-      } else if (activeEvents.length > 0) {
-        return {
-          success: false,
-          reason: 'PRODUCTION_COLLISION',
-          productionId: activeEvents[0].id,
-          storageMode: 'PRIMARY_POSTGRES' as const,
-        };
-      }
 
-      // 3. Crear ProductionEvent con metadata JSON segura
-      const priceLockSha256 =
-        input.priceLockSha256 ||
-        computePriceLockSha256({
-          eventDate: dateStr,
-          clientName: input.clientName,
-          totalAmountEur: input.totalAmountEur,
-          depositAmountEur: input.depositAmountEur,
-          stripeSessionId: input.stripeSessionId,
-          entitySlug: normalizedEntitySlug ?? undefined,
+        // 3. Crear ProductionEvent con clave única activa y metadata JSON segura
+        const priceLockSha256 =
+          input.priceLockSha256 ||
+          computePriceLockSha256({
+            eventDate: dateStr,
+            clientName: input.clientName,
+            totalAmountEur: input.totalAmountEur,
+            depositAmountEur: input.depositAmountEur,
+            stripeSessionId: input.stripeSessionId,
+            entitySlug: normalizedEntitySlug ?? undefined,
+          });
+
+        const prod = await tx.productionEvent.create({
+          data: {
+            title: `Reserva Tramo ${input.timeSlot || 'Día Completo'} - ${input.clientName || 'Cliente Directo'}`,
+            eventDate: start,
+            location: input.location || 'Ubicación Confirmada Cliente',
+            status: targetStatus,
+            clientName: input.clientName || 'Cliente EAR OS',
+            clientEmail: input.clientEmail || null,
+            clientPhone: input.clientPhone || null,
+            totalBudget: input.totalAmountEur ?? 350,
+            activeLockKey,
+            metadata: {
+              timeSlot: input.timeSlot || null,
+              horaTramo: input.timeSlot || null,
+              bufferMinutes: input.bufferMinutes || 30,
+              artistProfileId: input.artistProfileId || null,
+              entityKind: input.entityKind || null,
+              entitySlug: normalizedEntitySlug,
+              entityScope: scope,
+              stripeSessionId: input.stripeSessionId || null,
+              priceLockSha256,
+              lockedAt: new Date().toISOString(),
+            },
+          },
         });
 
-      const prod = await tx.productionEvent.create({
-        data: {
-          title: `Reserva Tramo ${input.timeSlot || 'Día Completo'} - ${input.clientName || 'Cliente Directo'}`,
-          eventDate: start,
-          location: input.location || 'Ubicación Confirmada Cliente',
-          status: input.status || 'PAID_CONFIRMED',
-          clientName: input.clientName || 'Cliente EAR OS',
-          totalBudget: input.totalAmountEur ?? 350,
-          metadata: {
-            timeSlot: input.timeSlot || null,
-            horaTramo: input.timeSlot || null,
-            bufferMinutes: input.bufferMinutes || 30,
-            artistProfileId: input.artistProfileId || null,
-            entityKind: input.entityKind || null,
-            entitySlug: normalizedEntitySlug,
-            entityScope: scope,
-            stripeSessionId: input.stripeSessionId || null,
-            priceLockSha256,
-            lockedAt: new Date().toISOString(),
-          },
-        },
-      });
-
-      return {
-        success: true,
-        reason: 'LOCKED',
-        productionId: prod.id,
-        lockId: prod.id,
-        priceLockSha256,
-        storageMode: 'PRIMARY_POSTGRES' as const,
-      };
-    });
+        return {
+          success: true,
+          reason: 'LOCKED',
+          productionId: prod.id,
+          lockId: prod.id,
+          priceLockSha256,
+          storageMode: 'PRIMARY_POSTGRES' as const,
+        };
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5000,
+        timeout: 10000,
+      }
+    );
 
     // Sincronización visual opcional en background
     if (lockResult.success && normalizedEntitySlug && input.timeSlot) {
@@ -953,6 +1003,14 @@ export async function lockDateAtomically(
 
     return lockResult;
   } catch (error: unknown) {
+    // Colisión real de unicidad/serialización: NO abrir circuit breaker ni caer a disco.
+    if (isLockContentionError(error)) {
+      return {
+        success: false,
+        reason: 'PRODUCTION_COLLISION',
+        storageMode: 'PRIMARY_POSTGRES',
+      };
+    }
     if (isDbConnectivityError(error)) {
       tripDbCircuit();
       return lockDateAtomicallyOffline(input, range, scope);
@@ -960,6 +1018,222 @@ export async function lockDateAtomically(
     console.warn('[atomicDateLockEngine:lockDateAtomically] Error de DB, activando fallback offline:', error);
     tripDbCircuit();
     return lockDateAtomicallyOffline(input, range, scope);
+  }
+}
+
+/**
+ * Promueve de forma atómica y `Serializable` un lock `PENDING_DEPOSIT` a `PAID_CONFIRMED`
+ * cuando Stripe confirma el cobro (`checkout.session.completed`). Idempotente por `stripeSessionId`.
+ */
+export async function confirmDateLockPaid(
+  input: AtomicLockInput
+): Promise<AtomicLockResult> {
+  const rawDate = input.eventDate || input.date || '';
+  const range = getDayRange(rawDate);
+  if (!range) {
+    return {
+      success: false,
+      reason: 'INVALID_DATE',
+      storageMode: 'PRIMARY_POSTGRES',
+    };
+  }
+
+  const { start, end, dateStr } = range;
+  const scope = entityScope(input);
+  const normalizedEntitySlug = input.entitySlug?.trim().toLowerCase() ?? null;
+  const activeLockKey = buildActiveLockKey(scope, dateStr, input.timeSlot);
+
+  try {
+    return await prisma.$transaction(
+      async (tx) => {
+        // 1. Idempotencia estricta por stripeSessionId
+        if (input.stripeSessionId) {
+          const alreadyBySession = await tx.productionEvent.findFirst({
+            where: { metadata: { path: ['stripeSessionId'], equals: input.stripeSessionId } },
+          });
+          if (alreadyBySession) {
+            if (alreadyBySession.status === 'PAID_CONFIRMED') {
+              const meta = alreadyBySession.metadata as Record<string, unknown> | null;
+              return {
+                success: true,
+                reason: 'LOCKED',
+                productionId: alreadyBySession.id,
+                lockId: alreadyBySession.id,
+                priceLockSha256: typeof meta?.priceLockSha256 === 'string' ? meta.priceLockSha256 : undefined,
+                storageMode: 'PRIMARY_POSTGRES' as const,
+              };
+            }
+            const prevMeta =
+              alreadyBySession.metadata && typeof alreadyBySession.metadata === 'object'
+                ? (alreadyBySession.metadata as Record<string, unknown>)
+                : {};
+            const promoted = await tx.productionEvent.update({
+              where: { id: alreadyBySession.id },
+              data: {
+                status: 'PAID_CONFIRMED',
+                activeLockKey,
+                clientName: input.clientName || alreadyBySession.clientName,
+                clientEmail: input.clientEmail || alreadyBySession.clientEmail,
+                totalBudget: input.totalAmountEur ?? alreadyBySession.totalBudget,
+                metadata: {
+                  ...prevMeta,
+                  stripeSessionId: input.stripeSessionId,
+                  paidConfirmedAt: new Date().toISOString(),
+                } as Prisma.InputJsonValue,
+              },
+            });
+            return {
+              success: true,
+              reason: 'LOCKED',
+              productionId: promoted.id,
+              lockId: promoted.id,
+              priceLockSha256: typeof prevMeta.priceLockSha256 === 'string' ? prevMeta.priceLockSha256 : undefined,
+              storageMode: 'PRIMARY_POSTGRES' as const,
+            };
+          }
+        }
+
+        // 2. Buscar lock activo existente por activeLockKey o por fecha/entidad en PENDING_DEPOSIT
+        let existingActive = await tx.productionEvent.findUnique({
+          where: { activeLockKey },
+        });
+        if (!existingActive) {
+          existingActive = await tx.productionEvent.findFirst({
+            where: {
+              eventDate: { gte: start, lte: end },
+              status: { in: ['PENDING_DEPOSIT', 'PAID_CONFIRMED'] },
+              ...(normalizedEntitySlug
+                ? { metadata: { path: ['entitySlug'], equals: normalizedEntitySlug } }
+                : {}),
+            },
+            orderBy: { createdAt: 'desc' },
+          });
+        }
+
+        if (existingActive) {
+          const prevMeta =
+            existingActive.metadata && typeof existingActive.metadata === 'object'
+              ? (existingActive.metadata as Record<string, unknown>)
+              : {};
+          const prevSessionId = typeof prevMeta.stripeSessionId === 'string' ? prevMeta.stripeSessionId : null;
+
+          if (existingActive.status === 'PAID_CONFIRMED' && prevSessionId && prevSessionId !== input.stripeSessionId) {
+            return {
+              success: false,
+              reason: 'PRODUCTION_COLLISION',
+              productionId: existingActive.id,
+              storageMode: 'PRIMARY_POSTGRES' as const,
+            };
+          }
+
+          const priceLockSha256 =
+            input.priceLockSha256 ||
+            (typeof prevMeta.priceLockSha256 === 'string' ? prevMeta.priceLockSha256 : undefined) ||
+            computePriceLockSha256({
+              eventDate: dateStr,
+              clientName: input.clientName,
+              totalAmountEur: input.totalAmountEur,
+              depositAmountEur: input.depositAmountEur,
+              stripeSessionId: input.stripeSessionId,
+              entitySlug: normalizedEntitySlug ?? undefined,
+            });
+
+          const promoted = await tx.productionEvent.update({
+            where: { id: existingActive.id },
+            data: {
+              status: 'PAID_CONFIRMED',
+              activeLockKey,
+              clientName: input.clientName || existingActive.clientName,
+              clientEmail: input.clientEmail || existingActive.clientEmail,
+              clientPhone: input.clientPhone || existingActive.clientPhone,
+              totalBudget: input.totalAmountEur ?? existingActive.totalBudget,
+              location: input.location || existingActive.location,
+              metadata: {
+                ...prevMeta,
+                artistProfileId: input.artistProfileId || prevMeta.artistProfileId || null,
+                entityKind: input.entityKind || prevMeta.entityKind || null,
+                entitySlug: normalizedEntitySlug || prevMeta.entitySlug || null,
+                entityScope: scope || prevMeta.entityScope || null,
+                stripeSessionId: input.stripeSessionId || prevMeta.stripeSessionId || null,
+                priceLockSha256,
+                paidConfirmedAt: new Date().toISOString(),
+              } as Prisma.InputJsonValue,
+            },
+          });
+
+          return {
+            success: true,
+            reason: 'LOCKED',
+            productionId: promoted.id,
+            lockId: promoted.id,
+            priceLockSha256,
+            storageMode: 'PRIMARY_POSTGRES' as const,
+          };
+        }
+
+        // 3. No existía lock previo: crear directamente en PAID_CONFIRMED
+        const priceLockSha256 =
+          input.priceLockSha256 ||
+          computePriceLockSha256({
+            eventDate: dateStr,
+            clientName: input.clientName,
+            totalAmountEur: input.totalAmountEur,
+            depositAmountEur: input.depositAmountEur,
+            stripeSessionId: input.stripeSessionId,
+            entitySlug: normalizedEntitySlug ?? undefined,
+          });
+
+        const created = await tx.productionEvent.create({
+          data: {
+            title: `Reserva Confirmada - ${input.clientName || 'Cliente Directo'}`,
+            eventDate: start,
+            location: input.location || 'Ubicación Confirmada Cliente',
+            status: 'PAID_CONFIRMED',
+            clientName: input.clientName || 'Cliente EAR OS',
+            clientEmail: input.clientEmail || null,
+            clientPhone: input.clientPhone || null,
+            totalBudget: input.totalAmountEur ?? 350,
+            activeLockKey,
+            metadata: {
+              timeSlot: input.timeSlot || null,
+              horaTramo: input.timeSlot || null,
+              bufferMinutes: input.bufferMinutes || 30,
+              artistProfileId: input.artistProfileId || null,
+              entityKind: input.entityKind || null,
+              entitySlug: normalizedEntitySlug,
+              entityScope: scope,
+              stripeSessionId: input.stripeSessionId || null,
+              priceLockSha256,
+              lockedAt: new Date().toISOString(),
+              paidConfirmedAt: new Date().toISOString(),
+            },
+          },
+        });
+
+        return {
+          success: true,
+          reason: 'LOCKED',
+          productionId: created.id,
+          lockId: created.id,
+          priceLockSha256,
+          storageMode: 'PRIMARY_POSTGRES' as const,
+        };
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5000,
+        timeout: 10000,
+      }
+    );
+  } catch (error: unknown) {
+    if (isLockContentionError(error)) {
+      return {
+        success: false,
+        reason: 'PRODUCTION_COLLISION',
+        storageMode: 'PRIMARY_POSTGRES',
+      };
+    }
+    throw error;
   }
 }
 
@@ -983,7 +1257,7 @@ export async function unlockDateAtomically(
         const targetId = input.lockId || input.productionId;
         const updated = await prisma.productionEvent.updateMany({
           where: { id: targetId },
-          data: { status: 'CANCELLED' },
+          data: { status: 'CANCELLED', activeLockKey: null },
         });
         if (updated.count > 0) releasedId = targetId;
       } else if (input.stripeSessionId) {
@@ -993,7 +1267,7 @@ export async function unlockDateAtomically(
         if (found) {
           await prisma.productionEvent.update({
             where: { id: found.id },
-            data: { status: 'CANCELLED' },
+            data: { status: 'CANCELLED', activeLockKey: null },
           });
           releasedId = found.id;
         }

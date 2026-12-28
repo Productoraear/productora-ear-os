@@ -10,6 +10,7 @@ import {
 import {
     acknowledgeAndPersistB2bLine,
     assertContractIssuable,
+    claimBookingRequestAcceptanceAtomically,
     computeParametricDepositEur,
     getB2bOrder,
     getBookingRequest,
@@ -431,6 +432,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 lineId: payload.lineId,
                 channel: 'PORTAL',
                 command: 'OK',
+                providerId: payload.providerId,
             });
 
             if (!updatedOrder) {
@@ -589,30 +591,33 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
         if (
             existing &&
-            (existing.status === BOOKING_STATUS_ACCEPTED || existing.status === 'FIANZA_STRIPE_LOCKED') &&
-            existing.checkoutUrl
+            (existing.status === BOOKING_STATUS_ACCEPTED || existing.status === 'FIANZA_STRIPE_LOCKED')
         ) {
-            const existingSig = providerSignature ?? getProviderSignature(payload.requestId);
-            if (providerSignature) {
-                saveProviderSignature(payload.requestId, providerSignature);
-            }
-            return NextResponse.json({
-                success: true,
-                status: BOOKING_STATUS_ACCEPTED,
-                requestId: payload.requestId,
-                providerId: payload.providerId,
-                depositAmountEur: Math.max(DEPOSITO_STRIPE_EUR, existing.depositEur),
-                checkoutUrl: existing.checkoutUrl,
-                providerSigned: Boolean(existingSig),
-                providerSignatureSha256: existingSig?.sha256 ?? null,
-                providerSignatureMode: existingSig?.mode ?? null,
-                acceptedAt: existing.acceptedAt ?? new Date().toISOString(),
-                message: 'Bolo ya aceptado previamente. Utilice el enlace de pago generado.',
-            });
+            return NextResponse.json(
+                {
+                    success: false,
+                    code: 'BOOKING_ALREADY_ACCEPTED',
+                    reason: 'BOOKING_ALREADY_ACCEPTED',
+                    error: 'Esta solicitud ya fue aceptada previamente.',
+                },
+                { status: 409 }
+            );
         }
 
         saveProviderSignature(payload.requestId, providerSignature);
         const effectiveSignature = providerSignature ?? getProviderSignature(payload.requestId);
+
+        const acceptedAt = new Date().toISOString();
+        const fallbackCheckoutUrl = `${baseUrl}/checkout/presupuesto?format=Fianza&deposit=${depositAmountEur}&requestId=${encodeURIComponent(payload.requestId)}`;
+
+        // Reclamo atómico Serializable ANTES de emitir enlace de pago (1 ganador 200, N-1 409).
+        await claimBookingRequestAcceptanceAtomically({
+            requestId: payload.requestId,
+            providerId: payload.providerId,
+            depositEur: depositAmountEur,
+            checkoutUrl: fallbackCheckoutUrl,
+            acceptedAt,
+        });
 
         const eventDateRaw = existing?.eventDate ?? '';
         const eventIsoDate = eventDateRaw.slice(0, 10);
@@ -632,7 +637,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             calendarBlocked = Boolean(blockedRecord);
         }
 
-        let checkoutUrl = `${baseUrl}/checkout/presupuesto?format=Fianza&deposit=${depositAmountEur}&requestId=${encodeURIComponent(payload.requestId)}`;
+        let checkoutUrl = fallbackCheckoutUrl;
         let stripeSessionId: string | null = null;
 
         try {
@@ -660,6 +665,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             if (stripeSession?.url) {
                 checkoutUrl = stripeSession.url;
                 stripeSessionId = stripeSession.id;
+                await markBookingRequestAccepted({
+                    requestId: payload.requestId,
+                    providerId: payload.providerId,
+                    depositEur: depositAmountEur,
+                    checkoutUrl,
+                    stripeSessionId,
+                    acceptedAt,
+                });
             }
         } catch (stripeErr) {
             console.warn(
@@ -667,17 +680,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 stripeErr instanceof Error ? stripeErr.message : String(stripeErr)
             );
         }
-
-        const acceptedAt = new Date().toISOString();
-
-        await markBookingRequestAccepted({
-            requestId: payload.requestId,
-            providerId: payload.providerId,
-            depositEur: depositAmountEur,
-            checkoutUrl,
-            stripeSessionId,
-            acceptedAt,
-        });
 
         fireAndForgetN8n('stripe-price-lock', {
             event: 'PROVIDER_ACCEPTED',
@@ -731,10 +733,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             { status: 200 }
         );
     } catch (err: unknown) {
-        const errObj = err as { code?: string } | null;
-        if (errObj?.code === 'P2002') {
+        const errObj = err as { code?: string; message?: string } | null;
+        const msg = errObj?.message ?? '';
+        if (
+            errObj?.code === 'P2002' ||
+            errObj?.code === 'P2034' ||
+            msg.startsWith('B2B_LINE_ALREADY_CONFIRMED') ||
+            msg.startsWith('B2B_LINE_CONFLICT') ||
+            msg.startsWith('B2B_ORDER_LOCKED') ||
+            msg.startsWith('BOOKING_CONFLICT')
+        ) {
             return NextResponse.json(
-                { ok: false, success: false, errorCode: 'RESERVATION_CONFLICT', error: 'Conflicto de reserva duplicada.' },
+                { ok: false, success: false, errorCode: 'RESERVATION_CONFLICT', error: 'Conflicto de reserva duplicada o ya confirmada.' },
                 { status: 409 }
             );
         }

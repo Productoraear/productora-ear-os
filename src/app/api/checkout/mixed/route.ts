@@ -260,25 +260,6 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   for (const line of pendingLines) {
     const requestId = buildRequestId(line.providerId, data.eventDate, data.clientPhone);
-    await recordBookingRequest({
-      id: requestId,
-      requestId,
-      providerId: line.providerId,
-      providerName: line.providerName,
-      category: line.category,
-      eventDate: data.eventDate,
-      eventLocation: data.eventLocation,
-      guests: data.guests,
-      budgetEur: line.lineTotalCents / 100,
-      depositEur: line.depositCents / 100,
-      clientName: data.clientName,
-      clientPhone: data.clientPhone,
-      status: 'PENDIENTE_PROVEEDOR',
-      createdAt: nowIso,
-      expiresAt: expiresAtIso,
-      excludeProviderIds: [line.providerId],
-    });
-
     const cascade = await dispatchTwoHourCascade({
       requestId,
       primaryProviderId: line.providerId,
@@ -294,6 +275,29 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       clientName: data.clientName,
       clientPhone: data.clientPhone,
       baseUrl,
+    });
+
+    await recordBookingRequest({
+      id: requestId,
+      requestId,
+      providerId: line.providerId,
+      providerName: line.providerName,
+      category: line.category,
+      eventDate: data.eventDate,
+      eventLocation: data.eventLocation,
+      guests: data.guests,
+      budgetEur: line.lineTotalCents / 100,
+      depositPct: line.depositPct,
+      depositCents: line.depositCents,
+      depositEur: line.depositCents / 100,
+      clientName: data.clientName,
+      clientPhone: data.clientPhone,
+      status: 'PENDIENTE_PROVEEDOR',
+      createdAt: nowIso,
+      expiresAt: expiresAtIso,
+      excludeProviderIds: [line.providerId],
+      cascade,
+      oneClickPayUrl: cascade.oneClickPayUrl,
     });
 
     pendingQueue.push({
