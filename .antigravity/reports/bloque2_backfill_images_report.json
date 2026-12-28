@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-28T22:31:23.543Z",
+  "finishedAt": "2026-12-28T22:31:25.043Z",
+  "cacheStats": {
+    "diskLoaded": 4568,
+    "zipLoaded": 8949,
+    "stockRejected": 0,
+    "invalidRejected": 46,
+    "uniqueKeys": 13517,
+    "uniqueVendorIds": 13517
+  },
+  "candidatesScanned": 1811,
+  "protectedSkipped": 0,
+  "noCacheMatch": 1811,
+  "updatedCount": 0,
+  "dbCounts": {
+    "totalRows": 11377,
+    "protectedVerifiedCount": 0,
+    "withPhotoTotal": 9566,
+    "tierAIndexableCount": 4163,
+    "tierBWithPhotoCount": 5403,
+    "cosechaTierATotal": 4163,
+    "cosechaTierAWithPhoto": 4163
+  },
+  "policy": {
+    "stockUrlsAllowed": false,
+    "overwritesExistingPrimaryImageUrl": false,
+    "overwritesProtectedRows": false,
+    "zeroPii": true
+  }
+}

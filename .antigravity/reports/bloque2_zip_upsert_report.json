@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-28T21:49:09.459Z",
+  "elapsedSec": 1.6,
+  "mode": "APPLY",
+  "httpRequestsMade": 0,
+  "piiIncluded": false,
+  "washedUniqueVendors": 8994,
+  "bodasNetLeakCount": 0,
+  "zodRejectedCount": 0,
+  "tiersEvaluated": {
+    "eligibleTierA": 1311,
+    "eligibleTierB": 7683,
+    "discardedTierC": 0
+  },
+  "precedence": {
+    "protectedSkipped": 8,
+    "existingSkipped": 8986
+  },
+  "db": {
+    "dbCountBefore": 11377,
+    "dbCountAfter": 11377,
+    "toInsertTierA": 0,
+    "toInsertTierB": 0,
+    "insertedTotal": 0,
+    "insertedTierA": 0,
+    "insertedTierB": 0,
+    "totalTierAInDb": 4163,
+    "totalTierBInDb": 5443
+  }
+}

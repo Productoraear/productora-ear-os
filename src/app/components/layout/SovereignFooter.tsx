@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone } from 'lucide-react';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
 export default function SovereignFooter() {
   const pathname = usePathname();
@@ -14,6 +15,10 @@ export default function SovereignFooter() {
     pathname?.startsWith('/despeinadas')
   ) {
     return null;
+  }
+
+  if (pathname?.startsWith('/mariachis')) {
+    return <SpectorFooter sourceRoute={pathname} />;
   }
 
   // Las rutas públicas que ya renderizan <SpectorFooter /> no duplican <footer>.

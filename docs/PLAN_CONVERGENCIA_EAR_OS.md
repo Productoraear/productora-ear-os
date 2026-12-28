@@ -3,7 +3,7 @@
 > Documento vivo sincronizado automáticamente por `node scripts/sync_ear_docs_and_graphs.cjs` al cierre de cada bloque.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T22:20:57.196Z · HEAD `e1979a72`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T22:48:45.584Z · HEAD `748f4faa`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|

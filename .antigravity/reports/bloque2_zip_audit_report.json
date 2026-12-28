@@ -1,0 +1,46 @@
+{
+  "zipUniqueTotal": 52685,
+  "alreadyInDb": 4719,
+  "protectedHit": 23,
+  "netNewRealPhoto": 6015,
+  "netNewStockPhoto": 41928,
+  "netNewNoPhoto": 0,
+  "netNewTotal": 47943,
+  "sampleNetNewReal": [
+    {
+      "name": "Alberto.2 Eventos",
+      "cat": "catering",
+      "prov": "Madrid",
+      "priceEur": 1200,
+      "file": "catering.json"
+    },
+    {
+      "name": "Amelie",
+      "cat": "catering",
+      "prov": "Madrid",
+      "priceEur": 500,
+      "file": "catering.json"
+    },
+    {
+      "name": "Aqua Vitae Cocktails",
+      "cat": "catering",
+      "prov": "Madrid",
+      "priceEur": 1200,
+      "file": "catering.json"
+    },
+    {
+      "name": "Bamboo Rent",
+      "cat": "catering",
+      "prov": "Madrid",
+      "priceEur": 450,
+      "file": "catering.json"
+    },
+    {
+      "name": "Black Chilli Nomad's Food",
+      "cat": "catering",
+      "prov": "Madrid",
+      "priceEur": 500,
+      "file": "catering.json"
+    }
+  ]
+}

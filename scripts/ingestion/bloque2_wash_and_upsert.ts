@@ -831,15 +831,20 @@ async function run(): Promise<void> {
   const apply = process.argv.includes('--apply');
   const useCache = process.argv.includes('--use-cache');
   const doTopup = process.argv.includes('--topup-cache');
+  const inputCacheArg = process.argv.find((a) => a.startsWith('--input-cache='));
+  const activeCachePath = inputCacheArg ? inputCacheArg.slice('--input-cache='.length).trim() : CACHE_PATH;
+  const reportOutPath = inputCacheArg
+    ? path.join(process.cwd(), '.antigravity', 'reports', 'bloque2_zip_upsert_report.json')
+    : REPORT_OUT;
   const startedAt = Date.now();
 
   let washed: WashedVendorRecord[];
-  if (doTopup && fs.existsSync(CACHE_PATH)) {
-    const existing = JSON.parse(fs.readFileSync(CACHE_PATH, 'utf8')) as WashedVendorRecord[];
+  if (doTopup && fs.existsSync(activeCachePath)) {
+    const existing = JSON.parse(fs.readFileSync(activeCachePath, 'utf8')) as WashedVendorRecord[];
     washed = await topupCache(existing);
-  } else if (useCache && fs.existsSync(CACHE_PATH)) {
-    washed = JSON.parse(fs.readFileSync(CACHE_PATH, 'utf8')) as WashedVendorRecord[];
-    console.error(`[BLOQUE2] Loaded ${washed.length} washed vendors from cache ${CACHE_PATH}`);
+  } else if (useCache && fs.existsSync(activeCachePath)) {
+    washed = JSON.parse(fs.readFileSync(activeCachePath, 'utf8')) as WashedVendorRecord[];
+    console.error(`[BLOQUE2] Loaded ${washed.length} washed vendors from cache ${activeCachePath}`);
   } else {
     washed = await harvestAndWashToCache();
   }
@@ -1072,8 +1077,8 @@ async function run(): Promise<void> {
       },
     };
 
-    fs.mkdirSync(path.dirname(REPORT_OUT), { recursive: true });
-    fs.writeFileSync(REPORT_OUT, JSON.stringify(report, null, 2), 'utf8');
+    fs.mkdirSync(path.dirname(reportOutPath), { recursive: true });
+    fs.writeFileSync(reportOutPath, JSON.stringify(report, null, 2), 'utf8');
     console.log(JSON.stringify(report, null, 2));
   } finally {
     await prisma.$disconnect();

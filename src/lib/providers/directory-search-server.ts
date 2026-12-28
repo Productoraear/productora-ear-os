@@ -1732,21 +1732,38 @@ export interface ProviderFichaSlugRow {
   readonly province: string | null;
   readonly municipality: string | null;
   readonly phone: string | null;
+  readonly primaryImageUrl?: string | null;
   readonly priceEur: number | null;
   readonly rating: number | null;
   readonly verified: boolean;
   readonly completeness: number;
 }
 
+const STOCK_IMAGE_HOST_RE = /unsplash\.com|pexels\.com/i;
+
+function isValidRealProviderImageUrl(url: string | null | undefined): url is string {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 1024) return false;
+  if (!(trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/'))) {
+    return false;
+  }
+  return !STOCK_IMAGE_HOST_RE.test(trimmed);
+}
+
 /**
  * Proyecta una fila `ProviderFicha` de PostgreSQL a `ProviderItem` público bajo Contact-Gate:
  * - Jamás expone el teléfono directo real (`phone: null` hasta verificación/reclamación).
- * - Calcula el tier de calidad real (`indexable: false` para fichas Tier B/C).
+ * - Calcula el tier de calidad real respetando `completeness` persistida cuando hay foto real válida.
  */
 export function mapProviderFichaToPublicResult(
   ficha: ProviderFichaSlugRow,
 ): { provider: ProviderItem; quality: ListingQualityResult } {
   const safeSlug = ficha.slug?.trim() || normalizeStaticSlug(ficha.name) || ficha.key;
+  const validImg = isValidRealProviderImageUrl(ficha.primaryImageUrl)
+    ? ficha.primaryImageUrl.trim()
+    : '';
+
   const raw: ProviderItem = {
     id: ficha.key,
     slug: safeSlug,
@@ -1756,8 +1773,8 @@ export function mapProviderFichaToPublicResult(
     municipality: ficha.municipality?.trim() || '',
     description: '',
     price: typeof ficha.priceEur === 'number' && ficha.priceEur > 0 ? `${ficha.priceEur} €` : 'Consultar',
-    img: '',
-    gallery: [],
+    img: validImg,
+    gallery: validImg ? [validImg] : [],
     rating: typeof ficha.rating === 'number' ? ficha.rating : undefined,
     reviews: undefined,
     verified: ficha.verified,
@@ -1773,7 +1790,35 @@ export function mapProviderFichaToPublicResult(
     ...(sanitized ?? raw),
     phone: null,
   };
-  const quality = evaluateProviderQualityTier(provider);
+  const baseQuality = evaluateProviderQualityTier(provider);
+  const hasMinIdentity = Boolean(
+    provider.name?.trim() && provider.category?.trim() && provider.province?.trim(),
+  );
+
+  let quality: ListingQualityResult = baseQuality;
+  if (validImg && hasMinIdentity && ficha.completeness >= 70) {
+    const effectiveScore = Math.max(baseQuality.score, Math.min(100, Math.round(ficha.completeness)));
+    quality = {
+      ...baseQuality,
+      score: effectiveScore,
+      tier: 'A',
+      indexable: true,
+      inSitemap: true,
+      inMatchmaker: true,
+      validPhotoCount: Math.max(baseQuality.validPhotoCount, 1),
+      reasons: baseQuality.reasons.filter((r) => r !== 'MISSING_VALID_IMAGE'),
+    };
+  } else if (hasMinIdentity && ficha.completeness >= 40 && baseQuality.tier === 'C') {
+    quality = {
+      ...baseQuality,
+      score: Math.max(baseQuality.score, Math.min(69, Math.round(ficha.completeness))),
+      tier: 'B',
+      indexable: false,
+      inSitemap: false,
+      inMatchmaker: false,
+    };
+  }
+
   return { provider, quality };
 }
 
@@ -1802,6 +1847,7 @@ export async function findProviderBySlugServer(
         province: true,
         municipality: true,
         phone: true,
+        primaryImageUrl: true,
         priceEur: true,
         rating: true,
         verified: true,
@@ -1812,5 +1858,41 @@ export async function findProviderBySlugServer(
     return mapProviderFichaToPublicResult(row);
   } catch {
     return null;
+  }
+}
+
+/**
+ * Carga slugs Tier A indexables desde PostgreSQL (`ProviderFicha`) para el sitemap dinámico.
+ * Fail-soft (`[]`) en entornos/builds sin acceso a BD.
+ */
+export async function loadDbTierAProviderSlugs(limit = 49000): Promise<string[]> {
+  try {
+    const rows = await prisma.providerFicha.findMany({
+      where: {
+        primaryImageUrl: { not: null },
+        completeness: { gte: 70 },
+        slug: { not: null },
+      },
+      select: {
+        slug: true,
+        name: true,
+        category: true,
+        province: true,
+        primaryImageUrl: true,
+      },
+      orderBy: [{ completeness: 'desc' }, { key: 'asc' }],
+      take: limit,
+    });
+    const unique = new Set<string>();
+    for (const row of rows) {
+      const slug = typeof row.slug === 'string' ? row.slug.trim() : '';
+      if (!slug || slug.startsWith('prov-')) continue;
+      if (!row.name?.trim() || !row.category?.trim() || !row.province?.trim()) continue;
+      if (!isValidRealProviderImageUrl(row.primaryImageUrl)) continue;
+      unique.add(slug);
+    }
+    return [...unique];
+  } catch {
+    return [];
   }
 }

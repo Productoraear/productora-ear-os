@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28T21:49:20.586Z",
+  "queueTotal": 514,
+  "cursorIndex": 0,
+  "completedKeys": [],
+  "circuitBreakerTripped": false,
+  "lastHttpStatus": null,
+  "pausedAt": null,
+  "pausedReason": null,
+  "batchRuns": [
+    {
+      "ranAt": "2026-12-28T21:49:20.585Z",
+      "mode": "DRY_RUN",
+      "tasksProcessed": 10,
+      "httpRequests": 0,
+      "vendorsExtracted": 0,
+      "circuitBreakerTripped": false,
+      "lastHttpStatus": null
+    }
+  ]
+}

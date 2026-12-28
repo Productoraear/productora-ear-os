@@ -11,7 +11,10 @@ import {
 import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
-import { loadAllTierAProviderSlugs } from '@/lib/providers/directory-search-server';
+import {
+  loadAllTierAProviderSlugs,
+  loadDbTierAProviderSlugs,
+} from '@/lib/providers/directory-search-server';
 import {
   buildEventShardEntries,
   parseEventShardId,
@@ -99,8 +102,15 @@ async function buildVerticalEntries(
   }
 
   if (vertical === 'proveedores') {
-    const tierASlugs = loadAllTierAProviderSlugs();
-    for (const slug of tierASlugs) {
+    const MAX_SITEMAP_URLS = 49000;
+    const mergedSlugs = new Set<string>(loadAllTierAProviderSlugs());
+    const dbSlugs = await loadDbTierAProviderSlugs(MAX_SITEMAP_URLS);
+    for (const slug of dbSlugs) {
+      if (mergedSlugs.size >= MAX_SITEMAP_URLS) break;
+      mergedSlugs.add(slug);
+    }
+    for (const slug of mergedSlugs) {
+      if (entries.length >= MAX_SITEMAP_URLS) break;
       const url = `${origin}/proveedores/${slug}`;
       if (isCleanIndexableSitemapUrl(url)) {
         entries.push({
