@@ -121,6 +121,10 @@ import {
   type GuidedActionLink,
 } from '@/lib/agents/bookingSlotsEngine';
 import { searchProvidersServer } from '@/lib/providers/directory-search-server';
+import {
+  buildDespeinadasAssistantReply,
+  isDespeinadasContext,
+} from '@/lib/despeinadas/despeinadas-assistant';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -134,7 +138,13 @@ interface ChatRequestBody {
   messages?: Array<{ role: 'user' | 'assistant'; content: string }>;
   bookingSlots?: unknown;
   pathname?: string;
+  currentPath?: string;
   origin?: string;
+  pageContext?: {
+    pathname?: string;
+    id?: string;
+    slug?: string;
+  };
   activeEntity?: {
     name?: string;
     type?: string;
@@ -829,7 +839,16 @@ export async function POST(req: Request): Promise<NextResponse> {
       message: z.string().trim().min(1, 'El mensaje no puede estar vacío.').max(2000),
       sessionId: z.string().max(128).optional(),
       pathname: z.string().max(500).optional(),
+      currentPath: z.string().max(500).optional(),
       origin: z.string().max(500).optional(),
+      pageContext: z
+        .object({
+          pathname: z.string().max(500).optional(),
+          id: z.string().max(160).optional(),
+          slug: z.string().max(160).optional(),
+        })
+        .passthrough()
+        .optional(),
       agent: z.string().max(64).optional(),
       providerSlug: z.string().max(160).optional(),
       activeEntity: z.unknown().optional(),
@@ -856,9 +875,13 @@ export async function POST(req: Request): Promise<NextResponse> {
     const pathname: string | undefined =
       typeof body.pathname === 'string' && body.pathname.trim().length > 0
         ? body.pathname.trim()
-        : typeof body.origin === 'string' && body.origin.trim().length > 0
-          ? body.origin.trim()
-          : undefined;
+        : typeof body.currentPath === 'string' && body.currentPath.trim().length > 0
+          ? body.currentPath.trim()
+          : typeof body.pageContext?.pathname === 'string' && body.pageContext.pathname.trim().length > 0
+            ? body.pageContext.pathname.trim()
+            : typeof body.origin === 'string' && body.origin.trim().length > 0
+              ? body.origin.trim()
+              : undefined;
 
     // Validación y saneado de la entrada (dato no confiable).
     const inputCheck = sanitizeUserInput(body.message);
@@ -919,6 +942,44 @@ export async function POST(req: Request): Promise<NextResponse> {
           traces: [],
         });
       }
+    }
+
+    // Modo dedicado Despeinadas Estilistas (Méntrida · Demo real Tere):
+    // Aislamiento total ANTES de dateValidation, isEzkertzaFichaContext, islandEvalEarly,
+    // bookingSlots, concierge-guided-slots, logistics-pricer y omni-supervisor-daemon.
+    if (
+      isDespeinadasContext({
+        pathname,
+        currentPath: body.currentPath,
+        providerSlug: body.providerSlug,
+        referer: req.headers.get('referer'),
+        pageContext: body.pageContext,
+      })
+    ) {
+      const salonHistory = sanitizeHistory(
+        Array.isArray(body.history) && body.history.length > 0
+          ? body.history
+          : Array.isArray(body.messages)
+            ? body.messages.slice(0, -1)
+            : [],
+      );
+      const salonResult = buildDespeinadasAssistantReply({
+        message,
+        history: salonHistory,
+      });
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        traceId,
+        reply: salonResult.reply,
+        actionLinks: salonResult.actionLinks,
+        agentUsed: 'despeinadas-salon-assistant',
+        intent: salonResult.intent,
+        needsTereConfirmation: salonResult.needsTereConfirmation,
+        source: 'despeinadas_dedicated',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
     }
 
     const dateValidation = validateConciergeDateInText(message);

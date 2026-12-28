@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
 import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { serializeJsonLd } from '@/lib/seo/jsonld-builder';
 import DespeinadasExperience from '@/components/despeinadas/DespeinadasExperience';
@@ -29,7 +28,6 @@ const BEAUTY_SALON_JSON_LD = {
   description:
     'Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Cita previa y diagnóstico personalizado.',
   url: 'https://www.productoraear.com/despeinadas',
-  telephone: CENTRALITA_EAR_OS,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Av. Félix Arranz, 12-13',

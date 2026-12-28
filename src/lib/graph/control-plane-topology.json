@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T11:43:16.796Z",
-  "execution_duration_ms": 733.75,
+  "generated_at": "2026-12-28T12:02:54.287Z",
+  "execution_duration_ms": 714.45,
   "stats": {
     "total_nodes": 868,
-    "total_edges": 713,
+    "total_edges": 712,
     "nodes_by_type": {
       "route": 355,
       "api": 280,
@@ -5777,7 +5777,7 @@
       "name": "/despeinadas",
       "type": "route",
       "path": "src/app/(public)/despeinadas/page.tsx",
-      "integrityHash": "cb93ee129ff5bcd7",
+      "integrityHash": "542eeb591dcfd085",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/despeinadas",
@@ -8938,7 +8938,7 @@
       "name": "/api/agents/chat",
       "type": "api",
       "path": "src/app/api/agents/chat/route.ts",
-      "integrityHash": "5c4e736d2f9761bb",
+      "integrityHash": "795dc095e84f4615",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/agents/chat",
@@ -15120,14 +15120,6 @@
       "id": "SSOT-EAR-OS->ROUTE-/comparar:governs->executes",
       "source": "SSOT-EAR-OS",
       "target": "ROUTE-/comparar",
-      "relationship": "governs->executes",
-      "weight": 2,
-      "metadata": {}
-    },
-    {
-      "id": "SSOT-EAR-OS->ROUTE-/despeinadas:governs->executes",
-      "source": "SSOT-EAR-OS",
-      "target": "ROUTE-/despeinadas",
       "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}

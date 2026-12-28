@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-28T11:30:27.133Z",
+  "auditedAt": "2026-12-28T11:53:37.346Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
