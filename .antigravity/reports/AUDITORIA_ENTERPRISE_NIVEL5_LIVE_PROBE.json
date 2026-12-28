@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-28T12:16:36.016Z",
+  "checkedAt": "2026-12-28T12:46:07.227Z",
   "baseUrl": "https://www.productoraear.com",
   "backendProbes": {
     "health": {
       "status": 200,
-      "buildSha": "8d25f39175ee00e187deaf2a9fa7550d43a0ad84",
+      "buildSha": "1d201697e388e76822b175c308222c99a624b59e",
       "ssotHash": "cce29f65cdf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f",
       "ok": true,
       "cronConfigured": true
@@ -44,22 +44,22 @@
     },
     "whatsappConcierge": {
       "status": 403,
-      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:16:37.093Z\",\"detail\":\"hub.verify_token no coincide.\",\"endpoint\":\"whatsapp-concierge\",\"operation\":\"verify\"}"
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:46:09.153Z\",\"detail\":\"hub.verify_token no coincide.\",\"endpoint\":\"whatsapp-concierge\",\"operation\":\"verify\"}"
     },
     "n8nDispatch": {
       "status": 401,
-      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:16:37.137Z\",\"error\":\"Orden no aceptada (SIGNATURE_MISMATCH).\"}"
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:46:09.230Z\",\"error\":\"Orden no aceptada (SIGNATURE_MISMATCH).\"}"
     },
     "n8nExternalHealthz": {
       "status": 200,
       "error": null,
-      "latencyMs": 111
+      "latencyMs": 202
     },
     "n8nCascadeWebhook": {
       "status": 200,
       "active": true,
-      "latencyMs": 2653,
-      "bodyPreview": "{\"ok\":true,\"workflow\":\"call-center-intake\",\"leadId\":\"ear-1798460199899\",\"receivedAt\":\"2026-12-28T12:16:39.899Z\"}"
+      "latencyMs": 5060,
+      "bodyPreview": "{\"ok\":true,\"workflow\":\"call-center-intake\",\"leadId\":\"ear-1798461974474\",\"receivedAt\":\"2026-12-28T12:46:14.474Z\"}"
     }
   },
   "chatFunnel": {
@@ -122,7 +122,7 @@
         "user": "Busco fotografía y finca, no quiero solista",
         "status": 200,
         "agentUsed": "concierge-guided-slots",
-        "replyPreview": "Perfecto, ya tengo anotado: Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Fotografía, Finca.\n\n¿Hasta qué hora aproximada tenéis previsto cerrar y qué presupuesto orientativo manejáis?",
+        "replyPreview": "Con lo que me has contado (Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Fotografía, Finca), te recomiendo este orden para cerrar sin solapes:\n1. **Finca:** Primero confirma espacio y disponibilidad de fecha (marca horarios, aforo y montaje).\n2. **Fo",
         "actionLinksCount": 3,
         "actionLinkHrefs": [
           "/proveedores?provincia=Toledo&categoria=fotografia",
@@ -145,7 +145,7 @@
           ],
           "explicitSolistaRequested": false
         },
-        "hasRawMarkdownLink": false,
+        "hasRawMarkdownLink": true,
         "hasMaitre": false,
         "hasSolistaBias": false
       },
@@ -266,9 +266,9 @@
       "navCount": 1,
       "footerCount": 1,
       "brokenImgs": 0,
-      "cls": 0.000026627336248285323,
+      "cls": 0.00002895876200274348,
       "hasBridalWords": true,
-      "hasSClass": true,
+      "hasSClass": false,
       "hasMaitre": false,
       "hasProvHomologado": false,
       "hasStarInHeader": false,
@@ -366,13 +366,10 @@
     "cartCountAfterAdd": "TU EVENTO (1)"
   },
   "consoleErrors": [
-    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/api/editor/save?pathname=%2Fpresupuesto",
-    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/?_rsc=AtK_ho_8dV4v_ihE",
-    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/proveedores?_rsc=AtK_ho_8dV4v_ihE",
-    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/vimume?_rsc=AtK_ho_8dV4v_ihE"
+    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/_next/static/chunks/3xrbbf04e3v57.js"
   ],
   "summary": {
-    "passed": 39,
-    "failed": 1
+    "passed": 40,
+    "failed": 0
   }
 }

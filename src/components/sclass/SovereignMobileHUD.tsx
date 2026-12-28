@@ -319,7 +319,8 @@ export const SovereignMobileHUD: React.FC = React.memo(function SovereignMobileH
     pathname.startsWith('/admin') ||
     pathname.startsWith('/panel') ||
     pathname.startsWith('/cotizador') ||
-    pathname.startsWith('/calculadora')
+    pathname.startsWith('/calculadora') ||
+    pathname.startsWith('/despeinadas')
   ) {
     return null;
   }

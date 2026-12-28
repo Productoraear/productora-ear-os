@@ -963,9 +963,21 @@ export async function POST(req: Request): Promise<NextResponse> {
             ? body.messages.slice(0, -1)
             : [],
       );
+      const salonCalendar = await getEntityCalendar(
+        'moda',
+        'despeinadas-estilistas',
+        'Despeinadas Estilistas',
+      ).catch(() => null);
       const salonResult = buildDespeinadasAssistantReply({
         message,
         history: salonHistory,
+        calendarSnapshot: salonCalendar
+          ? {
+              blockedDates: salonCalendar.blockedDates,
+              confirmedDates: salonCalendar.confirmedDates,
+              reservedSlots: salonCalendar.reservedSlots,
+            }
+          : null,
       });
       return NextResponse.json({
         success: true,
@@ -976,6 +988,8 @@ export async function POST(req: Request): Promise<NextResponse> {
         agentUsed: 'despeinadas-salon-assistant',
         intent: salonResult.intent,
         needsTereConfirmation: salonResult.needsTereConfirmation,
+        calendarConnected: salonResult.calendarConnected,
+        queriedDateIso: salonResult.queriedDateIso ?? null,
         source: 'despeinadas_dedicated',
         latencyMs: Date.now() - startedAt,
         traces: [],

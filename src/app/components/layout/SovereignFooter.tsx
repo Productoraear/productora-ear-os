@@ -10,7 +10,8 @@ export default function SovereignFooter() {
   if (
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/panel') ||
-    pathname?.startsWith('/portal')
+    pathname?.startsWith('/portal') ||
+    pathname?.startsWith('/despeinadas')
   ) {
     return null;
   }

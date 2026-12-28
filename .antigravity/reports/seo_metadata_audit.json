@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-28T12:28:30.970Z",
+  "auditedAt": "2026-12-28T18:36:34.554Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -11,10 +11,10 @@
   },
   "brandToken": "EAR",
   "totals": {
-    "pages": 355,
-    "publicPages": 271,
+    "pages": 356,
+    "publicPages": 272,
     "internalPages": 84,
-    "withMetadata": 126,
+    "withMetadata": 127,
     "dynamic": 36,
     "withoutMetadata": 193,
     "errored": 0,
@@ -23,7 +23,7 @@
     "violations": 18,
     "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 269
+    "warnings": 270
   },
   "verdict": "FAIL",
   "violations": [
@@ -1248,6 +1248,13 @@
       "file": "src/app/(public)/contacto/[slug]/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/despeinadas/admin",
+      "surface": "public",
+      "file": "src/app/(public)/despeinadas/admin/page.tsx",
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
     },
     {
       "route": "/dominancia",
@@ -4614,6 +4621,22 @@
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/cookies",
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/despeinadas/admin",
+      "surface": "public",
+      "file": "src/app/(public)/despeinadas/admin/page.tsx",
+      "kind": "static",
+      "title": "Panel de Tere · Gestión de Equipo | Productora EAR",
+      "description": "Panel privado de gestión de equipo, trabajadoras, asignación manual o automática y agenda diaria para Despeinadas Estilistas en Méntrida (Toledo).",
+      "titleLength": 50,
+      "descriptionLength": 146,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []

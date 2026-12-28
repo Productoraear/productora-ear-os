@@ -34,7 +34,8 @@ const SovereignNavbar = () => {
     pathname === '/pro' ||
     pathname.startsWith('/pro/') ||
     pathname.startsWith('/emp-menu') ||
-    pathname.startsWith('/fincasparaboda');
+    pathname.startsWith('/fincasparaboda') ||
+    pathname.startsWith('/despeinadas');
 
   if (isPrivateZone) {
     return null;

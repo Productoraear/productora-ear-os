@@ -142,6 +142,21 @@ interface WindowWithSpeechRecognition extends Window {
 const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
 const TRUNCATED_MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\((https?:\/\/\S+|\/\S*)$/;
 
+function renderBoldSegments(segment: string, keyPrefix: string): React.ReactNode {
+  if (!segment.includes('**')) return segment;
+  const parts = segment.split(/(\*\*[^*\n]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-[#F2F2F2]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 function renderMessageTextWithLinks(text: string): React.ReactNode {
   const nodes: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -151,11 +166,11 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
   const pushCleanTail = (tail: string, keyPrefix: string) => {
     const truncated = TRUNCATED_MARKDOWN_LINK_REGEX.exec(tail);
     if (!truncated) {
-      if (tail) nodes.push(tail);
+      if (tail) nodes.push(renderBoldSegments(tail, `${keyPrefix}-t`));
       return;
     }
     const before = tail.slice(0, truncated.index);
-    if (before) nodes.push(before);
+    if (before) nodes.push(renderBoldSegments(before, `${keyPrefix}-pre`));
     const label = truncated[1].trim();
     const rawHref = truncated[2].trim();
     const isWa = /^https:\/\/wa\.me\/\d+/i.test(rawHref);
@@ -172,7 +187,7 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
           href={safeHref}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          className="mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-2.5 py-1 text-xs font-semibold text-[#FFEEC8] no-underline transition-colors hover:bg-[#FFEEC8]/25"
+          className="mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/15 px-2.5 py-1 text-xs font-semibold text-[#E5412D] no-underline transition-colors hover:bg-[#E5412D]/25"
         >
           {label}
         </a>
@@ -185,7 +200,7 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
   while ((match = regex.exec(text)) !== null) {
     const [fullMatch, label, href] = match;
     if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
+      nodes.push(renderBoldSegments(text.slice(lastIndex, match.index), `seg-${match.index}`));
     }
     const isExternal = /^https?:\/\//i.test(href);
     const isCtaStyle = /^https:\/\/wa\.me\//i.test(href) || /reservar|presupuesto|bloquear|solicitar|confirmar|whatsapp/i.test(label);
@@ -197,8 +212,8 @@ function renderMessageTextWithLinks(text: string): React.ReactNode {
         rel={isExternal ? 'noopener noreferrer' : undefined}
         className={
           isCtaStyle
-            ? 'mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/45 bg-[#FFEEC8]/15 px-2.5 py-1 text-xs font-semibold text-[#FFEEC8] no-underline transition-colors hover:bg-[#FFEEC8]/25'
-            : 'font-semibold text-[#FFEEC8] underline underline-offset-2 transition-colors hover:text-[#ffe066]'
+            ? 'mt-1 inline-flex items-center gap-1.5 rounded-[2px] border border-[#E5412D]/45 bg-[#E5412D]/15 px-2.5 py-1 text-xs font-semibold text-[#E5412D] no-underline transition-colors hover:bg-[#E5412D]/25'
+            : 'font-semibold text-[#E5412D] underline underline-offset-2 transition-colors hover:text-[#ffe066]'
         }
       >
         {label}
@@ -243,6 +258,16 @@ function readDomEntityContext(): DomEntityContext {
 }
 
 function getContextForRoute(pathname: string): RouteContextConfig {
+  if (pathname === '/despeinadas' || pathname.startsWith('/despeinadas/')) {
+    return {
+      title: 'Despeinadas Estilistas · Méntrida',
+      badge: 'Agenda en Vivo',
+      greeting: '¡Hola! Soy el asistente de Despeinadas Estilistas (Avda. Félix Arranz, 12–13 · Méntrida). Consulto el calendario del salón en vivo para ver huecos libres y ayudarte con tu solicitud de cita con Tere.',
+      category: 'Salón',
+      providerName: 'Despeinadas Estilistas',
+      suggestedWa: 'Hola, quiero solicitar cita en Despeinadas Estilistas (Méntrida).',
+    };
+  }
   if (pathname.includes('/reservar/solista') || pathname.includes('/artistas/e78903') || pathname.includes('/edwin-agudelo')) {
     return {
       title: 'Edwin Agudelo · Solista Exclusivo',
@@ -367,10 +392,36 @@ export function SovereignConciergeWidget({
   const [isListening, setIsListening] = useState(false);
   const [voiceSupported, setVoiceSupported] = useState(false);
   const [ttsEnabled, setTtsEnabled] = useState(false);
+  const ttsEnabledRef = useRef(false);
+  useEffect(() => {
+    ttsEnabledRef.current = ttsEnabled;
+  }, [ttsEnabled]);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [rgpdDecided, setRgpdDecided] = useState(false);
 
+  const isDespeinadasSurface = pathname === '/despeinadas' || pathname.startsWith('/despeinadas/');
+
   const initialQuickOptions = useMemo<NonNullable<ChatMessage['quickOptions']>>(() => {
+    if (isDespeinadasSurface) {
+      return [
+        {
+          label: 'Ver huecos libres hoy',
+          prompt: '¿Qué huecos libres tenéis en el calendario para hoy?',
+        },
+        {
+          label: 'Horario y martes',
+          prompt: '¿Qué horario tenéis y abrís los martes?',
+        },
+        {
+          label: 'Balayage / color / corte',
+          prompt: 'Quiero hacerme balayage y cortar, ¿cómo funciona la cita?',
+        },
+        {
+          label: 'Dirección y teléfono',
+          prompt: '¿Dónde estáis ubicados y cuál es el teléfono?',
+        },
+      ];
+    }
     const isInstitutional =
       pathname.startsWith('/b2g') ||
       pathname.startsWith('/ayuntamientos') ||
@@ -660,7 +711,7 @@ export function SovereignConciergeWidget({
   // Speak text with natural Spanish Web Speech API engine (waitForVoices + es-ES + watchdogs)
   const speakText = useCallback(
     (text: string) => {
-      if (!ttsEnabled || typeof window === 'undefined') return;
+      if (!ttsEnabledRef.current || typeof window === 'undefined') return;
       setIsSpeaking(true);
       void speakNatural(text)
         .catch(() => {
@@ -670,7 +721,7 @@ export function SovereignConciergeWidget({
           setIsSpeaking(false);
         });
     },
-    [ttsEnabled]
+    []
   );
 
   // Toggle voice recognition
@@ -1075,11 +1126,11 @@ export function SovereignConciergeWidget({
             <div className="flex items-center gap-2.5">
               <div className="relative flex h-9 w-9 items-center justify-center border border-[#E5412D]/50 bg-[#050609] text-[#E5412D]">
                 <Bot size={18} aria-hidden="true" />
-                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#E5412D] ring-2 ring-[#050609]" />
+                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-[2px] bg-[#E5412D] ring-2 ring-[#050609]" />
               </div>
-              <div>
-                <h3 className="text-sm font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
-                <p className="spector-mono text-xs leading-tight text-[#ADADAD]">{routeContext.badge}</p>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
+                <p className="spector-mono truncate text-xs leading-tight text-[#ADADAD]">{routeContext.badge}</p>
               </div>
               <button
                 type="button"
@@ -1104,14 +1155,14 @@ export function SovereignConciergeWidget({
                   }
                   setInputQuery('');
                 }}
-                className="ml-auto mr-2 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-[#F4F1EA]/80 hover:border-[#FFEEC8]/40 hover:text-[#FFEEC8] transition-colors"
+                className="ml-auto mr-1 shrink-0 whitespace-nowrap rounded-[2px] border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-[#F2F2F2]/80 hover:border-[#E5412D]/40 hover:text-[#E5412D] transition-colors"
                 title="Iniciar nueva consulta"
               >
                 Nueva consulta
               </button>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               {/* Handoff al AGENTE humano por WhatsApp (voz o nota de audio).
                   Requisito del CEO: el canal conversacional por WhatsApp es el
                   agente; el widget no puede ser un chatbot cerrado. El mensaje
@@ -1121,23 +1172,38 @@ export function SovereignConciergeWidget({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => notifyWebhook('whatsapp_agent_handoff')}
-                className="inline-flex items-center gap-1 rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
-                title={`Pasar con humano (WhatsApp) · ${CENTRALITA_EAR_OS}`}
+                className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[#E5412D] transition-colors hover:bg-[#E5412D]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
+                title={isDespeinadasSurface ? 'Confirmar cita con Tere' : `Pasar con humano (WhatsApp) · ${CENTRALITA_EAR_OS}`}
                 aria-label="Pasar con humano (WhatsApp)"
               >
                 <MessageSquare size={13} />
-                <span className="hidden sm:inline">Pasar con humano</span>
+                <span className="hidden sm:inline">{isDespeinadasSurface ? 'Cita Tere' : 'Humano'}</span>
               </a>
 
               {/* Speaker TTS Toggle */}
               <button
                 type="button"
                 onClick={() => {
-                  if (isSpeaking) stopSpeech();
-                  setTtsEnabled((prev) => !prev);
+                  if (ttsEnabledRef.current) {
+                    stopSpeech();
+                    ttsEnabledRef.current = false;
+                    setTtsEnabled(false);
+                    return;
+                  }
+                  ttsEnabledRef.current = true;
+                  setTtsEnabled(true);
+                  const lastAssistant = [...messagesRef.current].reverse().find((m) => m.role === 'assistant');
+                  if (lastAssistant?.text) {
+                    setIsSpeaking(true);
+                    void speakNatural(lastAssistant.text)
+                      .catch(() => undefined)
+                      .finally(() => setIsSpeaking(false));
+                  } else {
+                    primeSpeechSynthesis();
+                  }
                 }}
-                className={`p-1.5 rounded-lg transition-colors ${
-                  ttsEnabled ? 'text-[#FFEEC8] bg-[#FFEEC8]/10 hover:bg-[#FFEEC8]/20' : 'text-[#8E8A80] hover:text-[#C9C4B8]'
+                className={`p-1.5 rounded-[2px] transition-colors ${
+                  ttsEnabled ? 'text-[#E5412D] bg-[#E5412D]/10 hover:bg-[#E5412D]/20' : 'text-[#9CA3AF] hover:text-[#D4D4D4]'
                 }`}
                 title={ttsEnabled ? 'Voz activada (clic para silenciar)' : 'Voz desactivada (clic para activar)'}
                 aria-label="Alternar voz del asistente"
@@ -1151,7 +1217,7 @@ export function SovereignConciergeWidget({
                   setIsOpen(false);
                   stopSpeech();
                 }}
-                className="rounded-lg p-1.5 text-[#C9C4B8] transition-colors hover:bg-white/[0.06] hover:text-[#F4F1EA]"
+                className="rounded-[2px] p-1.5 text-[#D4D4D4] transition-colors hover:bg-white/[0.06] hover:text-[#F2F2F2]"
                 aria-label="Cerrar Conserjería"
               >
                 <X size={18} />
@@ -1160,8 +1226,21 @@ export function SovereignConciergeWidget({
           </div>
 
           {/* Quick Prompts Bar (<= 3 chips, embudo FIFO dinámico sin repetición en Ezkertza Berria) */}
-          <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#0A0A0E] px-3 py-2 text-xs">
-            {isInsigniaSurface
+          <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#080A0F] px-3 py-2 text-xs">
+            {isDespeinadasSurface
+              ? initialQuickOptions.map((opt) => (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    onClick={() => {
+                      void handleSendMessage(opt.prompt);
+                    }}
+                    className="whitespace-nowrap rounded-[2px] border border-white/[0.10] px-3 py-1.5 text-[#D4D4D4] transition-colors hover:border-[#E5412D]/50 hover:text-[#F2F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
+                  >
+                    {opt.label}
+                  </button>
+                ))
+              : isInsigniaSurface
               ? activeInsigniaChips.map((chip) => (
                   <button
                     key={chip.id}
@@ -1179,13 +1258,13 @@ export function SovereignConciergeWidget({
                         void handleSendMessage(chip.prompt, chip.topic);
                       }
                     }}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
+                    className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] ${
                       chip.isLockCta
-                        ? 'border-[#FFEEC8]/50 bg-[#FFEEC8]/10 text-[#F4F1EA] hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/20'
-                        : 'border-white/[0.10] text-[#C9C4B8] hover:border-[#FFEEC8]/50 hover:text-[#F4F1EA]'
+                        ? 'border-[#E5412D]/50 bg-[#E5412D]/10 text-[#F2F2F2] hover:border-[#E5412D] hover:bg-[#E5412D]/20'
+                        : 'border-white/[0.10] text-[#D4D4D4] hover:border-[#E5412D]/50 hover:text-[#F2F2F2]'
                     }`}
                   >
-                    {chip.isLockCta && <Lock size={12} aria-hidden="true" className="text-[#FFEEC8]" />}
+                    {chip.isLockCta && <Lock size={12} aria-hidden="true" className="text-[#E5412D]" />}
                     <span>{chip.label}</span>
                   </button>
                 ))
@@ -1201,7 +1280,7 @@ export function SovereignConciergeWidget({
                         void handleSendMessage(action.prompt);
                       }
                     }}
-                    className="whitespace-nowrap rounded-full border border-white/[0.10] px-3 py-1.5 text-[#C9C4B8] transition-colors hover:border-[#FFEEC8]/50 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
+                    className="whitespace-nowrap rounded-[2px] border border-white/[0.10] px-3 py-1.5 text-[#D4D4D4] transition-colors hover:border-[#E5412D]/50 hover:text-[#F2F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
                   >
                     {action.label}
                   </button>
@@ -1217,14 +1296,14 @@ export function SovereignConciergeWidget({
                 className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`max-w-[88%] rounded-none px-4 py-3 text-sm leading-relaxed ${
                     m.role === 'user'
-                      ? 'rounded-br-md bg-[#141C18] text-[#EAF6EF]'
-                      : 'rounded-bl-md border border-white/[0.08] bg-[#0F0F16] text-[#EDEAE2]'
+                      ? 'rounded-none bg-[#141C18] text-[#EAF6EF]'
+                      : 'rounded-none border border-white/[0.08] bg-[#0D0F14] text-[#F2F2F2]'
                   }`}
                 >
                   {m.role === 'assistant' && (
-                    <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#FFEEC8]">
+                    <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#E5412D]">
                       <Sparkles size={12} aria-hidden="true" />
                       <span>Asesor EAR</span>
                     </div>
@@ -1245,7 +1324,7 @@ export function SovereignConciergeWidget({
                               void handleSendMessage(opt.prompt);
                             }
                           }}
-                          className="rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2.5 py-1 text-[11px] font-medium text-[#FFEEC8] transition-colors hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/20"
+                          className="rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-2.5 py-1 text-[11px] font-medium text-[#E5412D] transition-colors hover:border-[#E5412D] hover:bg-[#E5412D]/20"
                         >
                           {opt.label}
                         </button>
@@ -1301,7 +1380,7 @@ export function SovereignConciergeWidget({
                               className={`flex w-full items-center justify-between rounded-[2px] border px-2.5 py-2 text-[11px] font-semibold transition-colors ${
                                 isWhatsapp
                                   ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-                                  : 'border-[#FFEEC8]/40 bg-[#FFEEC8]/15 text-[#FFEEC8] hover:bg-[#FFEEC8]/25'
+                                  : 'border-[#E5412D]/40 bg-[#E5412D]/15 text-[#E5412D] hover:bg-[#E5412D]/25'
                               }`}
                             >
                               <span className="flex items-center gap-1.5">
@@ -1320,7 +1399,7 @@ export function SovereignConciergeWidget({
                               setIsOpen(false);
                               router.push(link.href);
                             }}
-                            className="flex w-full items-center justify-between rounded-[2px] border border-[#FFEEC8]/45 bg-[#FFEEC8]/15 px-2.5 py-2 text-left text-[11px] font-semibold text-[#FFEEC8] transition-colors hover:bg-[#FFEEC8]/25"
+                            className="flex w-full items-center justify-between rounded-[2px] border border-[#E5412D]/45 bg-[#E5412D]/15 px-2.5 py-2 text-left text-[11px] font-semibold text-[#E5412D] transition-colors hover:bg-[#E5412D]/25"
                           >
                             <span>{link.label}</span>
                             <ArrowRight size={13} className="shrink-0" />
@@ -1343,7 +1422,7 @@ export function SovereignConciergeWidget({
                               handleWhatsAppClick();
                             }
                           }}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] flex items-center justify-between transition-colors"
+                          className="w-full py-1.5 px-2.5 rounded-[2px] bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] flex items-center justify-between transition-colors"
                         >
                           <span className="flex items-center gap-1.5">
                             <MessageSquare size={13} />
@@ -1366,7 +1445,7 @@ export function SovereignConciergeWidget({
                               handleDossierClick();
                             }
                           }}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-[#FFEEC8]/20 hover:bg-[#FFEEC8]/30 text-amber-300 border border-[#FFEEC8]/40 font-bold text-[11px] flex items-center justify-between transition-colors"
+                          className="w-full py-1.5 px-2.5 rounded-[2px] bg-[#E5412D]/20 hover:bg-[#E5412D]/30 text-amber-300 border border-[#E5412D]/40 font-bold text-[11px] flex items-center justify-between transition-colors"
                         >
                           <span className="flex items-center gap-1.5">
                             <FileText size={13} />
@@ -1380,7 +1459,7 @@ export function SovereignConciergeWidget({
                         <button
                           type="button"
                           onClick={() => setShowDatePicker(true)}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-[11px] flex items-center justify-between transition-colors"
+                          className="w-full py-1.5 px-2.5 rounded-[2px] bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-[11px] flex items-center justify-between transition-colors"
                         >
                           <span className="flex items-center gap-1.5">
                             <Calendar size={13} />
@@ -1394,7 +1473,7 @@ export function SovereignConciergeWidget({
                         <button
                           type="button"
                           onClick={() => setShowFastActions(true)}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-[#FFEEC8]/20 hover:bg-[#FFEEC8]/30 text-amber-300 border border-[#FFEEC8]/40 font-bold text-[11px] flex items-center justify-between transition-colors"
+                          className="w-full py-1.5 px-2.5 rounded-[2px] bg-[#E5412D]/20 hover:bg-[#E5412D]/30 text-amber-300 border border-[#E5412D]/40 font-bold text-[11px] flex items-center justify-between transition-colors"
                         >
                           <span>{m.action.label}</span>
                           <ArrowRight size={13} />
@@ -1414,7 +1493,7 @@ export function SovereignConciergeWidget({
                             setCartOpen(true);
                             router.push(m.action?.url || '/presupuesto');
                           }}
-                          className="w-full py-2 px-3 rounded-well bg-[#FFEEC8] hover:bg-[#f7cb45] text-black font-black text-[11px] flex items-center justify-between transition-colors duration-160 ease-hallmark cursor-pointer"
+                          className="w-full py-2 px-3 rounded-well bg-[#E5412D] hover:bg-[#f7cb45] text-white font-black text-[11px] flex items-center justify-between transition-colors duration-160 ease-hallmark cursor-pointer"
                         >
                           <span className="flex items-center gap-1.5">
                             <ShoppingCart size={13} />
@@ -1426,13 +1505,13 @@ export function SovereignConciergeWidget({
                     </div>
                   )}
                 </div>
-                <span className="mt-1 px-1 text-xs text-[#6F6B62]">{m.timestamp}</span>
+                <span className="mt-1 px-1 text-xs text-[#6B7280]">{m.timestamp}</span>
               </div>
             ))}
 
             {isSending && (
               <div className="flex items-center gap-2 text-zinc-400 text-xs py-1">
-                <Loader2 size={14} className="animate-spin motion-reduce:animate-none text-[#FFEEC8]" />
+                <Loader2 size={14} className="animate-spin motion-reduce:animate-none text-[#E5412D]" />
                 <span className="font-mono text-[10px]">Consultando disponibilidad…</span>
               </div>
             )}
@@ -1444,7 +1523,7 @@ export function SovereignConciergeWidget({
           {showDatePicker && (
             <div className="shrink-0 space-y-2 border-t border-white/[0.10] bg-[#0C0C12] p-3">
               <div className="flex items-center justify-between text-zinc-200 font-bold text-[11px]">
-                <span className="flex items-center gap-1 text-[#FFEEC8]">
+                <span className="flex items-center gap-1 text-[#E5412D]">
                   <CalendarDays size={13} /> Seleccionar Fecha del Evento
                 </span>
                 <button
@@ -1461,7 +1540,7 @@ export function SovereignConciergeWidget({
                   min={new Date().toISOString().split('T')[0]}
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="w-full bg-black/80 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#FFEEC8] font-mono"
+                  className="w-full bg-black/80 border border-zinc-700 rounded-[2px] px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#E5412D] font-mono"
                 />
               </div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -1472,8 +1551,8 @@ export function SovereignConciergeWidget({
                     onClick={() => setSelectedSlot(slot)}
                     className={`rounded-well border py-1 font-mono text-[10px] uppercase font-bold transition-colors duration-160 ease-hallmark ${
                       selectedSlot === slot
-                        ? 'bg-[#FFEEC8] text-black border-[#FFEEC8]'
-                        : 'bg-white/[0.06] text-[#C9C4B8] border-white/[0.12] hover:bg-white/[0.10]'
+                        ? 'bg-[#E5412D] text-white border-[#E5412D]'
+                        : 'bg-white/[0.06] text-[#D4D4D4] border-white/[0.12] hover:bg-white/[0.10]'
                     }`}
                   >
                     {slot}
@@ -1487,7 +1566,7 @@ export function SovereignConciergeWidget({
                     handleSendMessage(`Deseo reservar la fecha ${selectedDate} en turno ${selectedSlot}. ¿Está libre?`);
                     setShowDatePicker(false);
                   }}
-                  className="w-full py-1.5 bg-[#FFEEC8] text-black font-bold rounded-lg text-xs"
+                  className="w-full py-1.5 bg-[#E5412D] text-white font-bold rounded-[2px] text-xs"
                 >
                   Consultar Disponibilidad de {selectedDate}
                 </button>
@@ -1512,10 +1591,10 @@ export function SovereignConciergeWidget({
                 <button
                   type="button"
                   onClick={handleDossierClick}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/[0.10] bg-[#0F0F16] p-2.5 text-xs font-semibold text-[#F4F1EA] transition-colors hover:bg-white/[0.05]"
+                  className="flex w-full items-center justify-between rounded-[2px] border border-white/[0.10] bg-[#0D0F14] p-2.5 text-xs font-semibold text-[#F2F2F2] transition-colors hover:bg-white/[0.05]"
                 >
                   <div className="flex items-center gap-2">
-                    <FileText size={14} className="text-[#FFEEC8]" />
+                    <FileText size={14} className="text-[#E5412D]" />
                     <span>Dossier Oficial A4 (Print)</span>
                   </div>
                   <ArrowRight size={13} />
@@ -1542,7 +1621,7 @@ export function SovereignConciergeWidget({
                 className={`rounded-well p-2 transition-colors duration-160 ease-hallmark ${
                   isListening
                     ? 'bg-rose-500 text-white animate-pulse motion-reduce:animate-none shadow-[0_0_12px_rgba(244,63,94,0.6)]'
-                    : 'bg-white/[0.06] text-[#C9C4B8] hover:bg-white/[0.10] hover:text-[#F4F1EA]'
+                    : 'bg-white/[0.06] text-[#D4D4D4] hover:bg-white/[0.10] hover:text-[#F2F2F2]'
                 }`}
                 title={isListening ? 'Escuchando tu voz... Clic para parar' : 'Hablar por voz (Speech-to-Text)'}
                 aria-label="Hablar por micrófono"
@@ -1556,13 +1635,13 @@ export function SovereignConciergeWidget({
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}
               placeholder={isListening ? 'Escuchando tu voz...' : 'Pregunta o escribe tu consulta...'}
-              className="min-w-0 flex-1 rounded-xl border border-white/[0.12] bg-[#0F0F16] px-3 py-2 text-sm text-[#F4F1EA] placeholder:text-[#6F6B62] transition-colors focus:border-[#FFEEC8] focus:outline-none"
+              className="min-w-0 flex-1 rounded-[2px] border border-white/[0.12] bg-[#0D0F14] px-3 py-2 text-sm text-[#F2F2F2] placeholder:text-[#6B7280] transition-colors focus:border-[#E5412D] focus:outline-none"
             />
 
             <button
               type="submit"
               disabled={isSending || !inputQuery.trim()}
-              className="p-2 bg-[#FFEEC8] hover:bg-amber-400 text-black rounded-xl transition-colors disabled:opacity-40"
+              className="p-2 bg-[#E5412D] hover:bg-[#FF5540] text-white rounded-[2px] transition-colors disabled:opacity-40"
               aria-label="Enviar mensaje"
             >
               {isSending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
@@ -1572,13 +1651,17 @@ export function SovereignConciergeWidget({
           {/* Footer */}
           <div className="px-3 py-1.5 border-t border-zinc-800/80 bg-black/60 flex items-center justify-between text-[9px] text-zinc-400 font-mono shrink-0">
             <div className="flex items-center gap-1">
-              <ShieldCheck size={11} className="text-[#FFEEC8]" />
-              <span>Garantía Productora EAR</span>
+              <ShieldCheck size={11} className="text-[#E5412D]" />
+              <span>{isDespeinadasSurface ? 'Despeinadas Estilistas · Méntrida' : 'Garantía Productora EAR'}</span>
             </div>
-            <a href={`tel:+${CLEAN_PHONE}`} className="hover:text-[#FFEEC8] transition-colors flex items-center gap-1">
-              <Phone size={9} />
-              <span>{CENTRALITA_EAR_OS}</span>
-            </a>
+            {isDespeinadasSurface ? (
+              <span className="text-[#E5412D]/80">Agenda en Vivo</span>
+            ) : (
+              <a href={`tel:+${CLEAN_PHONE}`} className="hover:text-[#E5412D] transition-colors flex items-center gap-1">
+                <Phone size={9} />
+                <span>{CENTRALITA_EAR_OS}</span>
+              </a>
+            )}
           </div>
         </div>
       )}

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T12:36:04.663Z",
-  "execution_duration_ms": 655.45,
+  "generated_at": "2026-12-28T18:34:52.105Z",
+  "execution_duration_ms": 557.92,
   "stats": {
-    "total_nodes": 868,
+    "total_nodes": 870,
     "total_edges": 712,
     "nodes_by_type": {
-      "route": 355,
-      "api": 280,
+      "route": 356,
+      "api": 281,
       "data": 119,
       "constitutional": 105,
       "domain": 5,
@@ -16,7 +16,7 @@
     "criticality_distribution": {
       "CRITICAL": 134,
       "HIGH": 274,
-      "MEDIUM": 460,
+      "MEDIUM": 462,
       "LOW": 0
     }
   },
@@ -5773,6 +5773,20 @@
       }
     },
     {
+      "id": "ROUTE-/despeinadas/admin",
+      "name": "/despeinadas/admin",
+      "type": "route",
+      "path": "src/app/(public)/despeinadas/admin/page.tsx",
+      "integrityHash": "d685085c3d0d0431",
+      "criticality": "MEDIUM",
+      "metadata": {
+        "pathname": "/despeinadas/admin",
+        "isDynamic": false,
+        "isClient": false,
+        "category": "PUBLIC"
+      }
+    },
+    {
       "id": "ROUTE-/despeinadas",
       "name": "/despeinadas",
       "type": "route",
@@ -8938,7 +8952,7 @@
       "name": "/api/agents/chat",
       "type": "api",
       "path": "src/app/api/agents/chat/route.ts",
-      "integrityHash": "a97de1fa3ab70ab5",
+      "integrityHash": "384efdf392a6364b",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/agents/chat",
@@ -10163,6 +10177,24 @@
         "endpoint": "/api/cron/release-locks",
         "verbs": [
           "GET"
+        ],
+        "isProtected": true,
+        "isStripe": false
+      }
+    },
+    {
+      "id": "API-/api/despeinadas/auth",
+      "name": "/api/despeinadas/auth",
+      "type": "api",
+      "path": "src/app/api/despeinadas/auth/route.ts",
+      "integrityHash": "76a5f4a975a4132d",
+      "criticality": "MEDIUM",
+      "metadata": {
+        "endpoint": "/api/despeinadas/auth",
+        "verbs": [
+          "GET",
+          "POST",
+          "DELETE"
         ],
         "isProtected": true,
         "isStripe": false

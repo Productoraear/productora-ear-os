@@ -15,8 +15,8 @@ import type {
 } from '@/lib/calendar/entity-calendar-types';
 import {
   CALENDAR_MAX_SERVICES_PER_DAY,
-  CALENDAR_TIME_SLOTS,
   getCalendarEntityKindMeta,
+  getCalendarTimeSlotsForKind,
   inferCalendarKindFromCategory,
 } from '@/lib/calendar/entity-calendar-types';
 
@@ -142,32 +142,39 @@ export function getEntityDayAvailability(
   const fullDayBlocked = record.blockedDates.includes(date);
   const bookedSlots = record.reservedSlots[date] ?? [];
   const isPast = date < todayIso;
+  const parsedDate = new Date(`${date}T12:00:00`);
+  const isClosedSunday =
+    record.slug === 'despeinadas-estilistas' && !Number.isNaN(parsedDate.getTime()) && (parsedDate.getDay() === 0 || parsedDate.getDay() === 2);
+  const slotsForKind = getCalendarTimeSlotsForKind(record.kind);
 
   let status: CalendarDayStatus;
   if (isPast) status = 'PASADO';
-  else if (fullDayBlocked) status = 'BLOQUEADO';
+  else if (fullDayBlocked || isClosedSunday) status = 'BLOQUEADO';
   else if (bookedSlots.length === 0) status = 'LIBRE';
   else if (bookedSlots.length >= CALENDAR_MAX_SERVICES_PER_DAY) status = 'BLOQUEADO';
   else status = 'PARCIAL';
 
-  const availableSlots = fullDayBlocked
-    ? []
-    : CALENDAR_TIME_SLOTS.map((slot) => slot.startTime).filter((slot) => !bookedSlots.includes(slot));
+  const availableSlots =
+    fullDayBlocked || isClosedSunday
+      ? []
+      : slotsForKind.map((slot) => slot.startTime).filter((slot) => !bookedSlots.includes(slot));
 
   return {
     date,
     status,
-    fullDayBlocked,
+    fullDayBlocked: fullDayBlocked || isClosedSunday,
     bookedSlots,
     availableSlots,
     reservedByClient: record.confirmedDates.includes(date),
     reason: isPast
       ? 'Fecha pasada'
-      : fullDayBlocked
-        ? 'Día bloqueado por el proveedor'
-        : bookedSlots.length >= CALENDAR_MAX_SERVICES_PER_DAY
-          ? 'Tope diario de 6 servicios alcanzado'
-          : null,
+      : isClosedSunday
+        ? (parsedDate.getDay() === 2 ? 'Martes cerrado' : 'Domingo cerrado')
+        : fullDayBlocked
+          ? 'Día bloqueado por el proveedor'
+          : bookedSlots.length >= CALENDAR_MAX_SERVICES_PER_DAY
+            ? 'Tope diario de 6 servicios alcanzado'
+            : null,
   };
 }
 

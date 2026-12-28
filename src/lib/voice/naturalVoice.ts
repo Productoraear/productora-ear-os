@@ -46,7 +46,7 @@ export function stopSpeaking(): void {
 }
 
 /** Presupuesto máximo de arranque de una frase: si el motor no arranca, se suelta. */
-const UTTERANCE_START_GUARD_MS = 2500;
+const UTTERANCE_START_GUARD_MS = 4500;
 /** Suelo del techo por frase: un `onend` perdido JAMÁS puede colgar la locución. */
 const UTTERANCE_MIN_BUDGET_MS = 6000;
 /** Margen por carácter para frases largas (~1,3× la velocidad real de locución). */
@@ -158,8 +158,9 @@ function speakSentence(
 
     startGuard = setTimeout((): void => {
       if (settled || started) return;
-      synth.cancel();
-      settle();
+      if (!synth.speaking && !synth.pending) {
+        settle();
+      }
     }, UTTERANCE_START_GUARD_MS);
 
     hardCap = setTimeout((): void => {
@@ -175,7 +176,12 @@ function speakSentence(
 export async function speakNatural(text: string): Promise<void> {
   if (!isSpeechSupported()) return;
   const synth: SpeechSynthesis = window.speechSynthesis;
-  synth.cancel();
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+    await new Promise<void>((resolve): void => {
+      window.setTimeout(resolve, 60);
+    });
+  }
   if (synth.paused) synth.resume();
 
   const voices: SpeechSynthesisVoice[] = await waitForVoices(synth);
