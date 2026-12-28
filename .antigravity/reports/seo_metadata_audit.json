@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-21T09:01:24.766Z",
+  "auditedAt": "2026-12-28T09:42:40.837Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -11,19 +11,19 @@
   },
   "brandToken": "EAR",
   "totals": {
-    "pages": 350,
-    "publicPages": 267,
-    "internalPages": 83,
-    "withMetadata": 121,
-    "dynamic": 34,
-    "withoutMetadata": 195,
+    "pages": 355,
+    "publicPages": 271,
+    "internalPages": 84,
+    "withMetadata": 126,
+    "dynamic": 36,
+    "withoutMetadata": 193,
     "errored": 0,
-    "layoutsIgnored": 12,
-    "jsonLdPages": 80,
-    "violations": 141,
-    "violationsPublic": 125,
-    "violationsInternal": 16,
-    "warnings": 308
+    "layoutsIgnored": 14,
+    "jsonLdPages": 81,
+    "violations": 23,
+    "violationsPublic": 5,
+    "violationsInternal": 18,
+    "warnings": 271
   },
   "verdict": "FAIL",
   "violations": [
@@ -54,6 +54,20 @@
       "file": "src/app/(admin)/admin/control/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "56 < 140"
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "44 < 50"
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "code": "DESC_TOO_SHORT",
+      "detail": "108 < 140"
     },
     {
       "route": "/admin/home-cockpit",
@@ -119,473 +133,25 @@
       "detail": "29 < 50"
     },
     {
-      "route": "/about",
+      "route": "/despeinadas",
       "surface": "public",
-      "file": "src/app/(public)/about/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "19 < 50"
-    },
-    {
-      "route": "/alquiler/:slug*",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "231 > 160"
-    },
-    {
-      "route": "/alquiler-equipos-sonido-audiovisuales",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "231 > 160"
-    },
-    {
-      "route": "/alquiler-pantallas-led-madrid",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-pantallas-led-madrid/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "186 > 160"
-    },
-    {
-      "route": "/artistas/djs",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/djs/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "49 < 50"
-    },
-    {
-      "route": "/artistas/djs",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/djs/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "173 > 160"
-    },
-    {
-      "route": "/artistas/festivales",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/festivales/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "113 < 140"
-    },
-    {
-      "route": "/artistas/shows",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/shows/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "41 < 50"
-    },
-    {
-      "route": "/artistas/shows",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/shows/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "161 > 160"
-    },
-    {
-      "route": "/artistas/solistas",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/solistas/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "169 > 160"
-    },
-    {
-      "route": "/artistas/:slug/booking",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/[slug]/booking/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "29 < 50"
-    },
-    {
-      "route": "/artistas/:slug/booking",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/[slug]/booking/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/artistas/:slug/booking",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/[slug]/booking/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "64 < 140"
-    },
-    {
-      "route": "/artists",
-      "surface": "public",
-      "file": "src/app/(public)/artists/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "25 < 50"
-    },
-    {
-      "route": "/artists",
-      "surface": "public",
-      "file": "src/app/(public)/artists/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "119 < 140"
-    },
-    {
-      "route": "/aviso-legal",
-      "surface": "public",
-      "file": "src/app/(public)/aviso-legal/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "28 < 50"
-    },
-    {
-      "route": "/aviso-legal",
-      "surface": "public",
-      "file": "src/app/(public)/aviso-legal/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "133 < 140"
-    },
-    {
-      "route": "/bodas/dj",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/dj/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "66 > 60"
-    },
-    {
-      "route": "/bodas/dj",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/dj/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "261 > 160"
-    },
-    {
-      "route": "/bodas/herramientas/mesas",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "39 < 50"
-    },
-    {
-      "route": "/bodas/herramientas/mesas",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/bodas/proveedor",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/proveedor/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "75 > 60"
-    },
-    {
-      "route": "/bodas/:provincia/:servicio/:municipio",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "227 > 160"
-    },
-    {
-      "route": "/calculadora",
-      "surface": "public",
-      "file": "src/app/(public)/calculadora/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "187 > 160"
-    },
-    {
-      "route": "/calendario/catering/restaurante-ezkertza-berria",
-      "surface": "public",
-      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "73 > 60"
-    },
-    {
-      "route": "/calendario/catering/restaurante-ezkertza-berria",
-      "surface": "public",
-      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "117 < 140"
-    },
-    {
-      "route": "/catering-de-brasas",
-      "surface": "public",
-      "file": "src/app/(public)/catering-de-brasas/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "170 > 160"
-    },
-    {
-      "route": "/centralita-mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/centralita-mariachis/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "205 > 160"
-    },
-    {
-      "route": "/centralita-mariachis/:slug",
-      "surface": "public",
-      "file": "src/app/(public)/centralita-mariachis/[slug]/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "75 > 60"
-    },
-    {
-      "route": "/checkout",
-      "surface": "public",
-      "file": "src/app/(public)/checkout/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "43 < 50"
-    },
-    {
-      "route": "/checkout",
-      "surface": "public",
-      "file": "src/app/(public)/checkout/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "100 < 140"
-    },
-    {
-      "route": "/comparar",
-      "surface": "public",
-      "file": "src/app/(public)/comparar/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "220 > 160"
-    },
-    {
-      "route": "/confianza",
-      "surface": "public",
-      "file": "src/app/(public)/confianza/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "121 < 140"
-    },
-    {
-      "route": "/cookies",
-      "surface": "public",
-      "file": "src/app/(public)/cookies/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "19 < 50"
-    },
-    {
-      "route": "/cookies",
-      "surface": "public",
-      "file": "src/app/(public)/cookies/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/cookies",
-      "surface": "public",
-      "file": "src/app/(public)/cookies/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "46 < 140"
-    },
-    {
-      "route": "/dj-para-bodas",
-      "surface": "public",
-      "file": "src/app/(public)/dj-para-bodas/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "65 > 60"
-    },
-    {
-      "route": "/empresarios",
-      "surface": "public",
-      "file": "src/app/(public)/empresarios/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "133 < 140"
-    },
-    {
-      "route": "/en",
-      "surface": "public",
-      "file": "src/app/(public)/en/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "62 > 60"
-    },
-    {
-      "route": "/escaner-gratis",
-      "surface": "public",
-      "file": "src/app/(public)/escaner-gratis/page.tsx",
+      "file": "src/app/(public)/despeinadas/page.tsx",
       "code": "DESC_TOO_LONG",
       "detail": "163 > 160"
     },
     {
-      "route": "/espacio",
+      "route": "/mariachis",
       "surface": "public",
-      "file": "src/app/(public)/espacio/page.tsx",
+      "file": "src/app/(public)/mariachis/page.tsx",
       "code": "TITLE_TOO_SHORT",
-      "detail": "40 < 50"
-    },
-    {
-      "route": "/espacio",
-      "surface": "public",
-      "file": "src/app/(public)/espacio/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/espacio",
-      "surface": "public",
-      "file": "src/app/(public)/espacio/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "183 > 160"
-    },
-    {
-      "route": "/evento/confirmado",
-      "surface": "public",
-      "file": "src/app/(public)/evento/confirmado/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "39 < 50"
-    },
-    {
-      "route": "/evento",
-      "surface": "public",
-      "file": "src/app/(public)/evento/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "49 < 50"
-    },
-    {
-      "route": "/evento",
-      "surface": "public",
-      "file": "src/app/(public)/evento/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "174 > 160"
-    },
-    {
-      "route": "/eventos/municipales",
-      "surface": "public",
-      "file": "src/app/(public)/eventos/municipales/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "123 < 140"
-    },
-    {
-      "route": "/ezkertza-berria",
-      "surface": "public",
-      "file": "src/app/(public)/ezkertza-berria/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "64 > 60"
-    },
-    {
-      "route": "/fincas",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "135 < 140"
-    },
-    {
-      "route": "/fincas/restaurante-eduardo-martinez",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/restaurante-eduardo-martinez/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "225 > 160"
-    },
-    {
-      "route": "/gobiernos",
-      "surface": "public",
-      "file": "src/app/(public)/gobiernos/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "47 < 50"
-    },
-    {
-      "route": "/gobiernos",
-      "surface": "public",
-      "file": "src/app/(public)/gobiernos/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "104 < 140"
-    },
-    {
-      "route": "/infraestructura",
-      "surface": "public",
-      "file": "src/app/(public)/infraestructura/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "32 < 50"
-    },
-    {
-      "route": "/infraestructura",
-      "surface": "public",
-      "file": "src/app/(public)/infraestructura/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "107 < 140"
-    },
-    {
-      "route": "/instituciones/catalogo-360",
-      "surface": "public",
-      "file": "src/app/(public)/instituciones/catalogo-360/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "203 > 160"
-    },
-    {
-      "route": "/instituciones",
-      "surface": "public",
-      "file": "src/app/(public)/instituciones/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "177 > 160"
-    },
-    {
-      "route": "/lumen",
-      "surface": "public",
-      "file": "src/app/(public)/lumen/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "34 < 50"
-    },
-    {
-      "route": "/lumen",
-      "surface": "public",
-      "file": "src/app/(public)/lumen/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "131 < 140"
+      "detail": "44 < 50"
     },
     {
       "route": "/mariachis",
       "surface": "public",
       "file": "src/app/(public)/mariachis/page.tsx",
       "code": "DESC_TOO_LONG",
-      "detail": "294 > 160"
-    },
-    {
-      "route": "/mariachis/tracking",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/tracking/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "48 < 50"
-    },
-    {
-      "route": "/mariachis/tracking",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/tracking/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "123 < 140"
-    },
-    {
-      "route": "/mariachis/unirse",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/unirse/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/marketplace",
-      "surface": "public",
-      "file": "src/app/(public)/marketplace/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "17 < 50"
-    },
-    {
-      "route": "/marketplace",
-      "surface": "public",
-      "file": "src/app/(public)/marketplace/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "32 < 140"
-    },
-    {
-      "route": "/mi-evento",
-      "surface": "public",
-      "file": "src/app/(public)/mi-evento/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "171 > 160"
-    },
-    {
-      "route": "/musica/canciones-prohibidas",
-      "surface": "public",
-      "file": "src/app/(public)/musica/canciones-prohibidas/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "225 > 160"
-    },
-    {
-      "route": "/oraculo",
-      "surface": "public",
-      "file": "src/app/(public)/oraculo/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "120 < 140"
+      "detail": "168 > 160"
     },
     {
       "route": "/panel/afiliado",
@@ -593,209 +159,6 @@
       "file": "src/app/(public)/panel/afiliado/page.tsx",
       "code": "DESC_TOO_LONG",
       "detail": "201 > 160"
-    },
-    {
-      "route": "/precios",
-      "surface": "public",
-      "file": "src/app/(public)/precios/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "13 < 50"
-    },
-    {
-      "route": "/precios",
-      "surface": "public",
-      "file": "src/app/(public)/precios/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "34 < 140"
-    },
-    {
-      "route": "/presupuesto/compartido/:token",
-      "surface": "public",
-      "file": "src/app/(public)/presupuesto/compartido/[token]/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "48 < 50"
-    },
-    {
-      "route": "/presupuesto/compartido/:token",
-      "surface": "public",
-      "file": "src/app/(public)/presupuesto/compartido/[token]/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "115 < 140"
-    },
-    {
-      "route": "/presupuesto",
-      "surface": "public",
-      "file": "src/app/(public)/presupuesto/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "47 < 50"
-    },
-    {
-      "route": "/presupuesto",
-      "surface": "public",
-      "file": "src/app/(public)/presupuesto/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "133 < 140"
-    },
-    {
-      "route": "/privacidad",
-      "surface": "public",
-      "file": "src/app/(public)/privacidad/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "22 < 50"
-    },
-    {
-      "route": "/privacidad",
-      "surface": "public",
-      "file": "src/app/(public)/privacidad/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/privacidad",
-      "surface": "public",
-      "file": "src/app/(public)/privacidad/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "36 < 140"
-    },
-    {
-      "route": "/productora-ear",
-      "surface": "public",
-      "file": "src/app/(public)/productora-ear/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "177 > 160"
-    },
-    {
-      "route": "/profesionales",
-      "surface": "public",
-      "file": "src/app/(public)/profesionales/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "45 < 50"
-    },
-    {
-      "route": "/profesionales",
-      "surface": "public",
-      "file": "src/app/(public)/profesionales/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "73 < 140"
-    },
-    {
-      "route": "/proveedores",
-      "surface": "public",
-      "file": "src/app/(public)/proveedores/page.tsx",
-      "code": "TITLE_TOO_LONG",
-      "detail": "61 > 60"
-    },
-    {
-      "route": "/proveedores",
-      "surface": "public",
-      "file": "src/app/(public)/proveedores/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "130 < 140"
-    },
-    {
-      "route": "/rider-tecnico",
-      "surface": "public",
-      "file": "src/app/(public)/rider-tecnico/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "19 < 50"
-    },
-    {
-      "route": "/rider-tecnico",
-      "surface": "public",
-      "file": "src/app/(public)/rider-tecnico/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "117 < 140"
-    },
-    {
-      "route": "/seating-planner",
-      "surface": "public",
-      "file": "src/app/(public)/seating-planner/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "42 < 50"
-    },
-    {
-      "route": "/seating-planner",
-      "surface": "public",
-      "file": "src/app/(public)/seating-planner/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "173 > 160"
-    },
-    {
-      "route": "/servicios/transporte-vip",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "108 < 140"
-    },
-    {
-      "route": "/servicios/:servicio/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "42 < 50"
-    },
-    {
-      "route": "/servicios/:servicio/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "173 > 160"
-    },
-    {
-      "route": "/social",
-      "surface": "public",
-      "file": "src/app/(public)/social/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "12 < 50"
-    },
-    {
-      "route": "/social",
-      "surface": "public",
-      "file": "src/app/(public)/social/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "95 < 140"
-    },
-    {
-      "route": "/sonometro",
-      "surface": "public",
-      "file": "src/app/(public)/sonometro/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "188 > 160"
-    },
-    {
-      "route": "/ui-kit",
-      "surface": "public",
-      "file": "src/app/(public)/ui-kit/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "41 < 50"
-    },
-    {
-      "route": "/ui-kit",
-      "surface": "public",
-      "file": "src/app/(public)/ui-kit/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "129 < 140"
-    },
-    {
-      "route": "/vimume/archivo-clinico",
-      "surface": "public",
-      "file": "src/app/(public)/vimume/archivo-clinico/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "123 < 140"
-    },
-    {
-      "route": "/vimume/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/vimume/b2g/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/vimume/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/vimume/b2g/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "174 > 160"
     },
     {
       "route": "/vendor/calibrator",
@@ -812,207 +175,18 @@
       "detail": "86 < 140"
     },
     {
-      "route": "/boda/reserva-confirmada",
+      "route": "/",
       "surface": "public",
-      "file": "src/app/boda/reserva-confirmada/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/boda/reserva-confirmada",
-      "surface": "public",
-      "file": "src/app/boda/reserva-confirmada/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "78 < 140"
-    },
-    {
-      "route": "/emp-menu",
-      "surface": "public",
-      "file": "src/app/emp-menu/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "78 < 140"
-    },
-    {
-      "route": "/fincas-landing",
-      "surface": "public",
-      "file": "src/app/fincas-landing/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "161 > 160"
+      "file": "src/app/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "47 < 50"
     },
     {
       "route": "/",
       "surface": "public",
       "file": "src/app/page.tsx",
       "code": "DESC_TOO_LONG",
-      "detail": "170 > 160"
-    },
-    {
-      "route": "/pro",
-      "surface": "public",
-      "file": "src/app/pro/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "189 > 160"
-    },
-    {
-      "route": "/reservar",
-      "surface": "public",
-      "file": "src/app/reservar/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "185 > 160"
-    },
-    {
-      "route": "/sandbox/visual",
-      "surface": "public",
-      "file": "src/app/sandbox/visual/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "26 < 50"
-    },
-    {
-      "route": "/sandbox/visual",
-      "surface": "public",
-      "file": "src/app/sandbox/visual/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "103 < 140"
-    },
-    {
-      "route": "/vimume/propuesta",
-      "surface": "public",
-      "file": "src/app/vimume/propuesta/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "42 < 50"
-    },
-    {
-      "route": "/vimume/propuesta",
-      "surface": "public",
-      "file": "src/app/vimume/propuesta/page.tsx",
-      "code": "TITLE_BRAND_MISSING",
-      "detail": "sin token de marca \"EAR\""
-    },
-    {
-      "route": "/vimume/propuesta",
-      "surface": "public",
-      "file": "src/app/vimume/propuesta/page.tsx",
-      "code": "DESC_TOO_SHORT",
-      "detail": "123 < 140"
-    },
-    {
-      "route": "/voicestudio/studio-pro",
-      "surface": "public",
-      "file": "src/app/voicestudio/studio-pro/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "180 > 160"
-    },
-    {
-      "route": "/alquiler/:slug*",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"alquiler de sonido y pantallas led profesional\""
-    },
-    {
-      "route": "/alquiler-equipos-sonido-audiovisuales",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"alquiler de sonido y pantallas led profesional\""
-    },
-    {
-      "route": "/bodas/proveedor",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/proveedor/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"área de proveedor · homologación contratación directa transparente\""
-    },
-    {
-      "route": "/centralita-mariachis/:slug",
-      "surface": "public",
-      "file": "src/app/(public)/centralita-mariachis/[slug]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"área de proveedor · homologación contratación directa transparente\""
-    },
-    {
-      "route": "/fincas/jardines-la-cartuja",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/jardines-la-cartuja/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"música en directo en jardines la cartuja valencia\""
-    },
-    {
-      "route": "/fincas/p/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/p/[provincia]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"música en directo en jardines la cartuja valencia\""
-    },
-    {
-      "route": "/seating-planner",
-      "surface": "public",
-      "file": "src/app/(public)/seating-planner/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"planificador de mesas pro\""
-    },
-    {
-      "route": "/servicios/:servicio/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "code": "DUPLICATE_TITLE",
-      "detail": "2 rutas comparten \"planificador de mesas pro\""
-    },
-    {
-      "route": "/alquiler/:slug*",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"alquiler profesional de pantallas led p2.9 hdr, sonorización…\""
-    },
-    {
-      "route": "/alquiler-equipos-sonido-audiovisuales",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"alquiler profesional de pantallas led p2.9 hdr, sonorización…\""
-    },
-    {
-      "route": "/bodas/proveedor",
-      "surface": "public",
-      "file": "src/app/(public)/bodas/proveedor/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"espacio privado para proveedores: reclama tu ficha con 2fa, …\""
-    },
-    {
-      "route": "/centralita-mariachis/:slug",
-      "surface": "public",
-      "file": "src/app/(public)/centralita-mariachis/[slug]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"espacio privado para proveedores: reclama tu ficha con 2fa, …\""
-    },
-    {
-      "route": "/fincas/jardines-la-cartuja",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/jardines-la-cartuja/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"coordinación musical, limitadores acústicos ley 37/2003 y co…\""
-    },
-    {
-      "route": "/fincas/p/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/p/[provincia]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"coordinación musical, limitadores acústicos ley 37/2003 y co…\""
-    },
-    {
-      "route": "/seating-planner",
-      "surface": "public",
-      "file": "src/app/(public)/seating-planner/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"organiza las mesas de tu evento sobre un plano métrico: redo…\""
-    },
-    {
-      "route": "/servicios/:servicio/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "code": "DUPLICATE_DESCRIPTION",
-      "detail": "2 rutas comparten \"organiza las mesas de tu evento sobre un plano métrico: redo…\""
+      "detail": "162 > 160"
     }
   ],
   "violationsInternal": [
@@ -1043,6 +217,20 @@
       "file": "src/app/(admin)/admin/control/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "56 < 140"
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "code": "TITLE_TOO_SHORT",
+      "detail": "44 < 50"
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "code": "DESC_TOO_SHORT",
+      "detail": "108 < 140"
     },
     {
       "route": "/admin/home-cockpit",
@@ -1220,6 +408,13 @@
       "file": "src/app/(admin)/admin/documentacion/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
     },
     {
       "route": "/admin/flota",
@@ -1600,20 +795,6 @@
       "detail": "sin alternates.canonical"
     },
     {
-      "route": "/about",
-      "surface": "public",
-      "file": "src/app/(public)/about/page.tsx",
-      "code": "DESCRIPTION_NOT_LITERAL",
-      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
-    },
-    {
-      "route": "/about",
-      "surface": "public",
-      "file": "src/app/(public)/about/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/academia/oraculo",
       "surface": "public",
       "file": "src/app/(public)/academia/oraculo/page.tsx",
@@ -1743,27 +924,6 @@
       "route": "/alquiler",
       "surface": "public",
       "file": "src/app/(public)/alquiler/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/alquiler/:slug*",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/alquiler-equipos-sonido-audiovisuales",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/alquiler-pantallas-led-madrid",
-      "surface": "public",
-      "file": "src/app/(public)/alquiler-pantallas-led-madrid/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
     },
@@ -1922,20 +1082,6 @@
       "detail": "sin alternates.canonical"
     },
     {
-      "route": "/artistas/festivales",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/festivales/page.tsx",
-      "code": "TITLE_ABSENT",
-      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
-    },
-    {
-      "route": "/artistas/festivales",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/festivales/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/artistas/municipios",
       "surface": "public",
       "file": "src/app/(public)/artistas/municipios/page.tsx",
@@ -1964,20 +1110,6 @@
       "detail": "sin alternates.canonical"
     },
     {
-      "route": "/artistas/:slug/booking",
-      "surface": "public",
-      "file": "src/app/(public)/artistas/[slug]/booking/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/artists",
-      "surface": "public",
-      "file": "src/app/(public)/artists/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/artists/press",
       "surface": "public",
       "file": "src/app/(public)/artists/press/page.tsx",
@@ -2002,13 +1134,6 @@
       "route": "/aura",
       "surface": "public",
       "file": "src/app/(public)/aura/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/aviso-legal",
-      "surface": "public",
-      "file": "src/app/(public)/aviso-legal/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
     },
@@ -2090,32 +1215,18 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/bodas/herramientas/mesas",
+      "route": "/bodas",
       "surface": "public",
-      "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
+      "file": "src/app/(public)/bodas/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/bodas",
       "surface": "public",
       "file": "src/app/(public)/bodas/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/calculadora",
-      "surface": "public",
-      "file": "src/app/(public)/calculadora/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/calendario/catering/restaurante-ezkertza-berria",
-      "surface": "public",
-      "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/calendario/catering/restaurante-otzarreta",
@@ -2146,20 +1257,6 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/centralita-mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/centralita-mariachis/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/checkout",
-      "surface": "public",
-      "file": "src/app/(public)/checkout/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/checkout/presupuesto",
       "surface": "public",
       "file": "src/app/(public)/checkout/presupuesto/page.tsx",
@@ -2167,18 +1264,18 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/comparar",
+      "route": "/contacto",
       "surface": "public",
-      "file": "src/app/(public)/comparar/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
+      "file": "src/app/(public)/contacto/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/contacto",
       "surface": "public",
       "file": "src/app/(public)/contacto/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/contacto/:slug",
@@ -2188,9 +1285,16 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/cookies",
+      "route": "/despeinadas",
       "surface": "public",
-      "file": "src/app/(public)/cookies/page.tsx",
+      "file": "src/app/(public)/despeinadas/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/despeinadas",
+      "surface": "public",
+      "file": "src/app/(public)/despeinadas/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
     },
@@ -2216,25 +1320,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/escaner-gratis",
-      "surface": "public",
-      "file": "src/app/(public)/escaner-gratis/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/espacio/login",
       "surface": "public",
       "file": "src/app/(public)/espacio/login/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/espacio",
-      "surface": "public",
-      "file": "src/app/(public)/espacio/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/estudio-diseno",
@@ -2244,53 +1334,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/evento/confirmado",
-      "surface": "public",
-      "file": "src/app/(public)/evento/confirmado/page.tsx",
-      "code": "DESCRIPTION_ABSENT",
-      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
-    },
-    {
-      "route": "/evento/confirmado",
-      "surface": "public",
-      "file": "src/app/(public)/evento/confirmado/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/evento",
-      "surface": "public",
-      "file": "src/app/(public)/evento/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/eventos/municipales",
-      "surface": "public",
-      "file": "src/app/(public)/eventos/municipales/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/fincas",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/fincas/portal-demostrativo",
       "surface": "public",
       "file": "src/app/(public)/fincas/portal-demostrativo/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/fincas/restaurante-eduardo-martinez",
-      "surface": "public",
-      "file": "src/app/(public)/fincas/restaurante-eduardo-martinez/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/fincas/villa-escorial-park",
@@ -2307,25 +1355,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/infraestructura",
-      "surface": "public",
-      "file": "src/app/(public)/infraestructura/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/journal",
       "surface": "public",
       "file": "src/app/(public)/journal/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/lumen",
-      "surface": "public",
-      "file": "src/app/(public)/lumen/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/mapa-web",
@@ -2335,30 +1369,9 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/mariachis/precios",
       "surface": "public",
       "file": "src/app/(public)/mariachis/precios/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/mariachis/tracking",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/tracking/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/marketplace",
-      "surface": "public",
-      "file": "src/app/(public)/marketplace/page.tsx",
       "code": "CANONICAL_ABSENT",
       "detail": "sin alternates.canonical"
     },
@@ -2410,34 +1423,6 @@
       "file": "src/app/(public)/panel/afiliados/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/precios",
-      "surface": "public",
-      "file": "src/app/(public)/precios/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/presupuesto/compartido/:token",
-      "surface": "public",
-      "file": "src/app/(public)/presupuesto/compartido/[token]/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/privacidad",
-      "surface": "public",
-      "file": "src/app/(public)/privacidad/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/productora-ear",
-      "surface": "public",
-      "file": "src/app/(public)/productora-ear/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/propuesta-otzarreta",
@@ -2531,39 +1516,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/rider-tecnico",
-      "surface": "public",
-      "file": "src/app/(public)/rider-tecnico/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/seating-planner",
-      "surface": "public",
-      "file": "src/app/(public)/seating-planner/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/servicios",
       "surface": "public",
       "file": "src/app/(public)/servicios/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/servicios/transporte-vip",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
-      "route": "/servicios/:servicio/:provincia",
-      "surface": "public",
-      "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/simulacion-mariachis",
@@ -2578,13 +1535,6 @@
       "file": "src/app/(public)/soberania-tecnica/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/social",
-      "surface": "public",
-      "file": "src/app/(public)/social/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/sos-rescate",
@@ -2608,13 +1558,6 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/ui-kit",
-      "surface": "public",
-      "file": "src/app/(public)/ui-kit/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/vampiro",
       "surface": "public",
       "file": "src/app/(public)/vampiro/page.tsx",
@@ -2629,25 +1572,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/vimume/archivo-clinico",
-      "surface": "public",
-      "file": "src/app/(public)/vimume/archivo-clinico/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/vimume/asociaciones",
       "surface": "public",
       "file": "src/app/(public)/vimume/asociaciones/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/vimume/b2g",
-      "surface": "public",
-      "file": "src/app/(public)/vimume/b2g/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/vimume/centros",
@@ -2944,13 +1873,6 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/boda/reserva-confirmada",
-      "surface": "public",
-      "file": "src/app/boda/reserva-confirmada/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/booking/accept",
       "surface": "public",
       "file": "src/app/booking/accept/page.tsx",
@@ -2993,6 +1915,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/lab",
+      "surface": "public",
+      "file": "src/app/lab/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/lab",
+      "surface": "public",
+      "file": "src/app/lab/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
       "route": "/licitaciones/expediente",
       "surface": "public",
       "file": "src/app/licitaciones/expediente/page.tsx",
@@ -3021,6 +1957,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/nosotros",
+      "surface": "public",
+      "file": "src/app/nosotros/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/nosotros",
+      "surface": "public",
+      "file": "src/app/nosotros/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
       "route": "/onboarding",
       "surface": "public",
       "file": "src/app/onboarding/page.tsx",
@@ -3047,13 +1997,6 @@
       "file": "src/app/sandbox/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/sandbox/visual",
-      "surface": "public",
-      "file": "src/app/sandbox/visual/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/sandbox/visual/:slug",
@@ -3266,25 +2209,11 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
-      "route": "/vimume/propuesta",
-      "surface": "public",
-      "file": "src/app/vimume/propuesta/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
-    },
-    {
       "route": "/voicestudio",
       "surface": "public",
       "file": "src/app/voicestudio/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/voicestudio/studio-pro",
-      "surface": "public",
-      "file": "src/app/voicestudio/studio-pro/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     }
   ],
   "routes": [
@@ -3491,6 +2420,22 @@
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/admin/editorial",
+      "surface": "internal",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "kind": "static",
+      "title": "Consola Editorial CEO · Spector Pro · EAR OS",
+      "description": "Panel administrativo RBAC para casos de éxito, especialistas, métricas auditables y suscriptores newsletter.",
+      "titleLength": 44,
+      "descriptionLength": 108,
       "interpolated": false,
       "unresolved": [],
       "canonical": null,
@@ -4310,15 +3255,13 @@
       "surface": "public",
       "file": "src/app/(public)/about/page.tsx",
       "kind": "static",
-      "title": "%s | Productora EAR",
-      "description": null,
-      "titleLength": 19,
-      "descriptionLength": null,
+      "title": "Quiénes Somos en España · Eventos | Productora EAR",
+      "description": "Quiénes Somos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 50,
+      "descriptionLength": 149,
       "interpolated": false,
-      "unresolved": [
-        "DESCRIPTION_NOT_LITERAL"
-      ],
-      "canonical": null,
+      "unresolved": [],
+      "canonical": "https://www.productoraear.com/about",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4487,13 +3430,13 @@
       "surface": "public",
       "file": "src/app/(public)/alquiler/[...slug]/page.tsx",
       "kind": "static",
-      "title": "Alquiler de Sonido y Pantallas LED Profesional | EAR OS",
-      "description": "Alquiler profesional de pantallas LED P2.9 HDR, sonorización Bose F1 / L-Acoustics e iluminación robótica DMX para bodas de gala, convenciones corporativas y festivales. Montaje certificado, técnicos titulados y cobertura nacional.",
-      "titleLength": 55,
-      "descriptionLength": 231,
+      "title": "Catálogo Alquiler Audiovisual en España | Productora EAR",
+      "description": "Catálogo Alquiler Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 56,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/alquiler",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4503,13 +3446,13 @@
       "surface": "public",
       "file": "src/app/(public)/alquiler-equipos-sonido-audiovisuales/page.tsx",
       "kind": "static",
-      "title": "Alquiler de Sonido y Pantallas LED Profesional | EAR OS",
-      "description": "Alquiler profesional de pantallas LED P2.9 HDR, sonorización Bose F1 / L-Acoustics e iluminación robótica DMX para bodas de gala, convenciones corporativas y festivales. Montaje certificado, técnicos titulados y cobertura nacional.",
-      "titleLength": 55,
-      "descriptionLength": 231,
+      "title": "Alquiler de Sonido y Audiovisuales | Productora EAR",
+      "description": "Alquiler de Sonido y Audiovisuales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva.",
+      "titleLength": 51,
+      "descriptionLength": 153,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/alquiler-equipos-sonido-audiovisuales",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4519,13 +3462,13 @@
       "surface": "public",
       "file": "src/app/(public)/alquiler-pantallas-led-madrid/page.tsx",
       "kind": "static",
-      "title": "Alquiler de Pantallas LED en Madrid y Toledo | EAR OS",
-      "description": "Alquiler de pantallas LED modulares P2.9 y P3.9 para bodas, conciertos y eventos corporativos en Madrid. Montaje técnico, seguro de RC y operador de vídeo en vivo. Desde 2x1m hasta 6x3m.",
-      "titleLength": 53,
-      "descriptionLength": 186,
+      "title": "Alquiler Pantallas LED Madrid en España | Productora EAR",
+      "description": "Alquiler Pantallas LED Madrid con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 56,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/alquiler-pantallas-led-madrid",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4613,7 +3556,7 @@
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": true,
+      "jsonLd": false,
       "emptyAdjectives": []
     },
     {
@@ -4629,7 +3572,7 @@
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": true,
+      "jsonLd": false,
       "emptyAdjectives": []
     },
     {
@@ -4743,13 +3686,13 @@
       "surface": "public",
       "file": "src/app/(public)/artistas/djs/page.tsx",
       "kind": "static",
-      "title": "DJs & Ingeniería Rítmica S-Class | Productora EAR",
-      "description": "Contrata DJs profesionales y servicios de diseño de iluminación y sonido de gala para eventos corporativos, institucionales y fiestas exclusivas. Tarifa solista desde 350 €.",
-      "titleLength": 49,
-      "descriptionLength": 173,
+      "title": "DJs Profesionales para Eventos en España | Productora EAR",
+      "description": "DJs Profesionales para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 57,
+      "descriptionLength": 159,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/artistas/djs",
+      "canonical": "https://www.productoraear.com/artistas/djs",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4809,15 +3752,13 @@
       "surface": "public",
       "file": "src/app/(public)/artistas/festivales/page.tsx",
       "kind": "static",
-      "title": null,
-      "description": "Espectáculo sinfónico de mariachi para grandes festivales con rider técnico de Nivel 1 y arreglos contemporáneos.",
-      "titleLength": null,
-      "descriptionLength": 113,
+      "title": "Mariachis y Shows para Festivales | Productora EAR",
+      "description": "Mariachis y Shows para Festivales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+      "titleLength": 50,
+      "descriptionLength": 159,
       "interpolated": false,
-      "unresolved": [
-        "TITLE_ABSENT"
-      ],
-      "canonical": null,
+      "unresolved": [],
+      "canonical": "https://www.productoraear.com/artistas/festivales",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4883,7 +3824,7 @@
       "descriptionLength": null,
       "interpolated": true,
       "unresolved": [],
-      "canonical": "https://productoraear.com/artistas",
+      "canonical": "https://www.productoraear.com/artistas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4941,13 +3882,13 @@
       "surface": "public",
       "file": "src/app/(public)/artistas/shows/page.tsx",
       "kind": "static",
-      "title": "Shows de Impacto S-Class | Productora EAR",
-      "description": "Contrata espectáculos ecuestres y bandas monumentales de mariachi. Edwin Agudelo cantando a caballo y ensambles masivos para eventos corporativos de gran escala.",
-      "titleLength": 41,
-      "descriptionLength": 161,
+      "title": "Shows de Impacto en Directo en España | Productora EAR",
+      "description": "Shows de Impacto en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/artistas/shows",
+      "canonical": "https://www.productoraear.com/artistas/shows",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4957,13 +3898,13 @@
       "surface": "public",
       "file": "src/app/(public)/artistas/solistas/page.tsx",
       "kind": "static",
-      "title": "Contratar Cantantes Solistas S-Class | Productora EAR",
-      "description": "Contrata solistas premium de mariachi y ranchera tradicional. Edwin Agudelo, solista insignia de gala. Equipamiento Bose de alta fidelidad y directos sin intermediarios.",
-      "titleLength": 53,
-      "descriptionLength": 169,
+      "title": "Cantantes Solistas en Directo en España | Productora EAR",
+      "description": "Cantantes Solistas en Directo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 56,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/artistas/solistas",
+      "canonical": "https://www.productoraear.com/artistas/solistas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -4973,13 +3914,13 @@
       "surface": "public",
       "file": "src/app/(public)/artistas/[slug]/booking/page.tsx",
       "kind": "static",
-      "title": "Reserva Inmediata | Talent OS",
-      "description": "Bloqueo de fecha y reserva de talento mediante el gatillo de 1€.",
-      "titleLength": 29,
-      "descriptionLength": 64,
+      "title": "Reserva Directa de Artista en España | Productora EAR",
+      "description": "Reserva Directa de Artista con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/artistas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5005,13 +3946,13 @@
       "surface": "public",
       "file": "src/app/(public)/artists/page.tsx",
       "kind": "static",
-      "title": "Artistas | Productora EAR",
-      "description": "Catálogo de artistas representados por Productora EAR: perfiles, géneros, próximos shows y disponibilidad para booking.",
-      "titleLength": 25,
-      "descriptionLength": 119,
+      "title": "Catálogo de Artistas en Vivo en España | Productora EAR",
+      "description": "Catálogo de Artistas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/artists",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5101,13 +4042,13 @@
       "surface": "public",
       "file": "src/app/(public)/aviso-legal/page.tsx",
       "kind": "static",
-      "title": "Aviso Legal | Productora EAR",
-      "description": "Información societaria, propiedad intelectual y responsabilidad operativa de Productora EAR bajo el estándar de transparencia EAR OS.",
-      "titleLength": 28,
-      "descriptionLength": 133,
+      "title": "Aviso Legal Corporativo en España | Productora EAR",
+      "description": "Aviso Legal Corporativo en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+      "titleLength": 50,
+      "descriptionLength": 151,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/aviso-legal",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5155,7 +4096,7 @@
       "descriptionLength": 151,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/b2g",
+      "canonical": "https://www.productoraear.com/b2g",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5309,13 +4250,13 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/dj/page.tsx",
       "kind": "static",
-      "title": "DJ para Bodas · Depósito 100€ reserva garantizada Directo | EAR OS",
-      "description": "Los mejores DJs para bodas en España con cabina Pioneer, sonido Bose calibrado a sonido profesional calibrado, iluminación robótica y garantía 0% cancelaciones. Congela tu fecha con 100 € en Stripe (pago directo transparente). Contacto directo: +34 693 693 048.",
-      "titleLength": 66,
-      "descriptionLength": 261,
+      "title": "DJ para Bodas con Reserva en España | Productora EAR",
+      "description": "DJ para Bodas con Reserva con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/bodas/dj",
+      "canonical": "https://www.productoraear.com/bodas/dj",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5357,13 +4298,13 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
       "kind": "static",
-      "title": "Gestión de Mesas · Herramientas de Boda",
-      "description": "Centro de mando avanzado para la gestión de mesas e invitados: plano visual, arrastrar y soltar, auto-asignación inteligente por grupos y exportación a PDF.",
-      "titleLength": 39,
-      "descriptionLength": 156,
+      "title": "Gestión de Mesas de Boda en España | Productora EAR",
+      "description": "Gestión de Mesas de Boda con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 51,
+      "descriptionLength": 160,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/bodas/herramientas/mesas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5372,14 +4313,17 @@
       "route": "/bodas",
       "surface": "public",
       "file": "src/app/(public)/bodas/page.tsx",
-      "kind": "none",
+      "kind": "static",
       "title": null,
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/bodas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5405,13 +4349,13 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/proveedor/page.tsx",
       "kind": "static",
-      "title": "Área de Proveedor · Homologación contratación directa transparente | EAR OS",
-      "description": "Espacio privado para proveedores: reclama tu ficha con 2FA, obtén homologación acústica y cobra con liquidación transparente del pago directo transparente ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}.",
-      "titleLength": 75,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Portal Proveedores de Bodas en España | Productora EAR",
+      "description": "Portal Proveedores de Bodas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/bodas/proveedor",
+      "canonical": "https://www.productoraear.com/bodas/proveedor",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5429,7 +4373,7 @@
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {
@@ -5445,7 +4389,7 @@
       "unresolved": [],
       "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {
@@ -5453,13 +4397,13 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
       "kind": "static",
-      "title": "Portal B2G · Contratación Menor LCSP Art. 118 | EAR OS",
-      "description": "Contratación pública simplificada (Art. 118 LCSP) para Ayuntamientos y Diputaciones. Ajuste preventivo a 14.250€, facturación electrónica FACe con códigos DIR3, sonorización sonido de gran formato calibrado y memorias ODS 2030.",
-      "titleLength": 54,
-      "descriptionLength": 227,
+      "title": "Servicios para Bodas Locales en España | Productora EAR",
+      "description": "Servicios para Bodas Locales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/b2g",
+      "canonical": "https://www.productoraear.com/bodas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5469,13 +4413,13 @@
       "surface": "public",
       "file": "src/app/(public)/calculadora/page.tsx",
       "kind": "static",
-      "title": "Cotizador de Eventos en 1 Clic S-Class 2026 | EAR OS",
-      "description": "Calculador oficial de presupuestos para bodas, mariachis, fincas y eventos corporativos con logística desde Méntrida, contratación directa transparente y fianza protegida Stripe de 100 €.",
-      "titleLength": 52,
-      "descriptionLength": 187,
+      "title": "Calculadora de Presupuestos en España | Productora EAR",
+      "description": "Calculadora de Presupuestos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/calculadora",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5485,13 +4429,13 @@
       "surface": "public",
       "file": "src/app/(public)/calendario/catering/restaurante-ezkertza-berria/page.tsx",
       "kind": "static",
-      "title": "Disponibilidad de Restaurante Ezkertza Berria · Catering · Productora EAR",
-      "description": "Calendario real de Restaurante Ezkertza Berria (Catering y Banquetes). Consulta días y franjas libres en tiempo real.",
-      "titleLength": 73,
-      "descriptionLength": 117,
+      "title": "Calendario Ezkertza Berria en España | Productora EAR",
+      "description": "Calendario Ezkertza Berria con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/calendario/catering/restaurante-ezkertza-berria",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5549,13 +4493,13 @@
       "surface": "public",
       "file": "src/app/(public)/catering-de-brasas/page.tsx",
       "kind": "static",
-      "title": "Catering de Brasas · Ritual Ibérico en Vivo | EAR OS",
-      "description": "Showcooking de brasas en vivo para bodas y fincas de gala en Madrid y Toledo. Carnes maduradas, carbón de encina y fianza protegida con contratación directa transparente.",
-      "titleLength": 52,
-      "descriptionLength": 170,
+      "title": "Catering de Brasas en Vivo en España | Productora EAR",
+      "description": "Catering de Brasas en Vivo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/catering-de-brasas",
+      "canonical": "https://www.productoraear.com/catering-de-brasas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5581,13 +4525,13 @@
       "surface": "public",
       "file": "src/app/(public)/centralita-mariachis/page.tsx",
       "kind": "static",
-      "title": "Centralita de Mariachis · Contratación Directa | EAR OS",
-      "description": "Centralita de Mariachis: contratación directa de mariachi con Edwin Agudelo. 220 landings, 40 mercados en España y Europa, depósito de 100 € deducible, rider acústico Ley 37/2003 y presupuesto por escrito.",
-      "titleLength": 55,
-      "descriptionLength": 205,
+      "title": "Centralita Nacional Mariachis en España | Productora EAR",
+      "description": "Centralita Nacional Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 56,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/centralita-mariachis",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5597,13 +4541,13 @@
       "surface": "public",
       "file": "src/app/(public)/centralita-mariachis/[slug]/page.tsx",
       "kind": "static",
-      "title": "Área de Proveedor · Homologación contratación directa transparente | EAR OS",
-      "description": "Espacio privado para proveedores: reclama tu ficha con 2FA, obtén homologación acústica y cobra con liquidación transparente del pago directo transparente ${ARTISTA_PCT}/${EAR_PCT}/${VIMUME_PCT}.",
-      "titleLength": 75,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Centralita Mariachis Local en España | Productora EAR",
+      "description": "Centralita Mariachis Local con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/bodas/proveedor",
+      "canonical": "https://www.productoraear.com/centralita-mariachis",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5613,13 +4557,13 @@
       "surface": "public",
       "file": "src/app/(public)/checkout/page.tsx",
       "kind": "static",
-      "title": "Pasarela de Pago Segura · Productora EAR OS",
-      "description": "Proceso de contratación y pago editable con garantía reserva garantizada SHA-256 e idempotencia 1:1.",
-      "titleLength": 43,
-      "descriptionLength": 100,
+      "title": "Reserva y Pago Protegido en España | Productora EAR",
+      "description": "Reserva y Pago Protegido con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 51,
+      "descriptionLength": 160,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/checkout",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5645,13 +4589,13 @@
       "surface": "public",
       "file": "src/app/(public)/comparar/page.tsx",
       "kind": "static",
-      "title": "Matriz Comparativa vs Portales Tradicionales | EAR OS",
-      "description": "Transparencia absoluta: Compara el contratación directa transparente, garantía acústica sonido profesional calibrado y reserva garantizada 100€ de Productora EAR frente a las comisiones ocultas de portales tradicionales.",
+      "title": "Comparativa de Proveedores en España | Productora EAR",
+      "description": "Comparativa de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
       "titleLength": 53,
-      "descriptionLength": 220,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/comparar",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5661,10 +4605,10 @@
       "surface": "public",
       "file": "src/app/(public)/confianza/page.tsx",
       "kind": "static",
-      "title": "Confianza verificable · Registro público de pruebas | EAR OS",
-      "description": "Cada promesa de EAR OS con su estado, la URL donde se prueba y la fecha de medición. Sin evidencia no hay fila publicada.",
-      "titleLength": 60,
-      "descriptionLength": 121,
+      "title": "Confianza y Verificación en España | Productora EAR",
+      "description": "Confianza y Verificación en Productora EAR: contrato cerrado, factura oficial, puntualidad, seguro y pago seguro con señal deducible en España.",
+      "titleLength": 51,
+      "descriptionLength": 143,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/confianza",
@@ -5676,14 +4620,17 @@
       "route": "/contacto",
       "surface": "public",
       "file": "src/app/(public)/contacto/page.tsx",
-      "kind": "none",
+      "kind": "static",
       "title": null,
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/contacto",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5709,15 +4656,33 @@
       "surface": "public",
       "file": "src/app/(public)/cookies/page.tsx",
       "kind": "static",
-      "title": "Política de Cookies",
-      "description": "Información sobre el uso de cookies en EAR OS.",
-      "titleLength": 19,
-      "descriptionLength": 46,
+      "title": "Política de Cookies Web en España | Productora EAR",
+      "description": "Política de Cookies Web en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+      "titleLength": 50,
+      "descriptionLength": 151,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/cookies",
       "canonicalInterpolated": false,
       "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/despeinadas",
+      "surface": "public",
+      "file": "src/app/(public)/despeinadas/page.tsx",
+      "kind": "static",
+      "title": null,
+      "description": "Salón de peluquería unisex, colorimetría avanzada, mechas Balayage/Babylights y estética integral en Méntrida (Toledo), dirigido por María Teresa Fernández (Tere).",
+      "titleLength": null,
+      "descriptionLength": 163,
+      "interpolated": false,
+      "unresolved": [
+        "TITLE_ABSENT"
+      ],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {
@@ -5725,13 +4690,13 @@
       "surface": "public",
       "file": "src/app/(public)/dj-para-bodas/page.tsx",
       "kind": "static",
-      "title": "DJ para Bodas · Sonido Profesional y reserva garantizada | EAR OS",
-      "description": "Contratación oficial de DJs para bodas con psicología de pista, sonido Bose, seguro de RC y garantía 0% cancelaciones con relevo garantizado.",
-      "titleLength": 65,
-      "descriptionLength": 141,
+      "title": "DJ para Bodas en España en España | Productora EAR",
+      "description": "DJ para Bodas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 50,
+      "descriptionLength": 159,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/bodas/dj",
+      "canonical": "https://www.productoraear.com/dj-para-bodas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5789,13 +4754,13 @@
       "surface": "public",
       "file": "src/app/(public)/empresarios/page.tsx",
       "kind": "static",
-      "title": "Acompañamiento Estratégico para Empresarios | EAR OS",
-      "description": "Acompañamiento estratégico y táctico para empresarios y marcas de alto valor. Planes desde 1000€/mes con garantía de ROI por escrito.",
+      "title": "Eventos para Empresas B2B en España | Productora EAR",
+      "description": "Eventos para Empresas B2B con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
       "titleLength": 52,
-      "descriptionLength": 133,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/empresarios",
+      "canonical": "https://www.productoraear.com/empresarios",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5805,14 +4770,14 @@
       "surface": "public",
       "file": "src/app/(public)/en/page.tsx",
       "kind": "static",
-      "title": "Productora EAR · Luxury Weddings, Live Music & Venues in Spain",
-      "description": "Book curated wedding venues, catering, audiovisual production and live tenor Edwin Agudelo across 52 provinces in Spain with protected escrow deposits.",
-      "titleLength": 62,
-      "descriptionLength": 151,
+      "title": "Live Music & Events Spain en España | Productora EAR",
+      "description": "Live Music & Events Spain con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "${BASE_URL}/en",
-      "canonicalInterpolated": true,
+      "canonical": "https://www.productoraear.com/en",
+      "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
     },
@@ -5837,13 +4802,13 @@
       "surface": "public",
       "file": "src/app/(public)/escaner-gratis/page.tsx",
       "kind": "static",
-      "title": "Escáner de Viabilidad Acústica Gratis Online | EAR OS",
-      "description": "Comprueba en 60 segundos la presión sonora legal (Ley 37/2003), potencia sonido calibrado y presupuesto real para tu evento, boda o gala sin comisiones de agencia.",
-      "titleLength": 53,
-      "descriptionLength": 163,
+      "title": "Diagnóstico Técnico Gratuito en España | Productora EAR",
+      "description": "Diagnóstico Técnico Gratuito con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/escaner-gratis",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5869,13 +4834,13 @@
       "surface": "public",
       "file": "src/app/(public)/espacio/page.tsx",
       "kind": "static",
-      "title": "Tu Espacio · Panel de Edición Individual",
-      "description": "Edita tu espacio individual verificable: identidad, localización, servicios, galería y apariencia. Acceso sellado con doble verificación Google · Apple · Meta · Correo + WhatsApp 2FA.",
-      "titleLength": 40,
-      "descriptionLength": 183,
+      "title": "Espacios y Fincas de Eventos en España | Productora EAR",
+      "description": "Espacios y Fincas de Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/espacio",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5901,15 +4866,13 @@
       "surface": "public",
       "file": "src/app/(public)/evento/confirmado/page.tsx",
       "kind": "static",
-      "title": "Garantía de reserva confirmada · EAR OS",
-      "description": null,
-      "titleLength": 39,
-      "descriptionLength": null,
+      "title": "Confirmación de tu Evento en España | Productora EAR",
+      "description": "Confirmación de tu Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
-      "unresolved": [
-        "DESCRIPTION_ABSENT"
-      ],
-      "canonical": null,
+      "unresolved": [],
+      "canonical": "https://www.productoraear.com/evento/confirmado",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5919,13 +4882,13 @@
       "surface": "public",
       "file": "src/app/(public)/evento/page.tsx",
       "kind": "static",
-      "title": "Plano de evento completo · 122 servicios · EAR OS",
-      "description": "Barrido completo del ecosistema: cada servicio de un evento busca proveedor real con afinidad mínima del 75 %, entra al carrito y bloquea su propia fecha con garantía de 1 €.",
-      "titleLength": 49,
-      "descriptionLength": 174,
+      "title": "Panel de Gestión de Evento en España | Productora EAR",
+      "description": "Panel de Gestión de Evento con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/evento",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5983,13 +4946,13 @@
       "surface": "public",
       "file": "src/app/(public)/eventos/municipales/page.tsx",
       "kind": "static",
-      "title": "Fiestas Patronales y Festivales Municipales | EAR OS",
-      "description": "Gestión integral, licitaciones menores y contratación artística para ayuntamientos bajo Art. 118 LCSP con techo preventivo.",
-      "titleLength": 52,
-      "descriptionLength": 123,
+      "title": "Eventos Municipales y Cultura en España | Productora EAR",
+      "description": "Eventos Municipales y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 56,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/eventos/municipales",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6063,13 +5026,13 @@
       "surface": "public",
       "file": "src/app/(public)/ezkertza-berria/page.tsx",
       "kind": "static",
-      "title": "Restaurante Ezkertza Berria · Bodas, Asador y Banquetes | EAR OS",
-      "description": "Banquetes nupciales exclusivos para hasta ${EZKERTZA_BERRIA_SEATING_PRESET.totalPax} comensales en caserío tradicional en Santo Domingo Hiribidea, 13 (Derio, Bizkaia) con jardines, carpa para ceremonias civiles y parrilla al carbón de encina y sarmiento de Eduardo Martínez. Parking privado cerrado de más de ${EZKERTZA_BERRIA_SEATING_PRESET.parkingSpaces} plazas. ${EZKERTZA_BERRIA_WEDDING_MENUS_CLAIM}.",
-      "titleLength": 64,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Restaurante Ezkertza Berria en España | Productora EAR",
+      "description": "Restaurante Ezkertza Berria con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/ezkertza-berria",
+      "canonical": "https://www.productoraear.com/ezkertza-berria",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6079,11 +5042,11 @@
       "surface": "public",
       "file": "src/app/(public)/fincas/jardines-la-cartuja/page.tsx",
       "kind": "static",
-      "title": "Música en Directo en Jardines La Cartuja Valencia | EAR OS",
-      "description": "Coordinación musical, limitadores acústicos Ley 37/2003 y cotizador oficial para bodas en Jardines La Cartuja (El Puig, Valencia). Reserva de depósito de ${DEPOSITO_STRIPE_EUR} € reserva garantizada.",
-      "titleLength": 58,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Jardines La Cartuja Valencia en España | Productora EAR",
+      "description": "Jardines La Cartuja Valencia con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
+      "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/fincas/jardines-la-cartuja",
       "canonicalInterpolated": false,
@@ -6095,13 +5058,13 @@
       "surface": "public",
       "file": "src/app/(public)/fincas/p/[provincia]/page.tsx",
       "kind": "static",
-      "title": "Música en Directo en Jardines La Cartuja Valencia | EAR OS",
-      "description": "Coordinación musical, limitadores acústicos Ley 37/2003 y cotizador oficial para bodas en Jardines La Cartuja (El Puig, Valencia). Reserva de depósito de ${DEPOSITO_STRIPE_EUR} € reserva garantizada.",
-      "titleLength": 58,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Fincas por Provincia España en España | Productora EAR",
+      "description": "Fincas por Provincia España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com/fincas/jardines-la-cartuja",
+      "canonical": "https://www.productoraear.com/fincas/p",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6111,13 +5074,13 @@
       "surface": "public",
       "file": "src/app/(public)/fincas/page.tsx",
       "kind": "static",
-      "title": "Fincas y Venues B2B · Pacto 100 Fundadores | EAR OS",
-      "description": "Pacto de los 100 Fundadores para propietarios de fincas: igualamos tu cuota anterior con tarifa vitalicia y 0% de fuga a competidores. ",
-      "titleLength": 51,
-      "descriptionLength": 135,
+      "title": "Fincas para Bodas y Eventos en España | Productora EAR",
+      "description": "Fincas para Bodas y Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/fincas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6143,13 +5106,13 @@
       "surface": "public",
       "file": "src/app/(public)/fincas/restaurante-eduardo-martinez/page.tsx",
       "kind": "static",
-      "title": "Restaurante Eduardo Martínez · Finca Canónica | EAR OS",
-      "description": "Dossier maestro para Eduardo Martínez: Caserío Ezkertza Berria en Derio (Bizkaia · Txorierri). Recorrido cinematográfico Altura, storytelling interactivo, análisis ROI vs portales pasivos y malla de 126 landings propietarias.",
-      "titleLength": 54,
-      "descriptionLength": 225,
+      "title": "Restaurante Eduardo Martínez en España | Productora EAR",
+      "description": "Restaurante Eduardo Martínez con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/fincas/restaurante-eduardo-martinez",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6191,13 +5154,13 @@
       "surface": "public",
       "file": "src/app/(public)/gobiernos/page.tsx",
       "kind": "static",
-      "title": "Administración pública e instituciones · EAR OS",
-      "description": "Contratación menor de festejos, ciclos culturales e infraestructura conforme al artículo 118 de la LCSP.",
-      "titleLength": 47,
-      "descriptionLength": 104,
+      "title": "Producción para Ayuntamientos en España | Productora EAR",
+      "description": "Producción para Ayuntamientos con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
+      "titleLength": 56,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/gobiernos",
+      "canonical": "https://www.productoraear.com/gobiernos",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6223,13 +5186,13 @@
       "surface": "public",
       "file": "src/app/(public)/infraestructura/page.tsx",
       "kind": "static",
-      "title": "Infraestructura | Productora EAR",
-      "description": "Infraestructura técnica de Productora EAR: frontend, APIs, datos y despliegue. Reserva directa desde 350 €.",
-      "titleLength": 32,
-      "descriptionLength": 107,
+      "title": "Infraestructura Técnica Eventos en España | Productora EAR",
+      "description": "Infraestructura Técnica Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online.",
+      "titleLength": 58,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/infraestructura",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6239,13 +5202,13 @@
       "surface": "public",
       "file": "src/app/(public)/instituciones/catalogo-360/page.tsx",
       "kind": "static",
-      "title": "Catálogo Integral 360 · Entidades Públicas | EAR OS",
-      "description": "Catálogo integral 360 de servicios técnicos para entidades públicas y privadas: escenarios, sonido, iluminación, pirotecnia y personal técnico. Tarifa Solista 350 € y packs de inventario con pliegos B2G.",
-      "titleLength": 51,
-      "descriptionLength": 203,
+      "title": "Catálogo Institucional 360 en España | Productora EAR",
+      "description": "Catálogo Institucional 360 con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
+      "titleLength": 53,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "/instituciones/catalogo-360",
+      "canonical": "https://www.productoraear.com/instituciones/catalogo-360",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6255,13 +5218,13 @@
       "surface": "public",
       "file": "src/app/(public)/instituciones/page.tsx",
       "kind": "static",
-      "title": "Canal Instituciones · Contratación LCSP Art. 118 | EAR OS",
-      "description": "Gabinete técnico para Administraciones Locales, Ayuntamientos y Diputaciones. Contratación menor simplificada, facturación FACe y programas ODS 2030. Tarifa Solista desde 350 €.",
-      "titleLength": 57,
-      "descriptionLength": 177,
+      "title": "Eventos para Instituciones en España | Productora EAR",
+      "description": "Eventos para Instituciones con Productora EAR: producción técnica, artistas verificados, presupuestos cerrados y documentación para entidades públicas en.",
+      "titleLength": 53,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/instituciones",
+      "canonical": "https://www.productoraear.com/instituciones",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6287,13 +5250,13 @@
       "surface": "public",
       "file": "src/app/(public)/lumen/page.tsx",
       "kind": "static",
-      "title": "Lumen Showcase · Productora EAR OS",
-      "description": "Experiencia visual y acústica de alta gama inspirada en HorizonX Lumen. Ingeniería sonora, solista de gala y contratación soberana.",
-      "titleLength": 34,
-      "descriptionLength": 131,
+      "title": "Iluminación Escénica Lumen en España | Productora EAR",
+      "description": "Iluminación Escénica Lumen con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/lumen",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6319,13 +5282,13 @@
       "surface": "public",
       "file": "src/app/(public)/mariachis/page.tsx",
       "kind": "static",
-      "title": "Contratar Mariachis en España · Precio Cerrado | EAR OS",
-      "description": "Mariachis profesionales en toda España con precio cerrado desde 350€. Edwin Agudelo (Mariachi de Gala) como voz de referencia, formatos desde solista hasta 8 integrantes. Reserva segura con 100€ deducibles en Stripe, logística transparente y formación adaptada al límite de ruido de cada finca.",
-      "titleLength": 55,
-      "descriptionLength": 294,
+      "title": "Mariachis en Vivo en España | Productora EAR",
+      "description": "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
+      "titleLength": 44,
+      "descriptionLength": 168,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/mariachis",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6383,13 +5346,13 @@
       "surface": "public",
       "file": "src/app/(public)/mariachis/tracking/page.tsx",
       "kind": "static",
-      "title": "Sala de Control y Radar en Vivo | Productora EAR",
-      "description": "Seguimiento en tiempo real de tu mariachi o artista contratado. Estado de ruta, contacto directo y confirmación de llegada.",
-      "titleLength": 48,
-      "descriptionLength": 123,
+      "title": "Seguimiento de Mariachis en España | Productora EAR",
+      "description": "Seguimiento de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 51,
+      "descriptionLength": 160,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/mariachis/tracking",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6399,14 +5362,14 @@
       "surface": "public",
       "file": "src/app/(public)/mariachis/unirse/page.tsx",
       "kind": "static",
-      "title": "Alta de agrupaciones de mariachi · 0 € de cuota fija",
-      "description": "Registra tu agrupación de mariachi: sin alta, sin mensualidad y sin coste por contacto. Solo compartes el 10 % de infraestructura cuando el bolo se cobra y el depósito de ${formatEurCopy(DEPOSITO_STRIPE_EUR)} es deducible para el cliente.",
-      "titleLength": 52,
-      "descriptionLength": null,
-      "interpolated": true,
+      "title": "Únete a la Red de Mariachis en España | Productora EAR",
+      "description": "Únete a la Red de Mariachis con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "interpolated": false,
       "unresolved": [],
-      "canonical": "${BASE_URL}/mariachis/unirse",
-      "canonicalInterpolated": true,
+      "canonical": "https://www.productoraear.com/mariachis/unirse",
+      "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
     },
@@ -6431,13 +5394,13 @@
       "surface": "public",
       "file": "src/app/(public)/marketplace/page.tsx",
       "kind": "static",
-      "title": "Marketplace | EAR",
-      "description": "Marketplace de la Productora EAR",
-      "titleLength": 17,
-      "descriptionLength": 32,
+      "title": "Marketplace de Proveedores en España | Productora EAR",
+      "description": "Marketplace de Proveedores con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/marketplace",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6463,10 +5426,10 @@
       "surface": "public",
       "file": "src/app/(public)/mi-evento/page.tsx",
       "kind": "static",
-      "title": "Mi Evento · Centro Integral de Organización | Productora EAR",
-      "description": "Organiza tu boda o evento corporativo sin registro previo: checklist adaptativo, comparador privado multi-tier, invitados con 9 alérgenos, seating sincronizado y álbum QR.",
-      "titleLength": 60,
-      "descriptionLength": 171,
+      "title": "Resumen de tu Evento Online en España | Productora EAR",
+      "description": "Resumen de tu Evento Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/mi-evento",
@@ -6495,13 +5458,13 @@
       "surface": "public",
       "file": "src/app/(public)/musica/canciones-prohibidas/page.tsx",
       "kind": "static",
-      "title": "Bóveda de Canciones Prohibidas · Filtro Musical | EAR OS",
-      "description": "Configura la lista negra de canciones que jamás deben sonar en tu boda o evento de alta gala, genera el código QR de peticiones para las mesas y filtra las solicitudes de los invitados en tiempo real con alternativas de gala.",
-      "titleLength": 56,
-      "descriptionLength": 225,
+      "title": "Guía Musical para Bodas en España | Productora EAR",
+      "description": "Guía Musical para Bodas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 50,
+      "descriptionLength": 159,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "/musica/canciones-prohibidas",
+      "canonical": "https://www.productoraear.com/musica/canciones-prohibidas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6543,13 +5506,13 @@
       "surface": "public",
       "file": "src/app/(public)/oraculo/page.tsx",
       "kind": "static",
-      "title": "Oráculo Diamante Rojo · Diagnóstico Estratégico | EAR OS",
-      "description": "Suite Oráculo Diamante Rojo: diagnóstico estratégico de alto rendimiento. Tarifa Solista transparente y reserva directa.",
-      "titleLength": 56,
-      "descriptionLength": 120,
+      "title": "Asistente de Eventos Online en España | Productora EAR",
+      "description": "Asistente de Eventos Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "/academia/oraculo",
+      "canonical": "https://www.productoraear.com/oraculo",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6623,13 +5586,13 @@
       "surface": "public",
       "file": "src/app/(public)/precios/page.tsx",
       "kind": "static",
-      "title": "Precios | EAR",
-      "description": "Planes y precios de Productora EAR",
-      "titleLength": 13,
-      "descriptionLength": 34,
+      "title": "Precios y Tarifas Oficiales en España | Productora EAR",
+      "description": "Precios y Tarifas Oficiales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/precios",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6639,13 +5602,13 @@
       "surface": "public",
       "file": "src/app/(public)/presupuesto/compartido/[token]/page.tsx",
       "kind": "static",
-      "title": "Propuesta Compartible de Evento | Productora EAR",
-      "description": "Consulta tu propuesta compartible con vigencia de 72 horas, precios cerrados y reserva protegida en Productora EAR.",
-      "titleLength": 48,
-      "descriptionLength": 115,
+      "title": "Presupuesto Compartido en España · Eventos | Productora EAR",
+      "description": "Presupuesto Compartido con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 59,
+      "descriptionLength": 158,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/presupuesto/compartido",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6655,10 +5618,10 @@
       "surface": "public",
       "file": "src/app/(public)/presupuesto/page.tsx",
       "kind": "static",
-      "title": "Diseña tu Presupuesto a Medida | Productora EAR",
-      "description": "Configura tu presupuesto en 5 pasos claros: compara pack llave en mano o selección a medida partida por partida en las 52 provincias.",
-      "titleLength": 47,
-      "descriptionLength": 133,
+      "title": "Configurador de Presupuesto Cerrado | Productora EAR",
+      "description": "Calcula DJ, pantallas LED, catering y música sin esperar días: solista desde 350 € (100 km incluidos), fianza 100 € en Stripe y enlace compartible 72 h.",
+      "titleLength": 52,
+      "descriptionLength": 152,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/presupuesto",
@@ -6671,13 +5634,13 @@
       "surface": "public",
       "file": "src/app/(public)/privacidad/page.tsx",
       "kind": "static",
-      "title": "Política de Privacidad",
-      "description": "Política de privacidad de EAR OS v2.",
-      "titleLength": 22,
-      "descriptionLength": 36,
+      "title": "Política de Privacidad RGPD en España | Productora EAR",
+      "description": "Política de Privacidad RGPD en Productora EAR: información clara sobre protección de datos, verificación operativa, reseñas reales y condiciones en España.",
+      "titleLength": 54,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/privacidad",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6687,13 +5650,13 @@
       "surface": "public",
       "file": "src/app/(public)/productora-ear/page.tsx",
       "kind": "static",
-      "title": "Productora EAR · Bodas y Eventos en 52 Provincias | EAR OS",
-      "description": "Producción de bodas y eventos en toda España: 268 landings provinciales, música en directo, sonido homologado Ley 37/2003, depósito de 100 € deducible y presupuesto por escrito.",
-      "titleLength": 58,
-      "descriptionLength": 177,
+      "title": "Productora de Eventos y Música en España | Productora EAR",
+      "description": "Productora de Eventos y Música con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 57,
+      "descriptionLength": 159,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/productora-ear",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6719,13 +5682,13 @@
       "surface": "public",
       "file": "src/app/(public)/profesionales/page.tsx",
       "kind": "static",
-      "title": "Profesionales, creadores y afiliados · EAR OS",
-      "description": "Alta de ficha, alquiler técnico y red de afiliados con cobro garantizado.",
-      "titleLength": 45,
-      "descriptionLength": 73,
+      "title": "Directorio de Profesionales en España | Productora EAR",
+      "description": "Directorio de Profesionales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/profesionales",
+      "canonical": "https://www.productoraear.com/profesionales",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -6782,14 +5745,14 @@
       "route": "/proveedores",
       "surface": "public",
       "file": "src/app/(public)/proveedores/page.tsx",
-      "kind": "static",
-      "title": "Directorio de Fincas, Artistas y Proveedores | Productora EAR",
-      "description": "Explora fincas verificadas, catering, música en directo y proveedores homologados en 52 provincias de España con fianza protegida.",
-      "titleLength": 61,
-      "descriptionLength": 130,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com/proveedores",
+      "canonical": null,
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -6991,13 +5954,13 @@
       "surface": "public",
       "file": "src/app/(public)/rider-tecnico/page.tsx",
       "kind": "static",
-      "title": "Rider Técnico | EAR",
-      "description": "Rider técnico para producción de eventos EAR. Tarifa Solista 350 € con audio, iluminación y electricidad profesional.",
-      "titleLength": 19,
-      "descriptionLength": 117,
+      "title": "Rider Técnico Audiovisual en España | Productora EAR",
+      "description": "Rider Técnico Audiovisual con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/rider-tecnico",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -7007,13 +5970,13 @@
       "surface": "public",
       "file": "src/app/(public)/seating-planner/page.tsx",
       "kind": "static",
-      "title": "Planificador de Mesas Pro | Productora EAR",
-      "description": "Organiza las mesas de tu evento sobre un plano métrico: redondas, rectangulares y presidenciales. Aforo validado contra la ficha del espacio, plano compartible e imprimible.",
-      "titleLength": 42,
-      "descriptionLength": 173,
+      "title": "Planificador de Mesas Online en España | Productora EAR",
+      "description": "Planificador de Mesas Online con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/seating-planner",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -7039,13 +6002,13 @@
       "surface": "public",
       "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
       "kind": "static",
-      "title": "Flota VIP y Logística de Invitados | Productora EAR",
-      "description": "Logística de transporte privado de alta gama, traslados para artistas, coches de boda y autobuses en España.",
-      "titleLength": 51,
-      "descriptionLength": 108,
+      "title": "Transporte VIP para Eventos en España | Productora EAR",
+      "description": "Transporte VIP para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/servicios/transporte-vip",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -7071,13 +6034,13 @@
       "surface": "public",
       "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
       "kind": "static",
-      "title": "Planificador de Mesas Pro | Productora EAR",
-      "description": "Organiza las mesas de tu evento sobre un plano métrico: redondas, rectangulares y presidenciales. Aforo validado contra la ficha del espacio, plano compartible e imprimible.",
-      "titleLength": 42,
-      "descriptionLength": 173,
+      "title": "Servicios Locales por Zona en España | Productora EAR",
+      "description": "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/servicios",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -7119,13 +6082,13 @@
       "surface": "public",
       "file": "src/app/(public)/social/page.tsx",
       "kind": "static",
-      "title": "Social | EAR",
-      "description": "Comunidad e impacto social de la Productora EAR. Tarifa Solista transparente y reserva directa.",
-      "titleLength": 12,
-      "descriptionLength": 95,
+      "title": "Impacto Social y Cultura en España | Productora EAR",
+      "description": "Impacto Social y Cultura con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
+      "titleLength": 51,
+      "descriptionLength": 160,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/social",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -7135,13 +6098,13 @@
       "surface": "public",
       "file": "src/app/(public)/sonometro/page.tsx",
       "kind": "static",
-      "title": "Sonómetro PWA · Medidor Acústico Ley 37/2003 | EAR OS",
-      "description": "Medidor acústico pedagógico en tiempo real con Web Audio API. Autorregulación acústica conforme a la Ley 37/2003 del Ruido para cócteles, bodas, festejos populares y centros senior VIMUME.",
-      "titleLength": 53,
-      "descriptionLength": 188,
+      "title": "Control Acústico y Sonómetro en España | Productora EAR",
+      "description": "Control Acústico y Sonómetro con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 55,
+      "descriptionLength": 157,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "/sonometro",
+      "canonical": "https://www.productoraear.com/sonometro",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -7199,13 +6162,13 @@
       "surface": "public",
       "file": "src/app/(public)/ui-kit/page.tsx",
       "kind": "static",
-      "title": "App UI Kit Collection · Productora EAR OS",
-      "description": "Colección de 64 componentes modulares React 19 y 10 pantallas completas autónomas con selector interactivo inspirado en HorizonX.",
-      "titleLength": 41,
-      "descriptionLength": 129,
+      "title": "Guía Visual de Interfaces en España | Productora EAR",
+      "description": "Guía Visual de Interfaces con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/ui-kit",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -7263,13 +6226,13 @@
       "surface": "public",
       "file": "src/app/(public)/vimume/archivo-clinico/page.tsx",
       "kind": "static",
-      "title": "Archivo Clínico VIMUME · Musicoterapia 40 Hz | EAR OS",
-      "description": "Protocolo de intervención neuroacústica en residencias de mayores y centros de día. Seguridad clínica estricta < 75 dB SPL.",
-      "titleLength": 53,
-      "descriptionLength": 123,
+      "title": "VIMUME Archivo Clínico en España · Eventos | Productora EAR",
+      "description": "VIMUME Archivo Clínico con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+      "titleLength": 59,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/vimume/archivo-clinico",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -7295,13 +6258,13 @@
       "surface": "public",
       "file": "src/app/(public)/vimume/b2g/page.tsx",
       "kind": "static",
-      "title": "VIMUME B2G | Generador de Memorias Art. 118 LCSP (<15.000 €)",
-      "description": "Auto-compilador de pliegos técnicos y memorias justificativas para contratos menores de servicios municipales. Estimulación neuroacústica en centros de mayores y residencias.",
-      "titleLength": 60,
-      "descriptionLength": 174,
+      "title": "VIMUME Contratación Pública en España | Productora EAR",
+      "description": "VIMUME Contratación Pública con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda España.",
+      "titleLength": 54,
+      "descriptionLength": 159,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/vimume/b2g",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8081,13 +7044,13 @@
       "surface": "public",
       "file": "src/app/boda/reserva-confirmada/page.tsx",
       "kind": "static",
-      "title": "Reserva Confirmada | Seguimiento de Convoy en Vivo",
-      "description": "Tu fianza está verificada. Sigue en vivo el convoy logístico hacia tu espacio.",
-      "titleLength": 50,
-      "descriptionLength": 78,
+      "title": "Reserva de Boda Confirmada en España | Productora EAR",
+      "description": "Reserva de Boda Confirmada con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/boda/reserva-confirmada",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8145,13 +7108,13 @@
       "surface": "public",
       "file": "src/app/emp-menu/page.tsx",
       "kind": "static",
-      "title": "Panel de Empresas B2B • S-Class Pro | Productora EAR",
-      "description": "Acceso soberano al panel de gestión B2B para proveedores y fincas homologadas.",
-      "titleLength": 52,
-      "descriptionLength": 78,
+      "title": "Menú Ejecutivo Corporativo en España | Productora EAR",
+      "description": "Menú Ejecutivo Corporativo con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 53,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/emp-menu",
+      "canonical": "https://www.productoraear.com/emp-menu",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8180,13 +7143,13 @@
       "surface": "public",
       "file": "src/app/fincas-landing/page.tsx",
       "kind": "static",
-      "title": "Fincas para Bodas · Espacios Sin Comisiones | EAR OS",
-      "description": "Alquiler de fincas exclusivas para bodas en Madrid, Toledo y Guadalajara. Presupuesto transparente, libertad de catering y acústica auditada para música en vivo.",
-      "titleLength": 52,
-      "descriptionLength": 161,
+      "title": "Espacios y Fincas en España en España | Productora EAR",
+      "description": "Espacios y Fincas en España con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://fincasparaboda.com/fincas-landing",
+      "canonical": "https://www.productoraear.com/fincas-landing",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -8196,6 +7159,41 @@
       "surface": "public",
       "file": "src/app/fincasparaboda/page.tsx",
       "kind": "none",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [],
+      "canonical": null,
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/lab",
+      "surface": "public",
+      "file": "src/app/lab/page.tsx",
+      "kind": "static",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/lab",
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
+      "route": "/lab/:slug",
+      "surface": "public",
+      "file": "src/app/lab/[slug]/page.tsx",
+      "kind": "dynamic",
       "title": null,
       "description": null,
       "titleLength": null,
@@ -8288,6 +7286,25 @@
       "emptyAdjectives": []
     },
     {
+      "route": "/nosotros",
+      "surface": "public",
+      "file": "src/app/nosotros/page.tsx",
+      "kind": "static",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
+      "interpolated": false,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/nosotros",
+      "canonicalInterpolated": false,
+      "jsonLd": false,
+      "emptyAdjectives": []
+    },
+    {
       "route": "/onboarding",
       "surface": "public",
       "file": "src/app/onboarding/page.tsx",
@@ -8324,13 +7341,13 @@
       "surface": "public",
       "file": "src/app/page.tsx",
       "kind": "static",
-      "title": "Productora EAR · Bodas, Eventos y Música en 52 Provincias",
-      "description": "Plataforma de contratación directa en 52 provincias de España: fincas verificadas, música en directo con Edwin Agudelo y producción técnica integral con fianza protegida.",
-      "titleLength": 57,
-      "descriptionLength": 170,
+      "title": "Eventos, DJ, Mariachis y Bodas | Productora EAR",
+      "description": "Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.",
+      "titleLength": 47,
+      "descriptionLength": 162,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com",
+      "canonical": "https://www.productoraear.com/",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8340,13 +7357,13 @@
       "surface": "public",
       "file": "src/app/pro/page.tsx",
       "kind": "static",
-      "title": "S-Class Pro · Portal de Proveedores de Élite | EAR OS",
-      "description": "Panel de control soberano para proveedores de eventos de alta gama: CRM de novios, escaparate con teléfono 24/7 sin censura, rider acústico Bose < 75 dB SPL, opiniones 5.0 y split 80/10/10.",
-      "titleLength": 53,
-      "descriptionLength": 189,
+      "title": "Soluciones Pro para Eventos en España | Productora EAR",
+      "description": "Soluciones Pro para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 54,
+      "descriptionLength": 156,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/pro",
+      "canonical": "https://www.productoraear.com/pro",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8356,13 +7373,13 @@
       "surface": "public",
       "file": "src/app/reservar/page.tsx",
       "kind": "static",
-      "title": "Reserva Oficial de Artistas & Shows en Directo | EAR OS",
-      "description": "Reserva oficial con garantía contractual y depósito de 100 € en Stripe. Elige entre el Solista Insignia Edwin Agudelo (350 €) o explora el Catálogo Nacional de 6.710 artistas auditados.",
-      "titleLength": 55,
-      "descriptionLength": 185,
+      "title": "Reserva Directa Protegida en España | Productora EAR",
+      "description": "Reserva Directa Protegida con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://productoraear.com/reservar",
+      "canonical": "https://www.productoraear.com/reservar",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8404,13 +7421,13 @@
       "surface": "public",
       "file": "src/app/sandbox/visual/page.tsx",
       "kind": "static",
-      "title": "Sandbox Visual 3D — EAR OS",
-      "description": "Galería S-Class de demostraciones WebGL: three, @react-three/fiber, @react-three/drei y shadergradient.",
-      "titleLength": 26,
-      "descriptionLength": 103,
+      "title": "Entorno Visual de Pruebas en España | Productora EAR",
+      "description": "Entorno Visual de Pruebas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
+      "titleLength": 52,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/sandbox/visual",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8886,13 +7903,13 @@
       "surface": "public",
       "file": "src/app/vimume/propuesta/page.tsx",
       "kind": "static",
-      "title": "VIMUME | Propuesta Institucional B2B & B2G",
-      "description": "Musicoterapia sensorial activa y estimulación cognitiva para personas mayores bajo marco de Contrato Menor (Art. 118 LCSP).",
-      "titleLength": 42,
-      "descriptionLength": 123,
+      "title": "Propuesta Institucional VIMUME en España | Productora EAR",
+      "description": "Propuesta Institucional VIMUME con Productora EAR: programas de música en centros y residencias, coordinación profesional y documentación adaptada en toda.",
+      "titleLength": 57,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/vimume/propuesta",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -8918,13 +7935,13 @@
       "surface": "public",
       "file": "src/app/voicestudio/studio-pro/page.tsx",
       "kind": "static",
-      "title": "Studio Pro · DAW Soberano y Radar Omnicanal | EAR OS",
-      "description": "Mesa de producción musical soberana con 4 stems (Lead Vocal, Percusión, Bajo, Armonía), masterización AES TD1004 a -14 LUFS, generación de ISRC/UPC y tracking omnicanal de streams.",
+      "title": "Estudio Vocal Profesional en España | Productora EAR",
+      "description": "Estudio Vocal Profesional con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
       "titleLength": 52,
-      "descriptionLength": 180,
+      "descriptionLength": 154,
       "interpolated": false,
       "unresolved": [],
-      "canonical": null,
+      "canonical": "https://www.productoraear.com/voicestudio/studio-pro",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []

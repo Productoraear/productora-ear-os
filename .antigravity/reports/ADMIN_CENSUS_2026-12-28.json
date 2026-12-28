@@ -1,0 +1,360 @@
+{
+  "summary": {
+    "REAL_BD": 16,
+    "SOLO_LECTURA": 22,
+    "LOCAL_MOCK": 1
+  },
+  "routes": [
+    {
+      "route": "/admin",
+      "file": "src/app/(admin)/admin/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/afiliados",
+      "file": "src/app/(admin)/admin/afiliados/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/agentes",
+      "file": "src/app/(admin)/admin/agentes/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/arena",
+      "file": "src/app/(admin)/admin/arena/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/artistas",
+      "file": "src/app/(admin)/admin/artistas/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/calibrador-proveedores",
+      "file": "src/app/(admin)/admin/calibrador-proveedores/page.tsx",
+      "classification": "LOCAL_MOCK",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": true
+    },
+    {
+      "route": "/admin/call-center",
+      "file": "src/app/(admin)/admin/call-center/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/cockpit",
+      "file": "src/app/(admin)/admin/cockpit/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/command-center",
+      "file": "src/app/(admin)/admin/command-center/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/compiler",
+      "file": "src/app/(admin)/admin/compiler/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/components",
+      "file": "src/app/(admin)/admin/components/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/control",
+      "file": "src/app/(admin)/admin/control/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/directorio",
+      "file": "src/app/(admin)/admin/directorio/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/documentacion",
+      "file": "src/app/(admin)/admin/documentacion/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/editorial",
+      "file": "src/app/(admin)/admin/editorial/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/flota",
+      "file": "src/app/(admin)/admin/flota/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/home-cockpit",
+      "file": "src/app/(admin)/admin/home-cockpit/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/journey-heatmap",
+      "file": "src/app/(admin)/admin/journey-heatmap/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/legal",
+      "file": "src/app/(admin)/admin/legal/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/licitaciones",
+      "file": "src/app/(admin)/admin/licitaciones/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/mailerfind",
+      "file": "src/app/(admin)/admin/mailerfind/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/manual-operaciones",
+      "file": "src/app/(admin)/admin/manual-operaciones/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/oracle-compiler",
+      "file": "src/app/(admin)/admin/oracle-compiler/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/propuestas",
+      "file": "src/app/(admin)/admin/propuestas/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/propuestas/nueva",
+      "file": "src/app/(admin)/admin/propuestas/nueva/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/proveedores",
+      "file": "src/app/(admin)/admin/proveedores/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/proveedores/[slug]",
+      "file": "src/app/admin/proveedores/[slug]/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/scheduler",
+      "file": "src/app/(admin)/admin/scheduler/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/sentinel",
+      "file": "src/app/(admin)/admin/sentinel/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/simulador",
+      "file": "src/app/(admin)/admin/simulador/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/sourcing",
+      "file": "src/app/(admin)/admin/sourcing/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/telemetria",
+      "file": "src/app/(admin)/admin/telemetria/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/telemetria/funnel",
+      "file": "src/app/(admin)/admin/telemetria/funnel/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": true,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/tesoreria",
+      "file": "src/app/(admin)/admin/tesoreria/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/training",
+      "file": "src/app/(admin)/admin/training/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/video-factory",
+      "file": "src/app/(admin)/admin/video-factory/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/voice-studio",
+      "file": "src/app/(admin)/admin/voice-studio/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/war-room",
+      "file": "src/app/(admin)/admin/war-room/page.tsx",
+      "classification": "SOLO_LECTURA",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": false,
+      "hasFetchRead": false,
+      "hasMock": false
+    },
+    {
+      "route": "/admin/whatsapp",
+      "file": "src/app/(admin)/admin/whatsapp/page.tsx",
+      "classification": "REAL_BD",
+      "hasPrismaOrDb": false,
+      "hasFetchWrite": true,
+      "hasFetchRead": true,
+      "hasMock": false
+    }
+  ]
+}

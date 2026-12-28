@@ -1,0 +1,366 @@
+{
+  "checkedAt": "2026-12-28T09:55:10.389Z",
+  "baseUrl": "https://www.productoraear.com",
+  "backendProbes": {
+    "health": {
+      "status": 200,
+      "buildSha": "c2c7b937b386eb0f5d47fa95f439058cf20bb93e",
+      "ssotHash": "cce29f65cdf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f",
+      "ok": true,
+      "cronConfigured": true
+    },
+    "editorialShowcase": {
+      "status": 200,
+      "hasPiiKeys": false,
+      "hasMetrics": true,
+      "schemaVersion": 1
+    },
+    "rbac": {
+      "adminPage": {
+        "status": 307,
+        "location": "/login?from=%2Fadmin"
+      },
+      "adminEditorialPage": {
+        "status": 307,
+        "location": "/login?from=%2Fadmin%2Feditorial"
+      },
+      "adminEditorialApi": {
+        "status": 401
+      },
+      "adminAffiliatesApi": {
+        "status": 401
+      }
+    },
+    "bookingReject": {
+      "noTokenStatus": 400,
+      "badTokenStatus": 503,
+      "badTokenReason": "NO_SECRET"
+    },
+    "stripeWebhook": {
+      "noSigStatus": 400,
+      "noSigCode": "WEBHOOK_SIGNATURE_MISSING",
+      "forgedSigStatus": 400,
+      "forgedSigCode": "WEBHOOK_SECRET_MISSING"
+    },
+    "whatsappConcierge": {
+      "status": 403,
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T09:55:11.494Z\",\"detail\":\"hub.verify_token no coincide.\",\"endpoint\":\"whatsapp-concierge\",\"operation\":\"verify\"}"
+    },
+    "n8nDispatch": {
+      "status": 401,
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T09:55:11.540Z\",\"error\":\"Orden no aceptada (SIGNATURE_MISMATCH).\"}"
+    },
+    "n8nExternalHealthz": {
+      "status": 200,
+      "error": null,
+      "latencyMs": 133
+    }
+  },
+  "chatFunnel": {
+    "turns": [
+      {
+        "user": "Hola, organizo una boda en Toledo",
+        "status": 200,
+        "agentUsed": "logistics-pricer",
+        "replyPreview": "¡Enhorabuena por vuestra boda en Toledo! Es un entorno maravilloso para un día tan especial. \n\nPara asegurar que todo salga perfecto y comprobar la agenda real con total precisión, ¿qué fecha tenéis en mente para el enlace?\n\n**Desglose determinista oficial:**\n",
+        "actionLinksCount": 0,
+        "actionLinkHrefs": [],
+        "slots": {
+          "currentPath": "/",
+          "vertical": "BODAS",
+          "leadTemp": "WARM",
+          "eventType": "Boda",
+          "city": "Toledo",
+          "date": null,
+          "guests": null,
+          "endTime": null,
+          "budgetEur": null,
+          "services": [],
+          "explicitSolistaRequested": false
+        },
+        "hasRawMarkdownLink": false,
+        "hasMaitre": false,
+        "hasSolistaBias": false
+      },
+      {
+        "user": "El 18 de julio de 2027 para 130 invitados",
+        "status": 200,
+        "agentUsed": "concierge-guided-slots",
+        "replyPreview": "Perfecto, ya tengo anotado: Boda · Toledo · 2027-07-18 · 130 invitados.\n\n¿Qué servicios necesitas (música en directo, fotografía, sonido, finca) o qué presupuesto aproximado tienes en mente?",
+        "actionLinksCount": 2,
+        "actionLinkHrefs": [
+          "/presupuesto?provincia=Toledo&fecha=2027-07-18&pax=130&evento=boda",
+          "/proveedores?provincia=Toledo"
+        ],
+        "slots": {
+          "currentPath": "/",
+          "vertical": "BODAS",
+          "leadTemp": "HOT",
+          "eventType": "Boda",
+          "city": "Toledo",
+          "date": "2027-07-18",
+          "guests": 130,
+          "endTime": null,
+          "budgetEur": null,
+          "services": [],
+          "explicitSolistaRequested": false
+        },
+        "hasRawMarkdownLink": false,
+        "hasMaitre": false,
+        "hasSolistaBias": false
+      },
+      {
+        "user": "Busco fotografía y finca, no quiero solista",
+        "status": 200,
+        "agentUsed": "omni-supervisor-daemon",
+        "replyPreview": "Tomamos nota: nada de solistas y nos centramos exclusivamente en encontrar la finca perfecta y la cobertura fotográfica ideal para vuestros 130 invitados en Toledo el 18 de julio de 2027. Para asegurar que la agenda esté disponible y coordinar cada detalle vis",
+        "actionLinksCount": 2,
+        "actionLinkHrefs": [
+          "/proveedores?categoria=musica&q=acustico",
+          "/presupuesto"
+        ],
+        "slots": {
+          "currentPath": "/",
+          "vertical": "BODAS",
+          "leadTemp": "HOT",
+          "eventType": "Boda",
+          "city": "Toledo",
+          "date": "2027-07-18",
+          "guests": 130,
+          "endTime": null,
+          "budgetEur": null,
+          "services": [
+            "Música",
+            "Fotografía",
+            "Finca"
+          ],
+          "explicitSolistaRequested": true
+        },
+        "hasRawMarkdownLink": false,
+        "hasMaitre": false,
+        "hasSolistaBias": false
+      },
+      {
+        "user": "¿Qué opciones tenéis?",
+        "status": 200,
+        "agentUsed": "concierge-guided-slots",
+        "replyPreview": "Con tus datos guardados (Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Música, Fotografía, Finca), puedes avanzar de dos formas sin empezar de cero:\n1. **Pack coordinado** (combinando Música + Fotografía + Finca bajo un mismo presupuesto ajustado a t",
+        "actionLinksCount": 6,
+        "actionLinkHrefs": [
+          "/proveedores?provincia=Toledo&categoria=musica",
+          "/proveedores?provincia=Toledo&categoria=fotografia",
+          "/proveedores?provincia=Toledo&categoria=fincas",
+          "/presupuesto?provincia=Toledo&fecha=2027-07-18&pax=130&evento=boda&servicios=musica%2Cfotografia%2Cfincas",
+          "/reservar/solista?date=2027-07-18&city=Toledo",
+          "/proveedores/vi-edos-cigarral-santa-mar-a"
+        ],
+        "slots": {
+          "currentPath": "/",
+          "vertical": "BODAS",
+          "leadTemp": "HOT",
+          "eventType": "Boda",
+          "city": "Toledo",
+          "date": "2027-07-18",
+          "guests": 130,
+          "endTime": null,
+          "budgetEur": null,
+          "services": [
+            "Música",
+            "Fotografía",
+            "Finca"
+          ],
+          "explicitSolistaRequested": true
+        },
+        "hasRawMarkdownLink": false,
+        "hasMaitre": false,
+        "hasSolistaBias": true
+      }
+    ],
+    "checks": {
+      "allHttp200": true,
+      "noSolistaBiasAfterTurn3": false,
+      "noMaitreLeak": true,
+      "persistedCityOrDate": true
+    }
+  },
+  "desktopRoutes": [
+    {
+      "route": "/",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": false
+    },
+    {
+      "route": "/proveedores",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": false
+    },
+    {
+      "route": "/presupuesto",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": false
+    },
+    {
+      "route": "/reservar/solista",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": true
+    },
+    {
+      "route": "/bodas",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": true
+    },
+    {
+      "route": "/artistas",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0.000026627336248285323,
+      "hasBridalWords": true,
+      "hasSClass": true,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": true
+    },
+    {
+      "route": "/empresarios",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": true,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": false
+    },
+    {
+      "route": "/b2g",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": false,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": false
+    },
+    {
+      "route": "/vimume",
+      "navCount": 1,
+      "footerCount": 1,
+      "brokenImgs": 0,
+      "cls": 0,
+      "hasBridalWords": false,
+      "hasSClass": false,
+      "hasMaitre": false,
+      "hasProvHomologado": false,
+      "hasStarInHeader": false,
+      "hasCentralita": true,
+      "has50Pct": true
+    }
+  ],
+  "mobileRoutes": [
+    {
+      "route": "/",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    },
+    {
+      "route": "/proveedores",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    },
+    {
+      "route": "/presupuesto",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    },
+    {
+      "route": "/bodas",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    },
+    {
+      "route": "/b2g",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    },
+    {
+      "route": "/vimume",
+      "overflow": false,
+      "bottomNavCount": 0,
+      "bannerClearsH1": true
+    }
+  ],
+  "providerDetail": {
+    "href": "/proveedores/089178e5-23be-4466-9aa6-3734593f2980",
+    "hasSticky": true,
+    "hasCentralita": true,
+    "hasDepositPct": true,
+    "hasProvHomologado": false,
+    "hasAddBtn": true,
+    "cartCountAfterAdd": "TU EVENTO (1)"
+  },
+  "consoleErrors": [],
+  "summary": {
+    "passed": 39,
+    "failed": 1
+  }
+}

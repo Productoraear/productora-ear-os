@@ -1,0 +1,107 @@
+{
+  "schema": "ear-os/enterprise-nivel5-audit/1.0",
+  "auditedAt": "2026-12-28T09:56:00.000Z",
+  "phase": "Bloque 7",
+  "auditedBuildSha": "c2c7b937b386eb0f5d47fa95f439058cf20bb93e",
+  "ciRunId": "52268568270",
+  "ciStatus": "success",
+  "ssotHash": "cce29f65cdf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f",
+  "appCodeModified": false,
+  "census": {
+    "tsFiles": 2290,
+    "uiPages": 355,
+    "publicPages": 271,
+    "internalPages": 84,
+    "apiRoutes": 280,
+    "prismaModels": 116,
+    "adminRoutes": {
+      "total": 39,
+      "REAL_BD": 16,
+      "SOLO_LECTURA": 22,
+      "LOCAL_MOCK": 1,
+      "localMockRoutes": ["/admin/calibrador-proveedores"]
+    },
+    "controlPlaneTopology": {
+      "nodes": 865,
+      "edges": 711,
+      "nodesByType": { "route": 355, "api": 280, "data": 116, "constitutional": 105, "domain": 5, "dataset": 4 },
+      "criticality": { "CRITICAL": 134, "HIGH": 271, "MEDIUM": 460, "LOW": 0 }
+    },
+    "obsidianMap": { "nodes": 217, "connections": 72, "bytes": 103152 }
+  },
+  "axes": [
+    { "id": 1, "name": "Integridad SSOT & Dinero", "verdict": "FAIL (P1)", "note": "SSOT/seal/no-clamp/stripe-contract PASS; audit:no-magic-money EXIT=1 (20 executable + 109 new copy)" },
+    { "id": 2, "name": "Backend, Locks & Concurrencia", "verdict": "VERIFICADO_LOCAL", "note": "verify_block6_backend_p0 12/12 PASS; deuda escala P1 por stores en memoria" },
+    { "id": 3, "name": "Seguridad RBAC, HMAC & ASVS", "verdict": "PENDIENTE_CONFIG_EXTERNA", "note": "RBAC 307/401 y admin-guard-ast 0 violaciones; faltan BOOKING_TOKEN_SECRET y STRIPE_WEBHOOK_SECRET en Coolify; asvs-l3 16/17" },
+    { "id": 4, "name": "Integraciones Externas", "verdict": "PENDIENTE_CONFIG_EXTERNA", "note": "n8n /healthz 200 (133ms), n8n-dispatch 401, whatsapp 403, booking/reject 503 NO_SECRET, stripe/webhook WEBHOOK_SECRET_MISSING" },
+    { "id": 5, "name": "Embudo IA (Asesor EAR)", "verdict": "FAIL (P1)", "note": "allHttp200=true, persistedCityOrDate=true, noMaitreLeak=true, noSolistaBiasAfterTurn3=false (negación en bookingSlotsEngine.ts)" },
+    { "id": 6, "name": "Superficie Pública, UX & Móvil", "verdict": "VERIFICADO_PROD", "note": "9/9 desktop nav=1/footer=1/broken=0/CLS<=0.000027, 6/6 móvil sin overflow ni bottomNav, consoleErrors=0; hallazgo P2 S-Class en /artistas" },
+    { "id": 7, "name": "SEO, Sitemap & Dominios", "verdict": "FAIL (P2)", "note": "sitemap 1714 URLs, domains 40/40; audit:seo stdout SEO_VERDICT=FAIL (23 violaciones: 5 públicas, 18 internas, 193 sin metadata)" },
+    { "id": 8, "name": "Mantenibilidad", "verdict": "FAIL (P2)", "note": "cisq EXIT=1 (407 violaciones, maxCC=523); verify:middleware-reachability EXIT=1; 15 orphan imports en zonas excluidas" }
+  ],
+  "gates": {
+    "tsc": 0,
+    "auditSsot": 0,
+    "verifySsotSeal": 0,
+    "auditNoClampMoney": 0,
+    "auditNoMagicMoney": 1,
+    "auditRepoCoherence": 0,
+    "auditAdminGuardAst": 0,
+    "auditCtaMatrix": 0,
+    "auditClsBudget": 0,
+    "verifyConfianza": 0,
+    "verifyStripeContract": 0,
+    "verifyN8nContractGuards": 0,
+    "auditOmegaRojo": 0,
+    "auditAsvsL3": 1,
+    "auditCisq": 1,
+    "auditPublicSecrets": 0,
+    "verifyMiddlewareReachability": 1,
+    "verifyRouteGatingHmac": 0,
+    "auditOrphanImports": 0,
+    "auditSeoExit": 0,
+    "auditSeoStdoutVerdict": "FAIL",
+    "verifySitemap": 0,
+    "verifyDomains": 0
+  },
+  "liveProbe": {
+    "file": ".antigravity/reports/AUDITORIA_ENTERPRISE_NIVEL5_LIVE_PROBE.json",
+    "summary": "39/40 PASS (FAIL=1)",
+    "consoleErrors": 0,
+    "chatChecks": {
+      "allHttp200": true,
+      "noSolistaBiasAfterTurn3": false,
+      "noMaitreLeak": true,
+      "persistedCityOrDate": true
+    },
+    "n8nExternalHealthz": { "status": 200, "latencyMs": 133 },
+    "bookingReject": { "noTokenStatus": 400, "badTokenStatus": 503, "badTokenReason": "NO_SECRET" },
+    "stripeWebhook": { "noSigCode": "WEBHOOK_SIGNATURE_MISSING", "forgedSigCode": "WEBHOOK_SECRET_MISSING" },
+    "whatsappVerifyBadTokenStatus": 403,
+    "n8nDispatchForgedStatus": 401
+  },
+  "openDebt": [
+    { "id": "DEBT-01", "severity": "P0", "area": "Coolify env", "detail": "BOOKING_TOKEN_SECRET ausente (POST /api/booking/reject devuelve 503 NO_SECRET)" },
+    { "id": "DEBT-02", "severity": "P0", "area": "Coolify env", "detail": "STRIPE_WEBHOOK_SECRET ausente (POST /api/stripe/webhook devuelve WEBHOOK_SECRET_MISSING)" },
+    { "id": "DEBT-03", "severity": "P1", "area": "Chat negation", "file": "src/lib/agents/bookingSlotsEngine.ts:96,114,281-282", "detail": "'no quiero solista' activa explicitSolistaRequested=true y devuelve /reservar/solista" },
+    { "id": "DEBT-04", "severity": "P1", "area": "Chat routing", "file": "src/app/api/agents/chat/route.ts", "detail": "Turno 1 ('Hola, organizo una boda en Toledo') cae en logistics-pricer con desglose prematuro" },
+    { "id": "DEBT-05", "severity": "P1", "area": "audit:no-magic-money", "detail": "20 literales ejecutables + 109 copy nuevos + 424 congelados" },
+    { "id": "DEBT-06", "severity": "P1", "area": "audit:asvs-l3", "file": "src/app/api/quote/generate-lock/route.ts", "detail": "16/17 PASS; falla check estático de validación numérica de distancia" },
+    { "id": "DEBT-07", "severity": "P1", "area": "Multi-replica state", "files": ["src/lib/services/n8n-dispatcher.ts:100", "src/app/api/reservar/solista/deposit/route.ts:294"], "detail": "deadLetterQueue e InMemoryIdempotencyStore residen en memoria" },
+    { "id": "DEBT-08", "severity": "P2", "area": "Public copy leak", "file": "src/app/(public)/artistas/page.tsx:118,147", "detail": "'Boleros S-Class' visible en /artistas" },
+    { "id": "DEBT-09", "severity": "P2", "area": "Admin mock", "file": "src/app/(admin)/admin/calibrador-proveedores/page.tsx", "detail": "Única ruta LOCAL_MOCK entre 39 rutas /admin/*" },
+    { "id": "DEBT-10", "severity": "P2", "area": "CISQ", "file": "src/app/api/agents/chat/route.ts:797", "detail": "407 violaciones, maxCC=523" },
+    { "id": "DEBT-11", "severity": "P2", "area": "Harness drift", "file": "scripts/verify_middleware_reachability.ts:141", "detail": "TypeError contra proxy.ts de Next.js 16" },
+    { "id": "DEBT-12", "severity": "P2", "area": "SEO", "files": ["src/app/page.tsx", "src/app/(public)/mariachis/page.tsx", "src/app/(public)/despeinadas/page.tsx"], "detail": "23 violaciones (5 públicas, 18 internas), 193 sin metadata" },
+    { "id": "DEBT-13", "severity": "P2", "area": "Orphan imports", "detail": "15 imports rotos en zonas excluidas no compiladas" }
+  ],
+  "stripeLivePreFlight": [
+    "Configurar STRIPE_WEBHOOK_SECRET (whsec_...) en Coolify y verificar rechazo 400 por firma inválida",
+    "Configurar BOOKING_TOKEN_SECRET (>= 32 bytes) en Coolify y verificar rechazo 401 en /api/booking/reject",
+    "Confirmar STRIPE_SECRET_KEY (sk_live_...) y NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY (pk_live_...)",
+    "Confirmar N8N_DISPATCH_SECRET idéntico entre Coolify y n8n",
+    "Ejecutar 1 pago real controlado en /reservar/test-1eur validando PAID_CONFIRMED + commissionLedger 80/10/10 + idempotencia",
+    "Corregir DEBT-03 (negación de solista en bookingSlotsEngine.ts)",
+    "Mantener 1 sola réplica o migrar DEBT-07 a PostgreSQL/Redis antes de escalar"
+  ]
+}

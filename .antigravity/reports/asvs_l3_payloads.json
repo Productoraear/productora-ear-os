@@ -3,10 +3,10 @@
   "source": "static",
   "mode": "SIMULADO",
   "disclaimer": "Inspección estática de boundaries; los payloads NO se han disparado (usa --live=<base>).",
-  "checkedAt": "2026-11-11T23:24:19.932Z",
+  "checkedAt": "2026-12-28T09:41:42.331Z",
   "checks": 17,
-  "failed": 0,
-  "verdict": "PASS",
+  "failed": 1,
+  "verdict": "FAIL",
   "results": [
     {
       "id": "/api/quote/generate-lock:existe",
@@ -20,7 +20,7 @@
     },
     {
       "id": "/api/quote/generate-lock:validación numérica de distancia",
-      "ok": true,
+      "ok": false,
       "detail": "src/app/api/quote/generate-lock/route.ts"
     },
     {
