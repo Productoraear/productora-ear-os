@@ -56,7 +56,7 @@ export default function MundoDelMariachiArchive() {
           </span>
           <h2
             id="mundo-del-mariachi-title"
-            className="font-syne text-3xl sm:text-4xl font-black uppercase text-white tracking-tight"
+            className="font-sans text-3xl sm:text-4xl font-black uppercase text-white tracking-tight"
           >
             El Mundo del Mariachi
           </h2>
@@ -98,7 +98,7 @@ export default function MundoDelMariachiArchive() {
             <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               Repertorio canónico
             </span>
-            <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
+            <h3 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
               Los 24 temas que sostienen una boda
             </h3>
           </div>
@@ -115,7 +115,7 @@ export default function MundoDelMariachiArchive() {
               className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 sm:p-6 space-y-4 transition-all duration-300 ease-out hover:border-[#FFEEC8]/30"
             >
               <div className="flex items-center justify-between gap-3">
-                <h4 className="font-syne text-lg font-bold uppercase text-white">{group.label}</h4>
+                <h4 className="font-sans text-lg font-bold uppercase text-white">{group.label}</h4>
                 <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
                   {group.songs.length} temas
                 </span>
@@ -178,7 +178,7 @@ export default function MundoDelMariachiArchive() {
             <Landmark size={13} />
             Conocimiento verificado
           </span>
-          <h3 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
+          <h3 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
             Historia, indumentaria e instrumentos
           </h3>
           <p className="text-sm text-white/60 max-w-3xl leading-relaxed">
@@ -198,7 +198,7 @@ export default function MundoDelMariachiArchive() {
                   <Music size={18} />
                 </span>
                 <div className="space-y-1">
-                  <h4 className="font-syne text-xl font-bold uppercase text-white leading-tight">
+                  <h4 className="font-sans text-xl font-bold uppercase text-white leading-tight">
                     {chapter.title}
                   </h4>
                   <p className="text-[11px] font-mono uppercase tracking-wider text-[#FFEEC8]">
@@ -238,7 +238,7 @@ export default function MundoDelMariachiArchive() {
               <Sparkles size={13} />
               Ficha técnica
             </span>
-            <h3 className="font-syne text-xl sm:text-2xl font-black uppercase text-white">
+            <h3 className="font-sans text-xl sm:text-2xl font-black uppercase text-white">
               Los cinco pilares acústicos
             </h3>
           </div>
@@ -277,7 +277,7 @@ export default function MundoDelMariachiArchive() {
               <ShieldCheck size={13} />
               Procedencia y contacto oficial
             </span>
-            <h3 className="font-syne text-xl sm:text-2xl font-black uppercase text-white">
+            <h3 className="font-sans text-xl sm:text-2xl font-black uppercase text-white">
               Archivo reconstruido, contacto verificado
             </h3>
             <p className="text-xs sm:text-sm text-white/60 leading-relaxed">

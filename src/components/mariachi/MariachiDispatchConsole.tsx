@@ -250,7 +250,7 @@ export default function MariachiDispatchConsole() {
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-xl font-bold font-syne text-white uppercase tracking-tight">
+            <h2 className="text-xl font-bold font-sans text-white uppercase tracking-tight">
               1. Elige el Formato de Mariachi
             </h2>
             <p className="text-xs text-white/50">Todos los formatos incluyen fianza inmutable de 100 €</p>
@@ -277,9 +277,9 @@ export default function MariachiDispatchConsole() {
                     setSelectedFormatId(fmt.id);
                   }
                 }}
-                className={`p-6 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${isSelected
+                className={`p-6 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050609] ${isSelected
                   ? 'bg-[#FFEEC8]/10 border-[#FFEEC8] shadow-xl shadow-[#FFEEC8]/10'
-                  : 'bg-[#050508] border-white/10 hover:border-white/20'
+                  : 'bg-[#050609] border-white/10 hover:border-white/20'
                   }`}
               >
                 {isSelected && (
@@ -291,7 +291,7 @@ export default function MariachiDispatchConsole() {
                   <span className="text-[10px] font-mono uppercase tracking-widest text-white/40">
                     {fmt.members} Integrantes
                   </span>
-                  <h3 className="text-lg font-bold text-white font-syne mt-1">{fmt.name}</h3>
+                  <h3 className="text-lg font-bold text-white font-sans mt-1">{fmt.name}</h3>
                   <div className="text-3xl font-black text-white font-mono mt-3">
                     {fmt.basePrice} €
                   </div>
@@ -310,13 +310,13 @@ export default function MariachiDispatchConsole() {
 
       {/* SECCIÓN 2: LOGÍSTICA GEODÉSICA Y DESTINO */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-[2rem] border border-white/10 bg-[#050508] p-6 md:p-8 space-y-6">
+        <div className="lg:col-span-7 rounded-[2rem] border border-white/10 bg-[#050609] p-6 md:p-8 space-y-6">
           <div className="border-b border-white/5 pb-4">
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Navigation size={14} />
               Motor Geodésico Multisede
             </div>
-            <h3 className="text-xl font-bold text-white font-syne mt-1">
+            <h3 className="text-xl font-bold text-white font-sans mt-1">
               2. Ubicación del Evento y Horario
             </h3>
             <p className="text-xs text-white/50">
@@ -388,7 +388,7 @@ export default function MariachiDispatchConsole() {
               )}
             </div>
 
-            {/* Dropdown de Sugerencias en Vivo (OLED S-Class) */}
+            {/* Dropdown de Sugerencias en Vivo (Editorial) */}
             {isDropdownOpen && suggestions.length > 0 && (
               <div className="absolute z-50 left-0 right-0 mt-1 rounded-2xl bg-[#09090e]/95 backdrop-blur-xl border border-[#FFEEC8]/30 shadow-2xl overflow-hidden divide-y divide-white/5 animate-in fade-in slide-in-from-top-1 duration-150">
                 <div className="px-3 py-1.5 bg-white/5 text-[10px] font-mono uppercase tracking-widest text-white/40 flex items-center justify-between">
@@ -549,14 +549,14 @@ export default function MariachiDispatchConsole() {
         </div>
 
         {/* TICKET DE COTIZACIÓN Y Reserva Garantizada */}
-        <div className="lg:col-span-5 rounded-[2rem] border border-[#FFEEC8]/30 bg-[#080807] p-6 md:p-8 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 rounded-[2rem] border border-[#FFEEC8]/30 bg-[#050609] p-6 md:p-8 flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
                   EAR OS TICKET OFICIAL
                 </span>
-                <h3 className="text-lg font-bold text-white font-syne">Desglose Transparente</h3>
+                <h3 className="text-lg font-bold text-white font-sans">Desglose Transparente</h3>
               </div>
               <ShieldCheck size={24} className="text-[#FFEEC8]" />
             </div>
@@ -658,7 +658,7 @@ export default function MariachiDispatchConsole() {
               type="button"
               onClick={handleStripeDeposit}
               disabled={isProcessingStripe}
-              className="w-full min-h-[48px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#FFEEC8]/20 cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[48px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-black font-sans uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#FFEEC8]/20 cursor-pointer disabled:opacity-50"
             >
               <CreditCard size={18} aria-hidden="true" />
               <span>{isProcessingStripe ? 'Conectando Stripe...' : 'Pagar Fianza 100 € en 1 Clic (Stripe)'}</span>
@@ -672,7 +672,7 @@ export default function MariachiDispatchConsole() {
               origin="/mariachis"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[48px] py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold font-syne uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
+              className="w-full min-h-[48px] py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold font-sans uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all"
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>Centralita WhatsApp (+34 693 693 048)</span>

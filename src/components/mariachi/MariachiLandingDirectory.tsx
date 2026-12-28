@@ -1,62 +1,49 @@
+import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import {
-    MARIACHI_LANDINGS,
-    MARIACHI_ACCENT_HEX,
-} from '@/lib/mariachi/mariachiLandingCatalog';
+import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
 
-/**
- * Directorio servidor de intenciones mariachi (pSEO).
- * Enlaza cada sub-landing transaccional desde la página hub `/mariachis`.
- * Sin datos ficticios: solo título H1 y etiqueta descriptiva del catálogo.
- */
-export default function MariachiLandingDirectory() {
-    return (
-        <div id="ocasiones" className="space-y-8">
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono uppercase tracking-[0.25em]">
-                    <ArrowUpRight size={14} />
-                    OCASIONES & INTENCIONES DE BÚSQUEDA
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
-                    Elige tu momento
-                </h2>
-                <p className="text-sm sm:text-base text-white/60 font-sans">
-                    Cada ocasión tiene su propia guía de contratación, su formación recomendada y su presupuesto cerrado.
-                </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {MARIACHI_LANDINGS.map((landing) => {
-                    const accent = MARIACHI_ACCENT_HEX[landing.accent];
-                    return (
-                        <Link
-                            key={landing.slug}
-                            href={`/mariachis/${landing.slug}`}
-                            className="group p-6 rounded-3xl bg-[#060609] border border-white/10 hover:border-white/25 transition-all duration-300 flex flex-col justify-between gap-6"
-                        >
-                            <div className="space-y-2">
-                                <span
-                                    className="text-[10px] font-mono uppercase tracking-widest"
-                                    style={{ color: accent }}
-                                >
-                                    {landing.navLabel}
-                                </span>
-                                <h3 className="text-xl font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
-                                    {landing.h1}
-                                </h3>
-                                <p className="text-xs text-white/50 font-sans leading-relaxed line-clamp-3">
-                                    {landing.heroSubheadline}
-                                </p>
-                            </div>
-                            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-white/60 group-hover:text-white transition-colors">
-                                Ver guía y reservar
-                                <ArrowUpRight size={13} style={{ color: accent }} />
-                            </span>
-                        </Link>
-                    );
-                })}
-            </div>
+export default function MariachiLandingDirectory(): React.JSX.Element {
+  return (
+    <div id="ocasiones" className="space-y-8">
+      <div className="mx-auto max-w-3xl space-y-3 text-center">
+        <div className="spector-mono inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          Guías por ocasión
         </div>
-    );
+        <h2 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.04em] leading-[1.05] text-[#262A2D]">
+          Elige tu momento
+        </h2>
+        <p className="text-[15px] text-[#262A2D]/70">
+          Cada celebración tiene su formato recomendado, repertorio ideal y presupuesto transparente.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {MARIACHI_LANDINGS.map((landing) => (
+          <Link
+            key={landing.slug}
+            href={`/mariachis/${landing.slug}`}
+            className="spector-card-hover group flex flex-col justify-between gap-6 rounded-[2px] border border-black/15 bg-[#FFFFFF] p-6"
+          >
+            <div className="space-y-2">
+              <span className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#E5412D]">
+                {landing.navLabel}
+              </span>
+              <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#262A2D] group-hover:text-[#E5412D] transition-colors">
+                {landing.h1}
+              </h3>
+              <p className="line-clamp-3 text-[14px] leading-[1.5] text-[#262A2D]/70">
+                {landing.heroSubheadline}
+              </p>
+            </div>
+            <span className="spector-mono inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-[#262A2D] group-hover:text-[#E5412D] transition-colors">
+              Ver guía y reservar
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
 }

@@ -42,7 +42,7 @@ export default function MariachiGeoCoverage() {
           <Compass size={14} />
           COBERTURA NACIONAL // RED 50 PROVINCIAS
         </div>
-        <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
+        <h2 className="text-3xl sm:text-5xl font-black font-sans uppercase text-white tracking-tight">
           Mariachis en tu Ciudad con <br />
           <span className="text-[#FFEEC8]">Despacho por Kilometraje Real</span>
         </h2>
@@ -56,7 +56,7 @@ export default function MariachiGeoCoverage() {
         {TOP_HUBS.map((hub, idx) => (
           <div
             key={idx}
-            className="p-5 rounded-2xl bg-[#060609] border border-white/10 hover:border-[#FFEEC8]/40 transition-all group flex flex-col justify-between"
+            className="p-5 rounded-2xl bg-[#0D0F14] border border-white/10 hover:border-[#FFEEC8]/40 transition-all group flex flex-col justify-between"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -68,7 +68,7 @@ export default function MariachiGeoCoverage() {
                   Nodo verificado
                 </span>
               </div>
-              <h4 className="text-base font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
+              <h4 className="text-base font-bold font-sans text-white group-hover:text-[#FFEEC8] transition-colors">
                 {hub.name}
               </h4>
               <p className="text-xs text-white/50 font-sans">
@@ -87,10 +87,10 @@ export default function MariachiGeoCoverage() {
       </div>
 
       {/* Grid pSEO de 50 Provincias */}
-      <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8 space-y-6">
+      <div className="rounded-3xl bg-[#050609] border border-white/10 p-6 md:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4">
           <div>
-            <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2">
+            <h3 className="text-lg font-bold font-sans text-white flex items-center gap-2">
               <Globe size={18} className="text-[#FFEEC8]" />
               Red Provincial Completa de Mariachis en España
             </h3>

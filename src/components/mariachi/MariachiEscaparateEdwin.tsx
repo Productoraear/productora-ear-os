@@ -77,7 +77,7 @@ export default function MariachiEscaparateEdwin() {
   };
 
   return (
-    <section id="artista-destacado" className="relative rounded-[2.5rem] bg-gradient-to-b from-[#09090f] via-[#050508] to-[#080807] border border-[#FFEEC8]/30 p-6 md:p-12 overflow-hidden shadow-2xl">
+    <section id="artista-destacado" className="relative rounded-[2.5rem] bg-gradient-to-b from-[#0D0F14] via-[#050609] to-[#050609] border border-[#FFEEC8]/30 p-6 md:p-12 overflow-hidden shadow-2xl">
       {/* Resplandor decorativo */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFEEC8]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-600/5 rounded-full blur-[130px] pointer-events-none" />
@@ -110,7 +110,7 @@ export default function MariachiEscaparateEdwin() {
               <span className="text-xs font-mono uppercase tracking-widest text-[#FFEEC8]">
                 Voz Tenor Solista de Gala & Dirección Orquestal
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight mt-1">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight mt-1">
                 Edwin Agudelo <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-200 to-amber-500">
                   Mariachi de Gala Edwin Agudelo
@@ -208,7 +208,7 @@ export default function MariachiEscaparateEdwin() {
                     {product.amount} €
                   </span>
                 </div>
-                <h4 className="text-base font-bold font-syne text-white">
+                <h4 className="text-base font-bold font-sans text-white">
                   {product.name}
                 </h4>
                 <p className="text-xs text-white/60 font-sans leading-relaxed">

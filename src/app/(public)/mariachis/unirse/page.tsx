@@ -50,7 +50,7 @@ export default async function MariachiJoinPage({
         inv && isInvitationCode(inv) ? inv.toUpperCase() : null;
 
     return (
-        <main className="w-full min-h-screen overflow-x-hidden bg-[#080807] px-6 py-24 text-white selection:bg-[#FFEEC8] selection:text-black">
+        <main className="spector-root pt-20 w-full min-h-screen overflow-x-hidden bg-[#050609] px-6 py-24 text-white selection:bg-[#FFEEC8] selection:text-black">
             <div className="mx-auto max-w-7xl space-y-8">
                 <Link
                     href="/mariachis"

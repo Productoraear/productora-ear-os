@@ -54,9 +54,9 @@ export default function MariachiCentralita() {
     <div id="centralita" className="space-y-8">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* LADO CLIENTE */}
-        <div className="rounded-3xl bg-[#060609] border border-white/10 p-6 md:p-8 space-y-5">
+        <div className="rounded-3xl bg-[#0D0F14] border border-white/10 p-6 md:p-8 space-y-5">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">Para clientes</span>
-          <h3 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white">
+          <h3 className="text-2xl sm:text-3xl font-black font-sans uppercase text-white">
             Una sola centralita de mariachis para toda España
           </h3>
           <p className="text-sm text-white/60">
@@ -89,9 +89,9 @@ export default function MariachiCentralita() {
         </div>
 
         {/* LADO PROVEEDOR / MÚSICO */}
-        <div className="rounded-3xl bg-gradient-to-b from-[#13121d] to-[#07070b] border border-[#FFEEC8]/30 p-6 md:p-8 space-y-5">
+        <div className="rounded-3xl bg-gradient-to-b from-[#13121d] to-[#050609] border border-[#FFEEC8]/30 p-6 md:p-8 space-y-5">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">Para directores de grupo y músicos</span>
-          <h3 className="text-2xl sm:text-3xl font-black font-syne uppercase text-white">
+          <h3 className="text-2xl sm:text-3xl font-black font-sans uppercase text-white">
             Recibe bolos ya pagados sin perseguir clientes
           </h3>
           <div className="space-y-3">
@@ -119,11 +119,11 @@ export default function MariachiCentralita() {
       </div>
 
       {/* BARRA DE REALIDAD DEL SECTOR (por qué ganamos la dominancia) */}
-      <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="rounded-3xl bg-[#050609] border border-white/10 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
         {REALITY_GAPS.map((g) => (
           <div key={g.title} className="space-y-2">
             <span className="text-[#FFEEC8]">{g.icon}</span>
-            <h4 className="text-sm font-bold font-syne text-white">{g.title}</h4>
+            <h4 className="text-sm font-bold font-sans text-white">{g.title}</h4>
             <p className="text-xs text-white/60 leading-relaxed">{g.text}</p>
           </div>
         ))}

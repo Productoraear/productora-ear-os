@@ -160,7 +160,7 @@ export default async function MariachiOccasionOrProvincePage({
     };
 
     return (
-      <main className="min-h-screen bg-[#080807] text-[#F4F1EA] pt-28 pb-24 px-5 sm:px-8">
+      <main className="spector-root min-h-screen bg-[#050609] text-[#F2F2F2] pt-28 pb-24 px-5 sm:px-8">
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
@@ -172,7 +172,7 @@ export default async function MariachiOccasionOrProvincePage({
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{landing.navLabel} · Productora EAR</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#FFFBF2] leading-tight">
+            <h1 className="font-sans font-semibold text-4xl sm:text-5xl text-white leading-tight tracking-[-0.04em]">
               {landing.h1}
             </h1>
             <p className="max-w-3xl text-base sm:text-lg text-[#C9C4B8] leading-relaxed">
@@ -181,7 +181,7 @@ export default async function MariachiOccasionOrProvincePage({
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={prefillHref}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807] transition-colors hover:bg-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#050609] transition-colors hover:bg-[#FFEEC8]"
               >
                 <CreditCard className="h-4 w-4" aria-hidden="true" />
                 {landing.finalCta}
@@ -360,7 +360,7 @@ export default async function MariachiOccasionOrProvincePage({
   });
 
   return (
-    <main className="min-h-screen bg-[#080807] text-[#F4F1EA] pt-28 pb-24 px-5 sm:px-8">
+    <main className="spector-root min-h-screen bg-[#050609] text-[#F2F2F2] pt-28 pb-24 px-5 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(provinceJsonLd) }}
@@ -371,7 +371,7 @@ export default async function MariachiOccasionOrProvincePage({
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Cobertura Nacional · {provinceName}</span>
           </div>
-          <h1 className="font-serif text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.02em] text-[#FFFBF2]">
+          <h1 className="font-sans font-semibold text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.04em] text-white">
             Mariachis en <em className="italic text-[#FFEEC8]">{provinceName}</em> con contratación directa
           </h1>
           <p className="font-sans max-w-2xl text-base sm:text-lg text-[#C9C4B8] leading-[1.6]">
@@ -381,7 +381,7 @@ export default async function MariachiOccasionOrProvincePage({
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href={`/presupuesto?artista=edwin-agudelo&vertical=mariachi&provincia=${encodeURIComponent(provinceName)}&province=${encodeURIComponent(provinceName)}&entitySlug=${encodeURIComponent(decoded)}`}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#080807]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#050609]"
             >
               Calcular presupuesto en {provinceName}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

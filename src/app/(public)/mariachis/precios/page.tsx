@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MariachisPreciosPage() {
   return (
-    <div className="min-h-screen bg-black text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className="spector-root pt-20 min-h-screen bg-[#050609] text-[#F2F2F2] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto mb-6">
         <Link 
           href="/mariachis" 

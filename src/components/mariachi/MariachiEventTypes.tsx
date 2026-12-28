@@ -118,7 +118,7 @@ export default function MariachiEventTypes() {
           <Sparkles size={14} />
           EXPERIENCIAS A MEDIDA // COBERTURA INTEGRAL
         </div>
-        <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
+        <h2 className="text-3xl sm:text-5xl font-black font-sans uppercase text-white tracking-tight">
           ¿Qué Quieres Celebrar?
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
@@ -147,12 +147,12 @@ export default function MariachiEventTypes() {
       </div>
 
       {/* Tarjeta Detallada del Evento Seleccionado */}
-      <div className="rounded-3xl bg-[#07070b] border border-white/10 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xl">
+      <div className="rounded-3xl bg-[#050609] border border-white/10 p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-xl">
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/15 text-[#FFEEC8] text-[11px] font-mono uppercase">
             {selectedEvent.badge}
           </div>
-          <h3 className="text-2xl sm:text-4xl font-black font-syne uppercase text-white">
+          <h3 className="text-2xl sm:text-4xl font-black font-sans uppercase text-white">
             {selectedEvent.title}
           </h3>
           <p className="text-sm text-white/50 font-mono">
@@ -187,7 +187,7 @@ export default function MariachiEventTypes() {
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
             FORMACIÓN RECOMENDADA
           </span>
-          <h4 className="text-lg font-bold font-syne text-white">
+          <h4 className="text-lg font-bold font-sans text-white">
             {selectedEvent.recommendedPack}
           </h4>
           <p className="text-xs text-white/60 font-sans leading-relaxed">

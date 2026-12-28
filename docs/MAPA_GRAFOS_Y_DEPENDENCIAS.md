@@ -1,7 +1,7 @@
 # Mapa de Grafos y Dependencias — EAR OS (Bloque 7 · 2026-12-28)
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T21:46:51.979Z · HEAD `f79ae226`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T22:20:57.196Z · HEAD `e1979a72`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|

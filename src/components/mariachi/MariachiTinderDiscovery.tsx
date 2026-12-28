@@ -31,7 +31,7 @@ import { checkoutMariachiDeposit } from "@/app/actions/mariachiCheckoutActions";
  *
  * El CTA no es decorativo: recalcula la cotización con el motor determinista y
  * dispara la Server Action `checkoutMariachiDeposit` (Stripe (reserva segura) 100 €)
- * con el mismo hash SHA-256 que valida el servidor; si no coincide, el servidor
+ * con el mismo firma criptográfica que valida el servidor; si no coincide, el servidor
  * rechaza la sesión. El precio no se puede manipular desde el cliente.
  *
  * Navegación: flechas del teclado (← →), botones y gesto de arrastre táctil.
@@ -176,7 +176,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
           <Sparkles size={14} />
           Modo Descubrimiento
         </div>
-        <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
+        <h2 className="text-3xl sm:text-5xl font-black font-sans uppercase text-white tracking-tight">
           Desliza y Encuentra tu Formato
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans max-w-2xl">
@@ -227,7 +227,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
             </span>
           </div>
 
-          <h3 className="text-2xl sm:text-4xl font-black font-syne text-white leading-tight">
+          <h3 className="text-2xl sm:text-4xl font-black font-sans text-white leading-tight">
             {current.name}
           </h3>
 
@@ -247,7 +247,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
               Precio cerrado · IVA incluido
             </p>
-            <p className="text-3xl sm:text-4xl font-black font-syne text-[#FFEEC8]">
+            <p className="text-3xl sm:text-4xl font-black font-sans text-[#FFEEC8]">
               {EURO.format(current.totalGrossPrice)}
             </p>
           </div>
@@ -257,7 +257,7 @@ export default function MariachiTinderDiscovery(): React.ReactElement {
               onClick={() => void handleCheckout(current)}
               disabled={isLoading}
               aria-busy={isLoading}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FFEEC8] text-[#080807] text-sm font-bold font-syne uppercase tracking-wide hover:bg-[#f5c531] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-300 ease-out"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#FFEEC8] text-[#050609] text-sm font-bold font-sans uppercase tracking-wide hover:bg-[#f5c531] disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-300 ease-out"
             >
               {isLoading ? (
                 <Loader2 size={16} className="animate-spin" />

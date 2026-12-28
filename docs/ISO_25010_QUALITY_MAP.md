@@ -3,7 +3,7 @@
 > **Regla rectora:** Cada característica se apoya exclusivamente en evidencia ejecutable verificada el `2026-12-28` sobre `HEAD c2c7b937b386eb0f5d47fa95f439058cf20bb93e`. No es un certificado externo; los fallos reales y las deudas se exponen literalmente.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T21:46:51.979Z · HEAD `f79ae226`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T22:20:57.196Z · HEAD `e1979a72`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|

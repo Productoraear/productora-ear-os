@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T21:46:50.692Z",
-  "execution_duration_ms": 701.23,
+  "generated_at": "2026-12-28T22:20:55.643Z",
+  "execution_duration_ms": 1293.85,
   "stats": {
     "total_nodes": 870,
     "total_edges": 712,
@@ -6323,7 +6323,7 @@
       "name": "/mariachis",
       "type": "route",
       "path": "src/app/(public)/mariachis/page.tsx",
-      "integrityHash": "ae9fbd61843fb506",
+      "integrityHash": "cffc86def38d5a4c",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis",
@@ -6337,7 +6337,7 @@
       "name": "/mariachis/precios",
       "type": "route",
       "path": "src/app/(public)/mariachis/precios/page.tsx",
-      "integrityHash": "25e8708bad326564",
+      "integrityHash": "c38cc985edffbf14",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/precios",
@@ -6351,7 +6351,7 @@
       "name": "/mariachis/precios/[municipio]",
       "type": "route",
       "path": "src/app/(public)/mariachis/precios/[municipio]/page.tsx",
-      "integrityHash": "416c0c61d06b25b2",
+      "integrityHash": "500a2369506aed6f",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/precios/[municipio]",
@@ -6365,7 +6365,7 @@
       "name": "/mariachis/red/[provincia]",
       "type": "route",
       "path": "src/app/(public)/mariachis/red/[provincia]/page.tsx",
-      "integrityHash": "b70b77fcbec729df",
+      "integrityHash": "f0ab64325c064e1c",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/red/[provincia]",
@@ -6379,7 +6379,7 @@
       "name": "/mariachis/tracking",
       "type": "route",
       "path": "src/app/(public)/mariachis/tracking/page.tsx",
-      "integrityHash": "cf240a07a251dbe2",
+      "integrityHash": "bb0fb5b622bd6d9b",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/tracking",
@@ -6393,7 +6393,7 @@
       "name": "/mariachis/unirse",
       "type": "route",
       "path": "src/app/(public)/mariachis/unirse/page.tsx",
-      "integrityHash": "742758453a64bccc",
+      "integrityHash": "75414f787cfae339",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/unirse",
@@ -6407,7 +6407,7 @@
       "name": "/mariachis/[provincia]",
       "type": "route",
       "path": "src/app/(public)/mariachis/[provincia]/page.tsx",
-      "integrityHash": "312170ca7c9c5d48",
+      "integrityHash": "6dda295923db918f",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mariachis/[provincia]",

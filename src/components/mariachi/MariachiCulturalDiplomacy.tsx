@@ -14,7 +14,7 @@ import {
  * patrimonio vivo — sin marketing vacío.
  *
  * Regla de oro: sin promesas falsas. Solo contratos menores reales (Art. 118
- * LCSP), facturación FACe y el protocolo acústico por contexto del SSOT.
+ * LCSP), facturación FACe y el protocolo acústico por contexto oficial.
  */
 
 interface AudienceTier {
@@ -99,7 +99,7 @@ export default function MariachiCulturalDiplomacy() {
                     <Globe2 size={14} />
                     Diplomacia Cultural · Soft Power · Hermanamiento
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
+                <h2 className="text-3xl sm:text-5xl font-black font-sans uppercase text-white tracking-tight">
                     Del Escenario a la <span className="text-[#FFEEC8]">Marca País</span>
                 </h2>
                 <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
@@ -110,11 +110,11 @@ export default function MariachiCulturalDiplomacy() {
             </div>
 
             {/* Manifiesto de lo que NO hacemos (realismo) */}
-            <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8">
+            <div className="rounded-3xl bg-[#050609] border border-white/10 p-6 md:p-8">
                 <div className="flex items-start gap-3">
                     <ScrollText size={20} className="text-[#FFEEC8] shrink-0 mt-1" />
                     <div className="space-y-2 text-sm text-white/70">
-                        <h3 className="font-bold font-syne text-white text-base">Nuestra doctrina de dato verificado en el sector público</h3>
+                        <h3 className="font-bold font-sans text-white text-base">Nuestra doctrina de dato verificado en el sector público</h3>
                         <p>
                             No prometemos despachos en minutos ni cifras sin fuente. Cada propuesta institucional nace de un
                             presupuesto desglosado validado con 2-3 proveedores reales, del rider acústico que corresponde al
@@ -128,14 +128,14 @@ export default function MariachiCulturalDiplomacy() {
                 {TIERS.map((t) => (
                     <div
                         key={t.id}
-                        className="rounded-3xl bg-[#060609] border border-white/10 hover:border-[#FFEEC8]/40 p-6 md:p-8 flex flex-col justify-between space-y-5 transition-all duration-300"
+                        className="rounded-3xl bg-[#0D0F14] border border-white/10 hover:border-[#FFEEC8]/40 p-6 md:p-8 flex flex-col justify-between space-y-5 transition-all duration-300"
                     >
                         <div className="space-y-3">
                             <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                                 {t.icon}
                                 {t.audience}
                             </span>
-                            <h3 className="text-lg sm:text-xl font-black font-syne uppercase text-white">{t.title}</h3>
+                            <h3 className="text-lg sm:text-xl font-black font-sans uppercase text-white">{t.title}</h3>
                             <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed">{t.text}</p>
                             <ul className="space-y-2 pt-1">
                                 {t.bullets.map((b) => (

@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-28T19:22:37.174Z",
+  "auditedAt": "2026-12-28T22:04:43.428Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -23,7 +23,7 @@
     "violations": 18,
     "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 270
+    "warnings": 271
   },
   "verdict": "FAIL",
   "violations": [
@@ -1325,6 +1325,13 @@
       "file": "src/app/(public)/mapa-web/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+    },
+    {
+      "route": "/mariachis",
+      "surface": "public",
+      "file": "src/app/(public)/mariachis/page.tsx",
+      "code": "CANONICAL_ABSENT",
+      "detail": "sin alternates.canonical"
     },
     {
       "route": "/mariachis/precios",
@@ -5260,7 +5267,7 @@
       "descriptionLength": 143,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com/mariachis",
+      "canonical": null,
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []

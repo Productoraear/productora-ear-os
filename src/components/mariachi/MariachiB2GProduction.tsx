@@ -61,7 +61,7 @@ export default function MariachiB2GProduction() {
           <Landmark size={14} />
           Ayuntamientos · Ferias · Fiestas Patronales
         </div>
-        <h2 className="text-3xl sm:text-5xl font-black font-syne uppercase text-white tracking-tight">
+        <h2 className="text-3xl sm:text-5xl font-black font-sans uppercase text-white tracking-tight">
           Del Mariachi a la Producción Integral
         </h2>
         <p className="text-sm sm:text-base text-white/60 font-sans">
@@ -72,9 +72,9 @@ export default function MariachiB2GProduction() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {PRODUCTION_TIERS.map((t) => (
-          <div key={t.id} className="rounded-3xl bg-[#060609] border border-white/10 p-6 flex flex-col justify-between">
+          <div key={t.id} className="rounded-3xl bg-[#0D0F14] border border-white/10 p-6 flex flex-col justify-between">
             <div className="space-y-3">
-              <h3 className="text-lg font-bold font-syne text-white">{t.name}</h3>
+              <h3 className="text-lg font-bold font-sans text-white">{t.name}</h3>
               <p className="text-xs text-white/50">{t.scope}</p>
               <div className="text-2xl font-black font-mono text-[#FFEEC8]">
                 {fmt(t.rangeEUR[0])} – {fmt(t.rangeEUR[1])} €
@@ -90,9 +90,9 @@ export default function MariachiB2GProduction() {
         ))}
       </div>
 
-      <div className="rounded-3xl bg-[#050508] border border-white/10 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="rounded-3xl bg-[#050609] border border-white/10 p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-3">
-          <h3 className="text-lg font-bold font-syne text-white flex items-center gap-2">
+          <h3 className="text-lg font-bold font-sans text-white flex items-center gap-2">
             <FileText size={18} className="text-[#FFEEC8]" /> Referencias de mercado para la memoria del expediente
           </h3>
           <table className="w-full text-xs font-mono">

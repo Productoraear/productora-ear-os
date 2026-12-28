@@ -39,30 +39,30 @@ export default function MariachiRepertoireSelector({
   };
 
   return (
-    <div className="rounded-[2rem] border border-[#FFEEC8]/20 bg-[#080807] p-6 md:p-8 space-y-6 overflow-x-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+    <div className="rounded-[2px] border border-white/15 bg-[#050609] p-6 md:p-8 space-y-6 overflow-x-hidden text-[#F2F2F2]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
+          <div className="spector-mono flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
             <Music size={14} />
             Repertorio Interactivo Personalizado
           </div>
-          <h3 className="text-xl font-bold text-white font-syne mt-1">
+          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white mt-1">
             Selecciona las Canciones de tu Evento
           </h3>
-          <p className="text-xs text-white/50 mt-0.5">
+          <p className="text-xs text-[#ADADAD] mt-0.5">
             Seleccionadas: <strong className="text-[#FFEEC8]">{selectedSongIds.length}</strong> / {maxSelectable} recomendadas
           </p>
         </div>
 
         <div className="relative">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" aria-hidden="true" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ADADAD]" aria-hidden="true" />
           <input
             type="text"
             placeholder="Buscar tema o compositor..."
             aria-label="Buscar tema o compositor"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full sm:w-64 rounded-xl border border-white/10 bg-white/5 pl-9 pr-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#FFEEC8] focus:outline-none"
+            className="w-full sm:w-64 rounded-[2px] border border-white/15 bg-[#0D0F14] pl-9 pr-3 py-2 text-xs text-white placeholder-[#ADADAD] focus:border-[#E5412D] focus:outline-none"
           />
         </div>
       </div>
@@ -72,12 +72,14 @@ export default function MariachiRepertoireSelector({
         {categories.map((cat) => (
           <button
             key={cat}
+            type="button"
             onClick={() => setFilterCategory(cat)}
             aria-pressed={filterCategory === cat}
-            className={`px-3 py-2.5 min-h-[44px] rounded-lg text-[10px] font-mono uppercase tracking-wider transition-all cursor-pointer ${filterCategory === cat
-                ? 'bg-[#FFEEC8] text-black font-bold shadow-lg shadow-[#FFEEC8]/20'
-                : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/5'
-              }`}
+            className={`spector-mono px-3 py-2.5 min-h-[44px] rounded-[2px] text-[11px] uppercase tracking-wider transition-colors duration-[280ms] cursor-pointer ${
+              filterCategory === cat
+                ? 'bg-[#E5412D] text-white font-semibold'
+                : 'bg-[#0D0F14] text-[#ADADAD] hover:text-white border border-white/10'
+            }`}
           >
             {cat}
           </button>

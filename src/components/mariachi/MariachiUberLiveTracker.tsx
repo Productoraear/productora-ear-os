@@ -31,7 +31,7 @@ const UberFleetVisualizer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[620px] sm:h-[700px] rounded-3xl bg-[#050508] border border-white/10 flex flex-col items-center justify-center gap-3 text-xs font-mono text-zinc-400">
+      <div className="w-full h-[620px] sm:h-[700px] rounded-3xl bg-[#050609] border border-white/10 flex flex-col items-center justify-center gap-3 text-xs font-mono text-zinc-400">
         <RefreshCw size={22} className="text-[#FFEEC8] animate-spin" />
         <span>Cargando cartografía GPS HD y radar Uber de Mariachis...</span>
       </div>
@@ -130,14 +130,14 @@ export default function MariachiUberLiveTracker({
   return (
     <div id="ver-por-donde-va" className="space-y-6">
       {/* CABECERA UBER TRACKING SINCRONIZADA CON EL PACK ELEGIDO */}
-      <div className="rounded-[2rem] border border-[#FFEEC8]/30 bg-[#050508] p-6 md:p-8 space-y-6">
+      <div className="rounded-[2rem] border border-[#FFEEC8]/30 bg-[#050609] p-6 md:p-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-[0.25em]">
               <Compass size={13} className={isRunning ? 'animate-spin' : ''} />
               RADAR UBER EN VIVO // VER POR DÓNDE VA TU MARIACHI
             </div>
-            <h3 className="text-xl sm:text-2xl font-black font-syne uppercase text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-black font-sans uppercase text-white tracking-tight">
               Seguimiento GPS en Tiempo Real: {quote.format.name}
             </h3>
             <p className="text-xs text-white/60 font-sans">
@@ -151,7 +151,7 @@ export default function MariachiUberLiveTracker({
             <button
               type="button"
               onClick={() => setIsRunning((prev) => !prev)}
-              className="px-5 py-3 min-h-[44px] rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-syne font-black text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
+              className="px-5 py-3 min-h-[44px] rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-sans font-black text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-[#FFEEC8]/20 cursor-pointer"
             >
               {isRunning ? <RefreshCw size={15} className="animate-spin" /> : <Play size={15} />}
               <span>{isRunning ? 'Pausar Simulación GPS' : 'Ver por dónde va en vivo'}</span>

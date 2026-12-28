@@ -25,7 +25,7 @@ export default async function TrackingPage({ searchParams }: TrackingPageProps) 
   const leadId = params.lead || "LEAD-DEMO";
 
   return (
-    <div className="min-h-screen bg-black text-white py-10 px-4 sm:px-6 lg:px-8">
+    <div className="spector-root pt-20 min-h-screen bg-[#050609] text-[#F2F2F2] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
         
         {/* Encabezado y Navegación */}

@@ -200,7 +200,7 @@ export default function MariachiJoinNetwork({
           <Globe2 size={14} />
           Centralita Nacional de Mariachis · Red de directores
         </div>
-        <h1 className="font-syne text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">
+        <h1 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">
           Cero Cuotas. Cero Leads Fríos. <br />
           <span className="text-[#FFEEC8]">80 % Directo a Tu Bolsillo.</span>
         </h1>
@@ -258,7 +258,7 @@ export default function MariachiJoinNetwork({
             <TrendingUp size={13} />
             Auditoría comparativa · 27/10/2026
           </span>
-          <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
+          <h2 className="font-sans text-3xl sm:text-4xl font-black uppercase text-white">
             Directorio de cuotas vs Centralita soberana
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto">
@@ -267,7 +267,7 @@ export default function MariachiJoinNetwork({
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#07070b] overflow-hidden">
+        <div className="rounded-3xl border border-white/10 bg-[#050609] overflow-hidden">
           <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-white/[0.03] border-b border-white/10 text-[10px] font-mono uppercase tracking-[0.25em] text-white/50">
             <span className="col-span-3">Concepto</span>
             <span className="col-span-4">Directorio tradicional</span>
@@ -310,7 +310,7 @@ export default function MariachiJoinNetwork({
         </p>
       </section>
 
-      {/* 3. ECONOMÍA REAL: TARIFAS SSOT Y pago directo transparente */}
+      {/* 3. ECONOMÍA REAL: TARIFAS OFICIALES Y pago directo transparente */}
       <section id="economia" className="space-y-6 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
@@ -318,7 +318,7 @@ export default function MariachiJoinNetwork({
               <Wallet size={13} />
               Tarifas oficiales garantizadas
             </span>
-            <h2 className="font-syne text-3xl sm:text-4xl font-black uppercase text-white">
+            <h2 className="font-sans text-3xl sm:text-4xl font-black uppercase text-white">
               Lo que cobra el cliente, sin regateo
             </h2>
           </div>
@@ -342,10 +342,10 @@ export default function MariachiJoinNetwork({
                   {format.members} {format.members === 1 ? 'músico' : 'músicos'}
                 </span>
               </div>
-              <h3 className="font-syne text-base font-bold uppercase text-white leading-tight">
+              <h3 className="font-sans text-base font-bold uppercase text-white leading-tight">
                 {format.name}
               </h3>
-              <p className="font-syne text-3xl font-black text-[#FFEEC8]">{euro(format.basePrice)}</p>
+              <p className="font-sans text-3xl font-black text-[#FFEEC8]">{euro(format.basePrice)}</p>
               <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">
                 Depósito {euro(format.depositAmount)} · deducible
               </p>
@@ -356,7 +356,7 @@ export default function MariachiJoinNetwork({
 
         <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 font-syne text-lg font-bold uppercase text-white">
+            <h3 className="flex items-center gap-2 font-sans text-lg font-bold uppercase text-white">
               <Zap size={16} className="text-[#FFEEC8]" />
               pago directo transparente 80 / 10 / 10
             </h3>
@@ -408,14 +408,14 @@ export default function MariachiJoinNetwork({
       </section>
 
       {/* 4. FLUJO DE 60 SEGUNDOS */}
-      <section className="rounded-3xl bg-[#07070b] border border-white/10 p-6 sm:p-8 space-y-6">
+      <section className="rounded-3xl bg-[#050609] border border-white/10 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
               <Zap size={13} />
               Despacho matemático
             </span>
-            <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
+            <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
               De la consulta al depósito en 4 pasos
             </h2>
           </div>
@@ -449,13 +449,13 @@ export default function MariachiJoinNetwork({
       </section>
 
       {/* 5. RECLAMACIÓN DE PERFIL VERIFICADO */}
-      <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#0d0d14] via-[#09090f] to-[#0d0d14] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#0d0d14] via-[#0D0F14] to-[#0d0d14] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
             <BadgeCheck size={14} />
             Reclamación de perfil · sin coste
           </span>
-          <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
+          <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
             ¿Diriges una agrupación? Reclama tu ficha oficial
           </h2>
           <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
@@ -507,7 +507,7 @@ export default function MariachiJoinNetwork({
       {/* 6. ALTA EN LA RED (ESCRITURA REAL) */}
       <section
         id="alta-red"
-        className="scroll-mt-24 rounded-[2.5rem] bg-[#080807] border border-[#FFEEC8]/30 shadow-2xl p-6 sm:p-10 relative overflow-hidden"
+        className="scroll-mt-24 rounded-[2.5rem] bg-[#050609] border border-[#FFEEC8]/30 shadow-2xl p-6 sm:p-10 relative overflow-hidden"
       >
         <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[#FFEEC8]/10 blur-[110px] pointer-events-none" />
 
@@ -517,7 +517,7 @@ export default function MariachiJoinNetwork({
               <Users size={13} />
               Alta en la red nacional
             </span>
-            <h2 className="font-syne text-2xl sm:text-3xl font-black uppercase text-white">
+            <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
               Conecta tu agrupación a la Centralita
             </h2>
             <p className="text-xs text-white/55 leading-relaxed">
@@ -529,7 +529,7 @@ export default function MariachiJoinNetwork({
           {status === 'done' ? (
             <div className="rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8] p-6 sm:p-8 text-center space-y-4">
               <CheckCircle2 size={40} className="mx-auto text-[#FFEEC8]" aria-hidden="true" />
-              <h3 className="font-syne text-xl font-bold text-white">Alta registrada</h3>
+              <h3 className="font-sans text-xl font-bold text-white">Alta registrada</h3>
               <p className="text-xs text-white/70 leading-relaxed">{feedback}</p>
               {receipt ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono text-left">
@@ -714,7 +714,7 @@ export default function MariachiJoinNetwork({
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full min-h-[50px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-60 disabled:cursor-wait text-black font-black font-syne uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all duration-300 ease-out shadow-xl shadow-[#FFEEC8]/20"
+              className="w-full min-h-[50px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-60 disabled:cursor-wait text-black font-black font-sans uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all duration-300 ease-out shadow-xl shadow-[#FFEEC8]/20"
             >
               <Send size={16} aria-hidden="true" />
               {status === 'sending' ? 'Registrando alta…' : 'Activar mi perfil en la red'}

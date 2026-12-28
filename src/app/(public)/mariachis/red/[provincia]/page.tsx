@@ -179,14 +179,14 @@ export default async function MariachiNetworkPlazaPage({
     };
 
     return (
-        <main className="w-full overflow-x-hidden bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
+        <main className="spector-root pt-20 w-full overflow-x-hidden bg-[#050609] text-[#F2F2F2] selection:bg-[#E5412D] selection:text-white">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
             {/* Barra contextual */}
-            <div className="w-full border-b border-white/10 bg-[#07070b]/90 px-6 py-2.5 sticky top-0 z-40 backdrop-blur-md">
+            <div className="w-full border-b border-white/10 bg-[#050609]/90 px-6 py-2.5 sticky top-0 z-40 backdrop-blur-md">
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 font-mono text-xs">
                     <Link
                         href="/mariachis"
@@ -215,7 +215,7 @@ export default async function MariachiNetworkPlazaPage({
                         <Music size={13} aria-hidden="true" />
                         Plaza de red · {market.name}
                     </p>
-                    <h1 className="mt-6 font-syne text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
+                    <h1 className="mt-6 font-sans text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
                         Tu grupo en {market.name},
                         <span className="block text-[#FFEEC8]">
                             sin pagar por adelantado.
@@ -247,7 +247,7 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="cuenta" className="mb-16">
                     <h2
                         id="cuenta"
-                        className="mb-6 font-syne text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-6 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
                     >
                         La cuenta que nadie te hace
                     </h2>
@@ -256,7 +256,7 @@ export default async function MariachiNetworkPlazaPage({
                             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
                                 Modelo de cuota fija
                             </p>
-                            <p className="mt-3 font-syne text-3xl font-black text-[#E5412D]">
+                            <p className="mt-3 font-sans text-3xl font-black text-[#E5412D]">
                                 {euro(offer.observedAnnualCostEur)}
                             </p>
                             <p className="mt-2 text-sm leading-relaxed text-white/60">
@@ -272,7 +272,7 @@ export default async function MariachiNetworkPlazaPage({
                             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
                                 Centralita de Mariachis
                             </p>
-                            <p className="mt-3 font-syne text-3xl font-black text-[#FFEEC8]">
+                            <p className="mt-3 font-sans text-3xl font-black text-[#FFEEC8]">
                                 {euro(offer.fixedAnnualCostEur)} fijos
                             </p>
                             <p className="mt-2 text-sm leading-relaxed text-white/60">
@@ -308,7 +308,7 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="recibes" className="mb-16">
                     <h2
                         id="recibes"
-                        className="mb-6 font-syne text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-6 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
                     >
                         Qué recibes desde el minuto uno
                     </h2>
@@ -324,7 +324,7 @@ export default async function MariachiNetworkPlazaPage({
                                     aria-hidden="true"
                                 />
                                 <div>
-                                    <p className="font-syne text-sm font-bold text-white">
+                                    <p className="font-sans text-sm font-bold text-white">
                                         {line.label}
                                         {line.valueEur !== null ? (
                                             <span className="ml-2 font-mono text-[11px] font-normal text-white/40">
@@ -345,7 +345,7 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="formatos" className="mb-16">
                     <h2
                         id="formatos"
-                        className="mb-2 font-syne text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-2 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
                     >
                         Lo que cobra el cliente en {market.name}
                     </h2>
@@ -409,7 +409,7 @@ export default async function MariachiNetworkPlazaPage({
 
                 {/* CTA */}
                 <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-b from-[#FFEEC8]/10 to-transparent p-8 backdrop-blur-md sm:p-10">
-                    <h2 className="font-syne text-2xl font-black tracking-tight sm:text-3xl">
+                    <h2 className="font-sans text-2xl font-black tracking-tight sm:text-3xl">
                         Dos formas de entrar. Elige la tuya.
                     </h2>
                     <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/60">
