@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-28T09:55:10.389Z",
+  "checkedAt": "2026-12-28T12:16:36.016Z",
   "baseUrl": "https://www.productoraear.com",
   "backendProbes": {
     "health": {
       "status": 200,
-      "buildSha": "c2c7b937b386eb0f5d47fa95f439058cf20bb93e",
+      "buildSha": "8d25f39175ee00e187deaf2a9fa7550d43a0ad84",
       "ssotHash": "cce29f65cdf74dfde75f2f6d4162559bf1fb024116cdfaecb47776e4b3ccbc8f",
       "ok": true,
       "cronConfigured": true
@@ -40,20 +40,26 @@
       "noSigStatus": 400,
       "noSigCode": "WEBHOOK_SIGNATURE_MISSING",
       "forgedSigStatus": 400,
-      "forgedSigCode": "WEBHOOK_SECRET_MISSING"
+      "forgedSigCode": "WEBHOOK_SIGNATURE_INVALID"
     },
     "whatsappConcierge": {
       "status": 403,
-      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T09:55:11.494Z\",\"detail\":\"hub.verify_token no coincide.\",\"endpoint\":\"whatsapp-concierge\",\"operation\":\"verify\"}"
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:16:37.093Z\",\"detail\":\"hub.verify_token no coincide.\",\"endpoint\":\"whatsapp-concierge\",\"operation\":\"verify\"}"
     },
     "n8nDispatch": {
       "status": 401,
-      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T09:55:11.540Z\",\"error\":\"Orden no aceptada (SIGNATURE_MISMATCH).\"}"
+      "bodyPreview": "{\"ok\":false,\"probed\":true,\"source\":\"live\",\"mode\":\"REAL\",\"checkedAt\":\"2026-12-28T12:16:37.137Z\",\"error\":\"Orden no aceptada (SIGNATURE_MISMATCH).\"}"
     },
     "n8nExternalHealthz": {
       "status": 200,
       "error": null,
-      "latencyMs": 133
+      "latencyMs": 111
+    },
+    "n8nCascadeWebhook": {
+      "status": 200,
+      "active": true,
+      "latencyMs": 2653,
+      "bodyPreview": "{\"ok\":true,\"workflow\":\"call-center-intake\",\"leadId\":\"ear-1798460199899\",\"receivedAt\":\"2026-12-28T12:16:39.899Z\"}"
     }
   },
   "chatFunnel": {
@@ -61,10 +67,13 @@
       {
         "user": "Hola, organizo una boda en Toledo",
         "status": 200,
-        "agentUsed": "logistics-pricer",
-        "replyPreview": "¡Enhorabuena por vuestra boda en Toledo! Es un entorno maravilloso para un día tan especial. \n\nPara asegurar que todo salga perfecto y comprobar la agenda real con total precisión, ¿qué fecha tenéis en mente para el enlace?\n\n**Desglose determinista oficial:**\n",
-        "actionLinksCount": 0,
-        "actionLinkHrefs": [],
+        "agentUsed": "concierge-guided-slots",
+        "replyPreview": "Perfecto, ya tengo anotado: Boda · Toledo.\n\n¿Qué fecha aproximada tenéis prevista?",
+        "actionLinksCount": 2,
+        "actionLinkHrefs": [
+          "/presupuesto?provincia=Toledo&evento=boda",
+          "/proveedores?provincia=Toledo"
+        ],
         "slots": {
           "currentPath": "/",
           "vertical": "BODAS",
@@ -112,12 +121,13 @@
       {
         "user": "Busco fotografía y finca, no quiero solista",
         "status": 200,
-        "agentUsed": "omni-supervisor-daemon",
-        "replyPreview": "Tomamos nota: nada de solistas y nos centramos exclusivamente en encontrar la finca perfecta y la cobertura fotográfica ideal para vuestros 130 invitados en Toledo el 18 de julio de 2027. Para asegurar que la agenda esté disponible y coordinar cada detalle vis",
-        "actionLinksCount": 2,
+        "agentUsed": "concierge-guided-slots",
+        "replyPreview": "Perfecto, ya tengo anotado: Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Fotografía, Finca.\n\n¿Hasta qué hora aproximada tenéis previsto cerrar y qué presupuesto orientativo manejáis?",
+        "actionLinksCount": 3,
         "actionLinkHrefs": [
-          "/proveedores?categoria=musica&q=acustico",
-          "/presupuesto"
+          "/proveedores?provincia=Toledo&categoria=fotografia",
+          "/proveedores?provincia=Toledo&categoria=fincas",
+          "/presupuesto?provincia=Toledo&fecha=2027-07-18&pax=130&evento=boda&servicios=fotografia%2Cfincas"
         ],
         "slots": {
           "currentPath": "/",
@@ -130,11 +140,10 @@
           "endTime": null,
           "budgetEur": null,
           "services": [
-            "Música",
             "Fotografía",
             "Finca"
           ],
-          "explicitSolistaRequested": true
+          "explicitSolistaRequested": false
         },
         "hasRawMarkdownLink": false,
         "hasMaitre": false,
@@ -144,15 +153,12 @@
         "user": "¿Qué opciones tenéis?",
         "status": 200,
         "agentUsed": "concierge-guided-slots",
-        "replyPreview": "Con tus datos guardados (Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Música, Fotografía, Finca), puedes avanzar de dos formas sin empezar de cero:\n1. **Pack coordinado** (combinando Música + Fotografía + Finca bajo un mismo presupuesto ajustado a t",
-        "actionLinksCount": 6,
+        "replyPreview": "Con tus datos guardados (Boda · Toledo · 2027-07-18 · 130 invitados · servicios: Fotografía, Finca), puedes avanzar de dos formas sin empezar de cero:\n1. **Pack coordinado** (combinando Fotografía + Finca bajo un mismo presupuesto ajustado a tu horquilla).\n2. ",
+        "actionLinksCount": 3,
         "actionLinkHrefs": [
-          "/proveedores?provincia=Toledo&categoria=musica",
           "/proveedores?provincia=Toledo&categoria=fotografia",
           "/proveedores?provincia=Toledo&categoria=fincas",
-          "/presupuesto?provincia=Toledo&fecha=2027-07-18&pax=130&evento=boda&servicios=musica%2Cfotografia%2Cfincas",
-          "/reservar/solista?date=2027-07-18&city=Toledo",
-          "/proveedores/vi-edos-cigarral-santa-mar-a"
+          "/presupuesto?provincia=Toledo&fecha=2027-07-18&pax=130&evento=boda&servicios=fotografia%2Cfincas"
         ],
         "slots": {
           "currentPath": "/",
@@ -165,20 +171,21 @@
           "endTime": null,
           "budgetEur": null,
           "services": [
-            "Música",
             "Fotografía",
             "Finca"
           ],
-          "explicitSolistaRequested": true
+          "explicitSolistaRequested": false
         },
         "hasRawMarkdownLink": false,
         "hasMaitre": false,
-        "hasSolistaBias": true
+        "hasSolistaBias": false
       }
     ],
     "checks": {
       "allHttp200": true,
-      "noSolistaBiasAfterTurn3": false,
+      "turn1Guided": true,
+      "turn3NegatedOk": true,
+      "noSolistaBiasAfterTurn3": true,
       "noMaitreLeak": true,
       "persistedCityOrDate": true
     }
@@ -350,7 +357,7 @@
     }
   ],
   "providerDetail": {
-    "href": "/proveedores/089178e5-23be-4466-9aa6-3734593f2980",
+    "href": "/proveedores/2ec45e5c-8be5-4807-817d-5c9cfd4262cd",
     "hasSticky": true,
     "hasCentralita": true,
     "hasDepositPct": true,
@@ -358,7 +365,12 @@
     "hasAddBtn": true,
     "cartCountAfterAdd": "TU EVENTO (1)"
   },
-  "consoleErrors": [],
+  "consoleErrors": [
+    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/api/editor/save?pathname=%2Fpresupuesto",
+    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/?_rsc=AtK_ho_8dV4v_ihE",
+    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/proveedores?_rsc=AtK_ho_8dV4v_ihE",
+    "[DESKTOP] Failed to load resource: the server responded with a status of 502 () @ https://www.productoraear.com/vimume?_rsc=AtK_ho_8dV4v_ihE"
+  ],
   "summary": {
     "passed": 39,
     "failed": 1

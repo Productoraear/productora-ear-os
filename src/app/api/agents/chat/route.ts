@@ -1059,17 +1059,40 @@ export async function POST(req: Request): Promise<NextResponse> {
     // derivando a Consulta Previa de Logística en Centralita +34 693 693 048 sin precios inventados.
     const islandEvalEarly = evaluateIslandTerritory(message);
     if (islandEvalEarly.isIslandTerritory) {
+      const cleanIslandMatch =
+        /\b(tenerife|gran\s+canaria|lanzarote|fuerteventura|la\s+palma|la\s+gomera|el\s+hierro|las\s+palmas|santa\s+cruz\s+de\s+tenerife|mallorca|menorca|ibiza|eivissa|formentera|palma)\b/i.exec(
+          message,
+        );
+      const cleanDestination = cleanIslandMatch
+        ? cleanIslandMatch[1]
+            .replace(/\s+/g, ' ')
+            .replace(/\b\w/g, (c) => c.toUpperCase())
+        : (islandEvalEarly.archipelago ?? 'Islas');
+      const cleanIslandWaUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+        `Hola Productora EAR, necesito consulta previa de logística y traslado en ${cleanDestination} para mi evento.`,
+      )}`;
+      const islandPayload = {
+        ...islandEvalEarly,
+        centralitaWaUrl: cleanIslandWaUrl,
+      };
       return NextResponse.json({
         success: true,
         ok: true,
         reply:
           `**${islandEvalEarly.headline}**\n\n` +
           `${islandEvalEarly.message}\n\n` +
-          `No activamos reserva instantánea ni tarifas automáticas en ${islandEvalEarly.archipelago} para confirmar vuelos, transporte técnico y equipo local con precisión.\n\n` +
-          `[💬 Solicitar Consulta Previa de Logística (${CENTRALITA_EAR_OS}) ➔](${islandEvalEarly.centralitaWaUrl})`,
+          `No activamos reserva instantánea ni tarifas automáticas en ${cleanDestination} para confirmar vuelos, transporte técnico y equipo local con precisión.\n\n` +
+          `[💬 Solicitar Consulta Previa de Logística (${CENTRALITA_EAR_OS}) ➔](${cleanIslandWaUrl})`,
+        actionLinks: [
+          {
+            label: `Consulta previa logística (${cleanDestination})`,
+            href: cleanIslandWaUrl,
+            kind: 'whatsapp',
+          },
+        ],
         agentUsed: 'island-logistics-guard',
         replySource: 'deterministic_fallback',
-        islandTerritory: islandEvalEarly,
+        islandTerritory: islandPayload,
         latencyMs: Date.now() - startedAt,
         traces: [],
       });
@@ -1193,6 +1216,11 @@ export async function POST(req: Request): Promise<NextResponse> {
       /\b(pack|packs|pieza\s+a\s+pieza|uno\s+a\s+uno|carrito|quiero\s+pagar|pagar\s+ya|stripe|enlace\s+directo|cerrar|formalizar)\b/i.test(
         message,
       );
+    const wantsRecommendation =
+      /\b(recomiend|recomendaci[oó]n|sugier|aconsej|prop[oó]n|qu[eé]\s+(?:me\s+)?conviene|c[oó]mo\s+(?:lo\s+)?organizo|siguiente\s+paso)\b/i.test(
+        message,
+      ) &&
+      (Boolean(bookingSlots.city) || Boolean(bookingSlots.date) || bookingSlots.services.length > 0);
     const isInitialEventGreeting =
       mergedRawHistory.length === 0 &&
       !asksClosedQuote &&
@@ -1222,7 +1250,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       !isEzkertzaFichaContext &&
       !mentionsEdwinEntity &&
       !isDirectSingleMariachiPriceLookup &&
-      (hasRichMultiTurnSlots || wantsPacksPiecesOrPay || isInitialEventGreeting)
+      (hasRichMultiTurnSlots || wantsPacksPiecesOrPay || wantsRecommendation || isInitialEventGreeting)
     ) {
       const guided = buildGuidedReplyFromSlots({
         slots: bookingSlots,

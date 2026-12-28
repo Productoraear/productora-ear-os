@@ -3,7 +3,7 @@
 > Documento vivo sincronizado automáticamente por `node scripts/sync_ear_docs_and_graphs.cjs` al cierre de cada bloque.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T12:02:55.293Z · HEAD `f75ce69f`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T12:36:05.384Z · HEAD `8d25f391`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
@@ -15,7 +15,7 @@
 | SEO Metadata | `publicViolations=0, totalViolations=18, verdict=FAIL` |
 | CISQ Estructural | `files=896, maxCC=523, violations=407` |
 | Omega Rojo Scorecard | `20/20 VERDE` |
-| Última Sonda Live | `39/40 PASS (sha=c2c7b937)` |
+| Última Sonda Live | `39/40 PASS (sha=8d25f391)` |
 <!-- AUTO-SYNC:END -->
 
 ## 1. Estado de Cierre de Deuda (`DEBT-01` .. `DEBT-13`)

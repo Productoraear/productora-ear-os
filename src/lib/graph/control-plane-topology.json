@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T12:02:54.287Z",
-  "execution_duration_ms": 714.45,
+  "generated_at": "2026-12-28T12:36:04.663Z",
+  "execution_duration_ms": 655.45,
   "stats": {
     "total_nodes": 868,
     "total_edges": 712,
@@ -8938,7 +8938,7 @@
       "name": "/api/agents/chat",
       "type": "api",
       "path": "src/app/api/agents/chat/route.ts",
-      "integrityHash": "795dc095e84f4615",
+      "integrityHash": "a97de1fa3ab70ab5",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/agents/chat",

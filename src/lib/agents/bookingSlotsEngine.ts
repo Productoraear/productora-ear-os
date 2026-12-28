@@ -258,6 +258,57 @@ function extractServices(text: string): string[] {
   return found;
 }
 
+const SERVICE_CANONICAL_ALIASES: Record<string, string> = {
+  dj: 'DJ',
+  djs: 'DJ',
+  musica: 'Música',
+  'musica en directo': 'Música',
+  fotografia: 'Fotografía',
+  foto: 'Fotografía',
+  fotografo: 'Fotografía',
+  video: 'Fotografía',
+  videografo: 'Fotografía',
+  sonido: 'Sonido',
+  iluminacion: 'Sonido',
+  finca: 'Finca',
+  fincas: 'Finca',
+  salon: 'Finca',
+  restaurante: 'Finca',
+  espacio: 'Finca',
+  catering: 'Catering',
+  banquete: 'Catering',
+  coordinacion: 'Coordinación',
+  'wedding planner': 'Coordinación',
+};
+
+function normalizeServiceKey(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+export function normalizeServiceLabel(raw: string): string {
+  const key = normalizeServiceKey(raw);
+  return SERVICE_CANONICAL_ALIASES[key] ?? raw.trim();
+}
+
+export function dedupeServices(list: ReadonlyArray<string>): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const item of list) {
+    if (typeof item !== 'string' || !item.trim()) continue;
+    const canonical = normalizeServiceLabel(item);
+    const key = normalizeServiceKey(canonical);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    result.push(canonical);
+  }
+  return result;
+}
+
 export function mergeBookingSlots(params: {
   incomingSlots?: BookingSlotsInput | null;
   history: ReadonlyArray<{ role: 'user' | 'assistant'; content: string }>;
@@ -283,7 +334,7 @@ export function mergeBookingSlots(params: {
   let endTime = incoming.endTime ?? null;
   let budgetEur = incoming.budgetEur ?? null;
   let explicitSolistaRequested = Boolean(incoming.explicitSolistaRequested);
-  const serviceSet = new Set<string>(incoming.services ?? []);
+  const serviceList: string[] = dedupeServices(incoming.services ?? []);
 
   for (const txt of userTexts) {
     eventType = extractEventType(txt) ?? eventType;
@@ -294,19 +345,24 @@ export function mergeBookingSlots(params: {
     budgetEur = extractBudgetEur(txt) ?? budgetEur;
     const negatedHere = isSolistaNegated(txt);
     const cleanTxt = stripNegatedClauses(txt);
-    const cleanServices = extractServices(cleanTxt);
+    const cleanServices = dedupeServices(extractServices(cleanTxt));
     if (negatedHere) {
       explicitSolistaRequested = false;
       if (!cleanServices.includes('Música')) {
-        serviceSet.delete('Música');
+        for (let i = serviceList.length - 1; i >= 0; i -= 1) {
+          if (normalizeServiceKey(serviceList[i]) === 'musica') {
+            serviceList.splice(i, 1);
+          }
+        }
       }
     } else if (EXPLICIT_SOLISTA_REGEX.test(cleanTxt)) {
       explicitSolistaRequested = true;
     }
     for (const s of cleanServices) {
-      serviceSet.add(s);
+      serviceList.push(s);
     }
   }
+  const uniqueServices = dedupeServices(serviceList);
 
   const vertical: BookingVertical =
     currentPath.toLowerCase().startsWith('/b2g') || currentPath.toLowerCase().startsWith('/ayuntamientos')
@@ -323,7 +379,7 @@ export function mergeBookingSlots(params: {
   const wantsPayOrBook = /\b(pagar|quiero\s+pagar|stripe|carrito|cerrar|reservar\s+ya|enlace\s+directo|formalizar|bloquear)\b/i.test(
     params.currentMessage
   );
-  const filledCount = [eventType, city, date, guests, endTime, budgetEur, serviceSet.size > 0 ? 's' : null].filter(Boolean).length;
+  const filledCount = [eventType, city, date, guests, endTime, budgetEur, uniqueServices.length > 0 ? 's' : null].filter(Boolean).length;
   const leadTemp: LeadTemperature =
     wantsPayOrBook || (Boolean(city) && Boolean(date) && filledCount >= 4)
       ? 'HOT'
@@ -341,7 +397,7 @@ export function mergeBookingSlots(params: {
     guests,
     endTime,
     budgetEur,
-    services: [...serviceSet],
+    services: uniqueServices,
     explicitSolistaRequested,
   };
 }
@@ -467,7 +523,8 @@ export function buildSlotsSummaryLine(slots: BookingSlots): string {
   if (slots.guests) parts.push(`${slots.guests} invitados`);
   if (slots.endTime) parts.push(`cierre ${slots.endTime}`);
   if (slots.budgetEur) parts.push(`presupuesto ~${slots.budgetEur.toLocaleString('es-ES')} €`);
-  if (slots.services.length > 0) parts.push(`servicios: ${slots.services.join(', ')}`);
+  const cleanServices = dedupeServices(slots.services);
+  if (cleanServices.length > 0) parts.push(`servicios: ${cleanServices.join(', ')}`);
   return parts.join(' · ');
 }
 
@@ -522,6 +579,65 @@ export function buildGuidedReplyFromSlots(params: {
       `2. **Selección pieza a pieza** en nuestro catálogo filtrado${slots.city ? ` para ${slots.city}` : ''}, añadiendo cada proveedor a tu evento.\n\n` +
       `Usa los botones de abajo para abrir directamente cada categoría solicitada.`;
     return { reply, actionLinks };
+  }
+
+  const asksRecommendation =
+    /\b(recomiend|recomendaci[oó]n|sugier|aconsej|prop[oó]n|qu[eé]\s+(?:me\s+)?conviene|c[oó]mo\s+(?:lo\s+)?organizo|siguiente\s+paso|qu[eé]\s+hago)\b/i.test(
+      currentMessage,
+    );
+  const uniqueServices = dedupeServices(slots.services);
+  const hasCompleteBrief = Boolean(
+    slots.eventType &&
+      slots.city &&
+      slots.date &&
+      (slots.guests || slots.budgetEur) &&
+      uniqueServices.length > 0,
+  );
+
+  if (asksRecommendation || hasCompleteBrief) {
+    const budgetLink =
+      actionLinks.find((l) => l.kind === 'pack_configurator')?.href || '/presupuesto';
+    const orderWeight: Record<string, number> = {
+      Finca: 1,
+      Catering: 2,
+      Música: 3,
+      DJ: 4,
+      Sonido: 5,
+      Fotografía: 6,
+      Coordinación: 7,
+    };
+    const ordered = [...uniqueServices].sort(
+      (a, b) => (orderWeight[a] ?? 9) - (orderWeight[b] ?? 9),
+    );
+    const stepDescriptions: Record<string, string> = {
+      Finca: 'Primero confirma espacio y disponibilidad de fecha (marca horarios, aforo y montaje).',
+      Catering: 'Ajusta menú, alérgenos y tiempos de servicio sobre la fecha del espacio.',
+      Música: 'Coordina la música en directo según momento (ceremonia, cóctel o fiesta).',
+      DJ: 'Define franja de fiesta y equipo necesario para cerrar con energía.',
+      Sonido: 'Dimensiona microfonía y equipo técnico según el espacio y los invitados.',
+      Fotografía: 'Bloquea cobertura fotográfica/vídeo desde preparativos hasta fiesta.',
+      Coordinación: 'Unifica cronograma y proveedores bajo un solo responsable.',
+    };
+    const stepsLines =
+      ordered.length > 0
+        ? ordered
+            .map(
+              (s, idx) =>
+                `${idx + 1}. **${s}:** ${stepDescriptions[s] ?? `Selecciona proveedor de ${s.toLowerCase()} disponible para tu fecha.`}`,
+            )
+            .join('\n')
+        : '1. **Espacio y fecha:** asegura primero la finca o recinto.\n2. **Producción y servicios:** añade música, fotografía o sonido a tu evento según tu prioridad.';
+    const followUp = nextQuestion
+      ? `\n\nPara afinar aún más el cálculo: ${nextQuestion}`
+      : `\n\nPuedes abrir las categorías de abajo para añadir proveedores a **Tu Evento** o cerrar el presupuesto estimado directamente.`;
+
+    return {
+      reply:
+        `Con lo que me has contado (${summary}), te recomiendo este orden para cerrar sin solapes:\n` +
+        `${stepsLines}\n\n` +
+        `Tienes tu borrador listo para revisar en **[Configurar presupuesto](${budgetLink})**.${followUp}`,
+      actionLinks,
+    };
   }
 
   const reply = nextQuestion

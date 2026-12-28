@@ -64,7 +64,7 @@ export const SOVEREIGN_ARTISTS_ROSTER: readonly SovereignArtistItem[] = [
     formats: EDWIN_AGUDELO_POLYMORPHIC_FORMATS,
     rating: 5,
     reviews: 128,
-    genres: ['Rancheras de gala', 'Boleros S-Class', 'Baladas'],
+    genres: ['Rancheras de gala', 'Boleros de gala', 'Baladas'],
     signature:
       '25 años de oficio en escena, 37 macroconciertos internacionales y fundador de Productora EAR y VIMUME.',
     image: 'https://productoraear.com/images/brand/ear_logo_official_diamond.png',
@@ -102,7 +102,7 @@ export const SOVEREIGN_ARTISTS_ROSTER: readonly SovereignArtistItem[] = [
     reviews: 51,
     genres: ['Jazz selecto', 'Soul', 'Versiones orquestadas'],
     signature:
-      'Timbre aterciopelado para veladas corporativas, embajadas y celebraciones íntimas S-Class.',
+      'Timbre aterciopelado para veladas corporativas, embajadas y celebraciones íntimas de gala.',
     image: 'https://productoraear.com/images/brand/ear_logo_official_diamond.png',
     audioSample: '/audio/cuarteto-ebano-sample.mp3',
     verified: true,

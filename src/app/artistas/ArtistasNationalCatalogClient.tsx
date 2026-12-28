@@ -420,7 +420,7 @@ export default function ArtistasNationalCatalogClient() {
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono font-bold mb-1">
                 <Sparkles className="w-3 h-3" />
-                <span>COCKPIT S-CLASS · {total.toLocaleString()} AUDITADOS</span>
+                <span>CATÁLOGO VERIFICADO · {total.toLocaleString()} ARTISTAS</span>
               </div>
               <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-white uppercase italic tracking-tight font-syne">
                 Directorio Nacional de <span className="text-[#FFEEC8]">Artistas & Shows</span>
@@ -617,7 +617,7 @@ export default function ArtistasNationalCatalogClient() {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFEEC8] text-black text-[10px] sm:text-xs font-mono font-black tracking-wider uppercase shadow-md">
               <Award className="w-3.5 h-3.5 fill-black" />
-              <span>RÓSTER DE ÉLITE S-CLASS · ARTISTA EMBAJADOR & DIRECCIÓN TÉCNICA</span>
+              <span>RÓSTER OFICIAL · ARTISTA EMBAJADOR & DIRECCIÓN TÉCNICA</span>
             </div>
             <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#FFEEC8] bg-black/60 px-2.5 py-0.5 rounded-lg border border-[#FFEEC8]/30">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -813,7 +813,7 @@ export default function ArtistasNationalCatalogClient() {
                 <div className="space-y-1.5">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8] text-black text-[10px] font-mono font-black uppercase tracking-wider">
                     <Sparkles className="w-3 h-3 fill-black" />
-                    <span>Vertical Oficial S-Class · Red Nacional de Mariachis EAR OS</span>
+                    <span>Red Nacional de Mariachis · Productora EAR</span>
                   </div>
                   <h3 className="text-lg sm:text-2xl font-black text-white font-syne uppercase">
                     Cotizador & Despacho Inmediato de <span className="text-[#FFEEC8]">Mariachis en Directo</span>
@@ -1014,7 +1014,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
         {isMariachi && (
           <div className="absolute bottom-2.5 right-2.5 bg-[#FFEEC8] text-black text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider font-mono shadow-md flex items-center gap-1">
             <Sparkles className="w-3 h-3 fill-black" />
-            <span>Mariachi S-Class</span>
+            <span>Mariachi de Gala</span>
           </div>
         )}
 
@@ -1044,7 +1044,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
         </h3>
 
         <p className="text-xs text-slate-400 mb-3 line-clamp-2 min-h-[32px] font-light leading-relaxed">
-          {artist.description || 'Artista homologado con sonorización de alta fidelidad Bose y garantía de actuación S-Class.'}
+          {artist.description || 'Artista verificado con sonido profesional y garantía de actuación directa.'}
         </p>
 
         {/* INFO TÉCNICA */}
