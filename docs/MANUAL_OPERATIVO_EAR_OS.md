@@ -5,7 +5,7 @@
 > **Base de código:** `2.290` archivos TS/TSX · `355` páginas UI · `280` API routes · `116` modelos Prisma (`2026-12-28`).
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T18:34:52.860Z · HEAD `1d201697`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T19:22:39.293Z · HEAD `c5097c38`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|

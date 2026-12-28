@@ -7,6 +7,7 @@ interface SpectorRevealProps {
   readonly className?: string;
   readonly immediate?: boolean;
   readonly delayMs?: number;
+  readonly variant?: 'default' | 'sweep';
 }
 
 export function SpectorReveal({
@@ -14,6 +15,7 @@ export function SpectorReveal({
   className = '',
   immediate = false,
   delayMs = 0,
+  variant = 'default',
 }: SpectorRevealProps): React.JSX.Element {
   const ref = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState<boolean>(immediate);
@@ -82,7 +84,7 @@ export function SpectorReveal({
       data-spector-reveal="true"
       data-spector-revealed={revealed ? 'true' : 'false'}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`spector-reveal ${className}`}
+      className={`${variant === 'sweep' ? 'spector-sweep' : 'spector-reveal'} ${className}`}
     >
       {children}
     </div>

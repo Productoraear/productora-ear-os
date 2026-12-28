@@ -1757,11 +1757,12 @@ textarea::placeholder {
 
 .ear-public-media-item {
   transition:
-    filter 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s ease-out;
 }
 .ear-public-media-item[data-af-inview='false'] {
-  filter: blur(6px);
+  filter: blur(4px);
   opacity: 0.92;
 }
 .ear-public-media-item[data-af-inview='true'],
@@ -1871,6 +1872,10 @@ textarea::placeholder {
   --font-spector-sans: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), "Plus Jakarta Sans", sans-serif;
   --font-spector-mono: var(--font-fragment-mono, "Fragment Mono"), "Fragment Mono", monospace;
   --spector-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spector-sweep-duration: 1.2s;
+  --spector-micro-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --spector-micro-duration: 0.28s;
+  --spector-backdrop: blur(6px);
   font-family: var(--font-spector-sans);
 }
 
@@ -1896,6 +1901,20 @@ textarea::placeholder {
 }
 
 .spector-root .spector-reveal[data-spector-revealed="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spector-root .spector-sweep {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s ease-out,
+    transform var(--spector-sweep-duration) var(--spector-ease);
+  will-change: opacity, transform;
+}
+
+.spector-root .spector-sweep[data-spector-revealed="true"] {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1955,6 +1974,7 @@ textarea::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .spector-root .spector-odometer-track,
   .spector-root .spector-reveal,
+  .spector-root .spector-sweep,
   .spector-root .spector-card-hover {
     opacity: 1 !important;
     transform: none !important;

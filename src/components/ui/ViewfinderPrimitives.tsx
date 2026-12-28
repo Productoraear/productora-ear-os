@@ -520,13 +520,13 @@ export const FocusPullMedia = FocusPullFrame;
 
 const PRIVATE_PREFIXES = ['/admin', '/portal', '/panel', '/login'];
 
-/** Banda de autofoco Vareno (Fase 0): 64 % central del viewport, 35 % visible. */
-const AF_INVIEW_ROOT_MARGIN = '-18% 0px -18% 0px';
-const AF_INVIEW_THRESHOLD = 0.35;
+/** Revelado editorial único (Bloque 9.0): enfoca una sola vez sin re-desenfocar vídeos ni hero. */
+const AF_INVIEW_ROOT_MARGIN = '0px 0px -40px 0px';
+const AF_INVIEW_THRESHOLD = 0.05;
 
 /**
  * Montaje global único en capa pública para activar ViewfinderCursor y Focus Pull
- * en todas las fotografías y vídeos (>= 48px), excluyendo paneles privados y modales.
+ * en todas las fotografías (>= 48px), excluyendo vídeos, paneles privados y modales.
  */
 export function ViewfinderGlobalMount(): React.JSX.Element | null {
   const pathname = usePathname() || '/';
@@ -538,14 +538,16 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
     const inViewObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const visible = entry.isIntersecting && entry.intersectionRatio >= AF_INVIEW_THRESHOLD;
-          (entry.target as HTMLElement).setAttribute('data-af-inview', visible ? 'true' : 'false');
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).setAttribute('data-af-inview', 'true');
+            inViewObserver.unobserve(entry.target);
+          }
         }
       },
-      { rootMargin: AF_INVIEW_ROOT_MARGIN, threshold: [0, AF_INVIEW_THRESHOLD] }
+      { rootMargin: AF_INVIEW_ROOT_MARGIN, threshold: AF_INVIEW_THRESHOLD }
     );
     const tagPublicMedia = () => {
-      const nodes = document.querySelectorAll<HTMLElement>('main img, main video');
+      const nodes = document.querySelectorAll<HTMLElement>('main img');
       for (const node of nodes) {
         if (node.closest('[role="dialog"], [data-no-focus-pull="true"], [data-focus-pull-frame="true"]')) {
           continue;
@@ -559,9 +561,10 @@ export function ViewfinderGlobalMount(): React.JSX.Element | null {
         if (!node.getAttribute('data-viewfinder-media')) {
           node.setAttribute('data-viewfinder-media', 'true');
         }
-        if (reduceMotion) {
+        if (reduceMotion || rect.top <= window.innerHeight * 1.05) {
           node.setAttribute('data-af-inview', 'true');
         } else {
+          node.setAttribute('data-af-inview', 'false');
           inViewObserver.observe(node);
         }
       }

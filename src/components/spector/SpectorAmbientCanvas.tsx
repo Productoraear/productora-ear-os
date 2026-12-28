@@ -20,17 +20,20 @@ export function SpectorAmbientCanvas(): React.JSX.Element {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotionQuery =
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
 
     let width = 0;
     let height = 0;
     let pointerX = 0.72;
     let pointerY = 0.38;
     let scrollFactor = 0;
-    let rafId = 0;
+    let rafId: number | null = null;
+    let isVisible = true;
+    let isTabActive = typeof document === 'undefined' || document.visibilityState === 'visible';
+    let isReduced = reducedMotionQuery?.matches ?? false;
 
     const particles: Particle[] = Array.from({ length: 28 }, (_, i) => ({
       x: ((i * 73) % 100) / 100,
@@ -67,7 +70,7 @@ export function SpectorAmbientCanvas(): React.JSX.Element {
       ctx.fillRect(0, 0, width, height);
 
       for (const p of particles) {
-        if (!prefersReduced) {
+        if (!isReduced) {
           p.x = (p.x + p.vx + 1) % 1;
           p.y = (p.y + p.vy + 1) % 1;
         }
@@ -80,14 +83,37 @@ export function SpectorAmbientCanvas(): React.JSX.Element {
       }
     };
 
-    resize();
-    drawFrame();
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
 
-    if (prefersReduced) {
-      return;
-    }
+    const tick = () => {
+      if (isReduced || !isVisible || !isTabActive) {
+        rafId = null;
+        return;
+      }
+      drawFrame();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const syncLoop = () => {
+      if (isReduced) {
+        stopLoop();
+        drawFrame();
+        return;
+      }
+      if (isVisible && isTabActive && rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      } else if ((!isVisible || !isTabActive) && rafId !== null) {
+        stopLoop();
+      }
+    };
 
     const onMove = (e: MouseEvent) => {
+      if (!isVisible || !isTabActive || isReduced) return;
       const rect = canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -99,18 +125,42 @@ export function SpectorAmbientCanvas(): React.JSX.Element {
       scrollFactor = Math.min(1, Math.max(0, window.scrollY / 900));
     };
 
-    const tick = () => {
-      drawFrame();
-      rafId = window.requestAnimationFrame(tick);
+    const onVisibilityChange = () => {
+      isTabActive = document.visibilityState === 'visible';
+      syncLoop();
     };
 
+    const onReducedMotionChange = (e: MediaQueryListEvent) => {
+      isReduced = e.matches;
+      syncLoop();
+    };
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = entries.some((entry) => entry.isIntersecting);
+              syncLoop();
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+
+    resize();
+    drawFrame();
+    observer?.observe(canvas);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
+    syncLoop();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      reducedMotionQuery?.removeEventListener('change', onReducedMotionChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('scroll', onScroll);
