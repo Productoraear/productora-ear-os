@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T19:22:38.252Z",
-  "execution_duration_ms": 609.56,
+  "generated_at": "2026-12-28T21:46:50.692Z",
+  "execution_duration_ms": 701.23,
   "stats": {
     "total_nodes": 870,
     "total_edges": 712,
