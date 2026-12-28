@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 
+import prisma from '@/lib/prisma';
 import {
   N8N_SIGNATURE_HEADER,
   N8N_TIMESTAMP_HEADER,
@@ -114,14 +116,94 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const action: N8nDispatchAction = parsed.data.action;
   const slug: N8nWebhookSlug = ACTION_TO_SLUG[action];
+  const workflowRunId: string | undefined = parsed.data.workflowRunId;
+  let dedupTracked = false;
+
+  if (workflowRunId) {
+    try {
+      const existing = await prisma.n8nInboundDedup.findUnique({
+        where: { workflowRunId },
+        select: { status: true },
+      });
+      if (existing) {
+        return NextResponse.json(
+          {
+            ok: true,
+            deduplicated: true,
+            probed: true,
+            source: 'live',
+            mode: 'REAL',
+            checkedAt: new Date().toISOString(),
+            action,
+            slug,
+            workflowRunId,
+            previousStatus: existing.status,
+          },
+          { status: 200 },
+        );
+      }
+      await prisma.n8nInboundDedup.create({
+        data: {
+          workflowRunId,
+          action,
+          slug,
+          status: 'ACCEPTED',
+        },
+      });
+      dedupTracked = true;
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (code === 'P2002') {
+        return NextResponse.json(
+          {
+            ok: true,
+            deduplicated: true,
+            probed: true,
+            source: 'live',
+            mode: 'REAL',
+            checkedAt: new Date().toISOString(),
+            action,
+            slug,
+            workflowRunId,
+            previousStatus: 'ACCEPTED',
+          },
+          { status: 200 },
+        );
+      }
+      console.error('[N8N_DISPATCH] Error en deduplicación persistente (continuando sin dedup):', err instanceof Error ? err.message : String(err));
+    }
+  }
 
   const result = await dispatchToN8n(slug, {
     action,
-    workflowRunId: parsed.data.workflowRunId ?? null,
+    workflowRunId: workflowRunId ?? null,
     orderedAt: new Date().toISOString(),
     signatureAgeSeconds: verdict.ageSeconds,
     body: parsed.data.payload,
   });
+
+  if (workflowRunId && dedupTracked) {
+    try {
+      await prisma.n8nInboundDedup.update({
+        where: { workflowRunId },
+        data: {
+          status: result.delivered ? 'DELIVERED' : 'FAILED',
+          responseJson: {
+            delivered: result.delivered,
+            status: result.status,
+            attempts: result.attempts,
+            lastError: result.lastError,
+            outboxId: result.outboxId ?? null,
+          } as Prisma.InputJsonValue,
+        },
+      });
+    } catch (err: unknown) {
+      console.error('[N8N_DISPATCH] No se pudo actualizar estado dedup:', err instanceof Error ? err.message : String(err));
+    }
+  }
 
   return NextResponse.json(
     {
@@ -136,6 +218,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       status: result.status,
       attempts: result.attempts,
       lastError: result.lastError,
+      outboxId: result.outboxId ?? null,
     },
     { status: result.delivered ? 200 : 502 },
   );

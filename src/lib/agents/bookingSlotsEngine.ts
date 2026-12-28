@@ -113,6 +113,20 @@ export const SERVICE_CATEGORY_MAP: Record<string, { slug: string; label: string;
 
 const EXPLICIT_SOLISTA_REGEX = /\b(solista|edwin|agudelo|tenor|cantante\s+solista)\b/i;
 
+export const SOLISTA_NEGATION_REGEX =
+  /\b(?:no\s+(?:quiero|busco|necesito|deseo|me\s+interesa|pongas|incluyas|sugieras)|sin|excepto|menos|nada\s+de|descarta(?:r|ndo)?)\s+(?:(?:un|una|el|la|al|a|los|las)\s+)*(?:solistas?|edwin(?:\s+agudelo)?|agudelo|cantante\s+solista|tenor)\b/i;
+
+const MUSIC_NEGATION_REGEX =
+  /\b(?:no\s+(?:quiero|busco|necesito|deseo|me\s+interesa|pongas|incluyas|sugieras)|sin|excepto|menos|nada\s+de|descarta(?:r|ndo)?)\s+(?:(?:un|una|el|la|al|a|los|las)\s+)*(?:m[uú]sica(?:\s+en\s+(?:directo|vivo))?|solistas?|edwin(?:\s+agudelo)?|agudelo|cantante\s+solista|tenor|mariachis?)\b/gi;
+
+export function isSolistaNegated(text: string): boolean {
+  return SOLISTA_NEGATION_REGEX.test(text);
+}
+
+function stripNegatedClauses(text: string): string {
+  return text.replace(MUSIC_NEGATION_REGEX, ' ');
+}
+
 export function resolveVerticalFromPathAndText(
   pathname: string,
   allUserText: string
@@ -278,10 +292,18 @@ export function mergeBookingSlots(params: {
     guests = extractGuests(txt) ?? guests;
     endTime = extractEndTime(txt) ?? endTime;
     budgetEur = extractBudgetEur(txt) ?? budgetEur;
-    if (EXPLICIT_SOLISTA_REGEX.test(txt)) {
+    const negatedHere = isSolistaNegated(txt);
+    const cleanTxt = stripNegatedClauses(txt);
+    const cleanServices = extractServices(cleanTxt);
+    if (negatedHere) {
+      explicitSolistaRequested = false;
+      if (!cleanServices.includes('Música')) {
+        serviceSet.delete('Música');
+      }
+    } else if (EXPLICIT_SOLISTA_REGEX.test(cleanTxt)) {
       explicitSolistaRequested = true;
     }
-    for (const s of extractServices(txt)) {
+    for (const s of cleanServices) {
       serviceSet.add(s);
     }
   }

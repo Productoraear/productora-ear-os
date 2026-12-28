@@ -16,13 +16,13 @@ import { SpectorFooter } from '@/components/spector/SpectorFooter';
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
     path: '/',
-    title: 'Eventos, DJ, Mariachis y Bodas | Productora EAR',
+    title: 'Eventos, DJ, Mariachis y Bodas en Vivo | Productora EAR',
     description:
-      'Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.',
+      'Música en directo, fincas y producción de eventos con precio claro, reserva protegida en Stripe y presupuesto en 72 h. Centralita oficial: +34 693 693 048.',
   }),
-  title: 'Eventos, DJ, Mariachis y Bodas | Productora EAR',
+  title: 'Eventos, DJ, Mariachis y Bodas en Vivo | Productora EAR',
   description:
-    'Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.',
+    'Música en directo, fincas y producción de eventos con precio claro, reserva protegida en Stripe y presupuesto en 72 h. Centralita oficial: +34 693 693 048.',
   alternates: {
     canonical: 'https://www.productoraear.com/',
   },

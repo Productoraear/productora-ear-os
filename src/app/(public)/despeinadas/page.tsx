@@ -7,19 +7,27 @@ import DespeinadasExperience from '@/components/despeinadas/DespeinadasExperienc
 
 export const dynamic = 'force-static';
 
-export const metadata: Metadata = buildCanonicalMetadata({
-  title: 'Despeinadas Estilistas · Méntrida | Productora EAR',
+export const metadata: Metadata = {
+  ...buildCanonicalMetadata({
+    title: 'Despeinadas Estilistas en Méntrida | Productora EAR',
+    description:
+      'Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Cita previa y diagnóstico personalizado.',
+    path: '/despeinadas',
+  }),
+  title: 'Despeinadas Estilistas en Méntrida | Productora EAR',
   description:
-    'Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Solicita tu cita y diagnóstico.',
-  path: '/despeinadas',
-});
+    'Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Cita previa y diagnóstico personalizado.',
+  alternates: {
+    canonical: 'https://www.productoraear.com/despeinadas',
+  },
+};
 
 const BEAUTY_SALON_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
   name: 'Despeinadas Estilistas',
   description:
-    'Salón de peluquería unisex, colorimetría avanzada, mechas Balayage/Babylights y estética integral en Méntrida (Toledo), dirigido por María Teresa Fernández (Tere).',
+    'Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Cita previa y diagnóstico personalizado.',
   url: 'https://www.productoraear.com/despeinadas',
   telephone: CENTRALITA_EAR_OS,
   address: {

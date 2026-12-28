@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { Prisma } from '@prisma/client';
 import Stripe from 'stripe';
 import crypto from 'crypto';
 import { z } from 'zod';
+import prisma from '@/lib/prisma';
 import { checkDateAvailability, lockDateAtomically, unlockDateAtomically } from '@/lib/availability/atomicDateLockEngine';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
@@ -19,7 +21,10 @@ import {
   IdempotencyLedger,
   InMemoryIdempotencyStore,
   deriveIdempotencyUuidV5,
+  type IdempotencyDomain,
+  type IdempotencyRecord,
   type IdempotencyRequest,
+  type IdempotencyStore,
 } from '@/lib/kernel/idempotency-ledger';
 
 export const runtime = 'nodejs';
@@ -290,8 +295,72 @@ class SolistaDepositHttpError extends Error {
   }
 }
 
+class PrismaIdempotencyStore<TResult> implements IdempotencyStore<TResult> {
+  private readonly fallback = new InMemoryIdempotencyStore<TResult>();
+
+  async get(key: string): Promise<IdempotencyRecord<TResult> | null> {
+    try {
+      const row = await prisma.idempotencyKeyRecord.findUnique({
+        where: { idempotencyKey: key },
+      });
+      if (!row) return this.fallback.get(key);
+      return {
+        idempotencyKey: row.idempotencyKey,
+        domain: row.domain as IdempotencyDomain,
+        payloadSha256: row.payloadSha256,
+        status: row.status as IdempotencyRecord<TResult>['status'],
+        createdAt: row.createdAt.toISOString(),
+        updatedAt: row.updatedAt.toISOString(),
+        result: row.resultJson === null ? undefined : (row.resultJson as unknown as TResult),
+      };
+    } catch (err: unknown) {
+      console.error('[SOLISTA DEPOSIT] PrismaIdempotencyStore.get fallback RAM:', err instanceof Error ? err.message : String(err));
+      return this.fallback.get(key);
+    }
+  }
+
+  async set(key: string, record: IdempotencyRecord<TResult>): Promise<void> {
+    try {
+      const resultJson =
+        record.result === undefined
+          ? Prisma.JsonNull
+          : (record.result as unknown as Prisma.InputJsonValue);
+      await prisma.idempotencyKeyRecord.upsert({
+        where: { idempotencyKey: key },
+        create: {
+          idempotencyKey: key,
+          domain: record.domain,
+          payloadSha256: record.payloadSha256,
+          status: record.status,
+          resultJson,
+        },
+        update: {
+          domain: record.domain,
+          payloadSha256: record.payloadSha256,
+          status: record.status,
+          resultJson,
+        },
+      });
+    } catch (err: unknown) {
+      console.error('[SOLISTA DEPOSIT] PrismaIdempotencyStore.set fallback RAM:', err instanceof Error ? err.message : String(err));
+      await this.fallback.set(key, record);
+    }
+  }
+
+  async delete(key: string): Promise<void> {
+    try {
+      await prisma.idempotencyKeyRecord.deleteMany({
+        where: { idempotencyKey: key },
+      });
+    } catch (err: unknown) {
+      console.error('[SOLISTA DEPOSIT] PrismaIdempotencyStore.delete fallback RAM:', err instanceof Error ? err.message : String(err));
+    }
+    await this.fallback.delete(key);
+  }
+}
+
 const solistaDepositLedger = new IdempotencyLedger<SolistaDepositSuccessPayload>(
-  new InMemoryIdempotencyStore<SolistaDepositSuccessPayload>(),
+  new PrismaIdempotencyStore<SolistaDepositSuccessPayload>(),
 );
 
 /** Extrae la vista tipada de un error de Stripe; `null` si no lo es. */

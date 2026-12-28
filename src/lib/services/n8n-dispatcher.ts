@@ -18,6 +18,8 @@
  * ----------------------------------------------------------------------------
  */
 
+import type { Prisma } from '@prisma/client';
+import prisma from '@/lib/prisma';
 import { newTraceContext, traceHeaders } from '@/lib/observability/trace-context';
 import {
     N8N_SIGNATURE_HEADER,
@@ -67,13 +69,18 @@ export interface ConciergeWhatsAppDispatchPayload {
     timestamp?: string;
 }
 
-const N8N_BASE_URL = process.env.N8N_BASE_URL || 'https://n8n.productoraear.com';
 const N8N_DISPATCH_TIMEOUT_MS = 4000;
 const N8N_MAX_RETRIES = 3;
 const N8N_RETRY_BASE_DELAY_MS = 500;
+const N8N_OUTBOX_MAX_ATTEMPTS = 5;
+const N8N_OUTBOX_RETRY_DELAY_MS = 5 * 60_000;
+
+function getN8nBaseUrl(): string {
+    return process.env.N8N_BASE_URL || 'https://n8n.productoraear.com';
+}
 
 export function buildN8nWebhookUrl(slug: N8nWebhookSlug): string {
-    return `${N8N_BASE_URL.replace(/\/$/, '')}/webhook/${slug}`;
+    return `${getN8nBaseUrl().replace(/\/$/, '')}/webhook/${slug}`;
 }
 
 export interface N8nDispatchResult {
@@ -82,6 +89,7 @@ export interface N8nDispatchResult {
     status: number | null;
     attempts: number;
     lastError: string | null;
+    outboxId?: string | null;
 }
 
 interface DeadLetterEntry {
@@ -192,9 +200,42 @@ export async function dispatchToN8n(slug: N8nWebhookSlug, payload: Record<string
         ts: new Date().toISOString()
     };
     deadLetterQueue.push(entry);
-    console.error(`[n8n-dispatcher] DLQ encolado para ${slug}: ${entry.lastError}`);
 
-    return { slug, delivered: false, status, attempts, lastError };
+    let outboxId: string | null = null;
+    try {
+        const persisted = await prisma.n8nOutboxEvent.create({
+            data: {
+                slug,
+                payload: payload as Prisma.InputJsonValue,
+                status: 'PENDING_RETRY',
+                attempts,
+                maxAttempts: N8N_OUTBOX_MAX_ATTEMPTS,
+                lastStatus: status,
+                lastError: entry.lastError,
+                nextRetryAt: new Date(Date.now() + N8N_OUTBOX_RETRY_DELAY_MS),
+                workflowRunId: typeof payload.workflowRunId === 'string' ? payload.workflowRunId : null,
+            },
+            select: { id: true },
+        });
+        outboxId = persisted.id;
+        console.error(`[n8n-dispatcher] DLQ persistido (${outboxId}) para ${slug}: ${entry.lastError}`);
+    } catch (dbErr) {
+        const dbMsg = dbErr instanceof Error ? dbErr.message : String(dbErr);
+        console.error(`[n8n-dispatcher] DLQ encolado en RAM (fallo persistencia BD: ${dbMsg}) para ${slug}: ${entry.lastError}`);
+    }
+
+    return { slug, delivered: false, status, attempts, lastError, outboxId };
+}
+
+/**
+ * Lee los eventos pendientes de reintento o en carta muerta desde PostgreSQL.
+ */
+export async function getPersistentDeadLetterQueue(limit = 50) {
+    return prisma.n8nOutboxEvent.findMany({
+        where: { status: { in: ['PENDING_RETRY', 'DEAD_LETTER'] } },
+        orderBy: { createdAt: 'desc' },
+        take: limit,
+    });
 }
 
 /**
@@ -230,7 +271,7 @@ export interface N8nInstanceHealth {
  */
 export async function pingN8nInstance(): Promise<N8nInstanceHealth> {
     const started = Date.now();
-    const url = `${N8N_BASE_URL.replace(/\/$/, '')}/healthz`;
+    const url = `${getN8nBaseUrl().replace(/\/$/, '')}/healthz`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), N8N_DISPATCH_TIMEOUT_MS);
 

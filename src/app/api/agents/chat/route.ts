@@ -115,6 +115,7 @@ import {
   BookingSlotsInputSchema,
   SERVICE_CATEGORY_MAP,
   buildGuidedReplyFromSlots,
+  isSolistaNegated,
   mergeBookingSlots,
   type BookingSlots,
   type GuidedActionLink,
@@ -1114,20 +1115,34 @@ export async function POST(req: Request): Promise<NextResponse> {
     }
 
     // Precedencia estricta: consultas que mencionan explícitamente Edwin / Agudelo / solista
-    // o piden tarifa exacta de mariachi en una ciudad van al motor determinista de pricing.
+    // (sin negación) o piden tarifa exacta de mariachi en una ciudad van al motor determinista de pricing.
+    const rejectsSolistaInMessage = isSolistaNegated(message);
     const mentionsEdwinEntity =
-      /\b(edwin|agudelo|solista)\b/i.test(message) ||
-      (typeof pathname === 'string' && /\/artistas\/edwin-agudelo|\/reservar\/solista/i.test(pathname));
+      !rejectsSolistaInMessage &&
+      (/\b(edwin|agudelo|solista)\b/i.test(message) ||
+        (typeof pathname === 'string' && /\/artistas\/edwin-agudelo|\/reservar\/solista/i.test(pathname)));
     const isDirectSingleMariachiPriceLookup =
       mergedRawHistory.length === 0 &&
       bookingSlots.services.length <= 1 &&
       /\b(mariachi|solista|cu[aá]nto\s+cuesta|precio|tarifa)\b/i.test(message) &&
+      !rejectsSolistaInMessage &&
       !/\b(fotograf|catering|finca|pack|pieza\s+a\s+pieza|carrito)\b/i.test(message);
 
     const wantsPacksPiecesOrPay =
       /\b(pack|packs|pieza\s+a\s+pieza|uno\s+a\s+uno|carrito|quiero\s+pagar|pagar\s+ya|stripe|enlace\s+directo|cerrar|formalizar)\b/i.test(
         message,
       );
+    const isInitialEventGreeting =
+      mergedRawHistory.length === 0 &&
+      !asksClosedQuote &&
+      !hasExplicitDateInMsg &&
+      !bookingSlots.endTime &&
+      !mentionsEdwinEntity &&
+      !isDirectSingleMariachiPriceLookup &&
+      !isEzkertzaFichaContext &&
+      (Boolean(bookingSlots.eventType) || Boolean(bookingSlots.city)) &&
+      bookingSlots.services.length === 0 &&
+      !/\b(km|distancia|01:30|00:59|madrugada|nocturnidad|hotel|pernocta)\b/i.test(message);
     const hasSpecificCatalogServices = bookingSlots.services.some(
       (s) => s !== 'Coordinación' && Boolean(SERVICE_CATEGORY_MAP[s]),
     );
@@ -1146,7 +1161,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       !isEzkertzaFichaContext &&
       !mentionsEdwinEntity &&
       !isDirectSingleMariachiPriceLookup &&
-      (hasRichMultiTurnSlots || wantsPacksPiecesOrPay)
+      (hasRichMultiTurnSlots || wantsPacksPiecesOrPay || isInitialEventGreeting)
     ) {
       const guided = buildGuidedReplyFromSlots({
         slots: bookingSlots,
@@ -1783,6 +1798,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     let calculatedQuote: QuoteBreakdown | null = null;
     let calculatedSplit: SplitBreakdown | null = null;
     const rejectsSoloist: boolean =
+      isSolistaNegated(message) ||
       lower.includes('no quiero el solista') ||
       lower.includes('no quiero solista') ||
       lower.includes('sin solista') ||
@@ -1797,13 +1813,15 @@ export async function POST(req: Request): Promise<NextResponse> {
       isFincaContext ||
       /\b(finca|fincas|restaurante|restaurantes|resturante|menu|menú|menus|menús|banquete|catering|comensales|alquilar)\b/i.test(message);
 
-    const quoteKeywords: readonly string[] = ['km', 'distancia', 'toledo', 'precio', 'cotiz', 'tarifa', 'cuanto', 'cuánto', 'cuesta', 'costar', 'coste', 'presupuesto', 'serenata', 'solista', 'bolo', 'actuaci', 'sonido', 'equipo'];
+    const quoteKeywords: readonly string[] = ['km', 'distancia', 'precio', 'cotiz', 'tarifa', 'cuanto', 'cuánto', 'cuesta', 'costar', 'coste', 'presupuesto', 'serenata', 'solista', 'bolo', 'actuaci', 'sonido', 'equipo'];
     const shouldQuoteSoloist: boolean =
       !rejectsSoloist &&
       !isAvailabilityLookupOnly &&
+      !isInitialEventGreeting &&
       (asksExplicitlyForMusic ||
         (!isVenueOrProviderQuery &&
-          (quoteKeywords.some((k: string) => lower.includes(k)) ||
+          ((distanceKm !== null && (endHour !== null || hasExplicitDateInMsg)) ||
+            quoteKeywords.some((k: string) => lower.includes(k)) ||
             consultation.phase === 'COTIZACION' ||
             consultation.phase === 'CIERRE_STRIPE')));
     if (shouldQuoteSoloist && distanceKm !== null) {

@@ -111,6 +111,15 @@ async function run() {
     body: JSON.stringify({ action: 'HITL_PAUSE', payload: {} }),
   });
   const n8nExternal = await probeHttp('n8n-external-healthz', 'https://n8n.productoraear.com/healthz');
+  const n8nCascadeWebhook = await probeHttp(
+    'n8n-cascade-webhook',
+    'https://n8n.productoraear.com/webhook/call-center-intake',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'audit_block8_ping', dryRun: true, sentAt: new Date().toISOString() }),
+    }
+  );
 
   report.backendProbes = {
     health: {
@@ -146,6 +155,12 @@ async function run() {
     whatsappConcierge: { status: waVerify.status, bodyPreview: waVerify.bodyPreview },
     n8nDispatch: { status: n8nDispatchForged.status, bodyPreview: n8nDispatchForged.bodyPreview },
     n8nExternalHealthz: { status: n8nExternal.status, error: n8nExternal.error ?? null, latencyMs: n8nExternal.latencyMs },
+    n8nCascadeWebhook: {
+      status: n8nCascadeWebhook.status,
+      active: [200, 201, 202].includes(n8nCascadeWebhook.status),
+      latencyMs: n8nCascadeWebhook.latencyMs,
+      bodyPreview: n8nCascadeWebhook.bodyPreview,
+    },
   };
 
   check(health.status === 200 && Boolean(health.json?.ok));
@@ -203,11 +218,23 @@ async function run() {
       hasSolistaBias: actionLinks.some((l) => String(l.href || '').includes('/reservar/solista')),
     });
   }
+  const firstTurn = report.chatFunnel.turns[0] || {};
+  const thirdTurn = report.chatFunnel.turns[2] || {};
   const lastTurn = report.chatFunnel.turns[report.chatFunnel.turns.length - 1] || {};
   report.chatFunnel.checks = {
     allHttp200: report.chatFunnel.turns.every((t) => t.status === 200),
+    turn1Guided: firstTurn.agentUsed === 'concierge-guided-slots',
+    turn3NegatedOk:
+      thirdTurn.slots?.explicitSolistaRequested === false &&
+      !(thirdTurn.slots?.services || []).includes('Música') &&
+      !thirdTurn.hasSolistaBias,
     noSolistaBiasAfterTurn3:
-      !report.chatFunnel.turns[2]?.hasSolistaBias && !report.chatFunnel.turns[3]?.hasSolistaBias,
+      firstTurn.agentUsed === 'concierge-guided-slots' &&
+      thirdTurn.slots?.explicitSolistaRequested === false &&
+      !(thirdTurn.slots?.services || []).includes('Música') &&
+      !report.chatFunnel.turns[2]?.hasSolistaBias &&
+      !report.chatFunnel.turns[3]?.hasSolistaBias &&
+      lastTurn.slots?.explicitSolistaRequested === false,
     noMaitreLeak: report.chatFunnel.turns.every((t) => !t.hasMaitre),
     persistedCityOrDate: Boolean(
       lastTurn.slots && (String(lastTurn.slots.city || '').match(/toledo/i) || String(lastTurn.slots.date || '').match(/2027/))
@@ -290,7 +317,7 @@ async function run() {
       });
       report.desktopRoutes.push({ route, ...m });
       check(m.navCount === 1 && m.footerCount === 1 && m.brokenImgs === 0 && m.cls <= 0.05);
-      check(!m.hasMaitre && !m.hasProvHomologado && !m.hasStarInHeader);
+      check(!m.hasMaitre && !m.hasProvHomologado && !m.hasStarInHeader && (route !== '/artistas' || !m.hasSClass));
       if (route === '/b2g' || route === '/vimume') check(!m.hasBridalWords);
       if (route === '/reservar/solista') check(!m.hasSClass && m.has50Pct);
     }
@@ -364,6 +391,7 @@ async function run() {
     whatsappConcierge: report.backendProbes.whatsappConcierge.status,
     n8nDispatch: report.backendProbes.n8nDispatch.status,
     n8nExternalHealthz: report.backendProbes.n8nExternalHealthz,
+    n8nCascadeWebhook: report.backendProbes.n8nCascadeWebhook,
   })}`);
   console.log(`CONSOLE_ERRORS=${report.consoleErrors.length}`);
   if (report.consoleErrors.length > 0) console.log(report.consoleErrors.slice(0, 10).join(' | '));

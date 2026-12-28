@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       location,
     } = parsed.data;
 
-    if (distanceKm > 5000) {
+    if (!Number.isFinite(distanceKm) || distanceKm < 0 || distanceKm > 5000) {
       return NextResponse.json(
         { ok: false, errorCode: 'OUT_OF_BOUNDS_QUOTE', error: 'OUT_OF_BOUNDS_QUOTE', detail: 'distanceKm supera el máximo operativo (5000 km).' },
         { status: 400 },

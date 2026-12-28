@@ -2,6 +2,22 @@
 
 > **Regla rectora:** Cada característica se apoya exclusivamente en evidencia ejecutable verificada el `2026-12-28` sobre `HEAD c2c7b937b386eb0f5d47fa95f439058cf20bb93e`. No es un certificado externo; los fallos reales y las deudas se exponen literalmente.
 
+<!-- AUTO-SYNC:START -->
+> **AUTO-SYNC (2026-12-28T11:43:17.593Z · HEAD `236c3103`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+
+| Métrica / Compuerta | Estado Actual |
+|---|---|
+| Topología Control Plane | `868` nodos / `713` aristas (`route=355`, `api=280`, `data=119`) |
+| Criticidad Control Plane | `CRITICAL=134` · `HIGH=274` · `MEDIUM=460` · `LOW=0` |
+| Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
+| Mapa Obsidian HTML | `103152 bytes` |
+| ASVS L3 (estático) | `PASS (17/17)` |
+| SEO Metadata | `publicViolations=0, totalViolations=18, verdict=FAIL` |
+| CISQ Estructural | `files=896, maxCC=523, violations=407` |
+| Omega Rojo Scorecard | `20/20 VERDE` |
+| Última Sonda Live | `39/40 PASS (sha=c2c7b937)` |
+<!-- AUTO-SYNC:END -->
+
 ---
 
 ## 1. Matriz de las 8 Características ISO/IEC 25010

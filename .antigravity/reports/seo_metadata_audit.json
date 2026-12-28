@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-28T09:42:40.837Z",
+  "auditedAt": "2026-12-28T11:30:27.133Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -20,10 +20,10 @@
     "errored": 0,
     "layoutsIgnored": 14,
     "jsonLdPages": 81,
-    "violations": 23,
-    "violationsPublic": 5,
+    "violations": 18,
+    "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 271
+    "warnings": 269
   },
   "verdict": "FAIL",
   "violations": [
@@ -133,27 +133,6 @@
       "detail": "29 < 50"
     },
     {
-      "route": "/despeinadas",
-      "surface": "public",
-      "file": "src/app/(public)/despeinadas/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "163 > 160"
-    },
-    {
-      "route": "/mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "44 < 50"
-    },
-    {
-      "route": "/mariachis",
-      "surface": "public",
-      "file": "src/app/(public)/mariachis/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "168 > 160"
-    },
-    {
       "route": "/panel/afiliado",
       "surface": "internal",
       "file": "src/app/(public)/panel/afiliado/page.tsx",
@@ -173,20 +152,6 @@
       "file": "src/app/(vendor)/vendor/calibrator/page.tsx",
       "code": "DESC_TOO_SHORT",
       "detail": "86 < 140"
-    },
-    {
-      "route": "/",
-      "surface": "public",
-      "file": "src/app/page.tsx",
-      "code": "TITLE_TOO_SHORT",
-      "detail": "47 < 50"
-    },
-    {
-      "route": "/",
-      "surface": "public",
-      "file": "src/app/page.tsx",
-      "code": "DESC_TOO_LONG",
-      "detail": "162 > 160"
     }
   ],
   "violationsInternal": [
@@ -1283,20 +1248,6 @@
       "file": "src/app/(public)/contacto/[slug]/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/despeinadas",
-      "surface": "public",
-      "file": "src/app/(public)/despeinadas/page.tsx",
-      "code": "TITLE_ABSENT",
-      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
-    },
-    {
-      "route": "/despeinadas",
-      "surface": "public",
-      "file": "src/app/(public)/despeinadas/page.tsx",
-      "code": "CANONICAL_ABSENT",
-      "detail": "sin alternates.canonical"
     },
     {
       "route": "/dominancia",
@@ -4672,15 +4623,13 @@
       "surface": "public",
       "file": "src/app/(public)/despeinadas/page.tsx",
       "kind": "static",
-      "title": null,
-      "description": "Salón de peluquería unisex, colorimetría avanzada, mechas Balayage/Babylights y estética integral en Méntrida (Toledo), dirigido por María Teresa Fernández (Tere).",
-      "titleLength": null,
-      "descriptionLength": 163,
+      "title": "Despeinadas Estilistas en Méntrida | Productora EAR",
+      "description": "Peluquería unisex, mechas Balayage y Babylights, colorimetría avanzada y estética integral en Méntrida (Toledo). Cita previa y diagnóstico personalizado.",
+      "titleLength": 51,
+      "descriptionLength": 153,
       "interpolated": false,
-      "unresolved": [
-        "TITLE_ABSENT"
-      ],
-      "canonical": null,
+      "unresolved": [],
+      "canonical": "https://www.productoraear.com/despeinadas",
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5282,10 +5231,10 @@
       "surface": "public",
       "file": "src/app/(public)/mariachis/page.tsx",
       "kind": "static",
-      "title": "Mariachis en Vivo en España | Productora EAR",
-      "description": "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
-      "titleLength": 44,
-      "descriptionLength": 168,
+      "title": "Mariachis en Vivo en España · Gala | Productora EAR",
+      "description": "Mariachis y solista en directo desde 350 € con 100 km incluidos y reserva protegida en Stripe. Coordinación oficial en España: +34 693 693 048.",
+      "titleLength": 51,
+      "descriptionLength": 143,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/mariachis",
@@ -7341,10 +7290,10 @@
       "surface": "public",
       "file": "src/app/page.tsx",
       "kind": "static",
-      "title": "Eventos, DJ, Mariachis y Bodas | Productora EAR",
-      "description": "Precio claro desde el primer minuto: solista desde 350 € (100 km incluidos, 0,50 €/km adicional), fianza 100 € en Stripe y presupuesto 72 h. Tel: +34 693 693 048.",
-      "titleLength": 47,
-      "descriptionLength": 162,
+      "title": "Eventos, DJ, Mariachis y Bodas en Vivo | Productora EAR",
+      "description": "Música en directo, fincas y producción de eventos con precio claro, reserva protegida en Stripe y presupuesto en 72 h. Centralita oficial: +34 693 693 048.",
+      "titleLength": 55,
+      "descriptionLength": 155,
       "interpolated": false,
       "unresolved": [],
       "canonical": "https://www.productoraear.com/",

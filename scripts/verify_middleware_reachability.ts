@@ -119,52 +119,59 @@ const CASES: readonly ProbeCase[] = [
   },
 ];
 
-let failures = 0;
+async function main(): Promise<void> {
+  let failures = 0;
 
-// El alias `middleware` debe ser la MISMA función que la convención `proxy`.
-// Si divergen, este arnés estaría certificando una lógica que Next.js no ejecuta.
-if (middleware !== proxy) {
-  failures++;
-  console.log('  [FAIL] alias `middleware` no coincide con la función `proxy` exportada');
-} else {
-  console.log('  [OK  ] alias `middleware` === `proxy` (convención Next.js 16)');
-}
-
-for (const testCase of CASES) {
-  const host = testCase.host ?? DEFAULT_HOST;
-  const request = new NextRequest(new URL(testCase.path, `https://${host}`), {
-    headers: { host },
-  });
-  const response = middleware(request);
-
-  const status = response.status;
-  const location = response.headers.get('location');
-  const isRedirect = status >= 300 && status < 400;
-  const problems: string[] = [];
-
-  if (testCase.mustRedirect && !isRedirect) {
-    problems.push(`esperaba redirección y devolvió ${status}`);
-  }
-  if (!testCase.mustRedirect && isRedirect) {
-    problems.push(`redirige a ${location ?? '(sin Location)'} — la página nunca se renderiza`);
-  }
-  if (testCase.mustNotRedirectTo && location?.includes(testCase.mustNotRedirectTo)) {
-    problems.push(`refluye a ${testCase.mustNotRedirectTo}`);
-  }
-
-  if (problems.length === 0) {
-    console.log(`  [OK  ] ${testCase.label} → ${isRedirect ? `${status} ${location}` : status}`);
-  } else {
+  // El alias `middleware` debe ser la MISMA función que la convención `proxy`.
+  // Si divergen, este arnés estaría certificando una lógica que Next.js no ejecuta.
+  if (middleware !== proxy) {
     failures++;
-    console.log(`  [FAIL] ${testCase.label}`);
-    for (const problem of problems) console.log(`         > ${problem}`);
+    console.log('  [FAIL] alias `middleware` no coincide con la función `proxy` exportada');
+  } else {
+    console.log('  [OK  ] alias `middleware` === `proxy` (convención Next.js 16)');
   }
+
+  for (const testCase of CASES) {
+    const host = testCase.host ?? DEFAULT_HOST;
+    const request = new NextRequest(new URL(testCase.path, `https://${host}`), {
+      headers: { host },
+    });
+    const response = await middleware(request);
+
+    const status = response.status;
+    const location = response.headers.get('location');
+    const isRedirect = status >= 300 && status < 400;
+    const problems: string[] = [];
+
+    if (testCase.mustRedirect && !isRedirect) {
+      problems.push(`esperaba redirección y devolvió ${status}`);
+    }
+    if (!testCase.mustRedirect && isRedirect) {
+      problems.push(`redirige a ${location ?? '(sin Location)'} — la página nunca se renderiza`);
+    }
+    if (testCase.mustNotRedirectTo && location?.includes(testCase.mustNotRedirectTo)) {
+      problems.push(`refluye a ${testCase.mustNotRedirectTo}`);
+    }
+
+    if (problems.length === 0) {
+      console.log(`  [OK  ] ${testCase.label} → ${isRedirect ? `${status} ${location}` : status}`);
+    } else {
+      failures++;
+      console.log(`  [FAIL] ${testCase.label}`);
+      for (const problem of problems) console.log(`         > ${problem}`);
+    }
+  }
+
+  console.log('─────────────────────────────────────────────');
+  if (failures === 0) {
+    console.log(`RESULTADO: ${CASES.length}/${CASES.length} rutas alcanzan su propio contenido.`);
+    process.exit(0);
+  }
+  console.log(`RESULTADO: ${failures} ruta(s) canibalizada(s) de ${CASES.length}.`);
+  process.exit(1);
 }
 
-console.log('─────────────────────────────────────────────');
-if (failures === 0) {
-  console.log(`RESULTADO: ${CASES.length}/${CASES.length} rutas alcanzan su propio contenido.`);
-  process.exit(0);
-}
-console.log(`RESULTADO: ${failures} ruta(s) canibalizada(s) de ${CASES.length}.`);
-process.exit(1);
+main().catch((err: unknown) => {
+  console.error('[verify_middleware_reachability] Error fatal:', err);
+  process.exit(1);
+});

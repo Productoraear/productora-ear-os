@@ -2928,3 +2928,50 @@ model BookingRequest {
   @@index([eventDate], name: "idx_booking_request_date")
   @@map("booking_requests")
 }
+
+model N8nOutboxEvent {
+  id            String    @id @default(cuid())
+  slug          String
+  payload       Json
+  status        String    @default("PENDING_RETRY")
+  attempts      Int       @default(0)
+  maxAttempts   Int       @default(5)
+  lastStatus    Int?
+  lastError     String?   @db.Text
+  nextRetryAt   DateTime?
+  deliveredAt   DateTime?
+  traceId       String?
+  workflowRunId String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([status, nextRetryAt], name: "idx_n8n_outbox_status_retry")
+  @@index([slug, createdAt], name: "idx_n8n_outbox_slug_created")
+  @@map("n8n_outbox_events")
+}
+
+model IdempotencyKeyRecord {
+  idempotencyKey String   @id
+  domain         String
+  payloadSha256  String
+  status         String
+  resultJson     Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([domain, status], name: "idx_idempotency_domain_status")
+  @@map("idempotency_key_records")
+}
+
+model N8nInboundDedup {
+  workflowRunId String   @id
+  action        String
+  slug          String
+  status        String   @default("ACCEPTED")
+  responseJson  Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([action, createdAt], name: "idx_n8n_inbound_dedup_action")
+  @@map("n8n_inbound_dedup")
+}

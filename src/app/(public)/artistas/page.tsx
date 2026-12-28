@@ -115,7 +115,7 @@ const artistSchema: ArtistSchemaGraph = {
       knowsAbout: [
         "Música en directo para bodas y galas",
         "Rancheras de gala y repertorio charro",
-        "Boleros S-Class",
+        "Boleros de gala",
         "Microfonía Shure Axient RF Beta 87A",
         "Sistemas de sonido Bose F1 812",
         "Estimulación neuroacústica VIMUME",
@@ -144,7 +144,7 @@ const artistSchema: ArtistSchemaGraph = {
       "@id": "https://productoraear.com/artistas#solista-premium",
       name: "Show Solista Premium — Edwin Agudelo",
       description:
-        "Espectáculo solista en directo con repertorio de rancheras de gala, boleros S-Class y baladas. Sonido profesional Bose F1 812 y microfonía Shure Axient RF Beta 87A.",
+        "Espectáculo solista en directo con repertorio de rancheras de gala, boleros de gala y baladas. Sonido profesional Bose F1 812 y microfonía Shure Axient RF Beta 87A.",
       image: "https://productoraear.com/images/brand/ear_logo_official_diamond.png",
       brand: {
         "@type": "Brand",

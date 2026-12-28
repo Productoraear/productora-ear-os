@@ -38,11 +38,11 @@ const CANONICAL_URL = 'https://productoraear.com/mariachis';
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
     path: "/mariachis",
-    title: "Mariachis en Vivo en España | Productora EAR",
-    description: "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
+    title: "Mariachis en Vivo en España · Gala | Productora EAR",
+    description: "Mariachis y solista en directo desde 350 € con 100 km incluidos y reserva protegida en Stripe. Coordinación oficial en España: +34 693 693 048.",
   }),
-  title: "Mariachis en Vivo en España | Productora EAR",
-  description: "Mariachis y solista desde 350 € (100 km incluidos, 0,50 €/km adicional). Reserva protegida en Stripe (100 € catálogo · 50 % Edwin Agudelo) y centralita +34 693 693 048.",
+  title: "Mariachis en Vivo en España · Gala | Productora EAR",
+  description: "Mariachis y solista en directo desde 350 € con 100 km incluidos y reserva protegida en Stripe. Coordinación oficial en España: +34 693 693 048.",
   alternates: {
     canonical: "https://www.productoraear.com/mariachis",
   },
