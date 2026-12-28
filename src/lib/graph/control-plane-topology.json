@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T22:48:43.778Z",
-  "execution_duration_ms": 1092.85,
+  "generated_at": "2026-12-28T23:33:28.620Z",
+  "execution_duration_ms": 525.1,
   "stats": {
     "total_nodes": 870,
-    "total_edges": 712,
+    "total_edges": 713,
     "nodes_by_type": {
       "route": 356,
       "api": 281,
@@ -5413,7 +5413,7 @@
       "name": "/bodas/dj",
       "type": "route",
       "path": "src/app/(public)/bodas/dj/page.tsx",
-      "integrityHash": "f004cf4527272eb5",
+      "integrityHash": "d87199714ee456bc",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/dj",
@@ -5427,7 +5427,7 @@
       "name": "/bodas/guias",
       "type": "route",
       "path": "src/app/(public)/bodas/guias/page.tsx",
-      "integrityHash": "55990a5e2c82a55c",
+      "integrityHash": "f769a98525d3309f",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/guias",
@@ -5441,7 +5441,7 @@
       "name": "/bodas/guipuzcoa/restaurante-otzarreta",
       "type": "route",
       "path": "src/app/(public)/bodas/guipuzcoa/restaurante-otzarreta/page.tsx",
-      "integrityHash": "2b16da1fe5a770dc",
+      "integrityHash": "85894b4932276128",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/guipuzcoa/restaurante-otzarreta",
@@ -5455,7 +5455,7 @@
       "name": "/bodas/herramientas/mesas",
       "type": "route",
       "path": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
-      "integrityHash": "e67e9940b2dd1d63",
+      "integrityHash": "a36b94e041e6c052",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/herramientas/mesas",
@@ -5469,7 +5469,7 @@
       "name": "/bodas",
       "type": "route",
       "path": "src/app/(public)/bodas/page.tsx",
-      "integrityHash": "9386390f4f5c4cc7",
+      "integrityHash": "cabdbc6c838c708c",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas",
@@ -5483,7 +5483,7 @@
       "name": "/bodas/parejas",
       "type": "route",
       "path": "src/app/(public)/bodas/parejas/page.tsx",
-      "integrityHash": "67f31082a115110a",
+      "integrityHash": "cdcf22b0e835a344",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/parejas",
@@ -5497,7 +5497,7 @@
       "name": "/bodas/proveedor",
       "type": "route",
       "path": "src/app/(public)/bodas/proveedor/page.tsx",
-      "integrityHash": "6fbb97b2c5cd2b6f",
+      "integrityHash": "46852de50c819a06",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/proveedor",
@@ -5511,7 +5511,7 @@
       "name": "/bodas/[provincia]",
       "type": "route",
       "path": "src/app/(public)/bodas/[provincia]/page.tsx",
-      "integrityHash": "c7338ab8b9419128",
+      "integrityHash": "d9464c81d7ee529e",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/[provincia]",
@@ -5525,7 +5525,7 @@
       "name": "/bodas/[provincia]/[servicio]",
       "type": "route",
       "path": "src/app/(public)/bodas/[provincia]/[servicio]/page.tsx",
-      "integrityHash": "a69c21e6789a563a",
+      "integrityHash": "c29ab015c3f4a6ab",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/[provincia]/[servicio]",
@@ -5539,7 +5539,7 @@
       "name": "/bodas/[provincia]/[servicio]/[municipio]",
       "type": "route",
       "path": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
-      "integrityHash": "e219a88a2f96a18b",
+      "integrityHash": "475fd6ccb5f6b1b7",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/[provincia]/[servicio]/[municipio]",
@@ -6939,12 +6939,12 @@
       "name": "/servicios",
       "type": "route",
       "path": "src/app/(public)/servicios/page.tsx",
-      "integrityHash": "3bc29ecb130a2b69",
+      "integrityHash": "4ac6c5eae7c6554c",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/servicios",
         "isDynamic": false,
-        "isClient": true,
+        "isClient": false,
         "category": "PUBLIC"
       }
     },
@@ -6953,7 +6953,7 @@
       "name": "/servicios/transporte-vip",
       "type": "route",
       "path": "src/app/(public)/servicios/transporte-vip/page.tsx",
-      "integrityHash": "c9e158bb16539496",
+      "integrityHash": "b7d98bc5e16b0cba",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/servicios/transporte-vip",
@@ -6967,7 +6967,7 @@
       "name": "/servicios/[...slug]",
       "type": "route",
       "path": "src/app/(public)/servicios/[...slug]/page.tsx",
-      "integrityHash": "0c783e3a90cbd469",
+      "integrityHash": "88496f7e05041cbe",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/servicios/[...slug]",
@@ -6981,7 +6981,7 @@
       "name": "/servicios/[servicio]/[provincia]",
       "type": "route",
       "path": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "integrityHash": "8f6e9889908ba0c4",
+      "integrityHash": "8d1f6904867b9ff3",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/servicios/[servicio]/[provincia]",
@@ -15053,6 +15053,14 @@
       "metadata": {}
     },
     {
+      "id": "SSOT-EAR-OS->ROUTE-/bodas/guias:governs->executes",
+      "source": "SSOT-EAR-OS",
+      "target": "ROUTE-/bodas/guias",
+      "relationship": "governs->executes",
+      "weight": 2,
+      "metadata": {}
+    },
+    {
       "id": "ROUTE-/bodas/guipuzcoa/restaurante-otzarreta->DOMAIN-OTZARRETA:depends_on",
       "source": "ROUTE-/bodas/guipuzcoa/restaurante-otzarreta",
       "target": "DOMAIN-OTZARRETA",
@@ -15080,14 +15088,6 @@
       "id": "SSOT-EAR-OS->ROUTE-/bodas/proveedor:governs->executes",
       "source": "SSOT-EAR-OS",
       "target": "ROUTE-/bodas/proveedor",
-      "relationship": "governs->executes",
-      "weight": 2,
-      "metadata": {}
-    },
-    {
-      "id": "SSOT-EAR-OS->ROUTE-/bodas/[provincia]/[servicio]/[municipio]:governs->executes",
-      "source": "SSOT-EAR-OS",
-      "target": "ROUTE-/bodas/[provincia]/[servicio]/[municipio]",
       "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}
@@ -15536,6 +15536,14 @@
       "id": "SSOT-EAR-OS->ROUTE-/seating-planner:governs->executes",
       "source": "SSOT-EAR-OS",
       "target": "ROUTE-/seating-planner",
+      "relationship": "governs->executes",
+      "weight": 2,
+      "metadata": {}
+    },
+    {
+      "id": "SSOT-EAR-OS->ROUTE-/servicios:governs->executes",
+      "source": "SSOT-EAR-OS",
+      "target": "ROUTE-/servicios",
       "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}

@@ -1,196 +1,182 @@
-import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
+import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import SeatingPlanner from '@/components/seating/SeatingPlanner';
+import { notFound } from 'next/navigation';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
+import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
-  LIMITE_SPL_DB,
-  SPLIT_SOBERANO,
-  WATTS_PER_PAX,
+  SOLISTA_KM_INCLUIDOS,
+  TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-import { isTableShapeValue, readPaxFromQuery } from '@/lib/seating/seating-codec';
-import type { TableShape } from '@/lib/seating/seating-plan';
-import { OTZARRETA_SEATING_PRESET } from '@/lib/constants/otzarreta-entity';
+import { buildServiceBreadcrumbGraph, serializeJsonLd } from '@/lib/seo/jsonld-builder';
+import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
+import { ServiciosCopyPhoneButton } from '@/components/servicios/ServiciosCopyPhoneButton';
 
-export const metadata: Metadata = {
-  ...buildCanonicalMetadata({
-    path: "/servicios",
-    title: "Servicios Locales por Zona en España | Productora EAR",
-    description: "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-  }),
-  title: "Servicios Locales por Zona en España | Productora EAR",
-  description: "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-  alternates: {
-    canonical: "https://www.productoraear.com/servicios",
-  },
-};
+export const dynamic = 'force-dynamic';
 
-/**
- * VALOR DE CATÁLOGO DE LA HERRAMIENTA (ancla del lead magnet).
- *
- * Vive en la RUTA, no en el SSOT financiero, por una razón de gobierno: la
- * ZONA CERO (`ear-os-ssot.ts`) sella precios de SERVICIO (tarifa, depósito,
- * techo B2G) y está protegida por hash (INV-05). Añadirle una cifra de
- * marketing movería ese hash y bloquearía el despliegue.
- *
- * Reglas de `marketing-leadmagnet-seating.md` que se respetan:
- *   · FASE 1: el ancla sólo puede mostrarse porque la herramienta EXISTE (esta
- *     ruta). Antes de T1 estaba prohibido anunciarla.
- *   · No es un precio tachado de algo que se cobró: es el valor declarado de la
- *     herramienta, entregada en cortesía con el depósito del SSOT.
- *   · INV-03: la cortesía NO altera la naturaleza del depósito — sigue siendo
- *     `DEPOSITO_STRIPE_EUR` y 100 % deducible. No hay segundo cobro.
- */
-const SEATING_PLANNER_CATALOG_VALUE_EUR = 190;
-
-const EUR_FORMAT = new Intl.NumberFormat('es-ES', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-/** Next.js 16: `searchParams` es una promesa (resolución obligatoria). */
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-function firstValue(value: string | string[] | undefined): string | null {
-  if (typeof value === 'string') return value;
-  if (Array.isArray(value) && typeof value[0] === 'string') return value[0];
-  return null;
+interface ServicioProvinciaPageProps {
+  params: Promise<{ servicio: string; provincia: string }>;
 }
 
-export default async function SeatingPlannerPage({ searchParams }: { searchParams: SearchParams }) {
-  const params = await searchParams;
-  const pax = readPaxFromQuery(firstValue(params.pax)) ?? 80;
-  /**
-   * Preset canónico `?preset=otzarreta` (sanción del CEO 2026-11-21).
-   *
-   * El aforo del espacio llega de `OTZARRETA_SEATING_PRESET`, nunca de un literal
-   * en la ruta: salón acristalado 200 pax (interior) y jardín/carpa 350 pax
-   * (exterior), con 350 pax de capacidad total de la finca. `?aforo=` explícito
-   * sigue mandando si el cliente lo trae desde otra ficha.
-   */
-  const presetParam = firstValue(params.preset);
-  const presetVenueCapacity =
-    presetParam === 'otzarreta' ? OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax : 0;
-  const venueCapacity = readPaxFromQuery(firstValue(params.aforo)) ?? presetVenueCapacity;
-  const shapeParam = firstValue(params.tipo);
-  const shape: TableShape = shapeParam !== null && isTableShapeValue(shapeParam) ? shapeParam : 'round';
+function formatServiceLabel(slug: string): string {
+  return slug
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function fmt(n: number): string {
+  return new Intl.NumberFormat('es-ES').format(n);
+}
+
+export async function generateMetadata({
+  params,
+}: ServicioProvinciaPageProps): Promise<Metadata> {
+  const { servicio, provincia } = await params;
+  const prov = PROVINCIAS_52_GRAPH[provincia];
+  if (!prov) notFound();
+  const svcLabel = formatServiceLabel(servicio);
+  const canonical = `https://www.productoraear.com/servicios/${servicio}/${provincia}`;
+
+  return {
+    title: `${svcLabel} en ${prov.name} | Productora EAR`,
+    description: `${svcLabel} para eventos en ${prov.name}: equipo propio, presupuesto cerrado y fianza de ${DEPOSITO_STRIPE_EUR} € deducible. Solicita disponibilidad hoy.`,
+    alternates: { canonical },
+  };
+}
+
+export default async function ServicioProvinciaPage({
+  params,
+}: ServicioProvinciaPageProps): Promise<React.JSX.Element> {
+  const { servicio, provincia } = await params;
+  const prov = PROVINCIAS_52_GRAPH[provincia];
+  if (!prov) notFound();
+
+  const svcLabel = formatServiceLabel(servicio);
+  const canonicalUrl = `https://www.productoraear.com/servicios/${servicio}/${provincia}`;
+  const geoGraph = buildServiceBreadcrumbGraph({
+    breadcrumbs: [
+      { name: 'Inicio', url: 'https://www.productoraear.com/' },
+      { name: 'Servicios', url: 'https://www.productoraear.com/servicios' },
+      { name: `${svcLabel} en ${prov.name}`, url: canonicalUrl },
+    ],
+    serviceName: `${svcLabel} en ${prov.name}`,
+    serviceDescription: `Servicio profesional de ${svcLabel} en ${prov.name} con presupuesto cerrado y atención directa.`,
+    canonicalUrl,
+    areaServed: prov.name,
+  });
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#080807] px-4 pb-24 pt-32 text-[#D6D2C7] md:px-8">
-      <div className="mx-auto max-w-[1520px] space-y-10">
-        <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-syne text-[clamp(2rem,4.6vw,3.5rem)] font-black leading-[1.04] tracking-display-tight text-[#F4F1EA] [overflow-wrap:break-word] [min-width:0]">
-              Planifica las mesas sobre tu presupuesto sellado
-            </h1>
-            <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-[#C9C4B8] sm:text-base">
-              Mesas redondas, rectangulares y presidenciales sobre una rejilla de un metro. El aforo se
-              valida contra la ficha del espacio y el plano se comparte por enlace o se imprime para la
-              brigada de sala, sin re-teclear un solo dato.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#plano"
-                className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
-              >
-                Abrir el plano táctil
-              </a>
-              <Link
-                href="/presupuesto"
-                className="hallmark-btn-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 active:bg-white/[0.1] motion-reduce:transition-none"
-              >
-                Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(geoGraph) }}
+      />
 
-          {/* Ficha técnica del lienzo: datos del SSOT, no copy. */}
-          <dl className="grid grid-cols-3 gap-4 border-t border-white/[0.08] pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <div>
-              <dt className="hallmark-label text-xs">Rejilla</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tabular-nums tracking-display text-[#F4F1EA]">1 m</dd>
-            </div>
-            <div>
-              <dt className="hallmark-label text-xs">Plazas</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tabular-nums tracking-display text-[#F4F1EA]">2 a 12</dd>
-            </div>
-            <div>
-              <dt className="hallmark-label text-xs">Salida</dt>
-              <dd className="mt-1 font-syne text-lg font-bold tracking-display text-[#F4F1EA]">A4 y SVG</dd>
-            </div>
-          </dl>
-        </header>
+      {/* Acto 01 · Hero */}
+      <section className="border-b border-white/10 bg-[#050609] py-16 sm:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
+          <nav aria-label="Migas de pan" className="spector-mono mb-8 flex flex-wrap items-center gap-2 text-xs text-[#ADADAD]">
+            <Link href="/" className="hover:text-[#F2F2F2] transition-colors">Inicio</Link>
+            <span>/</span>
+            <Link href="/servicios" className="hover:text-[#F2F2F2] transition-colors">Servicios</Link>
+            <span>/</span>
+            <span className="text-[#FFEEC8]">{svcLabel} en {prov.name}</span>
+          </nav>
 
-        {/* Lienzo Blueprint milimétrico: retícula doble (8 px fina al 2,5 %,
-            24 px base) sobre #0F0F16, radio único de 14 px y filo hairline de
-            1 px. `scroll-mt` reserva la altura de la barra fija para que el
-            salto del ancla no reordene el flujo (CLS 0).
-            Material: DESIGN.md §8 «Aura Onyx Hallmark S-Class». */}
-        <div id="plano" className="hallmark-blueprint scroll-mt-28 p-2 shadow-elevation-1 sm:p-3">
-          <div className="rounded-card bg-blueprint-fine">
-            <SeatingPlanner
-              initialPax={pax}
-              initialVenueCapacity={venueCapacity}
-              initialShape={shape}
-              initialEventName=""
-              catalogValueEur={EUR_FORMAT.format(SEATING_PLANNER_CATALOG_VALUE_EUR)}
-              depositEur={EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)}
-              phoneE164={CENTRALITA_EAR_OS}
-            />
+          <p className="spector-mono mb-4 text-xs uppercase tracking-[0.1em] text-[#E5412D]">
+            01 / Cobertura {prov.community}
+          </p>
+          <h1 className="max-w-4xl text-[clamp(38px,5.6vw,78px)] font-semibold leading-[0.98] tracking-[-0.04em] text-[#F2F2F2]">
+            {svcLabel} en {prov.name}
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#ADADAD]">
+            Producción técnica y música en directo para bodas, empresas y celebraciones en {prov.name}.
+            Solista desde <strong className="text-[#FFEEC8]">{fmt(TARIFA_BASE_SOLISTA_EUR)} €</strong> ({SOLISTA_KM_INCLUIDOS} km incluidos)
+            y fianza de {fmt(DEPOSITO_STRIPE_EUR)} € deducible.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              href={`/presupuesto?provincia=${encodeURIComponent(prov.name)}&servicio=${encodeURIComponent(servicio)}`}
+              className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#c83523] transition-colors"
+            >
+              <span>Pedir presupuesto</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={`/proveedores?provincia=${encodeURIComponent(prov.name)}`}
+              className="spector-mono inline-flex min-h-[44px] items-center rounded-[2px] border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors"
+            >
+              Ver proveedores
+            </Link>
+            <ServiciosCopyPhoneButton variant="dark" />
           </div>
         </div>
+      </section>
 
-        {/* Evidencia operativa: cifras leídas del SSOT, no de copy.
-            Cada tarjeta lleva micro-borde de 1 px; el resplandor es un anillo
-            perimetral, nunca un halo difuso. */}
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="hallmark-card shadow-micro-border">
-            <p className="hallmark-label">Aforo canónico Otzarreta</p>
-            <p className="hallmark-figure text-xl font-black">
-              {OTZARRETA_SEATING_PRESET.interiorSalon.capacityPax} /{' '}
-              {OTZARRETA_SEATING_PRESET.exteriorGarden.capacityPax}
-            </p>
-            <p className="text-xs leading-relaxed text-[#C9C4B8]">
-              {OTZARRETA_SEATING_PRESET.interiorSalon.label} y {OTZARRETA_SEATING_PRESET.exteriorGarden.label}
-            </p>
-          </div>
-          <div className="hallmark-card shadow-micro-border">
-            <p className="hallmark-label">pago directo transparente</p>
-            <p className="hallmark-figure text-xl font-black">
-              {Math.round(SPLIT_SOBERANO.artista * 100)} / {Math.round(SPLIT_SOBERANO.earOs * 100)} /{' '}
-              {Math.round(SPLIT_SOBERANO.vimume * 100)}
-            </p>
-            <p className="text-xs leading-relaxed text-[#C9C4B8]">Artista, infraestructura y VIMUME</p>
-          </div>
-          <div className="hallmark-card shadow-micro-border">
-            <p className="hallmark-label">Rider acústico</p>
-            <p className="hallmark-figure text-xl font-black">
-              sonido profesional calibrado, &lt; {LIMITE_SPL_DB} dB SPL
-            </p>
-            <p className="text-xs leading-relaxed text-[#C9C4B8]">Ley 37/2003, limitador telemático</p>
-          </div>
-          <div className="hallmark-card shadow-perimeter-gold">
-            <p className="hallmark-label">Canal único</p>
-            <p className="hallmark-figure text-xl font-black tabular-nums">{CENTRALITA_EAR_OS}</p>
-            <p className="text-xs leading-relaxed text-[#C9C4B8]">Revisión humana del plano</p>
-          </div>
-        </section>
-
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-[#1E1E26] bg-[#08080C] p-6 shadow-inset-hairline">
-          <p className="flex items-center gap-2 text-xs leading-relaxed text-[#C9C4B8]">
-            <ShieldCheck size={15} className="shrink-0 text-[#57d99a]" aria-hidden="true" />
-            El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
+      {/* Acto 02 · Tarifas claras */}
+      <section className="border-b border-black/10 bg-[#FFFFFF] py-16 text-[#262A2D]">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
+          <p className="spector-mono mb-3 text-xs uppercase tracking-[0.1em] text-[#E5412D]">
+            02 / Tarifas transparentes
           </p>
-          <Link
-            href="/presupuesto"
-            className="hallmark-btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEC8] active:scale-[0.985] motion-reduce:active:scale-100"
-          >
-            Abrir presupuesto <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </section>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="border border-black/12 bg-[#F9F9F9] p-6">
+              <p className="spector-mono text-[11px] uppercase text-[#262A2D]/60">Solista directo</p>
+              <p className="spector-mono mt-2 text-2xl font-bold text-[#050609] tabular-nums">
+                {fmt(TARIFA_BASE_SOLISTA_EUR)} €
+              </p>
+              <p className="mt-1 text-xs text-[#262A2D]/70">{SOLISTA_KM_INCLUIDOS} km incluidos</p>
+            </div>
+            <div className="border border-black/12 bg-[#F9F9F9] p-6">
+              <p className="spector-mono text-[11px] uppercase text-[#262A2D]/60">Desplazamiento base</p>
+              <p className="spector-mono mt-2 text-2xl font-bold text-[#050609] tabular-nums">
+                {fmt(prov.deliveryCostBase)} €
+              </p>
+              <p className="mt-1 text-xs text-[#262A2D]/70">Hasta {prov.capital} ({fmt(prov.distanceFromHubKm)} km)</p>
+            </div>
+            <div className="border border-[#E5412D] bg-[#050609] p-6 text-[#F2F2F2]">
+              <p className="spector-mono text-[11px] uppercase text-[#FFEEC8]">Fianza de reserva</p>
+              <p className="spector-mono mt-2 text-2xl font-bold tabular-nums">
+                {fmt(DEPOSITO_STRIPE_EUR)} €
+              </p>
+              <p className="mt-1 text-xs text-[#ADADAD]">100 % deducible</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Acto 03 · Garantía */}
+      <section className="border-b border-white/10 bg-[#0D0F14] py-16">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10 space-y-6">
+          <p className="spector-mono text-xs uppercase tracking-[0.1em] text-[#E5412D]">
+            03 / Qué incluye cada contratación
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              'Presupuesto cerrado por escrito antes de confirmar',
+              'Montaje, prueba previa y coordinación con el espacio',
+              `Relevo garantizado y soporte humano en ${CENTRALITA_EAR_OS}`,
+            ].map((item) => (
+              <div key={item} className="flex items-start gap-3 border border-white/12 bg-[#050609] p-5 text-sm text-[#E4E4E4]">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 text-xs text-[#ADADAD]">
+            <ShieldCheck className="h-4 w-4 text-[#FFEEC8]" aria-hidden="true" />
+            <span className="spector-mono">Sin comisiones ocultas · Atención directa en {prov.name}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Acto 04 · Escalera de confianza */}
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-6 lg:px-10">
+        <BeliefLadderBand vertical="corporativo" locationLabel={prov.name} />
       </div>
-    </main>
+    </div>
   );
 }

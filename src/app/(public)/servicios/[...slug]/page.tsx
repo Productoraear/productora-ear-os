@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BespokeTemplate } from '@/app/components/SClassScreens/BespokeTemplate';
 import ChauffeurVipView from '@/features/chauffeur/ui/ChauffeurVipView';
@@ -19,11 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   if (!slug || slug.length === 0) return {};
 
-  // 🚪 CONSOLIDACIÓN ANTI-DOORWAY: /servicios/{servicio}/{ocasion}/{municipio} (3+ niveles)
-  // No aporta contenido diferencial por municipio/ocasión. Se noindexa y su señal
-  // canónica se pliega hacia el hub de servicio de 2 niveles (/servicios/{servicio}).
   const isDoorway = slug.length >= 3;
-
   const fullPath = slug.join('-').toLowerCase();
   const lastSeg = slug[slug.length - 1].toLowerCase();
   const isLastProv = PROVINCIAS.includes(lastSeg);
@@ -31,19 +27,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const serviceSlug = isLastProv ? slug.slice(0, slug.length - 1).join('-') : slug.join('-');
 
   const geo = resolveGeoLocation(provinceSlug);
-  const cityName = geo?.cityName || geo?.name || (provinceSlug ? provinceSlug.charAt(0).toUpperCase() + provinceSlug.slice(1) : 'Madrid');
+  const cityName =
+    geo?.cityName ||
+    geo?.name ||
+    (provinceSlug ? provinceSlug.charAt(0).toUpperCase() + provinceSlug.slice(1) : 'Madrid');
 
   if (/chofer|conductor|transfer|coche|transporte-vip/.test(fullPath)) {
     return {
-      // OMEGA-16 (unicidad léxica): este árbol es el hub canónico de la
-      // intención «chófer VIP». Su título no puede repetir el de la ruta de
-      // 2 niveles (`[servicio]/[provincia]`), que compite por la misma SERP.
-      title: `Chófer VIP y Vehículos de Representación en ${cityName} | Hub S-Class`,
-      description: `Hub de la flota Mercedes-Benz Clase S, Clase V y Maybach. Un solo expediente para transfers FBO Barajas, representation y cobertura de bodas en ${cityName}, con producción técnica propia.`,
+      title: `Chófer VIP y Vehículos de Representación en ${cityName} | Productora EAR`,
+      description: `Flota ejecutiva y vehículos con chófer para bodas, traslados y eventos corporativos en ${cityName} con presupuesto cerrado.`,
       alternates: {
         canonical: isDoorway
-          ? `https://productoraear.com/servicios/${slug[0]}`
-          : `https://productoraear.com/servicios/${slug.join('/')}`,
+          ? `https://www.productoraear.com/servicios/${slug[0]}`
+          : `https://www.productoraear.com/servicios/${slug.join('/')}`,
       },
       ...(isDoorway ? { robots: { index: false, follow: false, nocache: true } } : {}),
     };
@@ -51,17 +47,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${serviceSlug.replace(/-/g, ' ').toUpperCase()} en ${cityName} | Productora EAR`,
-    description: `Servicios profesionales de ${serviceSlug.replace(/-/g, ' ')} en ${cityName} con infraestructura técnica directa.`,
+    description: `Servicios profesionales de ${serviceSlug.replace(/-/g, ' ')} en ${cityName} con equipo propio y presupuesto cerrado.`,
     alternates: {
       canonical: isDoorway
-        ? `https://productoraear.com/servicios/${slug[0]}`
-        : `https://productoraear.com/servicios/${slug.join('/')}`,
+        ? `https://www.productoraear.com/servicios/${slug[0]}`
+        : `https://www.productoraear.com/servicios/${slug.join('/')}`,
     },
     ...(isDoorway ? { robots: { index: false, follow: false, nocache: true } } : {}),
   };
 }
 
-export default async function ServiciosCatchAllPage({ params }: PageProps) {
+export default async function ServiciosCatchAllPage({ params }: PageProps): Promise<React.JSX.Element> {
   const { slug } = await params;
   if (!slug || slug.length === 0) notFound();
 
@@ -72,17 +68,24 @@ export default async function ServiciosCatchAllPage({ params }: PageProps) {
   const serviceSlug = isLastProv ? slug.slice(0, slug.length - 1).join('-') : slug.join('-');
 
   const geo = resolveGeoLocation(provinceSlug);
-  const cityName = geo?.cityName || geo?.name || (provinceSlug ? provinceSlug.charAt(0).toUpperCase() + provinceSlug.slice(1) : 'Madrid');
+  const cityName =
+    geo?.cityName ||
+    geo?.name ||
+    (provinceSlug ? provinceSlug.charAt(0).toUpperCase() + provinceSlug.slice(1) : 'Madrid');
 
   if (/chofer|conductor|transfer|coche|transporte-vip/.test(fullPath)) {
-    return <ChauffeurVipView location={cityName} />;
+    return (
+      <main className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+        <ChauffeurVipView location={cityName} />
+      </main>
+    );
   }
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
       <BespokeTemplate
         title={`${serviceSlug.replace(/-/g, ' ')} en ${cityName}`}
-        description={`Producción S-Class y contratación directa de ${serviceSlug.replace(/-/g, ' ')} en ${cityName}.`}
+        description={`Producción directa y contratación transparente de ${serviceSlug.replace(/-/g, ' ')} en ${cityName}.`}
         location={cityName}
         province={cityName}
         category={serviceSlug}

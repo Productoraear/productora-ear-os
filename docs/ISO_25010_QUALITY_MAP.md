@@ -3,11 +3,11 @@
 > **Regla rectora:** Cada característica se apoya exclusivamente en evidencia ejecutable verificada el `2026-12-28` sobre `HEAD c2c7b937b386eb0f5d47fa95f439058cf20bb93e`. No es un certificado externo; los fallos reales y las deudas se exponen literalmente.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T22:48:45.584Z · HEAD `748f4faa`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-28T23:33:29.348Z · HEAD `35277727`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `870` nodos / `712` aristas (`route=356`, `api=281`, `data=119`) |
+| Topología Control Plane | `870` nodos / `713` aristas (`route=356`, `api=281`, `data=119`) |
 | Criticidad Control Plane | `CRITICAL=134` · `HIGH=274` · `MEDIUM=462` · `LOW=0` |
 | Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
 | Mapa Obsidian HTML | `103452 bytes` |

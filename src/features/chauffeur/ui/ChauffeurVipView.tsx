@@ -183,7 +183,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
     <div className="min-h-screen bg-[#050505] text-white selection:bg-[#FFEEC8] selection:text-black">
       
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          1. HERO S-CLASS: ALQUILER DE VEHÍCULOS CON CONDUCTOR
+          1. HERO: ALQUILER DE VEHÍCULOS CON CONDUCTOR
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[#FFEEC8]/10 blur-[130px] rounded-full pointer-events-none" />
@@ -202,7 +202,7 @@ export default function ChauffeurVipView({ location = 'Madrid' }: Props) {
           </h1>
 
           <p className="max-w-3xl mx-auto text-base sm:text-lg text-neutral-400 font-light leading-relaxed mb-10">
-            Transporte de representación S-Class en {location}, Ibiza, Marbella y toda España. Flota Mercedes-Benz Clase S, Clase V Extra Larga y Maybach con chóferes de estricto protocolo, lunas de alta privacidad y monitorización de vuelos en tiempo real.
+            Transporte ejecutivo de representación en {location}, Ibiza, Marbella y toda España. Flota Mercedes-Benz Clase S, Clase V Extra Larga y Maybach con chóferes de estricto protocolo, lunas de alta privacidad y monitorización de vuelos en tiempo real.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-12">

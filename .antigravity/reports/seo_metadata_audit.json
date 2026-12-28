@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-28T22:32:21.396Z",
+  "auditedAt": "2026-12-28T23:10:52.697Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -14,16 +14,16 @@
     "pages": 356,
     "publicPages": 272,
     "internalPages": 84,
-    "withMetadata": 127,
-    "dynamic": 36,
-    "withoutMetadata": 193,
+    "withMetadata": 126,
+    "dynamic": 38,
+    "withoutMetadata": 192,
     "errored": 0,
     "layoutsIgnored": 14,
-    "jsonLdPages": 81,
+    "jsonLdPages": 82,
     "violations": 18,
     "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 271
+    "warnings": 282
   },
   "verdict": "FAIL",
   "violations": [
@@ -1166,6 +1166,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/bodas/dj",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/dj/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/dj",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/dj/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
       "route": "/bodas/guias",
       "surface": "public",
       "file": "src/app/(public)/bodas/guias/page.tsx",
@@ -1180,6 +1194,20 @@
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
     {
+      "route": "/bodas/herramientas/mesas",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/herramientas/mesas",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
       "route": "/bodas",
       "surface": "public",
       "file": "src/app/(public)/bodas/page.tsx",
@@ -1190,6 +1218,34 @@
       "route": "/bodas",
       "surface": "public",
       "file": "src/app/(public)/bodas/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/parejas",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/parejas/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/parejas",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/parejas/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/proveedor",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/proveedor/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/bodas/proveedor",
+      "surface": "public",
+      "file": "src/app/(public)/bodas/proveedor/page.tsx",
       "code": "DESCRIPTION_ABSENT",
       "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
@@ -1484,8 +1540,29 @@
       "route": "/servicios",
       "surface": "public",
       "file": "src/app/(public)/servicios/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/servicios",
+      "surface": "public",
+      "file": "src/app/(public)/servicios/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/servicios/transporte-vip",
+      "surface": "public",
+      "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/servicios/transporte-vip",
+      "surface": "public",
+      "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/simulacion-mariachis",
@@ -4215,12 +4292,15 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/dj/page.tsx",
       "kind": "static",
-      "title": "DJ para Bodas con Reserva en España | Productora EAR",
-      "description": "DJ para Bodas con Reserva con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-      "titleLength": 52,
-      "descriptionLength": 154,
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
       "canonical": "https://www.productoraear.com/bodas/dj",
       "canonicalInterpolated": false,
       "jsonLd": true,
@@ -4263,12 +4343,15 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
       "kind": "static",
-      "title": "Gestión de Mesas de Boda en España | Productora EAR",
-      "description": "Gestión de Mesas de Boda con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en España.",
-      "titleLength": 51,
-      "descriptionLength": 160,
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
       "canonical": "https://www.productoraear.com/bodas/herramientas/mesas",
       "canonicalInterpolated": false,
       "jsonLd": false,
@@ -4298,13 +4381,16 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/parejas/page.tsx",
       "kind": "static",
-      "title": "Área de Parejas · Tu Boda con Garantía S-Class | EAR OS",
-      "description": "Espacio privado para novios: guarda proveedores favoritos, bloquea la fecha con depósito ${DEPOSITO_STRIPE_EUR}€ 100% deducible y recibe asesoría nupcial directa por WhatsApp sin coste.",
-      "titleLength": 55,
+      "title": null,
+      "description": null,
+      "titleLength": null,
       "descriptionLength": null,
-      "interpolated": true,
-      "unresolved": [],
-      "canonical": "https://productoraear.com/bodas/parejas",
+      "interpolated": false,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/bodas/parejas",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -4314,12 +4400,15 @@
       "surface": "public",
       "file": "src/app/(public)/bodas/proveedor/page.tsx",
       "kind": "static",
-      "title": "Portal Proveedores de Bodas en España | Productora EAR",
-      "description": "Portal Proveedores de Bodas con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-      "titleLength": 54,
-      "descriptionLength": 156,
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
       "canonical": "https://www.productoraear.com/bodas/proveedor",
       "canonicalInterpolated": false,
       "jsonLd": false,
@@ -4361,14 +4450,14 @@
       "route": "/bodas/:provincia/:servicio/:municipio",
       "surface": "public",
       "file": "src/app/(public)/bodas/[provincia]/[servicio]/[municipio]/page.tsx",
-      "kind": "static",
-      "title": "Servicios para Bodas Locales en España | Productora EAR",
-      "description": "Servicios para Bodas Locales con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-      "titleLength": 55,
-      "descriptionLength": 157,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com/bodas",
+      "canonical": null,
       "canonicalInterpolated": false,
       "jsonLd": true,
       "emptyAdjectives": []
@@ -5964,14 +6053,17 @@
       "route": "/servicios",
       "surface": "public",
       "file": "src/app/(public)/servicios/page.tsx",
-      "kind": "none",
+      "kind": "static",
       "title": null,
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/servicios",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []
@@ -5981,12 +6073,15 @@
       "surface": "public",
       "file": "src/app/(public)/servicios/transporte-vip/page.tsx",
       "kind": "static",
-      "title": "Transporte VIP para Eventos en España | Productora EAR",
-      "description": "Transporte VIP para Eventos con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-      "titleLength": 54,
-      "descriptionLength": 156,
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
       "canonical": "https://www.productoraear.com/servicios/transporte-vip",
       "canonicalInterpolated": false,
       "jsonLd": false,
@@ -6012,16 +6107,16 @@
       "route": "/servicios/:servicio/:provincia",
       "surface": "public",
       "file": "src/app/(public)/servicios/[servicio]/[provincia]/page.tsx",
-      "kind": "static",
-      "title": "Servicios Locales por Zona en España | Productora EAR",
-      "description": "Servicios Locales por Zona con Productora EAR: música en directo, sonido profesional y proveedores verificados con presupuesto cerrado y reserva online en.",
-      "titleLength": 53,
-      "descriptionLength": 155,
+      "kind": "dynamic",
+      "title": null,
+      "description": null,
+      "titleLength": null,
+      "descriptionLength": null,
       "interpolated": false,
       "unresolved": [],
-      "canonical": "https://www.productoraear.com/servicios",
+      "canonical": null,
       "canonicalInterpolated": false,
-      "jsonLd": false,
+      "jsonLd": true,
       "emptyAdjectives": []
     },
     {

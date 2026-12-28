@@ -27,7 +27,8 @@ export async function generateMetadata(props: { params: Promise<{ provincia: str
     openGraph: { title, description, url, siteName: 'Productora EAR', locale: 'es_ES', type: 'website' },
   };
 }
-export default async function Page(props: { params: Promise<{ provincia: string }> }) {
+
+export default async function Page(props: { params: Promise<{ provincia: string }> }): Promise<React.JSX.Element> {
   const { provincia } = await props.params;
   const prov = PROVINCIAS_52_GRAPH[provincia];
   if (!prov) notFound();
@@ -44,15 +45,15 @@ export default async function Page(props: { params: Promise<{ provincia: string 
     areaServed: prov.name,
   });
   return (
-    <>
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(geoGraph) }}
       />
       <BodasProvinciaLanding provincia={provincia} />
-      <div className="mx-auto max-w-[1440px] px-5 pb-16 md:px-12 lg:px-16">
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-6 lg:px-10">
         <BeliefLadderBand vertical="boda" locationLabel={prov.name} />
       </div>
-    </>
+    </div>
   );
 }

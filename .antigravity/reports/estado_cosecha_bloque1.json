@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T21:49:20.586Z",
+  "updatedAt": "2026-12-28T23:07:34.665Z",
   "queueTotal": 514,
   "cursorIndex": 0,
   "completedKeys": [],
@@ -11,6 +11,15 @@
   "batchRuns": [
     {
       "ranAt": "2026-12-28T21:49:20.585Z",
+      "mode": "DRY_RUN",
+      "tasksProcessed": 10,
+      "httpRequests": 0,
+      "vendorsExtracted": 0,
+      "circuitBreakerTripped": false,
+      "lastHttpStatus": null
+    },
+    {
+      "ranAt": "2026-12-28T23:07:34.663Z",
       "mode": "DRY_RUN",
       "tasksProcessed": 10,
       "httpRequests": 0,

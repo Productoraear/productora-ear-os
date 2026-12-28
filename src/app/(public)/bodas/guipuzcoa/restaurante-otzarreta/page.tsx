@@ -1,5 +1,5 @@
 import { permanentRedirect } from 'next/navigation';
 
-export default function OtzarretaLegacyRedirectPage(): never {
+export default function LegacyVenueRedirectPage(): never {
   permanentRedirect('/ezkertza-berria');
 }
