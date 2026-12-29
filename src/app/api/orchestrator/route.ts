@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { MultiServiceOrchestrator } from '@/lib/engines/multiServiceOrchestrator';
 // next/server waitUntil (experimental in older Next.js, standard in Vercel)
 // Si no está disponible en next/server, Next.js expone waitUntil en middleware/edge, 
@@ -9,6 +10,8 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     
@@ -53,5 +56,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   return NextResponse.json({ status: 'Orchestrator API Ready', timestamp: new Date().toISOString() });
 }

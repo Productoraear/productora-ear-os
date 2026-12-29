@@ -1,12 +1,12 @@
 # Mapa de Grafos y Dependencias — EAR OS (Bloque 7 · 2026-12-28)
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-29T15:11:02.848Z · HEAD `5c70b1b5`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-29T16:01:07.426Z · HEAD `c0e090e7`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `870` nodos / `714` aristas (`route=355`, `api=282`, `data=119`) |
-| Criticidad Control Plane | `CRITICAL=134` · `HIGH=273` · `MEDIUM=463` · `LOW=0` |
+| Topología Control Plane | `867` nodos / `714` aristas (`route=355`, `api=279`, `data=119`) |
+| Criticidad Control Plane | `CRITICAL=134` · `HIGH=273` · `MEDIUM=460` · `LOW=0` |
 | Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
 | Mapa Obsidian HTML | `103452 bytes` |
 | ASVS L3 (estático) | `PASS (17/17)` |

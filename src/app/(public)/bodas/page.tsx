@@ -80,9 +80,16 @@ const WEDDING_SERVICES: ReadonlyArray<{
   {
     num: '06',
     title: 'Plano de mesas online',
-    body: 'Organiza invitados y distribuciones antes de confirmar el banquete.',
-    href: '/seating-planner',
+    body: 'Organiza invitados y distribuciones en vista 2D/3D y modo enfoque por mesa.',
+    href: '/bodas/herramientas/mesas',
     cta: 'Abrir mesas',
+  },
+  {
+    num: '07',
+    title: 'Guías prácticas de boda',
+    body: 'Consejos de horarios, música en directo, logística de finca y control de presupuesto.',
+    href: '/bodas/guias',
+    cta: 'Leer guías',
   },
 ];
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import fs from 'fs';
 import path from 'path';
 import { runCazadorFantasma } from '@/lib/services/scrapers/cazador_fantasma';
@@ -174,7 +175,9 @@ async function executeDaemonCycle() {
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   // Si está corriendo y han pasado más de 12 segundos desde el último ciclo, ejecutar un ciclo
   if (globalDaemonState.isRunning) {
     const now = Date.now();
@@ -191,6 +194,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const { action, targetUrl, depth, sector } = body;

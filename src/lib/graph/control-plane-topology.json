@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T15:11:00.512Z",
-  "execution_duration_ms": 1210.61,
+  "generated_at": "2026-12-29T16:01:06.373Z",
+  "execution_duration_ms": 829.64,
   "stats": {
-    "total_nodes": 870,
+    "total_nodes": 867,
     "total_edges": 714,
     "nodes_by_type": {
       "route": 355,
-      "api": 282,
+      "api": 279,
       "data": 119,
       "constitutional": 105,
       "domain": 5,
@@ -16,7 +16,7 @@
     "criticality_distribution": {
       "CRITICAL": 134,
       "HIGH": 273,
-      "MEDIUM": 463,
+      "MEDIUM": 460,
       "LOW": 0
     }
   },
@@ -5455,7 +5455,7 @@
       "name": "/bodas",
       "type": "route",
       "path": "src/app/(public)/bodas/page.tsx",
-      "integrityHash": "cabdbc6c838c708c",
+      "integrityHash": "749d09c6571c7468",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas",
@@ -6295,7 +6295,7 @@
       "name": "/mapa-web",
       "type": "route",
       "path": "src/app/(public)/mapa-web/page.tsx",
-      "integrityHash": "24770ba554f02c97",
+      "integrityHash": "bdac4fd18ffcb079",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/mapa-web",
@@ -8873,14 +8873,14 @@
       "name": "/api/affiliates/payout",
       "type": "api",
       "path": "src/app/api/affiliates/payout/route.ts",
-      "integrityHash": "bbed470092f2b990",
+      "integrityHash": "e4f0347d3e525f04",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/affiliates/payout",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9036,14 +9036,14 @@
       "name": "/api/ai/generate-lyrics",
       "type": "api",
       "path": "src/app/api/ai/generate-lyrics/route.ts",
-      "integrityHash": "a929158a221fe997",
+      "integrityHash": "efc61dd6637be027",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/ai/generate-lyrics",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9052,14 +9052,14 @@
       "name": "/api/ai/infer",
       "type": "api",
       "path": "src/app/api/ai/infer/route.ts",
-      "integrityHash": "7e82dfb90ce6c128",
+      "integrityHash": "07e5a4a3da2d33e5",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/ai/infer",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9412,7 +9412,7 @@
       "name": "/api/b2g/dispatch",
       "type": "api",
       "path": "src/app/api/b2g/dispatch/route.ts",
-      "integrityHash": "da1f97b8595a87c3",
+      "integrityHash": "ddb067e463fbbce4",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/b2g/dispatch",
@@ -9420,7 +9420,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9509,14 +9509,14 @@
       "name": "/api/b2g/radar",
       "type": "api",
       "path": "src/app/api/b2g/radar/route.ts",
-      "integrityHash": "b426514fa0e71a90",
+      "integrityHash": "0c8b59b0a3a2eaa0",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/b2g/radar",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9542,14 +9542,14 @@
       "name": "/api/booking/notify-provider",
       "type": "api",
       "path": "src/app/api/booking/notify-provider/route.ts",
-      "integrityHash": "0996650269e32137",
+      "integrityHash": "2f969f242a6ed23a",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/booking/notify-provider",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10203,22 +10203,6 @@
       }
     },
     {
-      "id": "API-/api/dev/edwin-galeria",
-      "name": "/api/dev/edwin-galeria",
-      "type": "api",
-      "path": "src/app/api/dev/edwin-galeria/route.ts",
-      "integrityHash": "42630f952a40ad09",
-      "criticality": "MEDIUM",
-      "metadata": {
-        "endpoint": "/api/dev/edwin-galeria",
-        "verbs": [
-          "POST"
-        ],
-        "isProtected": false,
-        "isStripe": false
-      }
-    },
-    {
       "id": "API-/api/digital-checkout",
       "name": "/api/digital-checkout",
       "type": "api",
@@ -10354,14 +10338,14 @@
       "name": "/api/fleet/map",
       "type": "api",
       "path": "src/app/api/fleet/map/route.ts",
-      "integrityHash": "b31e8f5af777eff1",
+      "integrityHash": "e6855fe6ea133948",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/fleet/map",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10370,14 +10354,14 @@
       "name": "/api/fleet/waybills/generate",
       "type": "api",
       "path": "src/app/api/fleet/waybills/generate/route.ts",
-      "integrityHash": "514c626415deed1f",
+      "integrityHash": "685baabdbbfedcaf",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/fleet/waybills/generate",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10386,14 +10370,14 @@
       "name": "/api/fleet/waybills/[id]",
       "type": "api",
       "path": "src/app/api/fleet/waybills/[id]/route.ts",
-      "integrityHash": "91c7109a5223e97b",
+      "integrityHash": "59e3b3a12936486d",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/fleet/waybills/[id]",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10467,7 +10451,7 @@
       "name": "/api/hunter/daemon",
       "type": "api",
       "path": "src/app/api/hunter/daemon/route.ts",
-      "integrityHash": "7a754f05d00196f0",
+      "integrityHash": "c1b6c07d04b62598",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/hunter/daemon",
@@ -10475,7 +10459,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10569,7 +10553,7 @@
       "name": "/api/inventory/sync",
       "type": "api",
       "path": "src/app/api/inventory/sync/route.ts",
-      "integrityHash": "363adef2f3b6d649",
+      "integrityHash": "15327cef6778683b",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/inventory/sync",
@@ -10577,7 +10561,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10619,7 +10603,7 @@
       "name": "/api/leads/dispatch",
       "type": "api",
       "path": "src/app/api/leads/dispatch/route.ts",
-      "integrityHash": "3f2d2a4f8f089459",
+      "integrityHash": "80444b58224fe9ed",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/leads/dispatch",
@@ -10627,7 +10611,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10636,7 +10620,7 @@
       "name": "/api/leads/institutional",
       "type": "api",
       "path": "src/app/api/leads/institutional/route.ts",
-      "integrityHash": "86139b8df2ad5c61",
+      "integrityHash": "4e742a62efefe29d",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/leads/institutional",
@@ -10644,7 +10628,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10686,14 +10670,14 @@
       "name": "/api/legal/purge",
       "type": "api",
       "path": "src/app/api/legal/purge/route.ts",
-      "integrityHash": "4c6353736f27e0c6",
+      "integrityHash": "4e2736f2cd99d1e0",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/legal/purge",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10995,7 +10979,7 @@
       "name": "/api/orchestrator",
       "type": "api",
       "path": "src/app/api/orchestrator/route.ts",
-      "integrityHash": "9a8735f49641fd19",
+      "integrityHash": "85b2a94157fb1184",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/orchestrator",
@@ -11003,7 +10987,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -11648,14 +11632,14 @@
       "name": "/api/rider/audit",
       "type": "api",
       "path": "src/app/api/rider/audit/route.ts",
-      "integrityHash": "ede03bdf2f7f1f9a",
+      "integrityHash": "f47f91538c7eeded",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/rider/audit",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -11752,22 +11736,6 @@
           "GET"
         ],
         "isProtected": true,
-        "isStripe": false
-      }
-    },
-    {
-      "id": "API-/api/system/read-file",
-      "name": "/api/system/read-file",
-      "type": "api",
-      "path": "src/app/api/system/read-file/route.ts",
-      "integrityHash": "b6bb9c03aea2a75d",
-      "criticality": "MEDIUM",
-      "metadata": {
-        "endpoint": "/api/system/read-file",
-        "verbs": [
-          "GET"
-        ],
-        "isProtected": false,
         "isStripe": false
       }
     },
@@ -11916,22 +11884,6 @@
         ],
         "isProtected": false,
         "isStripe": true
-      }
-    },
-    {
-      "id": "API-/api/test-telegram",
-      "name": "/api/test-telegram",
-      "type": "api",
-      "path": "src/app/api/test-telegram/route.ts",
-      "integrityHash": "332e091b6a61aea6",
-      "criticality": "MEDIUM",
-      "metadata": {
-        "endpoint": "/api/test-telegram",
-        "verbs": [
-          "GET"
-        ],
-        "isProtected": false,
-        "isStripe": false
       }
     },
     {
@@ -12218,14 +12170,14 @@
       "name": "/api/venues/audit-live",
       "type": "api",
       "path": "src/app/api/venues/audit-live/route.ts",
-      "integrityHash": "65391249dc4c57b8",
+      "integrityHash": "efdb84dc1df53a88",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/venues/audit-live",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },

@@ -493,6 +493,22 @@ const nextConfig: NextConfig = {
       { source: "/mariachis/cumplea\u00F1os", destination: "/mariachis/cumpleanos", permanent: true },
       { source: "/mariachis/quincea%C3%B1era", destination: "/mariachis/quinceanera", permanent: true },
       { source: "/mariachis/quincea\u00F1era", destination: "/mariachis/quinceanera", permanent: true },
+      // Bloque S4: cierre de alias duplicados y rutas de taller legacy sin tráfico entrante
+      { source: "/artists/press", destination: "/artistas", permanent: true },
+      { source: "/artists/releases", destination: "/artistas", permanent: true },
+      { source: "/artists/roster", destination: "/artistas", permanent: true },
+      { source: "/boda/reserva-confirmada", destination: "/evento/confirmado", permanent: true },
+      { source: "/centralita-mariachis/:slug", destination: "/mariachis", permanent: true },
+      { source: "/styleguide", destination: "/", permanent: true },
+      { source: "/ui-kit", destination: "/", permanent: true },
+      { source: "/estudio-diseno", destination: "/", permanent: true },
+      { source: "/lumen", destination: "/", permanent: true },
+      { source: "/neural-journey", destination: "/experiencia", permanent: true },
+      { source: "/vampiro", destination: "/proveedores", permanent: true },
+      { source: "/dominancia", destination: "/empresarios", permanent: true },
+      { source: "/oraculo", destination: "/presupuesto", permanent: true },
+      { source: "/scheduler", destination: "/presupuesto", permanent: true },
+      { source: "/social", destination: "/contacto", permanent: true },
     ];
   },
 };

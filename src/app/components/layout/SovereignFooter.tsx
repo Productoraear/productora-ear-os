@@ -37,6 +37,7 @@ export default function SovereignFooter() {
     pathname?.startsWith('/empresarios') ||
     pathname?.startsWith('/mi-evento') ||
     pathname?.startsWith('/seating-planner') ||
+    pathname?.startsWith('/mapa-web') ||
     pathname?.startsWith('/lab') ||
     pathname?.startsWith('/b2g') ||
     pathname?.startsWith('/ayuntamientos') ||

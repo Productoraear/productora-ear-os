@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { executeSovereignRgpdPurge, PurgeRequestInput } from '@/lib/legal/purge/rgpd-purger';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { z } from 'zod';
 
 export const runtime = 'nodejs';
@@ -14,6 +15,8 @@ const PurgeSchema = z.object({
 });
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const parsed = PurgeSchema.safeParse(body);

@@ -213,6 +213,14 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/arsenal',
   '/blog',
   '/valorar',
+  // — Mapa web y rutas públicas conectadas en Bloque S4 (cero 307) —
+  '/mapa-web',
+  '/encargos',
+  '/sonometro',
+  '/musica',
+  '/infraestructura',
+  '/journal',
+  '/proyectos',
   // — Directorio multi-ocasión de artistas (Directiva CEO §1): la MISMA plantilla
   //   `/[ocasion]/musica/...` sirve bodas, ayuntamientos (B2G · Art. 118 LCSP),
   //   aniversarios, cumpleaños y residencias VIMUME (protocolo 40 Hz). —

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { calculateLeadScore } from '@/lib/scoring/leadScoreEngine';
 
 export const dynamic = 'force-dynamic';
@@ -52,6 +53,8 @@ function toOptionalString(value: unknown): string | undefined {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   let payload: LeadDispatchPayload = {};
 
   try {
@@ -122,7 +125,9 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(result, { status: 202 });
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   return NextResponse.json(
     {
       ok: true,

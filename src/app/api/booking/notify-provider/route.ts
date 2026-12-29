@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
@@ -330,6 +331,8 @@ function buildPing(phone: string, body: NotifyProviderBody): {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
     try {
         let parsed: unknown;
         try {

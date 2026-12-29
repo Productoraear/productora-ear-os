@@ -9,12 +9,15 @@
  */
 
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { auditVenueLive } from '@/lib/venues/venueLiveAuditor';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET(request: Request) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
     const venue = searchParams.get('venue');

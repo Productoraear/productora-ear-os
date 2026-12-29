@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-29T13:48:45.164Z",
+  "auditedAt": "2026-12-29T15:56:02.624Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -14,16 +14,16 @@
     "pages": 355,
     "publicPages": 272,
     "internalPages": 83,
-    "withMetadata": 126,
+    "withMetadata": 127,
     "dynamic": 38,
-    "withoutMetadata": 191,
+    "withoutMetadata": 190,
     "errored": 0,
     "layoutsIgnored": 14,
     "jsonLdPages": 82,
     "violations": 18,
     "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 281
+    "warnings": 282
   },
   "verdict": "FAIL",
   "violations": [
@@ -1372,8 +1372,15 @@
       "route": "/mapa-web",
       "surface": "public",
       "file": "src/app/(public)/mapa-web/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
+      "code": "TITLE_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
+    },
+    {
+      "route": "/mapa-web",
+      "surface": "public",
+      "file": "src/app/(public)/mapa-web/page.tsx",
+      "code": "DESCRIPTION_ABSENT",
+      "detail": "SIN_EVIDENCIA: valor no literal, no medible de forma estática"
     },
     {
       "route": "/mariachis",
@@ -5310,14 +5317,17 @@
       "route": "/mapa-web",
       "surface": "public",
       "file": "src/app/(public)/mapa-web/page.tsx",
-      "kind": "none",
+      "kind": "static",
       "title": null,
       "description": null,
       "titleLength": null,
       "descriptionLength": null,
       "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
+      "unresolved": [
+        "TITLE_ABSENT",
+        "DESCRIPTION_ABSENT"
+      ],
+      "canonical": "https://www.productoraear.com/mapa-web",
       "canonicalInterpolated": false,
       "jsonLd": false,
       "emptyAdjectives": []

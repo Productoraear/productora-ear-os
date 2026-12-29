@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import crypto from 'crypto';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +12,8 @@ export const runtime = 'nodejs';
  * (<15.000 € + IVA) con regla del 95% del techo presupuestario y codificación DIR3 para FacturaE.
  */
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json().catch(() => ({}));
     const {
@@ -35,6 +38,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const { searchParams } = new URL(req.url);
     const municipio = searchParams.get('municipio') || searchParams.get('location') || 'Ayuntamiento de Toledo';

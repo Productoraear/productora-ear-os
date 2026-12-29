@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { z } from 'zod';
 import {
   HORA_FIN_HOTEL,
@@ -52,6 +53,8 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> },
 ): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const resolvedParams = await context.params;
     const parsedParams = WaybillParamsSchema.safeParse(resolvedParams);

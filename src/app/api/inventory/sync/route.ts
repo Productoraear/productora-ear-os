@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import fs from 'fs';
 import path from 'path';
 
@@ -9,11 +10,15 @@ export const runtime = 'nodejs';
  * 🏛️ ASSET GRAPH & INVENTORY SYNC API
  * Suma los 8.352 perfiles cosechados a los activos del Ecosistema EAR OS.
  */
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   return handleSync();
 }
 
-export async function POST() {
+export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   return handleSync();
 }
 

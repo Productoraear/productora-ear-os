@@ -10,6 +10,7 @@
  */
 
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { scanLiveMunicipalTenders, fetchTenderDetailsLive } from '@/lib/b2g/b2gLiveTenderRadar';
 import type { TenderRadarScanOptions } from '@/lib/b2g/b2gLiveTenderRadar';
 
@@ -17,6 +18,8 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET(request: Request) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
     const city = searchParams.get('city') ?? undefined;

@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { requireAdmin } from '@/lib/security/adminGuard';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import {
@@ -128,6 +129,8 @@ function buildFleetAssignment(riderTier: RiderTier): FleetAssignment {
  * reserva inventario físico y emite la Hoja de Ruta firmada con huella SHA-256.
  */
 export async function POST(req: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     let rawBody: unknown;
     try {

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,6 +11,8 @@ export const runtime = 'nodejs';
  * Asigna la Insignia S-Class Diamante Rojo y dictamina compatibilidad con Bose F1 / Behringer XR18.
  */
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const { artistName, riderText, channelsCount, equipmentList } = body;

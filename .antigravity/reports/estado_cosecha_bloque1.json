@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T23:07:34.665Z",
+  "updatedAt": "2026-12-29T15:48:56.100Z",
   "queueTotal": 514,
   "cursorIndex": 0,
   "completedKeys": [],
-  "circuitBreakerTripped": false,
-  "lastHttpStatus": null,
-  "pausedAt": null,
-  "pausedReason": null,
+  "circuitBreakerTripped": true,
+  "lastHttpStatus": 404,
+  "pausedAt": "2026-12-29T15:48:56.097Z",
+  "pausedReason": "HTTP_404",
   "batchRuns": [
     {
       "ranAt": "2026-12-28T21:49:20.585Z",
@@ -26,6 +26,15 @@
       "vendorsExtracted": 0,
       "circuitBreakerTripped": false,
       "lastHttpStatus": null
+    },
+    {
+      "ranAt": "2026-12-29T15:48:56.100Z",
+      "mode": "APPLY",
+      "tasksProcessed": 0,
+      "httpRequests": 1,
+      "vendorsExtracted": 0,
+      "circuitBreakerTripped": true,
+      "lastHttpStatus": 404
     }
   ]
 }
