@@ -1,13 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T15:48:56.100Z",
+  "updatedAt": "2026-12-29T17:06:02.500Z",
   "queueTotal": 514,
-  "cursorIndex": 0,
-  "completedKeys": [],
-  "circuitBreakerTripped": true,
-  "lastHttpStatus": 404,
-  "pausedAt": "2026-12-29T15:48:56.097Z",
-  "pausedReason": "HTTP_404",
+  "cursorIndex": 5,
+  "completedKeys": [
+    "alava:banquetes",
+    "alava:musica",
+    "alava:floristerias",
+    "albacete:floristerias",
+    "alicante:detalles-de-bodas"
+  ],
+  "circuitBreakerTripped": false,
+  "lastHttpStatus": 200,
+  "pausedAt": null,
+  "pausedReason": null,
   "batchRuns": [
     {
       "ranAt": "2026-12-28T21:49:20.585Z",
@@ -35,6 +41,24 @@
       "vendorsExtracted": 0,
       "circuitBreakerTripped": true,
       "lastHttpStatus": 404
+    },
+    {
+      "ranAt": "2026-12-29T17:03:49.441Z",
+      "mode": "APPLY",
+      "tasksProcessed": 5,
+      "httpRequests": 5,
+      "vendorsExtracted": 0,
+      "circuitBreakerTripped": false,
+      "lastHttpStatus": 200
+    },
+    {
+      "ranAt": "2026-12-29T17:06:02.499Z",
+      "mode": "APPLY",
+      "tasksProcessed": 5,
+      "httpRequests": 5,
+      "vendorsExtracted": 82,
+      "circuitBreakerTripped": false,
+      "lastHttpStatus": 200
     }
   ]
 }

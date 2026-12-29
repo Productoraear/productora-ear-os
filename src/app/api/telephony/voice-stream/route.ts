@@ -29,6 +29,7 @@ import {
   OTZARRETA_WEDDING_MENUS,
 } from '@/lib/constants/otzarreta-entity';
 import { executeSovereignSagaIntakeAndPrepare } from '@/lib/agents/orchestration/sovereign-saga-fsm';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const TelephonyVoiceStreamPayloadSchema = z
   .object({
@@ -242,7 +243,9 @@ export async function processLiveVoiceStreamFrame(
   };
 }
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(req: NextRequest): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   return NextResponse.json(
     {
       gateway: 'EAR_OS_SIP_LIVE_AUDIO_GATEWAY_V1',
@@ -256,6 +259,8 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const rawBody: unknown = await req.json();
     const result = await processLiveVoiceStreamFrame(rawBody);

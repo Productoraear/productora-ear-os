@@ -12,6 +12,7 @@ import {
     isLineSlaExpired,
 } from '@/lib/booking/b2b-orchestration';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -43,6 +44,8 @@ const OrchestratePostSchema = z.object({
 });
 
 export async function GET(req: NextRequest): Promise<NextResponse> {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return auth.response;
     const orderId = req.nextUrl.searchParams.get('orderId')?.trim();
     if (!orderId) {
         return NextResponse.json(
@@ -97,6 +100,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return auth.response;
     let raw: unknown;
     try {
         raw = await req.json();

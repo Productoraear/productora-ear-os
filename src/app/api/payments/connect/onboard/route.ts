@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { stripe } from '@/lib/payments';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -16,6 +17,8 @@ const ConnectOnboardSchema = z.object({
  * 🏦 STRIPE CONNECT ONBOARDING API ROUTE (P1-12)
  */
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const rawBody: unknown = await req.json().catch(() => null);
     const parsed = ConnectOnboardSchema.safeParse(rawBody);

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { fetchPlacspAtomTenders } from '@/lib/services/b2g-hunter';
 import { AJUSTE_PREVENTIVO_B2G_EUR } from '@/lib/constants/ear-os-ssot';
 import { OFFICIAL_B2G_CPV_CODES } from '@/lib/b2g/municipal-fast-track-engine';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,9 @@ export const dynamic = 'force-dynamic';
  * filtra por códigos CPV oficiales y techo preventivo <= 14.250,00 € en céntimos enteros.
  * FAIL-CLOSED: si el feed no devuelve resultados o cae, retorna `[]` vacío sin fabricar datos.
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   const traceId = randomUUID();
   try {
     const scan = await fetchPlacspAtomTenders();

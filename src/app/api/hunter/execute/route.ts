@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import path from 'path';
 import fs from 'fs';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -19,6 +20,8 @@ const WHITELIST_SCRIPTS = [
 ];
 
 export async function POST(req: Request) {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return auth.response;
     try {
         const { script } = await req.json();
 

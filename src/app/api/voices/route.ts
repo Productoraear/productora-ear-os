@@ -5,6 +5,7 @@ import {
   getAllAgentVoiceAssignments,
 } from '@/lib/voice/voicePersistence';
 import type { RegisteredVoice } from '@/lib/voice/voiceRegistry';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -48,7 +49,9 @@ function isProviderAvailable(provider: string): boolean {
  * Devuelve metadatos públicos de cada voz, el estado de disponibilidad de
  * proveedores y el recuento de agentes asignados. Nunca expone claves API ni IDs secretos.
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   try {
     const [catalog, assignments] = await Promise.all([
       getPersistedVoiceCatalog(),
@@ -116,6 +119,8 @@ interface CreateVoiceProfileBody {
  * 🎛️ POST /api/voices — Crea o actualiza un perfil de voz personalizado en DB.
  */
 export async function POST(req: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = (await req.json()) as CreateVoiceProfileBody;
 

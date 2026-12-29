@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma'; // Assuming this is the path to your Prisma client 
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import { requireUser } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -7,21 +9,25 @@ export const runtime = 'nodejs';
 const urlRegex = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9-]+\.[a-zA-Z]{2,})/gi;
 const phoneRegex = /(?:\d[\s-]*){9,}/g;
 
+const VendorProfileBioSchema = z.object({
+  bio: z.string().trim().min(1, 'Bio is required'),
+}).strict();
+
 export async function POST(req: Request) {
   try {
-    // const session = await getServerSession(authOptions);
-    // if (!session?.user?.id) {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    // }
-    // Using a mock userId for now, replace with actual auth logic
-    const userId = "mock-user-id"; // TODO: Implement real authentication
+    const auth = await requireUser(req);
+    if (!auth.ok) return auth.response;
+    const userId = auth.uid;
 
-    const body = await req.json();
-    const { bio } = body;
-
-    if (!bio || typeof bio !== 'string') {
-      return NextResponse.json({ error: 'Bio is required' }, { status: 400 });
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = VendorProfileBioSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Bio is required', issues: parsed.error.issues },
+        { status: 400 },
+      );
     }
+    const { bio } = parsed.data;
 
     // 1. Validar max 1000 palabras
     const wordCount = bio.trim().split(/\s+/).length;

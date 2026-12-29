@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,6 +29,7 @@ const ClaimRequestSchema = z
       .regex(/^[A-Za-z0-9-]{7,15}$/, 'CIF/NIF inválido')
       .optional(),
   })
+  .strict()
   .refine((v) => Boolean(v.code || v.profileId || v.slug), {
     message: 'Debe indicar code, profileId o slug',
   });
@@ -59,6 +61,20 @@ export async function GET(): Promise<NextResponse> {
 
 export async function POST(request: Request): Promise<NextResponse> {
   const traceId = randomUUID();
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { ok: false, errorCode: 'RATE_LIMITED', traceId, message: 'Demasiadas peticiones. Inténtalo en unos segundos.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
+  }
   let payload: unknown;
 
   try {

@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { randomInt } from 'node:crypto';
+import { z } from 'zod';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,7 +40,25 @@ function pruneExpired(now: number): void {
   }
 }
 
+const SendOtpSchema = z.object({
+  email: z.string().trim().email().max(180),
+}).strict();
+
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many requests. Try again later.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
   let body: unknown;
 
   try {
@@ -53,19 +73,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  if (!isRecord(body)) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: 'Request body must be an object.',
-      },
-      { status: 400 },
-    );
-  }
-
-  const email = normalizeEmail(body.email);
-
-  if (!email) {
+  const parsedOtp = SendOtpSchema.safeParse(body);
+  if (!parsedOtp.success) {
     return NextResponse.json(
       {
         ok: false,
@@ -74,6 +83,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       { status: 400 },
     );
   }
+
+  const email = parsedOtp.data.email.toLowerCase();
 
   const now = Date.now();
   pruneExpired(now);

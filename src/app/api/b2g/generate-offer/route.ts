@@ -27,6 +27,7 @@ import {
     centsToEur,
     guardB2gCeiling,
 } from '@/lib/ssot-v15/02-contracts/money.contract';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -76,6 +77,8 @@ function readTenders(): Tender[] {
 }
 
 export async function POST(req: NextRequest) {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return auth.response;
     let payload: unknown;
     try {
         payload = await req.json();

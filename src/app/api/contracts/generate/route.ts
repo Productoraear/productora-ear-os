@@ -15,6 +15,7 @@ import {
 } from '@/lib/booking/b2b-orchestration';
 import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -59,6 +60,20 @@ interface GenerateContractRequestBody {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
+    const guard = consumeRateLimit(ip);
+    if (!guard.allowed) {
+        return NextResponse.json(
+            { success: false, error: 'Demasiadas peticiones. Inténtalo en unos segundos.' },
+            {
+                status: 429,
+                headers: {
+                    'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+                    'Cache-Control': 'no-store',
+                },
+            }
+        );
+    }
     try {
         const body = (await req.json()) as Partial<GenerateContractRequestBody>;
 

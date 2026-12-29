@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { getPublicEditorialShowcase } from '@/lib/editorial/spector-showcase-service';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,8 +11,22 @@ const PUBLIC_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
 };
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
   const traceId = randomUUID();
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { ok: false, errorCode: 'RATE_LIMITED', traceId },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
+  }
   try {
     const showcase = await getPublicEditorialShowcase();
     return NextResponse.json(showcase, {

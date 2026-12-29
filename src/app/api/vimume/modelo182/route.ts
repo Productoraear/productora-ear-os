@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { generateModelo182Draft, MecenazgoCalculationInput } from '@/lib/vimume-mecenazgo-engine';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -8,6 +9,8 @@ export const runtime = 'nodejs';
  * 🏛️ ENDPOINT: GENERADOR OFICIAL MODELO 182 AEAT // VIMUME LEY 49/2002
  */
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body: MecenazgoCalculationInput = await req.json();
 

@@ -13,6 +13,7 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 import { prisma } from '@/lib/prisma';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -56,6 +57,8 @@ const SettlementBodySchema = z.object({
 });
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+    const auth = await requireAdmin(req);
+    if (!auth.ok) return auth.response;
     try {
         const rawBody: unknown = await req.json().catch(() => null);
         const parsed = SettlementBodySchema.safeParse(rawBody);

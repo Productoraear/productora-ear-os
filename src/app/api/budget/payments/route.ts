@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -20,6 +21,8 @@ const BudgetPaymentSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   try {
     const rawBody: unknown = await request.json().catch(() => null);
     const parsed = BudgetPaymentSchema.safeParse(rawBody);

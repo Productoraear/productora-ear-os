@@ -7,6 +7,7 @@ import {
 } from '@/lib/legal/contracts/bilateral-otp-generator';
 import fs from 'fs';
 import path from 'path';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,8 @@ function saveContracts(store: Record<string, BilateralContractDocument>): void {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const parsed = GenerateContractInputSchema.safeParse(body);
@@ -62,6 +65,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = await req.json();
     const { contractId, role, otp } = body;

@@ -69,6 +69,26 @@ const USER_AGENTS: readonly string[] = [
 
 const VIEWPORTS: readonly string[] = ['1440x900', '1366x768', '1536x864', '1280x800'];
 
+const SOURCE_PROVINCE_SLUG_OVERRIDES: Readonly<Record<string, string>> = Object.freeze({
+  gipuzkoa: 'guipuzcoa',
+  bizkaia: 'vizcaya',
+  ourense: 'orense',
+  baleares: 'islas-baleares',
+});
+
+function buildSourceListingUrl(sourceBaseUrl: string, task: QueueTask, page: number): string {
+  const sourceProvSlug = SOURCE_PROVINCE_SLUG_OVERRIDES[task.provinceSlug] ?? task.provinceSlug;
+  let routePath: string;
+  if (task.categorySlug === 'banquetes') {
+    routePath = `/bodas/banquetes/${sourceProvSlug}`;
+  } else if (task.categorySlug === 'fincas') {
+    routePath = `/bodas/banquetes/fincas/${sourceProvSlug}`;
+  } else {
+    routePath = `/bodas/proveedores/${task.categorySlug}/${sourceProvSlug}`;
+  }
+  return page === 1 ? `${sourceBaseUrl}${routePath}` : `${sourceBaseUrl}${routePath}?NumPage=${page}`;
+}
+
 const CHALLENGE_PATTERNS: readonly RegExp[] = [
   /cf-browser-verification/i,
   /challenge-platform/i,
@@ -338,15 +358,33 @@ function parseListingCardsFromHtml(html: string, task: QueueTask): ExtractedCard
       const parsed = JSON.parse(decodeHtmlEntities(html.slice(start, end))) as Record<string, unknown>;
       const rawId = parsed.id ?? parsed.vendorId ?? parsed.id_empresa;
       const vid = String(rawId ?? '').replace(/\D+/g, '');
-      const name = scrubBrandNoise(decodeHtmlEntities(String(parsed.name ?? parsed.businessName ?? '')));
+      const beforeCard = html.slice(Math.max(0, idx - 600), idx);
+      const ecNameMatch = /data-ec-name=["']([^"']+)["']/i.exec(beforeCard);
+      const name = scrubBrandNoise(
+        decodeHtmlEntities(String(parsed.name ?? parsed.businessName ?? ecNameMatch?.[1] ?? '')),
+      );
       if (!vid || name.length < 2) continue;
 
-      const nearby = html.slice(Math.max(0, idx - 600), Math.min(html.length, end + 1200));
-      const imgMatch = /https:\/\/cdn\d*\.bodas\.net\/vendor\/\d+\/[^\s"'<>)]+\.(?:webp|jpg|jpeg|png)/i.exec(nearby);
+      const nearby = html.slice(Math.max(0, idx - 600), Math.min(html.length, end + 2800));
+      const allImgs = [
+        ...nearby.matchAll(/https:\/\/cdn\d*\.bodas\.net\/vendor\/\d+\/[^\s"'<>)]+\.(?:webp|jpg|jpeg|png)/gi),
+      ].map((m) => m[0]);
+      const preferredImg =
+        allImgs.find((u) => /\/960\//.test(u)) ||
+        allImgs.find((u) => /\/640\//.test(u)) ||
+        allImgs[0] ||
+        '';
       const rawImg =
         (typeof parsed.image === 'string' && parsed.image.startsWith('http') ? parsed.image : '') ||
         (typeof parsed.photo === 'string' && parsed.photo.startsWith('http') ? parsed.photo : '') ||
-        (imgMatch ? imgMatch[0] : '');
+        preferredImg;
+
+      const addrObj =
+        parsed.address && typeof parsed.address === 'object'
+          ? (parsed.address as Record<string, unknown>)
+          : null;
+      const postalCode = scrubBrandNoise(decodeHtmlEntities(String(addrObj?.postal_code ?? ''))).slice(0, 20);
+      const streetAddress = scrubBrandNoise(decodeHtmlEntities(String(addrObj?.addr1 ?? ''))).slice(0, 200);
 
       const rawPrice = Number(parsed.price);
       const priceEur = Number.isFinite(rawPrice) && rawPrice > 0 && rawPrice < 500000 ? rawPrice : null;
@@ -367,8 +405,8 @@ function parseListingCardsFromHtml(html: string, task: QueueTask): ExtractedCard
         category: task.category,
         province: task.province,
         municipality: scrubBrandNoise(decodeHtmlEntities(String(parsed.city ?? parsed.location ?? ''))).slice(0, 120),
-        postalCode: '',
-        streetAddress: '',
+        postalCode,
+        streetAddress,
         lat: null,
         lng: null,
         priceEur,
@@ -397,6 +435,7 @@ function getNumericArg(flag: string, fallback: number): number {
 }
 
 async function run(): Promise<void> {
+  loadEnvLocal();
   const apply = process.argv.includes('--apply');
   const resetBreaker = process.argv.includes('--reset-breaker');
   const batchSize = Math.min(25, getNumericArg('batch-size', 5));
@@ -486,10 +525,7 @@ async function run(): Promise<void> {
     const vp = VIEWPORTS[randomInt(0, VIEWPORTS.length - 1)];
 
     for (let page = 1; page <= maxPages; page += 1) {
-      const targetUrl =
-        page === 1
-          ? `${sourceBaseUrl}/bodas/proveedores/${task.categorySlug}/${task.provinceSlug}`
-          : `${sourceBaseUrl}/bodas/proveedores/${task.categorySlug}/${task.provinceSlug}?page=${page}`;
+      const targetUrl = buildSourceListingUrl(sourceBaseUrl, task, page);
 
       httpRequests += 1;
       const res = await fetch(targetUrl, {

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T16:01:06.373Z",
-  "execution_duration_ms": 829.64,
+  "generated_at": "2026-12-29T17:07:57.047Z",
+  "execution_duration_ms": 843.02,
   "stats": {
     "total_nodes": 867,
     "total_edges": 714,
@@ -9295,7 +9295,7 @@
       "name": "/api/auth/send-otp",
       "type": "api",
       "path": "src/app/api/auth/send-otp/route.ts",
-      "integrityHash": "59b9d5885f2d3aff",
+      "integrityHash": "4f4be685981a508b",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/auth/send-otp",
@@ -9379,7 +9379,7 @@
       "name": "/api/b2b/orchestrate",
       "type": "api",
       "path": "src/app/api/b2b/orchestrate/route.ts",
-      "integrityHash": "29061dac5f1a5919",
+      "integrityHash": "bc952f645d27fc29",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/b2b/orchestrate",
@@ -9387,7 +9387,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9461,14 +9461,14 @@
       "name": "/api/b2g/generate-offer",
       "type": "api",
       "path": "src/app/api/b2g/generate-offer/route.ts",
-      "integrityHash": "c3a57af4e235ebed",
+      "integrityHash": "24eaac85c9e59a60",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/b2g/generate-offer",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9493,14 +9493,14 @@
       "name": "/api/b2g/placsp-bids",
       "type": "api",
       "path": "src/app/api/b2g/placsp-bids/route.ts",
-      "integrityHash": "27539fe924769745",
+      "integrityHash": "2c54c47670836df1",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/b2g/placsp-bids",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9608,14 +9608,14 @@
       "name": "/api/booking/settlement",
       "type": "api",
       "path": "src/app/api/booking/settlement/route.ts",
-      "integrityHash": "f04b89615315ada0",
+      "integrityHash": "d7398801cf0d225e",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/booking/settlement",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": true
       }
     },
@@ -9640,14 +9640,14 @@
       "name": "/api/budget/payments",
       "type": "api",
       "path": "src/app/api/budget/payments/route.ts",
-      "integrityHash": "51d140ba2aaacf79",
+      "integrityHash": "727fa8384846b395",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/budget/payments",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -9948,7 +9948,7 @@
       "name": "/api/checkout/orchestrate",
       "type": "api",
       "path": "src/app/api/checkout/orchestrate/route.ts",
-      "integrityHash": "097639f28a310f73",
+      "integrityHash": "a655e28b77606b33",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/checkout/orchestrate",
@@ -9964,7 +9964,7 @@
       "name": "/api/checkout",
       "type": "api",
       "path": "src/app/api/checkout/route.ts",
-      "integrityHash": "061009ecddd1e423",
+      "integrityHash": "98268565761aa213",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/checkout",
@@ -10029,7 +10029,7 @@
       "name": "/api/contracts/generate",
       "type": "api",
       "path": "src/app/api/contracts/generate/route.ts",
-      "integrityHash": "7d3381036d68685c",
+      "integrityHash": "e56cd444fd5c0884",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/contracts/generate",
@@ -10468,14 +10468,14 @@
       "name": "/api/hunter/execute",
       "type": "api",
       "path": "src/app/api/hunter/execute/route.ts",
-      "integrityHash": "74035fdde7b9f90f",
+      "integrityHash": "29952e8799861b83",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/hunter/execute",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10637,7 +10637,7 @@
       "name": "/api/legal/contracts",
       "type": "api",
       "path": "src/app/api/legal/contracts/route.ts",
-      "integrityHash": "01958668b5336604",
+      "integrityHash": "9d3c142e91ae1de7",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/legal/contracts",
@@ -10645,7 +10645,7 @@
           "POST",
           "PATCH"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -10897,14 +10897,14 @@
       "name": "/api/omni-drive/search",
       "type": "api",
       "path": "src/app/api/omni-drive/search/route.ts",
-      "integrityHash": "6845f65ffb41a81a",
+      "integrityHash": "254e560adcc222b6",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/omni-drive/search",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -11029,14 +11029,14 @@
       "name": "/api/payments/connect/onboard",
       "type": "api",
       "path": "src/app/api/payments/connect/onboard/route.ts",
-      "integrityHash": "e7e6992984047e5c",
+      "integrityHash": "f0a049f2a298b36a",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/payments/connect/onboard",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": true
       }
     },
@@ -11126,7 +11126,7 @@
       "name": "/api/presupuesto",
       "type": "api",
       "path": "src/app/api/presupuesto/route.ts",
-      "integrityHash": "b53a10a44a7f2f0b",
+      "integrityHash": "9420b04140975ef4",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/presupuesto",
@@ -11142,7 +11142,7 @@
       "name": "/api/profiles/claim",
       "type": "api",
       "path": "src/app/api/profiles/claim/route.ts",
-      "integrityHash": "34aecce83b953452",
+      "integrityHash": "77174fbb1ffb2acb",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/profiles/claim",
@@ -11159,7 +11159,7 @@
       "name": "/api/profiles/claim/verify",
       "type": "api",
       "path": "src/app/api/profiles/claim/verify/route.ts",
-      "integrityHash": "4aafe33baa23740b",
+      "integrityHash": "03baaa4128904816",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/profiles/claim/verify",
@@ -11404,7 +11404,7 @@
       "name": "/api/public/editorial-showcase",
       "type": "api",
       "path": "src/app/api/public/editorial-showcase/route.ts",
-      "integrityHash": "05903c9929224583",
+      "integrityHash": "5e782fdcfd97f3ea",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/public/editorial-showcase",
@@ -11874,7 +11874,7 @@
       "name": "/api/telephony/voice-stream",
       "type": "api",
       "path": "src/app/api/telephony/voice-stream/route.ts",
-      "integrityHash": "d931a12fadba737e",
+      "integrityHash": "4399e9e054bab047",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/telephony/voice-stream",
@@ -11882,7 +11882,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": true
       }
     },
@@ -12138,7 +12138,7 @@
       "name": "/api/vendor/profile/update",
       "type": "api",
       "path": "src/app/api/vendor/profile/update/route.ts",
-      "integrityHash": "09dbac389a159e7b",
+      "integrityHash": "27024519ed3fc46c",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/vendor/profile/update",
@@ -12203,14 +12203,14 @@
       "name": "/api/vimume/modelo182",
       "type": "api",
       "path": "src/app/api/vimume/modelo182/route.ts",
-      "integrityHash": "09359e5046e1274e",
+      "integrityHash": "daf66cf2c69ab1a1",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/vimume/modelo182",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -12236,14 +12236,14 @@
       "name": "/api/vimume/tender-compiler",
       "type": "api",
       "path": "src/app/api/vimume/tender-compiler/route.ts",
-      "integrityHash": "f6d132da2f02139c",
+      "integrityHash": "c9d8d6d752f0c05f",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/vimume/tender-compiler",
         "verbs": [
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -12284,7 +12284,7 @@
       "name": "/api/voices/assignments",
       "type": "api",
       "path": "src/app/api/voices/assignments/route.ts",
-      "integrityHash": "26d51147914f1ceb",
+      "integrityHash": "6cbca089e0e58d29",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/voices/assignments",
@@ -12292,7 +12292,7 @@
           "GET",
           "PUT"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -12301,7 +12301,7 @@
       "name": "/api/voices",
       "type": "api",
       "path": "src/app/api/voices/route.ts",
-      "integrityHash": "f1bd5f4691a9fe14",
+      "integrityHash": "41f0ea513f31157d",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/voices",
@@ -12309,7 +12309,7 @@
           "GET",
           "POST"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },

@@ -6,11 +6,21 @@ import { MultiServiceOrchestrator } from '@/lib/engines/multiServiceOrchestrator
 import { waitUntil } from '@vercel/functions';
 import { DEPOSITO_STRIPE_EUR, TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
 import { eurToCents } from '@/lib/ssot-v15/02-contracts/money.contract';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 import { stripe } from '@/lib/payments';
+
+const OrchestrateServiceSchema = z.object({
+  name: z.string().optional(),
+  category: z.string().optional(),
+  basePrice: z.coerce.number().finite().nonnegative().optional(),
+  unitPrice: z.coerce.number().finite().nonnegative().optional(),
+  requirements: z.array(z.string()).optional(),
+  providerId: z.string().optional(),
+}).strict();
 
 const OrchestrateCheckoutSchema = z.object({
   title: z.string().min(3).default('Producción Nupcial Integral'),
@@ -19,10 +29,24 @@ const OrchestrateCheckoutSchema = z.object({
   clientName: z.string().min(2).default('Cliente VIP'),
   location: z.string().default('Madrid'),
   depositOnly: z.boolean().default(false),
-  services: z.array(z.any()).min(1, 'Se requiere al menos un servicio')
-});
+  services: z.array(OrchestrateServiceSchema).min(1, 'Se requiere al menos un servicio')
+}).strict();
 
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { error: 'Demasiadas peticiones. Inténtalo en unos segundos.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
   const startTime = Date.now();
   try {
     const body = await req.json();

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { z } from 'zod';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,13 +12,33 @@ export const runtime = 'nodejs';
  * Verifica un claimToken, asocia el Perfil Sombra al proveedor registrado y emite el escaparate.
  */
 export async function POST(req: Request) {
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { error: 'Demasiadas peticiones. Inténtalo en unos segundos.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      }
+    );
+  }
+  const ClaimVerifySchema = z.object({
+    claimToken: z.string().trim().min(1).max(200),
+    userId: z.string().trim().max(120).optional(),
+    newEmail: z.string().trim().email().max(180).optional(),
+    companyName: z.string().trim().max(160).optional(),
+  }).strict();
   try {
-    const body = await req.json();
-    const { claimToken, userId, newEmail, companyName } = body;
-
-    if (!claimToken) {
-      return NextResponse.json({ error: 'Falta parámetro obligatorio: claimToken' }, { status: 400 });
+    const rawBody: unknown = await req.json().catch(() => null);
+    const parsed = ClaimVerifySchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Falta parámetro obligatorio: claimToken', issues: parsed.error.issues }, { status: 400 });
     }
+    const { claimToken, userId, newEmail, companyName } = parsed.data;
 
     const shadowProfile = await prisma.vendorShadowProfile.findUnique({
       where: { claimToken }

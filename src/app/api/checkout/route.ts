@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -9,14 +10,28 @@ const CheckoutItemSchema = z.object({
   id: z.string().trim().min(1, 'id de item obligatorio.').max(120),
   quantity: z.number().int().positive('quantity debe ser entero > 0.').max(1000),
   price: z.number().finite().nonnegative('price debe ser >= 0.'),
-});
+}).strict();
 
 const CheckoutPayloadSchema = z.object({
   email: z.string().trim().email('Email inválido.').max(160),
   items: z.array(CheckoutItemSchema).min(1, 'items no puede estar vacío.').max(200),
-});
+}).strict();
 
 export async function POST(request: Request) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { ok: false, errorCode: 'RATE_LIMITED', error: 'Demasiadas peticiones. Inténtalo en unos segundos.' },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
   let rawPayload: unknown;
 
   try {

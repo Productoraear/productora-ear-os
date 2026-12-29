@@ -8,6 +8,7 @@ import {
   DEFAULT_AGENT_VOICE_ASSIGNMENTS,
   getVoiceById,
 } from '@/lib/voice/voiceRegistry';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,9 @@ interface AgentAssignmentSummary {
  * Retorna las asignaciones de voz efectivas de los 32 agentes de la flota Titan Fleet
  * + agentes sectoriales de dispatch (Wave 30), resolviendo DB y fallback canónico.
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
   try {
     const [persistedAssignments, catalog] = await Promise.all([
       getAllAgentVoiceAssignments(),
@@ -82,6 +85,8 @@ interface UpdateAssignmentBody {
  * Actualiza la asignación de voz para un agente de la flota en PostgreSQL (idempotente).
  */
 export async function PUT(req: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return auth.response;
   try {
     const body = (await req.json()) as UpdateAssignmentBody;
 

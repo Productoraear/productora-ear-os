@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import { evaluateB2gLcsp, validateRealEventDate } from '@/lib/presupuesto/presupuesto-engine';
 import { QuoteRoleContextSchema } from '@/lib/schemas/presupuesto-contract';
+import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
 
 /**
  * POST /api/presupuesto · Fase 0 (blindaje de producción).
@@ -68,6 +69,20 @@ function fail(
 
 export async function POST(request: Request): Promise<NextResponse> {
   const traceId = randomUUID();
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const guard = consumeRateLimit(ip);
+  if (!guard.allowed) {
+    return NextResponse.json(
+      { ok: false, errorCode: 'RATE_LIMITED', error: 'Demasiadas peticiones. Inténtalo en unos segundos.', traceId },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(Math.max(1, Math.ceil(guard.retryAfterMs / 1000))),
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
