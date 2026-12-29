@@ -24,7 +24,18 @@
 
 | Ruta | Verbos | Guard | Zod | Escribe |
 | --- | --- | --- | --- | --- |
+| affiliates/attribution/route.ts | POST | requireAdmin | no | no |
+| affiliates/broadcast/route.ts | POST | requireAdmin | sí | sí |
+| affiliates/clawbacks/route.ts | GET+POST | requireAdmin | no | no |
+| affiliates/copilot/route.ts | POST | requireAdmin | sí | sí |
+| affiliates/deals/route.ts | GET+POST | requireAdmin | no | sí |
+| affiliates/export/route.ts | GET | requireAdmin | sí | no |
+| affiliates/import/route.ts | POST | requireAdmin | sí | no |
+| affiliates/lifecycle/route.ts | POST | requireAdmin | sí | no |
+| affiliates/payout-batches/route.ts | GET+POST | requireAdmin | no | no |
+| affiliates/pro/route.ts | GET+POST | requireAdmin | no | no |
 | affiliates/route.ts | GET+PATCH+POST+DELETE | requireAdmin | sí | sí |
+| affiliates/vendors/route.ts | GET+POST | requireAdmin | no | no |
 | agents/capability-override/route.ts | GET+POST | requireAdmin | sí | no |
 | artists/route.ts | GET+PATCH | requireAdmin | sí | sí |
 | automation-config/route.ts | GET+PATCH | requireAdmin | sí | no |
@@ -34,8 +45,10 @@
 | compiler/fsm/route.ts | GET+POST | requireAdmin | sí | no |
 | compiler/seal/route.ts | GET+POST | requireAdmin | sí | no |
 | demand-map/route.ts | GET | requireAdmin | sí | no |
+| diagnostics/route.ts | GET | requireAdmin | no | no |
 | dispatch/lock/route.ts | POST+DELETE | requireAdmin | sí | no |
 | dispatch/route.ts | GET | requireAdmin | no | no |
+| editorial/route.ts | GET+POST+PATCH+DELETE | requireAdmin | no | no |
 | edwin-galeria/route.ts | GET+POST | requireAdmin | sí | no |
 | fleet/route.ts | GET+PATCH+POST | requireAdmin | sí | sí |
 | gpu-status/route.ts | GET+POST | requireAdmin | sí | no |
@@ -88,4 +101,4 @@
 | stripeConnectActions.ts | SIN GUARD | sí |
 | vendorAuthActions.ts | SIN GUARD | sí |
 
-**RESUMEN**: 13 enlaces UI→API en /admin/control · 0 fachadas/401 · 46 endpoints mapeados.
+**RESUMEN**: 13 enlaces UI→API en /admin/control · 0 fachadas/401 · 59 endpoints mapeados.

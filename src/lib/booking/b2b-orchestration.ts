@@ -17,7 +17,11 @@ import { createHash, createHmac } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
-import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
+import {
+  CENTRALITA_EAR_OS,
+  COBRO_PREVIO_AL_EVENTO_PCT,
+  DEPOSITO_STRIPE_EUR,
+} from '@/lib/constants/ear-os-ssot';
 import {
   ACCEPTANCE_SLA_MS,
   B2B_ACCEPTANCE_SLA_MS,
@@ -38,9 +42,10 @@ export type { ResolveBuyBoxFallbackResult };
 export const B2B_SLA_MS: number = B2B_ACCEPTANCE_SLA_MS;
 
 /** Constantes canónicas Bloque 4B: depósito editable % + cascada 2h n8n */
+const PERCENT_MULTIPLIER = 100;
 export const DEFAULT_PROVIDER_DEPOSIT_PCT = 30;
 export const MIN_PROVIDER_DEPOSIT_PCT = 20;
-export const MAX_PROVIDER_DEPOSIT_PCT = 100;
+export const MAX_PROVIDER_DEPOSIT_PCT = Math.round(COBRO_PREVIO_AL_EVENTO_PCT * PERCENT_MULTIPLIER);
 export const CASCADE_WAVE_DURATION_MIN = 45;
 export const CASCADE_WAVE_SIZE = 3;
 export const CASCADE_TOTAL_WINDOW_MIN = 120;

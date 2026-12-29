@@ -158,6 +158,10 @@ const EXEMPT_CATALOGUE_PATHS: readonly string[] = Object.freeze([
     // solista pero son otra línea de negocio: los fija el proveedor en su panel,
     // no el SSOT. Su auditoría vive en `npm run audit:tariff-copy`.
     'src/lib/fincas/fincaMenus2026Catalog.ts',
+    // Carta oficial de Despeinadas Estilistas (peluquería en Méntrida):
+    // importes en céntimos de un salón de terceros (13 €, 28 €, 150 €, 25 €, 6 €),
+    // no constantes financieras del SSOT de Productora EAR.
+    'src/components/despeinadas/despeinadas-catalog.ts',
     // Cartera de servicios del Asador (botellas, mariscadas, menús del día):
     // precios de carta publicados por la casa, no doctrina financiera.
     'src/lib/constants/otzarreta-entity.ts',

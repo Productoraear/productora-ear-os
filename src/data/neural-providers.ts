@@ -1,3 +1,5 @@
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+
 export interface NeuralProvider {
   id: number | string;
   name: string;
@@ -13,7 +15,7 @@ export interface NeuralProvider {
 }
 
 export const NEURAL_PROVIDERS_CATALOG: NeuralProvider[] = [
-  {"id": "ssot-edwin-agudelo", "name": "Edwin Agudelo (Solista Oficial)", "category": "Artistas", "subcategory": "Voz & Guitarra Acústica", "price": 350, "rating": 5.0, "badge": "Tarifa Oficial", "tags": ["Acústico", "Bose S1 Pro", "Beta 87A", "Flores en Vivo"], "image": "https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg", "source": "SSOT", "location": "Méntrida (Toledo) / Madrid"},
+  {"id": "ssot-edwin-agudelo", "name": "Edwin Agudelo (Solista Oficial)", "category": "Artistas", "subcategory": "Voz & Guitarra Acústica", "price": TARIFA_BASE_SOLISTA_EUR, "rating": 5.0, "badge": "Tarifa Oficial", "tags": ["Acústico", "Bose S1 Pro", "Beta 87A", "Flores en Vivo"], "image": "https://cdn0.bodas.net/vendor/78903/3_2/960/jpg/edwin-agudelo-canta-a-novios_1_78903_v3.jpeg", "source": "SSOT", "location": "Méntrida (Toledo) / Madrid"},
   {"id": "ssot-logistica-mentrida", "name": "Desplazamiento Base (<100km incluidos)", "category": "Logística", "subcategory": "Transporte Equipo", "price": 50, "rating": 5.0, "badge": "Base Operativa", "tags": ["Ruta Local", "Potencia acústica recomendada", "Tarifa Oficial"], "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80", "source": "SSOT", "location": "Zona Centro"},
   {"id": "ssot-bose-f1-rider", "name": "Equipo de Sonido Bose F1 812 + Subwoofer", "category": "Logística", "subcategory": "PA & Sonorización Profesional", "price": 150, "rating": 4.9, "badge": "Equipamiento Bose", "tags": ["Potencia acústica recomendada", "Array Flexible", "Shure Beta 87A"], "image": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80", "source": "SSOT", "location": "Madrid & Toledo"},
   {"id": "ssot-logistica-hotel", "name": "Ruta Nacional (>200km) + Alojamiento", "category": "Logística", "subcategory": "Desplazamiento Peninsular", "price": 270, "rating": 5.0, "badge": "0.50€/km + Suplemento", "tags": ["Alojamiento equipo", "Fin >= 1:00 AM", "Kilometraje"], "image": "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=600&q=80", "source": "SSOT", "location": "Ruta Nacional"},

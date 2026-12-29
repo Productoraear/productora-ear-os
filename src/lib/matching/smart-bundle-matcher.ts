@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import {
   computeBayesianReviewScore,
   findBestNeighborProvinceCandidate,
@@ -10,6 +11,9 @@ import {
   RoleContextSchema,
   type PartidaItem,
 } from '@/lib/pricing/locked-budget-rebalancer';
+
+const PCT_SCALE = 100;
+const TECHNICAL_SUPPLIER_DEPOSIT_CENTS = Math.round(DEPOSITO_STRIPE_EUR * 1.5 * PCT_SCALE);
 
 export const SmartBundleInputSchema = z.object({
   roleContext: RoleContextSchema,
@@ -146,7 +150,7 @@ export const SMART_CATALOG_SEED: readonly SmartCatalogCandidate[] = [
     province: 'Toledo',
     category: 'sonido',
     basePriceCents: 65000,
-    requiredDepositCents: 15000,
+    requiredDepositCents: TECHNICAL_SUPPLIER_DEPOSIT_CENTS,
     rating: 4.8,
     reviewCount: 41,
     hasRealPhone: true,
@@ -170,7 +174,7 @@ export const SMART_CATALOG_SEED: readonly SmartCatalogCandidate[] = [
     province: 'Valencia',
     category: 'decoracion',
     basePriceCents: 95000,
-    requiredDepositCents: 15000,
+    requiredDepositCents: TECHNICAL_SUPPLIER_DEPOSIT_CENTS,
     rating: 4.7,
     reviewCount: 38,
     hasRealPhone: true,
@@ -194,7 +198,7 @@ export const SMART_CATALOG_SEED: readonly SmartCatalogCandidate[] = [
     province: 'Madrid',
     category: 'servicios',
     basePriceCents: 85000,
-    requiredDepositCents: 15000,
+    requiredDepositCents: TECHNICAL_SUPPLIER_DEPOSIT_CENTS,
     rating: 4.9,
     reviewCount: 77,
     hasRealPhone: true,

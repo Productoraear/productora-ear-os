@@ -14,7 +14,7 @@
  *      - src/app/(admin)/admin/mailerfind/page.tsx
  *      - src/app/(admin)/admin/sourcing/page.tsx
  *      - src/app/(admin)/admin/directorio/page.tsx
- *      - src/app/(admin)/admin/calibrador-proveedores/page.tsx
+ *      - (calibrador-proveedores mock retirado en S1-R; sustituido por /admin/proveedores)
  *   3. Audita que ninguna vista contenga números simulados huérfanos sin procedencia.
  *   4. Emite salida JSON de una línea apta para gate:prepush.
  */
@@ -34,7 +34,6 @@ const TARGET_VIEWS = [
   'src/app/(admin)/admin/mailerfind/page.tsx',
   'src/app/(admin)/admin/sourcing/page.tsx',
   'src/app/(admin)/admin/directorio/page.tsx',
-  'src/app/(admin)/admin/calibrador-proveedores/page.tsx',
 ];
 
 const ALLOWLIST_PATH = path.join(PROJECT_ROOT, '.antigravity', 'audit', 'admin_vanity_allowlist.json');

@@ -103,9 +103,9 @@ export function ServiciosCatalogPacks(): React.JSX.Element {
   const [addedId, setAddedId] = useState<string | null>(null);
 
   const packs: readonly ServicePack[] = useMemo(() => {
-    const soundPackPrice = TARIFA_BASE_SOLISTA_EUR + 100;
+    const soundPackPrice = TARIFA_BASE_SOLISTA_EUR + DEPOSITO_STRIPE_EUR;
     const djMusicPrice = TARIFA_BASE_SOLISTA_EUR + 400;
-    const integralPrice = TARIFA_ESTANDAR_SOLISTA_EUR + 900;
+    const integralPrice = TARIFA_ESTANDAR_SOLISTA_EUR + TARIFA_BASE_SOLISTA_EUR * 2 + 200;
 
     return [
       {

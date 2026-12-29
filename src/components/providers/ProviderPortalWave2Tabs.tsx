@@ -35,6 +35,8 @@ import {
   type WorkspaceLeadItem,
 } from '@/lib/portal/provider-workspace-shared';
 
+const MONTHS_PER_YEAR = 12;
+
 export type Wave2PanelMode = 'embudo' | 'multimedia' | 'reputacion' | 'wallet_roi';
 
 interface ProviderPortalWave2TabsProps {
@@ -863,13 +865,13 @@ export function ProviderPortalWave2Tabs({
                 <div className="rounded-[2px] border border-white/10 bg-[#0b0b0f] p-3">
                   <span className="font-mono text-[10px] text-[#BDBAB3] uppercase">Facturación anual estimada</span>
                   <p className="font-serif text-2xl text-[#FFEEC8] tabular-nums">
-                    {(roiTicketEur * roiMonthlyEvents * 12).toLocaleString('es-ES')} €
+                    {(roiTicketEur * roiMonthlyEvents * MONTHS_PER_YEAR).toLocaleString('es-ES')} €
                   </p>
                 </div>
                 <div className="rounded-[2px] border border-emerald-500/30 bg-emerald-950/20 p-3">
                   <span className="font-mono text-[10px] text-emerald-300 uppercase">Neto Fundador (0% comisión)</span>
                   <p className="font-serif text-2xl text-emerald-200 tabular-nums">
-                    {(roiTicketEur * roiMonthlyEvents * 12).toLocaleString('es-ES')} €
+                    {(roiTicketEur * roiMonthlyEvents * MONTHS_PER_YEAR).toLocaleString('es-ES')} €
                   </p>
                 </div>
               </div>

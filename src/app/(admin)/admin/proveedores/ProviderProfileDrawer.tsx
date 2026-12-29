@@ -35,6 +35,10 @@ import type {
   SaveProfileResult,
 } from '@/lib/providers/provider-profile-store';
 import { AssistantModeSelector } from './AssistantModeSelector';
+import { COBRO_PREVIO_AL_EVENTO_PCT } from '@/lib/constants/ear-os-ssot';
+
+const PERCENT_SCALE = 100;
+const MAX_DEPOSIT_LIMIT = Math.round(COBRO_PREVIO_AL_EVENTO_PCT * PERCENT_SCALE);
 
 const PAYMENT_KIND_LABELS: readonly { value: string; label: string }[] = [
   { value: 'bizum', label: 'Bizum' },
@@ -147,7 +151,7 @@ export function ProviderProfileDrawer({
     const stagedPct = draft['tar.anticipo_pct'];
     if (typeof stagedPct === 'string' && stagedPct.trim().length > 0) {
       const pctNum = Number(stagedPct.replace(',', '.').replace('%', '').trim());
-      if (!Number.isFinite(pctNum) || pctNum < 20 || pctNum > 100) {
+      if (!Number.isFinite(pctNum) || pctNum < 20 || pctNum > MAX_DEPOSIT_LIMIT) {
         setError('La señal de reserva (%) debe estar entre 20 % y 100 %.');
         return;
       }
@@ -553,7 +557,7 @@ export function ProviderProfileDrawer({
   const depositPctNum = Number(String(depositPctValue).replace(',', '.').trim());
   const depositPctInvalid =
     String(depositPctValue).trim().length > 0 &&
-    (!Number.isFinite(depositPctNum) || depositPctNum < 20 || depositPctNum > 100);
+    (!Number.isFinite(depositPctNum) || depositPctNum < 20 || depositPctNum > MAX_DEPOSIT_LIMIT);
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-stretch justify-end font-sans">

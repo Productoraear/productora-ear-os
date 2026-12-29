@@ -55,7 +55,7 @@ export function BodasPricingPacks(): React.JSX.Element {
 
   const packs: readonly WeddingPack[] = useMemo(() => {
     const musicFullPrice = TARIFA_BASE_SOLISTA_EUR + 400;
-    const integralPrice = TARIFA_ESTANDAR_SOLISTA_EUR + 900;
+    const integralPrice = TARIFA_ESTANDAR_SOLISTA_EUR + TARIFA_BASE_SOLISTA_EUR * 2 + 200;
 
     return [
       {

@@ -28,6 +28,7 @@ import {
 } from '@/lib/presupuesto/shared-selection-store';
 import {
   DEPOSITO_STRIPE_EUR,
+  SOLISTA_KM_INCLUIDOS,
   TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 
@@ -381,7 +382,7 @@ export default function PresupuestoExperienceShell({
             {handoffContext.vertical === 'mariachi' || preselection?.kind === 'artista' ? (
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
-                  Servicio acotado · Tarifa visible desde {TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)
+                  Servicio acotado · Tarifa visible desde {TARIFA_BASE_SOLISTA_EUR} € ({SOLISTA_KM_INCLUIDOS} km incluidos)
                 </span>
                 <span className="text-zinc-300">
                   Fianza deducible {DEPOSITO_STRIPE_EUR} € en Stripe · Validez 72 h

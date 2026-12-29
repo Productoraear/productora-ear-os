@@ -40,6 +40,8 @@ import {
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
+import { inferCalendarKindFromCategory } from '@/lib/calendar/entity-calendar-types';
+import { buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
 import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
 import { ProveedoresCopyPhoneButton } from '@/components/providers/ProveedoresCopyPhoneButton';
@@ -219,9 +221,10 @@ export default async function ProviderDetailEditorialPage({
     `Hola Productora EAR, quiero solicitar disponibilidad para "${publicName}" (${provider.category} en ${locationLabel}).`
   )}`;
 
-  const calendarHref = `/calendario/${encodeURIComponent(
-    normalizeSlugToken(provider.category || 'servicios')
-  )}/${encodeURIComponent(slug)}`;
+  const calendarHref = buildEntityCalendarHref(
+    inferCalendarKindFromCategory(provider.category),
+    slug,
+  );
 
   let depositPct = DEFAULT_PROVIDER_DEPOSIT_PCT;
   try {

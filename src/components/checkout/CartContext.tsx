@@ -5,6 +5,7 @@ import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
   RESERVA_BLOQUEO_PCT,
+  COBRO_PREVIO_AL_EVENTO_PCT,
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
 
@@ -345,9 +346,10 @@ export function calculateHareNiemeyerSplit(
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const PERCENT_SCALE = 100;
 const DEFAULT_THIRD_PARTY_DEPOSIT_PCT = 30;
 const MIN_DEPOSIT_PCT = 20;
-const MAX_DEPOSIT_PCT = 100;
+const MAX_DEPOSIT_PCT = Math.round(COBRO_PREVIO_AL_EVENTO_PCT * PERCENT_SCALE);
 
 function resolveItemDepositPct(item: Pick<CartItem, 'id' | 'providerSlug' | 'providerName' | 'depositPct'>): number {
   if (typeof item.depositPct === 'number' && Number.isFinite(item.depositPct)) {

@@ -61,7 +61,7 @@ function parseAdminReality(md) {
         '/admin/call-center',
         '/admin/afiliados',
         '/admin/directorio',
-        '/admin/calibrador-proveedores',
+        '/admin/proveedores',
       ].includes(route),
     });
   }

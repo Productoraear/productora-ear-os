@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T09:16:58.305Z",
-  "execution_duration_ms": 560.14,
+  "generated_at": "2026-12-29T13:36:36.575Z",
+  "execution_duration_ms": 511.71,
   "stats": {
     "total_nodes": 870,
-    "total_edges": 714,
+    "total_edges": 713,
     "nodes_by_type": {
-      "route": 356,
-      "api": 281,
+      "route": 355,
+      "api": 282,
       "data": 119,
       "constitutional": 105,
       "domain": 5,
@@ -15,8 +15,8 @@
     },
     "criticality_distribution": {
       "CRITICAL": 134,
-      "HIGH": 274,
-      "MEDIUM": 462,
+      "HIGH": 273,
+      "MEDIUM": 463,
       "LOW": 0
     }
   },
@@ -3729,20 +3729,6 @@
       }
     },
     {
-      "id": "ROUTE-/admin/calibrador-proveedores",
-      "name": "/admin/calibrador-proveedores",
-      "type": "route",
-      "path": "src/app/(admin)/admin/calibrador-proveedores/page.tsx",
-      "integrityHash": "78e9f84ce54b9498",
-      "criticality": "HIGH",
-      "metadata": {
-        "pathname": "/admin/calibrador-proveedores",
-        "isDynamic": false,
-        "isClient": true,
-        "category": "ADMIN"
-      }
-    },
-    {
       "id": "ROUTE-/admin/call-center",
       "name": "/admin/call-center",
       "type": "route",
@@ -6743,7 +6729,7 @@
       "name": "/proveedores/[slug]",
       "type": "route",
       "path": "src/app/(public)/proveedores/[slug]/page.tsx",
-      "integrityHash": "33a3ba1201e4bb61",
+      "integrityHash": "c5dd6300728ac63f",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores/[slug]",
@@ -10613,6 +10599,22 @@
       }
     },
     {
+      "id": "API-/api/leads/contact-intent",
+      "name": "/api/leads/contact-intent",
+      "type": "api",
+      "path": "src/app/api/leads/contact-intent/route.ts",
+      "integrityHash": "8f6cc255ae98f7bd",
+      "criticality": "MEDIUM",
+      "metadata": {
+        "endpoint": "/api/leads/contact-intent",
+        "verbs": [
+          "POST"
+        ],
+        "isProtected": false,
+        "isStripe": false
+      }
+    },
+    {
       "id": "API-/api/leads/dispatch",
       "name": "/api/leads/dispatch",
       "type": "api",
@@ -14441,14 +14443,6 @@
       "source": "ROUTE-/admin/artistas",
       "target": "DOMAIN-EDWIN-AGUDELO",
       "relationship": "depends_on",
-      "weight": 2,
-      "metadata": {}
-    },
-    {
-      "id": "SSOT-EAR-OS->ROUTE-/admin/calibrador-proveedores:governs->executes",
-      "source": "SSOT-EAR-OS",
-      "target": "ROUTE-/admin/calibrador-proveedores",
-      "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}
     },
