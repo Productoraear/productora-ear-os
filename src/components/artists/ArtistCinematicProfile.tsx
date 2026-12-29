@@ -59,7 +59,7 @@ const REPERTOIRE_PILLARS = [
     tracks: ['El Rey', 'Si Nos Dejan', 'La Bikina', 'Volver Volver', 'Serenata Huasteca', 'Ella', 'Cielito Lindo', 'El Jinete']
   },
   {
-    genre: 'Boleros S-Class',
+    genre: 'Boleros de gala',
     role: 'Intimidad Armónica & Sofisticación',
     tag: 'Microdinámica Vocal',
     description: 'Cadencia sutil, terciopelo armónico y elegancia atemporal. Ideal para cócteles selectos, cenas corporativas y recepciones de embajadas donde la conversación fluye en perfecta armonía.',
@@ -176,7 +176,7 @@ export default function ArtistCinematicProfile({
         </div>
       </aside>
 
-      {/* ── HERO HIGH-END S-CLASS MASTER IMPACT ── */}
+      {/* ── HERO HIGH-END de referencia MASTER IMPACT ── */}
       <section className="relative overflow-hidden pt-8 pb-16 px-4 sm:px-8 lg:px-12 border-b border-white/10">
         {/* Halo volumétrico de alta gama */}
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[550px] w-[1000px] bg-gradient-radial from-[#E5412D]/15 via-[#BDBAB3]/5 to-transparent blur-[140px]" />
@@ -234,7 +234,7 @@ export default function ArtistCinematicProfile({
               </div>
 
               <div className="space-y-2">
-                <h1 className="font-syne text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-none">
+                <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-none">
                   {name}
                 </h1>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFEEC8] font-bold">
@@ -245,7 +245,7 @@ export default function ArtistCinematicProfile({
               {/* PROPUESTA CERCANA Y EMPÁTICA */}
               <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-white/[0.04] to-transparent p-5 space-y-2.5 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#E5412D]" />
-                <h2 className="font-syne text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">
+                <h2 className="font-sans text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">
                   Hacer de vuestro día especial algo verdaderamente memorable
                 </h2>
                 <p className="font-sans text-xs sm:text-sm text-white/75 font-normal leading-relaxed">
@@ -256,19 +256,19 @@ export default function ArtistCinematicProfile({
               {/* DATOS DE CONFIANZA */}
               <div className="grid grid-cols-4 gap-2 pt-1">
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-[#E5412D]">25+</span>
+                  <span className="block font-sans text-lg sm:text-xl font-black text-[#E5412D]">25+</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">Años Oficio</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-white">100%</span>
+                  <span className="block font-sans text-lg sm:text-xl font-black text-white">100%</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">En Vivo</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-[#FFEEC8]">4</span>
+                  <span className="block font-sans text-lg sm:text-xl font-black text-[#FFEEC8]">4</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">Formatos</span>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-[#09090e] p-2.5 text-center">
-                  <span className="block font-syne text-lg sm:text-xl font-black text-white">Bose</span>
+                  <span className="block font-sans text-lg sm:text-xl font-black text-white">Bose</span>
                   <span className="font-mono text-[8px] uppercase tracking-wider text-white/50">Sonido 2.000W</span>
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function ArtistCinematicProfile({
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5412D] font-black block">
                   De un vistazo · Tarifas Oficiales Homologadas
                 </span>
-                <h3 className="font-syne text-xl sm:text-2xl font-bold uppercase text-white mt-0.5">
+                <h3 className="font-sans text-xl sm:text-2xl font-bold uppercase text-white mt-0.5">
                   Selecciona tu Formato y Consulta Presupuesto
                 </h3>
               </div>
@@ -353,7 +353,7 @@ export default function ArtistCinematicProfile({
                         </span>
                       </div>
 
-                      <h4 className="font-syne text-sm font-bold uppercase text-white leading-tight">
+                      <h4 className="font-sans text-sm font-bold uppercase text-white leading-tight">
                         {format.name}
                       </h4>
 
@@ -425,7 +425,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                 A. Identidad & Misión Vital
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 De Amagá a la Cumbre de la Producción Escénica
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
@@ -442,7 +442,7 @@ export default function ArtistCinematicProfile({
                 <span className="rounded-full bg-[#E5412D] px-3.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
                   Hitos Innegociables de alta gama
                 </span>
-                <h3 className="font-syne text-2xl font-bold uppercase text-white">
+                <h3 className="font-sans text-2xl font-bold uppercase text-white">
                   La Cátedra del Escenario y el Efecto Fénix
                 </h3>
                 <p className="text-sm text-white/80 leading-relaxed max-w-3xl">
@@ -478,7 +478,7 @@ export default function ArtistCinematicProfile({
                     <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                       Declaración Fundamental EAR OS
                     </span>
-                    <h3 className="font-syne text-3xl font-black uppercase text-white">
+                    <h3 className="font-sans text-3xl font-black uppercase text-white">
                       &ldquo;El talento sin estructura es entropía&rdquo;
                     </h3>
                     <p className="text-sm text-white/70 leading-relaxed">
@@ -487,7 +487,7 @@ export default function ArtistCinematicProfile({
                   </div>
                   <div className="flex flex-col items-center justify-center border-l-0 lg:border-l border-white/10 lg:pl-8 space-y-2 text-center">
                     <ShieldCheck size={44} className="text-[#E5412D]" />
-                    <span className="font-syne text-lg font-bold text-white uppercase">Cero Subcontratas</span>
+                    <span className="font-sans text-lg font-bold text-white uppercase">Cero Subcontratas</span>
                     <p className="font-mono text-xs text-white/50">Trato directo con la dirección de Productora EAR y el artista principal.</p>
                   </div>
                 </div>
@@ -606,7 +606,7 @@ export default function ArtistCinematicProfile({
                 <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                   B. Formatos y Tarifas Oficiales
                 </span>
-                <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+                <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                   Las 4 Fórmulas de Actuación
                 </h2>
                 <p className="text-white/70 text-base leading-relaxed">
@@ -626,7 +626,7 @@ export default function ArtistCinematicProfile({
               </div>
             </div>
 
-            {/* COMPARADOR VISUAL INTERACTIVO S-CLASS */}
+            {/* COMPARADOR VISUAL INTERACTIVO de referencia */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {SCLASS_ROSTER_14_FORMATS.map((format, index) => {
                 const isSolista = format.id === 'solista-edwin-agudelo';
@@ -656,7 +656,7 @@ export default function ArtistCinematicProfile({
                       </div>
 
                       <div>
-                        <h3 className="font-syne text-xl font-bold uppercase text-white leading-tight">
+                        <h3 className="font-sans text-xl font-bold uppercase text-white leading-tight">
                           {format.name}
                         </h3>
                         <p className="mt-1 font-mono text-[11px] text-[#FFEEC8]">
@@ -740,7 +740,7 @@ export default function ArtistCinematicProfile({
                   <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                     Cotización Rápida y Transparente
                   </span>
-                  <h3 className="font-syne text-2xl font-black uppercase text-white mt-1">
+                  <h3 className="font-sans text-2xl font-black uppercase text-white mt-1">
                     Calcular Presupuesto con Kilometraje Exacto
                   </h3>
                   <p className="text-xs text-white/60 mt-1">
@@ -771,7 +771,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 C. Diseño Acústico & Emoción
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 Repertorio y Catarsis Emocional
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
@@ -793,7 +793,7 @@ export default function ArtistCinematicProfile({
                       </span>
                       <Music size={18} className="text-white/40" />
                     </div>
-                    <h3 className="font-syne text-2xl font-black uppercase text-white">
+                    <h3 className="font-sans text-2xl font-black uppercase text-white">
                       {pillar.genre}
                     </h3>
                     <p className="font-mono text-xs text-[#FFEEC8] uppercase tracking-wide">
@@ -828,7 +828,7 @@ export default function ArtistCinematicProfile({
                   <Sliders size={22} className="text-[#FFEEC8]" />
                 </div>
                 <div>
-                  <h4 className="font-syne text-base font-bold text-white uppercase">Repertorio Personalizado con 30 Días de Antelación</h4>
+                  <h4 className="font-sans text-base font-bold text-white uppercase">Repertorio Personalizado con 30 Días de Antelación</h4>
                   <p className="text-xs text-white/50">Disponibilidad de más de 350 canciones orquestadas. Posibilidad de arreglos especiales para ceremonias o peticiones familiares exclusivas.</p>
                 </div>
               </div>
@@ -844,7 +844,7 @@ export default function ArtistCinematicProfile({
           </motion.div>
         )}
 
-        {/* TAB 4: RIDER TÉCNICO Y ARSENAL S-CLASS */}
+        {/* TAB 4: RIDER TÉCNICO Y ARSENAL de referencia */}
         {activeTab === 'RIDER' && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -856,7 +856,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 D. Transparencia de Autoridad & Ficha Técnica
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 Rider Técnico y Presión Acústica Innegociable
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
@@ -882,7 +882,7 @@ export default function ArtistCinematicProfile({
                           <Icon size={20} className="text-[#FFEEC8]" />
                         </div>
                       </div>
-                      <h3 className="font-syne text-xl font-bold uppercase text-white">
+                      <h3 className="font-sans text-xl font-bold uppercase text-white">
                         {item.item}
                       </h3>
                       <p className="text-xs text-white/60 leading-relaxed">
@@ -903,7 +903,7 @@ export default function ArtistCinematicProfile({
             <div className="rounded-3xl border border-[#FFEEC8]/40 bg-gradient-to-br from-[#0c0c12] to-[#14141e] p-8 md:p-10 space-y-6">
               <div className="flex items-center gap-3">
                 <Radio className="text-[#FFEEC8]" size={28} />
-                <h3 className="font-syne text-2xl font-black uppercase text-white">
+                <h3 className="font-sans text-2xl font-black uppercase text-white">
                   Matriz de Cobertura y Logística de alta gama
                 </h3>
               </div>
@@ -946,7 +946,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 E. Propósito Superior & Retorno Social
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 Proyecto VIMUME: Viaje Musical por la Memoria
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
@@ -961,7 +961,7 @@ export default function ArtistCinematicProfile({
                 <span className="rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#FFEEC8]">
                   Neuroacústica & Frecuencia Gamma 40Hz
                 </span>
-                <h3 className="font-syne text-2xl sm:text-3xl font-bold uppercase text-white">
+                <h3 className="font-sans text-2xl sm:text-3xl font-bold uppercase text-white">
                   El Rescate de la Identidad Bloqueada
                 </h3>
                 <p className="text-sm text-white/70 leading-relaxed">
@@ -985,7 +985,7 @@ export default function ArtistCinematicProfile({
               <div className="md:col-span-4 rounded-3xl border border-white/10 bg-gradient-to-b from-[#0e0e14] to-[#081226] p-8 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <Activity size={36} className="text-[#FFEEC8]" />
-                  <h4 className="font-syne text-xl font-bold uppercase text-white">
+                  <h4 className="font-sans text-xl font-bold uppercase text-white">
                     Homologación B2G & Techo normativa de contratación pública
                   </h4>
                   <p className="text-xs text-white/60 leading-relaxed">
@@ -1016,7 +1016,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#FFEEC8] font-bold">
                 F. Autoridad Institucional
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 Premios, Distinciones y Reconocimientos
               </h2>
               <p className="text-white/60 text-base leading-relaxed">
@@ -1037,7 +1037,7 @@ export default function ArtistCinematicProfile({
                     </span>
                     <Trophy size={22} className="text-white/30" />
                   </div>
-                  <h3 className="font-syne text-xl font-bold uppercase text-white">
+                  <h3 className="font-sans text-xl font-bold uppercase text-white">
                     {rec.award}
                   </h3>
                   <p className="font-mono text-xs text-[#FFEEC8]">
@@ -1053,19 +1053,19 @@ export default function ArtistCinematicProfile({
             {/* CIFRAS AUDITADAS */}
             <div className="rounded-3xl border border-white/10 bg-[#0a0a0f] p-8 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-white block">25+</span>
+                <span className="font-sans text-3xl sm:text-4xl font-black text-white block">25+</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Años de Oficio Real</span>
               </div>
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-[#FFEEC8] block">350+</span>
+                <span className="font-sans text-3xl sm:text-4xl font-black text-[#FFEEC8] block">350+</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Obras Orquestadas</span>
               </div>
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-[#FFEEC8] block">100%</span>
+                <span className="font-sans text-3xl sm:text-4xl font-black text-[#FFEEC8] block">100%</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Voz en Directo</span>
               </div>
               <div>
-                <span className="font-syne text-3xl sm:text-4xl font-black text-white block">4.9/5</span>
+                <span className="font-sans text-3xl sm:text-4xl font-black text-white block">4.9/5</span>
                 <span className="font-mono text-xs text-white/50 uppercase">Satisfacción Auditada</span>
               </div>
             </div>
@@ -1084,7 +1084,7 @@ export default function ArtistCinematicProfile({
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#E5412D] font-bold">
                 G. Reserva y Presupuesto
               </span>
-              <h2 className="font-syne text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+              <h2 className="font-sans text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
                 Cotización de Actuación
               </h2>
               <p className="text-white/70 text-base leading-relaxed">
@@ -1099,7 +1099,7 @@ export default function ArtistCinematicProfile({
                   <span className="font-mono text-xs uppercase tracking-widest text-[#E5412D] font-bold">
                     Tarifa Oficial Directa
                   </span>
-                  <h3 className="font-syne text-2xl font-black uppercase text-white mt-1">
+                  <h3 className="font-sans text-2xl font-black uppercase text-white mt-1">
                     Calcular y Reservar Fecha
                   </h3>
                   <p className="text-xs text-white/50 mt-1">

@@ -71,7 +71,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
               BIRTHDAY SERENADES
             </span>
           </div>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne leading-none">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans leading-none">
             Mariachis para Cumpleaños &amp; Fiestas
           </h1>
           <p className="text-white/40 text-base sm:text-lg italic leading-relaxed">
@@ -123,7 +123,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
               <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 font-mono transition-colors duration-300 group-hover:text-[#FFEEC8]/70">
                 {fact.label}
               </p>
-              <p className="text-sm sm:text-base font-black text-white font-syne tracking-tight">
+              <p className="text-sm sm:text-base font-black text-white font-sans tracking-tight">
                 {fact.value}
               </p>
             </div>
@@ -136,7 +136,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
           className="bg-[#0b0b0b] border border-white/5 rounded-[2.5rem] sm:rounded-[3rem] p-8 sm:p-16 grid md:grid-cols-2 gap-8 sm:gap-12 items-start transition-all duration-500 ease-out hover:border-white/10 hover:shadow-[0_20px_60px_-30px_rgba(236,182,19,0.15)]"
         >
           <div className="space-y-4 sm:space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white font-sans">
               Rancheras y Alegría en Directo
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">
@@ -171,7 +171,7 @@ export default function ArtistasCumpleanosPage(): React.JSX.Element {
                   className="group border-b border-white/5 last:border-b-0 pb-3 last:pb-0 space-y-1 transition-colors duration-300 hover:border-[#FFEEC8]/20"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-black text-white font-syne tracking-tight transition-colors duration-300 group-hover:text-[#FFEEC8]">
+                    <span className="text-sm font-black text-white font-sans tracking-tight transition-colors duration-300 group-hover:text-[#FFEEC8]">
                       {track.title}
                     </span>
                     <span className="text-[10px] font-mono text-white/40 tabular-nums transition-colors duration-300 group-hover:text-white/70">

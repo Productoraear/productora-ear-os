@@ -25,7 +25,7 @@ export const ArtistHero: React.FC<ArtistHeroProps> = ({ artist, activeRole }) =>
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-black font-syne uppercase italic tracking-tighter text-white">
+          <h1 className="text-5xl md:text-6xl font-black font-sans uppercase italic tracking-tighter text-white">
             {artist.displayName}
           </h1>
 

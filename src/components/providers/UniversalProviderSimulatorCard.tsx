@@ -120,7 +120,7 @@ export function UniversalProviderSimulatorCard({
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-[10px] font-mono uppercase tracking-widest">
             <Calculator className="w-3.5 h-3.5" /> Motor Magia Negra · Simulación en Tiempo Real
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-white font-syne tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-white font-sans tracking-tight">
             Calculadora & Matching Elástico — <span className="text-[#FFEEC8]">{provider.name}</span>
           </h3>
           <p className="text-xs sm:text-sm text-zinc-400">
@@ -296,7 +296,7 @@ export function UniversalProviderSimulatorCard({
           )}
         </div>
 
-        {/* Columna Derecha: Recibo Financiero SSOT & CTAs */}
+        {/* Columna Derecha: Recibo Financiero oficial & CTAs */}
         <div className="lg:col-span-5 bg-[#080807] p-5 rounded-2xl border border-[#FFEEC8]/30 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>

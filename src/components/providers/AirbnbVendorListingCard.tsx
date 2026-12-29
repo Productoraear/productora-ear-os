@@ -58,7 +58,7 @@ export const AirbnbVendorListingCard: React.FC<AirbnbVendorListingCardProps> = (
         <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[#222222] text-[10px] font-bold shadow-sm backdrop-blur-sm border border-[#EBEBEB]">
           <ShieldCheck size={13} className="text-[#FF385C]" />
           <span>
-            {(vendor.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim() ||
+            {(vendor.badge || '').replace(/\s*de\s+referencia\s*/gi, ' ').trim() ||
               (vendor.isPreferred ? 'Destacado EAR' : 'Verificado EAR')}
           </span>
         </div>

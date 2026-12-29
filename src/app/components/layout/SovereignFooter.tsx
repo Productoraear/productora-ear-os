@@ -20,7 +20,9 @@ export default function SovereignFooter() {
   if (
     pathname?.startsWith('/mariachis') ||
     pathname?.startsWith('/bodas') ||
-    pathname?.startsWith('/servicios')
+    pathname?.startsWith('/servicios') ||
+    pathname?.startsWith('/proveedores') ||
+    pathname?.startsWith('/artistas')
   ) {
     return <SpectorFooter sourceRoute={pathname} />;
   }
@@ -30,10 +32,8 @@ export default function SovereignFooter() {
     pathname === '/' ||
     pathname?.startsWith('/nosotros') ||
     pathname?.startsWith('/contacto') ||
-    pathname?.startsWith('/proveedores') ||
     pathname?.startsWith('/presupuesto') ||
     pathname?.startsWith('/reservar') ||
-    pathname?.startsWith('/artistas') ||
     pathname?.startsWith('/empresarios') ||
     pathname?.startsWith('/mi-evento') ||
     pathname?.startsWith('/seating-planner') ||

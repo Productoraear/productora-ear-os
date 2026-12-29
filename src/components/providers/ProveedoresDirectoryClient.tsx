@@ -56,8 +56,6 @@ import { AirbnbNeuralBookingBar } from '@/features/search/AirbnbNeuralBookingBar
 import { buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
 import { inferCalendarKindFromCategory } from '@/lib/calendar/entity-calendar-types';
 import { DEPOSITO_STRIPE_EUR, TARIFA_ESTANDAR_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
-import { EZKERTZA_DERIO_VENUE } from '@/lib/constants/ezkertza-derio-venue';
-import { OTZARRETA_ENTITY } from '@/lib/constants/otzarreta-entity';
 import {
   B2C_DIRECTORY_GREMIO_TOTALS,
   PROVIDERS_B2C_TOTAL,
@@ -173,7 +171,7 @@ function normalizeDirectoryProvider(provider: ProviderItem): ProviderItem {
     phone: verified ? (provider.phone || provider.telephone || null) : null,
     telephone: verified ? (provider.telephone || provider.phone || undefined) : undefined,
     badge: verified
-      ? rawBadge || 'VERIFICADO S-CLASS'
+      ? rawBadge || 'VERIFICADO'
       : rawBadge && !badgeClaimsVerification
         ? rawBadge
         : 'FICHA DEL DIRECTORIO',
@@ -207,7 +205,7 @@ const SOVEREIGN_EDWIN_AGUDELO: ProviderItem = {
   category: 'musica',
   province: 'Madrid',
   description:
-    'Show musical en vivo de 1 hora (2 pases de 30 min), sonido profesional Bose F1 812 / S1 Pro, microfonía Shure Beta 87A, ramo de flores en vivo, canción personalizada y sesión de fotos con sombreros temáticos. Artista Solista S-Class.',
+    'Show musical en vivo de 1 hora (2 pases de 30 min), sonido profesional Bose F1 812 / S1 Pro, microfonía Shure Beta 87A, ramo de flores en vivo, canción personalizada y sesión de fotos con sombreros temáticos. Artista SOLISTA DESTACADO.',
   price: formatEuro(TARIFA_ESTANDAR_SOLISTA_EUR),
   priceLabel: 'Tarifa estándar',
   basePrice: TARIFA_ESTANDAR_SOLISTA_EUR,
@@ -219,49 +217,8 @@ const SOVEREIGN_EDWIN_AGUDELO: ProviderItem = {
     'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop',
   ],
   isPreferred: true,
-  badge: 'SOLISTA S-CLASS',
+  badge: 'SOLISTA DESTACADO',
   customUrl: '/artistas/edwin-agudelo',
-};
-
-const SOVEREIGN_OTZARRETA: ProviderItem = {
-  id: 'v-32714',
-  name: sanitizeCommercialIdentity(`${OTZARRETA_ENTITY.commercialName} & Ezkertza Berria • Eduardo Martínez`),
-  slug: OTZARRETA_ENTITY.slug,
-  category: 'finca',
-  province: OTZARRETA_ENTITY.provinceAlias,
-  municipality: OTZARRETA_ENTITY.municipality,
-  address: OTZARRETA_ENTITY.fullAddress,
-  description: `Caserío tradicional vasco y asador en Santo Domingo Hiribidea, 13, 48160 Derio (Bizkaia · comarca Txorierri / Gran Bilbao): cocina de cazuela vasca y parrilla al carbón de encina dirigida por Eduardo Martínez. Salón acristalado de 50 a 200 comensales y capacidad total de hasta ${OTZARRETA_ENTITY.capacityPax} pax con jardines botánicos para ceremonias civiles, carpa climatizada, 1 solo evento al día, promoción activa del ${EZKERTZA_DERIO_VENUE.discountPercent}% de descuento (${EZKERTZA_DERIO_VENUE.recommendationPercent}% de recomendación en ${EZKERTZA_DERIO_VENUE.reviewCount} opiniones verificadas) y ${OTZARRETA_ENTITY.parkingSpaces} plazas de aparcamiento privado.`,
-  price: formatEuro(OTZARRETA_ENTITY.weddingPriceFromEur),
-  priceLabel: 'Desde',
-  basePrice: OTZARRETA_ENTITY.weddingPriceFromEur,
-  rating: EZKERTZA_DERIO_VENUE.rating,
-  reviews: EZKERTZA_DERIO_VENUE.reviewCount,
-  img: OTZARRETA_ENTITY.scrapedAssets.facade,
-  gallery: [
-    OTZARRETA_ENTITY.scrapedAssets.facade,
-    OTZARRETA_ENTITY.scrapedAssets.diningHall,
-    ...EZKERTZA_DERIO_VENUE.media.galleryPhotos.slice(0, 6),
-  ],
-  imageUrls: [
-    OTZARRETA_ENTITY.scrapedAssets.facade,
-    OTZARRETA_ENTITY.scrapedAssets.diningHall,
-    ...EZKERTZA_DERIO_VENUE.media.galleryPhotos.slice(0, 6),
-  ],
-  services_list: [
-    ...EZKERTZA_DERIO_VENUE.datosDeInteres,
-    `Promoción activa: ${EZKERTZA_DERIO_VENUE.discountPercent}% de descuento nupcial`,
-    ...EZKERTZA_DERIO_VENUE.menus.map((m) => `${m.name}: ${m.description}`),
-  ],
-  faqs: Object.fromEntries(EZKERTZA_DERIO_VENUE.faqs.map((f) => [f.question, f.answer])),
-  isPreferred: true,
-  isClaimed: true,
-  badge: `TOP #1 GRAN BILBAO · ${EZKERTZA_DERIO_VENUE.discountPercent}% DTO · GRUPO OTZARRETA`,
-  customUrl: '/otzarreta',
-  phone: null,
-  has_real_phone: true,
-  verified: true,
-  capacidadMaxPax: OTZARRETA_ENTITY.capacityPax,
 };
 
 function normalizeCategory(inputCat: string | null | undefined, description?: string, name?: string): string {
@@ -523,7 +480,7 @@ function mapClientApiProviders(items: readonly ProviderItem[], selectedCategory:
         Boolean(p.isPreferred) || p.status === 'VERIFIED_ACTIVE' || p.status === 'APPROVED_SCLASS',
       badge:
         p.badge ||
-        (p.verified === true || p.status === 'VERIFIED_ACTIVE' ? 'VERIFICADO S-CLASS' : undefined),
+        (p.verified === true || p.status === 'VERIFIED_ACTIVE' ? 'VERIFICADO' : undefined),
       customUrl: p.customUrl || undefined,
       capacidadMaxPax: p.capacidadMaxPax,
       phone: p.has_real_phone === true ? p.phone || p.telephone || null : null,
@@ -823,47 +780,8 @@ export function ProveedoresDirectoryClient({
   }, [selectedCategory, selectedSubcategory, selectedProvince, searchQuery, currentPage, facets]);
 
   const providersData = useMemo(() => {
-    const qNorm = normalizeSearchText(searchQuery || '');
-    const isBasqueQuery =
-      qNorm.length > 0 &&
-      /derio|bilbao|bizkaia|vizcaya|txorierri|uribe|mungia|getxo|leioa|barakaldo|sondika|zamudio|lezama|larrabetzu|loi|otzarreta|ezkertza|eduardo/.test(
-        qNorm,
-      );
-    const hasExplicitNonBasqueProvince =
-      Boolean(selectedProvince) &&
-      selectedProvince !== 'ALL' &&
-      !isProvinceMatch(selectedProvince, 'Vizcaya') &&
-      !isProvinceMatch(selectedProvince, 'Bizkaia');
-    const isBasqueProvince =
-      !hasExplicitNonBasqueProvince &&
-      ((Boolean(selectedProvince) &&
-        selectedProvince !== 'ALL' &&
-        (isProvinceMatch(selectedProvince, 'Vizcaya') || isProvinceMatch(selectedProvince, 'Bizkaia'))) ||
-        isBasqueQuery);
-
-    const isOtzarretaSubcat =
-      !selectedSubcategory ||
-      selectedSubcategory === 'all' ||
-      ['restaurante', 'masia', 'finca', 'salon', 'singular'].includes(selectedSubcategory.toLowerCase());
-
-    const cleanApi = apiProviders.filter(
-      (p) =>
-        p.id !== 'v-32714' &&
-        !p.name?.toLowerCase().includes('otzarreta') &&
-        !p.name?.toLowerCase().includes('ezkertza'),
-    );
-
-    const list: ProviderItem[] = [];
-    if (
-      isBasqueProvince &&
-      isOtzarretaSubcat &&
-      (selectedCategory === 'ALL' || selectedCategory === 'finca' || selectedCategory === 'catering')
-    ) {
-      list.push(SOVEREIGN_OTZARRETA);
-    }
-    list.push(...cleanApi);
-    return list.map(normalizeDirectoryProvider);
-  }, [apiProviders, selectedCategory, selectedSubcategory, selectedProvince, searchQuery]);
+    return apiProviders.map(normalizeDirectoryProvider);
+  }, [apiProviders]);
 
   const categories: CategoryItem[] = [
     { id: 'ALL', label: 'Todos los Servicios', count: STATIC_CATEGORY_TOTALS.ALL, icon: Layers },
@@ -1196,7 +1114,7 @@ export function ProveedoresDirectoryClient({
                 <span className="text-[10px] font-mono text-[#BDBAB3] uppercase tracking-wider font-semibold block">
                   Acceso Exclusivo B2B · Propietarios & Wedding Planners
                 </span>
-                <p className="text-sm font-bold text-white font-syne">
+                <p className="text-sm font-bold text-white font-sans">
                   ¿Gestiona una finca, cortijo o recinto para bodas?
                 </p>
                 <p className="text-xs text-neutral-400 font-light mt-0.5">
@@ -1231,7 +1149,7 @@ export function ProveedoresDirectoryClient({
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/5 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
                 Selección Privada & Homologación de alta gama
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold uppercase text-white font-syne tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-bold uppercase text-white font-sans tracking-tight">
                 Espacios & Servicios Disponibles bajo Petición
               </h3>
               <p className="text-neutral-400 text-xs sm:text-sm max-w-xl mx-auto mt-3 font-light leading-relaxed">
@@ -1444,7 +1362,7 @@ export function ProveedoresDirectoryClient({
                       </span>
                     )}
                   </div>
-                  <h2 className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-200 to-neutral-400 font-syne leading-tight tracking-tight">
+                  <h2 className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-200 to-neutral-400 font-sans leading-tight tracking-tight">
                     {activeModalProvider.name}
                   </h2>
                   {activeModalProvider.address && (
@@ -1459,10 +1377,8 @@ export function ProveedoresDirectoryClient({
                         <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider font-bold block">
                           ALIANZA ESTRATÉGICA de alta gama · ACCESO EXCLUSIVO
                         </span>
-                        <p className="text-sm font-bold text-white font-syne">
-                          {activeModalProvider.customUrl === '/otzarreta'
-                            ? 'Ficha Oficial, 126 Landings de Dominancia y Menús 2026'
-                            : 'Ficha Oficial, Menús y Reserva Directa'}
+                        <p className="text-sm font-semibold text-[#F2F2F2]">
+                          Ficha Oficial, Menús y Reserva Directa
                         </p>
                         <p className="text-xs text-neutral-400 font-light mt-0.5 line-clamp-2">
                           {maskContactInfo(
@@ -1477,11 +1393,7 @@ export function ProveedoresDirectoryClient({
                         href={activeModalProvider.customUrl}
                         className="px-5 py-2.5 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-black uppercase tracking-wider hover:bg-[#FFEEC8]/90 transition-all shrink-0 flex items-center gap-2 shadow-lg shadow-[#FFEEC8]/20"
                       >
-                        <span>
-                          {activeModalProvider.customUrl === '/otzarreta'
-                            ? 'Ver Showroom VIP & Menús'
-                            : 'Ver Ficha Oficial'}
-                        </span>
+                        <span>Ver Ficha Oficial</span>
                         <ArrowRight size={14} />
                       </a>
                     </div>
@@ -1512,7 +1424,7 @@ export function ProveedoresDirectoryClient({
                         id: 'services',
                         label: `🛠️ Packs & Tarifas (${activeModalProvider.services_list?.length || 0})`,
                       },
-                      { id: 'garantia', label: '🛡️ Garantía S-Class' },
+                      { id: 'garantia', label: 'Garantía Productora EAR' },
                     ] as const
                   ).map((tab) => (
                     <button

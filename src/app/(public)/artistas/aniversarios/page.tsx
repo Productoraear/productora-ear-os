@@ -80,7 +80,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
               MEMORABLE SHOWS
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Mariachis para Aniversarios &amp; Bodas de Oro
           </h1>
           <p className="text-white/40 text-lg italic leading-relaxed">
@@ -91,7 +91,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
         {/* Dynamic Content */}
         <section className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center transition-all duration-500 hover:border-white/10 hover:shadow-[0_0_60px_-20px_rgba(236,182,19,0.15)]">
           <div className="space-y-6">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Formato para Aniversarios
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">
@@ -118,7 +118,7 @@ export default function ArtistasAniversariosPage(): React.JSX.Element {
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full bg-[#FFEEC8]/10 blur-3xl opacity-60 transition-opacity duration-700 hover:opacity-100"
           />
-          <h2 className="relative text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-syne">
+          <h2 className="relative text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-sans">
             Bloquea tu fecha hoy
           </h2>
           <p className="relative text-white/50 text-sm leading-relaxed">

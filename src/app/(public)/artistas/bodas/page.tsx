@@ -83,7 +83,7 @@ const FORMATION_SPECS: readonly FormationSpec[] = [
 export default function ArtistasBodasPage(): React.JSX.Element {
   const schema = generateEventSchema('bodas', 'España');
 
-  // 📦 Show Láser RGB 3W + Máquina Humo Geyser — precio SSOT
+  // 📦 Show Láser RGB 3W + Máquina Humo Geyser — precio oficial
   const inventory = INITIAL_INVENTORY as readonly InventoryItem[];
   const laserPack: InventoryItem | undefined = inventory.find(
     (item) => item.id === 'light-dj-laser-geyser',
@@ -112,7 +112,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      {/* 📦 ETIQUETA SCHEMA.ORG JSON-LD — OFFER SHOW LÁSER RGB 3W + GEYSER (PRECIO SSOT) */}
+      {/* 📦 ETIQUETA SCHEMA.ORG JSON-LD — OFFER SHOW LÁSER RGB 3W + GEYSER (PRECIO oficial) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -129,7 +129,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
               ROMANTIC REPERTOIRE
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne bg-gradient-to-b from-white via-white to-white/60 bg-clip-text">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans bg-gradient-to-b from-white via-white to-white/60 bg-clip-text">
             Mariachis para Bodas &amp; Ceremonias
           </h1>
           <p className="text-white/40 text-lg italic leading-relaxed">
@@ -165,7 +165,7 @@ export default function ArtistasBodasPage(): React.JSX.Element {
         {/* Dynamic Content */}
         <section id="repertorio" className="scroll-mt-24 bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center transition-colors duration-500 hover:border-white/10">
           <div className="space-y-6">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Formaciones y Repertorio
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">

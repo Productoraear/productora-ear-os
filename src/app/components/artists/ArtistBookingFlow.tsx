@@ -44,7 +44,7 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
   /**
    * CERO FACHADAS: el botón ya no simula. Llama al motor de garantías, que
    * escribe la reserva en la agenda DEL ARTISTA seleccionado y devuelve un
-   * recibo SHA-256 (o una sesión real de Stripe en producción).
+   * recibo firma digital (o una sesión real de Stripe en producción).
    */
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,9 +125,9 @@ export const ArtistBookingFlow: React.FC<ArtistBookingFlowProps> = ({
       <div>
         <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
           <Sparkles size={14} /> 
-          {flowType === 'B2C' ? 'Reserva Instantánea S-Class' : 'Canal Preferente de Licitación Menor'}
+          {flowType === 'B2C' ? 'Reserva Instantánea' : 'Canal Preferente de Licitación Menor'}
         </span>
-        <h3 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-white font-syne">
+        <h3 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tighter text-white font-sans">
           {flowType === 'B2C' ? 'Bloquear Fecha Oficial' : 'Solicitar Presupuesto Oficial'}
         </h3>
         <p className="text-white/40 text-xs font-bold leading-relaxed mt-1">

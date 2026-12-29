@@ -46,7 +46,7 @@ export default function ShowsImpactoPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemPage",
-    "name": "Espectáculos y Shows de Impacto S-Class",
+    "name": "Espectáculos y Shows de Impacto de referencia",
     "description": "Portafolio oficial de espectáculos ecuestres, mariachi a caballo y bandas monumentales de Productora EAR.",
     "url": "https://productoraear.com/artistas/shows"
   };
@@ -129,7 +129,7 @@ export default function ShowsImpactoPage() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
+          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-sans">
             Shows de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">Impacto</span> de alta gama
           </h1>
 
@@ -148,7 +148,7 @@ export default function ShowsImpactoPage() {
               <span className="text-[9px] font-black uppercase tracking-[0.25em] text-white/30 font-mono group-hover/metric:text-[#FFEEC8]/70 transition-colors duration-500">
                 {metric.label}
               </span>
-              <span className="text-2xl md:text-3xl font-black italic tracking-tighter text-[#FFEEC8] font-syne group-hover/metric:scale-[1.03] origin-left transition-transform duration-500">
+              <span className="text-2xl md:text-3xl font-black italic tracking-tighter text-[#FFEEC8] font-sans group-hover/metric:scale-[1.03] origin-left transition-transform duration-500">
                 {metric.value}
               </span>
               <span className="text-[10px] text-white/40 leading-tight">
@@ -172,7 +172,7 @@ export default function ShowsImpactoPage() {
                 </span>
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-syne">
+              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-sans">
                 Espectáculos <br /><span className="text-[#FFEEC8]">Monumentales</span>
               </h2>
 
@@ -230,7 +230,7 @@ export default function ShowsImpactoPage() {
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-[#FFEEC8]">
                 <LayoutGrid size={24} />
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight font-syne">Rider de Gran Impacto</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight font-sans">Rider de Gran Impacto</h3>
 
               <div className="space-y-4 border-t border-white/5 pt-4">
                 {riderSpecs.map((spec, i) => (
@@ -249,7 +249,7 @@ export default function ShowsImpactoPage() {
         <section className="space-y-16">
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em]">Excelencia Logística EAR OS</span>
-            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne">Tarifas y Transparencia</h2>
+            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-sans">Tarifas y Transparencia</h2>
             <p className="text-white/40 text-sm md:text-base leading-relaxed">
               Los espectáculos de gran formato requieren coordinación técnica avanzada y logística de transporte especializada. Consulta nuestros costes base auditados.
             </p>
@@ -268,7 +268,7 @@ export default function ShowsImpactoPage() {
               <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
                 Ecosistema EAR OS
               </span>
-              <h3 className="text-3xl font-black uppercase italic tracking-tight font-syne">
+              <h3 className="text-3xl font-black uppercase italic tracking-tight font-sans">
                 ¿Buscas un formato tradicional para bodas?
               </h3>
               <p className="text-white/40 text-sm">

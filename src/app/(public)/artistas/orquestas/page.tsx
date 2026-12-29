@@ -14,7 +14,7 @@ import { ArtistPricingMatrix } from '@/app/components/artists/ArtistPricingMatri
 import { ArtistTestimonials } from '@/app/components/artists/ArtistTestimonials';
 
 export const metadata: Metadata = {
-  title: 'Orquestas de Gala S-Class | Ensambles Productora EAR',
+  title: 'Orquestas de Gala de referencia | Ensambles Productora EAR',
   description:
     'Contrata las mejores agrupaciones y ensambles de mariachi en España. Puestas en escena soberbias dirigidas por Edwin Agudelo con trajes de charro de gala.',
   alternates: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const RESERVAR_SOLISTA_HREF = '/reservar/solista';
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
-  'Hola, quiero reservar un Ensamble de Gala S-Class.'
+  'Hola, quiero reservar un Ensamble de Gala de referencia.'
 )}`;
 
 interface OrquestaNodo {
@@ -71,7 +71,7 @@ export default function OrquestasPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'Ensamble de Gala S-Class — Orquestas y Mariachis',
+    name: 'Ensamble de Gala de referencia — Orquestas y Mariachis',
     description:
       'Ensamble profesional de mariachi de gala con 6 a 12 músicos, trajes bordados a mano y coordinación operativa integral.',
     brand: {
@@ -110,7 +110,7 @@ export default function OrquestasPage() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
+          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-sans">
             Orquestas{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">
               de alta gama
@@ -141,7 +141,7 @@ export default function OrquestasPage() {
                 </span>
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-syne">
+              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-sans">
                 Ensambles <br />
                 <span className="text-[#FFEEC8]">Profesionales</span>
               </h2>
@@ -217,7 +217,7 @@ export default function OrquestasPage() {
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-[#FFEEC8]">
                 <Users size={24} />
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight font-syne">
+              <h3 className="text-xl font-black uppercase tracking-tight font-sans">
                 Ficha de Formación
               </h3>
 
@@ -241,7 +241,7 @@ export default function OrquestasPage() {
             <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em]">
               Garantía Corporativa EAR OS
             </span>
-            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne">
+            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-sans">
               Tarifas y Transparencia
             </h2>
             <p className="text-white/40 text-sm md:text-base leading-relaxed">
@@ -262,7 +262,7 @@ export default function OrquestasPage() {
               <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
                 Ecosistema EAR OS
               </span>
-              <h3 className="text-3xl font-black uppercase italic tracking-tight font-syne">
+              <h3 className="text-3xl font-black uppercase italic tracking-tight font-sans">
                 ¿Buscas formatos individuales?
               </h3>
               <p className="text-white/40 text-sm">

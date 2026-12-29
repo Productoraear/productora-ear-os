@@ -10,7 +10,7 @@ export const ArtistContractsPanel: React.FC<ArtistContractsPanelProps> = ({ cont
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Contratos y Acuerdos Legales</h3>
+        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Contratos y Acuerdos Legales</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Estatus legal de la relación del artista con el sello</p>
       </div>
 

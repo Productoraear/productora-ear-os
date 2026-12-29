@@ -40,10 +40,9 @@ import {
 import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
-import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
-import { SpectorFooter } from '@/components/spector/SpectorFooter';
 import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
+import { ProveedoresCopyPhoneButton } from '@/components/providers/ProveedoresCopyPhoneButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -276,9 +275,8 @@ export default async function ProviderDetailEditorialPage({
   })();
 
   return (
-    <div className="spector-root pt-24 min-h-screen bg-[#050609] text-[#F2F2F2]">
-      <SpectorNavbar activePath="/proveedores" />
-      <main className="min-h-screen bg-[#050609] pt-10 pb-20 text-[#F2F2F2] selection:bg-[#F94137] selection:text-white">
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen bg-[#050609] text-[#F2F2F2]">
+      <main className="min-h-screen bg-[#050609] pt-10 pb-20 text-[#F2F2F2] selection:bg-[#E5412D] selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -317,18 +315,18 @@ export default async function ProviderDetailEditorialPage({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full min-h-[280px] items-center justify-center bg-[#0A0A0E] text-xs spector-mono uppercase tracking-widest text-[#ADADAD]">
+                    <div className="flex h-full min-h-[280px] items-center justify-center bg-[#0D0F14] text-xs spector-mono uppercase tracking-widest text-[#ADADAD]">
                       Imagen en revisión editorial
                     </div>
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050609]/85 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 flex items-center gap-2 border border-[#F94137]/60 bg-[#050609]/90 px-3 py-1 spector-mono text-[11px] uppercase tracking-widest text-[#F2F2F2]">
-                    <MapPin className="h-3.5 w-3.5 text-[#F94137]" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 border border-[#E5412D]/60 bg-[#050609]/90 px-3 py-1 spector-mono text-[11px] uppercase tracking-widest text-[#F2F2F2]">
+                    <MapPin className="h-3.5 w-3.5 text-[#E5412D]" />
                     {locationLabel}
                   </div>
                 </div>
                 <div className="p-6 sm:p-8 space-y-4">
-                  <p className="spector-mono text-[11px] uppercase tracking-[0.18em] text-[#F94137]">
+                  <p className="spector-mono text-[11px] uppercase tracking-[0.18em] text-[#E5412D]">
                     01 / {isFree ? 'Ficha de Directorio' : 'Proveedor Verificado'} · {provider.category}
                   </p>
                   <h1 className="text-[32px] sm:text-[48px] font-normal leading-[1.02] tracking-[-0.04em] text-[#F2F2F2]">
@@ -345,7 +343,7 @@ export default async function ProviderDetailEditorialPage({
           aside={
             <div className="spector-sticky-panel p-6 space-y-5">
               <div>
-                <p className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#F94137]">
+                <p className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
                   Resumen y Reserva
                 </p>
                 <p className="mt-2 text-xl font-medium text-[#F2F2F2]">{publicName}</p>
@@ -358,7 +356,7 @@ export default async function ProviderDetailEditorialPage({
                 </div>
                 <div className="flex justify-between py-2.5">
                   <dt className="text-[#ADADAD]">Señal de reserva</dt>
-                  <dd className="text-[#F94137] font-semibold">{depositPct} % deducible</dd>
+                  <dd className="text-[#E5412D] font-semibold">{depositPct} % deducible</dd>
                 </div>
                 <div className="flex justify-between py-2.5">
                   <dt className="text-[#ADADAD]">Respuesta</dt>
@@ -392,7 +390,7 @@ export default async function ProviderDetailEditorialPage({
                   step="provider_detail_sticky"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/25 px-4 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#F94137] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/25 px-4 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#E5412D] transition-colors"
                 >
                   Consultar disponibilidad
                   <ArrowRight className="h-4 w-4" />
@@ -401,7 +399,7 @@ export default async function ProviderDetailEditorialPage({
                   href={calendarHref}
                   className="spector-mono inline-flex w-full items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-xs uppercase tracking-[0.08em] text-[#ADADAD] hover:text-[#F2F2F2] hover:border-white/40 transition-colors"
                 >
-                  <CalendarCheck className="h-4 w-4 text-[#F94137]" />
+                  <CalendarCheck className="h-4 w-4 text-[#E5412D]" />
                   Ver calendario
                 </Link>
               </div>
@@ -412,7 +410,7 @@ export default async function ProviderDetailEditorialPage({
 
       <SpectorReveal className="mx-auto mt-10 max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {isTierB && (
-          <div className="mb-6 flex flex-col gap-3 rounded-xl border border-[#FFEEC8]/35 bg-[#1A1A17] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col gap-3 rounded-none border border-[#FFEEC8]/35 bg-[#1A1A17] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                 Ficha en revisión de completitud · Solicita atención directa
@@ -452,11 +450,11 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 02 · RECORRIDO Y VÍDEO */}
       <section className="mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+        <div className="rounded-none border border-white/10 bg-[#0D0F14] p-6 sm:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             02 · Recorrido y Experiencia
           </p>
-          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
+          <h2 className="mt-2 font-semibold text-2xl text-[#F2F2F2]">
             {isFree
               ? 'Propuesta editorial y cobertura territorial'
               : 'Recorrido audiovisual y puesta en escena'}
@@ -471,30 +469,30 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 03 · MENÚS, TARIFAS Y AFOROS */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+        <div className="rounded-none border border-white/10 bg-[#0D0F14] p-6 sm:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             03 · Tarifas y Capacidad
           </p>
           <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <div className="rounded-none border border-white/10 bg-[#050609] p-4">
               <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
                 Precio orientativo
               </dt>
-              <dd className="mt-1 font-serif text-xl text-[#FFFBF2] tabular-nums">
+              <dd className="mt-1 font-semibold text-xl text-[#F2F2F2] tabular-nums">
                 {provider.price || 'Según formato y fecha'}
               </dd>
             </div>
-            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <div className="rounded-none border border-white/10 bg-[#050609] p-4">
               <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
                 Zona aproximada
               </dt>
-              <dd className="mt-1 font-serif text-xl text-[#FFFBF2]">{locationLabel}</dd>
+              <dd className="mt-1 font-semibold text-xl text-[#F2F2F2]">{locationLabel}</dd>
             </div>
-            <div className="rounded-xl border border-white/10 bg-[#050507] p-4">
+            <div className="rounded-none border border-white/10 bg-[#050609] p-4">
               <dt className="font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
                 Señal de reserva
               </dt>
-              <dd className="mt-1 font-serif text-xl text-[#FFFBF2] tabular-nums">
+              <dd className="mt-1 font-semibold text-xl text-[#F2F2F2] tabular-nums">
                 {depositPct} % deducible
               </dd>
             </div>
@@ -504,13 +502,13 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 04 · GALERÍA (MÁX. 12 WEBP EN FICHAS GRATUITAS) */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-6 sm:p-8">
+        <div className="rounded-none border border-white/10 bg-[#0D0F14] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
                 04 · Galería
               </p>
-              <h2 className="mt-1 font-serif text-2xl text-[#FFFBF2]">
+              <h2 className="mt-1 font-semibold text-2xl text-[#F2F2F2]">
                 Fotografías verificadas ({galleryImages.length})
               </h2>
             </div>
@@ -521,7 +519,7 @@ export default async function ProviderDetailEditorialPage({
               {galleryImages.map((imgUrl, idx) => (
                 <div
                   key={`${imgUrl}-${idx}`}
-                  className="overflow-hidden rounded-xl border border-white/10 bg-[#050507]"
+                  className="overflow-hidden rounded-none border border-white/10 bg-[#050609]"
                 >
                   <img
                     src={imgUrl}
@@ -544,16 +542,16 @@ export default async function ProviderDetailEditorialPage({
 
       {/* 05 · VISITA TÉCNICA, RESERVA, PERMISOS Y RECLAMACIÓN */}
       <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-6 sm:p-8">
+        <div className="rounded-none border border-[#FFEEC8]/30 bg-[#0D0F14] p-6 sm:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]">
             05 · Visita Técnica y Reserva
           </p>
-          <h2 className="mt-2 font-serif text-2xl text-[#FFFBF2]">
+          <h2 className="mt-2 font-semibold text-2xl text-[#F2F2F2]">
             Coordinación protegida y contacto directo
           </h2>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
+            <div className="rounded-none border border-white/10 bg-[#050609] p-5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                 <ShieldCheck className="h-4 w-4" />
                 Atención Centralizada Productora EAR
@@ -564,11 +562,12 @@ export default async function ProviderDetailEditorialPage({
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={`tel:${CENTRALITA_EAR_OS.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#FFFBF2] hover:border-[#FFEEC8]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#F2F2F2] hover:border-[#E5412D]"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#FFEEC8]" />
-                  {CENTRALITA_EAR_OS}
+                  <Phone className="h-3.5 w-3.5 text-[#E5412D]" />
+                  Llamar centralita
                 </a>
+                <ProveedoresCopyPhoneButton variant="compact" className="min-h-[38px]" />
                 {isFree && (
                   <Link
                     href={`/proveedores?unlock=${encodeURIComponent(slug)}`}
@@ -581,7 +580,7 @@ export default async function ProviderDetailEditorialPage({
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#050507] p-5">
+            <div className="rounded-none border border-white/10 bg-[#050609] p-5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
                 <Info className="h-4 w-4 text-[#FFEEC8]" />
                 Permisos y titularidad
@@ -602,7 +601,7 @@ export default async function ProviderDetailEditorialPage({
           </div>
 
           {config.showCompatibleProvinceServices && (
-            <div className="mt-6 flex flex-col gap-3 rounded-xl border border-white/10 bg-[#050507] p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 rounded-none border border-white/10 bg-[#050609] p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FFEEC8]">
                   Servicios compatibles en tu provincia
@@ -640,7 +639,6 @@ export default async function ProviderDetailEditorialPage({
         </div>
       </section>
       </main>
-      <SpectorFooter sourceRoute={`/proveedores/${slug}`} />
     </div>
   );
 }

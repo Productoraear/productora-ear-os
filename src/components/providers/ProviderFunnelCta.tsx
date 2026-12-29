@@ -7,7 +7,7 @@
  * Toda ficha de proveedor y landing pSEO deja de ser un callejón sin salida:
  * este bloque inyecta el CONTEXTO de la ficha (`providerId`, `slug`, categoría
  * y servicios seleccionados) en la simulación canónica de `/presupuesto` y en
- * un enlace de WhatsApp ya redactado con la centralita oficial del SSOT.
+ * un enlace de WhatsApp ya redactado con la centralita oficial del oficial.
  *
  * NO duplica precios: recibe los servicios ya resueltos por la ficha
  * (céntimos enteros) y sólo compone la navegación con `buildProviderFunnelHref`.

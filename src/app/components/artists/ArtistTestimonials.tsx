@@ -20,7 +20,7 @@ export const ArtistTestimonials: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Testimonios de Clientes</h3>
+        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Testimonios de Clientes</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Garantía de satisfacción y fiabilidad demostrada</p>
       </div>
 

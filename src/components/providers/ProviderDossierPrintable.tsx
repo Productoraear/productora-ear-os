@@ -71,7 +71,7 @@ export function ProviderDossierPrintable({
               <ShieldCheck className="w-3.5 h-3.5" />
               Proveedor Homologado · Protocolo de alta gama
             </div>
-            <h1 className="text-3xl font-extrabold text-white print:text-black tracking-tight font-syne">
+            <h1 className="text-3xl font-extrabold text-white print:text-black tracking-tight font-sans">
               {sanitizeCommercialIdentity(data.nombreComercial)}
             </h1>
             <p className="text-sm text-zinc-400 print:text-zinc-600 mt-1">

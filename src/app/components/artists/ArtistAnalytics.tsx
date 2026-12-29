@@ -10,7 +10,7 @@ export const ArtistAnalytics: React.FC<ArtistAnalyticsProps> = ({ analytics }) =
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Métricas y Streams</h3>
+        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Métricas y Streams</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Sincronización mensual de DSPs y alcances</p>
       </div>
 

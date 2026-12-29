@@ -167,7 +167,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
               <span>PROTOCOLO de alta gama // VERIFICACIÓN EN 2 PASOS</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-sans tracking-tight">
               Reclamar Ficha de <span className="text-[#FFEEC8]">{provider.name}</span>
             </h2>
 
@@ -282,7 +282,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase tracking-wider text-xs font-syne transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 mt-4"
+                className="w-full py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase tracking-wider text-xs font-sans transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2 mt-4"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                 <span>Enviar Código de Verificación en 2 Pasos</span>
@@ -294,7 +294,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
           {step === 2 && (
             <form onSubmit={handleVerify2Step} className="space-y-5">
               <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-amber-400 font-bold font-syne">
+                <div className="flex items-center gap-2 text-amber-400 font-bold font-sans">
                   <KeyRound size={16} />
                   <span>Código de Seguridad 2FA Generado</span>
                 </div>
@@ -333,7 +333,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
                 <button
                   type="submit"
                   disabled={loading || inputOtp.length < 6}
-                  className="w-2/3 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
+                  className="w-2/3 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-400 text-black font-black uppercase text-xs font-sans tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20 flex items-center justify-center gap-2"
                 >
                   {loading ? <Loader2 size={16} className="animate-spin" /> : <BadgeCheck size={16} />}
                   <span>Validar y Activar Ficha</span>
@@ -350,7 +350,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl font-black uppercase text-white font-syne">
+                <h3 className="text-2xl font-black uppercase text-white font-sans">
                   Reclamo Registrado
                 </h3>
                 <p className="text-xs text-zinc-400 max-w-md mx-auto">
@@ -385,7 +385,7 @@ export const ClaimProviderModal: React.FC<ClaimProviderModalProps> = React.memo(
 
               <button
                 onClick={handleResetAndClose}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black font-black uppercase text-xs font-syne tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#FFEEC8] to-amber-500 text-black font-black uppercase text-xs font-sans tracking-wider transition-all shadow-lg shadow-[#FFEEC8]/20"
               >
                 Cerrar y Volver al Directorio
               </button>

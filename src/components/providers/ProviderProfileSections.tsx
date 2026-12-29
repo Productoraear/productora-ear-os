@@ -83,7 +83,7 @@ export async function ProviderProfileSections({
           <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
             Ficha declarada por el proveedor
           </span>
-          <h3 className="text-2xl font-bold font-syne text-white uppercase">Condiciones y Detalle Verificado</h3>
+          <h3 className="text-2xl font-bold font-sans text-white uppercase">Condiciones y Detalle Verificado</h3>
         </div>
         <span className="text-[10px] font-mono text-zinc-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
           {sections.length} bloques
@@ -92,7 +92,7 @@ export async function ProviderProfileSections({
 
       {sections.map((section) => (
         <section key={section.id} id={`ficha-${section.id}`} className="space-y-3">
-          <h4 className="text-lg font-bold font-syne text-white uppercase tracking-wide">
+          <h4 className="text-lg font-bold font-sans text-white uppercase tracking-wide">
             {section.title}
           </h4>
 
@@ -103,7 +103,7 @@ export async function ProviderProfileSections({
                   key={`${section.id}-pair-${index}`}
                   className="group p-4 rounded-2xl bg-[#09090e] border border-white/10 hover:border-[#FFEEC8]/40 transition-all duration-300"
                 >
-                  <summary className="cursor-pointer list-none text-sm font-bold text-white font-syne flex items-start justify-between gap-3">
+                  <summary className="cursor-pointer list-none text-sm font-bold text-white font-sans flex items-start justify-between gap-3">
                     <span>{maskContactInfo(sanitizeCommercialIdentity(pair.question))}</span>
                     <span aria-hidden="true" className="text-[#FFEEC8] text-xs mt-0.5 shrink-0 transition-transform duration-300 group-open:rotate-45">+</span>
                   </summary>

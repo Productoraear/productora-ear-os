@@ -11,7 +11,7 @@ export const ArtistReleaseList: React.FC<ArtistReleaseListProps> = ({ releases }
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Catálogo de Releases</h3>
+          <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Catálogo de Releases</h3>
           <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Lanzamientos oficiales distribuidos en DSPs</p>
         </div>
       </div>

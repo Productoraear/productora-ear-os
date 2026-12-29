@@ -37,7 +37,7 @@ export const ProviderFooterClaimBanner: React.FC<ProviderFooterClaimBannerProps>
             <span className="text-[10px] font-mono text-zinc-400">LSSI Art. 16 · RGPD Art. 6.1.f</span>
           </div>
 
-          <h3 className="text-xl sm:text-2xl font-black font-syne text-white tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-black font-sans text-white tracking-tight">
             ¿Eres el titular o director de <span className="text-[#FFEEC8]">{cleanName}</span>?
           </h3>
 

@@ -72,7 +72,7 @@ export default function ArtistasFestivalesPage() {
               FESTIVAL HEADLINER
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Mariachis para Grandes Festivales
           </h1>
           <p className="text-white/40 text-lg italic leading-relaxed">
@@ -112,14 +112,14 @@ export default function ArtistasFestivalesPage() {
         {/* Dynamic Content */}
         <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center transition-all duration-500 ease-out hover:border-white/20 hover:bg-[#09090d] hover:shadow-[0_30px_80px_-40px_rgba(236,182,19,0.25)]">
           <div className="space-y-6">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Formato para escenarios grandes
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">
               Sección de metales (trompeta, trompeta, vihuela, guitarrón) más arreglos propios de Edwin Agudelo, adaptados a sistemas PA de gran formato. Set configurable de 45 a 90 minutos.
             </p>
             <div className="flex items-baseline gap-3 pt-2">
-              <span className="text-4xl font-black text-[#FFEEC8] font-syne transition-all duration-500 ease-out hover:drop-shadow-[0_0_20px_rgba(236,182,19,0.7)]">
+              <span className="text-4xl font-black text-[#FFEEC8] font-sans transition-all duration-500 ease-out hover:drop-shadow-[0_0_20px_rgba(236,182,19,0.7)]">
                 {TARIFA_BASE_SOLISTA_EUR} €
               </span>
               <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">
@@ -144,7 +144,7 @@ export default function ArtistasFestivalesPage() {
 
         {/* CTA Final */}
         <section className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-10 md:p-16 text-center space-y-6 transition-all duration-500 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#09090d] hover:shadow-[0_30px_80px_-40px_rgba(236,182,19,0.3)]">
-          <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-syne">
+          <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-sans">
             Asegura tu fecha en cartel
           </h2>
           <p className="text-white/40 text-sm max-w-xl mx-auto leading-relaxed">

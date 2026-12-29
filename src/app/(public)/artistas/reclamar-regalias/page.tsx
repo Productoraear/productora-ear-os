@@ -72,7 +72,7 @@ export default function ReclamarRegaliasPage() {
         const estimated = Math.max(120, Math.round(hours * 65 * Math.sqrt(report.totalTracks || 10)));
         setEstimatedUnclaimed(estimated);
 
-        // Generación del certificado de muestra SHA-256
+        // Generación del certificado de muestra firma digital
         const cert = await CueSheetGenerator.generateCertificate(report, {
           venueName: venueData.venueName || "Auditoría en Sala / Directo",
           venueNif: venueData.venueNif || "CIF-AUDIT-PROV",
@@ -161,7 +161,7 @@ export default function ReclamarRegaliasPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Recuperación de Regalías & Tracking Acústico S-Class',
+            name: 'Recuperación de Regalías & Tracking Acústico de referencia',
             description: 'Infraestructura FinTech y recuperación legal de derechos de autor con firma electrónica.',
             provider: {
               '@type': 'Organization',
@@ -193,7 +193,7 @@ export default function ReclamarRegaliasPage() {
             Infraestructura FinTech & Recuperación Legal de Regalías
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-syne leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-sans leading-[1.1]">
             Tu música suena en salas y eventos. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] via-amber-300 to-yellow-500">Certificación Forense de Ejecución Pública (Art. 108 TRLPI).</span>
           </h1>
 
@@ -272,7 +272,7 @@ export default function ReclamarRegaliasPage() {
               <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] font-bold uppercase tracking-wider mb-1">
                 <SparklesIcon className="w-4 h-4" /> Gancho Fricción Cero
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white font-syne">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white font-sans">
                 Auditar mi Último Bolo Gratis (Sin Tarjeta)
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -364,7 +364,7 @@ export default function ReclamarRegaliasPage() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-sans">
             Monetización & Blindaje <span className="text-[#FFEEC8]">de alta gama</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base">
@@ -484,7 +484,7 @@ export default function ReclamarRegaliasPage() {
               <div className="inline-block px-3 py-1 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                 Para DJs & Creadores
               </div>
-              <h3 className="text-2xl font-bold text-white font-syne">El Vengador de Regalías</h3>
+              <h3 className="text-2xl font-bold text-white font-sans">El Vengador de Regalías</h3>
               <p className="text-xs text-zinc-400">
                 Auditoría ilimitada de bolos, expedientes certificados e inicio de reclamación formal ante SGAE/AIE.
               </p>
@@ -521,7 +521,7 @@ export default function ReclamarRegaliasPage() {
             </button>
           </div>
 
-          {/* TIER 2: FINCA DE BODAS S-CLASS (99 €/mes) - DESTACADO */}
+          {/* TIER 2: FINCA DE BODAS de referencia (99 €/mes) - DESTACADO */}
           <div className="bg-gradient-to-b from-zinc-900 via-[#0a0a0f] to-black p-8 rounded-3xl border-2 border-cyan-500/50 shadow-2xl shadow-cyan-500/10 flex flex-col justify-between relative overflow-hidden group">
             <div className="absolute top-0 right-0 px-4 py-1 bg-cyan-500 text-black text-[10px] font-mono font-black uppercase tracking-wider rounded-bl-xl">
               Más Demandado B2B
@@ -531,7 +531,7 @@ export default function ReclamarRegaliasPage() {
               <div className="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold uppercase">
                 Fincas & Bodas
               </div>
-              <h3 className="text-2xl font-bold text-white font-syne">Blindaje Total Fincas de alta gama</h3>
+              <h3 className="text-2xl font-bold text-white font-sans">Blindaje Total Fincas de alta gama</h3>
               <p className="text-xs text-zinc-400">
                 Certificación Forense de Ejecución Pública (Art. 108 TRLPI) para bodas y eventos privados, con trazabilidad del repertorio.
               </p>
@@ -574,7 +574,7 @@ export default function ReclamarRegaliasPage() {
               <div className="inline-block px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-mono font-bold uppercase">
                 Salas & Festivales
               </div>
-              <h3 className="text-2xl font-bold text-white font-syne">Macro-Discotecas & Clubs</h3>
+              <h3 className="text-2xl font-bold text-white font-sans">Macro-Discotecas & Clubs</h3>
               <p className="text-xs text-zinc-400">
                 Auditoría multi-cabina en directo hasta 1.500 pax con liquidación periódica y reporting mensual automático.
               </p>
@@ -618,7 +618,7 @@ export default function ReclamarRegaliasPage() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-24 space-y-12">
         <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8 backdrop-blur-md">
-          <h3 className="text-xl font-bold text-white font-syne mb-4 flex items-center gap-2">
+          <h3 className="text-xl font-bold text-white font-sans mb-4 flex items-center gap-2">
             <LockClosedIcon className="w-5 h-5 text-[#FFEEC8]" />
             ¿Qué Valor Probatorio Aporta el Expediente? (Art. 108 TRLPI)
           </h3>

@@ -43,7 +43,7 @@ export default function SolistasPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemPage",
-    "name": "Cantantes Solistas Premium S-Class",
+    "name": "Cantantes Solistas Premium de referencia",
     "description": "Portafolio oficial de cantantes solistas del ecosistema Productora EAR, con Edwin Agudelo como artista insignia.",
     "url": "https://productoraear.com/artistas/solistas",
     "mainEntity": {
@@ -115,7 +115,7 @@ export default function SolistasPage() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-foreground font-syne">
+          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-foreground font-sans">
             Cantantes <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-foreground/80">Solistas</span> de alta gama
           </h1>
 
@@ -141,7 +141,7 @@ export default function SolistasPage() {
                 </span>
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-syne text-foreground">
+              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-sans text-foreground">
                 Edwin <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-foreground">Agudelo</span>
               </h2>
 
@@ -197,7 +197,7 @@ export default function SolistasPage() {
               <div className="w-12 h-12 bg-muted rounded-xl flex items-center justify-center text-[#FFEEC8] transition-transform duration-500 hover:scale-110 hover:rotate-3">
                 <Trophy size={24} />
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight font-syne text-foreground">Ficha de Calidad de alta gama</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight font-sans text-foreground">Ficha de Calidad de alta gama</h3>
 
               <div className="space-y-4 border-t border-border pt-4">
                 {qualitySpecs.map((spec, i) => (
@@ -216,7 +216,7 @@ export default function SolistasPage() {
         <section className="space-y-16">
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em]">Optimización B2B sin intermediarios</span>
-            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne text-foreground">Tarifas y Transparencia</h2>
+            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-sans text-foreground">Tarifas y Transparencia</h2>
             <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
               El Nexo EAR OS garantiza tarifas directas de artista, certificando que el 100% de tu inversión se destine al arte, el sonido y la elegancia técnica del show.
             </p>
@@ -239,7 +239,7 @@ export default function SolistasPage() {
               <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
                 Ecosistema EAR OS
               </span>
-              <h3 className="text-3xl font-black uppercase italic tracking-tight font-syne text-foreground">
+              <h3 className="text-3xl font-black uppercase italic tracking-tight font-sans text-foreground">
                 ¿Buscas otros formatos?
               </h3>
               <p className="text-muted-foreground text-sm">

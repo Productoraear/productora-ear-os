@@ -317,7 +317,7 @@ export default function ArtistasNationalCatalogClient() {
         const providers: RealArtist[] = Array.isArray(data.providers) ? data.providers : [];
 
         // Excluir a Edwin Agudelo de la cuadrícula estándar para que no aparezca duplicado
-        // (ya que tiene su Escaparate de Élite S-Class exclusivo en la parte superior)
+        // (ya que tiene su Escaparate de Élite de referencia exclusivo en la parte superior)
         // y enmascarar nombres reales de artistas no reclamados (Doctrina Cero Trabajo Gratis).
         const filteredProviders = providers
           .filter((p) => !p.name.toLowerCase().includes('edwin agudelo'))
@@ -422,9 +422,9 @@ export default function ArtistasNationalCatalogClient() {
                 <Sparkles className="w-3 h-3" />
                 <span>CATÁLOGO VERIFICADO · {total.toLocaleString()} ARTISTAS</span>
               </div>
-              <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-white uppercase italic tracking-tight font-syne">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-semibold text-[#F2F2F2] tracking-[-0.03em]">
                 Directorio Nacional de <span className="text-[#FFEEC8]">Artistas & Shows</span>
-              </h1>
+              </h2>
             </div>
 
             {/* TELEMETRÍA EN VIVO COMPACTA */}
@@ -594,7 +594,7 @@ export default function ArtistasNationalCatalogClient() {
                         >
                           <div className="flex items-center gap-1.5 mb-1">
                             <Icon className="w-3.5 h-3.5 text-[#FFEEC8] shrink-0" />
-                            <span className="font-bold text-white text-[11px] font-syne line-clamp-1">{cat.label}</span>
+                            <span className="font-bold text-white text-[11px] font-sans line-clamp-1">{cat.label}</span>
                           </div>
                           <span className="text-[9px] text-slate-400 font-mono">{cat.badge}</span>
                         </button>
@@ -609,7 +609,7 @@ export default function ArtistasNationalCatalogClient() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════════
-          2. ESPACIO PRIVILEGIADO CENTRAL: SANTUARIO ÉLITE S-CLASS EDWIN AGUDELO
+          2. ESPACIO PRIVILEGIADO CENTRAL: SANTUARIO ÉLITE de referencia EDWIN AGUDELO
          ══════════════════════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
         <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0c0a06] via-[#07070b] to-[#12080a] border-2 border-[#FFEEC8]/70 p-4 sm:p-6 lg:p-8 shadow-[0_0_40px_rgba(236,182,19,0.15)] overflow-hidden">
@@ -644,7 +644,7 @@ export default function ArtistasNationalCatalogClient() {
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white font-mono">
                   <div className="text-[10px] text-[#FFEEC8] font-bold uppercase">Solista Premium Homologado</div>
-                  <div className="text-lg sm:text-xl font-black font-syne uppercase">Edwin Agudelo</div>
+                  <div className="text-lg sm:text-xl font-black font-sans uppercase">Edwin Agudelo</div>
                   <div className="text-[9px] text-slate-300">25+ Años de Oficio · Sonido Bose F1 2.000W</div>
                 </div>
               </div>
@@ -654,9 +654,9 @@ export default function ArtistasNationalCatalogClient() {
             <div className="lg:col-span-8 space-y-4">
               <div>
                 <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest block mb-0.5">
-                  Solista de Referencia Nacional · contratación directa
+                  SOLISTA DESTACADO Nacional · contratación directa
                 </span>
-                <h2 className="text-xl sm:text-3xl font-black text-white font-syne uppercase tracking-tight">
+                <h2 className="text-xl sm:text-3xl font-black text-white font-sans uppercase tracking-tight">
                   Edwin Agudelo · <span className="text-[#FFEEC8]">Voz Lírica, Tradición y Emoción Pura</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1 font-light leading-relaxed">
@@ -757,7 +757,7 @@ export default function ArtistasNationalCatalogClient() {
         <section className="max-w-7xl mx-auto py-6 px-3 sm:px-6 lg:px-8">
           <div className="mb-4 flex justify-between items-center border-b border-slate-800 pb-2">
             <div>
-              <h3 className="text-lg font-bold font-syne text-white uppercase">Modo Match Rápido</h3>
+              <h3 className="text-lg font-bold font-sans text-white uppercase">Modo Match Rápido</h3>
               <p className="text-xs text-slate-400 font-mono">Desliza por afinidad acústica y logística.</p>
             </div>
             <button
@@ -806,7 +806,7 @@ export default function ArtistasNationalCatalogClient() {
         </section>
       ) : (
         <section id="catalogo-artistas-grid" className="max-w-7xl mx-auto py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
-          {/* BANNER DINÁMICO S-CLASS AL FILTRAR O BUSCAR MARIACHIS */}
+          {/* BANNER DINÁMICO de referencia AL FILTRAR O BUSCAR MARIACHIS */}
           {(selectedSubcat === 'mariachi' || /mariachi|ranchera/i.test(searchQuery)) && (
             <div className="mb-6 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0c0a06] via-[#08080f] to-[#12080a] border-2 border-[#FFEEC8]/70 shadow-[0_0_30px_rgba(236,182,19,0.15)]">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -815,7 +815,7 @@ export default function ArtistasNationalCatalogClient() {
                     <Sparkles className="w-3 h-3 fill-black" />
                     <span>Red Nacional de Mariachis · Productora EAR</span>
                   </div>
-                  <h3 className="text-lg sm:text-2xl font-black text-white font-syne uppercase">
+                  <h3 className="text-lg sm:text-2xl font-black text-white font-sans uppercase">
                     Cotizador & Despacho Inmediato de <span className="text-[#FFEEC8]">Mariachis en Directo</span>
                   </h3>
                   <p className="text-xs text-slate-300 font-light max-w-2xl leading-relaxed">
@@ -883,7 +883,7 @@ export default function ArtistasNationalCatalogClient() {
           ) : artists.length === 0 ? (
             <div className="text-center py-16 bg-slate-900/40 rounded-2xl border border-slate-800 border-dashed p-6">
               <AlertTriangle className="w-10 h-10 text-[#FFEEC8]/50 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white mb-1 font-syne uppercase">No se encontraron artistas</h3>
+              <h3 className="text-lg font-bold text-white mb-1 font-sans uppercase">No se encontraron artistas</h3>
               <p className="text-slate-400 max-w-md mx-auto text-xs mb-4 font-light">
                 Prueba a modificar la búsqueda o restablecer filtros.
               </p>
@@ -946,7 +946,7 @@ export default function ArtistasNationalCatalogClient() {
       {/* FICHA TÉCNICA DE INTEGRIDAD Y RENDIMIENTO (ANTIGRAVITY OMEGA) */}
       <IntegrityAuditBadge />
 
-      {/* GUARDIÁN VECTORIAL S-CLASS: EL COLIBRÍ CUÁNTICO */}
+      {/* GUARDIÁN VECTORIAL de referencia: EL COLIBRÍ CUÁNTICO */}
       <QuantumColibri primaryAccent="#FFEEC8" />
     </div>
   );
@@ -1010,7 +1010,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
           <span>{artist.province}</span>
         </div>
 
-        {/* BADGE MARIACHI S-CLASS */}
+        {/* BADGE MARIACHI de referencia */}
         {isMariachi && (
           <div className="absolute bottom-2.5 right-2.5 bg-[#FFEEC8] text-black text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider font-mono shadow-md flex items-center gap-1">
             <Sparkles className="w-3 h-3 fill-black" />
@@ -1037,7 +1037,7 @@ function RealArtistCard({ artist, onSelect }: { artist: RealArtist; onSelect: ()
 
         <h3
           onClick={onSelect}
-          className="text-sm sm:text-base font-black text-white leading-tight mb-1.5 line-clamp-1 group-hover:text-[#FFEEC8] transition-colors cursor-pointer font-syne uppercase"
+          className="text-sm sm:text-base font-black text-white leading-tight mb-1.5 line-clamp-1 group-hover:text-[#FFEEC8] transition-colors cursor-pointer font-sans uppercase"
           title={artist.name}
         >
           {artist.name}
@@ -1155,7 +1155,7 @@ function ArtistDetailModal({ artist, onClose }: { artist: RealArtist; onClose: (
           />
         </div>
 
-        {/* BANNER ENLACE S-CLASS A /MARIACHIS SI EL ARTISTA ES MARIACHI */}
+        {/* BANNER ENLACE de referencia A /MARIACHIS SI EL ARTISTA ES MARIACHI */}
         {isMariachi && (
           <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-gradient-to-r from-[#0c0a06] via-[#07070b] to-[#12080a] border border-[#FFEEC8]/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div className="text-xs font-mono">

@@ -77,7 +77,7 @@ export default function SClassVendorBodasCard({
   const imageSrc = imgError || !vendor.img ? FALLBACK_IMAGE : vendor.img;
 
   const isVerified = vendor.verified === true && vendor.has_real_phone === true;
-  const rawBadge = (vendor.badge || '').replace(/\s*S-CLASS\s*/gi, ' ').trim();
+  const rawBadge = (vendor.badge || '').replace(/\s*de\s+referencia\s*/gi, ' ').trim();
   const badgeLabel =
     rawBadge || (isVerified ? 'PROVEEDOR VERIFICADO' : 'FICHA DEL DIRECTORIO');
 
@@ -140,7 +140,7 @@ export default function SClassVendorBodasCard({
 
       {/* Contenido */}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="font-syne text-lg font-bold leading-snug text-white">{safeName}</h3>
+        <h3 className="font-sans text-lg font-bold leading-snug text-white">{safeName}</h3>
 
         {/* Ubicación con pin geográfico */}
         <div className="flex items-center justify-between text-xs text-neutral-300 font-medium">
@@ -160,13 +160,13 @@ export default function SClassVendorBodasCard({
           {safeDescription}
         </p>
 
-        {/* Precio SSOT + contratación directa transparente */}
+        {/* Precio oficial + contratación directa transparente */}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-300 font-semibold">
               {hasPrice ? (vendor.priceLabel || 'Desde') : 'Precio'}
             </p>
-            <p className="truncate font-syne text-xl font-black text-[#FFEEC8]">
+            <p className="truncate font-sans text-xl font-black text-[#FFEEC8]">
               {hasPrice ? rawPrice : 'Consultar'}
             </p>
           </div>

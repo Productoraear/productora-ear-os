@@ -92,7 +92,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
               BIRTHDAY SERENADES
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Mariachis para Cumpleaños &amp; Fiestas
           </h1>
           <p className="text-white/40 text-lg italic leading-relaxed">
@@ -129,7 +129,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <h2
               id="datos-cumpleanos"
-              className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-syne"
+              className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white font-sans"
             >
               Datos del servicio
             </h2>
@@ -153,7 +153,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-white/40 font-mono transition-colors duration-300 group-hover:text-white/60">
                     {fact.label}
                   </p>
-                  <p className="text-xl font-black text-white font-syne tracking-tight">
+                  <p className="text-xl font-black text-white font-sans tracking-tight">
                     {fact.value}
                   </p>
                   <p className="text-white/50 text-xs leading-relaxed transition-colors duration-300 group-hover:text-white/70">
@@ -168,7 +168,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
         {/* Guion del show */}
         <section className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-10 md:p-16 grid md:grid-cols-2 gap-12 items-start transition-colors duration-500 hover:border-white/10">
           <div className="space-y-6">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Guion del show de cumpleaños
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">
@@ -227,7 +227,7 @@ export default function ArtistasCumpleañosPage(): React.JSX.Element {
             }}
           />
           <div className="relative space-y-6">
-            <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-white font-syne">
+            <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-white font-sans">
               Reserva tu serenata de cumpleaños
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-2xl mx-auto">

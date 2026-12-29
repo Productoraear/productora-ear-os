@@ -37,7 +37,7 @@ import {
  * 📦 B1.04B — NEURAL PROVIDER TINDER MATCH (200 DIMENSIONES BILATERALES)
  * Filtros de Categoría (Catering, Fotografía, Vídeo, Sonido B2G, Carpas, etc.),
  * Slider de Ticket Mínimo / Presupuesto y Selector de Provincias.
- * Estética S-Class OLED True Black (#080807, oro #FFEEC8, esmeralda #10B981).
+ * Estética de referencia OLED True Black (#080807, oro #FFEEC8, esmeralda #10B981).
  */
 
 export interface CanonicalProviderService {
@@ -171,7 +171,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
             <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#0c0c14] to-[#07070b] border border-white/10 shadow-2xl space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                        <h3 className="text-base sm:text-lg font-bold font-syne text-white flex items-center gap-2">
+                        <h3 className="text-base sm:text-lg font-bold font-sans text-white flex items-center gap-2">
                             <SlidersHorizontal size={16} className="text-[#FFEEC8]" />
                             <span>Calibrador Neural de Proveedores B2B/B2G (200 Dimensiones)</span>
                         </h3>
@@ -301,7 +301,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                             </div>
 
                             <div>
-                                <h4 className="text-lg font-bold font-syne text-white">
+                                <h4 className="text-lg font-bold font-sans text-white">
                                     {sanitizeCommercialIdentity(activeSwipeProvider.name)}
                                 </h4>
                                 <p className="text-xs text-zinc-400 flex items-center gap-1 mt-1 font-mono">
@@ -389,7 +389,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                     {/* Contenido Ficha */}
                                     <div className="p-5 space-y-3">
                                         <div className="space-y-1">
-                                            <h4 className="text-base font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
+                                            <h4 className="text-base font-bold font-sans text-white group-hover:text-[#FFEEC8] transition-colors">
                                                 {sanitizeCommercialIdentity(p.name)}
                                             </h4>
                                             <p className="text-xs text-zinc-400 flex items-center gap-1.5 font-mono">
@@ -464,7 +464,7 @@ export const NeuralProviderTinderMatch: React.FC<NeuralProviderTinderMatchProps>
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#FFEEC8]">
                                     Auditoría Bilateral 200D
                                 </span>
-                                <h3 className="text-lg font-bold font-syne text-white">
+                                <h3 className="text-lg font-bold font-sans text-white">
                                     {sanitizeCommercialIdentity(inspectedProvider.provider.name)}
                                 </h3>
                                 <p className="text-xs text-zinc-400 font-mono">

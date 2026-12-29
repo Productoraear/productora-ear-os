@@ -172,7 +172,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const asin = resolveEntityAsin('artist', slug, typeof dataLakeArtist.asin === 'string' ? dataLakeArtist.asin : null);
     return {
       title: `${entityName} | Productora EAR`,
-      description: String(dataLakeArtist.description || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación S-Class.'),
+      description: String(dataLakeArtist.description || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación de referencia.'),
       alternates: {
         canonical: `https://www.productoraear.com/artistas/${slug}`,
         languages: {
@@ -324,7 +324,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
           {/* SECCIÓN 2: 12 PROMOCIONES DESBLOQUEADAS */}
           <section id="promociones" className="space-y-4">
-            <h2 className="text-2xl font-black uppercase text-white font-syne">
+            <h2 className="text-2xl font-black uppercase text-white font-sans">
               12 Promociones Activas (Ofertas, Descuentos y Regalos Incluidos)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -336,7 +336,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-400">{promo.valueLabel}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-white font-syne">{promo.title}</h3>
+                  <h3 className="text-sm font-bold text-white font-sans">{promo.title}</h3>
                   <p className="text-xs text-zinc-400 leading-relaxed">{promo.description}</p>
                 </div>
               ))}
@@ -346,7 +346,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
           {/* SECCIÓN 3: REPERTORIO DESTACADO Y ESTILOS */}
           <section id="repertorio" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 p-6 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
-              <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
+              <h2 className="text-xl font-black uppercase text-white font-sans flex items-center gap-2">
                 <Music size={20} className="text-[#FFEEC8]" />
                 <span>Repertorio Emblemático (Incluye "Algún día mamá" inédita)</span>
               </h2>
@@ -361,7 +361,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             </div>
 
             <div className="lg:col-span-5 p-6 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
-              <h2 className="text-xl font-black uppercase text-white font-syne">
+              <h2 className="text-xl font-black uppercase text-white font-sans">
                 Estilos Musicales, Equipo & Colaboradores
               </h2>
               <div className="flex flex-wrap gap-1.5">
@@ -393,7 +393,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
           {/* SECCIÓN 4: 38 VÍDEOS REALES SUBIDOS */}
           <section id="videos" className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
-            <h2 className="text-2xl font-black uppercase text-white font-syne">
+            <h2 className="text-2xl font-black uppercase text-white font-sans">
               38 Vídeos de Actuaciones Reales en Directo (100% Desbloqueados)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -407,13 +407,13 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
           {/* SECCIÓN 5: LAS 23 PREGUNTAS FRECUENTES OFICIALES */}
           <section id="faqs" className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
-            <h2 className="text-2xl font-black uppercase text-white font-syne">
+            <h2 className="text-2xl font-black uppercase text-white font-sans">
               23 Preguntas Frecuentes Respondidas al Detalle (FAQ Oficial)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {p.faqs23.map((faq, idx) => (
                 <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
-                  <h3 className="text-xs sm:text-sm font-bold text-[#FFEEC8] font-syne">{faq.q}</h3>
+                  <h3 className="text-xs sm:text-sm font-bold text-[#FFEEC8] font-sans">{faq.q}</h3>
                   <p className="text-xs text-zinc-300 leading-relaxed">{faq.a}</p>
                 </div>
               ))}
@@ -422,7 +422,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
           {/* SECCIÓN 6: 4 OPINIONES VERIFICADAS 5.0 */}
           <section id="opiniones" className="p-6 sm:p-8 rounded-3xl bg-[#050507] border border-white/10 space-y-4">
-            <h2 className="text-2xl font-black uppercase text-white font-syne">
+            <h2 className="text-2xl font-black uppercase text-white font-sans">
               4 Opiniones Verificadas de Parejas Reales (5.0 / 5.0 Fantástico)
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -584,7 +584,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
               {/* Logística Local */}
               <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-4">
-                <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
+                <h2 className="text-xl font-black uppercase text-white font-sans flex items-center gap-2">
                   <MapPin className="text-[#FFEEC8]" size={20} />
                   Logística y Desplazamiento en {variant.city}
                 </h2>
@@ -595,7 +595,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
 
               {/* Repertorio Sugerido */}
               <div className="p-8 rounded-3xl bg-[#0a0a0d] border border-white/10 space-y-4">
-                <h2 className="text-xl font-black uppercase text-white font-syne flex items-center gap-2">
+                <h2 className="text-xl font-black uppercase text-white font-sans flex items-center gap-2">
                   <Music className="text-[#FFEEC8]" size={20} />
                   Repertorio Destacado de Gala
                 </h2>
@@ -620,7 +620,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                     {catalogPrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
                   </span>
                   <div className="p-4 bg-black/60 rounded-2xl border border-white/10 text-center">
-                    <span className={`font-black font-syne text-[#FFEEC8] tracking-tight ${catalogPrice === null ? 'text-base' : 'text-3xl sm:text-4xl'}`}>
+                    <span className={`font-black font-sans text-[#FFEEC8] tracking-tight ${catalogPrice === null ? 'text-base' : 'text-3xl sm:text-4xl'}`}>
                       {variantPriceLabel}
                     </span>
                     <span className="text-[10px] text-zinc-500 block mt-1">IVA no incluido · Tarifa cerrada</span>
@@ -667,7 +667,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
               <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-[0.25em] font-bold">
                 PANEL 360° de alta gama · CONFIGURACIÓN Y RESERVA
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-syne">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-white font-sans">
                 Panel Transaccional <span className="text-[#FFEEC8]">360°</span>
               </h2>
             </div>
@@ -761,7 +761,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
     const category = String(matched.category || 'Música');
     const asin = resolveEntityAsin('artist', slug, typeof matched.asin === 'string' ? matched.asin : null);
     const province = matched.province || 'España';
-    const description = matched.description || matched.description_full || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación S-Class.';
+    const description = matched.description || matched.description_full || 'Artista musical auditado con sonorización Bose F1 y garantía de actuación de referencia.';
     /**
      * PRECIO (INV-10 · P0-5): PROHIBIDO inventar el suelo solista.
      *
@@ -891,7 +891,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
                   <span className="text-[9px] text-zinc-400 uppercase tracking-widest block">
                     {dataLakePrice === null ? 'Tarifa' : 'Tarifa Base Estimada'}
                   </span>
-                  <span className={`font-black font-syne text-[#FFEEC8] ${dataLakePrice === null ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl'}`}>
+                  <span className={`font-black font-sans text-[#FFEEC8] ${dataLakePrice === null ? 'text-base sm:text-lg' : 'text-2xl sm:text-3xl'}`}>
                     {priceLabel}
                   </span>
                 </div>
@@ -917,7 +917,7 @@ export default async function ArtistDetailPage({ params, searchParams }: PagePro
             </div>
           </div>
 
-          {/* PANEL 360 INTERACTIVO S-CLASS */}
+          {/* PANEL 360 INTERACTIVO de referencia */}
           <div className="pt-8">
             <ArtistPanel360
               artistId={matched.id || slug}

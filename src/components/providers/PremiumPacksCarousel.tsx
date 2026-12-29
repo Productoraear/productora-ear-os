@@ -42,13 +42,13 @@ export const PremiumPacksCarousel: React.FC<PremiumPacksCarouselProps> = React.m
       isPremium: false,
     },
     {
-      title: 'EAR S-Class',
+      title: 'Productora EAR',
       category: 'Logística + Rider + RC 1M€',
       price: parsedBasePrice * 1.2,
       features: [
         ...premiumFeatures,
         '🛡️ Seguro RC 1.000.000 € Incluido',
-        '⚡ Rider S-Class (sonido profesional calibrado)',
+        '⚡ Rider técnico (sonido profesional calibrado)',
         '🔒 Bloqueo de Fecha (Reserva Garantizada)',
         '🤝 Gestión Concierge Productora EAR'
       ],
@@ -72,7 +72,7 @@ export const PremiumPacksCarousel: React.FC<PremiumPacksCarouselProps> = React.m
   return (
     <div className="w-full space-y-6">
       <div className="flex items-center justify-between px-2">
-        <h4 className="text-xl sm:text-2xl font-bold font-syne text-white uppercase tracking-tight">
+        <h4 className="text-xl sm:text-2xl font-bold font-sans text-white uppercase tracking-tight">
           Tarifas y Planes
         </h4>
         <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono rounded-full font-bold uppercase tracking-widest hidden sm:inline-block shadow-[0_0_15px_rgba(16,185,129,0.1)]">
@@ -183,7 +183,7 @@ function PackCard({ pack, providerSlug, providerName }: { pack: PackItem, provid
           </div>
 
           <div>
-            <h5 className={`text-2xl font-black font-syne leading-tight ${pack.isPremium ? 'bg-clip-text text-transparent bg-gradient-to-r from-white via-amber-100 to-white' : 'text-white'}`}>
+            <h5 className={`text-2xl font-black font-sans leading-tight ${pack.isPremium ? 'bg-clip-text text-transparent bg-gradient-to-r from-white via-amber-100 to-white' : 'text-white'}`}>
               {pack.title}
             </h5>
             <div className="mt-2 flex items-baseline gap-1">

@@ -10,7 +10,7 @@ export const ArtistTimeline: React.FC<ArtistTimelineProps> = ({ events }) => {
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Giras y Gigs</h3>
+        <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Giras y Gigs</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Calendario de actuaciones en directo y eventos corporativos</p>
       </div>
 

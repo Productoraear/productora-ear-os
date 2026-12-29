@@ -56,7 +56,7 @@ export default function ArtistasMunicipiosPage() {
               Municipalities OS
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Municipios &amp; Ayuntamientos
           </h1>
           <p className="text-white/40 text-lg max-w-xl italic">
@@ -103,7 +103,7 @@ export default function ArtistasMunicipiosPage() {
                 Tarifa Oficial
               </span>
               <div className="flex items-baseline gap-3">
-                <span className="text-5xl md:text-6xl font-black italic tracking-tighter text-white font-syne">
+                <span className="text-5xl md:text-6xl font-black italic tracking-tighter text-white font-sans">
                   {TARIFA_BASE_SOLISTA_EUR} €
                 </span>
                 <span className="text-white/40 text-xs font-mono uppercase tracking-widest">

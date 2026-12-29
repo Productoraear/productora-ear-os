@@ -16,7 +16,7 @@
  *   · Cero clics muertos (INV-09): cada control ejecuta un handler que persiste
  *     el cambio. Si la persistencia falla, el panel lo dice y revierte el
  *     estado optimista — nunca finge éxito (AF-1/AF-5).
- *   · El teléfono mostrado es la centralita canónica del SSOT (INV-12).
+ *   · El teléfono mostrado es la centralita canónica del oficial (INV-12).
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -160,7 +160,7 @@ export default function ArtistNotificationPreferences({
         <div className="min-w-0">
           <h2
             id="artist-notification-preferences-title"
-            className="text-lg sm:text-xl font-bold text-white font-syne"
+            className="text-lg sm:text-xl font-bold text-white font-sans"
           >
             Preferencias de notificación
           </h2>

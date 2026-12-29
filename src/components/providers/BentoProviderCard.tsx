@@ -326,11 +326,11 @@ export const BentoProviderCard: React.FC<BentoProviderCardProps> = React.memo(({
       </div>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          2. BODY: TIPOGRAFÍA S-CLASS & TELEMETRÍA DE ALTA DENSIDAD
+          2. BODY: TIPOGRAFÍA de referencia & TELEMETRÍA DE ALTA DENSIDAD
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
-          <h3 className="text-sm font-bold text-white group-hover:text-[#BDBAB3] transition-colors leading-snug line-clamp-1 font-syne flex items-center gap-1.5">
+          <h3 className="text-sm font-bold text-white group-hover:text-[#BDBAB3] transition-colors leading-snug line-clamp-1 font-sans flex items-center gap-1.5">
             <span>{safeName}</span>
             {provider.isPreferred && (
               <Sparkles className="w-3 h-3 text-[#BDBAB3] shrink-0" />

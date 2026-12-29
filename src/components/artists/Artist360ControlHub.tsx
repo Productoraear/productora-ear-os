@@ -22,7 +22,7 @@ import {
 import { LOGISTICA_EUR_PER_KM } from '@/lib/constants/ear-os-ssot';
 
 /**
- * INV-10 · La tarifa kilométrica del resumen económico se LEE del SSOT.
+ * INV-10 · La tarifa kilométrica del resumen económico se LEE del oficial.
  * Antes era el literal «x 1,50 €» mientras `calculateArtistQuote` ya facturaba
  * 0,50 €/km: la interfaz prometía una tarifa y el motor aplicaba otra.
  */
@@ -65,7 +65,7 @@ export default function Artist360ControlHub() {
             <Radio className="w-3.5 h-3.5 animate-pulse" />
             Portal Soberano de Artistas Europa · 360°
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-syne tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-white">
             {EDWIN_AGUDELO_PROFILE_360.artistName} // Hub de Control
           </h2>
           <p className="text-xs text-zinc-400 font-mono mt-1">
@@ -292,7 +292,7 @@ export default function Artist360ControlHub() {
               <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
                 80% Caché Soberano
               </div>
-              <h4 className="text-lg font-bold font-syne text-white mt-1">Artista Ejecutor</h4>
+              <h4 className="text-lg font-bold font-sans text-white mt-1">Artista Ejecutor</h4>
               <p className="text-[11px] text-zinc-400 font-mono mt-1">
                 Retribución neta directa sin descuentos ni comisiones de agencia.
               </p>
@@ -313,7 +313,7 @@ export default function Artist360ControlHub() {
               <div className="text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider">
                 10% Infraestructura
               </div>
-              <h4 className="text-lg font-bold font-syne text-white mt-1">EAR OS Infra</h4>
+              <h4 className="text-lg font-bold font-sans text-white mt-1">EAR OS Infra</h4>
               <p className="text-[11px] text-zinc-400 font-mono mt-1">
                 Stripe (reserva segura), servidor bare-metal y telemetría en tiempo real.
               </p>
@@ -334,7 +334,7 @@ export default function Artist360ControlHub() {
               <div className="text-[10px] font-mono text-cyan-400 font-bold uppercase tracking-wider">
                 10% Obra Social
               </div>
-              <h4 className="text-lg font-bold font-syne text-white mt-1">VIMUME Mayor</h4>
+              <h4 className="text-lg font-bold font-sans text-white mt-1">VIMUME Mayor</h4>
               <p className="text-[11px] text-zinc-400 font-mono mt-1">
                 Neuroacústica 40 Hz y deducción hasta el 80% IRPF (Ley 49/2002).
               </p>

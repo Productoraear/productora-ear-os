@@ -118,7 +118,7 @@ function EmptyState({ title, description, icon }: EmptyStateProps): React.JSX.El
       <div className="text-[#FFEEC8]/70">
         {icon ?? <Inbox size={28} />}
       </div>
-      <p className="font-syne text-lg font-black uppercase italic tracking-tight text-white">
+      <p className="font-sans text-lg font-black uppercase italic tracking-tight text-white">
         {title}
       </p>
       <p className="font-body text-sm text-white/40 max-w-md leading-relaxed">
@@ -142,7 +142,7 @@ function ErrorState({ title, description, onRetry }: ErrorStateProps): React.JSX
       className="rounded-2xl border border-red-500/30 bg-red-500/[0.04] p-8 flex flex-col items-center justify-center text-center gap-3"
     >
       <AlertTriangle size={26} className="text-red-400" />
-      <p className="font-syne text-lg font-black uppercase italic tracking-tight text-white">
+      <p className="font-sans text-lg font-black uppercase italic tracking-tight text-white">
         {title}
       </p>
       <p className="font-body text-sm text-white/50 max-w-md leading-relaxed">
@@ -208,7 +208,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
               National Coverage
             </span>
           </div>
-          <h1 className="font-syne text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-[0.95]">
+          <h1 className="font-sans text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-[0.95]">
             {activeProvincia ? (
               <>
                 Artistas en{' '}
@@ -240,7 +240,7 @@ export default function ArtistasProvinciasClient(): React.JSX.Element {
                     key={offer.id}
                     className="p-5 rounded-xl bg-white/[0.03] border border-white/5 space-y-2"
                   >
-                    <span className="block font-syne text-lg font-black text-white">
+                    <span className="block font-sans text-lg font-black text-white">
                       {offer.name}
                     </span>
                     <span className="block font-mono text-[10px] uppercase tracking-widest text-white/40">

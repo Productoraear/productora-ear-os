@@ -78,7 +78,7 @@ export function InjectHeroButton({
       addToCart({
         slug: artistId,
         rawName: artistName,
-        category: 'Artista S-Class',
+        category: 'Artista verificado',
         itemType: 'ARTIST_DIRECT',
         estimatedPrice: price,
         technicalWatts: 0,

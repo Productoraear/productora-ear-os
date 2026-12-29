@@ -63,7 +63,7 @@ const TIME_SLOTS = [
 ];
 
 const EVENT_TYPES = [
-  { id: 'boda', label: 'Boda S-Class Diamond', icon: '💍' },
+  { id: 'boda', label: 'Boda de gala', icon: '💍' },
   { id: 'aniversario', label: 'Aniversario / Fiesta Privada', icon: '🎉' },
   { id: 'corporativo', label: 'Gala Corporativa / Empresa', icon: '💼' },
   { id: 'publico', label: 'Festejo Público / B2G (Art. 118)', icon: '🏛️' }
@@ -115,7 +115,7 @@ export default function ArtistBookingSpecSheet({
   const [depositLoading, setDepositLoading] = useState(false);
   const [depositError, setDepositError] = useState<string | null>(null);
 
-  // 2. Cálculos económicos SSOT S-Class
+  // 2. Cálculos económicos oficial de referencia
   const formatObj = SHOW_FORMATS.find((f) => f.id === selectedFormat) || SHOW_FORMATS[0];
   const timeSlotObj = TIME_SLOTS.find((t) => t.id === selectedTimeSlot) || TIME_SLOTS[0];
   const acousticObj = ACOUSTIC_RIDERS.find((a) => a.id === selectedAcoustic) || ACOUSTIC_RIDERS[0];
@@ -124,7 +124,7 @@ export default function ArtistBookingSpecSheet({
   // Tarifa artística base ajustada por formato y pase
   const tarifaArtistica = Math.round(quoteBasePrice * formatObj.multiplier) + timeSlotObj.supplement;
 
-  // Logística S-Class: 100 km de cortesía (SSOT); 0,50 €/km adicional
+  // Logística de referencia: 100 km de cortesía (oficial); 0,50 €/km adicional
   const kmFacturables = Math.max(0, distanceKm - LOGISTICA_KM_EXENTOS);
   const costeKm = kmFacturables * LOGISTICA_EUR_PER_KM;
   const suplementoHotel = (distanceKm > LOGISTICA_KM_HOTEL || finHoraTardia) ? SUPLEMENTO_HOTEL_EUR : 0;
@@ -236,7 +236,7 @@ export default function ArtistBookingSpecSheet({
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Ficha de Contratación Homologada · EAR OS de alta gama</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
+          <h3 className="text-2xl sm:text-3xl font-black text-white font-sans uppercase">
             Contratar a <span className="text-[#FFEEC8]">{artistName}</span>
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-mono">
@@ -299,7 +299,7 @@ export default function ArtistBookingSpecSheet({
               >
                 <div>
                   <div className="flex justify-between items-start mb-1">
-                    <span className="text-xs font-bold text-white font-syne uppercase">{fmt.name}</span>
+                    <span className="text-xs font-bold text-white font-sans uppercase">{fmt.name}</span>
                     <span className="text-[10px] text-[#FFEEC8] font-bold">{fmt.members}</span>
                   </div>
                   <p className="text-[10px] text-slate-400 font-sans leading-tight">{fmt.desc}</p>

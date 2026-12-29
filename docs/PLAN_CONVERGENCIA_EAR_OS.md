@@ -3,11 +3,11 @@
 > Documento vivo sincronizado automáticamente por `node scripts/sync_ear_docs_and_graphs.cjs` al cierre de cada bloque.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-28T23:33:29.348Z · HEAD `35277727`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-29T09:16:58.998Z · HEAD `7d4f8f76`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `870` nodos / `713` aristas (`route=356`, `api=281`, `data=119`) |
+| Topología Control Plane | `870` nodos / `714` aristas (`route=356`, `api=281`, `data=119`) |
 | Criticidad Control Plane | `CRITICAL=134` · `HIGH=274` · `MEDIUM=462` · `LOW=0` |
 | Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
 | Mapa Obsidian HTML | `103452 bytes` |

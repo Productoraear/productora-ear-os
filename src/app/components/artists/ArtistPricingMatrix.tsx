@@ -17,7 +17,7 @@ export const ArtistPricingMatrix: React.FC = () => {
       featured: true,
     },
     {
-      name: 'Gran Concierto S-Class Royal',
+      name: 'Gran Concierto de Gala',
       price: '1.800€',
       duration: 'Espectáculo completo',
       features: ['Formación Sinfónica del Colibrí', 'Ingeniero sónico dedicado', 'Regalo de rider de prensa oficial en PDF', 'Estimulación Gamma 40Hz en los intermedios', 'Grabación de vídeo del evento en 4K'],
@@ -27,7 +27,7 @@ export const ArtistPricingMatrix: React.FC = () => {
   return (
     <div id="reserva" className="space-y-8 scroll-mt-24">
       <div className="text-center space-y-2">
-        <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne">Tarifas y Cachés</h3>
+        <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-sans">Tarifas y Cachés</h3>
         <p className="text-white/40 text-xs uppercase tracking-widest font-bold max-w-md mx-auto leading-relaxed">
           Estructura de precios transparente por duración y formación para asegurar la máxima calidad.
         </p>

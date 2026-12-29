@@ -375,7 +375,7 @@ export default function ArtistPanel360({
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-syne tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black font-sans tracking-tight text-white">
             {artistName} <span className="text-[#FFEEC8] font-light">· Ficha 360</span>
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 font-mono mt-1 flex flex-wrap items-center gap-3">
@@ -612,7 +612,7 @@ export default function ArtistPanel360({
 
                 <div className="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-1">
                   <div className="text-[10px] font-mono uppercase text-zinc-400">Total Bruto Evento</div>
-                  <div className="text-3xl sm:text-4xl font-black font-syne text-[#FFEEC8]">
+                  <div className="text-3xl sm:text-4xl font-black font-sans text-[#FFEEC8]">
                     {quote.totalEventEur.toFixed(2)} €
                   </div>
                   <div className="text-xs font-mono text-zinc-300 pt-1 border-t border-white/5 flex justify-between">
@@ -672,7 +672,7 @@ export default function ArtistPanel360({
                     <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider block font-bold">
                       Master de alta gama · 48 kHz Lossless
                     </span>
-                    <h3 className="text-lg font-bold font-syne text-white line-clamp-1">
+                    <h3 className="text-lg font-bold font-sans text-white line-clamp-1">
                       {currentTrack.title}
                     </h3>
                   </div>
@@ -893,7 +893,7 @@ export default function ArtistPanel360({
             <div className="lg:col-span-7 space-y-6 rounded-3xl bg-[#09090d]/90 border border-white/10 p-6 backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <h3 className="text-base font-bold font-syne text-white flex items-center gap-2">
+                  <h3 className="text-base font-bold font-sans text-white flex items-center gap-2">
                     <Disc className="w-5 h-5 text-[#FFEEC8]" /> Validador y Generador Canónico ISRC
                   </h3>
                   <p className="text-xs text-zinc-400 font-mono mt-0.5">
@@ -1062,7 +1062,7 @@ export default function ArtistPanel360({
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
                   80% Caché Soberano
                 </div>
-                <h4 className="text-xl font-bold font-syne text-white mt-2">Artista Ejecutor</h4>
+                <h4 className="text-xl font-bold font-sans text-white mt-2">Artista Ejecutor</h4>
                 <p className="text-xs text-zinc-400 font-mono mt-1">
                   Retribución neta directa en céntimos enteros. Prohibida cualquier comisión abusiva de agencia.
                 </p>
@@ -1087,7 +1087,7 @@ export default function ArtistPanel360({
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEEC8]/10 text-[#FFEEC8] border border-[#FFEEC8]/30 text-[10px] font-mono font-bold uppercase tracking-wider">
                   10% Infraestructura
                 </div>
-                <h4 className="text-xl font-bold font-syne text-white mt-2">EAR OS Infra</h4>
+                <h4 className="text-xl font-bold font-sans text-white mt-2">EAR OS Infra</h4>
                 <p className="text-xs text-zinc-400 font-mono mt-1">
                   Pasarela Stripe reserva garantizada, servidor bare-metal y telemetría de contratación en tiempo real.
                 </p>
@@ -1112,7 +1112,7 @@ export default function ArtistPanel360({
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
                   10% Impacto Social
                 </div>
-                <h4 className="text-xl font-bold font-syne text-white mt-2">VIMUME Senior</h4>
+                <h4 className="text-xl font-bold font-sans text-white mt-2">VIMUME Senior</h4>
                 <p className="text-xs text-zinc-400 font-mono mt-1">
                   Música en residencias geriátricas. Deducible hasta el 80% en el IRPF / IS (Ley 49/2002).
                 </p>
@@ -1139,7 +1139,7 @@ export default function ArtistPanel360({
                 <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block font-bold">
                   Garantía Mutua de Doble Vía · Cero Fricción
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-black font-syne text-white">
+                <h3 className="text-2xl sm:text-3xl font-black font-sans text-white">
                   Bloqueo Atómico de Fecha con Depósito de 100,00 €
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-300 font-mono mt-1 max-w-2xl">
@@ -1213,7 +1213,7 @@ export default function ArtistPanel360({
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-xl font-bold font-syne text-white">
+              <h4 className="text-xl font-bold font-sans text-white">
                 Ficha 360: Fecha Prerreservada
               </h4>
               <p className="text-xs text-zinc-300 font-mono leading-relaxed">

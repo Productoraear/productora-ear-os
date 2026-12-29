@@ -50,7 +50,7 @@ export const ArtistCarousel: React.FC<ArtistCarouselProps> = ({ releases }) => {
             </span>
           </div>
           <div>
-            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne group-hover:text-[#FFEEC8] transition-colors">
+            <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-sans group-hover:text-[#FFEEC8] transition-colors">
               {activeRelease.title}
             </h3>
             <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-2">

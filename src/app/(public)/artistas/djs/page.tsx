@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
-  'Hola, quiero reservar un DJ Premium S-Class para mi evento.'
+  'Hola, quiero reservar un DJ Premium de referencia para mi evento.'
 )}`;
 
 interface EngineeringSpec {
@@ -73,7 +73,7 @@ const ENGINEERING_SPECS: readonly EngineeringSpec[] = [
 const TRUST_ITEMS: readonly TrustItem[] = [
   {
     icon: <ShieldCheck size={20} />,
-    title: 'Garantía S-Class',
+    title: 'Garantía directa',
     desc: 'Contrato blindado y seguro de responsabilidad civil incluido.',
   },
   {
@@ -92,7 +92,7 @@ export default function DJsElectronicPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'DJs & Ingeniería Rítmica S-Class',
+    name: 'DJs & Ingeniería Rítmica de referencia',
     description:
       'Portafolio oficial de DJs y soluciones de ingeniería acústica de Productora EAR. Sets exclusivos de música electrónica, house melódico y fisiones tradicionales con percusión en vivo.',
     url: 'https://productoraear.com/artistas/djs',
@@ -136,7 +136,7 @@ export default function DJsElectronicPage() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-syne">
+          <h1 className="text-5xl md:text-8xl font-black uppercase italic tracking-tighter leading-none text-white font-sans">
             DJs &{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFEEC8] to-white/70">
               Electronic
@@ -172,7 +172,7 @@ export default function DJsElectronicPage() {
                 </span>
               </div>
 
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-syne">
+              <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] font-sans">
                 Ingeniería <br />
                 <span className="text-[#FFEEC8]">Rítmica</span>
               </h2>
@@ -217,7 +217,7 @@ export default function DJsElectronicPage() {
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-[#FFEEC8] transition-all duration-500 hover:bg-[#FFEEC8]/10 hover:scale-110">
                 <Disc size={24} />
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight font-syne">Ficha de Ingeniería</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight font-sans">Ficha de Ingeniería</h3>
 
               <div className="space-y-4 border-t border-white/5 pt-4">
                 {ENGINEERING_SPECS.map((spec) => (
@@ -242,7 +242,7 @@ export default function DJsElectronicPage() {
             <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em]">
               Excelencia Técnica EAR OS
             </span>
-            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-syne">
+            <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter font-sans">
               Tarifas y Transparencia
             </h2>
             <p className="text-white/40 text-sm md:text-base leading-relaxed">
@@ -265,7 +265,7 @@ export default function DJsElectronicPage() {
               <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] font-mono">
                 Ecosistema EAR OS
               </span>
-              <h3 className="text-3xl font-black uppercase italic tracking-tight font-syne">
+              <h3 className="text-3xl font-black uppercase italic tracking-tight font-sans">
                 ¿Prefieres un show tradicional en acústico?
               </h3>
               <p className="text-white/40 text-sm">
@@ -311,7 +311,7 @@ export default function DJsElectronicPage() {
               <div className="w-10 h-10 rounded-xl bg-[#FFEEC8]/10 text-[#FFEEC8] flex items-center justify-center transition-all duration-500 group-hover/trust:bg-[#FFEEC8]/20 group-hover/trust:scale-110">
                 {item.icon}
               </div>
-              <h4 className="text-sm font-black uppercase tracking-widest font-syne">{item.title}</h4>
+              <h4 className="text-sm font-black uppercase tracking-widest font-sans">{item.title}</h4>
               <p className="text-white/40 text-xs leading-relaxed">{item.desc}</p>
             </div>
           ))}

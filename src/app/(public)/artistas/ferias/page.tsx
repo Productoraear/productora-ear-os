@@ -126,7 +126,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
               PUBLIC SHOWS
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Mariachis para Ferias &amp; Fiestas
           </h1>
           <p className="text-white/40 text-lg italic leading-relaxed">
@@ -164,7 +164,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
         {/* Specs técnicas */}
         <section className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 md:p-16 space-y-8 hover:border-white/20 transition-all duration-500">
           <div className="space-y-3">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Ficha técnica del espectáculo
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-3xl">
@@ -192,7 +192,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
           <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
             <div className="flex items-center gap-3">
               <ShieldCheck className="text-[#FFEEC8]" size={32} />
-              <h3 className="text-lg font-black uppercase tracking-tight font-syne">
+              <h3 className="text-lg font-black uppercase tracking-tight font-sans">
                 Requisitos legales cubiertos
               </h3>
             </div>
@@ -210,7 +210,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
           </div>
 
           <div className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
-            <h3 className="text-lg font-black uppercase tracking-tight font-syne">
+            <h3 className="text-lg font-black uppercase tracking-tight font-sans">
               Proceso de contratación
             </h3>
             <ol className="space-y-4">
@@ -229,7 +229,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
         {/* CTA intermedio */}
         <section className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 md:p-16 grid md:grid-cols-2 gap-12 items-center hover:border-white/20 transition-all duration-500">
           <div className="space-y-6">
-            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-syne">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white font-sans">
               Espectáculos de Plaza Pública
             </h2>
             <p className="text-white/50 text-sm leading-relaxed">
@@ -271,7 +271,7 @@ export default function ArtistasFeriasPage(): React.JSX.Element {
 
         {/* CTA Final */}
         <section className="bg-[#09090d]/80 border border-white/10 rounded-3xl p-10 md:p-14 text-center space-y-6 hover:border-[#FFEEC8]/30 transition-all duration-500">
-          <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-syne">
+          <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter font-sans">
             Asegura tu fecha en feria
           </h2>
           <p className="text-white/40 text-sm max-w-xl mx-auto">

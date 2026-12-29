@@ -60,7 +60,7 @@ export const BentoFilterBar: React.FC<BentoFilterBarProps> = React.memo(({
           <span className="text-[10px] font-mono text-[#BDBAB3] uppercase tracking-widest block font-semibold">
             Índice del directorio
           </span>
-          <p className="text-sm font-bold text-white font-syne uppercase mt-0.5">
+          <p className="text-sm font-bold text-white font-sans uppercase mt-0.5">
             {totalResults.toLocaleString()} {totalResults === 1 ? 'ficha indexada' : 'fichas indexadas'}
           </p>
           <p className="text-[10px] text-neutral-400 font-mono mt-1">

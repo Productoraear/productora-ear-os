@@ -132,7 +132,7 @@ function BookingErrorState({ message }: { message: string }): React.ReactElement
             <span className="text-red-400 text-[10px] font-black uppercase tracking-[0.4em] block">
               Error de Reserva
             </span>
-            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none font-syne">
+            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none font-sans">
               No se pudo cargar <br />
               <span className="text-white/40">la reserva</span>
             </h1>
@@ -167,7 +167,7 @@ function BookingEmptyState(): React.ReactElement {
             <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.4em] block">
               Reserva no disponible
             </span>
-            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none font-syne">
+            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none font-sans">
               Este perfil <br />
               <span className="text-white/40">no acepta reservas</span>
             </h1>
@@ -247,7 +247,7 @@ export default async function ArtistBookingPage({ params }: PageProps) {
                 Reserva Instantánea
               </span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none font-syne">
+            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none font-sans">
               Bloquear Fecha <br />
               <span className="text-white/40">{artist.displayName}</span>
             </h1>

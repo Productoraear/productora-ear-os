@@ -140,7 +140,7 @@ export default function ArtistasCiudadesPage() {
               Cities Coverage
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-syne">
+          <h1 className="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white font-sans">
             Principales Ciudades
           </h1>
           <p className="text-white/40 text-lg max-w-xl italic">
@@ -155,7 +155,7 @@ export default function ArtistasCiudadesPage() {
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Sedes
             </span>
-            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-sans transition-transform duration-300 inline-block group-hover:scale-105">
               {CITIES.length}
             </span>
           </div>
@@ -163,7 +163,7 @@ export default function ArtistasCiudadesPage() {
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Artistas
             </span>
-            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-sans transition-transform duration-300 inline-block group-hover:scale-105">
               {TOTAL_ARTISTS}
             </span>
           </div>
@@ -171,7 +171,7 @@ export default function ArtistasCiudadesPage() {
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Salas
             </span>
-            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-sans transition-transform duration-300 inline-block group-hover:scale-105">
               {TOTAL_VENUES}
             </span>
           </div>
@@ -179,7 +179,7 @@ export default function ArtistasCiudadesPage() {
             <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-2 transition-colors duration-300 group-hover:text-white/50">
               Respuesta
             </span>
-            <span className="text-3xl font-black text-[#FFEEC8] font-syne transition-transform duration-300 inline-block group-hover:scale-105">
+            <span className="text-3xl font-black text-[#FFEEC8] font-sans transition-transform duration-300 inline-block group-hover:scale-105">
               {FASTEST_RESPONSE}h
             </span>
           </div>
@@ -201,7 +201,7 @@ export default function ArtistasCiudadesPage() {
               />
               <div className="relative flex justify-between items-start">
                 <div className="space-y-1">
-                  <h3 className="text-xl font-black uppercase text-white font-syne transition-colors duration-300 group-hover:text-[#FFEEC8]">
+                  <h3 className="text-xl font-black uppercase text-white font-sans transition-colors duration-300 group-hover:text-[#FFEEC8]">
                     {city.name}
                   </h3>
                   <span className="text-[10px] font-bold text-white/30 uppercase tracking-widest block font-mono transition-colors duration-300 group-hover:text-white/50">
@@ -219,7 +219,7 @@ export default function ArtistasCiudadesPage() {
                   <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-1">
                     Artistas
                   </span>
-                  <span className="text-sm font-black text-white font-syne">
+                  <span className="text-sm font-black text-white font-sans">
                     {city.artistsCount}
                   </span>
                 </div>
@@ -227,7 +227,7 @@ export default function ArtistasCiudadesPage() {
                   <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-1">
                     Salas
                   </span>
-                  <span className="text-sm font-black text-white font-syne">
+                  <span className="text-sm font-black text-white font-sans">
                     {city.venuesCount}
                   </span>
                 </div>
@@ -235,7 +235,7 @@ export default function ArtistasCiudadesPage() {
                   <span className="text-[9px] font-black uppercase tracking-widest text-white/30 font-mono block mb-1">
                     Respuesta
                   </span>
-                  <span className="text-sm font-black text-white font-syne">
+                  <span className="text-sm font-black text-white font-sans">
                     {city.responseTimeHours}h
                   </span>
                 </div>

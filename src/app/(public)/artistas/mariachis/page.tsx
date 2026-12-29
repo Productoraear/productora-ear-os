@@ -144,14 +144,14 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
           <span className="text-[#FFEEC8] font-bold">Mariachis & Folclore Tradicional</span>
         </nav>
 
-        {/* HERO S-CLASS */}
+        {/* HERO de referencia */}
         <section className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Vertical Oficial · Red Nacional de Mariachis EAR OS</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase italic tracking-tight font-syne">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase italic tracking-tight font-sans">
             Mariachis en Directo · <span className="text-[#FFEEC8]">Tradición de Gala & Cierre Blindado</span>
           </h1>
 
@@ -187,7 +187,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Despacho Directo por Distancia Real (0,50 €/km)</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white font-syne uppercase">
+              <h2 className="text-2xl sm:text-3xl font-black text-white font-sans uppercase">
                 ¿Por qué cotizar con la plataforma oficial de <span className="text-[#FFEEC8]">Mariachis EAR OS</span>?
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
@@ -236,7 +236,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block">
               Tarifas Transparentes Homologadas
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white font-syne uppercase">
+            <h2 className="text-2xl sm:text-4xl font-black text-white font-sans uppercase">
               Los 4 Formatos Oficiales de Mariachi
             </h2>
           </div>
@@ -256,7 +256,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
                       {pack.price} €
                     </span>
                   </div>
-                  <h3 className="text-lg font-black text-white font-syne uppercase group-hover:text-[#FFEEC8] transition-colors">
+                  <h3 className="text-lg font-black text-white font-sans uppercase group-hover:text-[#FFEEC8] transition-colors">
                     {pack.name}
                   </h3>
                   <p className="text-xs text-slate-400 font-light leading-relaxed">
@@ -288,7 +288,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
             <span className="text-xs font-mono text-[#FFEEC8] uppercase tracking-widest block">
               Logística de alta gama
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white font-syne uppercase">
+            <h2 className="text-2xl sm:text-4xl font-black text-white font-sans uppercase">
               Cobertura en Toda España
             </h2>
             <p className="text-xs text-slate-400 font-light">
@@ -315,7 +315,7 @@ export default function ArtistasMariachisPage(): React.JSX.Element {
 
         {/* CTA FINAL DE CONEXIÓN */}
         <section className="text-center bg-gradient-to-b from-[#0a0a10] to-[#040406] border border-slate-800 rounded-2xl sm:rounded-3xl p-8 sm:p-12 space-y-4">
-          <h2 className="text-xl sm:text-3xl font-black text-white font-syne uppercase">
+          <h2 className="text-xl sm:text-3xl font-black text-white font-sans uppercase">
             ¿Listo para vivir la magia del Mariachi en vivo?
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto font-light leading-relaxed">

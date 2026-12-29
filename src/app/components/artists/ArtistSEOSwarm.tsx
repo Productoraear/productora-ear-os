@@ -149,7 +149,7 @@ export const ArtistSEOSwarm: React.FC = () => {
           <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block flex items-center gap-1.5 font-mono">
             <Sparkles size={14} /> Swarm SEO & B2G Dominance Engine
           </span>
-          <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-syne">Control de Canales y Municipios</h3>
+          <h3 className="text-3xl font-black uppercase italic tracking-tighter text-white font-sans">Control de Canales y Municipios</h3>
           <p className="text-white/40 text-xs font-bold mt-1">Monitorea las landings de captación local y la tracción institucional en la España Vaciada.</p>
         </div>
 
@@ -334,7 +334,7 @@ export const ArtistSEOSwarm: React.FC = () => {
       {activeTab === 'compiler' && (
         <div className="space-y-6">
           <div className="bg-white/5 border border-white/5 rounded-2xl p-6 space-y-4">
-            <h4 className="text-sm font-black uppercase text-white font-syne">Generador Quirúrgico de Landings Locales</h4>
+            <h4 className="text-sm font-black uppercase text-white font-sans">Generador Quirúrgico de Landings Locales</h4>
             <p className="text-white/40 text-[11px] leading-relaxed">
               Define una nueva combinación y genera una landing personalizada al instante. El sistema la integrará en el plan de enlazado interno y compilará la información única de forma automática.
             </p>
@@ -393,7 +393,7 @@ export const ArtistSEOSwarm: React.FC = () => {
           {generatedSlug && (
             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase text-emerald-400">¡URL Compilada en Sandbox S-Class!</h4>
+                <h4 className="text-xs font-black uppercase text-emerald-400">¡URL Compilada en entorno de pruebas!</h4>
                 <span className="text-[8px] font-mono text-emerald-400 font-bold uppercase tracking-widest">READY TO INDEX</span>
               </div>
               <p className="text-white/60 text-xs">

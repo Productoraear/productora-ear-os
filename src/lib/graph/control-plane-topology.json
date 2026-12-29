@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T23:33:28.620Z",
-  "execution_duration_ms": 525.1,
+  "generated_at": "2026-12-29T09:16:58.305Z",
+  "execution_duration_ms": 560.14,
   "stats": {
     "total_nodes": 870,
-    "total_edges": 713,
+    "total_edges": 714,
     "nodes_by_type": {
       "route": 356,
       "api": 281,
@@ -4839,7 +4839,7 @@
       "name": "/artistas/aniversarios",
       "type": "route",
       "path": "src/app/(public)/artistas/aniversarios/page.tsx",
-      "integrityHash": "ffff6eac2c4fc9ad",
+      "integrityHash": "cd33d61ad19a06d3",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/aniversarios",
@@ -4853,7 +4853,7 @@
       "name": "/artistas/bodas",
       "type": "route",
       "path": "src/app/(public)/artistas/bodas/page.tsx",
-      "integrityHash": "2ccc31e63c9d1916",
+      "integrityHash": "b8d55a7acc222de8",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/bodas",
@@ -4867,7 +4867,7 @@
       "name": "/artistas/ciudades",
       "type": "route",
       "path": "src/app/(public)/artistas/ciudades/page.tsx",
-      "integrityHash": "302f5e5dfa3d54da",
+      "integrityHash": "a394388f1532c020",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/ciudades",
@@ -4881,7 +4881,7 @@
       "name": "/artistas/cumpleanos",
       "type": "route",
       "path": "src/app/(public)/artistas/cumpleanos/page.tsx",
-      "integrityHash": "a72d30b8378d3443",
+      "integrityHash": "36400eb9cc3dca3b",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/cumpleanos",
@@ -4895,7 +4895,7 @@
       "name": "/artistas/cumpleaños",
       "type": "route",
       "path": "src/app/(public)/artistas/cumpleaños/page.tsx",
-      "integrityHash": "ce8456c9f7ba02df",
+      "integrityHash": "effd96240b59b3dc",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/cumpleaños",
@@ -4909,7 +4909,7 @@
       "name": "/artistas/dashboard",
       "type": "route",
       "path": "src/app/(public)/artistas/dashboard/page.tsx",
-      "integrityHash": "3aafbd87253d0120",
+      "integrityHash": "48d539cc7cc44f0c",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/dashboard",
@@ -4923,7 +4923,7 @@
       "name": "/artistas/djs",
       "type": "route",
       "path": "src/app/(public)/artistas/djs/page.tsx",
-      "integrityHash": "2915855181d3154c",
+      "integrityHash": "80e7e7fda743e8a7",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/djs",
@@ -4965,7 +4965,7 @@
       "name": "/artistas/ferias",
       "type": "route",
       "path": "src/app/(public)/artistas/ferias/page.tsx",
-      "integrityHash": "98bd72035898c877",
+      "integrityHash": "a847a5803806f40a",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/ferias",
@@ -4979,7 +4979,7 @@
       "name": "/artistas/festivales",
       "type": "route",
       "path": "src/app/(public)/artistas/festivales/page.tsx",
-      "integrityHash": "0035a29f5214200f",
+      "integrityHash": "2f93f764d134bd58",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/festivales",
@@ -4993,7 +4993,7 @@
       "name": "/artistas/mariachis",
       "type": "route",
       "path": "src/app/(public)/artistas/mariachis/page.tsx",
-      "integrityHash": "b57664b09abd6605",
+      "integrityHash": "9d819f06b2a91a0e",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/mariachis",
@@ -5007,7 +5007,7 @@
       "name": "/artistas/municipios",
       "type": "route",
       "path": "src/app/(public)/artistas/municipios/page.tsx",
-      "integrityHash": "b18121612f380bb8",
+      "integrityHash": "bdc656a5f8766d20",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/municipios",
@@ -5021,7 +5021,7 @@
       "name": "/artistas/orquestas",
       "type": "route",
       "path": "src/app/(public)/artistas/orquestas/page.tsx",
-      "integrityHash": "10f5c95e8c79f64b",
+      "integrityHash": "ef4ac914ca5f5f42",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/orquestas",
@@ -5035,7 +5035,7 @@
       "name": "/artistas",
       "type": "route",
       "path": "src/app/(public)/artistas/page.tsx",
-      "integrityHash": "74117b35d8de3108",
+      "integrityHash": "a082ec43f468c64b",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas",
@@ -5049,7 +5049,7 @@
       "name": "/artistas/provincias",
       "type": "route",
       "path": "src/app/(public)/artistas/provincias/page.tsx",
-      "integrityHash": "38cc6f9bf7ef9d00",
+      "integrityHash": "46d310d31b036ad3",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/provincias",
@@ -5063,7 +5063,7 @@
       "name": "/artistas/reclamar-regalias",
       "type": "route",
       "path": "src/app/(public)/artistas/reclamar-regalias/page.tsx",
-      "integrityHash": "152f0ef7571255fa",
+      "integrityHash": "eae452a702961cdb",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/reclamar-regalias",
@@ -5091,7 +5091,7 @@
       "name": "/artistas/shows",
       "type": "route",
       "path": "src/app/(public)/artistas/shows/page.tsx",
-      "integrityHash": "2f2df72c66b5f4c1",
+      "integrityHash": "c8adf83760c9adc1",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/shows",
@@ -5105,7 +5105,7 @@
       "name": "/artistas/solistas",
       "type": "route",
       "path": "src/app/(public)/artistas/solistas/page.tsx",
-      "integrityHash": "335ffaab2b7718c3",
+      "integrityHash": "8bf04b17d4bc5358",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/solistas",
@@ -5119,7 +5119,7 @@
       "name": "/artistas/[slug]/booking",
       "type": "route",
       "path": "src/app/(public)/artistas/[slug]/booking/page.tsx",
-      "integrityHash": "fd9a4da13de71c9f",
+      "integrityHash": "644ecf18018f38d6",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/[slug]/booking",
@@ -5133,7 +5133,7 @@
       "name": "/artistas/[slug]",
       "type": "route",
       "path": "src/app/(public)/artistas/[slug]/page.tsx",
-      "integrityHash": "7f39b6618ec35f69",
+      "integrityHash": "c33aaf4b35f1a034",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/artistas/[slug]",
@@ -6729,7 +6729,7 @@
       "name": "/proveedores",
       "type": "route",
       "path": "src/app/(public)/proveedores/page.tsx",
-      "integrityHash": "237bd348e3f3771d",
+      "integrityHash": "2c9ae41061d1a400",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores",
@@ -6743,7 +6743,7 @@
       "name": "/proveedores/[slug]",
       "type": "route",
       "path": "src/app/(public)/proveedores/[slug]/page.tsx",
-      "integrityHash": "2b06c6f385eff25f",
+      "integrityHash": "33a3ba1201e4bb61",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores/[slug]",
@@ -6967,7 +6967,7 @@
       "name": "/servicios/[...slug]",
       "type": "route",
       "path": "src/app/(public)/servicios/[...slug]/page.tsx",
-      "integrityHash": "88496f7e05041cbe",
+      "integrityHash": "6a34b6fcab5e0a11",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/servicios/[...slug]",
@@ -15424,6 +15424,14 @@
       "id": "SSOT-EAR-OS->ROUTE-/proveedores/dashboard:governs->executes",
       "source": "SSOT-EAR-OS",
       "target": "ROUTE-/proveedores/dashboard",
+      "relationship": "governs->executes",
+      "weight": 2,
+      "metadata": {}
+    },
+    {
+      "id": "SSOT-EAR-OS->ROUTE-/proveedores:governs->executes",
+      "source": "SSOT-EAR-OS",
+      "target": "ROUTE-/proveedores",
       "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}

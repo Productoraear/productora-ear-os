@@ -129,7 +129,7 @@ export default function ArtistDashboardPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Portal de Artistas & Creadores S-Class',
+            name: 'Portal de Artistas & Creadores de referencia',
             description: 'Gestión de regalías, contratos directos 80/10/10 y tracking de sets musicales.',
             provider: {
               '@type': 'Organization',
@@ -148,7 +148,7 @@ export default function ArtistDashboardPage() {
       />
       
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          1. HEADER DEL PORTAL FREEMIUM & PRO S-CLASS
+          1. HEADER DEL PORTAL FREEMIUM & PRO de referencia
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/10 pb-8">
@@ -156,7 +156,7 @@ export default function ArtistDashboardPage() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
               <BoltIcon className="w-4 h-4" /> Portal de Artistas & Creadores · EAR OS Incubadora
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-syne tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-sans tracking-tight">
               Escalera de Valor & Cabina <span className="text-[#FFEEC8]">de alta gama</span>
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
@@ -200,7 +200,7 @@ export default function ArtistDashboardPage() {
               <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-mono font-bold">
                 1
               </div>
-              <h3 className="font-bold text-white text-base font-syne">Instalador 1-Clic</h3>
+              <h3 className="font-bold text-white text-base font-sans">Instalador 1-Clic</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Ejecuta <code className="text-cyan-400">install-ear-cue-bridge.ps1</code> para autodetectar VirtualDJ, Serato, Rekordbox o Traktor.
               </p>
@@ -210,7 +210,7 @@ export default function ArtistDashboardPage() {
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono font-bold">
                 2
               </div>
-              <h3 className="font-bold text-white text-base font-syne">Auditoría Instantánea</h3>
+              <h3 className="font-bold text-white text-base font-sans">Auditoría Instantánea</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Procesamiento sub-100ms de tracklists con estimación automática del canon no reclamado ante entidades de gestión.
               </p>
@@ -220,7 +220,7 @@ export default function ArtistDashboardPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-mono font-bold">
                 3
               </div>
-              <h3 className="font-bold text-white text-base font-syne">Perfil Protegido</h3>
+              <h3 className="font-bold text-white text-base font-sans">Perfil Protegido</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Tu ficha pública opera con SupplierBlurLock (anti-fuga), protegiendo tus datos de contacto hasta la contratación formal.
               </p>
@@ -234,7 +234,7 @@ export default function ArtistDashboardPage() {
                 <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider block mb-1">
                   Módulo de Cabina · Universal Cue Bridge
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white font-syne">
+                <h2 className="text-2xl sm:text-3xl font-bold text-white font-sans">
                   Lectura & Diagnóstico Forense de Sesión
                 </h2>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -345,7 +345,7 @@ export default function ArtistDashboardPage() {
               <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#FFEEC8] font-bold uppercase mb-1">
                 <SparklesIcon className="w-4 h-4" /> Paso Siguiente en la Escalera de Valor
               </div>
-              <h3 className="text-2xl font-bold text-white font-syne">
+              <h3 className="text-2xl font-bold text-white font-sans">
                 Desbloquea la Categoría Pro de alta gama (10 €/mes)
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1">
@@ -365,19 +365,19 @@ export default function ArtistDashboardPage() {
       )}
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          3. NIVEL PRO / CATEGORÍA PAID (10 €/MES O TARIFA S-CLASS)
+          3. NIVEL PRO / CATEGORÍA PAID (10 €/MES O TARIFA de referencia)
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       {activeTier === "pro" && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-12 animate-in fade-in duration-300">
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             
-            {/* Beneficios S-Class Pro */}
+            {/* Beneficios de referencia Pro */}
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono font-bold uppercase">
                 <CheckBadgeIcon className="w-4 h-4" /> Operativa de alta gama Completa
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-syne">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-sans">
                 Monetización & Defensa Total para Artistas
               </h2>
               <p className="text-sm text-zinc-400 leading-relaxed">
@@ -390,7 +390,7 @@ export default function ArtistDashboardPage() {
                     <LockOpenIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white font-syne">Ficha Técnica 100% Desbloqueada</h4>
+                    <h4 className="text-sm font-bold text-white font-sans">Ficha Técnica 100% Desbloqueada</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       Retirada del Blur-Lock. Clientes y fincas de boda acceden directamente a tu perfil verificado sin intermediarios opacos.
                     </p>
@@ -402,7 +402,7 @@ export default function ArtistDashboardPage() {
                     <BanknotesIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white font-syne">pago directo transparente</h4>
+                    <h4 className="text-sm font-bold text-white font-sans">pago directo transparente</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       80% directo a tu cuenta de Stripe Connect, 10% canon de servidores EAR OS y 10% Fondo Social VIMUME.
                     </p>
@@ -414,7 +414,7 @@ export default function ArtistDashboardPage() {
                     <ScaleIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white font-syne">Expediente Legal Digital Verificado</h4>
+                    <h4 className="text-sm font-bold text-white font-sans">Expediente Legal Digital Verificado</h4>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       Emisión de actas de ejecución pública con validez ante SGAE/AIE/AGEDI conforme al Art. 108 de la Ley de Propiedad Intelectual.
                     </p>
@@ -443,7 +443,7 @@ export default function ArtistDashboardPage() {
                     </button>
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-white font-syne">Vincular Expediente & Activar Pro</h3>
+                <h3 className="text-2xl font-bold text-white font-sans">Vincular Expediente & Activar Pro</h3>
                 <p className="text-xs text-zinc-400 mt-1">
                   Introduce tus datos fiscales para emitir certificados legalmente vinculantes.
                 </p>

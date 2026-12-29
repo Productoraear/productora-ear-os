@@ -9,7 +9,7 @@ export const ArtistBio: React.FC = () => {
       <div className="flex justify-between items-start">
         <div>
           <span className="text-[#FFEEC8] text-xs font-black uppercase tracking-[0.25em] mb-2 block">Referente y Productor Principal</span>
-          <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-syne">Edwin Agudelo</h2>
+          <h2 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white font-sans">Edwin Agudelo</h2>
         </div>
         <div className="px-4 py-1.5 rounded-full border border-[#FFEEC8]/20 bg-[#FFEEC8]/10 text-[9px] font-black uppercase text-[#FFEEC8] tracking-widest flex items-center gap-2">
           <ShieldCheck size={12} /> Marca Consolidada

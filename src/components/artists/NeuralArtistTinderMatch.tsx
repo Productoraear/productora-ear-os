@@ -173,7 +173,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
             <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-[#0c0c14] to-[#07070b] border border-white/10 shadow-2xl space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <div>
-                        <h3 className="text-base sm:text-lg font-bold font-syne text-white flex items-center gap-2">
+                        <h3 className="text-base sm:text-lg font-bold font-sans text-white flex items-center gap-2">
                             <SlidersHorizontal size={16} className="text-[#FFEEC8]" aria-hidden="true" />
                             <span>Selector Neural de Artista (200 Dimensiones)</span>
                         </h3>
@@ -266,7 +266,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                     </div>
                 </div>
 
-                {/* Indicador Reserva Garantizada SSOT */}
+                {/* Indicador Reserva Garantizada oficial */}
                 <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-4 py-2 rounded-full w-fit">
                     <Lock size={12} aria-hidden="true" />
                     <span>Reserva Garantizada 100 € · contratación directa transparente · Límite acústico 75 dBA</span>
@@ -288,7 +288,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
                     </div>
 
                     <div className="space-y-1 text-left">
-                        <h3 className="text-xl font-bold font-syne text-white">{activeSwipeArtist.name}</h3>
+                        <h3 className="text-xl font-bold font-sans text-white">{activeSwipeArtist.name}</h3>
                         <p className="text-xs font-mono text-zinc-400 flex items-center gap-1">
                             <MapPin size={12} className="text-[#FFEEC8]" aria-hidden="true" />
                             <span>{activeSwipeArtist.province || 'Madrid'}, España</span>
@@ -385,7 +385,7 @@ export const NeuralArtistTinderMatch: React.FC<NeuralArtistTinderMatchProps> = (
 
                                     <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
                                         <div className="space-y-2">
-                                            <h4 className="text-lg font-bold font-syne text-white group-hover:text-[#FFEEC8] transition-colors">
+                                            <h4 className="text-lg font-bold font-sans text-white group-hover:text-[#FFEEC8] transition-colors">
                                                 {artist.name}
                                             </h4>
                                             <p className="text-xs text-zinc-400 flex items-center gap-1 font-mono">

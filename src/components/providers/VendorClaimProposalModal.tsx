@@ -45,7 +45,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
 
   const cleanName = sanitizeCommercialIdentity(provider.name);
 
-  const categoryTitle = provider.category || 'Servicios Homologados S-Class';
+  const categoryTitle = provider.category || 'Servicios Homologados de referencia';
   const locationTitle = (provider.province || 'España').split(',')[0];
 
   const whatsappUrl = toCentralitaWaHref(
@@ -71,13 +71,13 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
     {
       num: '03',
       title: 'Fianza de 100 € Stripe (reserva segura) (100% Canjeable)',
-      description: `Erradicamos las visitas perdidas y solicitudes vacías. Cada cliente formaliza un depósito fiduciario de 100 € retenido con firma SHA-256. Este importe es 100% deducible de la reserva final o canjeable in situ durante la visita para la prueba de menú, degustación o servicios extras del proveedor.`,
+      description: `Erradicamos las visitas perdidas y solicitudes vacías. Cada cliente formaliza un depósito fiduciario de 100 € retenido con firma firma digital. Este importe es 100% deducible de la reserva final o canjeable in situ durante la visita para la prueba de menú, degustación o servicios extras del proveedor.`,
       badge: 'Fianza 100% Canjeable',
       highlight: '100% Deducible en reserva o canjeable en servicios extras'
     },
     {
       num: '04',
-      title: 'Supervisión Técnica & Audiovisuales Opcionales S-Class',
+      title: 'Supervisión Técnica & Audiovisuales Opcionales de referencia',
       description: `Si los novios o clientes requieren sonorización profesional, iluminación o artista de nuestro roster, Productora EAR aporta e instala el rider (Bose F1 / Shure sonido profesional calibrado) y la Póliza de RC de 1.000.000 € al contratarlo como extra a través de la plataforma, liberando a la propiedad de cualquier complicación técnica.`,
       badge: 'Audiovisuales & RC Opcionales',
       highlight: 'Producción técnica y seguro de RC contratables como extra'
@@ -130,7 +130,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-syne tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-black uppercase text-white font-sans tracking-tight leading-tight">
               Propuesta de Aceleración y Garantía ROI para <span className="text-[#FFEEC8]">{cleanName}</span>
             </h2>
 
@@ -166,7 +166,7 @@ export const VendorClaimProposalModal: React.FC<VendorClaimProposalModalProps> =
                       </span>
                     </div>
 
-                    <h4 className="text-xs font-bold text-white font-syne group-hover:text-[#FFEEC8] transition-colors leading-snug">
+                    <h4 className="text-xs font-bold text-white font-sans group-hover:text-[#FFEEC8] transition-colors leading-snug">
                       {p.title}
                     </h4>
 

@@ -17,7 +17,7 @@ export const ArtistBioEditor: React.FC<ArtistBioEditorProps> = ({ artist, canEdi
       <div className="bg-[#0b0b0b] border border-white/5 rounded-[3rem] p-8 md:p-12 space-y-8">
         <div className="flex justify-between items-start">
           <div>
-            <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Perfil e Identidad Artística</h3>
+            <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Perfil e Identidad Artística</h3>
             <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Metadatos oficiales y biografía indexable</p>
           </div>
           <div className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-[9px] font-black uppercase text-white/60 tracking-widest flex items-center gap-2">

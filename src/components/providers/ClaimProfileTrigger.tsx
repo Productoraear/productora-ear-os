@@ -48,16 +48,16 @@ const VARIANTS: Record<VariantKey, VariantConfig> = {
   B: {
     badge: 'RESERVA BLINDADA · Stripe (reserva segura) 100€',
     headline: 'Cero regateos: contratos y fechas 100% blindadas',
-    description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red S-Class transmite prestigio y seriedad inmediata.',
+    description: 'Cada cliente formaliza su fecha congelando un depósito de garantía inmutable de 100€ en Stripe. Tu perfil homologado en la red de referencia transmite prestigio y seriedad inmediata.',
     ctaText: 'Reclamar Ficha & Activar Garantía Stripe',
     icon: ShieldCheck,
     accentColor: '#FFEEC8'
   },
   C: {
-    badge: 'MODELO HÍBRIDO · RED DE ÉLITE S-CLASS',
+    badge: 'MODELO HÍBRIDO · RED DE ÉLITE de referencia',
     headline: 'Ahorro de 1.800€/año + Reserva Directa de Gala',
     description: 'Ahorro directo sin intermediarios, cobro ágil garantizado y homologación acústica y técnica con soporte 24/7 de Productora EAR para bodas de alta distinción en tu provincia.',
-    ctaText: 'Reclamar Ficha Homologada S-Class',
+    ctaText: 'Reclamar Ficha Homologada de referencia',
     icon: Sparkles,
     accentColor: '#E5412D'
   }

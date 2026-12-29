@@ -59,7 +59,7 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 rounded-3xl bg-[#09090e] border border-white/10 items-center">
         <div className="text-center md:text-left space-y-1 md:border-r border-white/10 md:pr-6">
           <div className="flex items-center justify-center md:justify-start gap-2 text-[#FFEEC8]">
-            <span className="text-4xl font-black font-syne">{rating.toFixed(1)}</span>
+            <span className="text-4xl font-black font-sans">{rating.toFixed(1)}</span>
             <div className="flex text-[#FFEEC8]">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={16} className="fill-[#FFEEC8] text-[#FFEEC8]" />
@@ -73,15 +73,15 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
 
         <div className="col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-[#FFEEC8]">{rating.toFixed(1)} / 5</span>
+            <span className="text-lg font-black font-sans text-[#FFEEC8]">{rating.toFixed(1)} / 5</span>
             <span className="text-xs font-mono text-zinc-400 uppercase block">Valoración Global</span>
           </div>
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-emerald-400">{reviews.length}</span>
+            <span className="text-lg font-black font-sans text-emerald-400">{reviews.length}</span>
             <span className="text-xs font-mono text-zinc-400 uppercase block">Reseñas Publicadas</span>
           </div>
           <div className="p-3 bg-black/40 rounded-2xl border border-white/5 space-y-0.5">
-            <span className="text-lg font-black font-syne text-blue-400">Centralita</span>
+            <span className="text-lg font-black font-sans text-blue-400">Centralita</span>
             <span className="text-xs font-mono text-zinc-400 uppercase block">Contacto Protegido</span>
           </div>
         </div>
@@ -150,11 +150,11 @@ export const ProviderNavigableReviews: React.FC<ProviderNavigableReviewsProps> =
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3 border-b border-white/5 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FFEEC8]/30 to-amber-900/40 border border-[#FFEEC8]/50 flex items-center justify-center text-[#FFEEC8] font-bold text-sm font-syne shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FFEEC8]/30 to-amber-900/40 border border-[#FFEEC8]/50 flex items-center justify-center text-[#FFEEC8] font-bold text-sm font-sans shrink-0">
                       {rev.author?.charAt(0) || 'P'}
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white font-syne flex items-center gap-1.5">
+                      <h4 className="text-sm font-bold text-white font-sans flex items-center gap-1.5">
                         <span>{maskContactInfo(sanitizeCommercialIdentity(rev.author || 'Cliente'))}</span>
                         {rev.verified && (
                           <span title="Pareja Verificada EAR">

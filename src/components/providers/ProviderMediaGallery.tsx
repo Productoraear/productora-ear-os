@@ -100,7 +100,7 @@ export const ProviderMediaGallery: React.FC<MediaGalleryProps> = React.memo(func
                   <ShieldCheck size={14} />
                   <span>Ficha Técnica Verificada · Multimedia en Auditoría</span>
                 </div>
-                <h4 className="text-base font-bold font-syne text-white uppercase tracking-wide">
+                <h4 className="text-base font-bold font-sans text-white uppercase tracking-wide">
                   {providerName}
                 </h4>
                 <p className="text-xs text-zinc-400 font-mono max-w-md">

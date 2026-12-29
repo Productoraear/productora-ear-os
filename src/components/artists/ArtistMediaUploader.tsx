@@ -44,7 +44,7 @@ export default function ArtistMediaUploader(): React.JSX.Element {
         <span className="text-[10px] font-mono uppercase text-[#FFEEC8] tracking-widest font-bold">
           ESTUDIO & CATÁLOGO MULTIMEDIA
         </span>
-        <h2 className="text-xl sm:text-2xl font-bold font-syne text-white uppercase flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-bold font-sans text-white uppercase flex items-center gap-2">
           <FileAudio size={20} className="text-[#FFEEC8]" />
           Subida de Masters, Riders y Dossier
         </h2>

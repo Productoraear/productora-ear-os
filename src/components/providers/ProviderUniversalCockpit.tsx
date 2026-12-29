@@ -2,7 +2,7 @@
 
 /**
  * ════════════════════════════════════════════════════════════════════════════
- * PROVIDER UNIVERSAL COCKPIT — CENTRO DE MANDO SOBERANO S-CLASS
+ * PROVIDER UNIVERSAL COCKPIT — CENTRO DE MANDO SOBERANO de referencia
  * ════════════════════════════════════════════════════════════════════════════
  * Master Cockpit inspirado en Spotify for Artists para proveedores de EAR OS.
  * Unifica:
@@ -250,7 +250,7 @@ const PROVIDER_CAPABILITIES: readonly PlatformCapabilityItem[] = Object.freeze([
     actions: ['disparar_presupuesto', 'notificar_deposito', 'sincronizar_ical'],
     fallbackPath: null,
     reason:
-      'Endpoints seguros con firma HMAC SHA-256 para eventos de reserva, depósitos Reserva Garantizada y entrega multimedia.',
+      'Endpoints seguros con firma HMAC firma digital para eventos de reserva, depósitos Reserva Garantizada y entrega multimedia.',
   },
 ]);
 
@@ -281,7 +281,7 @@ export function ProviderUniversalCockpit({
   const [isDossierView, setIsDossierView] = useState(false);
   const [membershipTier] = useState<string>(initialTier);
 
-  // Catálogo SSOT de campos tipados
+  // Catálogo oficial de campos tipados
   const catalogKey = useMemo(() => mapTrojanCategoryToCatalog(selectedCategory), [selectedCategory]);
   const fieldSet = useMemo(() => buildProviderFieldSet(catalogKey), [catalogKey]);
   const groupedFields = useMemo(() => groupProviderFields(fieldSet), [fieldSet]);
@@ -319,13 +319,13 @@ export function ProviderUniversalCockpit({
 
   // Presets de Seating Planner para Eduardo Martínez
   const [seatingPreset, setSeatingPreset] = useState<{
-    readonly key: 'ezkertza' | 'otzarreta' | 'custom';
+    readonly key: 'principal' | 'salon-gala' | 'custom';
     readonly name: string;
     readonly pax: number;
     readonly capacity: number;
   }>({
-    key: 'otzarreta',
-    name: 'Salón Acristalado Otzarreta (Derio)',
+    key: 'salon-gala',
+    name: 'Salón Acristalado (200 pax)',
     pax: 140,
     capacity: 200,
   });
@@ -691,7 +691,7 @@ export function ProviderUniversalCockpit({
     <div className="w-full max-w-full overflow-x-hidden min-h-screen bg-[#080807] text-white selection:bg-[#FFEEC8] selection:text-black">
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-32 space-y-8">
 
-        {/* 1. CABECERA INSTITUCIONAL S-CLASS */}
+        {/* 1. CABECERA INSTITUCIONAL de referencia */}
         <header className="rounded-3xl border border-white/10 bg-[#07070a]/90 p-6 md:p-8 backdrop-blur-2xl shadow-2xl space-y-6 [contain:layout_paint_style]">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
@@ -699,7 +699,7 @@ export function ProviderUniversalCockpit({
                 <Sparkles size={12} className="text-[#FFEEC8]" />
                 TRASLADO SOBERANO DE ESCAPARATE · CENTRO DE MANDO SOBERANO
               </div>
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-syne">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white font-sans">
                 {businessName}
               </h1>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">
@@ -820,7 +820,7 @@ export function ProviderUniversalCockpit({
                         {Object.keys(importedPreview.fieldValues ?? {}).length} campos cargados
                       </span>
                     </div>
-                    <h2 className="text-base sm:text-lg font-bold text-white font-syne uppercase">
+                    <h2 className="text-base sm:text-lg font-bold text-white font-sans uppercase">
                       {importedPreview.businessName}
                     </h2>
                     {importedPreview.description && (
@@ -1366,7 +1366,7 @@ export function ProviderUniversalCockpit({
                   </div>
                   <span className="font-mono text-xs text-[#57d99a] font-bold">100% Taxonómico</span>
                 </div>
-                <h3 className="text-lg font-bold text-white font-syne uppercase">Ficha Universal</h3>
+                <h3 className="text-lg font-bold text-white font-sans uppercase">Ficha Universal</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Absorbe la totalidad de campos requeridos por directorios tradicionales (bodas.net, Zankyou) eliminando la fuga publicitaria.
                 </p>
@@ -1384,7 +1384,7 @@ export function ProviderUniversalCockpit({
                   </div>
                   <span className="font-mono text-xs text-[#FFEEC8] font-bold">0% Comisión Pro</span>
                 </div>
-                <h3 className="text-lg font-bold text-white font-syne uppercase">Garantía Financiera</h3>
+                <h3 className="text-lg font-bold text-white font-sans uppercase">Garantía Financiera</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Cobro del 100% garantizado antes de iniciar el servicio. Sin comisiones abusivas en planes Pro/Fundadores (neto íntegro para el titular).
                 </p>
@@ -1402,7 +1402,7 @@ export function ProviderUniversalCockpit({
                   </div>
                   <span className="font-mono text-xs text-[#57d99a] font-bold">Doctrina 5%–90%</span>
                 </div>
-                <h3 className="text-lg font-bold text-white font-syne uppercase">Atención y Cierre</h3>
+                <h3 className="text-lg font-bold text-white font-sans uppercase">Atención y Cierre</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   El agente conversacional resuelve del 5% al 90% de consultas técnicas de aforo y fechas. Cierre contractual estrictamente humano bilateral.
                 </p>
@@ -1421,7 +1421,7 @@ export function ProviderUniversalCockpit({
                     <UtensilsCrossed size={12} />
                     Integración Pulpetti de Sala & Banquetes
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-syne uppercase text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold font-sans uppercase text-white">
                     Plano de Mesas & Menús de Temporada Activo
                   </h3>
                   <p className="text-xs text-zinc-400 max-w-2xl">
@@ -1516,7 +1516,7 @@ export function ProviderUniversalCockpit({
               <div className="lg:col-span-3 rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-6 max-h-[70vh] overflow-y-auto [contain:layout_paint_style]">
                 {activeGroup && (
                   <div className="border-b border-white/10 pb-4 space-y-1">
-                    <h3 className="text-lg font-bold text-white font-syne uppercase">
+                    <h3 className="text-lg font-bold text-white font-sans uppercase">
                       {activeGroup.group.label}
                     </h3>
                     <p className="text-xs text-zinc-400 font-mono">
@@ -1640,7 +1640,7 @@ export function ProviderUniversalCockpit({
                   Presets Canónicos · Eduardo Martínez
                 </span>
                 <p className="text-xs text-zinc-400">
-                  Configuración rápida de aforo para los salones de Ezkertza Berria y Restaurante Otzarreta en Derio (Bizkaia).
+                  Configuración rápida de aforo para los salones del espacio.
                 </p>
               </div>
 
@@ -1649,14 +1649,14 @@ export function ProviderUniversalCockpit({
                   type="button"
                   onClick={() =>
                     setSeatingPreset({
-                      key: 'ezkertza',
-                      name: 'Finca Completa Ezkertza Berria & Otzarreta (Derio)',
+                      key: 'principal',
+                      name: 'Finca Completa (350 pax)',
                       pax: 280,
                       capacity: 350,
                     })
                   }
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all ${
-                    seatingPreset.key === 'ezkertza'
+                    seatingPreset.key === 'principal'
                       ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-white font-bold'
                       : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
                   }`}
@@ -1668,14 +1668,14 @@ export function ProviderUniversalCockpit({
                   type="button"
                   onClick={() =>
                     setSeatingPreset({
-                      key: 'otzarreta',
-                      name: 'Salón Acristalado Otzarreta (Derio)',
+                      key: 'salon-gala',
+                      name: 'Salón Acristalado (200 pax)',
                       pax: 140,
                       capacity: 200,
                     })
                   }
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono uppercase tracking-wider border transition-all ${
-                    seatingPreset.key === 'otzarreta'
+                    seatingPreset.key === 'salon-gala'
                       ? 'border-[#FFEEC8] bg-[#FFEEC8]/20 text-white font-bold'
                       : 'border-white/10 bg-black/40 text-zinc-400 hover:text-white'
                   }`}
@@ -1713,7 +1713,7 @@ export function ProviderUniversalCockpit({
                     <Calendar size={18} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white font-syne uppercase">Feed iCal Bidireccional</h3>
+                    <h3 className="text-base font-bold text-white font-sans uppercase">Feed iCal Bidireccional</h3>
                     <p className="text-xs text-zinc-400">Sincronización RFC 5545 con Google Calendar y Apple Calendar</p>
                   </div>
                 </div>
@@ -1739,7 +1739,7 @@ export function ProviderUniversalCockpit({
                     <DollarSign size={18} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white font-syne uppercase">Reserva Garantizada & Liquidación</h3>
+                    <h3 className="text-base font-bold text-white font-sans uppercase">Reserva Garantizada & Liquidación</h3>
                     <p className="text-xs text-zinc-400">Gobernanza Financiera Transparente</p>
                   </div>
                 </div>
@@ -1767,7 +1767,7 @@ export function ProviderUniversalCockpit({
 
             {/* Política de Automatización y Handoff Humano */}
             <div className="rounded-2xl border border-white/10 bg-[#07070a]/90 backdrop-blur-2xl p-6 space-y-4 [contain:layout_paint_style]">
-              <h3 className="text-base font-bold text-white font-syne uppercase flex items-center gap-2">
+              <h3 className="text-base font-bold text-white font-sans uppercase flex items-center gap-2">
                 <ShieldCheck size={16} className="text-[#FFEEC8]" />
                 Límites de Automatización Agéntica (WhatsApp & Concierge)
               </h3>
@@ -1801,7 +1801,7 @@ export function ProviderUniversalCockpit({
         {activeTab === 'capacidades' && (
           <div className="space-y-6">
             <div className="border-b border-white/10 pb-4 space-y-1">
-              <h2 className="text-xl font-black font-syne uppercase text-white">
+              <h2 className="text-xl font-black font-sans uppercase text-white">
                 Matriz de Capacidades de Plataforma (Default-Deny)
               </h2>
               <p className="text-xs text-zinc-400 font-mono">
@@ -1830,7 +1830,7 @@ export function ProviderUniversalCockpit({
                         </span>
                       </div>
 
-                      <h3 className="text-base font-bold text-white font-syne">{cap.label}</h3>
+                      <h3 className="text-base font-bold text-white font-sans">{cap.label}</h3>
 
                       <p className="text-xs text-zinc-400 leading-relaxed">{cap.reason}</p>
 

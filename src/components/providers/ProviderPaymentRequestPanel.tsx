@@ -108,7 +108,7 @@ export function ProviderPaymentRequestPanel({
         <span className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-widest font-bold">
           Cobro directo con el proveedor
         </span>
-        <h4 className="text-base font-bold text-white font-syne">
+        <h4 className="text-base font-bold text-white font-sans">
           Pide los datos de pago (Bizum, transferencia…)
         </h4>
         <p className="text-[11px] text-zinc-400 font-light leading-relaxed">

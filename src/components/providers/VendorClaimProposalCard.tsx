@@ -45,13 +45,13 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
     {
       num: 3,
       title: 'Fianza de 100 € Stripe (reserva segura) (100% Canjeable en Prueba de Menú o Extras)',
-      description: `Erradicamos las visitas perdidas. Cada novio formaliza un depósito de 100 € retenido con firma SHA-256. Este importe es 100% deducible de la reserva del banquete o canjeable in situ durante la visita para la prueba de menú, recena o servicios extras que Eduardo les ofrezca.`,
+      description: `Erradicamos las visitas perdidas. Cada novio formaliza un depósito de 100 € retenido con firma firma digital. Este importe es 100% deducible de la reserva del banquete o canjeable in situ durante la visita para la prueba de menú, recena o servicios extras que Eduardo les ofrezca.`,
       highlight: '100% Deducible en banquete o canjeable en prueba de menú/extras',
       badge: 'Fianza 100% Canjeable'
     },
     {
       num: 4,
-      title: 'Supervisión Técnica & Audiovisuales Opcionales S-Class',
+      title: 'Supervisión Técnica & Audiovisuales Opcionales de referencia',
       description: `Si los novios requieren sonorización profesional o artista de nuestro roster, Productora EAR aporta e instala el rider (Bose F1 / Shure sonido profesional calibrado) y la Póliza de RC de 1.000.000 € al contratarlo como extra a través de la plataforma, liberando a la propiedad de cualquier complicación técnica.`,
       highlight: 'Producción técnica y seguro de RC contratables como extra',
       badge: 'Audiovisuales & RC Opcionales'
@@ -93,7 +93,7 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
 
       {/* Main Pitch */}
       <div className="space-y-3 relative z-10">
-        <h3 className="text-2xl sm:text-4xl font-black font-syne text-white tracking-tight leading-tight">
+        <h3 className="text-2xl sm:text-4xl font-black font-sans text-white tracking-tight leading-tight">
           Propuesta de Aceleración y Garantía ROI para <span className="text-[#FFEEC8]">{cleanName}</span>
         </h3>
         <p className="text-xs sm:text-base text-zinc-300 leading-relaxed max-w-4xl font-light">
@@ -128,7 +128,7 @@ export const VendorClaimProposalCard: React.FC<VendorClaimProposalCardProps> = (
                   </span>
                 </div>
 
-                <h5 className="text-sm font-bold text-white font-syne group-hover:text-[#FFEEC8] transition-colors leading-snug">
+                <h5 className="text-sm font-bold text-white font-sans group-hover:text-[#FFEEC8] transition-colors leading-snug">
                   {p.title}
                 </h5>
 

@@ -8,16 +8,15 @@ import {
   DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
 } from "@/lib/constants/ear-os-ssot";
-import { SceneRule } from "@/components/home/SceneDirectorProvider";
 import { getPublicEditorialShowcase } from "@/lib/editorial/spector-showcase-service";
-import { SpectorNavbar } from "@/components/spector/SpectorNavbar";
 import { SpectorHero } from "@/components/spector/SpectorHero";
 import { SpectorOdometer } from "@/components/spector/SpectorOdometer";
 import { SpectorProcess0123 } from "@/components/spector/SpectorProcess0123";
 import { SpectorClients3D } from "@/components/spector/SpectorClients3D";
 import { SpectorClientStory } from "@/components/spector/SpectorClientStory";
-import { SpectorFooter } from "@/components/spector/SpectorFooter";
 import { SpectorReveal } from "@/components/spector/SpectorReveal";
+import { ArtistasActProgressNav } from "@/components/artists/ArtistasActProgressNav";
+import { ArtistasCopyPhoneButton } from "@/components/artists/ArtistasCopyPhoneButton";
 
 export const metadata: Metadata = {
   title: "Directorio Nacional de Artistas & Shows Auditados | EAR OS",
@@ -212,239 +211,107 @@ export default async function ArtistasCinematicPage(): Promise<React.JSX.Element
   const primaryStory = showcase.caseStudies[0] ?? null;
 
   return (
-    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
-      <SpectorNavbar activePath="/artistas" />
-      <SpectorHero
-        variant="custom"
-        custom={{
-          eyebrow: 'Roster Nacional · Música en Directo',
-          headline: 'ARTISTAS DE',
-          accentWord: 'ALTO NIVEL',
-          lead: `Solistas desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos), mariachis de gala, DJs y bandas con sonido propio en toda España.`,
-          sideTag: 'Contratación Directa · Sin Intermediarios',
-          sideBody: `Audición previa, disponibilidad verificada y respaldo humano en Centralita ${CENTRALITA_EAR_OS}.`,
-          imageSrc: '/images/banana/mariachi_gala_sunset.jpg',
-          imageAlt: 'Actuación musical en directo del roster de Productora EAR',
-          primaryCta: { label: 'Reservar música en directo', href: '/reservar/solista' },
-          secondaryCta: { label: 'Calcular presupuesto', href: '/presupuesto' },
-        }}
-      />
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+      {/* ACTO 01 · PROMESA */}
+      <div id="acto-01" className="scroll-mt-24" data-artistas-act="01">
+        <SpectorHero
+          variant="custom"
+          custom={{
+            eyebrow: 'Roster Nacional · Música en Directo',
+            headline: 'ARTISTAS DE',
+            accentWord: 'ALTO NIVEL',
+            lead: `Solistas desde ${TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos), mariachis de gala, DJs y bandas con sonido propio en toda España.`,
+            sideTag: 'Contratación Directa · Sin Intermediarios',
+            sideBody: `Audición previa, disponibilidad verificada y respaldo humano en Centralita ${CENTRALITA_EAR_OS}.`,
+            imageSrc: '/images/banana/mariachi_gala_sunset.jpg',
+            imageAlt: 'Actuación musical en directo del roster de Productora EAR',
+            primaryCta: { label: 'Reservar música en directo', href: '/reservar/solista' },
+            secondaryCta: { label: 'Calcular presupuesto', href: '/presupuesto' },
+          }}
+        />
+      </div>
+
+      <ArtistasActProgressNav />
+
       <main className="relative w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2] antialiased">
-        {/* Schema.org estructurado JSON-LD con los formatos oficiales */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(artistSchema) }}
         />
 
-      {/* Contenedor del catálogo con micro-animaciones de entrada */}
-      <div className="mx-auto max-w-[1440px] px-5 pt-10 md:px-12 lg:px-16">
-        <SceneRule
-          scene={{
-            id: "art-index-01",
-            slug: "art-index-01-catalogo",
-            label: "ARTISTAS · CATÁLOGO",
-            ctaLabel: "Calcular presupuesto",
-            ctaHref: "/presupuesto",
-          }}
-        />
-      </div>
-      <SpectorReveal immediate className="relative z-10">
-        <ArtistasNationalCatalogClient />
-      </SpectorReveal>
+        {/* Franja rápida de contacto directo */}
+        <section className="border-b border-white/10 bg-[#0D0F14] py-6">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 sm:px-6 lg:px-10">
+            <div className="flex flex-wrap items-center gap-4 text-xs spector-mono text-[#ADADAD]">
+              <span className="text-[#FFEEC8]">Fianza {DEPOSITO_STRIPE_EUR} € 100 % deducible</span>
+              <span aria-hidden="true">·</span>
+              <span>Solista desde {TARIFA_BASE_SOLISTA_EUR} € (100 km incluidos)</span>
+              <span aria-hidden="true">·</span>
+              <span>52 provincias cubiertas</span>
+            </div>
+            <ArtistasCopyPhoneButton variant="dark" />
+          </div>
+        </section>
 
-      <SpectorOdometer
-        metrics={showcase.metrics.map((m) => ({
-          key: m.key,
-          label: m.label,
-          value: m.value,
-          suffix: m.suffix,
-        }))}
-      />
+        {/* ACTO 02 · CATÁLOGO INTERACTIVO */}
+        <div id="acto-02" className="scroll-mt-28" data-artistas-act="02">
+          <SpectorReveal immediate className="relative z-10">
+            <ArtistasNationalCatalogClient />
+          </SpectorReveal>
 
-      <SpectorProcess0123
-        eyebrow="Contratación Artística"
-        heading="DIRECTO SIN RIESGOS"
-        subtitle="Confirmamos agenda real, repertorio y equipo técnico antes de cerrar la señal."
-      />
-
-      {/* Constelación Roster Oficial ArtistasEuropa.com — Diamante Rojo */}
-      <section
-        aria-label="Roster Oficial ArtistasEuropa.com — Diamante Rojo"
-        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-12 md:px-12 lg:px-16"
-      >
-        <div className="mb-8">
-          <SceneRule
-            scene={{
-              id: "art-index-02",
-              slug: "art-index-02-roster",
-              label: "ROSTER · DIAMANTE ROJO",
-              ctaLabel: "Edwin Agudelo",
-              ctaHref: "/artistas/edwin-agudelo",
-            }}
+          <SpectorOdometer
+            metrics={showcase.metrics.map((m) => ({
+              key: m.key,
+              label: m.label,
+              value: m.value,
+              suffix: m.suffix,
+            }))}
           />
         </div>
-        <div className="mb-8 text-center">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E5412D]">
-            Océano Azul · Constelación Europeo
-          </span>
-          <h2 className="mt-2 font-serif uppercase text-[clamp(32px,4.5vw,64px)] leading-[0.94] tracking-[-0.03em] text-[#FFFBF2]">
-            Roster Oficial ArtistasEuropa.com
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-white/60">
-            Artistas Diamante Rojo con muestra de audio en 1-clic, pago directo transparente y contratación directa con fianza deducible de{" "}
-            {DEPOSITO_STRIPE_EUR} € (100% descontable del total).
-          </p>
+
+        {/* ACTO 03 · GARANTÍA Y PROCESO */}
+        <div id="acto-03" className="scroll-mt-28" data-artistas-act="03">
+          <SpectorProcess0123
+            eyebrow="Acto 03 / Contratación Artística"
+            heading="DIRECTO SIN RIESGOS"
+            subtitle="Confirmamos agenda real, repertorio y equipo técnico antes de cerrar la señal."
+          />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-1">
-          {SOVEREIGN_ARTISTS_ROSTER.map((artist, index) => (
-            <SovereignArtistCard
-              key={artist.id}
-              artist={artist}
-              highlight={index === 0}
-            />
-          ))}
-        </div>
-      </section>
+        {/* ACTO 04 · ROSTER OFICIAL Y PRUEBA SOCIAL */}
+        <section
+          id="acto-04"
+          data-artistas-act="04"
+          aria-label="Roster Oficial ArtistasEuropa.com"
+          className="scroll-mt-28 relative z-10 mx-auto w-full max-w-[1440px] px-5 py-16 md:px-12 lg:px-16"
+        >
+          <div className="mb-10 text-center">
+            <span className="spector-mono text-xs font-bold uppercase tracking-[0.12em] text-[#E5412D]">
+              Acto 04 / Roster Oficial Productora EAR
+            </span>
+            <h2 className="mt-2 text-[clamp(32px,4.5vw,58px)] font-semibold leading-[0.98] tracking-[-0.03em] text-[#F2F2F2]">
+              Artistas y formaciones de referencia
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[#ADADAD]">
+              Muestra de audio en 1 clic, contratación directa y fianza deducible de{" "}
+              {DEPOSITO_STRIPE_EUR} € (100 % descontable del total).
+            </p>
+          </div>
 
-      {/* Estilos locales para micro-animaciones S-Class (CTA hover, fade-in) */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-            @keyframes fadeIn {
-              from { opacity: 0; transform: translateY(8px); }
-              to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes ctaShimmer {
-              0% { background-position: -200% 0; }
-              100% { background-position: 200% 0; }
-            }
-            @keyframes ctaPulse {
-              0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
-              50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-              }
-            }
-            /* CTA buttons: hover states y micro-animaciones globales del catálogo */
-            main a[role="button"],
-            main button[data-cta="true"],
-            main .cta-primary {
-              position: relative;
-              overflow: hidden;
-              transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                          box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-                          background-color 220ms ease,
-                          color 220ms ease,
-                          border-color 220ms ease,
-                          letter-spacing 220ms ease;
-              will-change: transform, box-shadow;
-              backface-visibility: hidden;
-              -webkit-tap-highlight-color: transparent;
-            }
-            main a[role="button"]::after,
-            main button[data-cta="true"]::after,
-            main .cta-primary::after {
-              content: "";
-              position: absolute;
-              inset: 0;
-              background: linear-gradient(
-                110deg,
-                transparent 30%,
-                rgba(255, 255, 255, 0.18) 50%,
-                transparent 70%
-              );
-              background-size: 200% 100%;
-              opacity: 0;
-              pointer-events: none;
-              transition: opacity 220ms ease;
-            }
-            main a[role="button"]:hover,
-            main button[data-cta="true"]:hover,
-            main .cta-primary:hover {
-              transform: translateY(-2px);
-              letter-spacing: 0.01em;
-              box-shadow: 0 12px 32px -12px rgba(245, 158, 11, 0.55),
-                          0 0 0 1px rgba(245, 158, 11, 0.35);
-            }
-            main a[role="button"]:hover::after,
-            main button[data-cta="true"]:hover::after,
-            main .cta-primary:hover::after {
-              opacity: 1;
-              animation: ctaShimmer 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            }
-            main a[role="button"]:active,
-            main button[data-cta="true"]:active,
-            main .cta-primary:active {
-              transform: translateY(0) scale(0.985);
-              box-shadow: 0 6px 18px -10px rgba(245, 158, 11, 0.45);
-            }
-            main a[role="button"]:focus-visible,
-            main button[data-cta="true"]:focus-visible,
-            main .cta-primary:focus-visible {
-              outline: 2px solid rgba(245, 158, 11, 0.85);
-              outline-offset: 3px;
-              border-radius: 0.5rem;
-            }
-            /* CTA destacado: pulso sutil continuo */
-            main .cta-primary[data-pulse="true"],
-            main button[data-cta="true"][data-pulse="true"] {
-              animation: ctaPulse 2600ms ease-in-out infinite;
-            }
-            /* Tarjetas del catálogo: elevación sutil al hover */
-            main article,
-            main .catalog-card {
-              transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                          border-color 260ms ease,
-                          box-shadow 260ms ease,
-                          background-color 260ms ease;
-              will-change: transform, box-shadow;
-              backface-visibility: hidden;
-            }
-            main article:hover,
-            main .catalog-card:hover {
-              transform: translateY(-3px);
-              border-color: rgba(245, 158, 11, 0.35);
-              box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9),
-                          0 0 0 1px rgba(245, 158, 11, 0.18);
-            }
-            main article:focus-within,
-            main .catalog-card:focus-within {
-              border-color: rgba(245, 158, 11, 0.45);
-              box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9),
-                          0 0 0 1px rgba(245, 158, 11, 0.28);
-            }
-            /* Enlaces de texto: subrayado animado sutil */
-            main a:not([role="button"]):not(.cta-primary) {
-              transition: color 200ms ease, opacity 200ms ease;
-            }
-            main a:not([role="button"]):not(.cta-primary):hover {
-              color: rgba(252, 211, 77, 1);
-            }
-            /* Imágenes del catálogo: zoom sutil al hover de tarjeta */
-            main article img,
-            main .catalog-card img {
-              transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-                          filter 420ms ease;
-              will-change: transform;
-            }
-            main article:hover img,
-            main .catalog-card:hover img {
-              transform: scale(1.03);
-              filter: brightness(1.05) saturate(1.05);
-            }
-          `,
-        }}
-      />
-    </main>
-    <SpectorClients3D includeInsigniaVenue={false} />
-    <SpectorClientStory caseStudy={primaryStory} />
-    <SpectorFooter sourceRoute="/artistas" />
-  </div>
+          <div className="grid gap-6 lg:grid-cols-1">
+            {SOVEREIGN_ARTISTS_ROSTER.map((artist, index) => (
+              <SovereignArtistCard
+                key={artist.id}
+                artist={artist}
+                highlight={index === 0}
+              />
+            ))}
+          </div>
+        </section>
+
+        <SpectorClients3D includeInsigniaVenue={false} />
+        <SpectorClientStory caseStudy={primaryStory} />
+      </main>
+    </div>
   );
 }

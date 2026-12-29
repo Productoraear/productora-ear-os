@@ -194,7 +194,7 @@ export function TrojanOnboardingModal({
               <Sparkles size={12} />
               Traslado Soberano · Migración Asistida 1-Clic
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white font-syne uppercase">
+            <h2 className="text-xl sm:text-2xl font-black text-white font-sans uppercase">
               Alta e Ingesta de Proveedor de alta gama
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
@@ -327,7 +327,7 @@ export function TrojanOnboardingModal({
               </label>
               <input
                 type="text"
-                placeholder="Ej. Restaurante Otzarreta, Cuarteto Sonata..."
+                placeholder="Ej. Finca Los Naranjos, Cuarteto Sonata..."
                 value={formData.businessName || ''}
                 onChange={(e) => {
                   const val = e.target.value;

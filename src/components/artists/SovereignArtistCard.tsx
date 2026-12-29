@@ -10,7 +10,7 @@
  *   3. pago directo transparente explícito: 80% Artista / 10% EAR OS / 10% VIMUME.
  *   4. CTAs de contratación directa: despacho swarm lead (role SOVEREIGN_ARTIST)
  *      vía `/api/dispatch/swarm-lead` + enlace WhatsApp con fianza deducible.
- * Cero `any` implícito. Todo precio/split nace del SSOT @/lib/constants/ear-os-ssot.
+ * Cero `any` implícito. Todo precio/split nace del oficial @/lib/constants/ear-os-ssot.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -69,7 +69,7 @@ interface SwarmLeadResponse {
 
 type DispatchState = "idle" | "pending" | "success" | "error";
 
-/* ─── Constantes derivadas del SSOT (inmutables, cero hardcodeo) ─── */
+/* ─── Constantes derivadas del oficial (inmutables, cero hardcodeo) ─── */
 
 const SPLIT_ARTISTA_PCT: number = Math.round(SPLIT_SOBERANO.artista * 100);
 const SPLIT_EAROS_PCT: number = Math.round(SPLIT_SOBERANO.earOs * 100);
@@ -320,7 +320,7 @@ export default function SovereignArtistCard({
         {/* ── Columna de información y CTA ── */}
         <div className="flex flex-col gap-4">
           <div>
-            <h3 className="font-syne text-2xl font-black uppercase leading-tight text-white">
+            <h3 className="font-sans text-2xl font-black uppercase leading-tight text-white">
               {artist.name}
             </h3>
             <p className="mt-1 text-sm font-medium text-white/70">{artist.role}</p>
@@ -365,7 +365,7 @@ export default function SovereignArtistCard({
             {artist.signature}
           </p>
 
-          {/* Precio SSOT + fianza */}
+          {/* Precio oficial + fianza */}
           <div className="rounded-2xl border border-white/10 bg-black/40 p-4">
             <div className="flex items-end justify-between">
               <div>

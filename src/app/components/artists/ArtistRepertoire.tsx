@@ -27,7 +27,7 @@ export const ArtistRepertoire: React.FC = () => {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-syne">Repertorio Seleccionado</h3>
+          <h3 className="text-2xl font-black uppercase italic tracking-tighter text-white font-sans">Repertorio Seleccionado</h3>
           <p className="text-white/40 text-xs uppercase tracking-widest font-bold mt-1">Canciones oficiales estructuradas por bloque temático</p>
         </div>
       </div>

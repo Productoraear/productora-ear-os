@@ -4,7 +4,7 @@
  * ════════════════════════════════════════════════════════════════════════════
  * COCKPIT DE PLATAFORMAS DEL ARTISTA — ESTADO HONESTO, CERO BOTONES FANTASMA
  * ════════════════════════════════════════════════════════════════════════════
- * Consume `src/lib/artists/platform-capabilities.ts` (SSOT de capacidades).
+ * Consume `src/lib/artists/platform-capabilities.ts` (oficial de capacidades).
  * Regla dura (AF-1/AF-5 + INV-09):
  *   · El botón "Publicar" SÓLO se renderiza si `isPublishAvailable(id)` es true.
  *   · "Conectar" sólo aparece si hay OAuth real disponible (`conectada`).
@@ -182,7 +182,7 @@ export default function ArtistPlatformCockpit({
         <div>
           <h2
             id="artist-platform-cockpit-title"
-            className="text-lg sm:text-xl font-bold text-white font-syne"
+            className="text-lg sm:text-xl font-bold text-white font-sans"
           >
             Estado real de tus plataformas
           </h2>
@@ -211,7 +211,7 @@ export default function ArtistPlatformCockpit({
             <li key={capability.platformId} className="py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white font-syne truncate">
+                  <p className="text-sm font-bold text-white font-sans truncate">
                     {capability.label}
                   </p>
                   <div className="flex items-center gap-2 mt-1">
