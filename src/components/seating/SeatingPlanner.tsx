@@ -111,6 +111,7 @@ import SeatingHeaderActions from './SeatingHeaderActions';
 import SeatingPrintSheet from './SeatingPrintSheet';
 import RoomSetupPanel from './RoomSetupPanel';
 import SeatToolbar, { type SelectionDescriptor } from './SeatToolbar';
+import TableFocusWorkspace from './TableFocusWorkspace';
 
 export interface SeatingPlannerProps {
   readonly initialPax: number;
@@ -201,6 +202,8 @@ export default function SeatingPlanner({
   const [rotationSnapDeg, setRotationSnapDeg] = useState<RotationSnapDeg>(15);
   const [activeChairStyle, setActiveChairStyle] = useState<ChairStyle>('chiavari');
   const [guestPanelOpen, setGuestPanelOpen] = useState(true);
+  const [viewMode, setViewMode] = useState<'2d' | '3d'>('2d');
+  const [focusedTableId, setFocusedTableId] = useState<string | null>(null);
   const [storageState, setStorageState] = useState<'pending' | 'saved' | 'unavailable'>('pending');
   const [shareState, setShareState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [hydrateNotice, setHydrateNotice] = useState<string | null>(null);
@@ -343,6 +346,46 @@ export default function SeatingPlanner({
   const selectedFixture = useMemo(
     () => (selection?.kind === 'fixture' ? (plan.fixtures.find((f) => f.id === selection.id) ?? null) : null),
     [plan.fixtures, selection],
+  );
+
+  const focusedTableIndex = useMemo(
+    () => (focusedTableId === null ? -1 : plan.tables.findIndex((t) => t.id === focusedTableId)),
+    [focusedTableId, plan.tables],
+  );
+  const focusedTable = focusedTableIndex >= 0 ? plan.tables[focusedTableIndex] ?? null : null;
+
+  useEffect(() => {
+    if (focusedTableId !== null && focusedTable === null) {
+      setFocusedTableId(null);
+    }
+  }, [focusedTable, focusedTableId]);
+
+  const handleFocusTable = useCallback((tableId: string) => {
+    setSelectedIds([tableId]);
+    setFocusedTableId(tableId);
+  }, []);
+
+  const handleAddGuestAndSeat = useCallback(
+    (
+      name: string,
+      tag: GuestTag,
+      dietary: readonly DietaryTag[],
+      tableId: string,
+      seatIndex: number,
+    ) => {
+      apply((current) => {
+        const prevIds = new Set(current.guests.map((g) => g.id));
+        const withGuest = addGuest(current, {
+          name,
+          tag,
+          ...(dietary.length > 0 ? { dietary } : {}),
+        });
+        const created = withGuest.guests.find((g) => !prevIds.has(g.id));
+        if (!created) return withGuest;
+        return seatGuest(withGuest, created.id, tableId, seatIndex);
+      });
+    },
+    [apply],
   );
 
   /* ── Handlers de elemento ─────────────────────────────────────────────── */
@@ -905,11 +948,33 @@ export default function SeatingPlanner({
         </span>
       </section>
 
-      {hydrateNotice !== null ? <p className="text-xs text-[#8E8A80] print:hidden">{hydrateNotice}</p> : null}
+      {hydrateNotice !== null ? <p className="text-xs text-[#ADADAD] print:hidden">{hydrateNotice}</p> : null}
 
+      {focusedTable !== null ? (
+        <TableFocusWorkspace
+          plan={plan}
+          table={focusedTable}
+          tableIndex={focusedTableIndex}
+          totalTables={plan.tables.length}
+          shapeLabel={SHAPE_LABEL}
+          onExitFocus={() => setFocusedTableId(null)}
+          onSelectTableId={handleFocusTable}
+          onRename={handleRename}
+          onChangeSeats={handleChangeSeats}
+          onChangeShape={handleChangeShape}
+          onChangeChairStyle={handleChangeChairStyle}
+          onDropGuest={handleDropGuest}
+          onUnseat={handleUnseat}
+          onAddGuestAndSeat={handleAddGuestAndSeat}
+          onToggleRsvp={handleToggleRsvp}
+          onToggleDietary={handleToggleDietary}
+          onRemoveGuest={handleRemoveGuest}
+        />
+      ) : (
+        <>
       {/* ── BARRA CAD FLOTANTE: Undo/Redo con contador · Snap 10/25/50/0 · Alta ── */}
       <section className="sticky top-[4.5rem] z-30 print:hidden">
-        <div className="glass-panel-sclass flex flex-wrap items-center gap-2 p-2.5">
+        <div className="flex flex-wrap items-center gap-2 rounded-[2px] border border-white/15 bg-[#0D0F14]/95 p-2.5 backdrop-blur-md">
           <div className="inline-flex items-center gap-1">
             <button
               type="button"
@@ -1010,8 +1075,21 @@ export default function SeatingPlanner({
           </button>
           <button
             type="button"
+            data-testid="seating-focus-table-btn"
+            disabled={plan.tables.length === 0}
+            onClick={() => {
+              const target = selectedTable ?? plan.tables[0];
+              if (target) handleFocusTable(target.id);
+            }}
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-3.5 text-xs font-semibold text-white transition-colors duration-150 ease-out hover:bg-[#c93523] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+          >
+            <Users size={13} strokeWidth={1.75} aria-hidden="true" />
+            Ordenar / Gestionar mesa
+          </button>
+          <button
+            type="button"
             onClick={share}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#FFEEC8]/40 px-3 text-xs font-semibold text-[#FFEEC8] transition-colors duration-150 ease-out hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-[#FFEEC8]/40 px-3 text-xs font-semibold text-[#FFEEC8] transition-colors duration-150 ease-out hover:border-[#FFEEC8] hover:bg-[#FFEEC8]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050609]"
           >
             <Link2 size={13} strokeWidth={1.75} aria-hidden="true" />
             {shareState === 'copied' ? 'Enlace copiado' : 'Compartir plano'}
@@ -1248,6 +1326,9 @@ export default function SeatingPlanner({
               selectedIds={selectedIds}
               snapCm={snapCm}
               corridorAudit={corridorAudit}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
+              onFocusTable={handleFocusTable}
               underlay={underlay}
               rulerEnabled={rulerEnabled || calibrateMode}
               onRulerComplete={handleRulerComplete}
@@ -1282,6 +1363,7 @@ export default function SeatingPlanner({
             onToggleLock={handleToggleLock}
             onDuplicate={handleDuplicateSelected}
             onRemove={handleRemoveSelected}
+            onFocusTable={handleFocusTable}
             onDeselect={() => setSelectedIds([])}
           />
 
@@ -1308,9 +1390,11 @@ export default function SeatingPlanner({
           onSeatInFirstFree={handleSeatInFirstFree}
         />
       </div>
+        </>
+      )}
 
       {/* ── Pie comercial ─────────────────────────────────────────────────── */}
-      <section className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] p-5 print:hidden">
+      <section className="flex flex-wrap items-center gap-3 rounded-[2px] border border-white/15 bg-[#0D0F14] p-5 print:hidden">
         <p className="max-w-[62ch] text-xs leading-relaxed text-[#C9C4B8]">
           El plano vive en tu navegador y en el enlace que generes. Guardarlo vinculado a tu fecha exige el depósito
           de <span className="tabular-nums font-semibold text-[#F4F1EA]">{depositEur} €</span>, deducible del total del evento.

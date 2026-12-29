@@ -14,7 +14,7 @@
  *     de página: es la condición del cierre, no letra pequeña.
  *
  * Invariante de dinero: aquí NO se escribe ningún importe. `toolValueEur` y
- * `depositEur` llegan formateados desde la ruta, que los lee del SSOT.
+ * `depositEur` llegan formateados desde la ruta con tarifas oficiales.
  * ════════════════════════════════════════════════════════════════════════════
  */
 
@@ -86,7 +86,7 @@ export interface SeatingHeaderActionsProps {
   readonly plan: SeatingPlan;
   /** Valor de catálogo de la herramienta, YA formateado desde la ruta. */
   readonly toolValueEur: string;
-  /** Depósito canónico, YA formateado desde la ruta (SSOT). */
+  /** Depósito canónico, YA formateado desde la ruta oficial. */
   readonly depositEur: string;
   /** Nombre base del archivo descargado (sin extensión). */
   readonly downloadBaseName: string;
@@ -614,12 +614,12 @@ export default function SeatingHeaderActions({
   }, [plan, router]);
 
   return (
-    <section className="space-y-3 rounded-2xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/[0.04] p-5 print:hidden">
+    <section className="space-y-3 rounded-[2px] border border-white/15 bg-[#0D0F14] p-5 print:hidden">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={downloadSvg}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#F4F1EA] transition-colors duration-150 ease-out hover:border-white/40 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-[2px] border border-white/20 px-4 text-sm font-medium text-[#F2F2F2] transition-colors duration-150 ease-out hover:border-[#E5412D] hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050609] cursor-pointer"
         >
           <FileDown size={15} strokeWidth={1.75} aria-hidden="true" />
           Descargar plano y tarjetas de sitio
@@ -627,7 +627,7 @@ export default function SeatingHeaderActions({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.16] px-4 text-sm font-semibold text-[#C9C4B8] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F4F1EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-[2px] border border-white/20 px-4 text-sm font-medium text-[#ADADAD] transition-colors duration-150 ease-out hover:border-white/40 hover:text-[#F2F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050609] cursor-pointer"
         >
           <Printer size={15} strokeWidth={1.75} aria-hidden="true" />
           Imprimir hoja A4 de cocina
@@ -636,7 +636,7 @@ export default function SeatingHeaderActions({
         <button
           type="button"
           onClick={blockAndReserve}
-          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#FFEEC8] px-5 text-sm font-bold text-[#120D00] transition-colors duration-150 ease-out hover:bg-[#f7cb45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807]"
+          className="ml-auto inline-flex min-h-[48px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-[#c93523] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050609] cursor-pointer"
         >
           <Lock size={15} strokeWidth={2} aria-hidden="true" />
           {lockState === 'blocked' ? 'Abriendo presupuesto…' : 'Bloquear distribución y reservar fecha'}

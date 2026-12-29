@@ -26,7 +26,7 @@ export interface FixtureGlyphProps {
   readonly onSelect: (id: string) => void;
 }
 
-/** Acento plano por elemento (UNSLOP §4 · paleta OLED S-Class). */
+/** Acento plano por elemento (paleta Spector PRO). */
 export const FIXTURE_ACCENT: Readonly<Record<FixtureKind, string>> = Object.freeze({
   dancefloor: '#FFEEC8',
   cakeTable: '#f4a1c0',

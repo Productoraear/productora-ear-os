@@ -120,7 +120,7 @@ export default function SolistaReservationPage() {
   }, []);
   const [dayTypeFilter, setDayTypeFilter] = useState<'all' | 'weekends' | 'high_demand'>('all');
 
-  // S-Class Multi-Artist Selection State
+  // Multi-Artist Selection State
   const [selectedArtistId, setSelectedArtistId] = useState<string>(DEFAULT_ARTIST_PROFILE_ID);
   const [artistCategoryFilter, setArtistCategoryFilter] = useState<ArtistCategoryFilter>('all');
   const [artistSearch, setArtistSearch] = useState<string>('');
@@ -144,7 +144,7 @@ export default function SolistaReservationPage() {
   const [selectedProvince, setSelectedProvince] = useState<SpanishProvince | ''>('');
 
   // P1 ATRIBUCIÓN: hidrata la procedencia y preselecciona el formato que la
-  // landing ya estaba vendiendo. Homologación SSOT → perfil en un único módulo
+  // landing ya estaba vendiendo. Homologación a perfil en un único módulo
   // puro (`landing-attribution`). Parámetro sucio → perfil por defecto, cero
   // excepciones, cero bloqueo de la venta.
   useEffect(() => {
@@ -412,7 +412,7 @@ export default function SolistaReservationPage() {
     setSelectedDate(dateStr);
   };
 
-  // CERO-FACHADAS: emitir rider acústico por contexto (12 W/pax · < 75 dB SPL) antes del depósito.
+  // CERO-FACHADAS: emitir rider acústico por contexto (< 75 dB SPL en residencias) antes del depósito.
   useEffect(() => {
     let cancelled = false;
     if (selectedProvince === '') return;
@@ -486,7 +486,7 @@ export default function SolistaReservationPage() {
         body: JSON.stringify({
           fecha: selectedDate,
           // Contrato canónico: el endpoint resuelve el formato por id y recalcula
-          // el presupuesto con la MISMA aritmética (SSOT + logística). Enviar el
+          // el presupuesto con la misma aritmética (tarifa oficial + logística). Enviar el
           // nombre comercial hacía que el servidor no pudiera homologarlo.
           formato: selectedArtist.id,
           distanciaKm: distance,
@@ -523,15 +523,15 @@ export default function SolistaReservationPage() {
         {/* P1 ATRIBUCIÓN: procedencia verificada de la landing de origen.
             Convierte 488 URLs de SEO en datos de venta auditables. */}
         {attribution.landingSlug && (
-          <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-3xl border border-white/10 bg-[#09090d]/80 px-4 py-3 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#BDBAB3]/40">
-            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500">
+          <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[2px] border border-white/15 bg-[#0D0F14] px-4 py-3 transition-colors duration-200 hover:border-[#E5412D]/50">
+            <span className="spector-mono text-[10px] uppercase tracking-[0.18em] text-[#ADADAD]">
               Origen verificado
             </span>
-            <span className="font-mono text-xs text-[#BDBAB3]">
+            <span className="spector-mono text-xs text-[#F2F2F2]">
               {attribution.cluster}/{attribution.landingSlug}
             </span>
             {attribution.formatId && (
-              <span className="ml-auto rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFEEC8]">
+              <span className="ml-auto rounded-[2px] border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2.5 py-0.5 spector-mono text-[11px] font-semibold text-[#FFEEC8]">
                 Formato aplicado: {selectedArtist.name}
               </span>
             )}
@@ -541,21 +541,21 @@ export default function SolistaReservationPage() {
         {/* POST-PAYMENT CONFIRMATION (P0 #3: funnel → confirmación idempotente) */}
         {depositConfirmStatus !== 'idle' && (
           <div
-            className={`mb-8 p-5 rounded-3xl border backdrop-blur-md flex flex-col sm:flex-row items-start gap-4 shadow-xl ${
+            className={`mb-8 p-5 rounded-[2px] border flex flex-col sm:flex-row items-start gap-4 ${
               depositConfirmStatus === 'confirmed'
                 ? 'bg-[#FFEEC8]/10 border-[#FFEEC8]/40'
                 : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
-                  ? 'bg-[#FF455B]/10 border-[#FF455B]/30'
-                  : 'bg-[#BDBAB3]/10 border-[#BDBAB3]/30'
+                  ? 'bg-[#E5412D]/10 border-[#E5412D]/40'
+                  : 'bg-[#0D0F14] border-white/15'
             }`}
           >
             <div
-              className={`shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center border ${
+              className={`shrink-0 w-11 h-11 rounded-[2px] flex items-center justify-center border ${
                 depositConfirmStatus === 'confirmed'
                   ? 'bg-[#FFEEC8]/15 border-[#FFEEC8]/40 text-[#FFEEC8]'
                   : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
-                    ? 'bg-[#FF455B]/15 border-[#FF455B]/40 text-[#FF455B]'
-                    : 'bg-[#BDBAB3]/15 border-[#BDBAB3]/40 text-[#BDBAB3]'
+                    ? 'bg-[#E5412D]/15 border-[#E5412D]/40 text-[#E5412D]'
+                    : 'bg-[#050609] border-white/15 text-[#F2F2F2]'
               }`}
             >
               {depositConfirmStatus === 'confirmed' ? (
@@ -572,8 +572,8 @@ export default function SolistaReservationPage() {
                   depositConfirmStatus === 'confirmed'
                     ? 'text-[#FFEEC8]'
                     : depositConfirmStatus === 'canceled' || depositConfirmStatus === 'failed'
-                      ? 'text-[#FF455B]'
-                      : 'text-[#BDBAB3]'
+                      ? 'text-[#E5412D]'
+                      : 'text-[#F2F2F2]'
                 }`}
               >
                 {depositConfirmStatus === 'confirmed'
@@ -610,48 +610,50 @@ export default function SolistaReservationPage() {
         )}
 
         {/* HERO TITLE */}
-        <div className="mb-10 text-center sm:mb-12">
-          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#BDBAB3]/30 bg-[#BDBAB3]/10 px-3 py-1 text-[10px] font-mono text-[#FFEEC8] sm:text-xs">
-            <Sparkles size={13} className="shrink-0 text-[#BDBAB3]" />
-            <span className="min-w-0 text-left">SISTEMA OFICIAL DE BLOQUEO DE FECHAS · PRODUCTORA EAR</span>
+        <div className="mb-10 border-b border-white/10 pb-8 text-left sm:mb-12">
+          <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 spector-mono text-[10px] uppercase tracking-[0.14em] text-[#E5412D] sm:text-xs">
+            <Sparkles size={13} className="shrink-0 text-[#E5412D]" />
+            <span className="min-w-0 text-left">Sistema oficial de bloqueo de fechas · Productora EAR</span>
           </div>
-          <h1 className="mb-4 text-2xl font-black leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl md:text-5xl">
-            Reserva Oficial de Artista & <span className="text-[#BDBAB3]">Disponibilidad en Vivo</span>
+          <h1 className="mb-4 text-[34px] sm:text-[52px] lg:text-[68px] font-normal leading-[0.98] tracking-[-0.05em] [overflow-wrap:break-word] text-[#F2F2F2]">
+            Reserva de artista y <span className="text-[#E5412D]">disponibilidad en vivo</span>
           </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Consulta el calendario en tiempo real, bloquea tu fecha con garantía contractual y asegura rider Bose/Shure sin intermediarios ni cancelaciones.
+          <p className="max-w-2xl text-sm leading-relaxed text-[#ADADAD] sm:text-base">
+            Consulta el calendario en tiempo real, bloquea tu fecha con garantía contractual y asegura sonido profesional sin intermediarios ni cancelaciones.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
 
-          {/* LEFT COLUMN: ADVANCED SOTA CALENDAR & LOGISTICS */}
+          {/* LEFT COLUMN: CALENDAR & LOGISTICS */}
           <div className="lg:col-span-7 space-y-8">
 
-            {/* SOTA CALENDAR CONTAINER */}
-            <div className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0C] p-4 shadow-2xl sm:p-8">
+            {/* CALENDAR CONTAINER */}
+            <div className="relative min-w-0 overflow-hidden rounded-[2px] border border-white/15 bg-[#0D0F14] p-4 sm:p-8">
 
               {/* CALENDAR HEADER & MONTH SWITCHER */}
               <div className="mb-6 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
-                <div className="flex min-w-0 items-center gap-2">
-                  <CalendarIcon className="shrink-0 text-[#BDBAB3]" size={22} />
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <CalendarIcon className="shrink-0 text-[#E5412D]" size={22} />
                   <div className="min-w-0">
-                    <h2 className="text-lg font-bold tracking-wide">Calendario de Actuaciones</h2>
-                    <p className="text-xs text-zinc-500 font-mono">Cobertura Territorial: {selectedProvince || 'Selecciona provincia'} · ¿Buscas grupo completo? <a href="/mariachis" className="text-[#BDBAB3] underline">Ver mariachis</a> o <a href="/artistas/edwin-agudelo" className="text-[#BDBAB3] underline">ficha de Edwin Agudelo</a></p>
+                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#F2F2F2]">Calendario de Actuaciones</h2>
+                    <p className="text-xs text-[#ADADAD] spector-mono">Cobertura: {selectedProvince || 'Selecciona provincia'} · <a href="/mariachis" className="text-[#FFEEC8] underline">Ver mariachis</a> o <a href="/artistas/edwin-agudelo" className="text-[#FFEEC8] underline">ficha de Edwin Agudelo</a></p>
                   </div>
                 </div>
 
                 {/* MONTH SELECTOR */}
-                <div className="flex w-full items-center gap-1 rounded-xl border border-white/10 bg-[#111] p-1 text-xs font-mono sm:w-auto">
+                <div className="flex w-full items-center gap-1 rounded-[2px] border border-white/15 bg-[#050609] p-1 text-xs spector-mono sm:w-auto">
                   <button
+                    type="button"
                     onClick={() => setSelectedMonth(11)}
-                    className={`min-h-[40px] flex-1 rounded-lg px-3 py-1.5 transition-all sm:flex-none ${selectedMonth === 11 ? 'bg-[#1B76B8] text-white font-bold shadow' : 'text-zinc-400 hover:text-white'}`}
+                    className={`min-h-[40px] flex-1 rounded-[2px] px-3 py-1.5 transition-colors sm:flex-none cursor-pointer ${selectedMonth === 11 ? 'bg-[#E5412D] text-white font-semibold' : 'text-[#ADADAD] hover:text-white'}`}
                   >
                     Noviembre
                   </button>
                   <button
+                    type="button"
                     onClick={() => setSelectedMonth(12)}
-                    className={`min-h-[40px] flex-1 rounded-lg px-3 py-1.5 transition-all sm:flex-none ${selectedMonth === 12 ? 'bg-[#1B76B8] text-white font-bold shadow' : 'text-zinc-400 hover:text-white'}`}
+                    className={`min-h-[40px] flex-1 rounded-[2px] px-3 py-1.5 transition-colors sm:flex-none cursor-pointer ${selectedMonth === 12 ? 'bg-[#E5412D] text-white font-semibold' : 'text-[#ADADAD] hover:text-white'}`}
                   >
                     Diciembre
                   </button>
@@ -659,27 +661,30 @@ export default function SolistaReservationPage() {
               </div>
 
               {/* DYNAMIC ADVANCED FILTERS BAR */}
-              <div className="mb-6 flex flex-col justify-between gap-3 rounded-xl border border-white/5 bg-[#050505] p-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+              <div className="mb-6 flex flex-col justify-between gap-3 rounded-[2px] border border-white/10 bg-[#050609] p-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="flex items-center gap-2 spector-mono text-xs text-[#ADADAD]">
                   <Filter size={14} className="shrink-0 text-[#FFEEC8]" />
-                  <span>Filtro de Días:</span>
+                  <span>Filtro de días:</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={() => setDayTypeFilter('all')}
-                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${dayTypeFilter === 'all' ? 'bg-white/10 text-white font-bold border border-white/20' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`min-h-[36px] rounded-[2px] px-2.5 py-1 text-[11px] transition-colors sm:text-xs cursor-pointer ${dayTypeFilter === 'all' ? 'bg-white/10 text-white font-semibold border border-white/20' : 'text-[#ADADAD] hover:text-white'}`}
                   >
                     Todos
                   </button>
                   <button
+                    type="button"
                     onClick={() => setDayTypeFilter('weekends')}
-                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${dayTypeFilter === 'weekends' ? 'bg-[#BDBAB3]/20 text-[#7FD4FF] font-bold border border-[#BDBAB3]/30' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`min-h-[36px] rounded-[2px] px-2.5 py-1 text-[11px] transition-colors sm:text-xs cursor-pointer ${dayTypeFilter === 'weekends' ? 'bg-[#E5412D]/20 text-[#FFEEC8] font-semibold border border-[#E5412D]/50' : 'text-[#ADADAD] hover:text-white'}`}
                   >
                     Fines de Semana
                   </button>
                   <button
+                    type="button"
                     onClick={() => setDayTypeFilter('high_demand')}
-                    className={`min-h-[36px] rounded-lg px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${dayTypeFilter === 'high_demand' ? 'bg-amber-500/20 text-amber-400 font-bold border border-amber-500/30' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`min-h-[36px] rounded-[2px] px-2.5 py-1 text-[11px] transition-colors sm:text-xs cursor-pointer ${dayTypeFilter === 'high_demand' ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-semibold border border-[#FFEEC8]/40' : 'text-[#ADADAD] hover:text-white'}`}
                   >
                     Alta Demanda
                   </button>
@@ -688,32 +693,30 @@ export default function SolistaReservationPage() {
 
               {/* BLOCKED DATE ALERT BANNER */}
               <div className="min-h-[0px]">
-                {blockedAlert && <div className="min-h-[68px] mb-6 p-4 rounded-xl bg-[#FF455B]/10 border border-[#FF455B]/30 flex items-start gap-3 animate-in fade-in slide-in-from-top-2">
-                  <AlertCircle className="text-[#FF455B] shrink-0 mt-0.5" size={18} />
+                {blockedAlert && <div className="min-h-[68px] mb-6 p-4 rounded-[2px] bg-[#E5412D]/10 border border-[#E5412D]/40 flex items-start gap-3">
+                  <AlertCircle className="text-[#E5412D] shrink-0 mt-0.5" size={18} />
                   <div className="text-xs">
-                    <strong className="block text-[#FF455B] font-bold mb-0.5">FECHA NO DISPONIBLE</strong>
-                    <span className="text-zinc-300">{blockedAlert}</span>
+                    <strong className="block text-[#E5412D] font-bold mb-0.5">FECHA NO DISPONIBLE</strong>
+                    <span className="text-[#F2F2F2]">{blockedAlert}</span>
                   </div>
                 </div>}
               </div>
 
               {/* CALENDAR WEEKDAYS HEADER */}
-              <div className="mb-2 grid grid-cols-7 gap-1 text-center font-mono text-[10px] font-bold text-zinc-500 sm:gap-2 sm:text-[11px]">
+              <div className="mb-2 grid grid-cols-7 gap-1 text-center spector-mono text-[10px] font-bold text-[#ADADAD] sm:gap-2 sm:text-[11px]">
                 <span>LUN</span>
                 <span>MAR</span>
                 <span>MIÉ</span>
                 <span>JUE</span>
                 <span className="text-[#FFEEC8]">VIE</span>
-                <span className="text-[#BDBAB3]">SÁB</span>
-                <span className="text-[#BDBAB3]">DOM</span>
+                <span className="text-[#F2F2F2]">SÁB</span>
+                <span className="text-[#F2F2F2]">DOM</span>
               </div>
 
-              {/* CALENDAR DAYS GRID — 7 columnas a 360 px sólo funcionan con
-                  gap de 1 y celdas que dejan respirar la etiqueta. */}
+              {/* CALENDAR DAYS GRID */}
               <div className="grid grid-cols-7 gap-1 sm:gap-2">
-                {/* Empty offset days for start of month */}
                 {dayTypeFilter === 'all' && Array.from({ length: firstDayOffset }).map((_, i) => (
-                  <div key={`empty-${i}`} className="h-16 rounded-lg bg-transparent opacity-10 sm:h-16 sm:rounded-xl" />
+                  <div key={`empty-${i}`} className="h-16 rounded-[2px] bg-transparent opacity-10" />
                 ))}
 
                 {filteredDays.map((item) => {
@@ -723,16 +726,17 @@ export default function SolistaReservationPage() {
                   if (item.status === 'blocked') {
                     return (
                       <button
+                        type="button"
                         key={dateStr}
                         onClick={() => handleDateSelect(item)}
                         title="Bloqueado por fianza confirmada"
-                        className="flex h-16 cursor-not-allowed flex-col items-start justify-between rounded-lg border border-[#FF455B]/30 bg-[#FF455B]/5 p-1.5 opacity-90 transition-all hover:bg-[#FF455B]/15 sm:h-16 sm:rounded-xl sm:p-2 relative group"
+                        className="flex h-16 cursor-not-allowed flex-col items-start justify-between rounded-[2px] border border-[#E5412D]/35 bg-[#E5412D]/10 p-1.5 opacity-90 transition-colors hover:bg-[#E5412D]/20 sm:p-2 relative"
                       >
                         <div className="flex w-full items-center justify-between">
-                          <span className="font-mono text-[11px] font-bold text-[#FF455B] sm:text-xs">{item.day}</span>
-                          <Lock size={12} className="text-[#FF455B] shrink-0" />
+                          <span className="spector-mono text-[11px] font-bold text-[#E5412D] sm:text-xs">{item.day}</span>
+                          <Lock size={12} className="text-[#E5412D] shrink-0" />
                         </div>
-                        <span className="text-left text-[8px] font-bold uppercase leading-none tracking-tight text-[#FF455B] sm:text-[9px]">
+                        <span className="text-left text-[8px] font-bold uppercase leading-none tracking-tight text-[#E5412D] sm:text-[9px]">
                           RESERVADO
                         </span>
                       </button>
@@ -742,36 +746,37 @@ export default function SolistaReservationPage() {
                   if (item.status === 'high_demand') {
                     return (
                       <button
+                        type="button"
                         key={dateStr}
                         onClick={() => handleDateSelect(item)}
-                        className={`flex h-16 flex-col items-start justify-between rounded-lg border p-1.5 transition-all sm:h-16 sm:rounded-xl sm:p-2 relative ${isSelected
-                          ? 'bg-[#1B76B8] border-white text-white shadow-[0_0_20px_rgba(37,141,205,0.5)] scale-[1.03] z-10'
-                          : 'border-amber-500/30 bg-amber-500/5 hover:border-amber-400 text-zinc-200'
+                        className={`flex h-16 flex-col items-start justify-between rounded-[2px] border p-1.5 transition-colors sm:p-2 relative cursor-pointer ${isSelected
+                          ? 'bg-[#E5412D] border-white text-white z-10'
+                          : 'border-[#FFEEC8]/35 bg-[#FFEEC8]/5 hover:border-[#FFEEC8] text-[#F2F2F2]'
                           }`}
                       >
                         <div className="flex w-full items-center justify-between">
-                          <span className={`font-mono text-[11px] font-bold sm:text-xs ${isSelected ? 'text-white' : 'text-amber-400'}`}>{item.day}</span>
-                          <Sparkles size={11} className={`shrink-0 ${isSelected ? 'text-white' : 'text-amber-400'}`} />
+                          <span className={`spector-mono text-[11px] font-bold sm:text-xs ${isSelected ? 'text-white' : 'text-[#FFEEC8]'}`}>{item.day}</span>
+                          <Sparkles size={11} className={`shrink-0 ${isSelected ? 'text-white' : 'text-[#FFEEC8]'}`} />
                         </div>
-                        <span className={`text-left text-[8px] font-bold uppercase leading-none tracking-tight sm:text-[9px] ${isSelected ? 'text-white' : 'text-amber-400/90'}`}>
+                        <span className={`text-left text-[8px] font-bold uppercase leading-none tracking-tight sm:text-[9px] ${isSelected ? 'text-white' : 'text-[#FFEEC8]'}`}>
                           ÚLTIMO CUPO
                         </span>
                       </button>
                     );
                   }
 
-                  // Default Available
                   return (
                     <button
+                      type="button"
                       key={dateStr}
                       onClick={() => handleDateSelect(item)}
-                      className={`flex h-16 flex-col items-start justify-between rounded-lg border p-1.5 transition-all sm:h-16 sm:rounded-xl sm:p-2 ${isSelected
-                        ? 'bg-[#1B76B8] border-white text-white shadow-[0_0_20px_rgba(37,141,205,0.5)] scale-[1.03] z-10'
-                        : 'border-white/10 bg-[#050505] hover:border-[#BDBAB3]/50 text-zinc-300 hover:text-white'
+                      className={`flex h-16 flex-col items-start justify-between rounded-[2px] border p-1.5 transition-colors sm:p-2 cursor-pointer ${isSelected
+                        ? 'bg-[#E5412D] border-white text-white z-10'
+                        : 'border-white/10 bg-[#050609] hover:border-[#E5412D]/60 text-[#F2F2F2]'
                         }`}
                     >
-                      <span className="font-mono text-[11px] font-bold sm:text-xs">{item.day}</span>
-                      <span className={`text-[8px] uppercase leading-none tracking-tight sm:text-[9px] ${isSelected ? 'text-white font-bold' : 'text-zinc-500'}`}>
+                      <span className="spector-mono text-[11px] font-bold sm:text-xs">{item.day}</span>
+                      <span className={`text-[8px] uppercase leading-none tracking-tight sm:text-[9px] ${isSelected ? 'text-white font-bold' : 'text-[#ADADAD]'}`}>
                         DISPONIBLE
                       </span>
                     </button>
@@ -780,55 +785,54 @@ export default function SolistaReservationPage() {
               </div>
 
               {/* CALENDAR LEGEND */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mt-6 pt-4 border-t border-white/10 text-[11px] font-mono text-zinc-400">
+              <div className="flex flex-wrap items-center justify-between gap-4 mt-6 pt-4 border-t border-white/10 text-[11px] spector-mono text-[#ADADAD]">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#BDBAB3]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#F2F2F2]" />
                   <span>Disponible</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8]" />
                   <span>Alta Demanda</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF455B]" />
-                  <span>Bloqueado (Ej: 25-26 Sept)</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#E5412D]" />
+                  <span>Bloqueado</span>
                 </div>
               </div>
             </div>
 
-            {/* S-CLASS VALIDATED MULTI-ARTIST DIRECTORY */}
-            <div className="min-w-0 space-y-6 rounded-2xl border border-white/10 bg-[#0A0A0C] p-4 sm:p-8">
+            {/* MULTI-ARTIST DIRECTORY */}
+            <div className="min-w-0 space-y-6 rounded-[2px] border border-white/15 bg-[#0D0F14] p-4 sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
                 <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white sm:text-base">
-                    <Music size={18} className="shrink-0 text-[#BDBAB3]" /> Catálogo de Artistas & Formatos Homologados
+                  <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.04em] text-white sm:text-base">
+                    <Music size={18} className="shrink-0 text-[#E5412D]" /> Catálogo de Artistas y Formatos
                   </h3>
-                  <p className="mt-0.5 text-xs text-zinc-400 font-sans">
-                    Selecciona tu formato escénico. Precios oficiales con rider técnico Bose/Shure incluido.
+                  <p className="mt-0.5 text-xs text-[#ADADAD]">
+                    Selecciona tu formato escénico. Tarifas oficiales con sonido profesional incluido.
                   </p>
                 </div>
-                {/* Search input */}
                 <div className="relative w-full min-w-0 sm:max-w-[220px] sm:flex-1">
-                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ADADAD]" />
                   <input
                     type="text"
                     value={artistSearch}
                     onChange={(e) => setArtistSearch(e.target.value)}
                     placeholder="Buscar artista, repertorio..."
-                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-black/60 py-2 pl-9 pr-3 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#BDBAB3]"
+                    className="min-h-[44px] w-full rounded-[2px] border border-white/15 bg-[#050609] py-2 pl-9 pr-3 text-xs text-white placeholder:text-[#ADADAD]/60 focus:outline-none focus:border-[#E5412D]"
                   />
                 </div>
               </div>
 
-              {/* Category Filter Pills */}
               <div className="flex flex-wrap gap-2">
                 {ARTIST_CATEGORY_FILTERS.map((tab) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setArtistCategoryFilter(tab.id)}
-                    className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-mono transition-all ${artistCategoryFilter === tab.id
-                      ? 'bg-[#1B76B8] text-white font-bold shadow-[0_0_15px_rgba(37,141,205,0.4)]'
-                      : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
+                    className={`min-h-[40px] rounded-[2px] px-3 py-1.5 text-xs spector-mono transition-colors cursor-pointer ${artistCategoryFilter === tab.id
+                      ? 'bg-[#E5412D] text-white font-semibold'
+                      : 'border border-white/15 bg-[#050609] text-[#ADADAD] hover:text-white'
                       }`}
                   >
                     {tab.label}
@@ -836,7 +840,6 @@ export default function SolistaReservationPage() {
                 ))}
               </div>
 
-              {/* Artist Grid */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {filteredArtists.map((artist) => {
                   const isSelected = selectedArtistId === artist.id;
@@ -844,59 +847,60 @@ export default function SolistaReservationPage() {
                     <div
                       key={artist.id}
                       onClick={() => setSelectedArtistId(artist.id)}
-                      className={`relative rounded-xl border p-4 transition-all cursor-pointer flex flex-col justify-between group ${isSelected
-                        ? 'bg-[#BDBAB3]/15 border-[#BDBAB3] shadow-[0_0_25px_rgba(37,141,205,0.3)] ring-1 ring-[#BDBAB3]'
-                        : 'bg-[#050505] border-white/10 hover:border-white/20'
+                      className={`relative rounded-[2px] border p-4 transition-colors cursor-pointer flex flex-col justify-between group ${isSelected
+                        ? 'bg-[#E5412D]/10 border-[#E5412D]'
+                        : 'bg-[#050609] border-white/15 hover:border-white/30'
                         }`}
                     >
                       <div className="flex gap-3 items-start">
                         <img
                           src={artist.img}
                           alt={artist.name}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-white/10 shrink-0"
+                          width={64}
+                          height={64}
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-[2px] object-cover border border-white/15 shrink-0"
                         />
                         <div className="flex-1 min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center justify-between gap-1">
-                            <span className="max-w-full truncate text-[9px] font-mono px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#FFEEC8] uppercase">
+                            <span className="max-w-full truncate text-[9px] spector-mono px-2 py-0.5 rounded-[2px] bg-[#0D0F14] border border-white/10 text-[#FFEEC8] uppercase">
                               {artist.badge}
                             </span>
-                            <div className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-amber-400">
+                            <div className="flex shrink-0 items-center gap-1 spector-mono text-[11px] text-[#FFEEC8]">
                               <Star size={11} fill="currentColor" />
                               <span className="whitespace-nowrap">{artist.rating} ({artist.reviews})</span>
                             </div>
                           </div>
-                          <h4 className="font-bold text-sm text-white truncate group-hover:text-[#FFEEC8] transition-colors">
+                          <h4 className="font-semibold text-sm text-white truncate group-hover:text-[#FFEEC8] transition-colors">
                             {artist.name}
                           </h4>
-                          <p className="text-[10px] text-zinc-400 font-mono truncate">
+                          <p className="text-[10px] text-[#ADADAD] spector-mono truncate">
                             {artist.role}
                           </p>
                         </div>
                       </div>
 
-                      <p className="text-xs text-zinc-300 mt-3 line-clamp-2 font-light">
+                      <p className="text-xs text-[#F2F2F2]/80 mt-3 line-clamp-2">
                         {artist.description}
                       </p>
 
-                      {/* Repertoire tags */}
                       <div className="flex flex-wrap gap-1 mt-2.5">
                         {artist.repertoire.slice(0, 3).map((rep, idx) => (
-                          <span key={idx} className="text-[9px] font-mono bg-black/60 px-1.5 py-0.5 rounded text-zinc-400 border border-white/5">
+                          <span key={idx} className="text-[9px] spector-mono bg-[#0D0F14] px-1.5 py-0.5 rounded-[2px] text-[#ADADAD] border border-white/10">
                             {rep}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
                         <div className="min-w-0">
-                          <span className="text-[10px] font-mono text-zinc-500 uppercase block">Tarifa Oficial</span>
-                          <span className="whitespace-nowrap text-sm font-bold font-mono text-[#FFEEC8]">Desde {artist.baseRate.toFixed(2)} €</span>
+                          <span className="text-[10px] spector-mono text-[#ADADAD] uppercase block">Tarifa Oficial</span>
+                          <span className="whitespace-nowrap text-sm font-bold spector-mono text-[#FFEEC8]">Desde {artist.baseRate.toFixed(2)} €</span>
                         </div>
                         <button
                           type="button"
-                          className={`flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-mono font-bold transition-all ${isSelected
-                            ? 'bg-[#1B76B8] text-white shadow'
-                            : 'bg-white/5 text-zinc-300 group-hover:bg-white/10'
+                          className={`flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[2px] px-3 py-1.5 text-xs spector-mono font-semibold transition-colors cursor-pointer ${isSelected
+                            ? 'bg-[#E5412D] text-white'
+                            : 'border border-white/15 bg-[#0D0F14] text-[#F2F2F2] group-hover:border-[#E5412D]'
                             }`}
                         >
                           {isSelected ? (
@@ -916,17 +920,17 @@ export default function SolistaReservationPage() {
             </div>
 
             {/* CALCULATOR PANEL */}
-            <div className="min-w-0 rounded-2xl border border-white/10 bg-[#0A0A0C] p-4 sm:p-8">
+            <div className="min-w-0 rounded-[2px] border border-white/15 bg-[#0D0F14] p-4 sm:p-8">
               <div className="mb-6 flex items-center gap-2">
-                <Calculator className="shrink-0 text-[#FFEEC8]" size={20} />
-                <h2 className="min-w-0 text-lg font-bold leading-tight tracking-wide">Configuración Logística y Horaria</h2>
+                <Calculator className="shrink-0 text-[#E5412D]" size={20} />
+                <h2 className="min-w-0 text-lg font-semibold leading-tight tracking-[-0.02em]">Configuración Logística y Horaria</h2>
               </div>
 
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <label className="flex items-center justify-between text-sm text-zinc-300">
-                    <span className="flex items-center gap-2"><MapPin size={16} className="text-zinc-500" /> Distancia desde Méntrida (Toledo)</span>
-                    <span className="font-mono text-[#BDBAB3]">{distance} km</span>
+                  <label className="flex items-center justify-between text-sm text-[#F2F2F2]">
+                    <span className="flex items-center gap-2"><MapPin size={16} className="text-[#ADADAD]" /> Distancia desde Méntrida (Toledo)</span>
+                    <span className="spector-mono text-[#FFEEC8]">{distance} km</span>
                   </label>
                   <input
                     type="range"
@@ -935,28 +939,28 @@ export default function SolistaReservationPage() {
                     step="10"
                     value={distance}
                     onChange={(e) => setDistance(Number(e.target.value))}
-                    className="w-full accent-[#BDBAB3]"
+                    className="w-full accent-[#E5412D]"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Los primeros 50 km son gratuitos. Exceso a 0,50 €/km.</p>
+                  <p className="text-[11px] text-[#ADADAD] spector-mono">Los primeros {FREE_KM} km están incluidos. Exceso a {KM_RATE.toFixed(2).replace('.', ',')} €/km.</p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-sm text-zinc-300">
-                    <Clock size={16} className="text-zinc-500" /> Hora estimada de finalización
+                  <label className="flex items-center gap-2 text-sm text-[#F2F2F2]">
+                    <Clock size={16} className="text-[#ADADAD]" /> Hora estimada de finalización
                   </label>
                   <input
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
+                    className="w-full bg-[#050609] border border-white/15 rounded-[2px] px-4 py-2 text-white focus:outline-none focus:border-[#E5412D] font-mono text-sm"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Finalizaciones post 01:00 AM requieren suplemento de pernoctación.</p>
+                  <p className="text-[11px] text-[#ADADAD] spector-mono">Finalizaciones de madrugada requieren suplemento de pernoctación (+{HOTEL_FEE} €).</p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="flex items-center justify-between text-sm text-zinc-300">
-                    <span className="flex items-center gap-2"><Music size={16} className="text-zinc-500" /> Nº de invitados (aforo acústico)</span>
-                    <span className="font-mono text-[#BDBAB3]">{guestCount} pax</span>
+                  <label className="flex items-center justify-between text-sm text-[#F2F2F2]">
+                    <span className="flex items-center gap-2"><Music size={16} className="text-[#ADADAD]" /> Nº de invitados (aforo acústico)</span>
+                    <span className="spector-mono text-[#FFEEC8]">{guestCount} pax</span>
                   </label>
                   <input
                     type="range"
@@ -965,19 +969,19 @@ export default function SolistaReservationPage() {
                     step="10"
                     value={guestCount}
                     onChange={(e) => setGuestCount(Number(e.target.value))}
-                    className="w-full accent-[#BDBAB3]"
+                    className="w-full accent-[#E5412D]"
                   />
-                  <p className="text-[11px] text-zinc-500 font-mono">Potencia acústica recomendada para el aforo seleccionado.</p>
+                  <p className="text-[11px] text-[#ADADAD] spector-mono">Cobertura acústica ajustada al aforo seleccionado.</p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-sm text-zinc-300">
-                    <MapPin size={16} className="text-zinc-500" /> Contexto del evento
+                  <label className="flex items-center gap-2 text-sm text-[#F2F2F2]">
+                    <MapPin size={16} className="text-[#ADADAD]" /> Contexto del evento
                   </label>
                   <select
                     value={venueType}
                     onChange={(e) => setVenueType(e.target.value as VenueType)}
-                    className="w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
+                    className="w-full bg-[#050609] border border-white/15 rounded-[2px] px-4 py-2 text-white focus:outline-none focus:border-[#E5412D] font-mono text-sm"
                   >
                     <option value="SALON_BODA">Salón de boda</option>
                     <option value="FINCA_EXTERIOR">Finca / Exterior</option>
@@ -988,8 +992,8 @@ export default function SolistaReservationPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <label htmlFor="solista-province" className="flex items-center gap-2 text-sm text-zinc-300">
-                    <MapPin size={16} className="text-zinc-500" /> Provincia del evento
+                  <label htmlFor="solista-province" className="flex items-center gap-2 text-sm text-[#F2F2F2]">
+                    <MapPin size={16} className="text-[#ADADAD]" /> Provincia del evento
                   </label>
                   <select
                     id="solista-province"
@@ -998,7 +1002,7 @@ export default function SolistaReservationPage() {
                       const next = ALL_SPANISH_PROVINCES.find((p) => p === e.target.value);
                       setSelectedProvince(next ?? '');
                     }}
-                    className="w-full max-w-full bg-[#111] border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#BDBAB3] font-mono text-sm"
+                    className="w-full max-w-full bg-[#050609] border border-white/15 rounded-[2px] px-4 py-2 text-white focus:outline-none focus:border-[#E5412D] font-mono text-sm"
                   >
                     <option value="">Selecciona provincia…</option>
                     {ALL_SPANISH_PROVINCES.map((province) => (
@@ -1009,65 +1013,65 @@ export default function SolistaReservationPage() {
               </div>
             </div>
 
-            {/* CERO-FACHADAS: RIDER ACÚSTICO POR CONTEXTO (Ley 37/2003) */}
-            <div className="bg-[#0A0A0C] border border-[#BDBAB3]/40 rounded-2xl p-6 sm:p-8">
-              <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
-                <ShieldCheck size={16} className="text-[#BDBAB3]" /> Rider Acústico por Contexto <span className="font-mono text-[#FFEEC8]">(Ley 37/2003)</span>
+            {/* RIDER ACÚSTICO POR CONTEXTO (Ley 37/2003) */}
+            <div className="bg-[#0D0F14] border border-white/15 rounded-[2px] p-6 sm:p-8">
+              <h3 className="text-sm font-semibold text-white uppercase tracking-[0.08em] mb-4 flex items-center gap-2">
+                <ShieldCheck size={16} className="text-[#E5412D]" /> Perfil Acústico por Contexto <span className="spector-mono text-[#FFEEC8]">(Ley 37/2003)</span>
               </h3>
               {acousticLoading && !acousticRider && (
-                <p className="text-xs text-zinc-300 font-mono animate-pulse">Calculando presión sonora y sistema recomendado…</p>
+                <p className="text-xs text-[#ADADAD] spector-mono animate-pulse">Calculando presión sonora y sistema recomendado…</p>
               )}
               {acousticRider && (
                 <div className="space-y-3">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-zinc-400">Potencia total</span>
-                    <span className="font-mono text-white">{acousticRider.totalWatts} W</span>
+                    <span className="text-[#ADADAD]">Potencia total</span>
+                    <span className="spector-mono text-white">{acousticRider.totalWatts} W</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-zinc-400">Sistema recomendado</span>
-                    <span className="font-mono text-[#FFEEC8]">{acousticRider.recommendedSystem}</span>
+                    <span className="text-[#ADADAD]">Sistema recomendado</span>
+                    <span className="spector-mono text-[#FFEEC8]">{acousticRider.recommendedSystem}</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-zinc-400">Límite SPL</span>
-                    <span className={`font-mono ${acousticRider.isVimumeCompliant ? 'text-emerald-400' : 'text-amber-400'}`}>
+                    <span className="text-[#ADADAD]">Límite SPL</span>
+                    <span className={`spector-mono ${acousticRider.isVimumeCompliant ? 'text-emerald-400' : 'text-[#FFEEC8]'}`}>
                       {acousticRider.maxDecibelsSPL} dB
                     </span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-zinc-400">Cumplimiento VIMUME</span>
-                    <span className="font-mono text-xs">{acousticRider.isVimumeCompliant ? '✅ < 75 dB SPL' : 'Contexto estándar'}</span>
+                    <span className="text-[#ADADAD]">Cumplimiento VIMUME</span>
+                    <span className="spector-mono text-xs">{acousticRider.isVimumeCompliant ? '< 75 dB SPL' : 'Contexto estándar'}</span>
                   </div>
                   {acousticRider.requiresAccommodation && (
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-zinc-400">Pernoctación</span>
-                      <span className="font-mono text-amber-400">Incluida (+80 €)</span>
+                      <span className="text-[#ADADAD]">Pernoctación</span>
+                      <span className="spector-mono text-[#FFEEC8]">Incluida (+{HOTEL_FEE} €)</span>
                     </div>
                   )}
                   <div className="pt-2 border-t border-white/10">
-                    <span className="text-[10px] text-zinc-500 font-mono break-all">Referencia verificada: {acousticRider.sha256.slice(0, 12)}</span>
+                    <span className="text-[10px] text-[#ADADAD] spector-mono break-all">Referencia verificada: {acousticRider.sha256.slice(0, 12)}</span>
                   </div>
                 </div>
               )}
             </div>
 
             {/* SPECS PANEL */}
-            <div className="bg-[#050505] border border-white/5 rounded-2xl p-6 sm:p-8">
-              <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 flex items-center gap-2">
-                <Music size={16} /> Equipo de Sonido Profesional Incluido
+            <div className="bg-[#0D0F14] border border-white/15 rounded-[2px] p-6 sm:p-8">
+              <h3 className="text-sm font-semibold text-[#ADADAD] uppercase tracking-[0.08em] mb-6 flex items-center gap-2">
+                <Music size={16} className="text-[#E5412D]" /> Equipo de Sonido Profesional Incluido
               </h3>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3] mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#E5412D] mt-2 shrink-0" />
                   <div>
                     <strong className="block text-sm text-white">Sistemas Bose F1 / S1 Pro</strong>
-                    <span className="text-xs text-zinc-500">Presión acústica limpia de sonido calibrado. Cobertura uniforme sin distorsión armónica.</span>
+                    <span className="text-xs text-[#ADADAD]">Cobertura uniforme en salón y exteriores con máxima claridad vocal.</span>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#BDBAB3] mt-2 shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#E5412D] mt-2 shrink-0" />
                   <div>
                     <strong className="block text-sm text-white">Microfonía Shure Beta 87A / Axient RF</strong>
-                    <span className="text-xs text-zinc-500">Captura vocal de grado estudio en entornos de directo. Cero acoples.</span>
+                    <span className="text-xs text-[#ADADAD]">Captura vocal nítida en directo y sin acoples.</span>
                   </div>
                 </li>
               </ul>
@@ -1076,38 +1080,40 @@ export default function SolistaReservationPage() {
 
           {/* RIGHT COLUMN: SUMMARY & CHECKOUT */}
           <div className="lg:col-span-5">
-            <div className="min-w-0 rounded-2xl border border-[#BDBAB3]/30 bg-[#0A0A0C] p-4 shadow-[0_0_50px_rgba(37,141,205,0.05)] sm:p-8 lg:sticky lg:top-24">
+            <div className="min-w-0 rounded-[2px] border border-white/15 bg-[#0D0F14] p-4 sm:p-8 lg:sticky lg:top-24">
 
               {/* SELECTED ARTIST PREVIEW CARD */}
-              <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#BDBAB3]/30 bg-[#111] p-4">
+              <div className="mb-4 flex items-center gap-3 rounded-[2px] border border-white/15 bg-[#050609] p-4">
                 <img
                   src={selectedArtist.img}
                   alt={selectedArtist.name}
-                  className="w-12 h-12 rounded-lg object-cover border border-[#BDBAB3]/40 shrink-0"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-[2px] object-cover border border-white/15 shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[9px] font-mono text-[#FFEEC8] uppercase block">
+                  <span className="text-[9px] spector-mono text-[#FFEEC8] uppercase block">
                     {selectedArtist.badge}
                   </span>
                   <strong className="block truncate text-sm text-white">
                     {selectedArtist.name}
                   </strong>
-                  <span className="text-[10px] font-mono text-zinc-400 block">
+                  <span className="text-[10px] spector-mono text-[#ADADAD] block">
                     {selectedArtist.role} · Base {selectedArtist.baseRate.toFixed(2)} €
                   </span>
                 </div>
               </div>
 
               {/* SELECTED DATE CARD */}
-              <div className="bg-[#111] border border-white/10 rounded-xl p-4 mb-6 space-y-3">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">
+              <div className="bg-[#050609] border border-white/15 rounded-[2px] p-4 mb-6 space-y-3">
+                <span className="text-[10px] spector-mono text-[#ADADAD] uppercase tracking-wider block">
                   Fecha Seleccionada para Bloqueo:
                 </span>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#BDBAB3]" />
+                  <CheckCircle2 size={16} className="text-[#E5412D]" />
                   <strong className="text-sm text-white capitalize">{formattedSelectedDate}</strong>
                 </div>
-                <label className="block text-[11px] font-mono text-zinc-400">
+                <label className="block text-[11px] spector-mono text-[#ADADAD]">
                   Elegir fecha exacta:
                   <input
                     id="solista-date-input"
@@ -1123,7 +1129,7 @@ export default function SolistaReservationPage() {
                         if (m >= 1 && m <= 12) setSelectedMonth(m);
                       }
                     }}
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#050505] px-3 py-2 text-xs text-white focus:border-[#FFEEC8] focus:outline-none"
+                    className="mt-1.5 w-full rounded-[2px] border border-white/15 bg-[#0D0F14] px-3 py-2 text-xs text-white focus:border-[#E5412D] focus:outline-none"
                   />
                 </label>
               </div>
@@ -1131,37 +1137,37 @@ export default function SolistaReservationPage() {
               {/* BUDGET BREAKDOWN */}
               <div className="mb-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="min-w-0 text-zinc-400">Tarifa Base ({selectedArtist.name})</span>
-                  <span className="shrink-0 whitespace-nowrap font-mono text-white">{BASE_RATE.toFixed(2)} €</span>
+                  <span className="min-w-0 text-[#ADADAD]">Tarifa Base ({selectedArtist.name})</span>
+                  <span className="shrink-0 whitespace-nowrap spector-mono text-white">{BASE_RATE.toFixed(2)} €</span>
                 </div>
 
                 {logisticsCost > 0 && (
-                  <div className="animate-in fade-in flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="min-w-0 text-zinc-400">Logística ({distance - FREE_KM} km extra)</span>
-                    <span className="shrink-0 whitespace-nowrap font-mono text-white">+{logisticsCost.toFixed(2)} €</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="min-w-0 text-[#ADADAD]">Logística ({distance - FREE_KM} km extra)</span>
+                    <span className="shrink-0 whitespace-nowrap spector-mono text-white">+{logisticsCost.toFixed(2)} €</span>
                   </div>
                 )}
 
                 {requiresHotel && (
-                  <div className="animate-in fade-in flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="flex min-w-0 items-center gap-1 text-zinc-400">Suplemento Hotelero</span>
-                    <span className="shrink-0 whitespace-nowrap font-mono text-white">+{hotelCost.toFixed(2)} €</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="flex min-w-0 items-center gap-1 text-[#ADADAD]">Suplemento Hotelero</span>
+                    <span className="shrink-0 whitespace-nowrap spector-mono text-white">+{hotelCost.toFixed(2)} €</span>
                   </div>
                 )}
 
                 <div className="flex flex-wrap items-end justify-between gap-2 border-t border-white/10 pt-4">
-                  <span className="min-w-0 text-sm text-zinc-400">Presupuesto Estimado</span>
-                  <span className="shrink-0 whitespace-nowrap font-mono text-2xl font-bold text-[#FFEEC8]">{totalCost.toFixed(2)} €</span>
+                  <span className="min-w-0 text-sm text-[#ADADAD]">Presupuesto Estimado</span>
+                  <span className="shrink-0 whitespace-nowrap spector-mono text-2xl font-bold text-[#FFEEC8]">{totalCost.toFixed(2)} €</span>
                 </div>
               </div>
 
               {/* DEPOSIT CARD */}
-              <div className="mb-8 rounded-xl border border-[#BDBAB3]/20 bg-[#050505] p-4 sm:p-5">
+              <div className="mb-8 rounded-[2px] border border-white/15 bg-[#050609] p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <span className="min-w-0 text-sm font-bold text-white">Señal de Reserva (50 % deducible)</span>
-                  <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[#BDBAB3]">{DEPOSIT.toFixed(2)} €</span>
+                  <span className="min-w-0 text-sm font-semibold text-white">Señal de Reserva (50 % deducible)</span>
+                  <span className="shrink-0 whitespace-nowrap spector-mono font-bold text-[#FFEEC8]">{DEPOSIT.toFixed(2)} €</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-zinc-400">
+                <p className="text-[11px] leading-relaxed text-[#ADADAD]">
                   Pago seguro oficial vía Stripe. El abono de esta señal del 50 % formaliza el bloqueo exclusivo de tu fecha en nuestro calendario oficial. <strong className="text-white">100 % deducible del importe total:</strong> los {DEPOSIT.toFixed(2)} € se descuentan íntegros de la liquidación final el día del evento.
                 </p>
               </div>
@@ -1174,12 +1180,12 @@ export default function SolistaReservationPage() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.5 }}
                   >
-                    <div className="bg-[#BDBAB3]/10 border border-[#BDBAB3]/30 p-4 rounded-xl">
+                    <div className="bg-[#050609] border border-[#FFEEC8]/40 p-4 rounded-[2px]">
                       <div className="flex items-start gap-3">
-                        <ShieldCheck className="text-[#BDBAB3] shrink-0 mt-0.5" size={18} />
+                        <ShieldCheck className="text-[#FFEEC8] shrink-0 mt-0.5" size={18} />
                         <div className="text-xs">
-                          <strong className="block text-[#BDBAB3] font-bold mb-0.5 uppercase tracking-widest">Garantía de Match Bilateral</strong>
-                          <span className="text-zinc-300">El 85% de las fincas en esta zona exigen limitación acústica. Nuestro equipo técnico asegura el cumplimiento normativo.</span>
+                          <strong className="block text-[#FFEEC8] font-bold mb-0.5 uppercase tracking-wider">Garantía de Cobertura Acústica</strong>
+                          <span className="text-[#ADADAD]">El 85 % de las fincas en esta zona exigen limitación sonora. Nuestro equipo técnico asegura el cumplimiento normativo.</span>
                         </div>
                       </div>
                     </div>
@@ -1201,22 +1207,22 @@ export default function SolistaReservationPage() {
                   type="button"
                   onClick={handleDepositCheckout}
                   disabled={depositLoading}
-                  className="mb-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B76B8] px-4 py-4 text-center text-xs font-bold leading-tight tracking-wide text-white shadow-[0_0_20px_rgba(37,141,205,0.3)] transition-all hover:scale-[1.02] hover:bg-[#155E90] active:scale-[0.98] disabled:bg-[#155E90] disabled:opacity-100 disabled:cursor-not-allowed sm:text-sm"
+                  className="mb-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-4 py-4 text-center text-xs font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#c93523] disabled:opacity-60 disabled:cursor-not-allowed sm:text-sm cursor-pointer"
                 >
                   {depositLoading ? 'Asegurando bloqueo exclusivo…' : `RESERVAR FECHA (${DEPOSIT.toFixed(0)} € · 50 % DEDUCIBLE)`} <ArrowRight size={18} className="shrink-0" />
                 </button>
               </div>
 
-              {depositError && <p className="mb-4 min-h-[20px] font-mono text-xs text-[#FF455B]">{depositError}</p>}
+              {depositError && <p className="mb-4 min-h-[20px] spector-mono text-xs text-[#E5412D]">{depositError}</p>}
 
-              {/* DIRECT CONTACT BUTTONS — apilados a ancho completo en móvil */}
+              {/* DIRECT CONTACT BUTTONS */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <SovereignWhatsAppButton url={whatsappUrl} providerName="Edwin Agudelo" category="Solista" estimatedTotal={totalCost} className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#25D366]/30 bg-[#25D366]/10 py-3 text-xs font-bold text-[#25D366] transition-colors hover:bg-[#25D366]/20">
+                <SovereignWhatsAppButton url={whatsappUrl} providerName="Edwin Agudelo" category="Solista" estimatedTotal={totalCost} className="flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-emerald-500/35 bg-emerald-500/10 py-3 text-xs font-semibold text-emerald-400 transition-colors hover:bg-emerald-500/20">
                   <MessageCircle size={14} className="shrink-0" /> WhatsApp
                 </SovereignWhatsAppButton>
                 <a
                   href="tel:+34693693048"
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-3 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-white/15 bg-[#050609] py-3 text-xs font-semibold text-white transition-colors hover:border-[#E5412D]"
                 >
                   <Phone size={14} className="shrink-0" /> Llamar
                 </a>

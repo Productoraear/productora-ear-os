@@ -635,7 +635,7 @@ export default function PresupuestoExperienceShell({
                       }
                     />
                   </div>
-                  <h3 className="font-syne text-base font-bold text-white">
+                  <h3 className="font-sans text-base font-semibold tracking-[-0.02em] text-white">
                     {opt.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-zinc-300">

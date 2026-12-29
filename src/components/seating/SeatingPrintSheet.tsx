@@ -668,7 +668,7 @@ export default function SeatingPrintSheet({ plan, shapeLabel }: SeatingPrintShee
   return (
     <div className="seating-print-sheet hidden bg-white p-8 text-black print:block">
       <header className="mb-4 border-b-2 border-black pb-2">
-        <h2 className="font-syne text-xl font-black tracking-tight">
+        <h2 className="font-sans text-xl font-bold tracking-[-0.02em]">
           Plano de mesas · {plan.eventName || 'Evento sin nombre'}
         </h2>
         <p className="mt-1 text-[10px] tracking-wider text-neutral-800">

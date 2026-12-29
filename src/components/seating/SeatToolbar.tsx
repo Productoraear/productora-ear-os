@@ -80,6 +80,7 @@ export interface SeatToolbarProps {
   readonly onToggleLock: (id: string) => void;
   readonly onDuplicate: () => void;
   readonly onRemove: () => void;
+  readonly onFocusTable?: (id: string) => void;
   readonly onDeselect: () => void;
 }
 
@@ -123,11 +124,13 @@ function ToolbarHeader({
   selection,
   onToggleLock,
   onDuplicate,
+  onFocusTable,
   onDeselect,
 }: {
   readonly selection: SelectionDescriptor;
   readonly onToggleLock: (id: string) => void;
   readonly onDuplicate: () => void;
+  readonly onFocusTable?: (id: string) => void;
   readonly onDeselect: () => void;
 }) {
   return (
@@ -137,9 +140,9 @@ function ToolbarHeader({
           ? `${selection.selectedCount} elementos`
           : selection.kind === 'table'
             ? 'Mesa seleccionada'
-            : 'Elemento CAD'}
+            : 'Elemento del plano'}
       </span>
-      <span className="font-syne text-sm font-black uppercase tracking-tight text-white">{selection.label}</span>
+      <span className="font-sans text-sm font-bold tracking-[-0.02em] text-white">{selection.label}</span>
       <span
         data-testid="seating-active-layer"
         className="inline-flex items-center gap-1 rounded-md border border-[#FFEEC8]/35 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#FFEEC8]"
@@ -154,6 +157,16 @@ function ToolbarHeader({
       ) : null}
 
       <div className="ml-auto flex flex-wrap items-center gap-1.5">
+        {selection.kind === 'table' && onFocusTable !== undefined ? (
+          <button
+            type="button"
+            onClick={() => onFocusTable(selection.id)}
+            data-testid="seating-toolbar-focus-table"
+            className="inline-flex items-center gap-1 rounded-[2px] bg-[#E5412D] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#c93523] cursor-pointer"
+          >
+            Ordenar / Gestionar mesa
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={() => onToggleLock(selection.id)}
@@ -443,28 +456,29 @@ export default function SeatToolbar({
   onToggleLock,
   onDuplicate,
   onRemove,
+  onFocusTable,
   onDeselect,
 }: SeatToolbarProps) {
   if (selection === null) {
     return (
       <section
         aria-live="polite"
-        className="rounded-2xl border border-white/[0.10] bg-white/[0.02] px-4 py-3 print:hidden"
+        className="rounded-[2px] border border-white/15 bg-[#0D0F14] px-4 py-3 print:hidden"
       >
-        <p className="text-xs text-[#8E8A80]">
-          Selecciona uno o varios elementos (arrastre marquee o Shift+Clic) para rotar, escalar, bloquear,
-          duplicar o cambiar su capa CAD.
+        <p className="text-xs text-[#ADADAD]">
+          Selecciona una mesa para abrir el modo enfoque o gestiona rotación, escala, bloqueo y capa del elemento.
         </p>
       </section>
     );
   }
 
   return (
-    <section aria-live="polite" className="space-y-4 rounded-2xl border border-white/[0.10] bg-[#0A0A0E] p-4 print:hidden">
+    <section aria-live="polite" className="space-y-4 rounded-[2px] border border-white/15 bg-[#0D0F14] p-4 print:hidden">
       <ToolbarHeader
         selection={selection}
         onToggleLock={onToggleLock}
         onDuplicate={onDuplicate}
+        onFocusTable={onFocusTable}
         onDeselect={onDeselect}
       />
 

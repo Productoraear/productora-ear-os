@@ -46,7 +46,7 @@ export interface SeatingValuePanelProps {
   readonly payer: PlacingPayer;
   /** Tarifario inyectado por la ruta; por defecto, el de marketing. */
   readonly tariff?: SeatingTariff;
-  /** Depósito canónico YA formateado desde el SSOT (no se recalcula aquí). */
+  /** Depósito canónico YA formateado desde la tarifa oficial (no se recalcula aquí). */
   readonly depositEur: string;
 }
 
@@ -244,7 +244,7 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
   return (
     <section
       aria-labelledby="seating-value-title"
-      className="space-y-4 rounded-2xl border border-white/[0.10] bg-[#0A0A0E] p-5"
+      className="space-y-4 rounded-[2px] border border-white/15 bg-[#0D0F14] p-5"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
@@ -253,7 +253,7 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
           </p>
           <h3
             id="seating-value-title"
-            className="font-syne text-sm font-black uppercase tracking-tight text-white"
+            className="font-sans text-sm font-bold uppercase tracking-[0.04em] text-white"
           >
             Desglose elemento a elemento
           </h3>

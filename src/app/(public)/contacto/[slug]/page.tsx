@@ -1,62 +1,74 @@
-"use client";
+'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { MessageSquare, Mail, MapPin, MessageCircle, ArrowRight, RefreshCw } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, ArrowRight, RefreshCw, ArrowLeft } from 'lucide-react';
 import { generateWhatsAppLink } from '@/lib/whatsapp';
+import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
+import { SpectorFooter } from '@/components/spector/SpectorFooter';
 
-// --- 🛠️ DYNAMIC INTENTS & BRAND MAPPING ---
 const SLUG_MAP: Record<string, { title: string; category: string; description: string }> = {
   'sonorizacion-eventos': {
     title: 'Sonorización de Eventos',
-    category: 'Producción Técnica S-Class',
-    description: 'Diseño acústico premium, sistemas line-array e ingeniería de sonido de alta fidelidad para recintos y directos exigentes.'
+    category: 'Producción Técnica',
+    description:
+      'Diseño acústico profesional, sistemas line-array e ingeniería de sonido de alta fidelidad para recintos y directos exigentes.',
   },
   'innovacion-social': {
-    title: 'Innovación Social & Cognitiva',
-    category: 'VIMUME Vertical',
-    description: 'Integración de programas de estimulación cognitiva, bienestar institucional y desarrollo social mediante estimulación sensorial de 40Hz.'
+    title: 'Innovación Social y Cognitiva',
+    category: 'VIMUME',
+    description:
+      'Integración de programas de estimulación cognitiva, bienestar institucional y desarrollo social mediante estimulación sensorial de 40 Hz.',
   },
   'iluminacion-espectacular': {
     title: 'Iluminación Espectacular',
-    category: 'Producción Técnica S-Class',
-    description: 'Arquitectura lumínica de vanguardia, control de espectáculos robóticos y diseño de atmósferas inmersivas de alta gama.'
+    category: 'Producción Técnica',
+    description:
+      'Arquitectura lumínica de vanguardia, control de espectáculos robóticos y diseño de atmósferas inmersivas.',
   },
   'produccion-audiovisual': {
     title: 'Producción Audiovisual',
     category: 'Despliegue Técnico',
-    description: 'Cobertura multicámara 4K, streaming de latencia cero, pantallas LED gigantes de alta densidad y postproducción in situ.'
+    description:
+      'Cobertura multicámara 4K, streaming de latencia baja, pantallas LED de alta densidad y postproducción in situ.',
   },
   'dj-premium': {
-    title: 'Servicio de DJ Premium',
+    title: 'Servicio de DJ',
     category: 'Booking Artístico',
-    description: 'Curaduría musical exclusiva, cabinas de diseño vanguardista y ambientación sonora de élite adaptada a su marca o evento.'
+    description:
+      'Curaduría musical exclusiva, cabinas de diseño y ambientación sonora adaptada a tu evento.',
   },
   'configurador-bespoke': {
-    title: 'Cotización Bespoke',
-    category: 'Herramienta de Negocio',
-    description: 'Configuración personalizada de logística de flota, personal técnico y recursos de audio/luz ajustada a presupuestos premium.'
+    title: 'Cotización a Medida',
+    category: 'Presupuesto',
+    description:
+      'Configuración personalizada de logística, personal técnico y recursos de audio e iluminación ajustada a tu presupuesto.',
   },
   'edwin-agudelo-solista': {
     title: 'Edwin Agudelo Solista',
     category: 'Roster Exclusivo',
-    description: 'Actuación en directo de Edwin Agudelo. Repertorio lírico de élite, violín crossover y melodías inmersivas.'
+    description:
+      'Actuación en directo de Edwin Agudelo con repertorio lírico, violín y producción sonora profesional.',
   },
   'edwin-agudelo-mariachi-6': {
-    title: 'Edwin Agudelo Mariachi (Semilla)',
+    title: 'Edwin Agudelo Mariachi',
     category: 'Roster Exclusivo',
-    description: 'Show de mariachi de Edwin Agudelo con ensamble acústico completo de 6 músicos para eventos de alta distinción.'
+    description:
+      'Show de mariachi de Edwin Agudelo con formación acústica completa de 6 músicos para eventos de gala.',
   },
   'edwin-caballo': {
     title: 'Edwin Caballo',
     category: 'Espectáculos Ecuestres',
-    description: 'Espectáculo ecuestre de alta escuela fusionado con ópera y violín lírico en vivo para eventos institucionales únicos.'
+    description:
+      'Espectáculo ecuestre de alta escuela fusionado con ópera y violín en vivo para eventos institucionales.',
   },
   'banda-monumental': {
     title: 'Banda Monumental',
-    category: 'Orquesta & Ensamble',
-    description: 'Gran despliegue de músicos profesionales para festivales, ferias patronales, ayuntamientos y grandes recintos.'
-  }
+    category: 'Orquesta y Ensamble',
+    description:
+      'Gran despliegue de músicos profesionales para festivales, ferias patronales, ayuntamientos y grandes recintos.',
+  },
 };
 
 interface ContactoSlugPageProps {
@@ -65,197 +77,174 @@ interface ContactoSlugPageProps {
   }>;
 }
 
-function ContactoSlugContent({ slug }: { slug: string }) {
+function ContactoSlugContent({ slug }: { slug: string }): React.JSX.Element {
   const searchParams = useSearchParams();
   const [redirected, setRedirected] = useState(false);
 
-  // Get details from SLUG_MAP or fallback gracefully
   const detail = SLUG_MAP[slug] || {
-    title: slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+    title: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
     category: 'Consulta Especializada',
-    description: 'Mesa de coordinación técnica de Productora EAR para solicitudes especializadas.'
+    description: 'Mesa de coordinación técnica de Productora EAR para solicitudes especializadas.',
   };
 
-  // Read search parameters for precise preloading
   const date = searchParams.get('date') || searchParams.get('fecha') || '';
-  const location = searchParams.get('location') || searchParams.get('provincia') || searchParams.get('ciudad') || '';
+  const location =
+    searchParams.get('location') || searchParams.get('provincia') || searchParams.get('ciudad') || '';
   const intent = searchParams.get('intent') || searchParams.get('intencion') || 'reserva prioritaria';
 
-  // Generate direct link using our server-compatible utility
   const { message, url } = generateWhatsAppLink({
     slug,
     date,
     location,
-    intent
+    intent,
   });
 
-  // Perform secure client-side redirection automatically on mount
   useEffect(() => {
     const timer = setTimeout(() => {
       window.location.href = url;
       setRedirected(true);
-    }, 1000); // 1-second delay
+    }, 1000);
     return () => clearTimeout(timer);
   }, [url]);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-12">
-      
-      {/* 📬 ABOVE THE FOLD GLOWING CARD */}
-      <div className="bg-card border border-border rounded-[3rem] p-8 md:p-12 relative overflow-hidden group shadow-xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-green-500/[0.02] blur-[120px] rounded-full pointer-events-none" />
-        
-        <div className="relative z-10 space-y-8 text-center md:text-left">
-          
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-4">
-            <div className="space-y-3">
-              <span className="px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-[0.25em] bg-primary/10 text-primary border border-primary/25 font-mono inline-block">
-                {detail.category.toUpperCase()}
-              </span>
-              <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter italic leading-none font-syne text-foreground">
-                Canal <span className="text-primary">{detail.title}</span>
-              </h1>
-            </div>
-            
-            <div className="flex items-center gap-1.5 px-3 py-1 bg-green-500/10 border border-green-500/25 rounded-full text-[9px] font-mono text-green-500 font-bold uppercase tracking-wider">
-              <span className="h-1.5 w-1.5 bg-green-500 rounded-full animate-ping" />
-              {redirected ? 'REDIRECCIÓN EJECUTADA' : 'CONECTANDO EN VIVO'}
-            </div>
+    <div className="mx-auto max-w-4xl space-y-10">
+      <Link
+        href="/contacto"
+        className="spector-mono inline-flex items-center gap-2 text-xs uppercase tracking-[0.08em] text-[#ADADAD] hover:text-[#E5412D] transition-colors"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Volver a contacto</span>
+      </Link>
+
+      <div className="rounded-[2px] border border-white/15 bg-[#0D0F14] p-6 sm:p-10 space-y-8">
+        <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-start">
+          <div className="space-y-3">
+            <span className="spector-mono inline-block rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E5412D]">
+              {detail.category}
+            </span>
+            <h1 className="text-[36px] sm:text-[52px] font-normal leading-[0.98] tracking-[-0.04em] text-[#F2F2F2]">
+              Canal <span className="text-[#E5412D]">{detail.title}</span>
+            </h1>
           </div>
 
-          <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-2xl">
-            {detail.description}
-          </p>
-
-          {/* REDIRECTION SPINNER / LOADER */}
-          <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-4 text-left">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-              <RefreshCw className="w-6 h-6 text-primary animate-spin" />
-            </div>
-            <div>
-              <h3 className="font-bold text-sm text-foreground">Redirigiendo de forma segura a WhatsApp de alta gama...</h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Si tu navegador bloquea la redirección automática, utiliza el botón táctil masivo de abajo.
-              </p>
-            </div>
+          <div className="spector-mono inline-flex shrink-0 items-center gap-2 rounded-[2px] border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" aria-hidden="true" />
+            {redirected ? 'Redirección iniciada' : 'Conectando'}
           </div>
+        </div>
 
-          {/* SPECIFICATION PREVIEW */}
-          <div className="bg-muted border border-border rounded-2xl p-6 text-left space-y-3 max-w-2xl">
-            <p className="text-[9px] font-mono font-black uppercase text-muted-foreground/50 tracking-widest border-b border-border pb-2">
-              Detalles de la Solicitud Encarrilada:
+        <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#ADADAD]">
+          {detail.description}
+        </p>
+
+        <div className="flex flex-col items-start gap-4 rounded-[2px] border border-white/10 bg-[#050609] p-5 sm:flex-row sm:items-center">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10">
+            <RefreshCw className="h-5 w-5 text-[#E5412D] animate-spin" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold text-[#F2F2F2]">
+              Redirigiendo de forma segura a WhatsApp de la Centralita
+            </h2>
+            <p className="mt-0.5 text-xs text-[#ADADAD]">
+              Si tu navegador bloquea la redirección automática, pulsa el botón inferior.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
-              <div>
-                <span className="text-muted-foreground/40 text-[9px] block">CANAL:</span>
-                <span className="text-primary font-bold">{slug.toUpperCase()}</span>
-              </div>
-              {date && (
-                <div>
-                  <span className="text-muted-foreground/40 text-[9px] block">FECHA:</span>
-                  <span className="text-foreground/80 font-bold">{date}</span>
-                </div>
-              )}
-              {location && (
-                <div>
-                  <span className="text-muted-foreground/40 text-[9px] block">UBICACIÓN:</span>
-                  <span className="text-foreground/80 font-bold">{location.toUpperCase()}</span>
-                </div>
-              )}
-              <div>
-                <span className="text-muted-foreground/40 text-[9px] block">ESTADO:</span>
-                <span className="text-green-500 font-bold">DISPONIBLE</span>
-              </div>
-            </div>
           </div>
-
-          {/* MAIN CTA ABOVE THE FOLD */}
-          <div className="pt-4">
-            <a 
-              href={url}
-              className="inline-flex w-full md:w-auto items-center justify-center gap-4 px-10 py-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-black uppercase tracking-[0.2em] rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_15px_40px_rgba(34,197,94,0.25)] text-xs md:text-sm"
-            >
-              <MessageCircle size={22} className="fill-white/10" />
-              Iniciar Chat para {detail.title}
-              <ArrowRight size={18} />
-            </a>
-          </div>
-
-          {/* PRELOADED TEXT PREVIEW */}
-          <div className="space-y-2 max-w-2xl text-left border-t border-border pt-6">
-            <span className="text-[8px] font-mono text-muted-foreground/40 uppercase tracking-widest block">Mensaje estructurado listo para envío:</span>
-            <div className="bg-background border border-border rounded-xl p-4 text-[10px] text-muted-foreground leading-relaxed font-mono whitespace-pre-line max-h-36 overflow-y-auto">
-              {message}
-            </div>
-          </div>
-
         </div>
-      </div>
 
-      {/* STICKY BOTTOM ACTION BAR FOR MOBILE */}
-      <div className="fixed bottom-[var(--ear-dock-h)] left-0 right-0 p-4 bg-card/95 backdrop-blur-xl border-t border-border z-50 lg:hidden flex justify-between items-center gap-4">
-        <div className="flex flex-col">
-          <span className="text-[8px] text-primary font-black uppercase tracking-widest">PRODUCTORA EAR</span>
-          <span className="text-[10px] text-muted-foreground font-bold font-mono">
-            {detail.title.substring(0, 16)}...
+        <div className="space-y-3 rounded-[2px] border border-white/10 bg-[#050609] p-5">
+          <p className="spector-mono border-b border-white/10 pb-2 text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">
+            Detalles de la solicitud
+          </p>
+          <div className="grid grid-cols-2 gap-4 spector-mono text-xs md:grid-cols-4">
+            <div>
+              <span className="block text-[10px] text-[#ADADAD]">CANAL</span>
+              <span className="font-semibold text-[#FFEEC8]">{slug.toUpperCase()}</span>
+            </div>
+            {date ? (
+              <div>
+                <span className="block text-[10px] text-[#ADADAD]">FECHA</span>
+                <span className="font-semibold text-[#F2F2F2]">{date}</span>
+              </div>
+            ) : null}
+            {location ? (
+              <div>
+                <span className="block text-[10px] text-[#ADADAD]">UBICACIÓN</span>
+                <span className="font-semibold text-[#F2F2F2]">{location.toUpperCase()}</span>
+              </div>
+            ) : null}
+            <div>
+              <span className="block text-[10px] text-[#ADADAD]">ESTADO</span>
+              <span className="font-semibold text-emerald-400">DISPONIBLE</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href={url}
+            className="spector-mono inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center gap-3 rounded-[2px] bg-[#E5412D] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#c93523]"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Iniciar chat para {detail.title}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <Link
+            href="/presupuesto"
+            className="spector-mono inline-flex w-full sm:w-auto min-h-[52px] items-center justify-center gap-2 rounded-[2px] border border-white/20 px-6 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] transition-colors hover:border-[#E5412D]"
+          >
+            Calcular presupuesto
+          </Link>
+        </div>
+
+        <div className="space-y-2 border-t border-white/10 pt-6">
+          <span className="spector-mono block text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">
+            Mensaje preparado para envío
           </span>
-        </div>
-        <a 
-          href={url}
-          className="flex-1 py-4 bg-green-500 hover:bg-green-400 text-white text-center font-black uppercase tracking-wider text-[10px] rounded-xl flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(34,197,94,0.3)]"
-        >
-          <MessageCircle size={16} />
-          Chatear en WhatsApp
-        </a>
-      </div>
-
-      {/* SECONDARY INFO CHANNELS */}
-      <div className="grid md:grid-cols-2 gap-6 pb-12">
-        <div className="p-8 bg-card border border-border rounded-[2rem] space-y-4 hover:border-primary/20 transition-colors shadow-md">
-          <Mail className="text-primary" size={24} />
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">Email de Respaldo</p>
-          <p className="text-base font-bold text-foreground">hola@productoraear.com</p>
-        </div>
-        <div className="p-8 bg-card border border-border rounded-[2rem] space-y-4 hover:border-primary/20 transition-colors shadow-md">
-          <MapPin className="text-primary" size={24} />
-          <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">Oficina Técnica</p>
-          <p className="text-base font-bold text-foreground">Madrid, España</p>
+          <div className="max-h-36 overflow-y-auto whitespace-pre-line rounded-[2px] border border-white/10 bg-[#050609] p-4 font-mono text-[11px] leading-relaxed text-[#ADADAD]">
+            {message}
+          </div>
         </div>
       </div>
 
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-2 rounded-[2px] border border-white/15 bg-[#0D0F14] p-6">
+          <Mail className="text-[#E5412D]" size={20} aria-hidden="true" />
+          <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Email de respaldo</p>
+          <p className="text-base font-medium text-[#F2F2F2]">hola@productoraear.com</p>
+        </div>
+        <div className="space-y-2 rounded-[2px] border border-white/15 bg-[#0D0F14] p-6">
+          <MapPin className="text-[#E5412D]" size={20} aria-hidden="true" />
+          <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Oficina técnica</p>
+          <p className="text-base font-medium text-[#F2F2F2]">Madrid, España · +34 693 693 048</p>
+        </div>
+      </div>
     </div>
   );
 }
 
-export default function ContactoSlugPage({ params }: ContactoSlugPageProps) {
+export default function ContactoSlugPage({ params }: ContactoSlugPageProps): React.JSX.Element {
   const resolvedParams = React.use(params);
   const slug = resolvedParams.slug;
 
   return (
-    <main className="bg-background text-foreground min-h-screen selection:bg-primary/30 relative">
-      
-      {/* Background Decor */}
-      <div className="absolute inset-0 bg-gradient-to-br from-card via-background to-card pointer-events-none z-0 opacity-40" />
-
-      <section className="pt-32 pb-20 px-6 relative overflow-hidden z-10">
-        
-        {/* Glow ambient effects */}
-        <div className="absolute top-0 right-0 p-32 opacity-[0.03] pointer-events-none text-primary">
-          <MessageSquare size={500} />
-        </div>
-        <div className="absolute -left-20 top-1/3 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-
-        <Suspense fallback={
-          <div className="max-w-4xl mx-auto text-center py-20">
-            <span className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin inline-block mb-4" />
-            <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Cargando canal inteligente...</p>
-          </div>
-        }>
+    <div className="spector-root pt-24 min-h-screen bg-[#050609] text-[#F2F2F2]">
+      <SpectorNavbar activePath="/contacto" />
+      <main className="px-5 py-12 sm:px-8 sm:py-16">
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-4xl py-20 text-center">
+              <span className="mb-4 inline-block h-8 w-8 animate-spin rounded-full border-2 border-[#E5412D] border-t-transparent" />
+              <p className="spector-mono text-xs uppercase tracking-[0.12em] text-[#ADADAD]">
+                Cargando canal...
+              </p>
+            </div>
+          }
+        >
           <ContactoSlugContent slug={slug} />
         </Suspense>
-
-      </section>
-    </main>
+      </main>
+      <SpectorFooter sourceRoute={`/contacto/${slug}`} />
+    </div>
   );
 }

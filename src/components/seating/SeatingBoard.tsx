@@ -72,6 +72,12 @@ export interface SeatingBoardProps {
   readonly selectedIds: readonly string[];
   readonly snapCm: GridSnapCm;
   readonly corridorAudit: CorridorAuditResult;
+  /** Modo de vista del plano: cenital 2D o perspectiva arquitectónica 3D GPU-only. */
+  readonly viewMode?: '2d' | '3d';
+  /** Callback para alternar entre Vista 2D y Vista 3D. */
+  readonly onViewModeChange?: (mode: '2d' | '3d') => void;
+  /** Activa el Modo Enfoque de Mesa Única al hacer clic en una mesa. */
+  readonly onFocusTable?: (tableId: string) => void;
   /** Calco de plano arquitectónico subido por el proveedor (opcional). */
   readonly underlay?: BlueprintUnderlay | null;
   /** Activa la Cinta Métrica Libre: dos clics sobre el lienzo miden una distancia. */
@@ -222,6 +228,9 @@ export default function SeatingBoard({
   selectedIds,
   snapCm,
   corridorAudit,
+  viewMode = '2d',
+  onViewModeChange,
+  onFocusTable,
   underlay = null,
   rulerEnabled = false,
   onRulerComplete,
@@ -261,9 +270,13 @@ export default function SeatingBoard({
       const board = boardRef.current;
       if (board === null) return null;
       const rect = board.getBoundingClientRect();
-      return { x: (clientX - rect.left) / METERS_TO_PX, y: (clientY - rect.top) / METERS_TO_PX };
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      return {
+        x: ((clientX - rect.left) / rect.width) * (extent.width / METERS_TO_PX),
+        y: ((clientY - rect.top) / rect.height) * (extent.height / METERS_TO_PX),
+      };
     },
-    [],
+    [extent.height, extent.width],
   );
 
   const handleElementPointerDown = useCallback(
@@ -412,7 +425,22 @@ export default function SeatingBoard({
       const state = pointerRef.current;
       pointerRef.current = null;
       setMarqueeRect(null);
-      if (state === null || !state.moved) return;
+      if (state === null) return;
+
+      if (!state.moved) {
+        if (
+          state.mode === 'element' &&
+          !state.altClone &&
+          state.origins.length === 1 &&
+          onFocusTable !== undefined
+        ) {
+          const clickedId = state.origins[0]!.id;
+          if (plan.tables.some((table) => table.id === clickedId)) {
+            onFocusTable(clickedId);
+          }
+        }
+        return;
+      }
 
       if (state.mode === 'marquee') {
         const spot = pointerToMeters(event.clientX, event.clientY);
@@ -424,7 +452,7 @@ export default function SeatingBoard({
       }
       onDragEnd?.();
     },
-    [onDragEnd, onSelectIds, plan, pointerToMeters],
+    [onDragEnd, onFocusTable, onSelectIds, plan, pointerToMeters],
   );
 
   const handleDrop = useCallback(
@@ -444,23 +472,59 @@ export default function SeatingBoard({
     [onDropGuest, plan],
   );
 
+  const is3D = viewMode === '3d';
+
   return (
     <section aria-label="Plano interactivo CAD del salón" className="space-y-3 print:hidden">
-      <div className="rounded-card border border-[#1E1E26] bg-[#0F0F16] p-3 shadow-inset-hairline sm:p-4">
-        {/* Regla superior: escala real, pavimento activo y resolución de cuadrícula */}
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8E8A80]">
-          <span>
-            Lienzo CAD 2D · rejilla {snapCm === 0 ? 'libre (sin imán)' : `${snapCm} cm`} · pavimento{' '}
-            <strong className="font-semibold text-[#C9C4B8]">{floorSpec.label}</strong> · 6 capas
-          </span>
-          <span className="tabular-nums">
+      <div className="rounded-[2px] border border-white/15 bg-[#0D0F14] p-3 sm:p-4">
+        {/* Regla superior: selector Vista 2D | Vista 3D + escala real */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3 px-1 text-xs text-[#ADADAD]">
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="group"
+              aria-label="Modo de vista del plano"
+              className="inline-flex items-center rounded-[2px] border border-white/15 bg-[#050609] p-0.5"
+            >
+              <button
+                type="button"
+                data-testid="seating-view-2d"
+                aria-pressed={!is3D}
+                onClick={() => onViewModeChange?.('2d')}
+                className={`rounded-[2px] px-3 py-1.5 spector-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+                  !is3D
+                    ? 'bg-[#E5412D] font-semibold text-white'
+                    : 'text-[#ADADAD] hover:text-[#F2F2F2]'
+                }`}
+              >
+                Vista 2D
+              </button>
+              <button
+                type="button"
+                data-testid="seating-view-3d"
+                aria-pressed={is3D}
+                onClick={() => onViewModeChange?.('3d')}
+                className={`rounded-[2px] px-3 py-1.5 spector-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+                  is3D
+                    ? 'bg-[#E5412D] font-semibold text-white'
+                    : 'text-[#ADADAD] hover:text-[#F2F2F2]'
+                }`}
+              >
+                Vista 3D
+              </button>
+            </div>
+            <span>
+              {is3D ? 'Perspectiva 3D GPU' : 'Lienzo 2D'} · rejilla {snapCm === 0 ? 'libre' : `${snapCm} cm`} · pavimento{' '}
+              <strong className="font-semibold text-[#F2F2F2]">{floorSpec.label}</strong>
+            </span>
+          </div>
+          <span className="spector-mono tabular-nums text-[#F2F2F2]/80">
             {Math.round(extent.width / METERS_TO_PX)} × {Math.round(extent.height / METERS_TO_PX)} m
           </span>
         </div>
 
         {/* Barra de estado flotante sobre el lienzo */}
         <div className="pointer-events-none sticky top-20 z-20 mb-2 flex justify-center">
-          <div className="glass-panel-sclass pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-pill px-5 py-2 text-xs text-[#C9C4B8]">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-x-4 gap-y-1 rounded-[2px] border border-white/15 bg-[#050609]/95 px-4 py-2 text-xs text-[#F2F2F2]/85">
             <span className="tabular-nums">{plan.tables.length} mesas</span>
             <span className="tabular-nums">{plan.fixtures.length} elementos</span>
             <span className="tabular-nums">{plan.pax} pax objetivo</span>
@@ -493,17 +557,30 @@ export default function SeatingBoard({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto overflow-y-hidden py-4"
+          style={{ perspective: '1200px', minHeight: extent.height + 32 }}
+        >
           <div
             ref={boardRef}
             data-testid="seating-board"
+            data-view-mode={viewMode}
             data-floor-material={floorMaterial}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onPointerDown={handleBoardPointerDown}
-            className="relative isolate mx-auto overflow-hidden touch-none select-none rounded-lg border border-[#1E1E26] bg-[#0F0F16]"
-            style={{ width: extent.width, height: extent.height }}
+            className="relative isolate mx-auto overflow-hidden touch-none select-none rounded-[2px] border border-white/15 bg-[#050609]"
+            style={{
+              width: extent.width,
+              height: extent.height,
+              transform: is3D ? 'rotateX(44deg) rotateZ(-8deg) scale(0.92)' : 'none',
+              transformStyle: is3D ? 'preserve-3d' : 'flat',
+              transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease',
+              boxShadow: is3D
+                ? '0 36px 70px rgba(0,0,0,0.75), 0 8px 0 rgba(255,238,200,0.14)'
+                : undefined,
+            }}
           >
             {/* Pavimento arquitectónico paramétrico (7 patrones SVG + gradiente ambiental radial) */}
             <svg
@@ -859,11 +936,13 @@ export default function SeatingBoard({
                 return (
                   <div
                     key={fixture.id}
-                    className="absolute"
+                    className="absolute transition-[transform,filter] duration-300"
                     style={{
                       left: fixture.x * METERS_TO_PX - 4,
                       top: fixture.y * METERS_TO_PX - 4,
                       zIndex,
+                      transform: is3D ? 'translateZ(10px)' : undefined,
+                      filter: is3D ? 'drop-shadow(0 10px 8px rgba(0,0,0,0.55))' : undefined,
                     }}
                     data-fixture-id={fixture.id}
                     data-layer={entry.layer}
@@ -890,11 +969,13 @@ export default function SeatingBoard({
               return (
                 <div
                   key={table.id}
-                  className="absolute"
+                  className="absolute cursor-pointer transition-[transform,filter] duration-300"
                   style={{
                     left: table.x * METERS_TO_PX - GLYPH_PAD_PX,
                     top: table.y * METERS_TO_PX - GLYPH_PAD_PX,
                     zIndex,
+                    transform: is3D ? 'translateZ(18px)' : undefined,
+                    filter: is3D ? 'drop-shadow(0 14px 12px rgba(0,0,0,0.65))' : undefined,
                   }}
                   data-table-id={table.id}
                   data-layer={entry.layer}
@@ -1034,9 +1115,9 @@ export default function SeatingBoard({
         </div>
       </div>
 
-      <p className="text-xs text-[#8E8A80]">
-        Arrastra para mover (imán {snapCm === 0 ? 'libre' : `${snapCm} cm`}) · Arrastra en vacío o Shift+Clic
-        para selección múltiple · Alt+Arrastrar o Ctrl+D para duplicar · Bloquea carpas y muros para fijarlos.
+      <p className="text-xs text-[#ADADAD]">
+        Pulsa una mesa para abrir el modo enfoque · Arrastra para mover (imán {snapCm === 0 ? 'libre' : `${snapCm} cm`}) ·
+        Alterna entre Vista 2D y Vista 3D arriba · Alt+Arrastrar o Ctrl+D para duplicar.
       </p>
     </section>
   );

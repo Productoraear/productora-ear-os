@@ -75,11 +75,11 @@ function TallyBar({ tally }: { readonly tally: SeatingGuestPanelProps['tally'] }
     { label: 'Libres', value: tally.freeSeats, tone: 'text-[#C9C4B8]' },
   ];
   return (
-    <dl className="grid grid-cols-4 gap-2 rounded-xl border border-[#1E1E26] bg-[#0F0F16] p-3">
+    <dl className="grid grid-cols-4 gap-2 rounded-[2px] border border-white/15 bg-[#050609] p-3">
       {items.map((item) => (
         <div key={item.label} className="text-center">
-          <dd className={`font-syne text-base font-black tabular-nums ${item.tone}`}>{item.value}</dd>
-          <dt className="text-xs text-[#8E8A80]">{item.label}</dt>
+          <dd className={`font-sans text-base font-bold tabular-nums ${item.tone}`}>{item.value}</dd>
+          <dt className="text-xs text-[#ADADAD]">{item.label}</dt>
         </div>
       ))}
     </dl>
@@ -441,10 +441,10 @@ export default function SeatingGuestPanel(props: SeatingGuestPanelProps) {
       className={`shrink-0 print:hidden ${open ? 'w-full lg:w-80' : 'w-full lg:w-10'}`}
     >
       {open ? (
-        <section className="space-y-3 rounded-2xl border border-[#1E1E26] bg-[#0A0A0E] p-4">
+        <section className="space-y-3 rounded-[2px] border border-white/15 bg-[#0D0F14] p-4">
           <header className="flex items-center gap-2">
             <Users size={13} strokeWidth={1.75} className="text-[#FFEEC8]" aria-hidden="true" />
-            <h2 className="font-syne text-xs font-black uppercase tracking-tight text-[#F4F1EA]">Lista de invitados</h2>
+            <h2 className="font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#F2F2F2]">Lista de invitados</h2>
             <span className="ml-auto text-xs tabular-nums text-[#8E8A80]">{tally.listed} anotados</span>
             <button
               type="button"

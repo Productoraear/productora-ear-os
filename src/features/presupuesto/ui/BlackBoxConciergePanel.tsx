@@ -234,7 +234,7 @@ export function BlackBoxConciergePanel({
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
             <span>Opción A · Pack Llave en Mano · 5 Entradas Ampliables</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white font-syne">
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-white">
             Propuesta Integral Cerrada
           </h2>
           <p className="text-xs sm:text-sm text-zinc-300">
@@ -560,7 +560,7 @@ export function BlackBoxConciergePanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <VanguardRadarIcon size={18} className="text-[#FFEEC8]" />
-            <h3 className="font-syne text-sm sm:text-base font-bold uppercase text-white">
+            <h3 className="font-sans text-sm sm:text-base font-semibold tracking-[-0.02em] text-white">
               Proveedores que encajan con tu evento
             </h3>
           </div>

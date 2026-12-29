@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T14:10:58.188Z",
-  "execution_duration_ms": 1240.69,
+  "generated_at": "2026-12-29T15:11:00.512Z",
+  "execution_duration_ms": 1210.61,
   "stats": {
     "total_nodes": 870,
-    "total_edges": 713,
+    "total_edges": 714,
     "nodes_by_type": {
       "route": 355,
       "api": 282,
@@ -5441,7 +5441,7 @@
       "name": "/bodas/herramientas/mesas",
       "type": "route",
       "path": "src/app/(public)/bodas/herramientas/mesas/page.tsx",
-      "integrityHash": "a36b94e041e6c052",
+      "integrityHash": "d55cf7d8b0495c92",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/bodas/herramientas/mesas",
@@ -5735,7 +5735,7 @@
       "name": "/contacto/[slug]",
       "type": "route",
       "path": "src/app/(public)/contacto/[slug]/page.tsx",
-      "integrityHash": "846eee9b7b50ecea",
+      "integrityHash": "f635bc21f31f4233",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/contacto/[slug]",
@@ -6603,7 +6603,7 @@
       "name": "/presupuesto",
       "type": "route",
       "path": "src/app/(public)/presupuesto/page.tsx",
-      "integrityHash": "5c27c3a3e522499f",
+      "integrityHash": "2d25da550a82d163",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/presupuesto",
@@ -6911,7 +6911,7 @@
       "name": "/seating-planner",
       "type": "route",
       "path": "src/app/(public)/seating-planner/page.tsx",
-      "integrityHash": "a9a5c600dac8153f",
+      "integrityHash": "97f8e91227f25a47",
       "criticality": "CRITICAL",
       "metadata": {
         "pathname": "/seating-planner",
@@ -12769,7 +12769,7 @@
       "name": "/reservar/solista",
       "type": "route",
       "path": "src/app/reservar/solista/page.tsx",
-      "integrityHash": "2e953d70ec482d07",
+      "integrityHash": "8f67966ecd2d502e",
       "criticality": "CRITICAL",
       "metadata": {
         "pathname": "/reservar/solista",
@@ -15060,6 +15060,14 @@
       "target": "DOMAIN-OTZARRETA",
       "relationship": "depends_on",
       "weight": 3,
+      "metadata": {}
+    },
+    {
+      "id": "SSOT-EAR-OS->ROUTE-/bodas/herramientas/mesas:governs->executes",
+      "source": "SSOT-EAR-OS",
+      "target": "ROUTE-/bodas/herramientas/mesas",
+      "relationship": "governs->executes",
+      "weight": 2,
       "metadata": {}
     },
     {
