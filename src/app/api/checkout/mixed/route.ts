@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import Stripe from 'stripe';
 import { z } from 'zod';
+import {
+  assertStripeCheckoutItemsAllowed,
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
 import {
   MAX_TOTAL_ESTIMADO_EUR,
   RESERVA_BLOQUEO_PCT,
@@ -196,6 +201,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let stripeSessionId: string | null = null;
 
   if (confirmedLines.length > 0) {
+    const whitelistVerdict = assertStripeCheckoutItemsAllowed(data.confirmedItems);
+    if (!whitelistVerdict.allowed) {
+      return buildThirdPartyCheckoutDisabledResponse(randomUUID(), whitelistVerdict.rejectedItem);
+    }
+
     const stripeSecret = process.env.STRIPE_SECRET_KEY;
     if (!stripeSecret) {
       return NextResponse.json(
@@ -277,6 +287,17 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       baseUrl,
     });
 
+    const eligibleForOneClick = isOwnEarStripeEligible({
+      id: line.id,
+      slug: line.providerId,
+      providerId: line.providerId,
+      providerSlug: line.providerId,
+      providerName: line.providerName,
+      name: line.name,
+      category: line.category,
+    });
+    const oneClickPayUrl = eligibleForOneClick ? cascade.oneClickPayUrl : null;
+
     await recordBookingRequest({
       id: requestId,
       requestId,
@@ -297,7 +318,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       expiresAt: expiresAtIso,
       excludeProviderIds: [line.providerId],
       cascade,
-      oneClickPayUrl: cascade.oneClickPayUrl,
+      oneClickPayUrl,
     });
 
     pendingQueue.push({
@@ -308,7 +329,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       lineTotalCents: line.lineTotalCents,
       depositPct: line.depositPct,
       depositCents: line.depositCents,
-      oneClickPayUrl: cascade.oneClickPayUrl,
+      oneClickPayUrl,
       cascade,
       promise: CASCADE_GUARANTEE_PROMISE,
     });

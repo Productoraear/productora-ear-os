@@ -4,6 +4,10 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { createCheckoutSession } from '@/lib/payments';
 import {
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
+import {
   CANONICAL_DEPOSIT_CENTS,
   DEFAULT_CHECKOUT_CEILING_CENTS,
   evaluateStripeAmount,
@@ -311,6 +315,22 @@ export async function POST(request: NextRequest) {
 
   if (verifiedBudgetCents !== null) {
     stripeMetadata.totalPresupuestoCents = String(verifiedBudgetCents);
+  }
+
+  if (
+    !isOwnEarStripeEligible({
+      id: checkout.orderId,
+      slug: stripeMetadata.providerSlug ?? stripeMetadata.entitySlug ?? stripeMetadata.intentSlug,
+      providerId: stripeMetadata.providerId,
+      providerSlug: stripeMetadata.providerSlug ?? stripeMetadata.entitySlug,
+      providerName: stripeMetadata.providerName,
+      concept,
+    })
+  ) {
+    return buildThirdPartyCheckoutDisabledResponse(
+      randomUUID(),
+      stripeMetadata.providerSlug ?? stripeMetadata.providerName ?? checkout.orderId,
+    );
   }
 
   try {

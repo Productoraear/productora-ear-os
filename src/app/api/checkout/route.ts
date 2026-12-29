@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { MAX_TOTAL_ESTIMADO_EUR } from '@/lib/constants/ear-os-ssot';
 import { consumeRateLimit } from '@/lib/security/rateLimitGuard';
+import {
+  assertStripeCheckoutItemsAllowed,
+  buildThirdPartyCheckoutDisabledResponse,
+} from '@/lib/payments/stripe-checkout-whitelist';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -57,6 +62,12 @@ export async function POST(request: Request) {
   }
 
   const payload = parsed.data;
+  const whitelistVerdict = assertStripeCheckoutItemsAllowed(
+    payload.items.map((item) => ({ id: item.id, slug: item.id })),
+  );
+  if (!whitelistVerdict.allowed) {
+    return buildThirdPartyCheckoutDisabledResponse(randomUUID(), whitelistVerdict.rejectedItem);
+  }
   const totalCents = payload.items.reduce(
     (sum, item) => sum + Math.round(item.price * 100) * item.quantity,
     0,

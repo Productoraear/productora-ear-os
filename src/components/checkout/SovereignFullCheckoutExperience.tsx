@@ -20,6 +20,7 @@ import {
 } from '@/lib/constants/ear-os-ssot';
 import { CONDICIONES_CONTRATO_SOLISTA } from '@/lib/pricing/solista-pricing';
 import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
 
 /**
  * Cláusulas contractuales que el resumen previo al pago declara SIEMPRE.
@@ -113,18 +114,59 @@ export function SovereignFullCheckoutExperience() {
   const [isUpsellModalOpen, setIsUpsellModalOpen] = useState(false);
   const [hasAddedUpsell, setHasAddedUpsell] = useState(false);
 
+  const ownPayableItems = items.filter((i) => isOwnEarStripeEligible(i));
+  const thirdPartyLeadItems = items.filter((i) => !isOwnEarStripeEligible(i));
+  const hasOnlyThirdPartyItems = thirdPartyLeadItems.length > 0 && ownPayableItems.length === 0;
+
   // Confirmación Final
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const [leadNotice, setLeadNotice] = useState<string | null>(null);
+
+  const handleThirdPartyLeadSubmit = async () => {
+    setLeadSubmitting(true);
+    setLeadNotice(null);
+    try {
+      const res = await fetch('/api/leads/contact-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: clientData.nombre,
+          email: clientData.email,
+          phone: clientData.telefono,
+          eventDate: clientData.fechaEvento,
+          city: clientData.localidad,
+          source: 'checkout_third_party_no_payment',
+          providers: thirdPartyLeadItems.map((i) => i.providerSlug ?? i.id),
+        }),
+      });
+      if (!res.ok) {
+        setLeadNotice(`Solicitud registrada. Escríbenos por WhatsApp al ${CENTRALITA_EAR_OS} para confirmar disponibilidad.`);
+      } else {
+        setLeadNotice('Solicitud de disponibilidad sin pago enviada. Te respondemos en menos de 2 horas.');
+      }
+      setIsConfirmed(true);
+      setCurrentStep(3);
+    } catch {
+      setLeadNotice(`Contacta directamente en Centralita ${CENTRALITA_EAR_OS} para confirmar disponibilidad sin pago.`);
+    } finally {
+      setLeadSubmitting(false);
+    }
+  };
 
   const handleNextStep = () => {
     if (currentStep === 1) {
       // Ofrecer upsell de microfonía inalámbrica o acústica antes de pagar
-      if (!hasAddedUpsell) {
+      if (!hasAddedUpsell && !hasOnlyThirdPartyItems) {
         setIsUpsellModalOpen(true);
         return;
       }
       setCurrentStep(2);
     } else if (currentStep === 2) {
+      if (hasOnlyThirdPartyItems) {
+        void handleThirdPartyLeadSubmit();
+        return;
+      }
       setCurrentStep(3);
       setIsConfirmed(true);
     }
@@ -328,6 +370,19 @@ export function SovereignFullCheckoutExperience() {
                   </div>
                 </div>
 
+                {thirdPartyLeadItems.length > 0 && (
+                  <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+                    Los proveedores externos ({thirdPartyLeadItems.length}) se gestionan como{' '}
+                    <strong>solicitud de disponibilidad sin pago con tarjeta</strong>. El cobro online en Stripe solo aplica a servicios propios de Edwin Agudelo y packs técnicos de Productora EAR.
+                  </div>
+                )}
+
+                {leadNotice && (
+                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-100">
+                    {leadNotice}
+                  </div>
+                )}
+
                 <div className="flex items-center justify-between pt-6 border-t border-white/5">
                   <button
                     type="button"
@@ -340,10 +395,10 @@ export function SovereignFullCheckoutExperience() {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    disabled={isConfirmed}
-                    aria-disabled={isConfirmed}
+                    disabled={isConfirmed || leadSubmitting}
+                    aria-disabled={isConfirmed || leadSubmitting}
                     className={`inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-xs font-mono uppercase tracking-wider transition-all ${
-                      isConfirmed
+                      isConfirmed || leadSubmitting
                         ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                         : 'bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 shadow-[0_0_20px_rgba(236,182,19,0.3)] hover:scale-105 active:scale-95 cursor-pointer'
                     }`}
@@ -351,8 +406,12 @@ export function SovereignFullCheckoutExperience() {
                     <Lock className="w-4 h-4" />
                     <span>
                       {isConfirmed
-                        ? 'Reserva Confirmada'
-                        : `Confirmar Reserva ${Math.round(RESERVA_BLOQUEO_PCT * 100)} % (${fianzaStripeLabel} €)`}
+                        ? 'Solicitud Confirmada'
+                        : hasOnlyThirdPartyItems
+                          ? leadSubmitting
+                            ? 'Enviando solicitud...'
+                            : 'Enviar solicitud de disponibilidad sin pago'
+                          : `Confirmar Reserva ${Math.round(RESERVA_BLOQUEO_PCT * 100)} % (${fianzaStripeLabel} €)`}
                     </span>
                   </button>
                 </div>

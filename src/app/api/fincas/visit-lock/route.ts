@@ -23,6 +23,10 @@ import { getStripe } from '@/lib/payments';
 import { DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { getFincaById } from '@/lib/constants/fincas-catalog';
+import {
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -228,6 +232,17 @@ export async function POST(req: NextRequest) {
       affiliateCommissionEstimatedEur,
       notes,
     } = parseResult.data;
+
+    if (
+      !isOwnEarStripeEligible({
+        id: fincaId,
+        slug: fincaId,
+        providerSlug: fincaId,
+        name: fincaName,
+      })
+    ) {
+      return buildThirdPartyCheckoutDisabledResponse(crypto.randomUUID(), fincaId || fincaName);
+    }
 
     // A. Validar que la fecha no pertenezca al pasado
     const [yearStr, monthStr, dayStr] = desiredVisitDate.split('-');

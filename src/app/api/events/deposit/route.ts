@@ -12,6 +12,10 @@ import {
   parseCalendarEntityKindParam,
   resolveCalendarEntity,
 } from '@/lib/calendar/entity-registry';
+import {
+  assertStripeCheckoutItemsAllowed,
+  buildThirdPartyCheckoutDisabledResponse,
+} from '@/lib/payments/stripe-checkout-whitelist';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -205,6 +209,18 @@ export async function POST(req: NextRequest) {
     let stripeClient: import('stripe').default | null = null;
 
     if (requestedMode === 'stripe') {
+      const verdict = assertStripeCheckoutItemsAllowed(
+        items.map((item) => ({
+          id: item.slug,
+          slug: item.slug,
+          providerSlug: item.slug,
+          name: item.name,
+          category: item.kind,
+        })),
+      );
+      if (!verdict.allowed) {
+        return buildThirdPartyCheckoutDisabledResponse(crypto.randomUUID(), verdict.rejectedItem);
+      }
       const { getStripe } = await import('@/lib/payments');
       stripeClient = getStripe();
     }

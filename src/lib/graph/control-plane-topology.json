@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T17:07:57.047Z",
-  "execution_duration_ms": 843.02,
+  "generated_at": "2026-12-29T18:05:47.746Z",
+  "execution_duration_ms": 635.36,
   "stats": {
     "total_nodes": 867,
-    "total_edges": 714,
+    "total_edges": 717,
     "nodes_by_type": {
       "route": 355,
       "api": 279,
@@ -6729,7 +6729,7 @@
       "name": "/proveedores/[slug]",
       "type": "route",
       "path": "src/app/(public)/proveedores/[slug]/page.tsx",
-      "integrityHash": "c5dd6300728ac63f",
+      "integrityHash": "a46b3dce3169f54f",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores/[slug]",
@@ -9525,7 +9525,7 @@
       "name": "/api/booking/accept",
       "type": "api",
       "path": "src/app/api/booking/accept/route.ts",
-      "integrityHash": "e78807d2eaeb55ed",
+      "integrityHash": "88ff315e472f1047",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/booking/accept",
@@ -9673,7 +9673,7 @@
       "name": "/api/calendar/[kind]/[slug]/deposit",
       "type": "api",
       "path": "src/app/api/calendar/[kind]/[slug]/deposit/route.ts",
-      "integrityHash": "f6ffd94094567c30",
+      "integrityHash": "68da2c465aad5bad",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/calendar/[kind]/[slug]/deposit",
@@ -9932,7 +9932,7 @@
       "name": "/api/checkout/mixed",
       "type": "api",
       "path": "src/app/api/checkout/mixed/route.ts",
-      "integrityHash": "5a7bff14a15ef65c",
+      "integrityHash": "9f4c89e6cda990e3",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/checkout/mixed",
@@ -9948,7 +9948,7 @@
       "name": "/api/checkout/orchestrate",
       "type": "api",
       "path": "src/app/api/checkout/orchestrate/route.ts",
-      "integrityHash": "a655e28b77606b33",
+      "integrityHash": "f3c4aefc01c19736",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/checkout/orchestrate",
@@ -9964,7 +9964,7 @@
       "name": "/api/checkout",
       "type": "api",
       "path": "src/app/api/checkout/route.ts",
-      "integrityHash": "98268565761aa213",
+      "integrityHash": "ca0e6aaa59259df5",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/checkout",
@@ -9972,7 +9972,7 @@
           "POST"
         ],
         "isProtected": false,
-        "isStripe": false
+        "isStripe": true
       }
     },
     {
@@ -10289,7 +10289,7 @@
       "name": "/api/events/deposit",
       "type": "api",
       "path": "src/app/api/events/deposit/route.ts",
-      "integrityHash": "c9487641d489e665",
+      "integrityHash": "e9394581f72d3ea6",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/events/deposit",
@@ -10305,7 +10305,7 @@
       "name": "/api/fincas/visit-lock",
       "type": "api",
       "path": "src/app/api/fincas/visit-lock/route.ts",
-      "integrityHash": "d9ffcdba0e259361",
+      "integrityHash": "2b54a0c6bdb99505",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/fincas/visit-lock",
@@ -11013,7 +11013,7 @@
       "name": "/api/payments/checkout",
       "type": "api",
       "path": "src/app/api/payments/checkout/route.ts",
-      "integrityHash": "b135d79f816e6373",
+      "integrityHash": "a7ab37952c8b9d71",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/payments/checkout",
@@ -11045,7 +11045,7 @@
       "name": "/api/payments/create-session",
       "type": "api",
       "path": "src/app/api/payments/create-session/route.ts",
-      "integrityHash": "de4390fda689968c",
+      "integrityHash": "cf6f38968c7c35bf",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/payments/create-session",
@@ -11337,7 +11337,7 @@
       "name": "/api/providers/contact-unlock",
       "type": "api",
       "path": "src/app/api/providers/contact-unlock/route.ts",
-      "integrityHash": "69fa79352a05d1e1",
+      "integrityHash": "583c287d602e255c",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/providers/contact-unlock",
@@ -11535,7 +11535,7 @@
       "name": "/api/reservar/artist-deposit",
       "type": "api",
       "path": "src/app/api/reservar/artist-deposit/route.ts",
-      "integrityHash": "7e24ca51e86dd24b",
+      "integrityHash": "babce96b3ef1735e",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/reservar/artist-deposit",
@@ -12186,7 +12186,7 @@
       "name": "/api/villas/villa-escorial/availability",
       "type": "api",
       "path": "src/app/api/villas/villa-escorial/availability/route.ts",
-      "integrityHash": "2f755593d3db919b",
+      "integrityHash": "44816912db045ac4",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/villas/villa-escorial/availability",
@@ -17140,6 +17140,30 @@
       "target": "API-/api/checkout",
       "relationship": "governs->executes",
       "weight": 2,
+      "metadata": {}
+    },
+    {
+      "id": "RULE-51->API-/api/checkout:governs->executes",
+      "source": "RULE-51",
+      "target": "API-/api/checkout",
+      "relationship": "governs->executes",
+      "weight": 3,
+      "metadata": {}
+    },
+    {
+      "id": "RULE-64->API-/api/checkout:governs->executes",
+      "source": "RULE-64",
+      "target": "API-/api/checkout",
+      "relationship": "governs->executes",
+      "weight": 3,
+      "metadata": {}
+    },
+    {
+      "id": "RULE-85->API-/api/checkout:governs->executes",
+      "source": "RULE-85",
+      "target": "API-/api/checkout",
+      "relationship": "governs->executes",
+      "weight": 3,
       "metadata": {}
     },
     {

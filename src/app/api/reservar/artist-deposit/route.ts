@@ -7,6 +7,7 @@ import {
   computeArtistDepositSettlement,
   isPacienteCero,
 } from '@/lib/payments/artist-deposit-settlement';
+import { buildThirdPartyCheckoutDisabledResponse } from '@/lib/payments/stripe-checkout-whitelist';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -92,6 +93,13 @@ export async function POST(req: NextRequest) {
           error: `El importe supera el máximo operativo permitido (${MAX_TOTAL_ESTIMADO_EUR} €).`,
         },
         { status: 400 },
+      );
+    }
+
+    if (!isPacienteCero(artistId) && !isPacienteCero(artistName)) {
+      return buildThirdPartyCheckoutDisabledResponse(
+        crypto.randomUUID(),
+        artistId || artistName,
       );
     }
 

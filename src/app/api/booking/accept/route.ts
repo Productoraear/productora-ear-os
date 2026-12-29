@@ -18,6 +18,7 @@ import {
     saveB2bCheckoutSession,
 } from '@/lib/booking/b2b-orchestration';
 import { createCheckoutSession } from '@/lib/payments';
+import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import { setEntityDateBlock } from '@/lib/calendar/entity-calendar-store';
 
@@ -485,37 +486,54 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 } else {
                     checkoutUrl = `${baseUrl}/checkout/presupuesto?format=B2B&deposit=${totalDepositEur}&requestId=${encodeURIComponent(updatedOrder.requestId ?? payload.orderId)}`;
                     let stripeSessionId: string | null = null;
-                    try {
-                        const stripeSession = await createCheckoutSession({
-                            amount: totalDepositEur,
-                            concept: `Escrow B2B 2PC (${updatedOrder.requestId ?? payload.orderId})`,
-                            metadata: {
-                                tipo: 'B2B_FESTIVAL_2PC_ESCROW',
-                                b2bOrderId: payload.orderId,
-                                requestId: updatedOrder.requestId ?? payload.requestId,
-                                totalEstimado: String(updatedOrder.totalEur ?? totalDepositEur),
-                                depositEur: String(totalDepositEur),
-                                providerSigned: effectiveB2bSignature ? 'true' : 'false',
-                                providerSignatureSha256: effectiveB2bSignature ? effectiveB2bSignature.sha256 : '',
-                                providerSignatureMode: effectiveB2bSignature ? effectiveB2bSignature.mode : '',
-                                source: 'booking_accept_b2b',
-                            },
-                        });
-                        if (stripeSession?.url) {
-                            checkoutUrl = stripeSession.url;
-                            stripeSessionId = stripeSession.id;
-                        }
-                    } catch (stripeErr) {
-                        console.warn(
-                            '[booking/accept][B2B] Fallback Stripe Checkout:',
-                            stripeErr instanceof Error ? stripeErr.message : String(stripeErr)
+                    const b2bEligible =
+                        updatedOrder.lines.length > 0 &&
+                        updatedOrder.lines.every((line) =>
+                            isOwnEarStripeEligible({
+                                id: line.providerId,
+                                slug: line.providerId,
+                                providerId: line.providerId,
+                                providerName: line.providerName,
+                                category: line.category,
+                            })
                         );
+                    if (b2bEligible) {
+                        try {
+                            const stripeSession = await createCheckoutSession({
+                                amount: totalDepositEur,
+                                concept: `Escrow B2B 2PC (${updatedOrder.requestId ?? payload.orderId})`,
+                                metadata: {
+                                    tipo: 'B2B_FESTIVAL_2PC_ESCROW',
+                                    b2bOrderId: payload.orderId,
+                                    requestId: updatedOrder.requestId ?? payload.requestId,
+                                    totalEstimado: String(updatedOrder.totalEur ?? totalDepositEur),
+                                    depositEur: String(totalDepositEur),
+                                    providerSigned: effectiveB2bSignature ? 'true' : 'false',
+                                    providerSignatureSha256: effectiveB2bSignature ? effectiveB2bSignature.sha256 : '',
+                                    providerSignatureMode: effectiveB2bSignature ? effectiveB2bSignature.mode : '',
+                                    source: 'booking_accept_b2b',
+                                },
+                            });
+                            if (stripeSession?.url) {
+                                checkoutUrl = stripeSession.url;
+                                stripeSessionId = stripeSession.id;
+                            }
+                        } catch (stripeErr) {
+                            console.warn(
+                                '[booking/accept][B2B] Fallback Stripe Checkout:',
+                                stripeErr instanceof Error ? stripeErr.message : String(stripeErr)
+                            );
+                        }
+                    } else {
+                        checkoutUrl = null;
                     }
-                    await saveB2bCheckoutSession({
-                        orderId: updatedOrder.id ?? payload.orderId,
-                        checkoutUrl,
-                        stripeSessionId,
-                    });
+                    if (checkoutUrl) {
+                        await saveB2bCheckoutSession({
+                            orderId: updatedOrder.id ?? payload.orderId,
+                            checkoutUrl,
+                            stripeSessionId,
+                        });
+                    }
                 }
             }
 
@@ -637,9 +655,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             calendarBlocked = Boolean(blockedRecord);
         }
 
-        let checkoutUrl = fallbackCheckoutUrl;
+        let checkoutUrl: string | null = fallbackCheckoutUrl;
         let stripeSessionId: string | null = null;
 
+        const providerStripeEligible = isOwnEarStripeEligible({
+            id: payload.providerId,
+            slug: payload.providerId,
+            providerId: payload.providerId,
+            providerName: existing?.providerName ?? payload.providerId,
+            category: existing?.category,
+        });
+
+        if (providerStripeEligible) {
         try {
             const stripeSession = await createCheckoutSession({
                 amount: depositAmountEur,
@@ -679,6 +706,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
                 '[booking/accept] Fallback Stripe Checkout (modo offline/dev):',
                 stripeErr instanceof Error ? stripeErr.message : String(stripeErr)
             );
+        }
+        } else {
+            checkoutUrl = null;
         }
 
         fireAndForgetN8n('stripe-price-lock', {

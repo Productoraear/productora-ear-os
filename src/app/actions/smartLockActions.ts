@@ -2,6 +2,7 @@
 
 import { prisma } from '@/lib/prisma';
 import { PriceLockEngine } from '@/features/finance/engine/PriceLockEngine';
+import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // TYPES
@@ -118,6 +119,20 @@ export async function createSmartLockCheckoutAction(input: {
     }
 
     // ── STANDARD FLOW: Create Stripe Checkout Session ──
+    if (
+      !isOwnEarStripeEligible({
+        id: input.intentSlug,
+        slug: input.intentSlug,
+        providerSlug: input.intentSlug,
+        category: input.vertical,
+      })
+    ) {
+      return {
+        success: false,
+        error: 'THIRD_PARTY_CHECKOUT_DISABLED',
+      };
+    }
+
     const stripeApiKey = process.env.STRIPE_SECRET_KEY;
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://productoraear.com';
 

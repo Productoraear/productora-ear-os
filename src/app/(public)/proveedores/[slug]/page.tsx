@@ -42,6 +42,7 @@ import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder';
 import { inferCalendarKindFromCategory } from '@/lib/calendar/entity-calendar-types';
 import { buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
+import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
 import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
 import { ProveedoresCopyPhoneButton } from '@/components/providers/ProveedoresCopyPhoneButton';
@@ -221,6 +222,16 @@ export default async function ProviderDetailEditorialPage({
     `Hola Productora EAR, quiero solicitar disponibilidad para "${publicName}" (${provider.category} en ${locationLabel}).`
   )}`;
 
+  const isOwnStripeService = isOwnEarStripeEligible({
+    id: String(provider.id),
+    slug,
+    providerId: String(provider.id),
+    providerSlug: slug,
+    providerName: provider.name,
+    name: provider.name,
+    category: provider.category,
+  });
+
   const calendarHref = buildEntityCalendarHref(
     inferCalendarKindFromCategory(provider.category),
     slug,
@@ -359,7 +370,9 @@ export default async function ProviderDetailEditorialPage({
                 </div>
                 <div className="flex justify-between py-2.5">
                   <dt className="text-[#ADADAD]">Señal de reserva</dt>
-                  <dd className="text-[#E5412D] font-semibold">{depositPct} % deducible</dd>
+                  <dd className="text-[#E5412D] font-semibold">
+                    {isOwnStripeService ? `${depositPct} % deducible` : 'Sin pago previo'}
+                  </dd>
                 </div>
                 <div className="flex justify-between py-2.5">
                   <dt className="text-[#ADADAD]">Respuesta</dt>
@@ -496,7 +509,7 @@ export default async function ProviderDetailEditorialPage({
                 Señal de reserva
               </dt>
               <dd className="mt-1 font-semibold text-xl text-[#F2F2F2] tabular-nums">
-                {depositPct} % deducible
+                {isOwnStripeService ? `${depositPct} % deducible` : 'Sin pago previo · Consulta gratuita'}
               </dd>
             </div>
           </dl>
@@ -571,13 +584,22 @@ export default async function ProviderDetailEditorialPage({
                   Llamar centralita
                 </a>
                 <ProveedoresCopyPhoneButton variant="compact" className="min-h-[38px]" />
-                {isFree && (
+                {isOwnStripeService && isFree && (
                   <Link
                     href={`/proveedores?unlock=${encodeURIComponent(slug)}`}
                     className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
                   >
                     <Lock className="h-3.5 w-3.5" />
                     Desbloquear contacto directo ({CONTACT_DIRECT_UNLOCK_EUR},00 €)
+                  </Link>
+                )}
+                {!isOwnStripeService && (
+                  <Link
+                    href={`/presupuesto?provincia=${encodeURIComponent(provider.province || '')}&province=${encodeURIComponent(provider.province || '')}&vertical=${encodeURIComponent(normalizeSlugToken(provider.category || 'proveedor'))}&proveedor=${encodeURIComponent(slug)}&entitySlug=${encodeURIComponent(slug)}`}
+                    className="inline-flex items-center gap-2 rounded-[2px] border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-4 py-2.5 text-xs font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                    Solicitar disponibilidad sin pago
                   </Link>
                 )}
               </div>

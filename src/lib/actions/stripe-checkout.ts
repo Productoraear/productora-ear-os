@@ -13,6 +13,7 @@ import {
 } from "@/lib/pricing/sovereign-pricing";
 import { resolveLogisticsOrigin } from "@/lib/pricing/logistics-origin";
 import type { LogisticsOrigin } from "@/lib/pricing/logistics-origin";
+import { isOwnEarStripeEligible } from "@/lib/payments/stripe-checkout-whitelist";
 import { prisma } from "@/lib/prisma";
 
 const StripeCheckoutSchema = z.object({
@@ -53,6 +54,18 @@ async function resolveOriginForSubject(artistId: string): Promise<LogisticsOrigi
     select: { id: true, slug: true, displayName: true, stageName: true },
   });
   if (artist) {
+    if (
+      !isOwnEarStripeEligible({
+        id: artist.id,
+        slug: artist.slug,
+        providerSlug: artist.slug,
+        name: artist.displayName ?? artist.stageName,
+      })
+    ) {
+      throw new Error(
+        "THIRD_PARTY_CHECKOUT_DISABLED: Solo Edwin Agudelo y packs técnicos propios de Productora EAR permiten pago con tarjeta en Stripe.",
+      );
+    }
     return resolveLogisticsOrigin({
       id: artist.id,
       slug: artist.slug,
@@ -76,6 +89,19 @@ async function resolveOriginForSubject(artistId: string): Promise<LogisticsOrigi
   if (provider) {
     if (!provider.isVerified) {
       throw new Error("VETO ESTRATÉGICO ACTIVADO: proveedor sin verificación S-Class.");
+    }
+    if (
+      !isOwnEarStripeEligible({
+        id: provider.id,
+        slug: provider.slug,
+        providerId: provider.id,
+        providerSlug: provider.slug,
+        providerName: provider.name,
+      })
+    ) {
+      throw new Error(
+        "THIRD_PARTY_CHECKOUT_DISABLED: El cobro Stripe para proveedores terceros está desactivado temporalmente.",
+      );
     }
     return resolveLogisticsOrigin({
       id: provider.id,

@@ -14,6 +14,10 @@ import {
 } from '@/lib/payments/client-credit-store';
 import { lookupRawProviderPhone } from '@/lib/providers/directory-search-server';
 import { evaluateIslandTerritory } from '@/lib/providers/islands-highticket-rules';
+import {
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -127,6 +131,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   const { providerSlug, providerName, province, clientEmail, returnPath } = parsed.data;
+  if (
+    !isOwnEarStripeEligible({
+      id: providerSlug,
+      slug: providerSlug,
+      providerSlug,
+      providerName,
+      name: providerName,
+    })
+  ) {
+    return buildThirdPartyCheckoutDisabledResponse(traceId, providerSlug);
+  }
   const islandProtocol = evaluateIslandTerritory(province);
   if (islandProtocol.instantCheckoutBlocked) {
     return NextResponse.json(

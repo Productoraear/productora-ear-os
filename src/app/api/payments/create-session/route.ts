@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import { createCheckoutSession } from '@/lib/payments';
+import {
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
   DEFAULT_CHECKOUT_CEILING_CENTS,
@@ -125,6 +130,22 @@ export async function POST(req: Request) {
 
   const proveedor = metadata?.providerName ?? metadata?.format;
   const fecha = metadata?.eventDate;
+
+  if (
+    !isOwnEarStripeEligible({
+      id: stripeMetadata.orderId ?? stripeMetadata.providerId,
+      slug: stripeMetadata.providerSlug ?? stripeMetadata.entitySlug ?? stripeMetadata.intentSlug,
+      providerId: stripeMetadata.providerId,
+      providerSlug: stripeMetadata.providerSlug ?? stripeMetadata.entitySlug,
+      providerName: stripeMetadata.providerName,
+      concept: concept.trim(),
+    })
+  ) {
+    return buildThirdPartyCheckoutDisabledResponse(
+      randomUUID(),
+      stripeMetadata.providerSlug ?? stripeMetadata.providerName ?? concept.trim(),
+    );
+  }
 
   // 🔔 N8N STRIPE PRICE-LOCK & CALL-CENTER INTAKE (Non-blocking / 0 leads huérfanos)
   fireAndForgetN8n('stripe-price-lock', {

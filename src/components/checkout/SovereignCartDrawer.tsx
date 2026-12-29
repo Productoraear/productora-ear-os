@@ -254,8 +254,8 @@ export function SovereignCartDrawer() {
                               <Clock className="w-2.5 h-2.5" />
                             )}
                             {isConfirmed
-                              ? 'Confirmado · Pago inmediato'
-                              : 'Pendiente · Respuesta < 2h'}
+                              ? 'Propio EAR · Pago inmediato'
+                              : 'Solicitud de disponibilidad · Sin cobro'}
                           </span>
                           <h3 className="text-xs font-semibold text-white leading-snug">
                             {item.name}
@@ -299,9 +299,15 @@ export function SovereignCartDrawer() {
 
                         <div className="text-right">
                           <div className="font-bold text-white">{formatEur(lineCents)}</div>
-                          <div className="text-[10px] text-[#FFEEC8]">
-                            Señal {pct} %: {formatEur(depCents)}
-                          </div>
+                          {isConfirmed ? (
+                            <div className="text-[10px] text-[#FFEEC8]">
+                              Señal {pct} %: {formatEur(depCents)}
+                            </div>
+                          ) : (
+                            <div className="text-[10px] text-[#ADADAD]">
+                              Sin pago con tarjeta · Coordinación directa
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -393,17 +399,17 @@ export function SovereignCartDrawer() {
                           {entry.providerName} · {entry.requestId}
                         </p>
                         <p className="text-[10px] text-zinc-300">
-                          Señal {entry.depositPct} % ({formatEur(entry.depositCents)}) tras confirmación
+                          Solicitud registrada sin cobro con tarjeta · Coordinación directa en &lt; 2 h.
                         </p>
-                        {entry.oneClickPayUrl && (
-                          <a
-                            href={entry.oneClickPayUrl}
-                            className="inline-flex items-center gap-1 text-[10px] text-[#FFEEC8] underline"
-                          >
-                            Enlace de pago 1-clic preparado
-                            <ArrowRight className="w-3 h-3" />
-                          </a>
-                        )}
+                        <a
+                          href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(`Hola Productora EAR, he solicitado disponibilidad sin pago para ${entry.providerName} (${entry.requestId}).`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[10px] text-[#FFEEC8] underline"
+                        >
+                          Confirmar por WhatsApp ({CENTRALITA_EAR_OS})
+                          <ArrowRight className="w-3 h-3" />
+                        </a>
                       </div>
                     ))}
                 </div>
@@ -420,20 +426,20 @@ export function SovereignCartDrawer() {
                 </div>
                 {confirmedItems.length > 0 && (
                   <div className="flex justify-between text-emerald-300 font-bold">
-                    <span>Confirmados (pago hoy Stripe):</span>
+                    <span>Propios EAR (pago hoy Stripe):</span>
                     <span>{formatEur(confirmedDepositCents)}</span>
                   </div>
                 )}
                 {pendingItems.length > 0 && (
                   <div className="flex justify-between text-[#FFEEC8]">
-                    <span>Pendientes (cola rápida &lt; 2h):</span>
-                    <span>{formatEur(pendingDepositCents)}</span>
+                    <span>Terceros (solicitud sin pago):</span>
+                    <span>{pendingItems.length} serv.</span>
                   </div>
                 )}
                 {isMixed && (
                   <p className="text-[10px] text-zinc-400">
-                    Confirmados: {formatEur(confirmedSubtotalCents)} · Pendientes:{' '}
-                    {formatEur(pendingSubtotalCents)} (sin cargo hasta confirmación)
+                    Propios EAR: {formatEur(confirmedSubtotalCents)} · Terceros:{' '}
+                    {formatEur(pendingSubtotalCents)} (sin cobro con tarjeta)
                   </p>
                 )}
               </div>
@@ -451,10 +457,10 @@ export function SovereignCartDrawer() {
                 )}
                 <span>
                   {isMixed
-                    ? `Pagar confirmados (${formatEur(confirmedDepositCents)}) + Cola 2h`
+                    ? `Pagar propios EAR (${formatEur(confirmedDepositCents)}) + Solicitar terceros sin pago`
                     : confirmedItems.length > 0
-                      ? `Pagar ahora (${formatEur(confirmedDepositCents)})`
-                      : 'Lanzar consulta rápida (< 2h)'}
+                      ? `Pagar ahora con tarjeta (${formatEur(confirmedDepositCents)})`
+                      : 'Solicitar disponibilidad sin pago'}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>

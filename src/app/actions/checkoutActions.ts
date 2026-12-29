@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/payments";
 import { calculateGeoPricing } from "@/lib/services/pricing/geo-pricer";
+import { isOwnEarStripeEligible } from "@/lib/payments/stripe-checkout-whitelist";
 import type { GeoCoordinates } from "@/lib/services/geo/geocoder";
 import { headers, cookies } from "next/headers";
 import { isRateLimited } from "@/lib/security/shield";
@@ -180,6 +181,10 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
       // «km 50» se colaba en el motor de cobro.
       costPerKm = COSTE_KM;
       baseFee = basePriceForFormat(sovereignFormat);
+    } else {
+      throw new Error(
+        "THIRD_PARTY_CHECKOUT_DISABLED: Solo Edwin Agudelo y packs técnicos propios de Productora EAR permiten pago con tarjeta en Stripe.",
+      );
     }
   } else {
     // B. Buscar en perfiles de proveedores verificados
@@ -203,6 +208,19 @@ export async function createEliteCheckout(input: EliteCheckoutInput) {
     });
 
     if (provider && provider.isVerified) {
+      if (
+        !isOwnEarStripeEligible({
+          id: provider.id,
+          slug: provider.slug,
+          providerId: provider.id,
+          providerSlug: provider.slug,
+          providerName: provider.name,
+        })
+      ) {
+        throw new Error(
+          "THIRD_PARTY_CHECKOUT_DISABLED: El cobro Stripe para proveedores terceros está desactivado temporalmente. Gestiona la solicitud sin pago.",
+        );
+      }
       isAuthorized = true;
       artistName = provider.name ?? "";
       const roiScore: number = provider.roiGuaranteeScore ?? 0;

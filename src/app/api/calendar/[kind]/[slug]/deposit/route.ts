@@ -20,6 +20,10 @@ import { parseCalendarEntityKindParam, resolveCalendarEntity } from '@/lib/calen
 import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
 import { classifyDbFailure } from '@/lib/db/dbFailureClassifier';
 import { getStripe } from '@/lib/payments';
+import {
+  buildThirdPartyCheckoutDisabledResponse,
+  isOwnEarStripeEligible,
+} from '@/lib/payments/stripe-checkout-whitelist';
 import { fireAndForgetN8n } from '@/lib/services/n8n-dispatcher';
 import {
   IdempotencyLedger,
@@ -236,6 +240,17 @@ export async function POST(req: NextRequest, context: RouteContext) {
   }
 
   const entity = resolveCalendarEntity(kind, slug);
+  if (
+    !isOwnEarStripeEligible({
+      id: entity.slug,
+      slug: entity.slug,
+      providerSlug: entity.slug,
+      name: entity.displayName,
+      category: kind,
+    })
+  ) {
+    return buildThirdPartyCheckoutDisabledResponse(crypto.randomUUID(), entity.slug);
+  }
   const priceLockHash = crypto
     .createHmac('sha256', hmacSecret)
     .update(

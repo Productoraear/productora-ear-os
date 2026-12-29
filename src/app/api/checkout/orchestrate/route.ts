@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import Stripe from 'stripe';
 import { z } from 'zod';
+import {
+  assertStripeCheckoutItemsAllowed,
+  buildThirdPartyCheckoutDisabledResponse,
+} from '@/lib/payments/stripe-checkout-whitelist';
 import { prisma } from '@/lib/prisma';
 import { MultiServiceOrchestrator } from '@/lib/engines/multiServiceOrchestrator';
 import { waitUntil } from '@vercel/functions';
@@ -57,6 +62,19 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
+
+    const whitelistVerdict = assertStripeCheckoutItemsAllowed(
+      data.services.map((s) => ({
+        providerId: s.providerId,
+        slug: s.providerId,
+        providerSlug: s.providerId,
+        name: s.name,
+        category: s.category,
+      })),
+    );
+    if (!whitelistVerdict.allowed) {
+      return buildThirdPartyCheckoutDisabledResponse(randomUUID(), whitelistVerdict.rejectedItem);
+    }
 
     const normalizedServices = data.services.map((s: any, idx: number) => {
       const cleanName = (s.name || `Servicio ${idx + 1}`)

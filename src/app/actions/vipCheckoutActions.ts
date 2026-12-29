@@ -6,6 +6,7 @@ import { isRateLimited } from "@/lib/security/shield";
 import { logger } from "@/lib/logger";
 import { z } from "zod";
 import { DEPOSITO_STRIPE_EUR } from "@/lib/constants/ear-os-ssot";
+import { isOwnEarStripeEligible } from "@/lib/payments/stripe-checkout-whitelist";
 import {
   IdempotencyLedger,
   InMemoryIdempotencyStore,
@@ -336,6 +337,21 @@ export async function createSupplierUnlockCheckout(input: SupplierUnlockCheckout
   }
 
   const { supplierId, supplierName, category, city, slug } = parsed.data;
+
+  if (
+    !isOwnEarStripeEligible({
+      id: supplierId,
+      slug,
+      providerId: supplierId,
+      providerSlug: slug,
+      providerName: supplierName,
+      category,
+    })
+  ) {
+    throw new Error(
+      "THIRD_PARTY_CHECKOUT_DISABLED: El cobro Stripe para proveedores terceros está desactivado temporalmente. Gestiona la solicitud sin pago.",
+    );
+  }
 
   const chargeAmount = 1; // 1,00 € Filtro Cuántico de Pareja (Descontable de Reserva)
   const amountCents = 100; // 100 céntimos = 1,00 €

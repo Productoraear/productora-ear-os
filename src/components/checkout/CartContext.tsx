@@ -8,6 +8,7 @@ import {
   COBRO_PREVIO_AL_EVENTO_PCT,
   SPLIT_SOBERANO,
 } from '@/lib/constants/ear-os-ssot';
+import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
 
 /* ========================================================================== */
 /* TIPOS Y CONTRATOS MULTI-PROVEEDOR S-CLASS                                  */
@@ -364,15 +365,16 @@ function resolveItemDepositPct(item: Pick<CartItem, 'id' | 'providerSlug' | 'pro
   return DEFAULT_THIRD_PARTY_DEPOSIT_PCT;
 }
 
-function resolveItemAvailability(item: Pick<CartItem, 'id' | 'providerSlug' | 'providerName' | 'availabilityStatus'>): 'CONFIRMED' | 'PENDING_PROVIDER' {
+function resolveItemAvailability(
+  item: Pick<CartItem, 'id' | 'name' | 'category' | 'providerId' | 'providerSlug' | 'providerName' | 'availabilityStatus'>,
+): 'CONFIRMED' | 'PENDING_PROVIDER' {
+  if (!isOwnEarStripeEligible(item)) {
+    return 'PENDING_PROVIDER';
+  }
   if (item.availabilityStatus === 'CONFIRMED' || item.availabilityStatus === 'PENDING_PROVIDER') {
     return item.availabilityStatus;
   }
-  const token = `${item.id} ${item.providerSlug ?? ''} ${item.providerName ?? ''}`.toLowerCase();
-  if (token.includes('edwin') || token.includes('e78903')) {
-    return 'CONFIRMED';
-  }
-  return 'PENDING_PROVIDER';
+  return 'CONFIRMED';
 }
 
 function computeItemDepositCents(item: CartItem): number {

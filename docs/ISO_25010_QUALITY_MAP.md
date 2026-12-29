@@ -3,14 +3,14 @@
 > **Regla rectora:** Cada característica se apoya exclusivamente en evidencia ejecutable verificada el `2026-12-28` sobre `HEAD c2c7b937b386eb0f5d47fa95f439058cf20bb93e`. No es un certificado externo; los fallos reales y las deudas se exponen literalmente.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-29T17:07:59.099Z · HEAD `d0219d88`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-29T18:05:48.945Z · HEAD `84f6bb02`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `867` nodos / `714` aristas (`route=355`, `api=279`, `data=119`) |
+| Topología Control Plane | `867` nodos / `717` aristas (`route=355`, `api=279`, `data=119`) |
 | Criticidad Control Plane | `CRITICAL=134` · `HIGH=273` · `MEDIUM=460` · `LOW=0` |
 | Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
-| Mapa Obsidian HTML | `103452 bytes` |
+| Mapa Obsidian HTML | `103482 bytes` |
 | ASVS L3 (estático) | `PASS (17/17)` |
 | SEO Metadata | `publicViolations=0, totalViolations=18, verdict=FAIL` |
 | CISQ Estructural | `files=899, maxCC=561, violations=412` |

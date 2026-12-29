@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import { getVillaEscorialTelemetry, calculateCustomStayPrice } from '@/lib/villas/villa-escorial-sync';
+import { buildThirdPartyCheckoutDisabledResponse } from '@/lib/payments/stripe-checkout-whitelist';
 import Stripe from 'stripe';
 
 export const runtime = 'nodejs';
@@ -38,7 +40,11 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(_req: NextRequest) {
+  return buildThirdPartyCheckoutDisabledResponse(randomUUID(), 'villa-escorial-park');
+}
+
+async function _disabledVillaEscorialPost(req: NextRequest) {
   try {
     const body = await req.json();
     const {
