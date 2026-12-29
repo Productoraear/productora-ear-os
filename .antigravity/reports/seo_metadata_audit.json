@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-29T09:01:39.849Z",
+  "auditedAt": "2026-12-29T13:48:45.164Z",
   "skill": ".agents/skills/seo-optimizer/SKILL.md",
   "scope": "src/app/**/page.tsx (layout.tsx contados aparte)",
   "surfaceFilter": "all",
@@ -11,19 +11,19 @@
   },
   "brandToken": "EAR",
   "totals": {
-    "pages": 356,
+    "pages": 355,
     "publicPages": 272,
-    "internalPages": 84,
+    "internalPages": 83,
     "withMetadata": 126,
     "dynamic": 38,
-    "withoutMetadata": 192,
+    "withoutMetadata": 191,
     "errored": 0,
     "layoutsIgnored": 14,
     "jsonLdPages": 82,
     "violations": 18,
     "violationsPublic": 0,
     "violationsInternal": 18,
-    "warnings": 282
+    "warnings": 281
   },
   "verdict": "FAIL",
   "violations": [
@@ -308,13 +308,6 @@
       "route": "/admin/artistas",
       "surface": "internal",
       "file": "src/app/(admin)/admin/artistas/page.tsx",
-      "code": "ROUTE_WITHOUT_METADATA",
-      "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
-    },
-    {
-      "route": "/admin/calibrador-proveedores",
-      "surface": "internal",
-      "file": "src/app/(admin)/admin/calibrador-proveedores/page.tsx",
       "code": "ROUTE_WITHOUT_METADATA",
       "detail": "sin `export const metadata` ni `generateMetadata` (hereda el layout)"
     },
@@ -2311,22 +2304,6 @@
       "route": "/admin/artistas",
       "surface": "internal",
       "file": "src/app/(admin)/admin/artistas/page.tsx",
-      "kind": "none",
-      "title": null,
-      "description": null,
-      "titleLength": null,
-      "descriptionLength": null,
-      "interpolated": false,
-      "unresolved": [],
-      "canonical": null,
-      "canonicalInterpolated": false,
-      "jsonLd": false,
-      "emptyAdjectives": []
-    },
-    {
-      "route": "/admin/calibrador-proveedores",
-      "surface": "internal",
-      "file": "src/app/(admin)/admin/calibrador-proveedores/page.tsx",
       "kind": "none",
       "title": null,
       "description": null,

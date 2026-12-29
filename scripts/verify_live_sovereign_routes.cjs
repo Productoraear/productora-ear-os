@@ -27,11 +27,26 @@
  */
 'use strict';
 
-/** Las 7 verticales canónicas, tal como las rinde la Home (`ACTO I..VII`). */
-const HOME_ACT_ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+/** Las 4 verticales canónicas de la Home Spector PRO. */
+const FEATURED_VERTICAL_TITLES = [
+  'Bodas y Fincas',
+  'Música en Directo y Mariachis',
+  'Eventos Corporativos',
+  'Ayuntamientos y Viaje Musical por la Memoria',
+];
 
-/** Cookie de Sesión Soberana aprobada por `adminGuard.ts` (SEC-1, vía PIN Maestro). */
-const SOVEREIGN_COOKIE = 'ear_admin_token=sclass_sovereign_bypass_verified; ear_role=admin';
+/** Enlaces públicos canónicos exigidos en la Home Spector PRO. */
+const HOME_CANONICAL_LINKS = [
+  'href="/presupuesto"',
+  'href="/proveedores"',
+  'href="/bodas"',
+  'href="/mariachis/madrid"',
+  'href="/empresarios"',
+  'href="/vimume"',
+];
+
+/** Antigua cookie forjada (brecha P0 F-01 cerrada en `adminGuard.ts`): DEBE ser rechazada. */
+const FORGED_LEGACY_COOKIE = 'ear_admin_token=sclass_sovereign_bypass_verified; ear_role=admin';
 
 const TIMEOUT_MS = 8000;
 
@@ -64,6 +79,7 @@ async function probe(url, headers = {}) {
       ok: true,
       status: res.status,
       location: res.headers.get('location') || '',
+      headers: Object.fromEntries(res.headers.entries()),
       ms: Date.now() - started,
       bytes: Buffer.byteLength(body, 'utf8'),
       body,
@@ -73,6 +89,7 @@ async function probe(url, headers = {}) {
       ok: false,
       status: 0,
       location: '',
+      headers: {},
       ms: Date.now() - started,
       bytes: 0,
       body: '',
@@ -83,32 +100,24 @@ async function probe(url, headers = {}) {
   }
 }
 
-/** Cuenta ocurrencias de una aguja en el HTML (case-sensitive). */
-function count(haystack, needle) {
-  if (!needle) return 0;
-  return haystack.split(needle).length - 1;
-}
-
-/** Los 7 actos soberanos se rinden como `ACTO <romano> · <título>`. */
-function countHomeActs(html) {
-  const found = html.match(/ACTO (I{1,3}|IV|V|VI{1,3}) · /g) || [];
-  return new Set(found).size;
-}
-
-/**
- * Fotos REPETIDAS dentro del markup real.
- *
- * Un mismo fichero aparece 3 veces en el HTML por diseño (link preload +
- * <img src> + payload RSC de hidratación). Eso NO es una foto repetida: es la
- * misma foto del mismo acto. La unicidad se mide sobre los `<img src>` del DOM:
- * 7 actos ⇒ 7 etiquetas ⇒ 7 rutas distintas, cero repeticiones.
- */
-function actImageAudit(html) {
-  const tags = html.match(/<img[^>]*src="(\/images\/(?:banana|cinematic)\/[^"]+)"/g) || [];
-  const srcs = tags.map((tag) => tag.slice(tag.indexOf('src="') + 5, -1));
+/** Extrae el bloque HTML de la sección `featured-projects` y audita sus `<img>`. */
+function featuredVerticalImagesAudit(html) {
+  const marker = 'data-spector-section="featured-projects"';
+  const start = html.indexOf(marker);
+  if (start === -1) {
+    return { sectionFound: false, total: 0, unique: [], dupes: [] };
+  }
+  const end = html.indexOf('</section>', start);
+  const slice = end === -1 ? html.slice(start) : html.slice(start, end);
+  const srcs = [];
+  const re = /<img\b[^>]*\bsrc="(\/images\/[^"]+)"/g;
+  let match;
+  while ((match = re.exec(slice)) !== null) {
+    srcs.push(match[1]);
+  }
   const unique = [...new Set(srcs)];
   const dupes = unique.filter((src) => srcs.filter((s) => s === src).length > 1);
-  return { total: srcs.length, unique, dupes };
+  return { sectionFound: true, total: srcs.length, unique, dupes };
 }
 
 async function main() {
@@ -140,24 +149,63 @@ async function main() {
     record('R1/status', false, `HTTP ${home.status}${home.error ? ` · ${home.error}` : ''} (${home.ms} ms)`);
   } else {
     record('R1/status', true, `HTTP 200 · ${home.ms} ms · ${home.bytes} B`);
-    const acts = countHomeActs(home.body);
-    homeRoute.gremios_found = HOME_ACT_ROMAN.slice(0, acts);
-    homeRoute.gremios_missing = HOME_ACT_ROMAN.slice(acts);
+
+    const hasHero =
+      home.body.includes('spector-root') &&
+      home.body.includes('EVENTOS QUE') &&
+      home.body.includes('NO PASAN DESAPERCIBIDOS');
     record(
-      'R1/7-gremios',
-      acts === 7,
-      `${acts}/7 actos soberanos renderizados (ACTO I..VII)`,
+      'R1/spector-hero',
+      hasHero,
+      hasHero
+        ? 'Hero Spector PRO presente (spector-root + titular)'
+        : 'Falta spector-root o titular Hero Spector PRO',
     );
-    const imgs = actImageAudit(home.body);
+
+    const hasSection = home.body.includes('data-spector-section="featured-projects"');
+    const verticalsFound = FEATURED_VERTICAL_TITLES.filter((t) => home.body.includes(t));
+    const verticalsMissing = FEATURED_VERTICAL_TITLES.filter((t) => !home.body.includes(t));
+    homeRoute.gremios_found = verticalsFound;
+    homeRoute.gremios_missing = verticalsMissing;
+    record(
+      'R1/4-verticales',
+      hasSection && verticalsMissing.length === 0,
+      `${verticalsFound.length}/${FEATURED_VERTICAL_TITLES.length} verticales en featured-projects${verticalsMissing.length ? ` · FALTAN: ${verticalsMissing.join(' | ')}` : ''}`,
+    );
+
+    const imgs = featuredVerticalImagesAudit(home.body);
     homeRoute.duplicate_images = imgs.dupes;
     record(
-      'R1/0-fotos-repetidas',
-      imgs.total === 7 && imgs.unique.length === 7 && imgs.dupes.length === 0,
-      `${imgs.total} <img> de acto · ${imgs.unique.length} rutas distintas${imgs.dupes.length ? ` · REPETIDAS: ${imgs.dupes.join(' | ')}` : ' · 0 repetidas'}`,
+      'R1/0-fotos-verticales-repetidas',
+      imgs.sectionFound && imgs.total === 4 && imgs.unique.length === 4 && imgs.dupes.length === 0,
+      `${imgs.total} <img> de vertical · ${imgs.unique.length} rutas distintas${imgs.dupes.length ? ` · REPETIDAS: ${imgs.dupes.join(' | ')}` : ' · 0 repetidas'}`,
     );
-    // Los 7 portales deben estar enlazados (INV-09: 0 clics muertos).
-    const portalLinks = count(home.body, '/universo/');
-    record('R1/portales-universo', portalLinks >= 7, `${portalLinks} enlaces /universo/* en el HTML`);
+
+    const missingLinks = HOME_CANONICAL_LINKS.filter((l) => !home.body.includes(l));
+    record(
+      'R1/enlaces-canonicos',
+      missingLinks.length === 0,
+      `${HOME_CANONICAL_LINKS.length - missingLinks.length}/${HOME_CANONICAL_LINKS.length} enlaces canónicos${missingLinks.length ? ` · FALTAN: ${missingLinks.join(' | ')}` : ''}`,
+    );
+
+    const h = home.headers || {};
+    const headerIssues = [];
+    if (!h['content-security-policy']) headerIssues.push('falta content-security-policy');
+    if (!h['strict-transport-security']) headerIssues.push('falta strict-transport-security');
+    if ((h['x-content-type-options'] || '').toLowerCase() !== 'nosniff') {
+      headerIssues.push(`x-content-type-options=${h['x-content-type-options'] || '(ausente)'}`);
+    }
+    if ((h['x-frame-options'] || '').toUpperCase() !== 'SAMEORIGIN') {
+      headerIssues.push(`x-frame-options=${h['x-frame-options'] || '(ausente)'}`);
+    }
+    if (!h['x-ear-vertical']) headerIssues.push('falta x-ear-vertical');
+    record(
+      'R1/security-headers',
+      headerIssues.length === 0,
+      headerIssues.length === 0
+        ? `CSP + HSTS + nosniff + SAMEORIGIN + x-ear-vertical=${h['x-ear-vertical']}`
+        : headerIssues.join(' · '),
+    );
   }
 
   /* ────────────────────── RUTA 2 · HOME COCKPIT ADMIN ────────────────────── */
@@ -169,26 +217,37 @@ async function main() {
     record('R2/cockpit', false, 'SIN_EVIDENCIA · omitido con --no-admin-auth');
     cockpitRoute.status = -1;
   } else {
-    // Primero el caso negativo (SEC-1): sin sesión debe cerrar, no servir el HTML de mando.
+    // 1) Guard sin sesión (SEC-1): debe cerrar y redirigir a /login.
     const anon = await probe(cockpitUrl);
+    cockpitRoute.status = anon.status;
+    cockpitRoute.ms = anon.ms;
+    cockpitRoute.bytes = anon.bytes;
+    const anonBlocked =
+      (anon.status === 307 || anon.status === 302 || anon.status === 401 || anon.status === 403) &&
+      (anon.status === 401 || anon.status === 403 || anon.location.includes('/login'));
     record(
       'R2/guard-sin-sesion',
-      anon.status === 307 || anon.status === 302 || anon.status === 401 || anon.status === 403,
+      anonBlocked,
       `HTTP ${anon.status} (${anon.ms} ms) → ${anon.location || 'sin redirect'}`,
     );
 
-    const authed = await probe(cockpitUrl, { cookie: SOVEREIGN_COOKIE });
-    cockpitRoute.status = authed.status;
-    cockpitRoute.ms = authed.ms;
-    cockpitRoute.bytes = authed.bytes;
+    // 2) Anti-F-01: la antigua cookie forjada NUNCA debe conceder acceso (HTTP 200).
+    const forged = await probe(cockpitUrl, { cookie: FORGED_LEGACY_COOKIE });
+    const forgedBlocked =
+      forged.status === 307 || forged.status === 302 || forged.status === 401 || forged.status === 403;
     record(
-      'R2/status',
-      authed.ok && authed.status === 200,
-      `HTTP ${authed.status} · ${authed.ms} ms · ${authed.bytes} B${authed.error ? ` · ${authed.error}` : ''}`,
+      'R2/guard-anti-f01-forged',
+      forgedBlocked,
+      `HTTP ${forged.status} (${forged.ms} ms) → ${forged.location || 'sin redirect'}`,
     );
-    if (authed.status === 200) {
-      record('R2/cockpit-html', /Cockpit|ACTO/i.test(authed.body), 'HTML del panel de mando presente');
-    }
+
+    // 3) Destino /login alcanzable sin bucles ni 404.
+    const login = await probe(`${base}/login`);
+    record(
+      'R2/login-reachable',
+      login.ok && login.status === 200,
+      `HTTP ${login.status} · ${login.ms} ms · ${login.bytes} B${login.error ? ` · ${login.error}` : ''}`,
+    );
   }
 
   /* ─────────────────── RUTA 3 · PORTAL MULTI-OCASIÓN (B2G) ────────────────── */

@@ -255,6 +255,7 @@ const ROUTE_GATING_BYPASS_PREFIXES: readonly string[] = Object.freeze([
   '/favicon.ico',
   '/robots.txt',
   '/sitemap.xml',
+  '/sitemaps',
   '/manifest.webmanifest',
   '/portal/artista',
   '/artist',
@@ -738,7 +739,12 @@ export async function proxy(request: NextRequest) {
     if (!hasValidAdminSession(request)) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('from', `${url.pathname}${url.search}`);
-      return NextResponse.redirect(loginUrl);
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      redirectResponse.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      redirectResponse.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+      redirectResponse.headers.set('X-Content-Type-Options', 'nosniff');
+      redirectResponse.headers.set('X-Frame-Options', 'SAMEORIGIN');
+      return redirectResponse;
     }
   }
 
@@ -789,6 +795,8 @@ export async function proxy(request: NextRequest) {
   response.headers.set('x-ear-vertical', vertical.id);
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('X-Frame-Options', 'SAMEORIGIN');
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   if (
     url.pathname.startsWith('/checkout') ||
     (url.pathname === '/presupuesto' && url.search.length > 0)
