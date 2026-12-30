@@ -78,9 +78,11 @@ function LoginCard(): ReactElement {
     if (res.ok && data.ok) {
       const isAdminTarget =
         targetParam?.startsWith('/admin') || targetParam?.startsWith('/command-center');
+      const upperRole = String(data.role ?? '').toUpperCase();
       const isAdminRole =
-        data.role === 'ADMIN' ||
-        data.role === 'COMMANDER' ||
+        upperRole === 'ADMIN' ||
+        upperRole === 'COMMANDER' ||
+        upperRole === 'ARQUITECTO' ||
         String(data.redirectUrl ?? '').startsWith('/admin');
       if (isAdminTarget && !isAdminRole) {
         return data.redirectUrl || '/portal/artista';

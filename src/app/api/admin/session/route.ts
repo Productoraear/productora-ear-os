@@ -95,11 +95,24 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         return jsonResponse({ ok: false, error: 'Forbidden: Requires ADMIN role' }, 403);
     }
 
+    let sessionCookieValue: string;
+    try {
+        sessionCookieValue = await adminAuth.createSessionCookie(token, {
+            expiresIn: SESSION_MAX_AGE_SECONDS * 1000,
+        });
+    } catch (err) {
+        console.warn(
+            '[ADMIN_SESSION] Error creando session cookie:',
+            err instanceof Error ? err.message : String(err)
+        );
+        return jsonResponse({ ok: false, error: 'Unauthorized: Could not create session cookie' }, 401);
+    }
+
     const secure = isProduction();
     const response = jsonResponse({ ok: true, uid: decoded.uid, role: 'admin' });
 
-    // Cookie de sesión opaca para el cliente: el token nunca es legible por JS.
-    response.cookies.set(FIREBASE_SESSION_COOKIE, token, {
+    // Cookie de sesión opaca para el cliente: verificable con verifySessionCookie().
+    response.cookies.set(FIREBASE_SESSION_COOKIE, sessionCookieValue, {
         httpOnly: true,
         sameSite: 'lax',
         secure,

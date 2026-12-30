@@ -70,7 +70,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return jsonResponse({ ok: false, error: 'System Error: Admin service not configured' }, 503);
   }
 
-  let decoded: { uid: string; email?: string };
+  let decoded: { uid: string; email?: string; email_verified?: boolean };
   try {
     decoded = await adminAuth.verifyIdToken(token);
   } catch (err) {
@@ -85,17 +85,40 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return jsonResponse({ ok: false, error: 'Unauthorized: No UID in token' }, 401);
   }
 
-  // Lookup del usuario en PostgreSQL
+  // Lookup del usuario en PostgreSQL (por id, firebaseUid o email verificado sin vincular)
   let user = await prisma.user.findFirst({
     where: { OR: [{ id: decoded.uid }, { firebaseUid: decoded.uid }] },
-    select: { id: true, role: true, email: true }
+    select: { id: true, role: true, email: true, firebaseUid: true },
   });
+
+  if (!user && decoded.email && decoded.email_verified === true) {
+    const byEmail = await prisma.user.findFirst({
+      where: { email: { equals: decoded.email, mode: 'insensitive' } },
+      select: { id: true, role: true, email: true, firebaseUid: true },
+    });
+    if (byEmail) {
+      if (!byEmail.firebaseUid) {
+        user = await prisma.user.update({
+          where: { id: byEmail.id },
+          data: { firebaseUid: decoded.uid },
+          select: { id: true, role: true, email: true, firebaseUid: true },
+        });
+      } else if (byEmail.firebaseUid === decoded.uid) {
+        user = byEmail;
+      }
+    }
+  }
 
   if (!user && decoded.email) {
     // Si no existe, lo crea o sincroniza mediante UserService
     const profile = await UserService.getOrCreateProfile(decoded.uid, decoded.email);
     if (profile) {
-      user = { id: profile.id, role: profile.role, email: profile.email };
+      user = {
+        id: profile.id,
+        role: profile.role,
+        email: profile.email,
+        firebaseUid: profile.firebaseUid ?? null,
+      };
     }
   }
 
@@ -103,15 +126,29 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const redirectUrl = resolveRedirectPath(userRole);
   const secure = isProduction();
 
+  // Emitir una Session Cookie real de Firebase (compatible con verifySessionCookie en adminGuard.ts).
+  let sessionCookieValue: string;
+  try {
+    sessionCookieValue = await adminAuth.createSessionCookie(token, {
+      expiresIn: SESSION_MAX_AGE_SECONDS * 1000,
+    });
+  } catch (err) {
+    console.warn(
+      '[AUTH_SESSION] Error creando session cookie:',
+      err instanceof Error ? err.message : String(err)
+    );
+    return jsonResponse({ ok: false, error: 'Unauthorized: Could not create session cookie' }, 401);
+  }
+
   const response = jsonResponse({
     ok: true,
     uid: decoded.uid,
     role: userRole.toLowerCase(),
-    redirectUrl
+    redirectUrl,
   });
 
   // Cookie HttpOnly segura
-  response.cookies.set(FIREBASE_SESSION_COOKIE, token, {
+  response.cookies.set(FIREBASE_SESSION_COOKIE, sessionCookieValue, {
     httpOnly: true,
     sameSite: 'lax',
     secure,
