@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
   CreateReservationSchema,
   createSerializableReservation,
   getConflictsAndShortagesOverview,
 } from '@/lib/inventory/almacen-service';
+import {
+  TransitionReservationSchema,
+  transitionOrSwapReservation,
+} from '@/lib/inventory/almacen-ops2-service';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -27,8 +32,36 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   try {
     const { startsAt, endsAt } = resolveWindow(new URL(request.url));
-    const overview = await getConflictsAndShortagesOverview(startsAt, endsAt);
-    return NextResponse.json({ ok: true, ...overview });
+    const [overview, reservations] = await Promise.all([
+      getConflictsAndShortagesOverview(startsAt, endsAt),
+      prisma.inventoryReservation.findMany({
+        where: {
+          status: { not: 'CANCELLED' },
+          effectiveStart: { lt: endsAt },
+          effectiveEnd: { gt: startsAt },
+        },
+        include: { equipment: { select: { modelName: true, sku: true } } },
+        orderBy: { startsAt: 'asc' },
+        take: 200,
+      }),
+    ]);
+    return NextResponse.json({
+      ok: true,
+      ...overview,
+      reservations: reservations.map((r) => ({
+        id: r.id,
+        eventId: r.eventId,
+        equipmentId: r.equipmentId,
+        modelName: r.equipment.modelName,
+        sku: r.equipment.sku,
+        quantity: r.quantity,
+        status: r.status,
+        startsAt: r.startsAt.toISOString(),
+        endsAt: r.endsAt.toISOString(),
+        effectiveStart: r.effectiveStart.toISOString(),
+        effectiveEnd: r.effectiveEnd.toISOString(),
+      })),
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'ERROR_AVAILABILITY_OVERVIEW';
     return NextResponse.json({ ok: false, errorCode: 'AVAILABILITY_ERROR', message }, { status: 500 });
@@ -69,6 +102,39 @@ export async function POST(request: Request): Promise<NextResponse> {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'ERROR_CREATING_RESERVATION';
     const status = message === 'EQUIPMENT_NOT_FOUND' ? 404 : message.startsWith('INVALID_TIME_WINDOW') ? 400 : 500;
+    return NextResponse.json({ ok: false, errorCode: message }, { status });
+  }
+}
+
+export async function PATCH(request: Request): Promise<NextResponse> {
+  const auth = await requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, errorCode: 'INVALID_JSON' }, { status: 400 });
+  }
+
+  const parsed = TransitionReservationSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { ok: false, errorCode: 'VALIDATION_ERROR', issues: parsed.error.issues },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const result = await transitionOrSwapReservation(parsed.data, auth.uid);
+    if (!result.ok) {
+      return NextResponse.json(result, { status: 409 });
+    }
+    return NextResponse.json(result);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'ERROR_TRANSITIONING_RESERVATION';
+    const status =
+      message === 'RESERVATION_NOT_FOUND' || message === 'TARGET_EQUIPMENT_NOT_FOUND' ? 404 : 500;
     return NextResponse.json({ ok: false, errorCode: message }, { status });
   }
 }

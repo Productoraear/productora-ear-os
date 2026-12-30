@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T13:10:59.325Z",
-  "execution_duration_ms": 604.2,
+  "generated_at": "2026-12-30T15:01:16.768Z",
+  "execution_duration_ms": 621.41,
   "stats": {
-    "total_nodes": 880,
-    "total_edges": 719,
+    "total_nodes": 885,
+    "total_edges": 720,
     "nodes_by_type": {
-      "route": 358,
-      "api": 284,
+      "route": 361,
+      "api": 286,
       "data": 124,
       "constitutional": 105,
       "domain": 5,
@@ -15,7 +15,7 @@
     },
     "criticality_distribution": {
       "CRITICAL": 134,
-      "HIGH": 286,
+      "HIGH": 291,
       "MEDIUM": 460,
       "LOW": 0
     }
@@ -2084,7 +2084,7 @@
       "name": "Modelo User",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "User",
@@ -2097,7 +2097,7 @@
       "name": "Modelo UserSpace",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "UserSpace",
@@ -2110,7 +2110,7 @@
       "name": "Modelo artistProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "artistProfile",
@@ -2123,7 +2123,7 @@
       "name": "Modelo technicalRider",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "technicalRider",
@@ -2136,7 +2136,7 @@
       "name": "Modelo clientProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "clientProfile",
@@ -2149,7 +2149,7 @@
       "name": "Modelo auraWallet",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "auraWallet",
@@ -2162,7 +2162,7 @@
       "name": "Modelo Transaction",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "Transaction",
@@ -2175,7 +2175,7 @@
       "name": "Modelo commissionLedger",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "commissionLedger",
@@ -2188,7 +2188,7 @@
       "name": "Modelo smartContract",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "smartContract",
@@ -2201,11 +2201,11 @@
       "name": "Modelo waybill",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "waybill",
-        "fieldsCount": 28,
+        "fieldsCount": 37,
         "isFinancial": false
       }
     },
@@ -2214,7 +2214,7 @@
       "name": "Modelo WaybillItem",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "WaybillItem",
@@ -2227,7 +2227,7 @@
       "name": "Modelo providerProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "providerProfile",
@@ -2240,7 +2240,7 @@
       "name": "Modelo ProviderCalibration",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderCalibration",
@@ -2253,7 +2253,7 @@
       "name": "Modelo MediaAsset",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "MediaAsset",
@@ -2266,7 +2266,7 @@
       "name": "Modelo ProviderQuota",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderQuota",
@@ -2279,7 +2279,7 @@
       "name": "Modelo TechnicalRider",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "TechnicalRider",
@@ -2292,7 +2292,7 @@
       "name": "Modelo ProviderPackage",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderPackage",
@@ -2305,7 +2305,7 @@
       "name": "Modelo ProviderAuditLog",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderAuditLog",
@@ -2318,7 +2318,7 @@
       "name": "Modelo ServiceOffer",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ServiceOffer",
@@ -2331,7 +2331,7 @@
       "name": "Modelo LeadDeferredDemand",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "LeadDeferredDemand",
@@ -2344,7 +2344,7 @@
       "name": "Modelo workspace",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "workspace",
@@ -2357,11 +2357,11 @@
       "name": "Modelo fleetUnit",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "fleetUnit",
-        "fieldsCount": 11,
+        "fieldsCount": 17,
         "isFinancial": false
       }
     },
@@ -2370,7 +2370,7 @@
       "name": "Modelo fleetTelemetryEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "fleetTelemetryEvent",
@@ -2383,7 +2383,7 @@
       "name": "Modelo FleetPosition",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "FleetPosition",
@@ -2396,7 +2396,7 @@
       "name": "Modelo LiveTelemetryPing",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "LiveTelemetryPing",
@@ -2409,7 +2409,7 @@
       "name": "Modelo ProductionEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProductionEvent",
@@ -2422,7 +2422,7 @@
       "name": "Modelo calendarBlock",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "calendarBlock",
@@ -2435,7 +2435,7 @@
       "name": "Modelo VendorShadowProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorShadowProfile",
@@ -2448,7 +2448,7 @@
       "name": "Modelo VendorProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorProfile",
@@ -2461,7 +2461,7 @@
       "name": "Modelo VendorLead",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorLead",
@@ -2474,7 +2474,7 @@
       "name": "Modelo VendorThread",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorThread",
@@ -2487,7 +2487,7 @@
       "name": "Modelo VendorCrmClient",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorCrmClient",
@@ -2500,7 +2500,7 @@
       "name": "Modelo VendorBooking",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorBooking",
@@ -2513,7 +2513,7 @@
       "name": "Modelo EquipmentInventory",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EquipmentInventory",
@@ -2526,7 +2526,7 @@
       "name": "Modelo EquipmentKit",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EquipmentKit",
@@ -2539,7 +2539,7 @@
       "name": "Modelo EquipmentKitItem",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EquipmentKitItem",
@@ -2552,7 +2552,7 @@
       "name": "Modelo InventoryReservation",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "InventoryReservation",
@@ -2565,7 +2565,7 @@
       "name": "Modelo EquipmentIncident",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EquipmentIncident",
@@ -2578,7 +2578,7 @@
       "name": "Modelo SubrentalOrder",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "SubrentalOrder",
@@ -2591,7 +2591,7 @@
       "name": "Modelo SmartLock",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "SmartLock",
@@ -2604,7 +2604,7 @@
       "name": "Modelo LeadMagnetLog",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "LeadMagnetLog",
@@ -2617,7 +2617,7 @@
       "name": "Modelo Budget",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Budget",
@@ -2630,7 +2630,7 @@
       "name": "Modelo BudgetCategory",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "BudgetCategory",
@@ -2643,7 +2643,7 @@
       "name": "Modelo Expense",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Expense",
@@ -2656,7 +2656,7 @@
       "name": "Modelo Payment",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "Payment",
@@ -2669,7 +2669,7 @@
       "name": "Modelo Vendor",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Vendor",
@@ -2682,7 +2682,7 @@
       "name": "Modelo ProposalRequest",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProposalRequest",
@@ -2695,7 +2695,7 @@
       "name": "Modelo Proposal",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Proposal",
@@ -2708,7 +2708,7 @@
       "name": "Modelo ProposalLineItem",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProposalLineItem",
@@ -2721,7 +2721,7 @@
       "name": "Modelo ProposalReadTelemetry",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProposalReadTelemetry",
@@ -2734,7 +2734,7 @@
       "name": "Modelo CRMTask",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "CRMTask",
@@ -2747,7 +2747,7 @@
       "name": "Modelo ProposalActivityTimeline",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProposalActivityTimeline",
@@ -2760,7 +2760,7 @@
       "name": "Modelo AdminNotification",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AdminNotification",
@@ -2773,7 +2773,7 @@
       "name": "Modelo AdminPulse",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AdminPulse",
@@ -2786,7 +2786,7 @@
       "name": "Modelo AffiliateProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateProfile",
@@ -2799,7 +2799,7 @@
       "name": "Modelo AffiliateReferral",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateReferral",
@@ -2812,7 +2812,7 @@
       "name": "Modelo Payout",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "Payout",
@@ -2825,7 +2825,7 @@
       "name": "Modelo TherapistProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "TherapistProfile",
@@ -2838,7 +2838,7 @@
       "name": "Modelo VoiceProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VoiceProfile",
@@ -2851,7 +2851,7 @@
       "name": "Modelo AgentVoiceAssignment",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AgentVoiceAssignment",
@@ -2864,7 +2864,7 @@
       "name": "Modelo FunnelEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "FunnelEvent",
@@ -2877,7 +2877,7 @@
       "name": "Modelo OutreachProspect",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "OutreachProspect",
@@ -2890,7 +2890,7 @@
       "name": "Modelo OutreachThread",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "OutreachThread",
@@ -2903,7 +2903,7 @@
       "name": "Modelo ProviderFicha",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderFicha",
@@ -2916,7 +2916,7 @@
       "name": "Modelo ProviderProfileField",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderProfileField",
@@ -2929,7 +2929,7 @@
       "name": "Modelo ProviderPaymentMethod",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "ProviderPaymentMethod",
@@ -2942,7 +2942,7 @@
       "name": "Modelo ProviderPaymentRequestLog",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "ProviderPaymentRequestLog",
@@ -2955,7 +2955,7 @@
       "name": "Modelo ArtistProfile",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ArtistProfile",
@@ -2968,7 +2968,7 @@
       "name": "Modelo PlatformConnection",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "PlatformConnection",
@@ -2981,7 +2981,7 @@
       "name": "Modelo MetricSnapshot",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "MetricSnapshot",
@@ -2994,7 +2994,7 @@
       "name": "Modelo Release",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Release",
@@ -3007,7 +3007,7 @@
       "name": "Modelo Track",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Track",
@@ -3020,7 +3020,7 @@
       "name": "Modelo TeamMember",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "TeamMember",
@@ -3033,7 +3033,7 @@
       "name": "Modelo Gig",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Gig",
@@ -3046,7 +3046,7 @@
       "name": "Modelo Contract",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Contract",
@@ -3059,7 +3059,7 @@
       "name": "Modelo RoyaltyStatement",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "RoyaltyStatement",
@@ -3072,7 +3072,7 @@
       "name": "Modelo Campaign",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "Campaign",
@@ -3085,7 +3085,7 @@
       "name": "Modelo FanContact",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "FanContact",
@@ -3098,7 +3098,7 @@
       "name": "Modelo ContentPost",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ContentPost",
@@ -3111,7 +3111,7 @@
       "name": "Modelo MariachiLead",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "MariachiLead",
@@ -3124,7 +3124,7 @@
       "name": "Modelo SystemAutomationConfig",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "SystemAutomationConfig",
@@ -3137,7 +3137,7 @@
       "name": "Modelo B2bBookingOrder",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "B2bBookingOrder",
@@ -3150,7 +3150,7 @@
       "name": "Modelo B2bBookingLine",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "B2bBookingLine",
@@ -3163,7 +3163,7 @@
       "name": "Modelo B2bBookingAuditLog",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "B2bBookingAuditLog",
@@ -3176,7 +3176,7 @@
       "name": "Modelo SagaTransaction",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "SagaTransaction",
@@ -3189,7 +3189,7 @@
       "name": "Modelo TelephonyCallSession",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "TelephonyCallSession",
@@ -3202,7 +3202,7 @@
       "name": "Modelo HomeAct",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "HomeAct",
@@ -3215,7 +3215,7 @@
       "name": "Modelo AuditEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AuditEvent",
@@ -3228,7 +3228,7 @@
       "name": "Modelo ConsentRecord",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ConsentRecord",
@@ -3241,7 +3241,7 @@
       "name": "Modelo DsarRequest",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "DsarRequest",
@@ -3254,7 +3254,7 @@
       "name": "Modelo ProviderMarketplaceMeta",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderMarketplaceMeta",
@@ -3267,7 +3267,7 @@
       "name": "Modelo VendorEndorsement",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "VendorEndorsement",
@@ -3280,7 +3280,7 @@
       "name": "Modelo ProviderPromotion",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderPromotion",
@@ -3293,7 +3293,7 @@
       "name": "Modelo ProviderShowcaseEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderShowcaseEvent",
@@ -3306,7 +3306,7 @@
       "name": "Modelo RealWeddingChronicle",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "RealWeddingChronicle",
@@ -3319,7 +3319,7 @@
       "name": "Modelo ClientCreditBalance",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ClientCreditBalance",
@@ -3332,7 +3332,7 @@
       "name": "Modelo ClientContactUnlock",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ClientContactUnlock",
@@ -3345,7 +3345,7 @@
       "name": "Modelo ClientCreditEntry",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ClientCreditEntry",
@@ -3358,7 +3358,7 @@
       "name": "Modelo ProviderLeadCreditAccount",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderLeadCreditAccount",
@@ -3371,7 +3371,7 @@
       "name": "Modelo ProviderLeadCreditEntry",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "ProviderLeadCreditEntry",
@@ -3384,7 +3384,7 @@
       "name": "Modelo ProviderInvoiceRecord",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "ProviderInvoiceRecord",
@@ -3397,7 +3397,7 @@
       "name": "Modelo AffiliateCampaign",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateCampaign",
@@ -3410,7 +3410,7 @@
       "name": "Modelo AffiliateRule",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateRule",
@@ -3423,7 +3423,7 @@
       "name": "Modelo AffiliateClick",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateClick",
@@ -3436,7 +3436,7 @@
       "name": "Modelo AffiliateCoupon",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateCoupon",
@@ -3449,7 +3449,7 @@
       "name": "Modelo AffiliateLifetimeLink",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateLifetimeLink",
@@ -3462,7 +3462,7 @@
       "name": "Modelo AffiliateOrderAttribution",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateOrderAttribution",
@@ -3475,7 +3475,7 @@
       "name": "Modelo AffiliateAsset",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateAsset",
@@ -3488,7 +3488,7 @@
       "name": "Modelo AffiliateFraudFlag",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateFraudFlag",
@@ -3501,7 +3501,7 @@
       "name": "Modelo AffiliateActivityLog",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateActivityLog",
@@ -3514,7 +3514,7 @@
       "name": "Modelo AffiliateInboundCommission",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "AffiliateInboundCommission",
@@ -3527,7 +3527,7 @@
       "name": "Modelo AffiliateClawbackLedger",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "AffiliateClawbackLedger",
@@ -3540,7 +3540,7 @@
       "name": "Modelo AffiliatePayoutBatch",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "CRITICAL",
       "metadata": {
         "modelName": "AffiliatePayoutBatch",
@@ -3553,7 +3553,7 @@
       "name": "Modelo AffiliateDealRegistration",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateDealRegistration",
@@ -3566,7 +3566,7 @@
       "name": "Modelo AffiliateContractVersion",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateContractVersion",
@@ -3579,7 +3579,7 @@
       "name": "Modelo AffiliateContractAcceptance",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "AffiliateContractAcceptance",
@@ -3592,7 +3592,7 @@
       "name": "Modelo EditorialCaseStudy",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EditorialCaseStudy",
@@ -3605,7 +3605,7 @@
       "name": "Modelo EditorialTeamMember",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EditorialTeamMember",
@@ -3618,7 +3618,7 @@
       "name": "Modelo EditorialMetricBinding",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "EditorialMetricBinding",
@@ -3631,7 +3631,7 @@
       "name": "Modelo NewsletterSubscriber",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "NewsletterSubscriber",
@@ -3644,7 +3644,7 @@
       "name": "Modelo BookingRequest",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "BookingRequest",
@@ -3657,7 +3657,7 @@
       "name": "Modelo N8nOutboxEvent",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "N8nOutboxEvent",
@@ -3670,7 +3670,7 @@
       "name": "Modelo IdempotencyKeyRecord",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "IdempotencyKeyRecord",
@@ -3683,7 +3683,7 @@
       "name": "Modelo N8nInboundDedup",
       "type": "data",
       "path": "prisma/schema.prisma",
-      "integrityHash": "da3c53c005a6eb30",
+      "integrityHash": "6794c1a2f014ce4c",
       "criticality": "HIGH",
       "metadata": {
         "modelName": "N8nInboundDedup",
@@ -3776,14 +3776,56 @@
       }
     },
     {
+      "id": "ROUTE-/admin/almacen/albaranes",
+      "name": "/admin/almacen/albaranes",
+      "type": "route",
+      "path": "src/app/(admin)/admin/almacen/albaranes/page.tsx",
+      "integrityHash": "0572f07dadb97ac0",
+      "criticality": "HIGH",
+      "metadata": {
+        "pathname": "/admin/almacen/albaranes",
+        "isDynamic": false,
+        "isClient": false,
+        "category": "ADMIN"
+      }
+    },
+    {
       "id": "ROUTE-/admin/almacen/conflictos",
       "name": "/admin/almacen/conflictos",
       "type": "route",
       "path": "src/app/(admin)/admin/almacen/conflictos/page.tsx",
-      "integrityHash": "6d345d69c1f88000",
+      "integrityHash": "a3fbe335b05a2ae9",
       "criticality": "HIGH",
       "metadata": {
         "pathname": "/admin/almacen/conflictos",
+        "isDynamic": false,
+        "isClient": false,
+        "category": "ADMIN"
+      }
+    },
+    {
+      "id": "ROUTE-/admin/almacen/flota",
+      "name": "/admin/almacen/flota",
+      "type": "route",
+      "path": "src/app/(admin)/admin/almacen/flota/page.tsx",
+      "integrityHash": "51ecf967c1f0ce48",
+      "criticality": "HIGH",
+      "metadata": {
+        "pathname": "/admin/almacen/flota",
+        "isDynamic": false,
+        "isClient": false,
+        "category": "ADMIN"
+      }
+    },
+    {
+      "id": "ROUTE-/admin/almacen/incidencias",
+      "name": "/admin/almacen/incidencias",
+      "type": "route",
+      "path": "src/app/(admin)/admin/almacen/incidencias/page.tsx",
+      "integrityHash": "68eba8008aed9660",
+      "criticality": "HIGH",
+      "metadata": {
+        "pathname": "/admin/almacen/incidencias",
         "isDynamic": false,
         "isClient": false,
         "category": "ADMIN"
@@ -8167,17 +8209,54 @@
       }
     },
     {
+      "id": "API-/api/admin/almacen/albaranes",
+      "name": "/api/admin/almacen/albaranes",
+      "type": "api",
+      "path": "src/app/api/admin/almacen/albaranes/route.ts",
+      "integrityHash": "c210dbe12040f629",
+      "criticality": "HIGH",
+      "metadata": {
+        "endpoint": "/api/admin/almacen/albaranes",
+        "verbs": [
+          "GET",
+          "POST",
+          "PATCH"
+        ],
+        "isProtected": true,
+        "isStripe": false
+      }
+    },
+    {
       "id": "API-/api/admin/almacen/availability",
       "name": "/api/admin/almacen/availability",
       "type": "api",
       "path": "src/app/api/admin/almacen/availability/route.ts",
-      "integrityHash": "1008c0910a392a0d",
+      "integrityHash": "faea5280fcb3bbce",
       "criticality": "HIGH",
       "metadata": {
         "endpoint": "/api/admin/almacen/availability",
         "verbs": [
           "GET",
-          "POST"
+          "POST",
+          "PATCH"
+        ],
+        "isProtected": true,
+        "isStripe": false
+      }
+    },
+    {
+      "id": "API-/api/admin/almacen/flota",
+      "name": "/api/admin/almacen/flota",
+      "type": "api",
+      "path": "src/app/api/admin/almacen/flota/route.ts",
+      "integrityHash": "53ef0c7c3f64184e",
+      "criticality": "HIGH",
+      "metadata": {
+        "endpoint": "/api/admin/almacen/flota",
+        "verbs": [
+          "GET",
+          "POST",
+          "PATCH"
         ],
         "isProtected": true,
         "isStripe": false
@@ -8188,7 +8267,7 @@
       "name": "/api/admin/almacen/incidents",
       "type": "api",
       "path": "src/app/api/admin/almacen/incidents/route.ts",
-      "integrityHash": "b7207a091160e37f",
+      "integrityHash": "548fbaf7ba939f6a",
       "criticality": "HIGH",
       "metadata": {
         "endpoint": "/api/admin/almacen/incidents",
@@ -8749,7 +8828,7 @@
       "name": "/api/admin/session",
       "type": "api",
       "path": "src/app/api/admin/session/route.ts",
-      "integrityHash": "a8af33329479c23f",
+      "integrityHash": "803e3f3515bccf50",
       "criticality": "HIGH",
       "metadata": {
         "endpoint": "/api/admin/session",
@@ -9518,7 +9597,7 @@
       "name": "/api/auth/session",
       "type": "api",
       "path": "src/app/api/auth/session/route.ts",
-      "integrityHash": "4d0d42dacf975a6f",
+      "integrityHash": "6b5fee78adf76931",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/auth/session",
@@ -12801,7 +12880,7 @@
       "name": "/login",
       "type": "route",
       "path": "src/app/login/page.tsx",
-      "integrityHash": "091bc29bfa822365",
+      "integrityHash": "59b99a4f8e8b70b3",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/login",
@@ -16250,6 +16329,14 @@
       "target": "API-/api/admin/affiliates",
       "relationship": "governs->executes",
       "weight": 3,
+      "metadata": {}
+    },
+    {
+      "id": "API-/api/admin/almacen/availability->DATA-MODEL-InventoryReservation:reads->writes",
+      "source": "API-/api/admin/almacen/availability",
+      "target": "DATA-MODEL-InventoryReservation",
+      "relationship": "reads->writes",
+      "weight": 2,
       "metadata": {}
     },
     {

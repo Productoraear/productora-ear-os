@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import QRCode from 'qrcode';
 import {
   AlertTriangle,
@@ -15,6 +14,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { AlmacenSubNav } from '@/components/admin/almacen/AlmacenSubNav';
 import type { InventoryItemWithMetrics } from '@/lib/inventory/almacen-service';
 
 interface AlmacenInventoryClientProps {
@@ -23,6 +23,7 @@ interface AlmacenInventoryClientProps {
 
 type FilterPill = 'ALL' | 'AVAILABLE' | 'INCIDENT' | 'LOW_STOCK' | 'SERIALIZED' | 'BULK';
 type ViewTab = 'INVENTORY' | 'AMORTIZACION';
+type PrintFormat = 'A4' | 'THERMAL';
 
 function formatEur(cents: number | null | undefined): string {
   if (cents === null || cents === undefined) return '—';
@@ -34,7 +35,13 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
   const [query, setQuery] = useState('');
   const [filterPill, setFilterPill] = useState<FilterPill>('ALL');
   const [viewTab, setViewTab] = useState<ViewTab>('INVENTORY');
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [activeItem, setActiveItem] = useState<InventoryItemWithMetrics | null>(null);
   const [qrPreview, setQrPreview] = useState<{ item: InventoryItemWithMetrics; dataUrl: string } | null>(null);
+  const [batchQrSheet, setBatchQrSheet] = useState<
+    Array<{ item: InventoryItemWithMetrics; dataUrl: string }> | null
+  >(null);
+  const [printFormat, setPrintFormat] = useState<PrintFormat>('A4');
   const [showCreate, setShowCreate] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
   const [scanResult, setScanResult] = useState<string>('');
@@ -64,7 +71,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
       ALL: items.length,
       AVAILABLE: items.filter((i) => i.isAvailable && i.openIncidentsQty === 0).length,
       INCIDENT: items.filter((i) => i.openIncidentsQty > 0).length,
-      LOW_STOCK: items.filter((i) => i.minStock > 0 && i.quantityTotal - i.openIncidentsQty < i.minStock).length,
+      LOW_STOCK: items.filter((i) => i.minStock > 0 && i.quantityTotal - i.openIncidentsQty <= i.minStock).length,
       SERIALIZED: items.filter((i) => i.isSerialized).length,
       BULK: items.filter((i) => !i.isSerialized).length,
     };
@@ -75,7 +82,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
     return items.filter((item) => {
       if (filterPill === 'AVAILABLE' && !(item.isAvailable && item.openIncidentsQty === 0)) return false;
       if (filterPill === 'INCIDENT' && item.openIncidentsQty === 0) return false;
-      if (filterPill === 'LOW_STOCK' && !(item.minStock > 0 && item.quantityTotal - item.openIncidentsQty < item.minStock)) return false;
+      if (filterPill === 'LOW_STOCK' && !(item.minStock > 0 && item.quantityTotal - item.openIncidentsQty <= item.minStock)) return false;
       if (filterPill === 'SERIALIZED' && !item.isSerialized) return false;
       if (filterPill === 'BULK' && item.isSerialized) return false;
       if (!q) return true;
@@ -90,11 +97,17 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
   }, [items, query, filterPill]);
 
   const totals = useMemo(() => {
+    let totalUnits = 0;
+    let availableUnits = 0;
+    let dailyCatalogCents = 0;
     let costCents = 0;
     let accumulatedCents = 0;
     let netBookCents = 0;
     let monthlyCents = 0;
     for (const item of filtered) {
+      totalUnits += item.quantityTotal;
+      availableUnits += Math.max(0, item.quantityTotal - item.openIncidentsQty);
+      dailyCatalogCents += item.dailyRateCents * item.quantityTotal;
       if (item.depreciation) {
         costCents += item.depreciation.costCents;
         accumulatedCents += item.depreciation.accumulatedDepreciationCents;
@@ -102,14 +115,43 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
         monthlyCents += item.depreciation.monthlyDepreciationCents;
       }
     }
-    return { costCents, accumulatedCents, netBookCents, monthlyCents };
+    return {
+      totalUnits,
+      availableUnits,
+      dailyCatalogCents,
+      costCents,
+      accumulatedCents,
+      netBookCents,
+      monthlyCents,
+    };
   }, [filtered]);
+
+  function toggleSelect(id: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleSelectAllFiltered() {
+    if (filtered.length > 0 && filtered.every((i) => selectedIds.has(i.id))) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(filtered.map((i) => i.id)));
+    }
+  }
 
   async function refreshItems() {
     const res = await fetch('/api/admin/almacen/items', { cache: 'no-store' });
     const data = await res.json();
     if (data?.ok && Array.isArray(data.items)) {
       setItems(data.items);
+      if (activeItem) {
+        const updated = data.items.find((i: InventoryItemWithMetrics) => i.id === activeItem.id) ?? null;
+        setActiveItem(updated);
+      }
     }
   }
 
@@ -117,6 +159,19 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
     const payload = item.qrCode || `EAR-EQ-${item.serialNumber}`;
     const dataUrl = await QRCode.toDataURL(payload, { width: 320, margin: 2 });
     setQrPreview({ item, dataUrl });
+  }
+
+  async function openBatchQrModal() {
+    const target = selectedIds.size > 0 ? items.filter((i) => selectedIds.has(i.id)) : filtered;
+    if (target.length === 0) return;
+    const generated = await Promise.all(
+      target.map(async (item) => {
+        const payload = item.qrCode || `EAR-EQ-${item.serialNumber}`;
+        const dataUrl = await QRCode.toDataURL(payload, { width: 220, margin: 1 });
+        return { item, dataUrl };
+      }),
+    );
+    setBatchQrSheet(generated);
   }
 
   async function handleCreateItem(e: React.FormEvent) {
@@ -224,39 +279,30 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
     { id: 'BULK', label: `Bulk ${counts.BULK}` },
   ];
 
+  const allFilteredSelected = filtered.length > 0 && filtered.every((i) => selectedIds.has(i.id));
+
   return (
     <div className="space-y-6 p-4 sm:p-6">
       {/* Header + Nav sub-tabs */}
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between print:hidden">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-1 · Almacén Soberano (0 €/mes)
+            RFC-OPS-2 · Almacén Soberano (Paridad Filmo · 0 €/mes)
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
             Almacén QR, Inventario & Amortización
           </h1>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link
-              href="/admin/almacen"
-              className="rounded border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-xs text-[#FFEEC8]"
-            >
-              Inventario QR
-            </Link>
-            <Link
-              href="/admin/almacen/kits"
-              className="rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-zinc-500"
-            >
-              Kits & Packs
-            </Link>
-            <Link
-              href="/admin/almacen/conflictos"
-              className="rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-zinc-500"
-            >
-              Conflictos & Subalquileres
-            </Link>
-          </div>
+          <AlmacenSubNav active="inventario" />
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void openBatchQrModal()}
+            className="inline-flex min-h-[40px] items-center gap-2 rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-[#FFEEC8]/50 cursor-pointer"
+          >
+            <Printer className="h-4 w-4 text-[#FFEEC8]" />
+            Imprimir QR lote ({selectedIds.size > 0 ? selectedIds.size : filtered.length})
+          </button>
           <button
             type="button"
             onClick={() => void startCameraScanner()}
@@ -278,7 +324,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {feedback && (
         <div
-          className={`flex items-center justify-between rounded border px-4 py-2.5 text-sm ${
+          className={`flex items-center justify-between rounded border px-4 py-2.5 text-sm print:hidden ${
             feedback.kind === 'ok'
               ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
               : 'border-red-500/40 bg-red-500/10 text-red-200'
@@ -292,7 +338,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
       )}
 
       {/* Pills + View Toggle + Search */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between print:hidden">
         <div className="flex flex-wrap gap-1.5">
           {pills.map((pill) => (
             <button
@@ -339,134 +385,324 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
-        <table className="w-full min-w-[820px] text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
-            {viewTab === 'INVENTORY' ? (
-              <tr>
-                <th className="px-4 py-3">Equipo</th>
-                <th className="px-4 py-3">Categoría / Tipo</th>
-                <th className="px-4 py-3">Stock</th>
-                <th className="px-4 py-3">Buffers</th>
-                <th className="px-4 py-3">Tarifa/día</th>
-                <th className="px-4 py-3">Estado</th>
-                <th className="px-4 py-3 text-right">QR</th>
-              </tr>
-            ) : (
-              <tr>
-                <th className="px-4 py-3">Equipo</th>
-                <th className="px-4 py-3">Vida útil</th>
-                <th className="px-4 py-3">Coste compra</th>
-                <th className="px-4 py-3">Amort. mensual</th>
-                <th className="px-4 py-3">Amort. acumulada</th>
-                <th className="px-4 py-3">Valor neto</th>
-                <th className="px-4 py-3">Residual</th>
-              </tr>
-            )}
-          </thead>
-          <tbody className="divide-y divide-zinc-800/70">
-            {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-zinc-400">
-                  <Package className="mx-auto mb-2 h-6 w-6 text-zinc-600" />
-                  Sin equipos que coincidan. Pulsa <strong>Nuevo equipo</strong> para registrar tu inventario propio.
-                </td>
-              </tr>
-            ) : viewTab === 'INVENTORY' ? (
-              filtered.map((item) => (
-                <tr key={item.id} className="hover:bg-zinc-900/60">
-                  <td className="px-4 py-3">
-                    <div className="font-medium text-white">{item.modelName}</div>
-                    <div className="font-mono text-[11px] text-zinc-400">
-                      SN: {item.serialNumber} {item.sku ? `· SKU: ${item.sku}` : ''}
-                    </div>
+      {/* Main Split: Table + Right Detail Panel (Filmo 02.png parity) */}
+      <div className={`grid gap-4 print:hidden ${activeItem ? 'xl:grid-cols-[1fr_360px]' : 'grid-cols-1'}`}>
+        <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
+          <table className="w-full min-w-[820px] text-left text-xs">
+            <thead className="border-b border-zinc-800 bg-zinc-950 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+              {viewTab === 'INVENTORY' ? (
+                <tr>
+                  <th className="w-10 px-3 py-3">
+                    <input
+                      type="checkbox"
+                      aria-label="Seleccionar todos"
+                      checked={allFilteredSelected}
+                      onChange={toggleSelectAllFiltered}
+                    />
+                  </th>
+                  <th className="px-4 py-3">Equipo</th>
+                  <th className="px-4 py-3">Categoría / Tipo</th>
+                  <th className="px-4 py-3">Stock</th>
+                  <th className="px-4 py-3">Buffers</th>
+                  <th className="px-4 py-3">Tarifa/día</th>
+                  <th className="px-4 py-3">Estado</th>
+                  <th className="px-4 py-3 text-right">QR</th>
+                </tr>
+              ) : (
+                <tr>
+                  <th className="w-10 px-3 py-3">
+                    <input
+                      type="checkbox"
+                      aria-label="Seleccionar todos"
+                      checked={allFilteredSelected}
+                      onChange={toggleSelectAllFiltered}
+                    />
+                  </th>
+                  <th className="px-4 py-3">Equipo</th>
+                  <th className="px-4 py-3">Vida útil</th>
+                  <th className="px-4 py-3">Coste compra</th>
+                  <th className="px-4 py-3">Amort. mensual</th>
+                  <th className="px-4 py-3">Amort. acumulada</th>
+                  <th className="px-4 py-3">Valor neto</th>
+                  <th className="px-4 py-3">Residual</th>
+                </tr>
+              )}
+            </thead>
+            <tbody className="divide-y divide-zinc-800/70">
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="px-4 py-10 text-center text-zinc-400">
+                    <Package className="mx-auto mb-2 h-6 w-6 text-zinc-600" />
+                    Sin equipos que coincidan. Pulsa <strong>Nuevo equipo</strong> para registrar tu inventario propio.
                   </td>
-                  <td className="px-4 py-3">
-                    <span className="font-mono text-[11px] text-zinc-300">{item.category}</span>
-                    <div className="text-[11px] text-zinc-500">
-                      {item.isSerialized ? 'Serializado' : 'Bulk'}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 font-mono">
-                    <span className="text-white">{item.quantityTotal - item.openIncidentsQty}</span>
-                    <span className="text-zinc-500"> / {item.quantityTotal}</span>
-                    {item.openIncidentsQty > 0 && (
-                      <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] text-red-300">
-                        <AlertTriangle className="h-3 w-3" /> -{item.openIncidentsQty}
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-zinc-300">
-                    -{item.bufferBeforeHours}h / +{item.bufferAfterHours}h
-                  </td>
-                  <td className="px-4 py-3 font-mono text-[#FFEEC8]">{formatEur(item.dailyRateCents)}</td>
-                  <td className="px-4 py-3">
-                    {item.openIncidentsQty > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
-                        <Wrench className="h-3 w-3" /> INCIDENCIA
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                        <CheckCircle2 className="h-3 w-3" /> {item.condition}
-                      </span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => void openQrModal(item)}
-                      className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-[#FFEEC8] cursor-pointer"
+                </tr>
+              ) : viewTab === 'INVENTORY' ? (
+                filtered.map((item) => {
+                  const isActive = activeItem?.id === item.id;
+                  return (
+                    <tr
+                      key={item.id}
+                      onClick={() => setActiveItem(item)}
+                      className={`cursor-pointer transition-colors ${isActive ? 'bg-[#FFEEC8]/10' : 'hover:bg-zinc-900/60'}`}
                     >
-                      <QrCode className="h-3.5 w-3.5 text-[#FFEEC8]" />
-                      QR
-                    </button>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              filtered.map((item) => (
-                <tr key={item.id} className="hover:bg-zinc-900/60 font-mono">
-                  <td className="px-4 py-3 font-sans">
-                    <div className="font-medium text-white">{item.modelName}</div>
-                    <div className="font-mono text-[11px] text-zinc-500">{item.serialNumber}</div>
-                  </td>
-                  <td className="px-4 py-3 text-zinc-300">{item.usefulLifeMonths ?? '—'} meses</td>
-                  <td className="px-4 py-3 text-white">{formatEur(item.costCents)}</td>
-                  <td className="px-4 py-3 text-[#FFEEC8]">
-                    {formatEur(item.depreciation?.monthlyDepreciationCents)}
-                  </td>
-                  <td className="px-4 py-3 text-zinc-300">
-                    {formatEur(item.depreciation?.accumulatedDepreciationCents)}
-                  </td>
-                  <td className="px-4 py-3 text-emerald-300">
-                    {formatEur(item.depreciation?.netBookValueCents)}
-                  </td>
-                  <td className="px-4 py-3 text-zinc-400">{formatEur(item.residualValueCents)}</td>
-                </tr>
-              ))
+                      <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          aria-label={`Seleccionar ${item.modelName}`}
+                          checked={selectedIds.has(item.id)}
+                          onChange={() => toggleSelect(item.id)}
+                        />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-white">{item.modelName}</div>
+                        <div className="font-mono text-[11px] text-zinc-400">
+                          SN: {item.serialNumber} {item.sku ? `· SKU: ${item.sku}` : ''}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="font-mono text-[11px] text-zinc-300">{item.category}</span>
+                        <div className="text-[11px] text-zinc-500">
+                          {item.isSerialized ? 'Serializado' : 'Bulk'}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 font-mono">
+                        <span className="text-white">{Math.max(0, item.quantityTotal - item.openIncidentsQty)}</span>
+                        <span className="text-zinc-500"> / {item.quantityTotal}</span>
+                        {item.openIncidentsQty > 0 && (
+                          <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] text-red-300">
+                            <AlertTriangle className="h-3 w-3" /> -{item.openIncidentsQty}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-zinc-300">
+                        -{item.bufferBeforeHours}h / +{item.bufferAfterHours}h
+                      </td>
+                      <td className="px-4 py-3 font-mono text-[#FFEEC8]">{formatEur(item.dailyRateCents)}</td>
+                      <td className="px-4 py-3">
+                        {item.openIncidentsQty > 0 ? (
+                          <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                            <Wrench className="h-3 w-3" /> INCIDENCIA
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                            <CheckCircle2 className="h-3 w-3" /> {item.condition}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-right" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => void openQrModal(item)}
+                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-[#FFEEC8] cursor-pointer"
+                        >
+                          <QrCode className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                          QR
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              ) : (
+                filtered.map((item) => (
+                  <tr
+                    key={item.id}
+                    onClick={() => setActiveItem(item)}
+                    className="cursor-pointer font-mono hover:bg-zinc-900/60"
+                  >
+                    <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        aria-label={`Seleccionar ${item.modelName}`}
+                        checked={selectedIds.has(item.id)}
+                        onChange={() => toggleSelect(item.id)}
+                      />
+                    </td>
+                    <td className="px-4 py-3 font-sans">
+                      <div className="font-medium text-white">{item.modelName}</div>
+                      <div className="font-mono text-[11px] text-zinc-500">{item.serialNumber}</div>
+                    </td>
+                    <td className="px-4 py-3 text-zinc-300">{item.usefulLifeMonths ?? '—'} meses</td>
+                    <td className="px-4 py-3 text-white">{formatEur(item.costCents)}</td>
+                    <td className="px-4 py-3 text-[#FFEEC8]">
+                      {formatEur(item.depreciation?.monthlyDepreciationCents)}
+                    </td>
+                    <td className="px-4 py-3 text-zinc-300">
+                      {formatEur(item.depreciation?.accumulatedDepreciationCents)}
+                    </td>
+                    <td className="px-4 py-3 text-emerald-300">
+                      {formatEur(item.depreciation?.netBookValueCents)}
+                    </td>
+                    <td className="px-4 py-3 text-zinc-400">{formatEur(item.residualValueCents)}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+            {filtered.length > 0 && (
+              <tfoot className="border-t border-zinc-700 bg-zinc-950 font-mono text-xs text-white">
+                {viewTab === 'INVENTORY' ? (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-3 text-zinc-400">
+                      TOTALES ({filtered.length} referencias)
+                    </td>
+                    <td className="px-4 py-3">
+                      {totals.availableUnits} / {totals.totalUnits} uds
+                    </td>
+                    <td className="px-4 py-3 text-zinc-500">—</td>
+                    <td className="px-4 py-3 text-[#FFEEC8]">{formatEur(totals.dailyCatalogCents)}/día</td>
+                    <td colSpan={2} className="px-4 py-3 text-right text-zinc-500">
+                      Catálogo total bruto
+                    </td>
+                  </tr>
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-3 text-zinc-400">
+                      TOTALES ({filtered.length} equipos)
+                    </td>
+                    <td className="px-4 py-3">{formatEur(totals.costCents)}</td>
+                    <td className="px-4 py-3 text-[#FFEEC8]">{formatEur(totals.monthlyCents)}</td>
+                    <td className="px-4 py-3">{formatEur(totals.accumulatedCents)}</td>
+                    <td className="px-4 py-3 text-emerald-300">{formatEur(totals.netBookCents)}</td>
+                    <td className="px-4 py-3">—</td>
+                  </tr>
+                )}
+              </tfoot>
             )}
-          </tbody>
-          {viewTab === 'AMORTIZACION' && filtered.length > 0 && (
-            <tfoot className="border-t border-zinc-700 bg-zinc-950 font-mono text-xs text-white">
-              <tr>
-                <td colSpan={2} className="px-4 py-3 text-zinc-400">
-                  TOTALES ({filtered.length} equipos)
-                </td>
-                <td className="px-4 py-3">{formatEur(totals.costCents)}</td>
-                <td className="px-4 py-3 text-[#FFEEC8]">{formatEur(totals.monthlyCents)}</td>
-                <td className="px-4 py-3">{formatEur(totals.accumulatedCents)}</td>
-                <td className="px-4 py-3 text-emerald-300">{formatEur(totals.netBookCents)}</td>
-                <td className="px-4 py-3">—</td>
-              </tr>
-            </tfoot>
-          )}
-        </table>
+          </table>
+        </div>
+
+        {/* Right Detail Panel (Filmo 02.png parity) */}
+        {activeItem && (
+          <aside className="space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-4 text-xs">
+            <div className="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
+                  {activeItem.category} · {activeItem.isSerialized ? 'SERIALIZADO' : 'BULK'}
+                </p>
+                <h2 className="mt-0.5 text-base font-bold text-white">{activeItem.modelName}</h2>
+                <p className="font-mono text-[11px] text-zinc-400">
+                  {activeItem.sku ?? 'SIN SKU'} · {activeItem.qrCode ?? activeItem.serialNumber}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveItem(null)}
+                aria-label="Cerrar ficha"
+                className="text-zinc-400 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+              <div className="rounded bg-zinc-950 p-2.5">
+                <span className="block text-zinc-500">Stock operativo</span>
+                <span className="text-sm font-bold text-white">
+                  {Math.max(0, activeItem.quantityTotal - activeItem.openIncidentsQty)} / {activeItem.quantityTotal}
+                </span>
+              </div>
+              <div className="rounded bg-zinc-950 p-2.5">
+                <span className="block text-zinc-500">Tarifa día</span>
+                <span className="text-sm font-bold text-[#FFEEC8]">{formatEur(activeItem.dailyRateCents)}</span>
+              </div>
+              <div className="rounded bg-zinc-950 p-2.5">
+                <span className="block text-zinc-500">Peso / Potencia</span>
+                <span className="text-white">
+                  {activeItem.weightKg ?? '—'} kg · {activeItem.powerWatts ?? '—'} W
+                </span>
+              </div>
+              <div className="rounded bg-zinc-950 p-2.5">
+                <span className="block text-zinc-500">Buffers</span>
+                <span className="text-white">
+                  -{activeItem.bufferBeforeHours}h / +{activeItem.bufferAfterHours}h
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Accesorios incluidos ({activeItem.accessories.length})
+              </h3>
+              {activeItem.accessories.length === 0 ? (
+                <p className="text-zinc-500">Sin accesorios declarados.</p>
+              ) : (
+                <ul className="space-y-1 text-zinc-300">
+                  {activeItem.accessories.map((acc) => (
+                    <li key={acc} className="rounded bg-zinc-950 px-2 py-1">
+                      • {acc}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Alternativas ({activeItem.alternatives.length})
+              </h3>
+              {activeItem.alternatives.length === 0 ? (
+                <p className="text-zinc-500">Sin equipos alternativos configurados.</p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {activeItem.alternatives.map((alt) => (
+                    <span
+                      key={alt}
+                      className="rounded border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[11px] text-[#FFEEC8]"
+                    >
+                      {alt}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Checklist salida ({activeItem.checklistOut.length})
+              </h3>
+              <ul className="space-y-1 text-zinc-400">
+                {activeItem.checklistOut.map((c) => (
+                  <li key={c}>☐ {c}</li>
+                ))}
+              </ul>
+            </div>
+
+            {activeItem.depreciation && (
+              <div className="rounded border border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px]">
+                <div className="mb-1 text-[10px] uppercase text-zinc-500">Amortización lineal</div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Coste</span>
+                  <span className="text-white">{formatEur(activeItem.depreciation.costCents)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Cuota mensual</span>
+                  <span className="text-[#FFEEC8]">
+                    {formatEur(activeItem.depreciation.monthlyDepreciationCents)}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Valor neto</span>
+                  <span className="text-emerald-300">
+                    {formatEur(activeItem.depreciation.netBookValueCents)}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => void openQrModal(activeItem)}
+              className="flex w-full items-center justify-center gap-2 rounded bg-[#E5412D] px-3 py-2 font-semibold text-white hover:bg-[#c93624] cursor-pointer"
+            >
+              <QrCode className="h-4 w-4" />
+              Etiqueta QR imprimible
+            </button>
+          </aside>
+        )}
       </div>
 
       {/* Modal Crear Equipo */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 print:hidden">
           <form
             onSubmit={handleCreateItem}
             className="w-full max-w-xl space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6"
@@ -556,10 +792,10 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
         </div>
       )}
 
-      {/* Modal QR Imprimible */}
+      {/* Modal QR Imprimible Individual */}
       {qrPreview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-sm rounded-lg border border-zinc-700 bg-white p-6 text-center text-black">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 print:static print:bg-white">
+          <div className="w-full max-w-sm rounded-lg border border-zinc-700 bg-white p-6 text-center text-black print:border-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
               Productora EAR · Etiqueta de Activo
             </p>
@@ -589,9 +825,82 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
         </div>
       )}
 
+      {/* Modal QR Imprimible en Lote (A4 / Térmica) */}
+      {batchQrSheet && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/85 p-4 print:static print:bg-white print:p-0">
+          <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-zinc-700 bg-white p-6 text-black print:max-h-none print:max-w-none print:border-0">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3 print:hidden">
+              <div>
+                <h2 className="text-base font-bold">Hoja de Etiquetas QR ({batchQrSheet.length})</h2>
+                <p className="text-xs text-zinc-600">Elige formato A4 (cuadrícula) o térmica (50×30mm apilada).</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPrintFormat('A4')}
+                  className={`rounded border px-3 py-1.5 font-mono text-xs cursor-pointer ${
+                    printFormat === 'A4' ? 'border-black bg-black text-white' : 'border-zinc-300 text-zinc-700'
+                  }`}
+                >
+                  A4
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintFormat('THERMAL')}
+                  className={`rounded border px-3 py-1.5 font-mono text-xs cursor-pointer ${
+                    printFormat === 'THERMAL' ? 'border-black bg-black text-white' : 'border-zinc-300 text-zinc-700'
+                  }`}
+                >
+                  Térmica
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded bg-[#E5412D] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                >
+                  <Printer className="h-4 w-4" />
+                  Imprimir
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBatchQrSheet(null)}
+                  className="rounded border border-zinc-300 px-3 py-1.5 text-xs text-zinc-700 cursor-pointer"
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+            <div
+              className={
+                printFormat === 'A4'
+                  ? 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4'
+                  : 'flex flex-col items-center gap-4'
+              }
+            >
+              {batchQrSheet.map(({ item, dataUrl }) => (
+                <div
+                  key={item.id}
+                  className={`flex flex-col items-center rounded border border-zinc-300 p-2 text-center break-inside-avoid ${
+                    printFormat === 'THERMAL' ? 'w-56' : ''
+                  }`}
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                    EAR OS · {item.category}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={dataUrl} alt={item.modelName} className={printFormat === 'THERMAL' ? 'my-1 h-28 w-28' : 'my-1 h-24 w-24'} />
+                  <span className="line-clamp-1 text-[11px] font-bold">{item.modelName}</span>
+                  <span className="font-mono text-[9px] text-zinc-700">{item.qrCode ?? item.serialNumber}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Modal Lector QR Cámara + Fallback */}
       {showScanner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 print:hidden">
           <div className="w-full max-w-md space-y-3 rounded-lg border border-zinc-700 bg-[#0d0d10] p-5">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">Lector QR / Código de Barras</h3>

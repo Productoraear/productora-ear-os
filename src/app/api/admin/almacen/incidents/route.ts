@@ -2,7 +2,8 @@ import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
-import { CreateIncidentSchema, UpdateIncidentSchema } from '@/lib/inventory/almacen-service';
+import { CreateIncidentSchema } from '@/lib/inventory/almacen-service';
+import { UpdateIncidentOps2Schema } from '@/lib/inventory/almacen-ops2-service';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -80,7 +81,7 @@ export async function PATCH(request: Request): Promise<NextResponse> {
     return NextResponse.json({ ok: false, errorCode: 'INVALID_JSON' }, { status: 400 });
   }
 
-  const parsed = UpdateIncidentSchema.safeParse(body);
+  const parsed = UpdateIncidentOps2Schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { ok: false, errorCode: 'VALIDATION_ERROR', issues: parsed.error.issues },
@@ -92,10 +93,14 @@ export async function PATCH(request: Request): Promise<NextResponse> {
     const updated = await prisma.equipmentIncident.update({
       where: { id: parsed.data.id },
       data: {
-        status: parsed.data.status,
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
         ...(parsed.data.blocksAvailability !== undefined ? { blocksAvailability: parsed.data.blocksAvailability } : {}),
+        ...(parsed.data.estimatedCostCents !== undefined ? { estimatedCostCents: parsed.data.estimatedCostCents } : {}),
         ...(parsed.data.actualCostCents !== undefined ? { actualCostCents: parsed.data.actualCostCents } : {}),
         ...(parsed.data.billableCents !== undefined ? { billableCents: parsed.data.billableCents } : {}),
+        ...(parsed.data.chargeToClient !== undefined ? { chargeToClient: parsed.data.chargeToClient } : {}),
+        ...(parsed.data.description !== undefined ? { description: parsed.data.description } : {}),
+        ...(parsed.data.imageMarkers !== undefined ? { imageMarkersJson: parsed.data.imageMarkers } : {}),
       },
     });
     return NextResponse.json({ ok: true, incident: updated });

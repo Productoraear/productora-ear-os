@@ -467,3 +467,165 @@ export function computeWaybillSignatureHash(payload: {
   const raw = `${payload.waybillId}::${payload.signedAtIso}::${payload.signerName.trim()}::${canonicalItems}`;
   return crypto.createHash('sha256').update(raw, 'utf8').digest('hex');
 }
+
+export interface ProfitabilityLayer {
+  readonly revenueCents: number;
+  readonly externalCostCents: number;
+  readonly internalCostCents: number;
+  readonly marginCents: number;
+  readonly marginPct: number;
+}
+
+export interface ThreeLayerProfitabilityResult {
+  readonly virtual: ProfitabilityLayer;
+  readonly prevista: ProfitabilityLayer;
+  readonly real: ProfitabilityLayer;
+}
+
+function buildProfitLayer(
+  revenueCents: number,
+  externalCostCents: number,
+  internalCostCents: number,
+): ProfitabilityLayer {
+  const rev = Math.max(0, Math.round(revenueCents));
+  const ext = Math.max(0, Math.round(externalCostCents));
+  const intC = Math.max(0, Math.round(internalCostCents));
+  const marginCents = rev - ext - intC;
+  const marginPct = rev > 0 ? Math.round((marginCents * 100) / rev) : 0;
+  return { revenueCents: rev, externalCostCents: ext, internalCostCents: intC, marginCents, marginPct };
+}
+
+/**
+ * Rentabilidad en 3 capas estilo Filmo OS (Virtual / Prevista / Real),
+ * estrictamente en céntimos enteros (`Int`).
+ */
+export function computeThreeLayerProfitability(input: {
+  readonly virtualRevenueCents: number;
+  readonly plannedExternalCostCents: number;
+  readonly plannedInternalCostCents: number;
+  readonly actualRevenueCents?: number;
+  readonly actualExternalCostCents?: number;
+  readonly actualInternalCostCents?: number;
+}): ThreeLayerProfitabilityResult {
+  const virtual = buildProfitLayer(input.virtualRevenueCents, 0, 0);
+  const prevista = buildProfitLayer(
+    input.virtualRevenueCents,
+    input.plannedExternalCostCents,
+    input.plannedInternalCostCents,
+  );
+  const real = buildProfitLayer(
+    input.actualRevenueCents ?? input.virtualRevenueCents,
+    input.actualExternalCostCents ?? input.plannedExternalCostCents,
+    input.actualInternalCostCents ?? input.plannedInternalCostCents,
+  );
+  return { virtual, prevista, real };
+}
+
+export type FleetItvStatus = 'OVERDUE' | 'DUE_SOON' | 'OK' | 'UNKNOWN';
+
+export interface FleetItvAlertRow {
+  readonly id: string;
+  readonly unitCode: string;
+  readonly name: string;
+  readonly registrationNumber: string | null;
+  readonly nextItvDate: string | null;
+  readonly daysRemaining: number | null;
+  readonly itvStatus: FleetItvStatus;
+}
+
+export function evaluateFleetItvAlerts(
+  vehicles: ReadonlyArray<{
+    readonly id: string;
+    readonly unitCode: string | null;
+    readonly name: string | null;
+    readonly registrationNumber: string | null;
+    readonly nextItvDate: Date | null;
+  }>,
+  asOf: Date = new Date(),
+  warningDays = 30,
+): FleetItvAlertRow[] {
+  const asOfMs = asOf.getTime();
+  return vehicles.map((v) => {
+    if (!v.nextItvDate) {
+      return {
+        id: v.id,
+        unitCode: v.unitCode ?? v.id,
+        name: v.name ?? v.unitCode ?? 'Unidad sin nombre',
+        registrationNumber: v.registrationNumber,
+        nextItvDate: null,
+        daysRemaining: null,
+        itvStatus: 'UNKNOWN' as const,
+      };
+    }
+    const diffDays = Math.ceil((v.nextItvDate.getTime() - asOfMs) / 86_400_000);
+    const itvStatus: FleetItvStatus =
+      diffDays < 0 ? 'OVERDUE' : diffDays <= warningDays ? 'DUE_SOON' : 'OK';
+    return {
+      id: v.id,
+      unitCode: v.unitCode ?? v.id,
+      name: v.name ?? v.unitCode ?? 'Unidad sin nombre',
+      registrationNumber: v.registrationNumber,
+      nextItvDate: v.nextItvDate.toISOString(),
+      daysRemaining: diffDays,
+      itvStatus,
+    };
+  });
+}
+
+export interface OperationalOutboxDraft {
+  readonly slug: string;
+  readonly cadenceTime: '07:00' | '08:05' | '08:15' | '08:30' | '09:05';
+  readonly title: string;
+  readonly payload: Readonly<Record<string, unknown>>;
+}
+
+/**
+ * Cadencia de alertas operativas paridad Filmo OS listas para `N8nOutboxEvent`:
+ *  - 07:00 salidas y retornos del día
+ *  - 08:05 entregas mañana sin asignar
+ *  - 08:15 ITV vehículos <= 30 días
+ *  - 08:30 subalquileres vencidos
+ *  - 09:05 stock bajo mínimo
+ */
+export function buildOperationalOutboxAlerts(input: {
+  readonly windowStart: Date;
+  readonly todayDeliveriesCount: number;
+  readonly unassignedTomorrowCount: number;
+  readonly itvDueSoonIds: readonly string[];
+  readonly overdueSubrentalIds: readonly string[];
+  readonly lowStockSkus: readonly string[];
+}): OperationalOutboxDraft[] {
+  const dateKey = input.windowStart.toISOString().slice(0, 10);
+  return [
+    {
+      slug: 'ops/daily-logistics-0700',
+      cadenceTime: '07:00',
+      title: 'Salidas y retornos del día',
+      payload: { date: dateKey, todayDeliveriesCount: Math.max(0, Math.round(input.todayDeliveriesCount)) },
+    },
+    {
+      slug: 'ops/unassigned-tomorrow-0805',
+      cadenceTime: '08:05',
+      title: 'Trabajos mañana sin asignar',
+      payload: { date: dateKey, unassignedTomorrowCount: Math.max(0, Math.round(input.unassignedTomorrowCount)) },
+    },
+    {
+      slug: 'ops/fleet-itv-30d-0815',
+      cadenceTime: '08:15',
+      title: 'Vehículos con ITV próxima (<= 30 días) o vencida',
+      payload: { date: dateKey, count: input.itvDueSoonIds.length, unitIds: [...input.itvDueSoonIds] },
+    },
+    {
+      slug: 'ops/subrentals-overdue-0830',
+      cadenceTime: '08:30',
+      title: 'Subalquileres vencidos pendientes de devolución',
+      payload: { date: dateKey, count: input.overdueSubrentalIds.length, subrentalIds: [...input.overdueSubrentalIds] },
+    },
+    {
+      slug: 'ops/low-stock-0905',
+      cadenceTime: '09:05',
+      title: 'Equipos por debajo de stock mínimo',
+      payload: { date: dateKey, count: input.lowStockSkus.length, skus: [...input.lowStockSkus] },
+    },
+  ];
+}

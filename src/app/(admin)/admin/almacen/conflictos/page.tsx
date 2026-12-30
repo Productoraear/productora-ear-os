@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { Prisma } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import { requireAdminFromHeaders } from '@/lib/security/adminGuard';
 import { getConflictsAndShortagesOverview } from '@/lib/inventory/almacen-service';
-import { AlmacenConflictsClient } from '@/components/admin/almacen/AlmacenConflictsClient';
+import {
+  AlmacenConflictsClient,
+  type GanttReservationRow,
+} from '@/components/admin/almacen/AlmacenConflictsClient';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -24,7 +28,7 @@ export default async function AdminAlmacenConflictosPage(): Promise<React.JSX.El
   }
 
   const startsAt = new Date();
-  const endsAt = new Date(startsAt.getTime() + 30 * 86_400_000);
+  const endsAt = new Date(startsAt.getTime() + 14 * 86_400_000);
   let initialData = {
     windowStart: startsAt.toISOString(),
     windowEnd: endsAt.toISOString(),
@@ -32,14 +36,46 @@ export default async function AdminAlmacenConflictosPage(): Promise<React.JSX.El
     rows: [] as Awaited<ReturnType<typeof getConflictsAndShortagesOverview>>['rows'],
     subrentals: [] as Awaited<ReturnType<typeof getConflictsAndShortagesOverview>>['subrentals'],
   };
+  let initialReservations: GanttReservationRow[] = [];
 
   try {
-    initialData = await getConflictsAndShortagesOverview(startsAt, endsAt);
+    const [overview, reservations] = await Promise.all([
+      getConflictsAndShortagesOverview(startsAt, endsAt),
+      prisma.inventoryReservation.findMany({
+        where: {
+          status: { not: 'CANCELLED' },
+          effectiveStart: { lt: endsAt },
+          effectiveEnd: { gt: startsAt },
+        },
+        include: { equipment: { select: { modelName: true, sku: true } } },
+        orderBy: { startsAt: 'asc' },
+        take: 200,
+      }),
+    ]);
+    initialData = overview;
+    initialReservations = reservations.map((r) => ({
+      id: r.id,
+      eventId: r.eventId,
+      equipmentId: r.equipmentId,
+      modelName: r.equipment.modelName,
+      sku: r.equipment.sku,
+      quantity: r.quantity,
+      status: r.status,
+      startsAt: r.startsAt.toISOString(),
+      endsAt: r.endsAt.toISOString(),
+      effectiveStart: r.effectiveStart.toISOString(),
+      effectiveEnd: r.effectiveEnd.toISOString(),
+    }));
   } catch (err) {
     if (!isMissingSchemaError(err)) {
       console.error('[ADMIN_ALMACEN_CONFLICTOS] Error loading overview:', err);
     }
   }
 
-  return <AlmacenConflictsClient initialData={initialData} />;
+  return (
+    <AlmacenConflictsClient
+      initialData={initialData}
+      initialReservations={initialReservations}
+    />
+  );
 }

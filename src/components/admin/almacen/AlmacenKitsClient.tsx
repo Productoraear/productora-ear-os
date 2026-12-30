@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
+import React, { useMemo, useState } from 'react';
 import { Layers, Plus, Trash2, X } from 'lucide-react';
+import { AlmacenSubNav } from '@/components/admin/almacen/AlmacenSubNav';
 import type { InventoryItemWithMetrics, KitWithAvailability } from '@/lib/inventory/almacen-service';
 
 interface AlmacenKitsClientProps {
@@ -32,6 +32,12 @@ export function AlmacenKitsClient({
   const [dailyEur, setDailyEur] = useState('250');
   const [selectedLines, setSelectedLines] = useState<Array<{ equipmentId: string; quantity: number }>>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  const equipmentById = useMemo(() => {
+    const map = new Map<string, InventoryItemWithMetrics>();
+    for (const eq of inventoryItems) map.set(eq.id, eq);
+    return map;
+  }, [inventoryItems]);
 
   async function refreshKits(s = startsAt, e = endsAt) {
     const qs = new URLSearchParams({
@@ -79,20 +85,10 @@ export function AlmacenKitsClient({
       <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-1 · Packs Compuestos
+            RFC-OPS-2 · Packs Compuestos (Paridad Filmo)
           </p>
           <h1 className="mt-1 text-2xl font-bold text-white">Kits & Disponibilidad por Mínimo Común</h1>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/admin/almacen" className="rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300">
-              Inventario QR
-            </Link>
-            <Link href="/admin/almacen/kits" className="rounded border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-3 py-1.5 font-mono text-xs text-[#FFEEC8]">
-              Kits & Packs
-            </Link>
-            <Link href="/admin/almacen/conflictos" className="rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300">
-              Conflictos & Subalquileres
-            </Link>
-          </div>
+          <AlmacenSubNav active="kits" />
         </div>
         <div className="flex flex-wrap items-end gap-2">
           <label className="text-[11px] text-zinc-400">
@@ -126,43 +122,134 @@ export function AlmacenKitsClient({
           Aún no hay kits compuestos. Crea tu primer pack (ej. <em>Pack Sonido + Microfonía</em>) para calcular stock en tiempo real.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {kits.map((kit) => (
-            <article key={kit.id} className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-5">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{kit.code}</span>
-                  <h2 className="text-base font-bold text-white">{kit.name}</h2>
+        <div className="space-y-4">
+          {kits.map((kit) => {
+            const sumComponentsCents = kit.items.reduce((acc, c) => {
+              const eq = equipmentById.get(c.equipmentId);
+              return acc + (eq?.dailyRateCents ?? 0) * c.quantity;
+            }, 0);
+            const discountCents = Math.max(0, sumComponentsCents - kit.dailyCents);
+            const kitAlternatives = Array.from(
+              new Set(
+                kit.items.flatMap((c) => equipmentById.get(c.equipmentId)?.alternatives ?? []),
+              ),
+            );
+
+            return (
+              <article key={kit.id} className="overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d10]">
+                <div className="flex flex-col gap-3 border-b border-zinc-800 bg-zinc-950 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{kit.code}</span>
+                      <span
+                        className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          kit.availability.maxAvailableKits > 0
+                            ? 'bg-emerald-500/15 text-emerald-300'
+                            : 'bg-red-500/15 text-red-300'
+                        }`}
+                      >
+                        {kit.availability.maxAvailableKits} kits disponibles
+                      </span>
+                    </div>
+                    <h2 className="mt-1 text-base font-bold text-white">{kit.name}</h2>
+                    {kit.description && <p className="mt-0.5 text-xs text-zinc-400">{kit.description}</p>}
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="text-right font-mono">
+                      <span className="block text-[10px] uppercase text-zinc-500">Tarifa Pack / día</span>
+                      <span className="text-lg font-bold text-[#FFEEC8]">{formatEur(kit.dailyCents)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteKit(kit.id)}
+                      aria-label={`Eliminar ${kit.name}`}
+                      className="rounded border border-zinc-800 p-2 text-zinc-500 hover:border-red-500/40 hover:text-red-400 cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
-                <button type="button" onClick={() => void handleDeleteKit(kit.id)} aria-label={`Eliminar ${kit.name}`} className="text-zinc-500 hover:text-red-400 cursor-pointer">
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
-              {kit.description && <p className="mt-1.5 text-xs text-zinc-400">{kit.description}</p>}
-              <div className="mt-4 flex items-center justify-between rounded bg-zinc-950 px-3 py-2 font-mono text-xs">
-                <span className="text-zinc-400">Kits disponibles</span>
-                <span className={kit.availability.maxAvailableKits > 0 ? 'font-bold text-emerald-300' : 'font-bold text-red-400'}>
-                  {kit.availability.maxAvailableKits} uds
-                </span>
-              </div>
-              <ul className="mt-3 space-y-1.5 text-xs">
-                {kit.items.map((c) => (
-                  <li key={c.equipmentId} className="flex items-center justify-between text-zinc-300">
-                    <span>
-                      {c.quantity}× {c.modelName}
-                      {kit.availability.bottleneckEquipmentId === c.equipmentId && (
-                        <span className="ml-1.5 rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">CUELLO</span>
-                      )}
-                    </span>
-                    <span className="font-mono text-zinc-500">{c.availableUnits} libres</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 border-t border-zinc-800 pt-3 font-mono text-xs text-[#FFEEC8]">
-                Tarifa día: {formatEur(kit.dailyCents)}
-              </div>
-            </article>
-          ))}
+
+                {/* Component Pricing Table (Filmo 03.png parity) */}
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[680px] text-left text-xs">
+                    <thead className="border-b border-zinc-800/80 font-mono text-[10px] uppercase text-zinc-500">
+                      <tr>
+                        <th className="px-4 py-2.5">Artículo</th>
+                        <th className="px-4 py-2.5">Cantidad</th>
+                        <th className="px-4 py-2.5">Precio unitario/día</th>
+                        <th className="px-4 py-2.5">Libres</th>
+                        <th className="px-4 py-2.5 text-right">Subtotal</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-800/50">
+                      {kit.items.map((c) => {
+                        const eq = equipmentById.get(c.equipmentId);
+                        const unitCents = eq?.dailyRateCents ?? 0;
+                        const subtotalCents = unitCents * c.quantity;
+                        const isBottleneck = kit.availability.bottleneckEquipmentId === c.equipmentId;
+                        return (
+                          <tr key={c.equipmentId} className="hover:bg-zinc-900/40">
+                            <td className="px-4 py-2.5 text-zinc-200">
+                              <span className="font-medium text-white">{c.modelName}</span>
+                              {c.sku && <span className="ml-2 font-mono text-[10px] text-zinc-500">{c.sku}</span>}
+                              {isBottleneck && (
+                                <span className="ml-2 rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+                                  CUELLO DE BOTELLA
+                                </span>
+                              )}
+                            </td>
+                            <td className="px-4 py-2.5 font-mono text-white">{c.quantity}×</td>
+                            <td className="px-4 py-2.5 font-mono text-zinc-300">{formatEur(unitCents)}</td>
+                            <td className={`px-4 py-2.5 font-mono ${c.availableUnits < c.quantity ? 'text-red-300' : 'text-emerald-300'}`}>
+                              {c.availableUnits} uds
+                            </td>
+                            <td className="px-4 py-2.5 text-right font-mono text-white">{formatEur(subtotalCents)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                    <tfoot className="border-t border-zinc-800 bg-zinc-950/70 font-mono text-xs">
+                      <tr>
+                        <td colSpan={4} className="px-4 py-2 text-right text-zinc-400">
+                          Suma componentes por separado
+                        </td>
+                        <td className="px-4 py-2 text-right text-zinc-300">{formatEur(sumComponentsCents)}</td>
+                      </tr>
+                      <tr>
+                        <td colSpan={4} className="px-4 py-2 text-right text-zinc-400">
+                          Descuento pack incluido
+                        </td>
+                        <td className="px-4 py-2 text-right text-emerald-300">-{formatEur(discountCents)}</td>
+                      </tr>
+                      <tr>
+                        <td colSpan={4} className="px-4 py-2.5 text-right font-semibold text-white">
+                          Total Kit / día
+                        </td>
+                        <td className="px-4 py-2.5 text-right font-bold text-[#FFEEC8]">
+                          {formatEur(kit.dailyCents)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                {kitAlternatives.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 border-t border-zinc-800/80 px-4 py-2.5 text-[11px]">
+                    <span className="font-mono uppercase text-zinc-500">Alternativas:</span>
+                    {kitAlternatives.map((alt) => (
+                      <span
+                        key={alt}
+                        className="rounded border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[#FFEEC8]"
+                      >
+                        {alt}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
 

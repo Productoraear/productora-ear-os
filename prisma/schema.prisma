@@ -308,6 +308,15 @@ model waybill {
   workspaceId       String?
   workspace         workspace?       @relation(fields: [workspaceId], references: [id])
   signatureHash     String?
+  checklistOutJson  Json?
+  checklistInJson   Json?
+  signatureDataUrl  String?          @db.Text
+  signedAt          DateTime?
+  signerName        String?
+  qrScanLogJson     Json?
+  revenueCents      Int?
+  externalCostCents Int?
+  internalCostCents Int?
   items             WaybillItem[]
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
@@ -586,9 +595,15 @@ model fleetUnit {
   id              String          @id @default(cuid())
   unitCode        String?         @unique
   code            String?         @unique
-  status          String          @default("IDLE")
-  currentLocation String?
-  workspaceId     String?
+  status             String          @default("IDLE")
+  currentLocation    String?
+  name               String?
+  registrationNumber String?
+  payloadKg          Int?
+  seats              Int?
+  costPerKmCents     Int?
+  nextItvDate        DateTime?
+  workspaceId        String?
   workspace       workspace?      @relation(fields: [workspaceId], references: [id])
   waybills        waybill[]
   positions       FleetPosition[]
