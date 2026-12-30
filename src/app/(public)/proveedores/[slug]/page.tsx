@@ -43,6 +43,7 @@ import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld-builder
 import { inferCalendarKindFromCategory } from '@/lib/calendar/entity-calendar-types';
 import { buildEntityCalendarHref } from '@/lib/calendar/entity-calendar-engine';
 import { isOwnEarStripeEligible } from '@/lib/payments/stripe-checkout-whitelist';
+import { isProviderBlacklisted } from '@/lib/providers/visibility';
 import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
 import { ProveedoresCopyPhoneButton } from '@/components/providers/ProveedoresCopyPhoneButton';
@@ -77,6 +78,7 @@ async function resolveProviderBySlug(
   if (!cleanSlug) return null;
   const normalizedTarget = normalizeSlugToken(cleanSlug);
   if (!normalizedTarget) return null;
+  if (isProviderBlacklisted({ slug: cleanSlug })) return null;
 
   // Fast O(1) exact lookup against the canonical static directory (same source as /sitemaps/proveedores.xml)
   const staticHit = findProviderBySlugStatic(cleanSlug);

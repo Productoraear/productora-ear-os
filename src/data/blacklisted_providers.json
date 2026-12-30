@@ -5,7 +5,9 @@
     "prov-6",
     "peke-teso",
     "prov-4827",
-    "vendor-tabare-fotografia-films"
+    "vendor-tabare-fotografia-films",
+    "v-70653",
+    "70653"
   ],
   "blacklisted_slugs": [
     "prov-6",
@@ -15,7 +17,9 @@
     "prov-4827",
     "tabare-fotografia-films",
     "keila-tabare",
-    "tabare"
+    "tabare",
+    "madi-flores-y-eventos-70653",
+    "madi-flores-y-eventos"
   ],
   "optout_records": [
     {
@@ -32,7 +36,12 @@
       "slug": "tabare-fotografia-films",
       "reason": "Protección y anonimización S-Class solicitada por titular. Ocultamiento total de datos PII sin rotura 404.",
       "timestamp": "2026-10-22T10:30:00Z"
+    },
+    {
+      "slug": "madi-flores-y-eventos-70653",
+      "reason": "Solicitud expresa de retirada total de ficha y 8 fotografías (RGPD Art. 17 / LSSI Art. 16) por Teresa Madi (madifloresyeventos@gmail.com)",
+      "timestamp": "2026-12-30T11:05:00Z"
     }
   ],
-  "updated_at": "2026-10-22T10:30:00Z"
+  "updated_at": "2026-12-30T11:05:00Z"
 }

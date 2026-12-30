@@ -25,6 +25,7 @@ import {
   type ListingQualityResult,
 } from '@/lib/providers/listing-quality-tier';
 import { isFreeDirectoryListing } from '@/lib/providers/marketplace-rules';
+import { isProviderBlacklisted } from '@/lib/providers/visibility';
 import {
   computeWeightedCompletionPct,
   mapSectorToCanonicalVertical,
@@ -1319,7 +1320,15 @@ export function sanitizePublicDirectoryProviders(
   const centralitaDigits = CENTRALITA.raw.slice(-9);
 
   return providers
-    .filter((p) => !isTaxonomyIntruder(p))
+    .filter(
+      (p) =>
+        !isTaxonomyIntruder(p) &&
+        !isProviderBlacklisted({
+          id: p.id,
+          slug: p.slug,
+          name: p.name,
+        }),
+    )
     .map((p) => {
     const rawPhone = String(p.phone || p.telephone || '').trim();
     const digits = rawPhone.replace(/\D/g, '');
@@ -1599,6 +1608,15 @@ export function loadAllTierAProviderSlugs(): string[] {
         const p = raw as ProviderQualityCandidate;
         const slug = typeof p.slug === 'string' ? p.slug.trim() : '';
         if (!slug || slug.startsWith('prov-')) continue;
+        if (
+          isProviderBlacklisted({
+            id: p.id ?? undefined,
+            slug,
+            name: p.name ?? undefined,
+          })
+        ) {
+          continue;
+        }
         if (evaluateProviderQualityTier(p).inSitemap) {
           found.add(slug);
         }
@@ -1675,6 +1693,16 @@ export function findProviderBySlugStatic(
   const key = normalizeStaticSlug(clean);
   const rawRecord = map.get(key) ?? map.get(clean.toLowerCase());
   if (!rawRecord) return null;
+  if (
+    isProviderBlacklisted({
+      id: rawRecord.id ?? undefined,
+      vendorId: (rawRecord as RawProviderRecord).vendorId,
+      slug: rawRecord.slug ?? key,
+      name: rawRecord.name ?? undefined,
+    })
+  ) {
+    return null;
+  }
 
   const quality = evaluateProviderQualityTier(rawRecord);
   const r = rawRecord as RawProviderRecord;
@@ -1855,6 +1883,15 @@ export async function findProviderBySlugServer(
       },
     });
     if (!row) return null;
+    if (
+      isProviderBlacklisted({
+        id: row.key,
+        slug: row.slug ?? clean,
+        name: row.name,
+      })
+    ) {
+      return null;
+    }
     return mapProviderFichaToPublicResult(row);
   } catch {
     return null;
@@ -1889,6 +1926,7 @@ export async function loadDbTierAProviderSlugs(limit = 49000): Promise<string[]>
       if (!slug || slug.startsWith('prov-')) continue;
       if (!row.name?.trim() || !row.category?.trim() || !row.province?.trim()) continue;
       if (!isValidRealProviderImageUrl(row.primaryImageUrl)) continue;
+      if (isProviderBlacklisted({ slug, name: row.name })) continue;
       unique.add(slug);
     }
     return [...unique];

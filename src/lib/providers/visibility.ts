@@ -43,7 +43,8 @@ export function getBlacklist(): BlacklistData {
  * Verifica si un proveedor ha solicitado opt-out o está vetado de forma inmutable
  */
 export function isProviderBlacklisted(provider: {
-  id?: string;
+  id?: string | number;
+  vendorId?: string | number;
   slug?: string;
   name?: string;
   atomic_specs?: { slug?: string };
@@ -51,10 +52,11 @@ export function isProviderBlacklisted(provider: {
   if (!provider) return true;
 
   const name = (provider.name || '').toLowerCase().trim();
-  const id = (provider.id || '').toLowerCase().trim();
+  const id = String(provider.id ?? '').toLowerCase().trim();
+  const vendorId = String(provider.vendorId ?? '').toLowerCase().trim();
   const slug = (provider.slug || provider.atomic_specs?.slug || '').toLowerCase().trim();
 
-  // Veto inmutable hardcoded
+  // Veto inmutable hardcoded (RGPD Art. 17 / LSSI Art. 16)
   if (
     name.includes('peke teso') ||
     id.includes('peke-teso') ||
@@ -67,15 +69,23 @@ export function isProviderBlacklisted(provider: {
     name.includes('keila') ||
     slug.includes('tabare') ||
     id.includes('tabare') ||
-    id === 'prov-4827'
+    id === 'prov-4827' ||
+    name.includes('madi flores') ||
+    slug.includes('madi-flores') ||
+    id === 'v-70653' ||
+    id === '70653' ||
+    vendorId === '70653'
   ) {
     return true;
   }
 
-  // Comprobar contra archivo blacklisted_providers.json
+  // Comprobar contra archivo blacklisted_providers.json (case-insensitive)
   const bl = getBlacklist();
-  if (id && (bl.blacklisted_ids || []).includes(id)) return true;
-  if (slug && (bl.blacklisted_slugs || []).includes(slug)) return true;
+  const blIds = new Set((bl.blacklisted_ids || []).map((x) => String(x).toLowerCase().trim()));
+  const blSlugs = new Set((bl.blacklisted_slugs || []).map((x) => String(x).toLowerCase().trim()));
+  if (id && blIds.has(id)) return true;
+  if (vendorId && blIds.has(vendorId)) return true;
+  if (slug && blSlugs.has(slug)) return true;
 
   return false;
 }

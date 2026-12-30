@@ -119,17 +119,17 @@
     "withSocial": 1018
   },
   "decoracion": {
-    "count": 983,
-    "publishable": 983,
+    "count": 982,
+    "publishable": 982,
     "overflow": 0,
-    "sizeKB": 2521.3,
+    "sizeKB": 4168.8,
     "chunks": [
       "decoracion.json",
       "decoracion__2.json",
       "decoracion__3.json"
     ],
     "sha256": [
-      "53f685e48d198f343ba7f6445b0c1ddb59ba847a15242512fbea6a67df17a71f",
+      "310f252260fa6b58c4e8601e9ffdd49b0d93910d28cd55252bf7a228db7adbba",
       "4718d31f2a84d12c18af7440dbdfe895d66d5a5341773a22a6946058936af512",
       "6506d52f3b27b3226e11503e77861521690eb43aba73d0c24487e5ddd82aaf6d"
     ],
