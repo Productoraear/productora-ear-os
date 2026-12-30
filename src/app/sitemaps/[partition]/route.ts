@@ -12,10 +12,6 @@ import { resolveSitemapOrigin } from '@/lib/seo/canonicalSite';
 import { PROVINCIAS_52_GRAPH } from '@/lib/constants/seo-data-hydrated';
 import { MARIACHI_LANDINGS } from '@/lib/mariachi/mariachiLandingCatalog';
 import {
-  loadAllTierAProviderSlugs,
-  loadDbTierAProviderSlugs,
-} from '@/lib/providers/directory-search-server';
-import {
   buildEventShardEntries,
   parseEventShardId,
 } from '@/lib/seo/eventSitemapPlanner';
@@ -102,25 +98,7 @@ async function buildVerticalEntries(
   }
 
   if (vertical === 'proveedores') {
-    const MAX_SITEMAP_URLS = 49000;
-    const mergedSlugs = new Set<string>(loadAllTierAProviderSlugs());
-    const dbSlugs = await loadDbTierAProviderSlugs(MAX_SITEMAP_URLS);
-    for (const slug of dbSlugs) {
-      if (mergedSlugs.size >= MAX_SITEMAP_URLS) break;
-      mergedSlugs.add(slug);
-    }
-    for (const slug of mergedSlugs) {
-      if (entries.length >= MAX_SITEMAP_URLS) break;
-      const url = `${origin}/proveedores/${slug}`;
-      if (isCleanIndexableSitemapUrl(url)) {
-        entries.push({
-          url,
-          lastModified,
-          changeFrequency: 'weekly',
-          priority: 0.8,
-        });
-      }
-    }
+    // Bloque S7 · Cierre total de fichas públicas de terceros: 0 URLs externas en sitemap.
     return entries;
   }
 

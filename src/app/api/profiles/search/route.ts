@@ -8,6 +8,7 @@ import {
   sanitizePublicDirectoryProviders,
   searchProvidersServer,
 } from '@/lib/providers/directory-search-server';
+import { requireAdmin } from '@/lib/security/adminGuard';
 
 const booleanQuery = z
   .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
@@ -83,6 +84,24 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   const input = parsed.data;
 
+  // Bloque S7 · Fail-closed: third-party listings are strictly internal (/admin/*).
+  const adminAuth = await requireAdmin(request);
+  if (!adminAuth.ok) {
+    return NextResponse.json({
+      ok: true,
+      success: true,
+      traceId,
+      total: 0,
+      page: input.page,
+      limit: input.limit,
+      totalPages: 0,
+      providers: [],
+      items: [],
+      source: 'STATIC_EDGE_SYNCHRONIZED',
+      publicDirectoryClosed: true,
+    });
+  }
+
   try {
     const result = await searchProvidersServer({
       category: input.category,
@@ -101,6 +120,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       dron: input.dron,
       iluminacionDmx: input.iluminacionDmx,
       requestUrl: request.url,
+      allowInternalThirdParty: true,
     });
 
     const sanitizedProviders = sanitizePublicDirectoryProviders(result.providers);

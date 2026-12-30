@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T18:05:47.746Z",
-  "execution_duration_ms": 635.36,
+  "generated_at": "2026-12-30T11:17:58.991Z",
+  "execution_duration_ms": 1363.4,
   "stats": {
     "total_nodes": 867,
-    "total_edges": 717,
+    "total_edges": 716,
     "nodes_by_type": {
       "route": 355,
       "api": 279,
@@ -6715,7 +6715,7 @@
       "name": "/proveedores",
       "type": "route",
       "path": "src/app/(public)/proveedores/page.tsx",
-      "integrityHash": "2c9ae41061d1a400",
+      "integrityHash": "b0b23f082de0d782",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores",
@@ -6729,7 +6729,7 @@
       "name": "/proveedores/[slug]",
       "type": "route",
       "path": "src/app/(public)/proveedores/[slug]/page.tsx",
-      "integrityHash": "a46b3dce3169f54f",
+      "integrityHash": "1cd95767f0fa80a4",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/proveedores/[slug]",
@@ -9525,7 +9525,7 @@
       "name": "/api/booking/accept",
       "type": "api",
       "path": "src/app/api/booking/accept/route.ts",
-      "integrityHash": "88ff315e472f1047",
+      "integrityHash": "b3a4371b7fe1613c",
       "criticality": "CRITICAL",
       "metadata": {
         "endpoint": "/api/booking/accept",
@@ -11192,14 +11192,14 @@
       "name": "/api/profiles/search",
       "type": "api",
       "path": "src/app/api/profiles/search/route.ts",
-      "integrityHash": "655f144da42b20c1",
+      "integrityHash": "e2ca8119b10d38a7",
       "criticality": "MEDIUM",
       "metadata": {
         "endpoint": "/api/profiles/search",
         "verbs": [
           "GET"
         ],
-        "isProtected": false,
+        "isProtected": true,
         "isStripe": false
       }
     },
@@ -15386,14 +15386,6 @@
       "id": "SSOT-EAR-OS->ROUTE-/proveedores:governs->executes",
       "source": "SSOT-EAR-OS",
       "target": "ROUTE-/proveedores",
-      "relationship": "governs->executes",
-      "weight": 2,
-      "metadata": {}
-    },
-    {
-      "id": "SSOT-EAR-OS->ROUTE-/proveedores/[slug]:governs->executes",
-      "source": "SSOT-EAR-OS",
-      "target": "ROUTE-/proveedores/[slug]",
       "relationship": "governs->executes",
       "weight": 2,
       "metadata": {}

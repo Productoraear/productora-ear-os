@@ -58,6 +58,11 @@ export interface SearchProvidersServerParams extends FacetedSearchFilters {
   limit?: number;
   /** Optional HTTP request URL for Netlify/serverless CDN fallback when disk files are absent. */
   requestUrl?: string;
+  /**
+   * Bloque S7 (fail-closed): only authenticated `/admin/*` callers may read
+   * third-party scraped/unclaimed directory listings. Public callers get `[]`.
+   */
+  allowInternalThirdParty?: boolean;
 }
 
 export interface SearchProvidersServerResult {
@@ -1059,6 +1064,22 @@ export async function searchProvidersServer(
       ? findCanonicalProvinceName(province) || province.trim()
       : null;
 
+  // Bloque S7 · Fail-closed: no public exposure of third-party listings.
+  if (params.allowInternalThirdParty !== true) {
+    return {
+      success: true,
+      providers: [],
+      items: [],
+      total: 0,
+      page,
+      limit,
+      totalPages: 0,
+      normalizedCategory,
+      normalizedProvince,
+      source: 'STATIC_EDGE_SYNCHRONIZED',
+    };
+  }
+
   const isLocalDb = (process.env.POSTGRES_PRISMA_URL || '').includes('localhost');
   const isNetlify = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
@@ -1581,7 +1602,9 @@ export function evaluateProviderQualityTier(
 
 let cachedTierASlugs: string[] | null = null;
 
-export function loadAllTierAProviderSlugs(): string[] {
+export function loadAllTierAProviderSlugs(options?: { allowInternalThirdParty?: boolean }): string[] {
+  // Bloque S7 · Fail-closed: do not emit third-party provider slugs to public sitemaps.
+  if (options?.allowInternalThirdParty !== true) return [];
   if (cachedTierASlugs !== null) return cachedTierASlugs;
   const found = new Set<string>();
   try {
@@ -1686,7 +1709,10 @@ function getStaticProviderMap(): Map<string, ProviderQualityCandidate> {
 
 export function findProviderBySlugStatic(
   rawSlug: string,
+  options?: { allowInternalThirdParty?: boolean },
 ): { provider: ProviderItem; quality: ListingQualityResult } | null {
+  // Bloque S7 · Fail-closed: no public resolution of third-party listings.
+  if (options?.allowInternalThirdParty !== true) return null;
   const clean = rawSlug.trim();
   if (!clean) return null;
   const map = getStaticProviderMap();
@@ -1856,7 +1882,10 @@ export function mapProviderFichaToPublicResult(
  */
 export async function findProviderBySlugServer(
   rawSlug: string,
+  options?: { allowInternalThirdParty?: boolean },
 ): Promise<{ provider: ProviderItem; quality: ListingQualityResult } | null> {
+  // Bloque S7 · Fail-closed: no public resolution of third-party DB rows.
+  if (options?.allowInternalThirdParty !== true) return null;
   const clean = rawSlug.trim();
   if (!clean) return null;
   try {
@@ -1902,7 +1931,12 @@ export async function findProviderBySlugServer(
  * Carga slugs Tier A indexables desde PostgreSQL (`ProviderFicha`) para el sitemap dinámico.
  * Fail-soft (`[]`) en entornos/builds sin acceso a BD.
  */
-export async function loadDbTierAProviderSlugs(limit = 49000): Promise<string[]> {
+export async function loadDbTierAProviderSlugs(
+  limit = 49000,
+  options?: { allowInternalThirdParty?: boolean },
+): Promise<string[]> {
+  // Bloque S7 · Fail-closed: do not emit third-party DB slugs to public sitemaps.
+  if (options?.allowInternalThirdParty !== true) return [];
   try {
     const rows = await prisma.providerFicha.findMany({
       where: {

@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Directorio de Proveedores y Fincas | Productora EAR',
+  title: 'Selección y Producción a Medida | Productora EAR',
   description:
-    'Directorio de fincas, música en directo, catering y sonido para bodas. Cada ficha acreditada cuenta con teléfono verificado y depósito de 100 € en Stripe (reserva protegida).',
+    'Productora EAR selecciona y coordina internamente el equipo, espacio o servicio ideal para tu evento en toda España. Presupuesto cerrado y centralita +34 693 693 048.',
   alternates: {
     canonical: 'https://www.productoraear.com/proveedores',
   },
   openGraph: {
-    title: 'Directorio de Proveedores y Fincas · Productora EAR',
+    title: 'Selección y Producción a Medida · Productora EAR',
     description:
-      'Directorio de fincas, música en directo, catering y sonido para bodas. Acreditación ficha a ficha.',
+      'Cuéntanos fecha, ciudad y tipo de evento: seleccionamos internamente los profesionales adecuados sin exponer fichas de terceros.',
     url: 'https://www.productoraear.com/proveedores',
     type: 'website',
   },

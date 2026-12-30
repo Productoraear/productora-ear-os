@@ -1,51 +1,17 @@
-import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import type { Metadata } from 'next';
-import { ProveedoresDirectoryClient } from '@/components/providers/ProveedoresDirectoryClient';
-import { PROVIDERS_GRAND_TOTAL } from '@/lib/constants/providers-manifest';
-import {
-  findCanonicalProvinceName,
-  normalizeBodasNetCategory,
-} from '@/lib/constants/spain-regions-and-categories';
-import { getVarenoEditorialConfig } from '@/lib/config/vareno-editorial-config';
-import {
-  computeDynamicRankingScore,
-  resolvePublicListingName,
-} from '@/lib/providers/marketplace-rules';
-import {
-  sanitizePublicDirectoryProviders,
-  searchProvidersServer,
-} from '@/lib/providers/directory-search-server';
-import { getLocalConversionStats } from '@/lib/seo/local-conversion-stats';
-import LocalConversionInsightsBlock from '@/components/seo/LocalConversionInsightsBlock';
-import IntentFaqAccordion from '@/components/seo/IntentFaqAccordion';
-import { CATERING_BRASAS_SEMANTIC_MATRIX } from '@/lib/constants/catering-seo';
-import BeliefLadderBand from '@/components/conversion/BeliefLadderBand';
 import Link from 'next/link';
-import { ArrowRight, Check, ShieldCheck, Sparkles } from 'lucide-react';
-import { CENTRALITA_EAR_OS, DEPOSITO_STRIPE_EUR } from '@/lib/constants/ear-os-ssot';
-import { ProveedoresActProgressNav } from '@/components/providers/ProveedoresActProgressNav';
+import { ArrowRight, CalendarCheck, LayoutGrid, MessageCircle, Music, ShieldCheck, Speaker } from 'lucide-react';
+import { CENTRALITA_EAR_OS } from '@/lib/constants/ear-os-ssot';
+import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import { ProveedoresCopyPhoneButton } from '@/components/providers/ProveedoresCopyPhoneButton';
+import { SpectorReveal } from '@/components/spector/SpectorReveal';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({
-  searchParams,
-}: ProveedoresPageProps): Promise<Metadata> {
-  const resolved = await searchParams;
-  const rawCat = (
-    firstParam(resolved.cat) ||
-    firstParam(resolved.categoria) ||
-    firstParam(resolved.category) ||
-    firstParam(resolved.subsector) ||
-    firstParam(resolved.vertical)
-  ).toLowerCase();
-  const isCatering = rawCat.includes('catering') || rawCat.includes('brasa') || rawCat.includes('banquet');
-  const title = isCatering
-    ? 'Catering, Brasas y Banquetes para Eventos | Productora EAR'
-    : 'Proveedores de Bodas y Eventos en España | Productora EAR';
-  const description = isCatering
-    ? 'Catering de autor, parrilladas y banquetes verificados para bodas y eventos en toda España. Presupuesto claro y centralita +34 693 693 048.'
-    : 'Directorio de DJs, fincas, catering, coches y pantallas LED. Acceso sin cuotas fijas ni comisiones ocultas para proveedores fundadores. Tel: +34 693 693 048.';
+export function generateMetadata(): Metadata {
+  const title = 'Producción y Selección a Medida | Productora EAR';
+  const description =
+    'Cuéntanos fecha, ciudad y tipo de evento. Seleccionamos y coordinamos internamente los servicios ideales con presupuesto cerrado y centralita +34 693 693 048.';
 
   return {
     ...buildCanonicalMetadata({
@@ -55,82 +21,70 @@ export async function generateMetadata({
     }),
     title,
     description,
-    ...(isCatering
-      ? {
-          keywords: CATERING_BRASAS_SEMANTIC_MATRIX.slice(0, 12).map((node) => node.entity),
-        }
-      : {}),
     alternates: {
       canonical: 'https://www.productoraear.com/proveedores',
     },
   };
 }
 
-interface ProveedoresPageProps {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
+const PROCESS_STEPS = [
+  {
+    index: '01',
+    title: 'Cuéntanos qué necesitas',
+    body: 'Indícanos fecha, provincia, número aproximado de asistentes y los servicios que buscas desde nuestro formulario de presupuesto.',
+  },
+  {
+    index: '02',
+    title: 'Selección interna curada',
+    body: 'Nuestro equipo evalúa internamente disponibilidad real, encaje técnico y presupuesto sin publicar fichas ni datos de terceros sin autorización.',
+  },
+  {
+    index: '03',
+    title: 'Propuesta clara y un solo interlocutor',
+    body: 'Te presentamos una solución integral cerrada a través de la centralita oficial de Productora EAR, con coordinación de principio a fin.',
+  },
+] as const;
 
-function firstParam(value: string | string[] | undefined): string {
-  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
-}
+const OWN_SOLUTIONS = [
+  {
+    tag: 'DIRECTO',
+    title: 'Edwin Agudelo · Solista',
+    body: 'Actuación en directo para bodas, celebraciones privadas y eventos corporativos con reserva directa.',
+    href: '/reservar/solista',
+    cta: 'Ver disponibilidad',
+    Icon: Music,
+  },
+  {
+    tag: 'SONIDO EAR',
+    title: 'Packs de Sonido e Iluminación',
+    body: 'Equipos propios de audio, microfonía inalámbrica y técnicos dedicados con presupuesto transparente.',
+    href: '/servicios',
+    cta: 'Explorar servicios',
+    Icon: Speaker,
+  },
+  {
+    tag: 'HERRAMIENTA',
+    title: 'Planificador de Mesas',
+    body: 'Organiza invitados, mesas y restricciones desde nuestra herramienta gratuita integrada.',
+    href: '/seating-planner',
+    cta: 'Abrir planificador',
+    Icon: LayoutGrid,
+  },
+] as const;
 
-export default async function ProveedoresPage({ searchParams }: ProveedoresPageProps) {
-  const resolved = await searchParams;
+const SERVICE_AREAS = [
+  'Música en directo y DJs',
+  'Sonido e iluminación técnica',
+  'Fincas y espacios para eventos',
+  'Catering y banquetes',
+  'Fotografía y vídeo',
+  'Decoración y ambientación floral',
+] as const;
 
-  const rawCat =
-    firstParam(resolved.cat) ||
-    firstParam(resolved.categoria) ||
-    firstParam(resolved.category) ||
-    firstParam(resolved.subsector) ||
-    firstParam(resolved.vertical);
-  const rawSubcat =
-    firstParam(resolved.subcat) ||
-    firstParam(resolved.subcategory) ||
-    firstParam(resolved.subsector) ||
-    'all';
-  const rawProv =
-    firstParam(resolved.provincia) ||
-    firstParam(resolved.province) ||
-    firstParam(resolved.prov) ||
-    firstParam(resolved.location);
-  const rawQ = firstParam(resolved.q) || firstParam(resolved.search);
-  const rawPage = firstParam(resolved.page);
-  const rawVista = firstParam(resolved.vista).toLowerCase();
-  const initialViewMode =
-    rawVista === 'list' || rawVista === 'map' || rawVista === 'grid' ? rawVista : 'grid';
-
-  const initialCategory = rawCat ? normalizeBodasNetCategory(rawCat) : 'ALL';
-  const initialSubcategory = rawSubcat || 'all';
-  const initialProvince = rawProv
-    ? findCanonicalProvinceName(rawProv) || rawProv
-    : '';
-  const initialQuery = rawQ.trim();
-  const parsedPage = parseInt(rawPage || '1', 10);
-  const initialPage = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
-
-  const searchResult = await searchProvidersServer({
-    category: initialCategory === 'ALL' ? null : initialCategory,
-    subcategory: initialSubcategory,
-    province: initialProvince || null,
-    q: initialQuery || null,
-    page: initialPage,
-    limit: 9,
-  });
-
-  const localStats = await getLocalConversionStats({
-    province: initialProvince || null,
-    category: initialCategory === 'ALL' ? null : initialCategory,
-    categoryLabel: initialCategory === 'ALL' ? 'Proveedores de Eventos' : initialCategory,
-  });
-
-  const config = getVarenoEditorialConfig();
-  const hourSeed = new Date().getUTCHours();
-  const initialProviders = sanitizePublicDirectoryProviders(searchResult.providers)
-    .map((p) => ({
-      ...p,
-      name: resolvePublicListingName(p, config.antiBypassInitialsMode),
-    }))
-    .sort((a, b) => computeDynamicRankingScore(b, hourSeed) - computeDynamicRankingScore(a, hourSeed));
+export default function ProveedoresSolutionPage() {
+  const whatsappHref = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+    'Hola Productora EAR, quiero solicitar una solución integral a medida para mi evento.',
+  )}`;
 
   return (
     <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
@@ -139,136 +93,184 @@ export default async function ProveedoresPage({ searchParams }: ProveedoresPageP
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: 'Directorio Verificado de Proveedores Productora EAR',
-            description:
-              'Selección de profesionales de España con disponibilidad verificada, presupuesto cerrado y reserva protegida.',
-            mainEntity: {
-              '@type': 'CollectionPage',
-              numberOfItems: PROVIDERS_GRAND_TOTAL,
-              isPartOf: {
-                '@type': 'WebSite',
-                name: 'Productora EAR',
-              },
+            '@type': 'Service',
+            name: 'Selección y Producción Integral de Eventos · Productora EAR',
+            provider: {
+              '@type': 'Organization',
+              name: 'Productora EAR',
+              telephone: CENTRALITA_EAR_OS,
+              url: 'https://www.productoraear.com',
             },
+            areaServed: 'ES',
+            description:
+              'Servicio de selección interna y coordinación integral de espacios, música en directo, sonido y producción para eventos en toda España.',
           }),
         }}
       />
 
-      {/* ACTO 01 · PROMESA Y ACCESO */}
-      <section id="acto-01" data-proveedores-act="01" className="scroll-mt-24 border-b border-white/10 bg-[#050609]">
-        <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-10 sm:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="spector-mono text-[12px] uppercase tracking-[0.1em] text-[#E5412D]">
-                01 / Catálogo Verificado · 52 Provincias
-              </p>
-              <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-semibold leading-[0.98] tracking-[-0.04em] text-[#F2F2F2]">
-                Fincas, artistas y <span className="text-[#E5412D]">proveedores</span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-[16px] leading-[1.5] text-[#ADADAD]">
-                Filtra por provincia, categoría o presupuesto, añade cada servicio a tu evento y recibe propuesta directa sin intermediarios ni comisiones ocultas.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+      {/* HERO */}
+      <section className="border-b border-white/10 bg-[#050609]">
+        <div className="mx-auto max-w-[1440px] px-4 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
+          <SpectorReveal>
+            <p className="spector-mono mb-5 inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
+              Selección interna · Sin fichas públicas de terceros
+            </p>
+            <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
+              Seleccionamos y coordinamos todo tu evento en un solo punto.
+            </h1>
+            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/75 sm:text-[18px]">
+              Ya no mostramos escaparates públicos ni datos de terceros sin contrato activo.
+              Dinos qué necesitas y nuestro equipo busca, contrasta y coordina internamente la
+              finca, el sonido o el servicio ideal para tu fecha.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href="/presupuesto"
-                className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#c83523] transition-colors"
+                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors duration-[280ms] hover:bg-[#c93624]"
               >
-                <span>Pedir presupuesto</span>
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                Solicitar solución a medida
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <ProveedoresCopyPhoneButton variant="dark" />
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-white/20 bg-[#0D0F14] px-5 py-3 text-[13px] text-[#F2F2F2] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                WhatsApp centralita
+              </a>
+              <ProveedoresCopyPhoneButton variant="dark" className="min-h-[48px]" />
             </div>
+          </SpectorReveal>
+        </div>
+      </section>
+
+      {/* CÓMO FUNCIONA */}
+      <section className="border-b border-[#262A2D]/10 bg-[#FFFFFF] text-[#262A2D]">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24">
+          <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
+                Método directo
+              </p>
+              <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold tracking-[-0.025em] text-[#050609]">
+                Cómo preparamos tu propuesta
+              </h2>
+            </div>
+            <p className="max-w-md text-[15px] leading-relaxed text-[#262A2D]/75">
+              Cero intermediarios opacos y cero listados automáticos: cada recomendación se
+              valida internamente para tu evento antes de enviártela.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-px bg-[#262A2D]/12 md:grid-cols-3">
+            {PROCESS_STEPS.map((step) => (
+              <div key={step.index} className="bg-[#FFFFFF] p-7 sm:p-9">
+                <span className="spector-mono text-[12px] tracking-[0.12em] text-[#E5412D]">
+                  {step.index} /
+                </span>
+                <h3 className="mt-4 text-[21px] font-semibold tracking-[-0.02em] text-[#050609]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#262A2D]/75">
+                  {step.body}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {SERVICE_AREAS.map((area) => (
+              <div
+                key={area}
+                className="spector-mono rounded-[2px] border border-[#262A2D]/15 bg-[#F9F9F9] px-3 py-3 text-[11px] leading-snug text-[#262A2D]"
+              >
+                {area}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <ProveedoresActProgressNav />
-
-      <main className="w-full">
-        {/* ACTO 02 · DIRECTORIO INTERACTIVO Y CARRITO */}
-        <section id="acto-02" data-proveedores-act="02" className="scroll-mt-28">
-          <ProveedoresDirectoryClient
-            initialCategory={initialCategory}
-            initialSubcategory={initialSubcategory}
-            initialProvince={initialProvince}
-            initialQuery={initialQuery}
-            initialPage={initialPage}
-            initialViewMode={initialViewMode}
-            initialProviders={initialProviders}
-            initialTotal={searchResult.total}
-          />
-        </section>
-
-        {/* ACTO 03 · GARANTÍAS Y REDUCCIÓN DE RIESGO */}
-        <section
-          id="acto-03"
-          data-proveedores-act="03"
-          className="scroll-mt-28 border-y border-white/10 bg-[#0D0F14] py-16 text-[#F2F2F2]"
-        >
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-8">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="spector-mono text-xs uppercase tracking-[0.1em] text-[#E5412D]">
-                  03 / Garantías de contratación
-                </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em]">
-                  Un evento cerrado con respaldo real
-                </h2>
-              </div>
-              <ProveedoresCopyPhoneButton variant="dark" />
+      {/* SOLUCIONES PROPIAS */}
+      <section className="border-b border-white/10 bg-[#050609]">
+        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24">
+          <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
+                Servicios propios activos
+              </p>
+              <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold tracking-[-0.025em] text-white">
+                Lo que puedes gestionar hoy mismo
+              </h2>
             </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="border border-white/12 bg-[#050609] p-6 space-y-2">
-                <ShieldCheck className="h-5 w-5 text-[#E5412D]" aria-hidden="true" />
-                <p className="spector-mono text-xs uppercase tracking-[0.08em] text-[#FFEEC8]">
-                  Fianza {DEPOSITO_STRIPE_EUR} € deducible
-                </p>
-                <p className="text-sm text-[#ADADAD]">
-                  Bloquea fecha por escrito y se descuenta íntegra del importe final confirmado.
-                </p>
-              </div>
-              <div className="border border-white/12 bg-[#050609] p-6 space-y-2">
-                <Check className="h-5 w-5 text-[#E5412D]" aria-hidden="true" />
-                <p className="spector-mono text-xs uppercase tracking-[0.08em] text-[#FFEEC8]">
-                  Verificación en menos de 2 h
-                </p>
-                <p className="text-sm text-[#ADADAD]">
-                  Confirmamos disponibilidad real desde Centralita {CENTRALITA_EAR_OS} sin spam ni subastas.
-                </p>
-              </div>
-              <div className="border border-white/12 bg-[#050609] p-6 space-y-2">
-                <Sparkles className="h-5 w-5 text-[#E5412D]" aria-hidden="true" />
-                <p className="spector-mono text-xs uppercase tracking-[0.08em] text-[#FFEEC8]">
-                  Cero cuotas fijas
-                </p>
-                <p className="text-sm text-[#ADADAD]">
-                  ¿Ofreces servicios para eventos? Reclama tu ficha gratis y recibe solicitudes cualificadas.
-                </p>
-              </div>
-            </div>
+            <Link
+              href="/artistas/edwin-agudelo"
+              className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#FFEEC8] transition-colors hover:text-[#E5412D]"
+            >
+              Ver perfil Edwin Agudelo
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
-        </section>
 
-        {/* ACTO 04 · COBERTURA, CONFIANZA Y FAQ */}
-        <section id="acto-04" data-proveedores-act="04" className="scroll-mt-28 mx-auto max-w-[1440px] px-4 py-12 sm:px-8">
-          <details className="border border-white/15 bg-[#0D0F14] p-5">
-            <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
-              04 / Preguntas frecuentes, garantías y cobertura territorial
-            </summary>
-            <div className="mt-6 space-y-6">
-              <LocalConversionInsightsBlock stats={localStats} />
-              <BeliefLadderBand
-                vertical="proveedor_ficha"
-                locationLabel={initialProvince || undefined}
-              />
-              <IntentFaqAccordion vertical="bodas_eventos_gala" />
-            </div>
-          </details>
-        </section>
-      </main>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {OWN_SOLUTIONS.map(({ tag, title, body, href, cta, Icon }) => (
+              <article
+                key={href}
+                className="flex flex-col justify-between border border-white/12 bg-[#0D0F14] p-7 sm:p-8"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
+                      {tag}
+                    </span>
+                    <Icon className="h-4 w-4 text-white/60" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-white">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/70">{body}</p>
+                </div>
+                <Link
+                  href={href}
+                  className="spector-mono mt-7 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#F2F2F2] transition-colors hover:text-[#E5412D]"
+                >
+                  {cta}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CIERRE */}
+      <section className="bg-[#F9F9F9] text-[#262A2D]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-4 py-14 sm:px-8 md:flex-row md:items-center">
+          <div>
+            <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
+              Atención directa
+            </p>
+            <h2 className="mt-2 text-[clamp(1.5rem,2.5vw,2.25rem)] font-semibold tracking-[-0.02em] text-[#050609]">
+              ¿Tienes fecha y ciudad para tu evento?
+            </h2>
+            <p className="mt-2 max-w-xl text-[15px] text-[#262A2D]/75">
+              Envíanos tu idea en menos de un minuto o habla con nuestra centralita oficial.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/presupuesto"
+              className="spector-mono inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] bg-[#050609] px-6 py-3 text-[12px] uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#E5412D]"
+            >
+              Pedir presupuesto
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <ProveedoresCopyPhoneButton variant="light" />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

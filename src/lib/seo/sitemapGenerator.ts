@@ -326,14 +326,7 @@ export async function generateSitemapPartition(partitionId: string): Promise<Met
     // PARTITION 3: PROVEEDORES Y GREMIOS TERRITORIALES
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     case '3': {
-      try {
-        const { loadAllTierAProviderSlugs } = await import('@/lib/providers/directory-search-server');
-        for (const slug of loadAllTierAProviderSlugs()) {
-          addEntry(`${BASE_URL}/proveedores/${slug}`, 0.75, 'weekly');
-        }
-      } catch (err) {
-        console.warn('[SITEMAP-3] Error generando proveedores Tier A:', err);
-      }
+      // Bloque S7 · Cierre total de fichas públicas de terceros: 0 URLs externas.
       break;
     }
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

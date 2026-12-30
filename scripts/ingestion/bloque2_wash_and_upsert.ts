@@ -27,6 +27,7 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { computeListingQualityTier, type ListingQualityTier } from '../../src/lib/providers/listing-quality-tier';
+import { isProviderBlacklisted } from '../../src/lib/providers/visibility';
 import type { ProviderRecordInput } from '../../src/lib/providers/provider-record-schema';
 
 const DIR_BUNKER =
@@ -899,6 +900,19 @@ async function run(): Promise<void> {
     if (
       rowCandidate.slug.includes(`--e${v.externalSourceId}`) ||
       (v.externalSourceId.length >= 4 && rowCandidate.slug.includes(v.externalSourceId))
+    ) {
+      zodRejectedCount += 1;
+      continue;
+    }
+
+    // RGPD Art. 17 · Exclusión permanente (incluye MADI Flores y Eventos / vendorId 70653)
+    if (
+      isProviderBlacklisted({
+        id: rowCandidate.key,
+        vendorId: v.externalSourceId,
+        slug: rowCandidate.slug,
+        name: rowCandidate.name,
+      })
     ) {
       zodRejectedCount += 1;
       continue;
