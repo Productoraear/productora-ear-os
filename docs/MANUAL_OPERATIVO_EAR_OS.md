@@ -5,14 +5,14 @@
 > **Base de código:** `2.290` archivos TS/TSX · `355` páginas UI · `280` API routes · `116` modelos Prisma (`2026-12-28`).
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-30T11:18:01.678Z · HEAD `94738346`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-30T13:11:00.383Z · HEAD `788194a2`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `867` nodos / `716` aristas (`route=355`, `api=279`, `data=119`) |
-| Criticidad Control Plane | `CRITICAL=134` · `HIGH=273` · `MEDIUM=460` · `LOW=0` |
-| Modelos Prisma | `119` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
-| Mapa Obsidian HTML | `103482 bytes` |
+| Topología Control Plane | `880` nodos / `719` aristas (`route=358`, `api=284`, `data=124`) |
+| Criticidad Control Plane | `CRITICAL=134` · `HIGH=286` · `MEDIUM=460` · `LOW=0` |
+| Modelos Prisma | `124` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
+| Mapa Obsidian HTML | `103769 bytes` |
 | ASVS L3 (estático) | `PASS (17/17)` |
 | SEO Metadata | `publicViolations=0, totalViolations=18, verdict=FAIL` |
 | CISQ Estructural | `files=899, maxCC=561, violations=412` |

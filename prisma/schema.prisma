@@ -307,6 +307,7 @@ model waybill {
   unit              fleetUnit?       @relation(fields: [unitId], references: [id])
   workspaceId       String?
   workspace         workspace?       @relation(fields: [workspaceId], references: [id])
+  signatureHash     String?
   items             WaybillItem[]
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
@@ -802,14 +803,131 @@ model VendorBooking {
 }
 
 model EquipmentInventory {
-  id             String   @id @default(uuid())
-  modelName      String // Ej: "Bose F1 Model 812"
-  serialNumber   String   @unique
-  category       String // SOUND_PA, MIXER, MICROPHONE, LIGHTING
-  isAvailable    Boolean  @default(true)
-  suitableForPax Int      @default(300)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                 String                 @id @default(uuid())
+  modelName          String // Ej: "Bose F1 Model 812"
+  serialNumber       String                 @unique
+  category           String // SOUND_PA, MIXER, MICROPHONE, LIGHTING
+  isAvailable        Boolean                @default(true)
+  suitableForPax     Int                    @default(300)
+  sku                String?                @unique
+  qrCode             String?                @unique
+  isSerialized       Boolean                @default(true)
+  quantityTotal      Int                    @default(1)
+  minStock           Int                    @default(0)
+  bufferBeforeHours  Int                    @default(12)
+  bufferAfterHours   Int                    @default(12)
+  weightKg           Float?
+  powerWatts         Int?
+  purchaseDate       DateTime?
+  usefulLifeMonths   Int?                   @default(60)
+  costCents          Int?
+  residualValueCents Int                    @default(0)
+  dailyRateCents     Int                    @default(0)
+  replacementCents   Int?
+  condition          String                 @default("OK") // OK | FAIR | DAMAGED | RETIRED
+  checklistOutJson   Json?
+  checklistInJson    Json?
+  accessoriesJson    Json?
+  alternativesJson   Json?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  kitItems           EquipmentKitItem[]
+  reservations       InventoryReservation[]
+  incidents          EquipmentIncident[]
+  subrentals         SubrentalOrder[]
+}
+
+// ==========================================
+// RFC-OPS-1 · ALMACÉN QR, KITS, RESERVAS,
+// INCIDENCIAS Y SUBALQUILERES (CÉNTIMOS INT)
+// ==========================================
+
+model EquipmentKit {
+  id          String             @id @default(cuid())
+  code        String             @unique
+  name        String
+  description String?
+  dailyCents  Int                @default(0)
+  isActive    Boolean            @default(true)
+  items       EquipmentKitItem[]
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}
+
+model EquipmentKitItem {
+  id          String             @id @default(cuid())
+  kitId       String
+  equipmentId String
+  quantity    Int                @default(1)
+  kit         EquipmentKit       @relation(fields: [kitId], references: [id], onDelete: Cascade)
+  equipment   EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+
+  @@unique([kitId, equipmentId])
+  @@index([equipmentId])
+}
+
+model InventoryReservation {
+  id                String             @id @default(cuid())
+  eventId           String
+  waybillId         String?
+  equipmentId       String
+  quantity          Int                @default(1)
+  startsAt          DateTime
+  endsAt            DateTime
+  effectiveStart    DateTime
+  effectiveEnd      DateTime
+  status            String             @default("DRAFT")
+  statusHistoryJson Json               @default("[]")
+  equipment         EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([equipmentId, effectiveStart, effectiveEnd])
+  @@index([eventId, status])
+}
+
+model EquipmentIncident {
+  id                 String             @id @default(cuid())
+  code               String             @unique
+  equipmentId        String
+  eventId            String?
+  waybillId          String?
+  severity           String             @default("MEDIUM")
+  detectedIn         String             @default("RETURN")
+  blocksAvailability Boolean            @default(true)
+  affectedQty        Int                @default(1)
+  description        String
+  imageMarkersJson   Json?
+  estimatedCostCents Int?
+  actualCostCents    Int?
+  billableCents      Int?
+  chargeToClient     Boolean            @default(false)
+  status             String             @default("OPEN")
+  equipment          EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([equipmentId, status, blocksAvailability])
+}
+
+model SubrentalOrder {
+  id                String             @id @default(cuid())
+  eventId           String
+  equipmentId       String
+  providerFichaKey  String?
+  supplierName      String
+  quantity          Int                @default(1)
+  supplierCostCents Int
+  pickupAt          DateTime
+  returnAt          DateTime
+  status            String             @default("TO_RECEIVE")
+  notes             String?
+  equipment         EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([eventId, status])
+  @@index([equipmentId, pickupAt, returnAt])
 }
 
 // ==========================================
