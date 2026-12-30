@@ -537,10 +537,46 @@ export async function upsertFleetUnit(input: z.infer<typeof UpsertFleetUnitSchem
   });
 }
 
-export async function enqueueOperationalOutboxAlerts(actorUserId: string) {
+export const OPERATIONAL_ALERT_CADENCES = [
+  '07:00',
+  '08:05',
+  '08:15',
+  '08:30',
+  '09:05',
+  'all',
+] as const;
+
+export type OperationalAlertCadence = (typeof OPERATIONAL_ALERT_CADENCES)[number];
+
+export async function enqueueOperationalOutboxAlerts(
+  actorUserId: string,
+  cadence: OperationalAlertCadence = 'all',
+  dryRun = false,
+) {
   const overview = await listFleetWithItvAlerts();
+  const selected =
+    cadence === 'all'
+      ? overview.alertsPreview
+      : overview.alertsPreview.filter((alert) => alert.cadenceTime === cadence);
+
+  if (dryRun) {
+    return {
+      count: selected.length,
+      dryRun: true as const,
+      cadence,
+      events: selected.map((alert) => ({
+        id: null as string | null,
+        slug: alert.slug,
+        cadenceTime: alert.cadenceTime,
+        title: alert.title,
+        status: 'DRY_RUN',
+        createdAt: new Date().toISOString(),
+      })),
+    };
+  }
+
   const created = await Promise.all(
-    overview.alertsPreview.map((alert) =>
+    selected.map((alert) =>
       prisma.n8nOutboxEvent.create({
         data: {
           slug: alert.slug,
@@ -557,5 +593,5 @@ export async function enqueueOperationalOutboxAlerts(actorUserId: string) {
       }),
     ),
   );
-  return { count: created.length, events: created };
+  return { count: created.length, dryRun: false as const, cadence, events: created };
 }

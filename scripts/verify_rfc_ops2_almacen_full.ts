@@ -6,6 +6,7 @@ import {
   evaluateFleetItvAlerts,
   isValidReservationTransition,
 } from '../src/lib/inventory/sweep-line-engine';
+import { verifyCronSecret } from '../src/lib/security/cronSecretGuard';
 
 function run() {
   // 1. Rentabilidad en 3 capas (Virtual / Prevista / Real) en céntimos enteros
@@ -85,7 +86,52 @@ function run() {
   assert.equal(isValidReservationTransition('CHECKED_IN', 'DRAFT'), false);
   console.log('PASS 5 | Ciclo completo de estados verificado');
 
-  console.log('RFC_OPS2_UNIT_TESTS=5/5_PASS');
+  // 6. Filtrado por cadencia + contrato fail-closed del guardián cron
+  for (const cadence of ['07:00', '08:05', '08:15', '08:30', '09:05'] as const) {
+    const filtered = alerts.filter((a) => a.cadenceTime === cadence);
+    assert.equal(filtered.length, 1, `Cadencia ${cadence} debe producir exactamente 1 alerta`);
+  }
+  const prevSecret = process.env.CRON_SECRET;
+  const prevSecondary = process.env.CRON_SECRET_SECONDARY;
+  const prevLegacy = process.env.CRON_SECRET_LEGACY;
+  const prevNodeEnv = process.env.NODE_ENV;
+  try {
+    (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
+    delete process.env.CRON_SECRET;
+    delete process.env.CRON_SECRET_SECONDARY;
+    delete process.env.CRON_SECRET_LEGACY;
+    const noSecretVerdict = verifyCronSecret(new Request('http://localhost/api/cron/almacen-alerts'));
+    assert.equal(noSecretVerdict.ok, false);
+    assert.equal(noSecretVerdict.status, 503);
+
+    process.env.CRON_SECRET = 'test-cron-secret-value-at-least-32-chars-012345';
+    const badTokenVerdict = verifyCronSecret(
+      new Request('http://localhost/api/cron/almacen-alerts', {
+        headers: { authorization: 'Bearer wrong-token' },
+      }),
+    );
+    assert.equal(badTokenVerdict.ok, false);
+    assert.equal(badTokenVerdict.status, 401);
+
+    const goodTokenVerdict = verifyCronSecret(
+      new Request('http://localhost/api/cron/almacen-alerts', {
+        headers: { authorization: `Bearer ${process.env.CRON_SECRET}` },
+      }),
+    );
+    assert.equal(goodTokenVerdict.ok, true);
+  } finally {
+    if (prevNodeEnv === undefined) delete (process.env as Record<string, string | undefined>).NODE_ENV;
+    else (process.env as Record<string, string | undefined>).NODE_ENV = prevNodeEnv;
+    if (prevSecret === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = prevSecret;
+    if (prevSecondary === undefined) delete process.env.CRON_SECRET_SECONDARY;
+    else process.env.CRON_SECRET_SECONDARY = prevSecondary;
+    if (prevLegacy === undefined) delete process.env.CRON_SECRET_LEGACY;
+    else process.env.CRON_SECRET_LEGACY = prevLegacy;
+  }
+  console.log('PASS 6 | Filtrado por las 5 cadencias + verifyCronSecret fail-closed (503/401/200)');
+
+  console.log('RFC_OPS2_UNIT_TESTS=6/6_PASS');
 }
 
 run();

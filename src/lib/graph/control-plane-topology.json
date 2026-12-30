@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T15:01:16.768Z",
-  "execution_duration_ms": 621.41,
+  "generated_at": "2026-12-30T15:35:16.351Z",
+  "execution_duration_ms": 506.73,
   "stats": {
-    "total_nodes": 885,
+    "total_nodes": 886,
     "total_edges": 720,
     "nodes_by_type": {
       "route": 361,
-      "api": 286,
+      "api": 287,
       "data": 124,
       "constitutional": 105,
       "domain": 5,
@@ -16,7 +16,7 @@
     "criticality_distribution": {
       "CRITICAL": 134,
       "HIGH": 291,
-      "MEDIUM": 460,
+      "MEDIUM": 461,
       "LOW": 0
     }
   },
@@ -10323,6 +10323,23 @@
         ],
         "isProtected": true,
         "isStripe": true
+      }
+    },
+    {
+      "id": "API-/api/cron/almacen-alerts",
+      "name": "/api/cron/almacen-alerts",
+      "type": "api",
+      "path": "src/app/api/cron/almacen-alerts/route.ts",
+      "integrityHash": "fe2bbe78bd8be283",
+      "criticality": "MEDIUM",
+      "metadata": {
+        "endpoint": "/api/cron/almacen-alerts",
+        "verbs": [
+          "GET",
+          "POST"
+        ],
+        "isProtected": true,
+        "isStripe": false
       }
     },
     {

@@ -19,6 +19,26 @@
     {
       "path": "/api/cron/opportunity-radar",
       "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/almacen-alerts?cadence=07:00",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/almacen-alerts?cadence=08:05",
+      "schedule": "5 8 * * *"
+    },
+    {
+      "path": "/api/cron/almacen-alerts?cadence=08:15",
+      "schedule": "15 8 * * 1"
+    },
+    {
+      "path": "/api/cron/almacen-alerts?cadence=08:30",
+      "schedule": "30 8 * * *"
+    },
+    {
+      "path": "/api/cron/almacen-alerts?cadence=09:05",
+      "schedule": "5 9 * * *"
     }
   ],
   "build": {
