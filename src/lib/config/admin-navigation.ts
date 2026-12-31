@@ -64,8 +64,8 @@ const SPLIT_BADGE: string = [
   Math.round(SPLIT_SOBERANO.vimume * 100),
 ].join('/');
 
-/** Depósito de cierre formateado desde el SSOT (Price-Lock). */
-const DEPOSITO_BADGE: string = `${DEPOSITO_STRIPE_EUR.toFixed(0)} € PRICE-LOCK`;
+/** Depósito de cierre formateado desde el SSOT (sin jerga técnica). */
+const DEPOSITO_BADGE: string = `${DEPOSITO_STRIPE_EUR.toFixed(0)} € SEÑAL`;
 
 /** Techo preventivo B2G formateado desde el SSOT (Art. 118 LCSP). */
 const B2G_BADGE: string = `<${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} €`;

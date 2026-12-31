@@ -1559,17 +1559,17 @@ export function DynamicRoleBreakdownPanel({
     <section
       id="configurador-partidas"
       aria-label="Pasos 03 a 05. Configurador detallado, validación logística y reserva"
-      className="scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-[#050507] p-5 sm:p-8 text-[#F4F1EA] shadow-2xl space-y-6"
+      className="scroll-mt-28 overflow-hidden rounded-none border border-black/10 bg-[#FFFFFF] p-5 sm:p-8 text-[#050609] shadow-sm space-y-6"
     >
       {/* PASO 03 · 5 DATOS MAESTROS + OPCIONES AMPLIABLES */}
-      <div className="border-b border-white/10 pb-6 space-y-5">
+      <div className="border-b border-black/10 pb-6 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5412D]">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               03 · Parámetros del Evento · 5 Entradas Mínimas Ampliables
             </p>
-            <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl tracking-tight text-[#F4F1EA]">
+            <h2 className="mt-1.5 font-sans font-medium tracking-[-0.02em] text-2xl sm:text-3xl tracking-tight text-[#050609]">
               Configura cada detalle y valida disponibilidad real
             </h2>
           </div>
@@ -1594,8 +1594,8 @@ export function DynamicRoleBreakdownPanel({
                 onClick={() => handleRoleChange(key)}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   role === key
-                    ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#050507] shadow-[0_0_20px_rgba(236,182,19,0.2)]'
-                    : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
+                    ? 'border-[#E5412D] bg-[#E5412D] text-[#FFFFFF] shadow-sm'
+                    : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/10 hover:text-[#050609]'
                 }`}
               >
                 {label}
@@ -1606,12 +1606,12 @@ export function DynamicRoleBreakdownPanel({
 
         {/* Aviso de borrador o presupuesto reanudado */}
         {draftResumedNotice ? (
-          <div className="min-h-[40px] flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-2 text-xs text-[#FFEEC8]">
+          <div className="min-h-[40px] flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] px-4 py-2 text-xs text-[#E5412D]">
             <span>{draftResumedNotice}</span>
             <button
               type="button"
               onClick={handleClearDraft}
-              className="font-mono text-[11px] underline hover:text-white cursor-pointer"
+              className="font-mono text-[11px] underline hover:text-[#050609] cursor-pointer"
             >
               Empezar configuración limpia
             </button>
@@ -1619,14 +1619,14 @@ export function DynamicRoleBreakdownPanel({
         ) : null}
 
         {/* PANEL DE 5 ENTRADAS + AMPLIACIÓN */}
-        <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 sm:p-5 space-y-5">
+        <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-4 sm:p-5 space-y-5">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-event-date"
-                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#52565E]"
               >
-                <Calendar className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                <Calendar className="h-3.5 w-3.5 text-[#E5412D]" />
                 2. Fecha del evento
               </label>
               <input
@@ -1635,23 +1635,23 @@ export function DynamicRoleBreakdownPanel({
                 disabled={exploring}
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none disabled:opacity-40"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2.5 text-xs text-[#050609] tabular-nums [color-scheme:light] focus:border-[#E5412D] focus:outline-none disabled:opacity-40"
               />
-              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#BDBAB3] hover:text-[#F4F1EA]">
+              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#52565E] hover:text-[#050609]">
                 <input
                   type="checkbox"
                   checked={exploring}
                   onChange={(e) => setExploring(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                  className="h-3.5 w-3.5 rounded accent-[#E5412D]"
                 />
                 Solo estoy explorando (sin bloquear fecha)
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#FFEEC8] hover:text-[#F4F1EA]">
+              <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[11px] text-[#E5412D] hover:text-[#050609]">
                 <input
                   type="checkbox"
                   checked={fechaProvisional}
                   onChange={(e) => setFechaProvisional(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                  className="h-3.5 w-3.5 rounded accent-[#E5412D]"
                 />
                 Fecha provisional (capturar sin bloqueo)
               </label>
@@ -1660,22 +1660,22 @@ export function DynamicRoleBreakdownPanel({
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-province"
-                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#52565E]"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                <MapPin className="h-3.5 w-3.5 text-[#E5412D]" />
                 3. Provincia (52 reales)
               </label>
               <select
                 id="presupuesto-province"
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2.5 text-xs text-[#050609] [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
               >
                 {provinceList.map((prov) => (
                   <option
                     key={prov.slug}
                     value={prov.name}
-                    className="bg-[#050507] text-[#F4F1EA]"
+                    className="bg-[#FFFFFF] text-[#050609]"
                   >
                     {prov.name}
                   </option>
@@ -1686,9 +1686,9 @@ export function DynamicRoleBreakdownPanel({
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-pax"
-                className="flex items-center gap-1.5 text-xs font-medium text-[#BDBAB3]"
+                className="flex items-center gap-1.5 text-xs font-medium text-[#52565E]"
               >
-                <Users className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                <Users className="h-3.5 w-3.5 text-[#E5412D]" />
                 4. Invitados (Aforo)
               </label>
               <input
@@ -1698,17 +1698,17 @@ export function DynamicRoleBreakdownPanel({
                 max={20000}
                 value={pax}
                 onChange={(e) => handlePaxChange(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2.5 text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2.5 text-xs font-semibold text-[#050609] tabular-nums [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-global-budget"
-                className="flex items-center justify-between text-xs font-medium text-[#BDBAB3]"
+                className="flex items-center justify-between text-xs font-medium text-[#52565E]"
               >
                 <span>5. Presupuesto Global (€)</span>
-                <span className="font-mono text-[10px] text-[#FFEEC8] tabular-nums">
+                <span className="font-mono text-[10px] text-[#E5412D] tabular-nums">
                   {formatEur(totalBudgetCents)}
                 </span>
               </label>
@@ -1720,20 +1720,20 @@ export function DynamicRoleBreakdownPanel({
                   step={50}
                   value={globalEur}
                   onChange={(e) => handleGlobalBudgetChange(e.target.value)}
-                  className="w-full rounded-xl border border-[#FFEEC8]/35 bg-[#050507] px-3 py-2.5 pr-8 text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                  className="w-full rounded-[2px] border border-[#E5412D]/35 bg-[#FFFFFF] px-3 py-2.5 pr-8 text-xs font-semibold text-[#050609] tabular-nums [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
                 />
-                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#BDBAB3]">
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#52565E]">
                   €
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-0.5 text-[10px] font-mono text-[#BDBAB3]">
+              <div className="flex items-center justify-between pt-0.5 text-[10px] font-mono text-[#52565E]">
                 <span>{Math.round(globalEur / Math.max(1, pax))} € / persona</span>
                 <button
                   type="button"
                   onClick={() =>
                     setTramoPresupuesto((prev) => (prev === 'total' ? 'por_persona' : 'total'))
                   }
-                  className="text-[#FFEEC8] underline"
+                  className="text-[#E5412D] underline"
                 >
                   Modo: {tramoPresupuesto === 'total' ? 'Total' : 'Por persona'}
                 </button>
@@ -1742,11 +1742,11 @@ export function DynamicRoleBreakdownPanel({
           </div>
 
           {/* Anexo 1: 19 ocasiones canónicas + radio Haversine real + detalles (>= 20 chars) */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 border-t border-white/10 pt-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 border-t border-black/10 pt-4">
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-occasion-19"
-                className="text-xs font-medium text-[#BDBAB3] block"
+                className="text-xs font-medium text-[#52565E] block"
               >
                 Tipo de ocasión (19 categorías)
               </label>
@@ -1754,10 +1754,10 @@ export function DynamicRoleBreakdownPanel({
                 id="presupuesto-occasion-19"
                 value={occasionLabel}
                 onChange={(e) => setOccasionLabel(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609] [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
               >
                 {CANONICAL_19_OCCASIONS.map((occ) => (
-                  <option key={occ} value={occ} className="bg-[#050507] text-[#F4F1EA]">
+                  <option key={occ} value={occ} className="bg-[#FFFFFF] text-[#050609]">
                     {occ}
                   </option>
                 ))}
@@ -1767,7 +1767,7 @@ export function DynamicRoleBreakdownPanel({
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-radius-km"
-                className="text-xs font-medium text-[#BDBAB3] block"
+                className="text-xs font-medium text-[#52565E] block"
               >
                 Radio máximo de búsqueda ({searchRadiusKm} km reales)
               </label>
@@ -1775,10 +1775,10 @@ export function DynamicRoleBreakdownPanel({
                 id="presupuesto-radius-km"
                 value={searchRadiusKm}
                 onChange={(e) => setSearchRadiusKm(Number(e.target.value))}
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609] [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
               >
                 {SEARCH_RADIUS_KM_OPTIONS.map((km) => (
-                  <option key={km} value={km} className="bg-[#050507] text-[#F4F1EA]">
+                  <option key={km} value={km} className="bg-[#FFFFFF] text-[#050609]">
                     Hasta {km} km desde {province}
                   </option>
                 ))}
@@ -1788,10 +1788,10 @@ export function DynamicRoleBreakdownPanel({
             <div className="space-y-1.5">
               <label
                 htmlFor="presupuesto-details-notes"
-                className="text-xs font-medium text-[#BDBAB3] flex justify-between"
+                className="text-xs font-medium text-[#52565E] flex justify-between"
               >
                 <span>Detalles del evento</span>
-                <span className="font-mono text-[10px] text-[#FFEEC8]">
+                <span className="font-mono text-[10px] text-[#E5412D]">
                   {eventDetailsNotes.trim().length}/20 mín. llave en mano
                 </span>
               </label>
@@ -1801,34 +1801,34 @@ export function DynamicRoleBreakdownPanel({
                 value={eventDetailsNotes}
                 onChange={(e) => setEventDetailsNotes(e.target.value)}
                 placeholder="Horario aproximado, estilo musical o requisitos de espacio..."
-                className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] placeholder:text-[#7a7872] focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609] placeholder:text-[#52565E] focus:border-[#E5412D] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Entradas ampliables: hora fin, distancia estimada, exterior, alojamiento */}
-          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3 space-y-3">
+          <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-4 py-3 space-y-3">
             <button
               type="button"
               onClick={() => setShowExpandedDetails((prev) => !prev)}
-              className="flex w-full items-center justify-between text-xs font-medium text-[#F4F1EA]"
+              className="flex w-full items-center justify-between text-xs font-medium text-[#050609]"
             >
               <span>
                 Ampliar detalles logísticos y acústicos (horario de cierre, distancia, alojamiento)
               </span>
               {showExpandedDetails ? (
-                <ChevronUp className="h-4 w-4 text-[#FFEEC8]" />
+                <ChevronUp className="h-4 w-4 text-[#E5412D]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-[#FFEEC8]" />
+                <ChevronDown className="h-4 w-4 text-[#E5412D]" />
               )}
             </button>
 
             {showExpandedDetails ? (
-              <div className="grid gap-4 sm:grid-cols-3 pt-3 border-t border-white/10 text-xs">
+              <div className="grid gap-4 sm:grid-cols-3 pt-3 border-t border-black/10 text-xs">
                 <div className="space-y-1">
                   <label
                     htmlFor="presupuesto-end-hour"
-                    className="block text-[#BDBAB3]"
+                    className="block text-[#52565E]"
                   >
                     Hora estimada de finalización
                   </label>
@@ -1836,7 +1836,7 @@ export function DynamicRoleBreakdownPanel({
                     id="presupuesto-end-hour"
                     value={endHour}
                     onChange={(e) => setEndHour(Number(e.target.value))}
-                    className="w-full rounded-xl border border-white/10 bg-[#0A0A0E] px-3 py-2 text-xs text-white"
+                    className="w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 text-xs text-[#050609]"
                   >
                     <option value={19}>19:00</option>
                     <option value={21}>21:00</option>
@@ -1851,7 +1851,7 @@ export function DynamicRoleBreakdownPanel({
                 <div className="space-y-1">
                   <label
                     htmlFor="presupuesto-distance-km"
-                    className="block text-[#BDBAB3]"
+                    className="block text-[#52565E]"
                   >
                     Distancia estimada desde base (km)
                   </label>
@@ -1864,17 +1864,17 @@ export function DynamicRoleBreakdownPanel({
                     onChange={(e) =>
                       setDistanceKm(Math.max(0, Number(e.target.value) || 0))
                     }
-                    className="w-full rounded-xl border border-white/10 bg-[#0A0A0E] px-3 py-2 text-xs text-white tabular-nums"
+                    className="w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 text-xs text-[#050609] tabular-nums"
                   />
                 </div>
 
                 <div className="flex flex-col justify-center gap-2 pt-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#F4F1EA]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#050609]">
                     <input
                       type="checkbox"
                       checked={isOutdoor}
                       onChange={(e) => setIsOutdoor(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                      className="h-3.5 w-3.5 rounded accent-[#E5412D]"
                     />
                     Espacio al aire libre / jardín
                   </label>
@@ -1883,8 +1883,8 @@ export function DynamicRoleBreakdownPanel({
             ) : null}
 
             {/* Desplazamiento y Dietas / alojamiento equipo */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
-              <span className="text-[#BDBAB3]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/10 text-xs">
+              <span className="text-[#52565E]">
                 {optionComparison.ok
                   ? optionComparison.travelAndLodging.travelLabel
                   : 'Desplazamiento según distancia real desde la base del proveedor'}
@@ -1895,21 +1895,21 @@ export function DynamicRoleBreakdownPanel({
 
               {optionComparison.ok &&
               optionComparison.travelAndLodging.lodgingRequired ? (
-                <div className="min-h-[40px] flex flex-wrap items-center gap-3 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-1.5">
-                  <span className="font-semibold text-amber-200">
+                <div className="min-h-[40px] flex flex-wrap items-center gap-3 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] px-3 py-1.5">
+                  <span className="font-semibold text-[#E5412D]">
                     {optionComparison.travelAndLodging.lodgingLabel}:{' '}
                     {clientProvidesLodging
                       ? 'Exento (alojamiento aportado)'
                       : `+${formatEur(activePricing.lodgingCents)}`}
                   </span>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-white">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[#050609]">
                     <input
                       type="checkbox"
                       checked={clientProvidesLodging}
                       onChange={(e) =>
                         setClientProvidesLodging(e.target.checked)
                       }
-                      className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                      className="h-3.5 w-3.5 rounded accent-[#E5412D]"
                     />
                     {optionComparison.travelAndLodging.lodgingClientOptionLabel}
                   </label>
@@ -1919,16 +1919,16 @@ export function DynamicRoleBreakdownPanel({
           </div>
 
           {/* Orientación acústica opcional (sin jerga interna) */}
-          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3 space-y-2">
+          <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-4 py-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs text-[#F4F1EA]">
-                <Volume2 className="h-4 w-4 text-[#FFEEC8]" />
+              <div className="flex items-center gap-2 text-xs text-[#050609]">
+                <Volume2 className="h-4 w-4 text-[#E5412D]" />
                 <span>{acousticGuidance.headline}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAcousticGuide((prev) => !prev)}
-                className="text-[11px] font-mono text-[#FFEEC8] hover:underline cursor-pointer"
+                className="text-[11px] font-mono text-[#E5412D] hover:underline cursor-pointer"
               >
                 {showAcousticGuide
                   ? 'Ocultar orientación sonora'
@@ -1936,21 +1936,21 @@ export function DynamicRoleBreakdownPanel({
               </button>
             </div>
             {showAcousticGuide ? (
-              <p className="text-xs leading-relaxed text-[#BDBAB3]">
+              <p className="text-xs leading-relaxed text-[#52565E]">
                 {acousticGuidance.description}
               </p>
             ) : null}
           </div>
 
           {/* SLIDER MAESTRO DE PRESUPUESTO GLOBAL */}
-          <div className="rounded-xl border border-white/10 bg-[#050507] px-4 py-3.5 space-y-2.5">
+          <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-4 py-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-[#F4F1EA]">
+              <span className="font-medium text-[#050609]">
                 Ajuste continuo del presupuesto global
               </span>
-              <span className="font-mono text-[11px] text-[#BDBAB3] tabular-nums">
+              <span className="font-mono text-[11px] text-[#52565E] tabular-nums">
                 Suma exacta de partidas:{' '}
-                <strong className="text-[#FFEEC8]">
+                <strong className="text-[#E5412D]">
                   {formatEur(partidasSumCents)}
                 </strong>
               </span>
@@ -1958,10 +1958,10 @@ export function DynamicRoleBreakdownPanel({
             <div className="relative flex h-6 items-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-white/10"
+                className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-[#F9F9F9]"
               >
                 <div
-                  className="h-full rounded-full bg-[#FFEEC8]"
+                  className="h-full rounded-full bg-[#E5412D]"
                   style={{ width: `${clampSliderPct(globalSliderPct)}%` }}
                 />
               </div>
@@ -1973,10 +1973,10 @@ export function DynamicRoleBreakdownPanel({
                 step={50}
                 value={globalSliderValue}
                 onChange={(e) => handleGlobalBudgetChange(e.target.value)}
-                className="ear-oled-slider relative z-10 w-full bg-transparent text-[#F4F1EA]"
+                className="ear-oled-slider relative z-10 w-full bg-transparent text-[#050609]"
               />
             </div>
-            <div className="flex items-center justify-between font-mono text-[10px] text-[#8E8A80] tabular-nums">
+            <div className="flex items-center justify-between font-mono text-[10px] text-[#52565E] tabular-nums">
               <span>350 €</span>
               <span>37.500 €</span>
               <span>75.000 €</span>
@@ -2004,8 +2004,8 @@ export function DynamicRoleBreakdownPanel({
                 }
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#FFEEC8]/70 bg-[#FFEEC8]/15 text-[#FFEEC8]'
-                    : 'border-white/10 bg-[#0A0A0E] text-[#BDBAB3] hover:border-white/25 hover:text-[#F4F1EA]'
+                    ? 'border-[#E5412D]/35 bg-[#F9F9F9] text-[#E5412D]'
+                    : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/10 hover:text-[#050609]'
                 }`}
               >
                 {label}
@@ -2014,7 +2014,7 @@ export function DynamicRoleBreakdownPanel({
           })}
 
           {smartBundle.requiredDependencies.length > 0 ? (
-            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-1 font-mono text-[11px] text-[#FFEEC8]">
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[#E5412D]/35 bg-[#F9F9F9] px-3 py-1 font-mono text-[11px] text-[#E5412D]">
               <Sparkles className="h-3 w-3" />
               Dependencias activadas: {smartBundle.requiredDependencies.join(', ')}
             </span>
@@ -2025,35 +2025,35 @@ export function DynamicRoleBreakdownPanel({
       {/* ALERTAS DE VALIDACIÓN CON RESERVA GEOMÉTRICA FIJA */}
       <div className="space-y-2">
         {dateValidationError ? (
-          <div className="min-h-[48px] flex items-center gap-2.5 rounded-2xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-xs text-red-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+          <div className="min-h-[48px] flex items-center gap-2.5 rounded-none border border-red-700/30 bg-red-50 px-4 py-3 text-xs text-red-800">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-red-800" />
             <span>{dateValidationError} (INVALID_EVENT_DATE)</span>
           </div>
         ) : null}
 
         {b2gExceeded ? (
-          <div className="min-h-[52px] flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+          <div className="min-h-[52px] flex items-center gap-2.5 rounded-none border border-[#E5412D]/35 bg-amber-950/30 px-4 py-3 text-xs text-[#E5412D]">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#E5412D]" />
             <span>{b2gEval.notice}</span>
           </div>
         ) : null}
 
         {maxExceeded ? (
-          <div className="min-h-[56px] rounded-2xl border border-red-500/40 bg-red-950/30 p-4 text-xs text-red-200 space-y-3">
+          <div className="min-h-[56px] rounded-none border border-red-700/30 bg-red-50 p-4 text-xs text-red-800 space-y-3">
             <div className="flex items-center gap-2.5">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-red-800" />
               <span>
                 El presupuesto supera el límite operativo estándar de 1.000.000,00 € (OUT_OF_BOUNDS_QUOTE).
               </span>
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-white">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[#050609]">
               <input
                 type="checkbox"
                 checked={institutionalVerificationRequested}
                 onChange={(e) =>
                   setInstitutionalVerificationRequested(e.target.checked)
                 }
-                className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                className="h-3.5 w-3.5 rounded accent-[#E5412D]"
               />
               Solicitar verificación institucional / festival en 2 pasos (solvencia)
             </label>
@@ -2064,14 +2064,14 @@ export function DynamicRoleBreakdownPanel({
                   value={institutionalEntityName}
                   onChange={(e) => setInstitutionalEntityName(e.target.value)}
                   placeholder="Entidad o Festival solicitante"
-                  className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+                  className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609]"
                 />
                 <input
                   type="text"
                   value={institutionalTaxId}
                   onChange={(e) => setInstitutionalTaxId(e.target.value)}
                   placeholder="CIF / NIF de la entidad"
-                  className="rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+                  className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609]"
                 />
               </div>
             ) : null}
@@ -2079,8 +2079,8 @@ export function DynamicRoleBreakdownPanel({
         ) : null}
 
         {showBalanceNotice ? (
-          <div className="min-h-[72px] flex items-center gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 text-xs text-amber-200">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
+          <div className="min-h-[72px] flex items-center gap-2.5 rounded-none border border-[#E5412D]/35 bg-amber-950/30 px-4 py-3 text-xs text-[#E5412D]">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#E5412D]" />
             <span>{balanceWarning}</span>
           </div>
         ) : null}
@@ -2088,11 +2088,11 @@ export function DynamicRoleBreakdownPanel({
 
       {/* CAMPOS B2G AYUNTAMIENTOS (ÓRGANO GESTOR / DIR3 / FACe) */}
       {role === 'b2g' ? (
-        <div className="grid gap-4 rounded-2xl border border-[#FFEEC8]/30 bg-[#0A0A0E] p-4 sm:grid-cols-3">
+        <div className="grid gap-4 rounded-none border border-[#E5412D]/35 bg-[#F9F9F9] p-4 sm:grid-cols-3">
           <div className="space-y-1.5">
             <label
               htmlFor="b2g-organo-gestor"
-              className="block font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#E5412D]"
             >
               Órgano Gestor
             </label>
@@ -2102,13 +2102,13 @@ export function DynamicRoleBreakdownPanel({
               value={organoGestor}
               onChange={(e) => setOrganoGestor(e.target.value)}
               placeholder="Ej. Concejalía de Cultura"
-              className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609] focus:border-[#E5412D] focus:outline-none"
             />
           </div>
           <div className="space-y-1.5">
             <label
               htmlFor="b2g-dir3-code"
-              className="block font-mono text-[11px] uppercase tracking-wider text-[#FFEEC8]"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#E5412D]"
             >
               Código DIR3
             </label>
@@ -2118,21 +2118,21 @@ export function DynamicRoleBreakdownPanel({
               value={dir3Code}
               onChange={(e) => setDir3Code(e.target.value)}
               placeholder="Ej. L01280796"
-              className="w-full rounded-xl border border-white/10 bg-[#050507] px-3 py-2 text-xs text-[#F4F1EA] focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609] focus:border-[#E5412D] focus:outline-none"
             />
           </div>
-          <div className="flex flex-col justify-center gap-2 text-xs text-[#BDBAB3]">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[#F4F1EA]">
+          <div className="flex flex-col justify-center gap-2 text-xs text-[#52565E]">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[#050609]">
               <input
                 type="checkbox"
                 checked={faceEnabled}
                 onChange={(e) => setFaceEnabled(e.target.checked)}
-                className="h-3.5 w-3.5 rounded accent-[#FFEEC8]"
+                className="h-3.5 w-3.5 rounded accent-[#E5412D]"
               />
               Tramitación electrónica FACe
             </label>
             <span className="inline-flex items-center gap-1.5 text-[11px]">
-              <Building2 className="h-4 w-4 shrink-0 text-[#FFEEC8]" />
+              <Building2 className="h-4 w-4 shrink-0 text-[#E5412D]" />
               {b2gEval.minorContractEligible
                 ? 'Contrato menor normativa de contratación pública (<= 14.250,00 € + IVA)'
                 : 'Licitación abierta / Procedimiento ordinario'}
@@ -2167,23 +2167,23 @@ export function DynamicRoleBreakdownPanel({
           return (
             <article
               key={p.id}
-              className={`rounded-2xl border p-4 sm:p-5 space-y-4 transition-colors ${
+              className={`rounded-none border p-4 sm:p-5 space-y-4 transition-colors ${
                 p.locked
-                  ? 'border-[#FFEEC8]/45 bg-[#0C0B08]'
-                  : 'border-white/10 bg-[#0A0A0E] hover:border-white/20'
+                  ? 'border-[#E5412D]/35 bg-[#0C0B08]'
+                  : 'border-black/10 bg-[#F9F9F9] hover:border-black/10'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="truncate text-sm sm:text-base font-semibold text-[#F4F1EA]">
+                    <h3 className="truncate text-sm sm:text-base font-semibold text-[#050609]">
                       {p.label}
                     </h3>
-                    <span className="rounded-full border border-white/10 bg-[#050507] px-2 py-0.5 font-mono text-[10px] text-[#BDBAB3] tabular-nums">
+                    <span className="rounded-full border border-black/10 bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] text-[#52565E] tabular-nums">
                       {Math.round(sharePct)}%
                     </span>
                   </div>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#8E8A80]">
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
                     {p.category}
                   </p>
                 </div>
@@ -2193,8 +2193,8 @@ export function DynamicRoleBreakdownPanel({
                   onClick={() => toggleLock(p.id)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                     p.locked
-                      ? 'border-[#FFEEC8] bg-[#FFEEC8]/15 text-[#FFEEC8]'
-                      : 'border-white/15 bg-[#050507] text-[#BDBAB3] hover:border-white/35 hover:text-[#F4F1EA]'
+                      ? 'border-[#E5412D] bg-[#F9F9F9] text-[#E5412D]'
+                      : 'border-black/10 bg-[#FFFFFF] text-[#52565E] hover:border-black/10 hover:text-[#050609]'
                   }`}
                 >
                   {p.locked ? (
@@ -2211,11 +2211,11 @@ export function DynamicRoleBreakdownPanel({
                   <div className="relative flex h-6 flex-1 items-center">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-white/10"
+                      className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-[#F9F9F9]"
                     >
                       <div
                         className={`h-full rounded-full ${
-                          p.locked ? 'bg-[#FFEEC8]/45' : 'bg-[#FFEEC8]'
+                          p.locked ? 'bg-[#F9F9F9]' : 'bg-[#E5412D]'
                         }`}
                         style={{ width: `${clampSliderPct(sharePct)}%` }}
                       />
@@ -2231,7 +2231,7 @@ export function DynamicRoleBreakdownPanel({
                       onChange={(e) =>
                         handlePartidaSliderChange(p.id, e.target.value)
                       }
-                      className="ear-oled-slider relative z-10 w-full bg-transparent text-[#F4F1EA]"
+                      className="ear-oled-slider relative z-10 w-full bg-transparent text-[#050609]"
                     />
                   </div>
                   <div className="relative w-28 shrink-0">
@@ -2244,27 +2244,27 @@ export function DynamicRoleBreakdownPanel({
                       onChange={(e) =>
                         handlePartidaAmountChange(p.id, e.target.value)
                       }
-                      className="w-full rounded-xl border border-white/10 bg-[#050507] px-2.5 py-1.5 pr-6 text-right text-xs font-semibold text-[#F4F1EA] tabular-nums [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+                      className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] px-2.5 py-1.5 pr-6 text-right text-xs font-semibold text-[#050609] tabular-nums [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
                     />
-                    <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#8E8A80]">
+                    <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#52565E]">
                       €
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-[#8E8A80] tabular-nums">
+                <div className="flex items-center justify-between text-[11px] text-[#52565E] tabular-nums">
                   <span>
                     {p.locked
                       ? 'Cuota fijada manualmente'
                       : 'Desliza para ajustar partida'}
                   </span>
-                  <span className="font-medium text-[#F4F1EA]">
+                  <span className="font-medium text-[#050609]">
                     {formatEur(p.amountCents)}
                   </span>
                 </div>
               </div>
 
               {match && match.candidate ? (
-                <div className="rounded-xl border border-white/10 bg-[#050507] overflow-hidden">
+                <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] overflow-hidden">
                   <button
                     type="button"
                     onClick={() =>
@@ -2273,41 +2273,41 @@ export function DynamicRoleBreakdownPanel({
                         [p.id]: !prev[p.id],
                       }))
                     }
-                    className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs hover:bg-white/[0.02] transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs hover:bg-[#F9F9F9]] transition-colors cursor-pointer"
                   >
-                    <span className="flex items-center gap-1.5 font-medium text-[#F4F1EA]">
-                      <Star className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                    <span className="flex items-center gap-1.5 font-medium text-[#050609]">
+                      <Star className="h-3.5 w-3.5 text-[#E5412D]" />
                       Candidato sugerido: {match.candidate.name}
                     </span>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 shrink-0 text-[#8E8A80]" />
+                      <ChevronUp className="h-4 w-4 shrink-0 text-[#52565E]" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0 text-[#8E8A80]" />
+                      <ChevronDown className="h-4 w-4 shrink-0 text-[#52565E]" />
                     )}
                   </button>
 
                   {isExpanded ? (
-                    <div className="border-t border-white/10 px-3.5 py-3 text-xs space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#BDBAB3] tabular-nums">
+                    <div className="border-t border-black/10 px-3.5 py-3 text-xs space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#52565E] tabular-nums">
                         <span>
                           {match.candidate.province} · a {match.distanceKm} km · Nota{' '}
-                          <strong className="text-[#FFEEC8]">
+                          <strong className="text-[#E5412D]">
                             {match.bayesianScore.toFixed(2)}
                           </strong>
                         </span>
-                        <span className="font-semibold text-[#F4F1EA]">
+                        <span className="font-semibold text-[#050609]">
                           {formatEur(p.amountCents)}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-[#8E8A80] tabular-nums">
+                      <p className="text-[11px] text-[#52565E] tabular-nums">
                         {match.candidate.slug === 'edwin-agudelo'
                           ? 'Reserva directa Edwin Agudelo: 50 % señal de contratación.'
                           : 'Señal de bloqueo 100,00 € deducible + resto según ficha.'}
                       </p>
 
                       {match.neighborNotice ? (
-                        <p className="text-[11px] text-amber-300">
+                        <p className="text-[11px] text-[#E5412D]">
                           {match.neighborNotice}
                         </p>
                       ) : null}
@@ -2346,8 +2346,8 @@ export function DynamicRoleBreakdownPanel({
                           }}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                             isSelected
-                              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
-                              : 'border-[#FFEEC8]/45 bg-[#FFEEC8]/15 text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-[#050507]'
+                              ? 'border-emerald-700/30 bg-emerald-50 text-emerald-800'
+                              : 'border-[#E5412D]/35 bg-[#F9F9F9] text-[#E5412D] hover:bg-[#E5412D] hover:text-[#FFFFFF]'
                           }`}
                         >
                           {isSelected ? (
@@ -2362,7 +2362,7 @@ export function DynamicRoleBreakdownPanel({
 
                         <Link
                           href={filterHref}
-                          className="inline-flex items-center gap-1 text-[11px] text-[#BDBAB3] hover:text-[#FFEEC8] transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#52565E] hover:text-[#E5412D] transition-colors"
                         >
                           Ver todos en /proveedores
                           <ExternalLink className="h-3 w-3" />
@@ -2375,7 +2375,7 @@ export function DynamicRoleBreakdownPanel({
                 <div className="pt-1">
                   <Link
                     href={filterHref}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#FFEEC8] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#E5412D] hover:underline"
                   >
                     Ver todos en /proveedores
                     <ExternalLink className="h-3 w-3" />
@@ -2388,13 +2388,13 @@ export function DynamicRoleBreakdownPanel({
       </div>
 
       {/* BÚSQUEDA EN VIVO DE PROVEEDORES (/api/proveedores/match) */}
-      <div className="rounded-2xl border border-white/10 bg-[#0A0A0E] p-4 sm:p-5 space-y-4">
+      <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5412D]">
               Disponibilidad en {province} y radio próximo
             </p>
-            <h3 className="font-serif text-lg text-white">
+            <h3 className="font-sans font-medium tracking-[-0.02em] text-lg text-[#050609]">
               Proveedores verificados compatibles con tu evento
             </h3>
           </div>
@@ -2402,23 +2402,23 @@ export function DynamicRoleBreakdownPanel({
             type="button"
             onClick={() => void handleSearchLiveProviders()}
             disabled={liveMatchLoading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white hover:bg-white/10 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-1.5 text-xs text-[#050609] hover:bg-[#F9F9F9] cursor-pointer"
           >
             {liveMatchLoading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Sparkles className="h-3.5 w-3.5 text-[#FFEEC8]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#E5412D]" />
             )}
             Actualizar disponibilidad
           </button>
         </div>
 
         {centralitaFallback.active && centralitaFallback.notice ? (
-          <div className="min-h-[48px] flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 p-3.5 text-xs text-[#FFEEC8]">
+          <div className="min-h-[48px] flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] p-3.5 text-xs text-[#E5412D]">
             <span>{centralitaFallback.notice}</span>
             <a
               href="tel:+34693693048"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-3 py-1.5 font-bold text-black"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-3 py-1.5 font-semibold text-[#FFFFFF]"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               Centralita {CENTRALITA_EAR_OS}
@@ -2427,7 +2427,7 @@ export function DynamicRoleBreakdownPanel({
         ) : null}
 
         {liveMatchError ? (
-          <div className="min-h-[40px] rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-200">
+          <div className="min-h-[40px] rounded-[2px] border border-[#E5412D]/35 bg-amber-950/20 px-3 py-2 text-xs text-[#E5412D]">
             {liveMatchError}
           </div>
         ) : null}
@@ -2437,22 +2437,22 @@ export function DynamicRoleBreakdownPanel({
             {liveMatches.map((prov) => (
               <div
                 key={prov.id}
-                className="rounded-xl border border-white/10 bg-[#050507] p-3.5 space-y-2 text-xs"
+                className="rounded-[2px] border border-black/10 bg-[#FFFFFF] p-3.5 space-y-2 text-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="font-mono text-[10px] uppercase text-[#FFEEC8]">
+                    <span className="font-mono text-[10px] uppercase text-[#E5412D]">
                       {prov.category} · {prov.province}
                     </span>
-                    <p className="font-semibold text-white truncate">
+                    <p className="font-semibold text-[#050609] truncate">
                       {prov.name}
                     </p>
                   </div>
-                  <span className="font-mono font-bold text-white shrink-0 tabular-nums">
+                  <span className="font-mono font-bold text-[#050609] shrink-0 tabular-nums">
                     {formatEur(prov.estimatedPriceCents)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#BDBAB3]">
+                <p className="text-[11px] text-[#52565E]">
                   {prov.isNeighborFallback && prov.neighborNotice
                     ? prov.neighborNotice
                     : `Cobertura local en ${prov.province} (${prov.distanceKm} km)`}
@@ -2475,7 +2475,7 @@ export function DynamicRoleBreakdownPanel({
                       `${prov.name} añadido a tu selección (${prov.province}).`
                     );
                   }}
-                  className="w-full rounded-lg border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 py-1.5 text-[11px] font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors cursor-pointer"
+                  className="w-full rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] py-1.5 text-[11px] font-semibold text-[#E5412D] hover:bg-[#E5412D] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   Incluir en presupuesto
                 </button>
@@ -2486,13 +2486,13 @@ export function DynamicRoleBreakdownPanel({
       </div>
 
       {/* PASO 04 · CUPÓN, COMPARATIVA OPCIÓN A / B Y GUARDADO CON VENTANA 2H */}
-      <div className="rounded-2xl border border-white/15 bg-[#0A0A0E] p-5 space-y-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-white/10 pb-4">
+      <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-5 space-y-5">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between border-b border-black/10 pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5412D]">
               04 · Resumen económico, cupón y ventana de reserva
             </p>
-            <h3 className="mt-1 font-serif text-xl text-white">
+            <h3 className="mt-1 font-sans font-medium tracking-[-0.02em] text-xl text-[#050609]">
               {optionMode === 'pack_llave_en_mano'
                 ? 'Opción A · Pack recomendado llave en mano'
                 : 'Opción B · Selección a medida partida por partida'}
@@ -2503,10 +2503,10 @@ export function DynamicRoleBreakdownPanel({
             <button
               type="button"
               onClick={() => setOptionMode('pack_llave_en_mano')}
-              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`rounded-[2px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 optionMode === 'pack_llave_en_mano'
-                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black'
-                  : 'border-white/15 bg-[#050507] text-zinc-300'
+                  ? 'border-[#E5412D] bg-[#E5412D] text-[#FFFFFF]'
+                  : 'border-black/10 bg-[#FFFFFF] text-[#52565E]'
               }`}
             >
               Opción A · Pack llave en mano
@@ -2514,10 +2514,10 @@ export function DynamicRoleBreakdownPanel({
             <button
               type="button"
               onClick={() => setOptionMode('seleccion_a_medida')}
-              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`rounded-[2px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 optionMode === 'seleccion_a_medida'
-                  ? 'border-[#FFEEC8] bg-[#FFEEC8] text-black'
-                  : 'border-white/15 bg-[#050507] text-zinc-300'
+                  ? 'border-[#E5412D] bg-[#E5412D] text-[#FFFFFF]'
+                  : 'border-black/10 bg-[#FFFFFF] text-[#52565E]'
               }`}
             >
               Opción B · A medida
@@ -2529,21 +2529,21 @@ export function DynamicRoleBreakdownPanel({
         <div className="space-y-2">
           <div className="flex flex-col sm:flex-row gap-2.5 sm:items-center">
             <div className="relative flex-1">
-              <Tag className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#FFEEC8]" />
+              <Tag className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#E5412D]" />
               <input
                 type="text"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Código promocional o de colaborador (opcional)"
                 aria-label="Código promocional o cupón"
-                className="w-full rounded-xl border border-white/15 bg-[#050507] pl-9 pr-3 py-2.5 text-xs text-white focus:border-[#FFEEC8] focus:outline-none"
+                className="w-full rounded-[2px] border border-black/10 bg-[#FFFFFF] pl-9 pr-3 py-2.5 text-xs text-[#050609] focus:border-[#E5412D] focus:outline-none"
               />
             </div>
             <button
               type="button"
               disabled={couponLoading}
               onClick={() => void handleApplyCoupon()}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[#FFEEC8]/50 bg-[#FFEEC8]/15 px-4 py-2 text-xs font-bold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors cursor-pointer"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] px-4 py-2 text-xs font-semibold text-[#E5412D] hover:bg-[#E5412D] hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               {couponLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2559,7 +2559,7 @@ export function DynamicRoleBreakdownPanel({
                   setCouponInput('');
                   setCouponError(null);
                 }}
-                className="text-xs text-zinc-400 underline hover:text-white cursor-pointer"
+                className="text-xs text-[#52565E] underline hover:text-[#050609] cursor-pointer"
               >
                 Quitar cupón
               </button>
@@ -2568,11 +2568,11 @@ export function DynamicRoleBreakdownPanel({
 
           <div className="min-h-[36px]">
             {couponError ? (
-              <p className="min-h-[36px] flex items-center text-xs text-red-300">
+              <p className="min-h-[36px] flex items-center text-xs text-red-800">
                 {couponError}
               </p>
             ) : appliedCoupon ? (
-              <p className="min-h-[36px] flex items-center text-xs text-emerald-300">
+              <p className="min-h-[36px] flex items-center text-xs text-emerald-800">
                 Cupón {appliedCoupon.code} aplicado: -{formatEur(appliedCoupon.discountCents)}
                 {appliedCoupon.afiliado ? ` (${appliedCoupon.afiliado})` : ''}
               </p>
@@ -2581,39 +2581,39 @@ export function DynamicRoleBreakdownPanel({
         </div>
 
         {/* Desglose financiero exacto en céntimos */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/10 bg-[#050507] p-4 text-xs tabular-nums">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 rounded-[2px] border border-black/10 bg-[#FFFFFF] p-4 text-xs tabular-nums">
           <div>
-            <span className="block text-[#BDBAB3]">Base imponible</span>
-            <strong className="text-base text-white">
+            <span className="block text-[#52565E]">Base imponible</span>
+            <strong className="text-base text-[#050609]">
               {formatEur(activePricing.baseCents)}
             </strong>
           </div>
           <div>
-            <span className="block text-[#BDBAB3]">IVA (21 %)</span>
-            <strong className="text-base text-white">
+            <span className="block text-[#52565E]">IVA (21 %)</span>
+            <strong className="text-base text-[#050609]">
               {formatEur(activePricing.vatCents)}
             </strong>
           </div>
           <div>
-            <span className="block text-[#BDBAB3]">Total presupuesto</span>
-            <strong className="text-base text-[#FFEEC8]">
+            <span className="block text-[#52565E]">Total presupuesto</span>
+            <strong className="text-base text-[#E5412D]">
               {formatEur(activePricing.totalCents)}
             </strong>
           </div>
           <div>
-            <span className="block text-[#BDBAB3]">
+            <span className="block text-[#52565E]">
               {hasEdwinAgudelo
                 ? 'Señal de reserva (50 % Edwin)'
                 : 'Fianza deducible de reserva'}
             </span>
-            <strong className="text-base text-emerald-300">
+            <strong className="text-base text-emerald-800">
               {formatEur(activePricing.depositCents)}
             </strong>
           </div>
         </div>
 
         {activePricing.packSavingsCents > 0 ? (
-          <p className="text-xs text-emerald-300">
+          <p className="text-xs text-emerald-800">
             Ahorro estimado con Opción A (Pack llave en mano):{' '}
             <strong>{formatEur(activePricing.packSavingsCents)}</strong>
           </p>
@@ -2621,14 +2621,14 @@ export function DynamicRoleBreakdownPanel({
       </div>
 
       {/* PASO 05 · PERSISTENCIA, ENLACE COMPARTIBLE, PASARELA Y DESBLOQUEO DE PDF/LLAMADA */}
-      <div className="rounded-2xl border border-[#FFEEC8]/35 bg-[#0A0A0E] p-5 space-y-5">
+      <div className="rounded-none border border-[#E5412D]/35 bg-[#F9F9F9] p-5 space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1 text-xs text-[#BDBAB3]">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+          <div className="space-y-1 text-xs text-[#52565E]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5412D]">
               05 · Confirmación, enlace compartible y documentación
             </p>
-            <p className="inline-flex items-center gap-1.5 font-semibold text-[#F4F1EA]">
-              <Clock className="h-4 w-4 text-[#FFEEC8]" />
+            <p className="inline-flex items-center gap-1.5 font-semibold text-[#050609]">
+              <Clock className="h-4 w-4 text-[#E5412D]" />
               Ventana operativa de reserva de 2 horas
               {reservationExpiresAt
                 ? ` · Vigente hasta ${new Date(
@@ -2641,14 +2641,14 @@ export function DynamicRoleBreakdownPanel({
                 : ''}
             </p>
             <p className="text-[11px]">
-              Estado actual: <strong className="text-white">{quoteStatus}</strong>
+              Estado actual: <strong className="text-[#050609]">{quoteStatus}</strong>
               {quoteToken ? ` · Referencia ${quoteToken}` : ''}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {requiresPreselectionConfirmation ? (
-              <span className="min-h-[36px] inline-flex items-center rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-[11px] font-medium text-amber-200">
+              <span className="min-h-[36px] inline-flex items-center rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] px-3 py-1.5 text-[11px] font-medium text-[#E5412D]">
                 Confirma o cambia tu preselección en el Paso 01 para guardar o reservar
               </span>
             ) : null}
@@ -2656,12 +2656,12 @@ export function DynamicRoleBreakdownPanel({
               type="button"
               disabled={actionLoading || Boolean(dateValidationError) || requiresPreselectionConfirmation}
               onClick={() => void handleSaveQuote()}
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15 disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-4 py-2 text-xs font-bold text-[#050609] hover:bg-[#F9F9F9] disabled:opacity-50 cursor-pointer"
             >
               {actionLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Save className="h-4 w-4 text-[#FFEEC8]" />
+                <Save className="h-4 w-4 text-[#E5412D]" />
               )}
               {exploring
                 ? 'Guardar borrador de exploración'
@@ -2672,10 +2672,10 @@ export function DynamicRoleBreakdownPanel({
               <button
                 type="button"
                 onClick={() => void handleCopyShareUrl()}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-4 py-2 text-xs font-semibold text-[#FFEEC8] hover:bg-[#FFEEC8]/20 cursor-pointer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] px-4 py-2 text-xs font-semibold text-[#E5412D] hover:bg-[#F9F9F9] cursor-pointer"
               >
                 {copiedShareLink ? (
-                  <Check className="h-4 w-4 text-emerald-400" />
+                  <Check className="h-4 w-4 text-emerald-800" />
                 ) : (
                   <Share2 className="h-4 w-4" />
                 )}
@@ -2695,34 +2695,34 @@ export function DynamicRoleBreakdownPanel({
           const p3TechCents = Math.round(totalCents * 0.22);
           const p4TransportCents = totalCents - p1BaseCents - p2ExtrasCents - p3TechCents;
           return (
-            <div className="rounded-xl border border-[#FFEEC8]/30 bg-[#0d0d0b] p-4 space-y-2.5">
+            <div className="rounded-[2px] border border-[#E5412D]/35 bg-[#0d0d0b] p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FFEEC8]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E5412D]">
                   Proforma Técnica B2B en 4 Partidas (&gt; 1.500 €)
                 </span>
-                <span className="font-mono text-[11px] text-[#BDBAB3] tabular-nums">
+                <span className="font-mono text-[11px] text-[#52565E] tabular-nums">
                   Total desglosado: {formatEur(totalCents)}
                 </span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 text-xs">
-                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
-                  <p className="font-semibold text-[#FFFBF2]">1. Equipamiento base por tramo/aforo</p>
-                  <p className="font-mono text-[#FFEEC8] tabular-nums mt-0.5">{formatEur(p1BaseCents)}</p>
+                <div className="rounded-lg border border-black/10 bg-[#FFFFFF] p-2.5">
+                  <p className="font-semibold text-[#050609]">1. Equipamiento base por tramo/aforo</p>
+                  <p className="font-mono text-[#E5412D] tabular-nums mt-0.5">{formatEur(p1BaseCents)}</p>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
-                  <p className="font-semibold text-[#FFFBF2]">2. Extras modulares (microfonía/mesa, LED, Sparkular/CO2)</p>
-                  <p className="font-mono text-[#FFEEC8] tabular-nums mt-0.5">{formatEur(p2ExtrasCents)}</p>
+                <div className="rounded-lg border border-black/10 bg-[#FFFFFF] p-2.5">
+                  <p className="font-semibold text-[#050609]">2. Extras modulares (microfonía/mesa, LED, Sparkular/CO2)</p>
+                  <p className="font-mono text-[#E5412D] tabular-nums mt-0.5">{formatEur(p2ExtrasCents)}</p>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
-                  <p className="font-semibold text-[#FFFBF2]">3. Técnicos + montaje/desmontaje</p>
-                  <p className="text-[11px] text-[#BDBAB3]">
+                <div className="rounded-lg border border-black/10 bg-[#FFFFFF] p-2.5">
+                  <p className="font-semibold text-[#050609]">3. Técnicos + montaje/desmontaje</p>
+                  <p className="text-[11px] text-[#52565E]">
                     Incluye 2 h conferencia / 3 h evento (+ suplemento hora extra)
                   </p>
-                  <p className="font-mono text-[#FFEEC8] tabular-nums mt-0.5">{formatEur(p3TechCents)}</p>
+                  <p className="font-mono text-[#E5412D] tabular-nums mt-0.5">{formatEur(p3TechCents)}</p>
                 </div>
-                <div className="rounded-lg border border-white/10 bg-[#050507] p-2.5">
-                  <p className="font-semibold text-[#FFFBF2]">4. Transporte por distancia real (Haversine)</p>
-                  <p className="font-mono text-[#FFEEC8] tabular-nums mt-0.5">{formatEur(p4TransportCents)}</p>
+                <div className="rounded-lg border border-black/10 bg-[#FFFFFF] p-2.5">
+                  <p className="font-semibold text-[#050609]">4. Transporte por distancia real (Haversine)</p>
+                  <p className="font-mono text-[#E5412D] tabular-nums mt-0.5">{formatEur(p4TransportCents)}</p>
                 </div>
               </div>
             </div>
@@ -2730,7 +2730,7 @@ export function DynamicRoleBreakdownPanel({
         })() : null}
 
         {/* Botones de pago según temperatura y rol */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-black/10">
           {!exploring &&
           !b2gExceeded &&
           paymentRoutingEval.ok &&
@@ -2739,7 +2739,7 @@ export function DynamicRoleBreakdownPanel({
               type="button"
               disabled={actionLoading || Boolean(dateValidationError) || requiresPreselectionConfirmation}
               onClick={() => void handleStripeCheckout()}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-6 py-3 text-xs font-black uppercase tracking-wider text-[#050507] hover:bg-[#f5c83b] disabled:opacity-50 cursor-pointer"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#c93523] disabled:opacity-50 cursor-pointer"
             >
               <CreditCard className="h-4 w-4" />
               {hasEdwinAgudelo
@@ -2753,7 +2753,7 @@ export function DynamicRoleBreakdownPanel({
           ) : null}
 
           {transferBizumEligible && !maxExceeded ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-[#050507] p-2">
+            <div className="flex flex-wrap items-center gap-2 rounded-[2px] border border-black/10 bg-[#FFFFFF] p-2">
               <select
                 aria-label="Método B2B o B2G"
                 value={transferMethod}
@@ -2762,7 +2762,7 @@ export function DynamicRoleBreakdownPanel({
                     e.target.value as 'transferencia' | 'bizum'
                   )
                 }
-                className="rounded-lg border border-white/10 bg-[#0A0A0E] px-2.5 py-1.5 text-xs text-white"
+                className="rounded-lg border border-black/10 bg-[#F9F9F9] px-2.5 py-1.5 text-xs text-[#050609]"
               >
                 <option value="transferencia">Transferencia bancaria</option>
                 <option value="bizum">Bizum empresa</option>
@@ -2772,13 +2772,13 @@ export function DynamicRoleBreakdownPanel({
                 value={transferTaxId}
                 onChange={(e) => setTransferTaxId(e.target.value)}
                 placeholder="CIF / NIF (opcional)"
-                className="w-36 rounded-lg border border-white/10 bg-[#0A0A0E] px-2.5 py-1.5 text-xs text-white"
+                className="w-36 rounded-lg border border-black/10 bg-[#F9F9F9] px-2.5 py-1.5 text-xs text-[#050609]"
               />
               <button
                 type="button"
                 disabled={actionLoading}
                 onClick={() => void handleRequestTransferBizum()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/30 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-500/25 cursor-pointer"
               >
                 <Landmark className="h-3.5 w-3.5" />
                 Solicitar Transferencia / Bizum
@@ -2788,13 +2788,13 @@ export function DynamicRoleBreakdownPanel({
         </div>
 
         {/* Compuerta visual y funcional de PDF y Llamada de Productor */}
-        <div className="rounded-xl border border-white/10 bg-[#050507] p-4 space-y-3">
+        <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-white flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#050609] flex items-center gap-2">
               {isUnlockedForDossierAndCall ? (
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                <ShieldCheck className="h-4 w-4 text-emerald-800" />
               ) : (
-                <Lock className="h-4 w-4 text-[#FFEEC8]" />
+                <Lock className="h-4 w-4 text-[#E5412D]" />
               )}
               {isUnlockedForDossierAndCall
                 ? 'Pago confirmado: Dossier PDF y llamada de productor desbloqueados'
@@ -2808,7 +2808,7 @@ export function DynamicRoleBreakdownPanel({
                 href={`/api/dossier/pdf?token=${encodeURIComponent(quoteToken)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border border-emerald-700/30 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-500/25"
               >
                 <FileText className="h-4 w-4" />
                 Descargar Dossier PDF Productora EAR
@@ -2822,9 +2822,9 @@ export function DynamicRoleBreakdownPanel({
                     'Descarga de PDF bloqueada: confirma primero el pago de la señal.'
                   )
                 }
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-400 cursor-not-allowed"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-4 py-2 text-xs font-semibold text-[#52565E] cursor-not-allowed"
               >
-                <Lock className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                <Lock className="h-3.5 w-3.5 text-[#E5412D]" />
                 Descargar PDF (requiere pago)
               </button>
             )}
@@ -2836,13 +2836,13 @@ export function DynamicRoleBreakdownPanel({
                   value={preferredCallSlot}
                   onChange={(e) => setPreferredCallSlot(e.target.value)}
                   aria-label="Franja horaria preferida para la llamada"
-                  className="rounded-xl border border-white/15 bg-[#0A0A0E] px-3 py-2 text-xs text-white"
+                  className="rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 text-xs text-[#050609]"
                 />
                 <button
                   type="button"
                   disabled={actionLoading}
                   onClick={() => void handleRequestProducerCall()}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#FFEEC8] px-4 py-2 text-xs font-bold text-black hover:bg-[#f5c83b] cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#c93523] cursor-pointer"
                 >
                   <PhoneCall className="h-4 w-4" />
                   Solicitar llamada de productor
@@ -2857,9 +2857,9 @@ export function DynamicRoleBreakdownPanel({
                     'Solicitud de llamada bloqueada: confirma primero el pago de la señal.'
                   )
                 }
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-400 cursor-not-allowed"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-4 py-2 text-xs font-semibold text-[#52565E] cursor-not-allowed"
               >
-                <Lock className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                <Lock className="h-3.5 w-3.5 text-[#E5412D]" />
                 Solicitar llamada de productor (requiere pago)
               </button>
             )}
@@ -2869,20 +2869,20 @@ export function DynamicRoleBreakdownPanel({
         {/* Mensajes de estado y alternativas ante conflicto 409 */}
         <div className="min-h-[44px] space-y-2">
           {actionMessage ? (
-            <p className="min-h-[40px] flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-2 text-xs text-emerald-300">
+            <p className="min-h-[40px] flex items-center gap-2 rounded-[2px] border border-emerald-700/30 bg-emerald-950/30 px-4 py-2 text-xs text-emerald-800">
               <Sparkles className="h-4 w-4 shrink-0" />
               <span>{actionMessage}</span>
             </p>
           ) : null}
 
           {actionError ? (
-            <div className="min-h-[44px] rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-2.5 text-xs text-red-200 space-y-2">
+            <div className="min-h-[44px] rounded-[2px] border border-red-700/30 bg-red-50 px-4 py-2.5 text-xs text-red-800 space-y-2">
               <p className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-red-800" />
                 <span>{actionError}</span>
               </p>
               {conflictAlternatives.length > 0 ? (
-                <p className="text-[11px] text-amber-200">
+                <p className="text-[11px] text-[#E5412D]">
                   Alternativas disponibles: {conflictAlternatives.join(' · ')}
                 </p>
               ) : null}
@@ -2893,14 +2893,14 @@ export function DynamicRoleBreakdownPanel({
 
       {/* Enlace directo de copia rápida si hay shareUrl */}
       {shareUrl ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0A0A0E] px-4 py-2.5 text-xs text-[#BDBAB3]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-4 py-2.5 text-xs text-[#52565E]">
           <span className="truncate font-mono">
-            Enlace compartible: <strong className="text-white">{shareUrl}</strong>
+            Enlace compartible: <strong className="text-[#050609]">{shareUrl}</strong>
           </span>
           <button
             type="button"
             onClick={() => void handleCopyShareUrl()}
-            className="inline-flex items-center gap-1 text-[#FFEEC8] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 text-[#E5412D] hover:underline cursor-pointer"
           >
             <Copy className="h-3.5 w-3.5" />
             Copiar

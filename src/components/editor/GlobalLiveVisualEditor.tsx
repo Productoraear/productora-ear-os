@@ -74,7 +74,7 @@ const REVIEW_URLS = [
 export function GlobalLiveVisualEditor() {
   const nextPathname = usePathname();
   const [isEditMode, setIsEditMode] = useState<boolean>(false);
-  const [isMinimized, setIsMinimized] = useState<boolean>(false);
+  const [isMinimized, setIsMinimized] = useState<boolean>(true);
   const [currentPath, setCurrentPath] = useState<string>('');
   const [savedAlert, setSavedAlert] = useState<boolean>(false);
   const [serverSaved, setServerSaved] = useState<boolean>(false);
@@ -731,27 +731,29 @@ export function GlobalLiveVisualEditor() {
         </div>
       )}
 
-      {/* 🎛️ PANEL PRINCIPAL DEL CONSTRUCTOR S-CLASS (DOCK FIJO INFERIOR IZQUIERDO)
-          DOCTRINA SUPERFICIE ÚNICA: en móvil el borde inferior pertenece en exclusiva
-          al SovereignMobileHUD (z-80). En escritorio se ancla en `bottom-6 left-6`
-          para no solapar jamás el `OracleAmbientInterface` (`bottom-6 right-6`). */}
-      <div id="ear-global-builder-dock" className="hidden lg:block fixed bottom-6 left-6 z-[99999] font-sans">
-        <div className="bg-[#08080c]/95 border-2 border-[#FFEEC8]/70 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] backdrop-blur-2xl text-white p-3 flex flex-col gap-2.5 max-w-sm transition-all duration-300">
+      {/* 🎛️ PANEL PRINCIPAL DEL CONSTRUCTOR S-CLASS (DOCK COMPACTO · RESPETA ANCHO DEL PANEL LATERAL) */}
+      <div
+        id="ear-global-builder-dock"
+        className="hidden lg:block fixed bottom-4 z-[60] font-sans transition-[left] duration-150"
+        style={{ left: 'calc(var(--admin-sidebar-offset, 0px) + 16px)' }}
+      >
+        <div className="bg-[#FFFFFF]/95 border border-black/15 rounded-[2px] shadow-md backdrop-blur-md text-[#050609] p-2.5 flex flex-col gap-2 max-w-sm">
 
           {/* CABECERA */}
-          <div className="flex items-center justify-between gap-3 border-b border-neutral-800 pb-2">
+          <div className={`flex items-center justify-between gap-3 ${!isMinimized ? 'border-b border-black/10 pb-2' : ''}`}>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FFEEC8] animate-pulse"></span>
-              <span className="text-xs font-mono font-bold tracking-wider text-[#FFEEC8] uppercase">
-                CONSTRUCTOR GLOBAL de alta gama
+              <span className="w-2 h-2 rounded-full bg-[#E5412D]"></span>
+              <span className="text-[11px] font-mono font-semibold tracking-[0.06em] text-[#050609] uppercase">
+                Editor visual
               </span>
             </div>
 
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={() => setIsMinimized(!isMinimized)}
-                className="p-1 hover:bg-neutral-800 rounded-lg text-neutral-400 hover:text-white"
-                title={isMinimized ? 'Expandir' : 'Minimizar'}
+                className="p-1 hover:bg-[#F9F9F9] rounded-[2px] text-[#52565E] hover:text-[#050609] cursor-pointer"
+                title={isMinimized ? 'Expandir editor visual' : 'Minimizar editor visual'}
               >
                 {isMinimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
               </button>

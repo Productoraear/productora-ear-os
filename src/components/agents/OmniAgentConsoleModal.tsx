@@ -838,18 +838,19 @@ function detectActiveDOMContext(): { name?: string; type?: string } | undefined 
           </div>
         )}
 
-        {/* Botón de acceso flotante discreto */}
+        {/* Botón de acceso flotante discreto (Spector Luminoso · no solapa tarjetas ni barra lateral) */}
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
-          className="hidden lg:flex fixed bottom-[10.25rem] right-6 z-[45] items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#09090d]/90 px-4 py-2.5 text-xs font-mono text-[#FFEEC8] shadow-[0_0_20px_rgba(236,182,19,0.25)] backdrop-blur-md transition-all hover:scale-105 hover:border-[#FFEEC8] hover:bg-[#12121a]"
+          className="hidden lg:flex fixed bottom-4 right-[12.25rem] z-[45] items-center gap-2 rounded-[2px] border border-black/15 bg-[#FFFFFF]/95 px-3 py-2 text-[11px] font-mono text-[#050609] shadow-sm backdrop-blur-md transition-colors hover:border-[#E5412D] hover:text-[#E5412D] cursor-pointer"
           title="Consola de Agentes (Atajos: Ctrl + Shift + A | Mantén 10s pulsado | URL: ?agent=true)"
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FFEEC8] opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FFEEC8]"></span>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E5412D] opacity-60"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E5412D]"></span>
           </span>
-          <span className="font-bold tracking-wider">OMNI-AGENTS</span>
-          <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/60">Ctrl+Shift+A</kbd>
+          <span className="font-semibold tracking-[0.06em]">AGENCIAS IA</span>
+          <kbd className="rounded-[2px] border border-black/10 bg-[#F9F9F9] px-1.5 py-0.5 text-[9px] text-[#52565E]">Ctrl+Shift+A</kbd>
         </button>
       </>
     );

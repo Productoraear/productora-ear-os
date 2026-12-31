@@ -310,48 +310,48 @@ export default function PresupuestoExperienceShell({
 
   return (
     <div className="min-w-0 w-full max-w-full overflow-x-hidden space-y-8 sm:space-y-10 pb-6">
-      {/* PASO 01 · CABECERA EDITORIAL VARENO */}
+      {/* PASO 01 · CABECERA EDITORIAL SPECTOR LUMINOSO (90%) */}
       <section
         ref={heroRef}
         aria-label="Paso 01. Propósito y punto de partida"
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#050507] px-5 py-10 sm:px-10 sm:py-14"
+        className="relative overflow-hidden rounded-none border border-black/10 bg-[#F9F9F9] px-5 py-10 sm:px-10 sm:py-12"
       >
         <motion.div
           style={{ y: bgY }}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <div className="absolute -top-24 left-1/2 h-72 w-full max-w-[40rem] -translate-x-1/2 rounded-full bg-[#FFEEC8]/15 blur-[100px]" />
-          <div className="absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-amber-500/10 blur-[90px]" />
+          <div className="absolute -top-24 left-1/2 h-64 w-full max-w-[40rem] -translate-x-1/2 rounded-full bg-[#E5412D]/[0.05] blur-[90px]" />
+          <div className="absolute -bottom-24 right-0 h-56 w-56 rounded-full bg-[#FFEEC8]/40 blur-[90px]" />
         </motion.div>
 
         <motion.div
           style={{ y: titleY, opacity: opacityFade }}
           className="relative z-10 mx-auto max-w-4xl space-y-5 text-center"
         >
-          <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#FFEEC8]">
-            <VanguardShieldSparkIcon size={16} />
-            <span>01 · Diseño editorial · Tarifa transparente</span>
+          <div className="inline-flex min-h-[34px] items-center gap-2 rounded-[2px] border border-[#E5412D]/30 bg-[#FFFFFF] px-3.5 py-1.5 spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
+            <VanguardShieldSparkIcon size={15} />
+            <span>01 · Paso a paso · Tarifa transparente</span>
           </div>
 
-          <h2 className="font-serif text-3xl font-normal tracking-tight text-[#FFFBF2] text-balance sm:text-5xl leading-[1.08]">
+          <h2 className="font-sans text-3xl font-medium tracking-[-0.04em] text-[#050609] text-balance sm:text-5xl leading-[1.06]">
             Diseña tu evento a medida,{' '}
-            <span className="italic text-[#FFEEC8]">sin letra pequeña</span>
+            <span className="text-[#E5412D]">sin letra pequeña</span>
           </h2>
 
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#52565E] sm:text-base">
             Configura tu celebración en 5 pasos numerados. Compara nuestro pack integral frente al desglose partida por partida en las 52 provincias.
           </p>
 
-          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-5 pt-1 text-xs text-zinc-300">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-5 pt-1 text-xs text-[#52565E]">
             <span className="inline-flex items-center justify-center gap-1.5">
-              <VanguardRadarIcon size={15} className="text-[#FFEEC8] shrink-0" />
+              <VanguardRadarIcon size={15} className="text-[#E5412D] shrink-0" />
               52 provincias reales
             </span>
             <span className="inline-flex items-center justify-center gap-1.5">
               <CheckCircle2
                 size={14}
-                className="text-emerald-400 shrink-0"
+                className="text-emerald-700 shrink-0"
                 aria-hidden="true"
               />
               Sin costes ocultos
@@ -359,7 +359,7 @@ export default function PresupuestoExperienceShell({
             <span className="inline-flex items-center justify-center gap-1.5">
               <VanguardCalendarPulseIcon
                 size={15}
-                className="text-emerald-400 shrink-0"
+                className="text-emerald-700 shrink-0"
               />
               Centralita directa · +34 693 693 048
             </span>
@@ -368,7 +368,7 @@ export default function PresupuestoExperienceShell({
           <div className="pt-2">
             <a
               href="#selector-opciones"
-              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-[#FFEEC8]/50 hover:bg-white/10 active:scale-[0.99] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]"
+              className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-black/15 bg-[#050609] px-6 py-3 spector-mono text-xs uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors hover:bg-[#E5412D] hover:border-[#E5412D] active:scale-[0.99] touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D]"
             >
               Ver opciones de presupuesto <ArrowDown size={15} aria-hidden="true" />
             </a>
@@ -377,48 +377,48 @@ export default function PresupuestoExperienceShell({
           {/* Orden de presentación por tipo de oferta + Handoff sin repetición */}
           <div
             data-ear-module="offer-presentation-order"
-            className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#0b0b0d] p-4 text-left space-y-3"
+            className="mx-auto max-w-3xl rounded-none border border-black/10 bg-[#FFFFFF] p-4 text-left space-y-3"
           >
             {handoffContext.vertical === 'mariachi' || preselection?.kind === 'artista' ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs spector-mono">
+                <span className="text-[#E5412D] font-semibold uppercase tracking-wider">
                   Servicio acotado · Tarifa visible desde {TARIFA_BASE_SOLISTA_EUR} € ({SOLISTA_KM_INCLUIDOS} km incluidos)
                 </span>
-                <span className="text-zinc-300">
-                  Fianza deducible {DEPOSITO_STRIPE_EUR} € en Stripe · Validez 72 h
+                <span className="text-[#52565E]">
+                  Señal deducible {DEPOSITO_STRIPE_EUR} € · Validez 72 h
                 </span>
               </div>
             ) : (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                <span className="text-[#FFEEC8] font-bold uppercase tracking-wider">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs spector-mono">
+                <span className="text-[#050609] font-semibold uppercase tracking-wider">
                   Pack multi-servicio · Alcance y garantía primero
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-[#52565E]">
                   Contrato único · Seguro RC · Desglose cerrado antes de reservar
                 </span>
               </div>
             )}
 
             {(handoffContext.province || handoffContext.vertical || handoffContext.eventDate || handoffContext.entitySlug) && (
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono text-zinc-300">
-                <span className="text-zinc-400">Datos conservados:</span>
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs spector-mono text-[#52565E]">
+                <span>Datos conservados:</span>
                 {handoffContext.province && (
-                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                  <span className="rounded-[2px] bg-[#F9F9F9] border border-black/10 px-2 py-0.5 text-[#050609]">
                     {handoffContext.province}
                   </span>
                 )}
                 {handoffContext.vertical && (
-                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                  <span className="rounded-[2px] bg-[#F9F9F9] border border-black/10 px-2 py-0.5 text-[#050609]">
                     {handoffContext.vertical}
                   </span>
                 )}
                 {handoffContext.eventDate && (
-                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFFBF2]">
+                  <span className="rounded-[2px] bg-[#F9F9F9] border border-black/10 px-2 py-0.5 text-[#050609]">
                     {handoffContext.eventDate}
                   </span>
                 )}
                 {handoffContext.entitySlug && (
-                  <span className="rounded bg-white/5 border border-white/10 px-2 py-0.5 text-[#FFEEC8]">
+                  <span className="rounded-[2px] bg-[#E5412D]/10 border border-[#E5412D]/25 px-2 py-0.5 text-[#E5412D]">
                     {handoffContext.entitySlug}
                   </span>
                 )}
@@ -426,8 +426,8 @@ export default function PresupuestoExperienceShell({
             )}
 
             {/* Cualificación ligera opcional (0 PII, no bloqueante) */}
-            <div className="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-xs font-mono text-zinc-400">
+            <div className="pt-2.5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span className="text-xs spector-mono text-[#52565E]">
                 ¿Por qué ahora? (opcional):
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -448,10 +448,10 @@ export default function PresupuestoExperienceShell({
                           entitySlug: handoffContext.entitySlug,
                         });
                       }}
-                      className={`rounded-lg border px-2.5 py-1 text-xs font-mono transition-colors cursor-pointer ${
+                      className={`rounded-[2px] border px-2.5 py-1 text-xs spector-mono transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#FFEEC8] bg-[#FFEEC8] text-[#080807] font-bold'
-                          : 'border-white/15 bg-white/5 text-zinc-300 hover:border-[#FFEEC8]/50 hover:text-white'
+                          ? 'border-[#E5412D] bg-[#E5412D] text-[#FFFFFF] font-semibold'
+                          : 'border-black/15 bg-[#F9F9F9] text-[#52565E] hover:border-[#E5412D] hover:text-[#050609]'
                       }`}
                     >
                       {choice.label}
@@ -468,19 +468,19 @@ export default function PresupuestoExperienceShell({
       {preselection && preselectionState !== 'cleared' ? (
         <section
           aria-label="Confirmación de ficha preseleccionada"
-          className="min-h-[120px] rounded-2xl border border-[#FFEEC8]/50 bg-[#100e08] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+          className="min-h-[120px] rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
           <div className="space-y-1.5 min-w-0">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <p className="inline-flex items-center gap-2 spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
               01 · Ficha preseleccionada ({preselection.kind === 'artista' ? 'Artista' : 'Espacio / Proveedor'})
             </p>
-            <h3 className="font-serif text-xl text-[#FFFBF2]">
+            <h3 className="font-sans text-xl font-medium tracking-[-0.02em] text-[#050609]">
               Has llegado desde{' '}
-              <span className="text-[#FFEEC8]">{preselection.displayName}</span> (
+              <span className="text-[#E5412D]">{preselection.displayName}</span> (
               {preselection.province})
             </h3>
-            <p className="text-xs text-zinc-300 leading-relaxed max-w-2xl">
+            <p className="text-xs text-[#52565E] leading-relaxed max-w-2xl">
               {preselectionState === 'confirmed'
                 ? 'Preselección confirmada en tu presupuesto. Ya puedes completar el resto de servicios compatibles para tu fecha.'
                 : 'Confirma si deseas mantener esta ficha pre-fijada como base de tu presupuesto antes de añadir el resto de servicios.'}
@@ -489,7 +489,7 @@ export default function PresupuestoExperienceShell({
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {preselectionState === 'confirmed' ? (
-              <span className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-300">
+              <span className="inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border border-emerald-700/30 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800">
                 <CheckCircle2 className="h-4 w-4" />
                 Preselección confirmada
               </span>
@@ -497,7 +497,7 @@ export default function PresupuestoExperienceShell({
               <button
                 type="button"
                 onClick={handleConfirmPreselection}
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black hover:bg-[#f5c83b] transition-colors cursor-pointer"
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-2.5 spector-mono text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#c93523] transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 Confirmar preselección
@@ -506,7 +506,7 @@ export default function PresupuestoExperienceShell({
             <button
               type="button"
               onClick={handleClearPreselection}
-              className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-zinc-300 hover:text-white hover:border-white/30 transition-colors cursor-pointer"
+              className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] border border-black/15 bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#52565E] hover:text-[#050609] hover:border-[#050609] transition-colors cursor-pointer"
             >
               Cambiar selección
             </button>
@@ -518,15 +518,15 @@ export default function PresupuestoExperienceShell({
       <section id="selector-opciones" className="scroll-mt-28 space-y-6">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between px-1">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+            <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
               02 · Dos maneras claras de construir tu presupuesto
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-[#FFFBF2]">
+            <h2 className="mt-1 font-sans text-2xl font-medium tracking-[-0.03em] sm:text-3xl text-[#050609]">
               Compara Pack Llave en Mano frente a Selección a Medida
             </h2>
           </div>
           {optionComparison.packSavingsCents > 0 ? (
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-700/25 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
               <Award className="h-4 w-4 shrink-0" />
               Ahorro estimado del Pack completo:{' '}
               <span className="font-mono font-bold">
@@ -539,56 +539,56 @@ export default function PresupuestoExperienceShell({
         {/* Tabla comparativa directa de las 2 opciones */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div
-            className={`rounded-2xl border p-5 sm:p-6 space-y-3 transition-colors ${
+            className={`rounded-none border p-5 sm:p-6 space-y-3 transition-colors ${
               selectedOptionMode === 'pack_llave_en_mano'
-                ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
-                : 'border-white/10 bg-[#09090d]'
+                ? 'border-[#E5412D] bg-[#F9F9F9]'
+                : 'border-black/10 bg-[#FFFFFF]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEEC8] px-3 py-1 text-[11px] font-bold text-black">
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-2.5 py-1 spector-mono text-[11px] font-semibold uppercase text-[#FFFFFF]">
                 <PackageCheck className="h-3.5 w-3.5" />
                 Opción A
               </span>
-              <span className="font-mono text-xs text-zinc-300 tabular-nums">
+              <span className="font-mono text-xs text-[#52565E] tabular-nums">
                 Estimado: {formatCents(optionComparison.optionA.totalCents)} (IVA incl.)
               </span>
             </div>
-            <h3 className="font-serif text-xl text-white">
+            <h3 className="font-sans text-xl font-medium tracking-[-0.02em] text-[#050609]">
               {optionComparison.optionA.title}
             </h3>
-            <p className="text-xs leading-relaxed text-zinc-300">
+            <p className="text-xs leading-relaxed text-[#52565E]">
               {optionComparison.optionA.summary}
             </p>
-            <p className="text-[11px] text-emerald-300 font-medium">
+            <p className="text-[11px] text-emerald-800 font-medium">
               Incluye coordinación unificada y ahorro estimado de{' '}
               {formatCents(optionComparison.packSavingsCents)} respecto a contratación suelta.
             </p>
           </div>
 
           <div
-            className={`rounded-2xl border p-5 sm:p-6 space-y-3 transition-colors ${
+            className={`rounded-none border p-5 sm:p-6 space-y-3 transition-colors ${
               selectedOptionMode === 'seleccion_a_medida'
-                ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
-                : 'border-white/10 bg-[#09090d]'
+                ? 'border-[#E5412D] bg-[#F9F9F9]'
+                : 'border-black/10 bg-[#FFFFFF]'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-2.5 py-1 spector-mono text-[11px] font-semibold uppercase text-[#050609]">
                 <Layers className="h-3.5 w-3.5" />
                 Opción B
               </span>
-              <span className="font-mono text-xs text-zinc-300 tabular-nums">
+              <span className="font-mono text-xs text-[#52565E] tabular-nums">
                 Estimado: {formatCents(optionComparison.optionB.totalCents)} (IVA incl.)
               </span>
             </div>
-            <h3 className="font-serif text-xl text-white">
+            <h3 className="font-sans text-xl font-medium tracking-[-0.02em] text-[#050609]">
               {optionComparison.optionB.title}
             </h3>
-            <p className="text-xs leading-relaxed text-zinc-300">
+            <p className="text-xs leading-relaxed text-[#52565E]">
               {optionComparison.optionB.summary}
             </p>
-            <p className="text-[11px] text-zinc-300 font-medium">
+            <p className="text-[11px] text-[#52565E] font-medium">
               Control granular con candados por partida, validaciones B2G y ajuste individual de proveedores.
             </p>
           </div>
@@ -609,19 +609,19 @@ export default function PresupuestoExperienceShell({
                 type="button"
                 onClick={() => handleSelectMode(opt.mode, opt.id)}
                 aria-pressed={isSelected}
-                className={`group flex min-h-[132px] w-full flex-col justify-between rounded-2xl border p-5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] ${
+                className={`group flex min-h-[132px] w-full flex-col justify-between rounded-none border p-5 text-left transition-colors cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5412D] ${
                   isSelected
-                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10 shadow-[0_0_28px_rgba(236,182,19,0.14)]'
-                    : 'border-white/10 bg-[#09090d] hover:border-white/25 hover:bg-white/[0.03]'
+                    ? 'border-[#050609] bg-[#F9F9F9]'
+                    : 'border-black/10 bg-[#FFFFFF] hover:border-[#E5412D]'
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                      className={`rounded-[2px] px-2.5 py-1 spector-mono text-[10px] uppercase tracking-[0.06em] font-semibold ${
                         isSelected
-                          ? 'bg-[#FFEEC8] text-black'
-                          : 'bg-white/10 text-zinc-200'
+                          ? 'bg-[#050609] text-[#FFFFFF]'
+                          : 'bg-[#F9F9F9] border border-black/10 text-[#52565E]'
                       }`}
                     >
                       {opt.badge}
@@ -630,19 +630,19 @@ export default function PresupuestoExperienceShell({
                       size={20}
                       className={
                         isSelected
-                          ? 'text-[#FFEEC8]'
-                          : 'text-zinc-300 group-hover:text-white'
+                          ? 'text-[#E5412D]'
+                          : 'text-[#52565E] group-hover:text-[#E5412D]'
                       }
                     />
                   </div>
-                  <h3 className="font-sans text-base font-semibold tracking-[-0.02em] text-white">
+                  <h3 className="font-sans text-base font-semibold tracking-[-0.02em] text-[#050609]">
                     {opt.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-zinc-300">
+                  <p className="text-xs leading-relaxed text-[#52565E]">
                     {opt.subtitle}
                   </p>
                 </div>
-                <p className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-zinc-300">
+                <p className="mt-3 border-t border-black/10 pt-2.5 text-[11px] text-[#52565E]">
                   {opt.bestFor}
                 </p>
               </button>
@@ -653,28 +653,28 @@ export default function PresupuestoExperienceShell({
         {/* Bloque de valor específico para Wedding Planners, coordinadores y festivales */}
         <aside
           aria-label="Ventajas para Wedding Planners, coordinadores y festivales"
-          className="rounded-2xl border border-white/15 bg-[#09090e] p-5 sm:p-6"
+          className="rounded-none border border-black/10 bg-[#F9F9F9] p-5 sm:p-6"
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="space-y-1.5 max-w-3xl">
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+              <p className="inline-flex items-center gap-2 spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
                 <Users className="h-3.5 w-3.5" />
                 Para Wedding Planners, coordinadores y festivales
               </p>
-              <h3 className="font-serif text-lg sm:text-xl text-[#FFFBF2]">
+              <h3 className="font-sans text-lg font-medium tracking-[-0.02em] sm:text-xl text-[#050609]">
                 Un único expediente compartible, cobertura técnica en 52 provincias y ventana operativa de 2 horas
               </h3>
-              <p className="text-xs leading-relaxed text-zinc-300">
+              <p className="text-xs leading-relaxed text-[#52565E]">
                 Centraliza espacio, catering, música en vivo y sonorización calibrada en un presupuesto con enlace único para tus novios o comité técnico. Incluye respaldo de Centralita (+34 693 693 048) y documentación administrativa lista para ayuntamientos y grandes producciones.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-200 shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <div className="flex flex-wrap gap-2 text-[11px] spector-mono text-[#050609] shrink-0">
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
                 Enlace compartible socios/novios
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#FFEEC8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3 py-2">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#E5412D]" />
                 Alternativa rápida en limítrofes
               </span>
             </div>
@@ -695,11 +695,11 @@ export default function PresupuestoExperienceShell({
       </div>
 
       {/* Efecto Cascada™: enlace discreto hacia /afiliados */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-mono text-zinc-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-4 text-xs spector-mono text-[#52565E]">
         <span>¿Organizas bodas, gestionas una finca o recomiendas proveedores?</span>
         <Link
           href="/afiliados?sub1=presupuesto"
-          className="text-[#FFEEC8] hover:underline underline-offset-4 transition-colors"
+          className="text-[#E5412D] hover:underline underline-offset-4 transition-colors"
         >
           Conoce el programa de colaboradores →
         </Link>

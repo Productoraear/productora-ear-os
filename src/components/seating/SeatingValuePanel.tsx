@@ -62,23 +62,23 @@ function OwnershipNotice({
 }) {
   if (payer === 'client') {
     return (
-      <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.10] bg-white/[0.02] p-3">
-        <Info size={14} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
-        <p className="text-[11px] leading-relaxed text-[#C9C4B8]">
-          <span className="font-bold text-white">Ruta sin depósito.</span> El acceso al plano se
-          factura a <span className="font-mono text-white">{formatCents(tariff.plannerToolCents)} EUR</span>. Con el
-          depósito de <span className="font-mono text-white">{depositEur} EUR</span> (100 % deducible)
+      <div className="flex items-start gap-2.5 rounded-[2px] border border-black/10] bg-[#F9F9F9]] p-3">
+        <Info size={14} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
+        <p className="text-[11px] leading-relaxed text-[#52565E]">
+          <span className="font-bold text-[#050609]">Ruta sin depósito.</span> El acceso al plano se
+          factura a <span className="font-mono text-[#050609]">{formatCents(tariff.plannerToolCents)} EUR</span>. Con el
+          depósito de <span className="font-mono text-[#050609]">{depositEur} EUR</span> (100 % deducible)
           queda cubierto y deja de facturarse.
         </p>
       </div>
     );
   }
   return (
-    <div className="flex items-start gap-2.5 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/5 p-3">
-      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
-      <p className="text-[11px] leading-relaxed text-zinc-300">
-        <span className="font-bold text-white">Plano cubierto por tu depósito.</span> Sin segunda
-        compra: el depósito de <span className="font-mono text-white">{depositEur} EUR</span> se resta
+    <div className="flex items-start gap-2.5 rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] p-3">
+      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
+      <p className="text-[11px] leading-relaxed text-[#52565E]">
+        <span className="font-bold text-[#050609]">Plano cubierto por tu depósito.</span> Sin segunda
+        compra: el depósito de <span className="font-mono text-[#050609]">{depositEur} EUR</span> se resta
         íntegro de la liquidación del evento.
       </p>
     </div>
@@ -100,7 +100,7 @@ function PlanWarnings({ plan, valuation }: { readonly plan: SeatingPlan; readonl
 
   if (warnings.length === 0) {
     return (
-      <p className="flex items-center gap-2 text-[11px] font-bold text-[#FFEEC8]">
+      <p className="flex items-center gap-2 text-[11px] font-bold text-[#E5412D]">
         <CheckCircle2 size={13} aria-hidden="true" /> Plano válido: cubre el aforo y respeta la
         geometría.
       </p>
@@ -134,12 +134,12 @@ function BreakdownTable({
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">Desglose del coste del plano de mesas</caption>
         <thead>
-          <tr className="border-b border-white/[0.10]">
+          <tr className="border-b border-black/10]">
             {headings.map((heading, index) => (
               <th
                 key={heading}
                 scope="col"
-                className={`py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E8A80] ${index === 0 ? '' : 'text-right'}`}
+                className={`py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#52565E] ${index === 0 ? '' : 'text-right'}`}
               >
                 {heading}
               </th>
@@ -148,34 +148,34 @@ function BreakdownTable({
         </thead>
         <tbody>
           {breakdown.lines.map((line) => (
-            <tr key={line.key} className="border-b border-white/5">
-              <th scope="row" className="py-2 pr-3 text-[11px] font-medium text-zinc-300">
+            <tr key={line.key} className="border-b border-black/10">
+              <th scope="row" className="py-2 pr-3 text-[11px] font-medium text-[#52565E]">
                 {line.label}
               </th>
-              <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">{line.quantity}</td>
-              <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">
+              <td className="py-2 text-right font-mono text-[11px] text-[#52565E]">{line.quantity}</td>
+              <td className="py-2 text-right font-mono text-[11px] text-[#52565E]">
                 {formatCents(line.unitCents)} €
               </td>
-              <td className="py-2 text-right font-mono text-[11px] text-white">
+              <td className="py-2 text-right font-mono text-[11px] text-[#050609]">
                 {formatCents(line.amountCents)} €
               </td>
             </tr>
           ))}
-          <tr className="border-b border-white/5">
-            <th scope="row" className="py-2 pr-3 text-[11px] font-medium text-[#57d99a]">
+          <tr className="border-b border-black/10">
+            <th scope="row" className="py-2 pr-3 text-[11px] font-medium text-emerald-800">
               Gestión de dietas y alérgenos ({DIETARY_TAGS.length} categorías)
             </th>
-            <td className="py-2 text-right font-mono text-[11px] text-[#8E8A80]">{dietaryTotal}</td>
-            <td className="py-2 text-right font-mono text-[11px] text-[#57d99a]">
+            <td className="py-2 text-right font-mono text-[11px] text-[#52565E]">{dietaryTotal}</td>
+            <td className="py-2 text-right font-mono text-[11px] text-emerald-800">
               {formatCents(DIETARY_SUPPLEMENT_CENTS)} €
             </td>
-            <td className="py-2 text-right font-mono text-[11px] font-bold text-[#57d99a]">
+            <td className="py-2 text-right font-mono text-[11px] font-bold text-emerald-800">
               {formatCents(DIETARY_SUPPLEMENT_CENTS)} €
             </td>
           </tr>
           {breakdown.lines.length === 0 ? (
             <tr>
-              <td colSpan={4} className="py-3 text-center text-[11px] text-[#8E8A80]">
+              <td colSpan={4} className="py-3 text-center text-[11px] text-[#52565E]">
                 Sin conceptos: el plano no tiene mesas todavía.
               </td>
             </tr>
@@ -192,13 +192,13 @@ function DietarySupplementMatrix({ plan }: { readonly plan: SeatingPlan }) {
   const dietaryTotal = DIETARY_TAGS.reduce((acc, tag) => acc + dietaryTally[tag], 0);
 
   return (
-    <div className="space-y-2 rounded-xl border border-white/[0.10] bg-black/40 p-3">
+    <div className="space-y-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+        <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[#E5412D]">
           <UtensilsCrossed size={11} aria-hidden="true" />
           Restricciones dietéticas y alérgenos ({DIETARY_TAGS.length})
         </p>
-        <span className="font-mono text-[10px] font-bold text-[#57d99a]">
+        <span className="font-mono text-[10px] font-bold text-emerald-800">
           Suplemento {DIETARY_SUPPLEMENT_LABEL} · {dietaryTotal} declaradas
         </span>
       </div>
@@ -211,19 +211,19 @@ function DietarySupplementMatrix({ plan }: { readonly plan: SeatingPlan }) {
               data-testid={`value-panel-dietary-${tag}`}
               className={`flex items-center justify-between gap-2 rounded-lg border px-2 py-1 font-mono text-[10px] ${
                 count > 0
-                  ? 'border-[#FFEEC8]/40 bg-[#FFEEC8]/10 text-white'
-                  : 'border-white/[0.08] bg-white/[0.02] text-[#8E8A80]'
+                  ? 'border-[#E5412D]/35 bg-[#F9F9F9] text-[#050609]'
+                  : 'border-black/10] bg-[#F9F9F9]] text-[#52565E]'
               }`}
             >
               <span className="min-w-0 truncate">
-                <span className={count > 0 ? 'mr-1 font-bold text-[#FFEEC8]' : 'mr-1 text-[#6F6B62]'}>
+                <span className={count > 0 ? 'mr-1 font-bold text-[#E5412D]' : 'mr-1 text-[#6F6B62]'}>
                   [{DIETARY_INFO[tag].badge}]
                 </span>
                 {DIETARY_INFO[tag].label}
               </span>
               <span className="shrink-0 tabular-nums">
-                <span className={count > 0 ? 'font-bold text-[#FFEEC8]' : 'text-[#6F6B62]'}>{count}</span>
-                <span className="ml-1.5 text-[#57d99a]">{DIETARY_SUPPLEMENT_LABEL}</span>
+                <span className={count > 0 ? 'font-bold text-[#E5412D]' : 'text-[#6F6B62]'}>{count}</span>
+                <span className="ml-1.5 text-emerald-800">{DIETARY_SUPPLEMENT_LABEL}</span>
               </span>
             </div>
           );
@@ -244,22 +244,22 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
   return (
     <section
       aria-labelledby="seating-value-title"
-      className="space-y-4 rounded-[2px] border border-white/15 bg-[#0D0F14] p-5"
+      className="space-y-4 rounded-[2px] border border-black/10 bg-[#0D0F14] p-5"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#FFEEC8]">
+          <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#E5412D]">
             Valor del plano · vinculado al cobro
           </p>
           <h3
             id="seating-value-title"
-            className="font-sans text-sm font-bold uppercase tracking-[0.04em] text-white"
+            className="font-sans text-sm font-bold uppercase tracking-[0.04em] text-[#050609]"
           >
             Desglose elemento a elemento
           </h3>
         </div>
         <span className="font-mono text-[9px] uppercase tracking-wider text-[#6F6B62]">
-          huella <span className="text-[#FFEEC8]">{hashValuation(valuation)}</span>
+          huella <span className="text-[#E5412D]">{hashValuation(valuation)}</span>
         </span>
       </header>
 
@@ -267,25 +267,25 @@ export default function SeatingValuePanel({ plan, print, payer, tariff, depositE
       <BreakdownTable valuation={valuation} dietaryTotal={dietaryTotal} />
       <DietarySupplementMatrix plan={plan} />
 
-      <dl className="space-y-1.5 border-t border-white/[0.10] pt-3">
+      <dl className="space-y-1.5 border-t border-black/10] pt-3">
         <div className="flex items-center justify-between text-[11px]">
-          <dt className="text-[#8E8A80]">Subtotal</dt>
-          <dd className="font-mono text-zinc-300">{formatCents(breakdown.subtotalCents)}</dd>
+          <dt className="text-[#52565E]">Subtotal</dt>
+          <dd className="font-mono text-[#52565E]">{formatCents(breakdown.subtotalCents)}</dd>
         </div>
         {breakdown.discountApplied ? (
           <div className="flex items-center justify-between text-[11px]">
-            <dt className="text-[#FFEEC8]">
+            <dt className="text-[#E5412D]">
               Descuento por volumen ({activeTariff.volumeDiscountPct} % desde{' '}
               {activeTariff.volumeThresholdTables} mesas)
             </dt>
-            <dd className="font-mono text-[#FFEEC8]">-{formatCents(breakdown.discountCents)}</dd>
+            <dd className="font-mono text-[#E5412D]">-{formatCents(breakdown.discountCents)}</dd>
           </div>
         ) : null}
-        <div className="flex items-center justify-between border-t border-white/[0.10] pt-2">
-          <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E8A80]">
+        <div className="flex items-center justify-between border-t border-black/10] pt-2">
+          <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#52565E]">
             Total del plano
           </dt>
-          <dd className="font-mono text-lg font-bold text-white">{formatCents(breakdown.totalCents)}</dd>
+          <dd className="font-mono text-lg font-bold text-[#050609]">{formatCents(breakdown.totalCents)}</dd>
         </div>
       </dl>
 

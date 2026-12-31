@@ -445,6 +445,50 @@
     color: rgba(255, 255, 255, 0.6) !important;
   }
 
+  /* Spector Luminoso (90%): inputs, selects y formularios claros en .spector-root y #ear-admin-shell */
+  .spector-root,
+  #ear-admin-shell {
+    color-scheme: light;
+  }
+
+  .spector-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .spector-root select,
+  .spector-root textarea,
+  #ear-admin-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  #ear-admin-shell select,
+  #ear-admin-shell textarea {
+    color: #050609 !important;
+    background-color: #FFFFFF !important;
+    border-color: rgba(5, 6, 9, 0.16) !important;
+  }
+
+  .spector-root input:focus,
+  .spector-root select:focus,
+  .spector-root textarea:focus,
+  #ear-admin-shell input:focus,
+  #ear-admin-shell select:focus,
+  #ear-admin-shell textarea:focus {
+    border-color: #E5412D !important;
+    outline: none !important;
+  }
+
+  .spector-root select option,
+  #ear-admin-shell select option {
+    background-color: #FFFFFF !important;
+    color: #050609 !important;
+  }
+
+  .spector-root input[type="date"]::-webkit-calendar-picker-indicator,
+  #ear-admin-shell input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none;
+    cursor: pointer;
+  }
+
+  .spector-root ::placeholder,
+  #ear-admin-shell ::placeholder {
+    color: rgba(82, 86, 94, 0.72) !important;
+  }
+
   /* 🏛️ 60-30-10 S-CLASS SYSTEM UTILITIES */
   .bento-card-603010 {
     background-color: var(--card);
@@ -610,9 +654,10 @@
   }
 }
 
-/* Custom Scrollbar S-Class */
+/* Custom Scrollbar S-Class / Spector Thin */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -626,6 +671,29 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(5, 6, 9, 0.18) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(5, 6, 9, 0.18);
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #E5412D;
 }
 
 /* Lenis Smooth Scroll Configuration */
@@ -803,6 +871,12 @@ html:not(.light):not(.theme-airbnb) .bg-\[\#8b5cf6\] {
    alfa (suspende AA). Se eleva al rubí claro corporativo (--primary-light). */
 html:not(.light):not(.theme-airbnb) .text-\[\#E5412D\] {
   color: #ff5c72; /* 6.9:1 sobre #080807 · 4.81:1 sobre rubí/10 */
+}
+
+/* Excepción 90% Spector Luminoso: sobre #FFFFFF / #F9F9F9 usar rojo editorial WCAG AA (#C9301F -> 5.3:1) */
+html:not(.light):not(.theme-airbnb) .spector-root .text-\[\#E5412D\],
+html:not(.light):not(.theme-airbnb) #ear-admin-shell .text-\[\#E5412D\] {
+  color: #C9301F;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────

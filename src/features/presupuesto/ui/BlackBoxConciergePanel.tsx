@@ -73,22 +73,34 @@ function ProviderCardMedia({
 
   if (!src || broken) {
     return (
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#141420] via-[#0b0b12] to-[#1a1508] flex items-center justify-between px-4">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-none border border-black/10 bg-[#F9F9F9] flex items-center justify-between px-4">
         <div className="space-y-0.5 min-w-0">
-          <span className="block text-[11px] font-mono uppercase tracking-wider text-[#FFEEC8]">
+          <span className="block text-[11px] font-mono uppercase tracking-wider text-[#E5412D]">
             {category}
           </span>
-          <span className="block text-xs font-semibold text-zinc-200 truncate">{alt}</span>
+          <span className="block text-xs font-semibold text-[#050609] truncate">{alt}</span>
         </div>
-        <VanguardRadarIcon size={22} className="text-[#FFEEC8]/70 shrink-0" />
+        <VanguardRadarIcon size={22} className="text-[#52565E] shrink-0" />
       </div>
     );
   }
 
+  /* Excepción 10% Vareno AF LOCK: exclusivamente en medios fotográficos */
   return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#07070c]">
-      <img src={src} alt={alt} width={640} height={360} loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-none border border-black/10 bg-[#050609] group/media">
+      <img src={src} alt={alt} width={640} height={360} loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-[1.03]" />
+      <div className="pointer-events-none absolute inset-0 bg-[#050609]/25 opacity-0 transition-opacity duration-300 group-hover/media:opacity-100 flex items-center justify-center">
+        <div className="relative h-14 w-14 scale-150 transition-transform duration-300 group-hover/media:scale-100">
+          <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-[#FFEEC8]" />
+          <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-[#FFEEC8]" />
+          <span className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-[#FFEEC8]" />
+          <span className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-[#FFEEC8]" />
+          <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 bg-[#FFEEC8]" />
+        </div>
+        <span className="absolute bottom-2 left-2 rounded-[2px] bg-[#050609]/80 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFEEC8]">
+          AF LOCK
+        </span>
+      </div>
     </div>
   );
 }
@@ -227,25 +239,25 @@ export function BlackBoxConciergePanel({
   };
 
   return (
-    <div className="w-full max-w-full overflow-hidden rounded-3xl border border-white/15 bg-[#050507] p-4 sm:p-8 text-white space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-5">
+    <div className="w-full max-w-full overflow-hidden rounded-none border border-black/10 bg-[#FFFFFF] p-4 sm:p-8 text-[#050609] space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-black/10 pb-5">
         <div className="min-w-0 space-y-1">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/40 bg-[#FFEEC8]/15 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-[#f5cc4d]">
+          <div className="inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/25 bg-[#F9F9F9] px-3 py-1 spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
             <Sparkles className="h-3.5 w-3.5 shrink-0" />
             <span>Opción A · Pack Llave en Mano · 5 Entradas Ampliables</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-white">
+          <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[#050609]">
             Propuesta Integral Cerrada
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-300">
+          <p className="text-xs sm:text-sm text-[#52565E]">
             Calcula tu pack completo con proveedores verificados en las 52 provincias y ahorro estimado de conjunto.
           </p>
         </div>
         <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[#52565E]">
             Referencia de cálculo
           </span>
-          <code className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-mono text-[#f5cc4d]">
+          <code className="rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2.5 py-1 text-xs font-mono text-[#050609]">
             {pack.priceLockSha256}
           </code>
         </div>
@@ -255,7 +267,7 @@ export function BlackBoxConciergePanel({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <label className="min-w-0 space-y-1.5 text-xs">
-            <span className="block font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="block spector-mono font-semibold uppercase tracking-wider text-[#050609]">
               1. Ocasión
             </span>
             <select
@@ -266,7 +278,7 @@ export function BlackBoxConciergePanel({
                   occasion: e.target.value as BlackBoxInput['occasion'],
                 })
               }
-              className="w-full min-h-[44px] rounded-xl border border-white/20 bg-[#0b0b10] px-3 py-2 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full min-h-[44px] rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#050609] focus:border-[#E5412D] focus:outline-none"
             >
               {OCCASION_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -277,7 +289,7 @@ export function BlackBoxConciergePanel({
           </label>
 
           <label className="min-w-0 space-y-1.5 text-xs">
-            <span className="block font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="block spector-mono font-semibold uppercase tracking-wider text-[#050609]">
               2. Fecha
             </span>
             <input
@@ -285,12 +297,12 @@ export function BlackBoxConciergePanel({
               required
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full min-h-[44px] rounded-xl border border-white/20 bg-[#0b0b10] px-3 py-2 text-sm text-white [color-scheme:dark] focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full min-h-[44px] rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#050609] [color-scheme:light] focus:border-[#E5412D] focus:outline-none"
             />
           </label>
 
           <label className="min-w-0 space-y-1.5 text-xs">
-            <span className="block font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="block spector-mono font-semibold uppercase tracking-wider text-[#050609]">
               3. Provincia (52 reales)
             </span>
             <select
@@ -300,13 +312,13 @@ export function BlackBoxConciergePanel({
               }
               required
               aria-label="Provincia del evento"
-              className="w-full rounded-xl border border-white/15 bg-[#0b0b12] min-h-[44px] px-3.5 py-2 text-sm text-white touch-manipulation focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full rounded-[2px] border border-black/15 bg-[#FFFFFF] min-h-[44px] px-3.5 py-2 text-sm text-[#050609] touch-manipulation focus:border-[#E5412D] focus:outline-none"
             >
               {provinceList.map((prov) => (
                 <option
                   key={prov.slug}
                   value={prov.name}
-                  className="bg-[#0b0b12] text-white"
+                  className="bg-[#FFFFFF] text-[#050609]"
                 >
                   {prov.name}
                 </option>
@@ -315,7 +327,7 @@ export function BlackBoxConciergePanel({
           </label>
 
           <label className="min-w-0 space-y-1.5 text-xs">
-            <span className="block font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="block spector-mono font-semibold uppercase tracking-wider text-[#050609]">
               4. Invitados (Aforo)
             </span>
             <input
@@ -330,12 +342,12 @@ export function BlackBoxConciergePanel({
                   pax: Math.max(10, Number(e.target.value) || 10),
                 })
               }
-              className="w-full min-h-[44px] rounded-xl border border-white/20 bg-[#0b0b10] px-3 py-2 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full min-h-[44px] rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#050609] focus:border-[#E5412D] focus:outline-none"
             />
           </label>
 
           <label className="min-w-0 space-y-1.5 text-xs">
-            <span className="block font-semibold uppercase tracking-wider text-zinc-200">
+            <span className="block spector-mono font-semibold uppercase tracking-wider text-[#050609]">
               5. Presupuesto (€)
             </span>
             <input
@@ -350,36 +362,36 @@ export function BlackBoxConciergePanel({
                   targetBudgetEur: Math.max(350, Number(e.target.value) || 350),
                 })
               }
-              className="w-full min-h-[44px] rounded-xl border border-white/20 bg-[#0b0b10] px-3 py-2 text-sm text-white focus:border-[#FFEEC8] focus:outline-none"
+              className="w-full min-h-[44px] rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#050609] focus:border-[#E5412D] focus:outline-none"
             />
           </label>
         </div>
 
         {/* Entradas ampliables opcionales */}
-        <div className="rounded-2xl border border-white/10 bg-[#0a0a0f] px-4 py-3 space-y-3">
+        <div className="rounded-none border border-black/10 bg-[#F9F9F9] px-4 py-3 space-y-3">
           <button
             type="button"
             onClick={() => setShowAdvanced((prev) => !prev)}
-            className="flex w-full items-center justify-between text-xs font-medium text-zinc-300 hover:text-white"
+            className="flex w-full items-center justify-between text-xs font-medium text-[#050609] hover:text-[#E5412D] cursor-pointer"
           >
             <span>Ampliar detalles opcionales (horario de cierre, exterior, alojamiento)</span>
             {showAdvanced ? (
-              <ChevronUp className="h-4 w-4 text-[#FFEEC8]" />
+              <ChevronUp className="h-4 w-4 text-[#E5412D]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-[#FFEEC8]" />
+              <ChevronDown className="h-4 w-4 text-[#E5412D]" />
             )}
           </button>
 
           {showAdvanced ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-white/10 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-black/10 text-xs">
               <label className="space-y-1">
-                <span className="block text-zinc-300">Hora estimada de fin</span>
+                <span className="block text-[#52565E]">Hora estimada de fin</span>
                 <select
                   value={form.endHour ?? 22}
                   onChange={(e) =>
                     setForm({ ...form, endHour: Number(e.target.value) })
                   }
-                  className="w-full min-h-[40px] rounded-xl border border-white/15 bg-[#050507] px-3 py-2 text-xs text-white"
+                  className="w-full min-h-[40px] rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-xs text-[#050609]"
                 >
                   <option value={20}>20:00 (Tarde)</option>
                   <option value={22}>22:00 (Cena)</option>
@@ -389,19 +401,19 @@ export function BlackBoxConciergePanel({
                 </select>
               </label>
 
-              <label className="flex items-center gap-2.5 pt-5 text-zinc-200 cursor-pointer">
+              <label className="flex items-center gap-2.5 pt-5 text-[#050609] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(form.isOutdoor)}
                   onChange={(e) =>
                     setForm({ ...form, isOutdoor: e.target.checked })
                   }
-                  className="h-4 w-4 rounded accent-[#FFEEC8]"
+                  className="h-4 w-4 rounded accent-[#E5412D]"
                 />
                 <span>Celebración al aire libre / jardín</span>
               </label>
 
-              <label className="flex items-center gap-2.5 pt-5 text-zinc-200 cursor-pointer">
+              <label className="flex items-center gap-2.5 pt-5 text-[#050609] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(form.clientProvidesLodging)}
@@ -411,7 +423,7 @@ export function BlackBoxConciergePanel({
                       clientProvidesLodging: e.target.checked,
                     })
                   }
-                  className="h-4 w-4 rounded accent-[#FFEEC8]"
+                  className="h-4 w-4 rounded accent-[#E5412D]"
                 />
                 <span>El cliente proporciona alojamiento al equipo</span>
               </label>
@@ -420,14 +432,14 @@ export function BlackBoxConciergePanel({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="text-xs text-zinc-300 space-y-0.5">
-            <p className="font-medium text-white">{pack.acousticHeadline}</p>
-            <p className="text-[11px] text-zinc-400">{pack.acousticDescription}</p>
+          <div className="text-xs text-[#52565E] space-y-0.5">
+            <p className="font-medium text-[#050609]">{pack.acousticHeadline}</p>
+            <p className="text-[11px] text-[#52565E]">{pack.acousticDescription}</p>
           </div>
           <button
             type="submit"
             disabled={isPending || !dateCheck.ok}
-            className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFEEC8] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-2.5 spector-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors hover:bg-[#c93523] disabled:opacity-60 cursor-pointer"
           >
             {isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -443,11 +455,11 @@ export function BlackBoxConciergePanel({
 
       <div className="min-h-[44px]">
         {!dateCheck.ok ? (
-          <div role="alert" className="min-h-[44px] rounded-xl border border-red-500/40 bg-red-950/50 p-3 text-xs text-red-200">
+          <div role="alert" className="min-h-[44px] rounded-[2px] border border-red-700/30 bg-red-50 p-3 text-xs text-red-800">
             {dateCheck.reason}
           </div>
         ) : errorMsg ? (
-          <div role="alert" className="min-h-[44px] rounded-xl border border-red-500/40 bg-red-950/50 p-3 text-xs text-red-200">
+          <div role="alert" className="min-h-[44px] rounded-[2px] border border-red-700/30 bg-red-50 p-3 text-xs text-red-800">
             {errorMsg}
           </div>
         ) : null}
@@ -458,49 +470,49 @@ export function BlackBoxConciergePanel({
         {pack.lines.map((line) => (
           <div
             key={line.category}
-            className="min-w-0 rounded-2xl border border-white/15 bg-[#0a0a0f] p-4 space-y-2"
+            className="min-w-0 rounded-none border border-black/10 bg-[#F9F9F9] p-4 space-y-2"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#f5cc4d]">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#E5412D]">
                     {line.category}
                   </span>
                   {line.blurLocked ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2 py-0.5 text-[10px] font-mono text-zinc-200">
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-black/10 bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-mono text-[#52565E]">
                       <Lock className="h-3 w-3" />
                       Protección de presupuesto
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-mono text-emerald-200">
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-700/25 bg-emerald-50 px-2 py-0.5 text-[10px] font-mono text-emerald-800">
                       Equipo técnico propio
                     </span>
                   )}
                 </div>
-                <p className="text-sm font-bold text-white break-words">
+                <p className="text-sm font-semibold text-[#050609] break-words">
                   {line.maskedLabel}
                 </p>
               </div>
               <div className="text-right shrink-0">
-                <p className="text-sm font-black text-white">
+                <p className="text-sm font-bold text-[#050609] font-mono tabular-nums">
                   {formatCents(line.lineTotalCents)}
                 </p>
-                <p className="text-[11px] font-mono text-zinc-300">{line.unit}</p>
+                <p className="text-[11px] font-mono text-[#52565E]">{line.unit}</p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-300 border-t border-white/10 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#52565E] border-t border-black/10 pt-2">
               <span className="inline-flex items-center gap-1">
                 {line.bookingMode === 'INSTANT_BOOK' ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
                 ) : (
-                  <Clock className="h-3.5 w-3.5 text-amber-300" />
+                  <Clock className="h-3.5 w-3.5 text-[#E5412D]" />
                 )}
                 {line.bookingMode === 'INSTANT_BOOK'
                   ? 'Confirmación inmediata'
                   : `Confirmación en ventana de ${line.slaHours} horas`}
               </span>
-              <span className="font-mono text-zinc-300 break-words">
+              <span className="font-mono text-[#52565E] break-words">
                 {line.logisticsOriginLabel}
               </span>
             </div>
@@ -509,23 +521,23 @@ export function BlackBoxConciergePanel({
       </div>
 
       {/* Liquidación Total + Comparativa ahorro Pack vs A medida + Centralita */}
-      <div className="rounded-2xl border border-[#FFEEC8]/40 bg-[#0d0c07] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="min-w-0 space-y-1.5">
-          <p className="text-xs font-mono uppercase tracking-wider text-zinc-300">
+          <p className="text-xs font-mono uppercase tracking-wider text-[#52565E]">
             Opción A · Pack recomendado llave en mano (IVA incluido:{' '}
             {formatCents(pack.optionComparison.optionA.totalCents)})
           </p>
-          <p className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+          <p className="text-2xl sm:text-3xl font-semibold text-[#050609] font-mono tabular-nums">
             {formatCents(pack.optionComparison.optionA.baseCents)} + IVA
           </p>
-          <p className="text-xs text-zinc-300">
+          <p className="text-xs text-[#52565E]">
             {pack.travelLabel}
             {pack.lodgingLabel && pack.lodgingCents > 0
               ? ` · ${pack.lodgingLabel}: +${formatCents(pack.lodgingCents)}`
               : ''}
           </p>
           {pack.packSavingsCents > 0 ? (
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+            <p className="inline-flex items-center gap-1.5 rounded-[2px] border border-emerald-700/25 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
               Ahorro estimado frente a selección suelta:{' '}
               {formatCents(pack.packSavingsCents)}
             </p>
@@ -533,11 +545,11 @@ export function BlackBoxConciergePanel({
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <div className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs">
-            <span className="block text-[10px] font-mono uppercase text-zinc-300">
+          <div className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-3.5 py-2 text-xs">
+            <span className="block text-[10px] font-mono uppercase text-[#52565E]">
               Señal de reserva deducible
             </span>
-            <strong className="text-sm text-[#f5cc4d]">
+            <strong className="text-sm font-mono text-[#E5412D]">
               {formatCents(pack.depositCents)}
             </strong>
           </div>
@@ -547,9 +559,9 @@ export function BlackBoxConciergePanel({
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase text-white hover:bg-white/20 transition-colors"
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[2px] border border-black/15 bg-[#050609] px-4 py-2 spector-mono text-xs uppercase text-[#FFFFFF] hover:bg-[#E5412D] hover:border-[#E5412D] transition-colors"
           >
-            <PhoneCall className="h-4 w-4 text-[#f5cc4d]" />
+            <PhoneCall className="h-4 w-4" />
             <span>Centralita {pack.centralitaDisplay}</span>
           </a>
         </div>
@@ -559,8 +571,8 @@ export function BlackBoxConciergePanel({
       <div className="space-y-3 pt-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <VanguardRadarIcon size={18} className="text-[#FFEEC8]" />
-            <h3 className="font-sans text-sm sm:text-base font-semibold tracking-[-0.02em] text-white">
+            <VanguardRadarIcon size={18} className="text-[#E5412D]" />
+            <h3 className="font-sans text-sm sm:text-base font-semibold tracking-[-0.02em] text-[#050609]">
               Proveedores que encajan con tu evento
             </h3>
           </div>
@@ -568,18 +580,18 @@ export function BlackBoxConciergePanel({
             href={`/proveedores?provincia=${encodeURIComponent(
               pack.input.provinceOrLocation
             )}&pax=${pack.input.pax}`}
-            className="text-[11px] font-medium text-[#FFEEC8] hover:underline"
+            className="text-[11px] font-mono text-[#E5412D] hover:underline"
           >
-            Explorar los {matchTotal.toLocaleString('es-ES')} disponibles en /proveedores →
+            Explorar los {matchTotal.toLocaleString('es-ES')} disponibles →
           </a>
         </div>
 
         {centralitaFallback.active && centralitaFallback.notice ? (
-          <div className="min-h-[48px] rounded-2xl border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 p-4 text-xs text-[#FFEEC8] flex flex-wrap items-center justify-between gap-3">
+          <div className="min-h-[48px] rounded-[2px] border border-[#E5412D]/35 bg-[#F9F9F9] p-4 text-xs text-[#050609] flex flex-wrap items-center justify-between gap-3">
             <span>{centralitaFallback.notice}</span>
             <a
               href="tel:+34693693048"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFEEC8] px-3 py-1.5 font-bold text-black"
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-3 py-1.5 font-mono font-semibold text-[#FFFFFF]"
             >
               <PhoneCall className="h-3.5 w-3.5" />
               {CENTRALITA_EAR_OS}
@@ -596,23 +608,23 @@ export function BlackBoxConciergePanel({
             {[1, 2, 3, 4].map((slot) => (
               <div
                 key={slot}
-                className="min-h-[196px] rounded-2xl border border-white/10 bg-[#0b0b12] p-4 flex flex-col justify-between animate-pulse"
+                className="min-h-[196px] rounded-none border border-black/10 bg-[#F9F9F9] p-4 flex flex-col justify-between animate-pulse"
               >
                 <div className="space-y-3">
-                  <div className="h-3 w-28 rounded bg-white/10" />
-                  <div className="h-4 w-48 rounded bg-white/15" />
-                  <div className="h-3 w-full rounded bg-white/10" />
+                  <div className="h-3 w-28 rounded bg-black/10" />
+                  <div className="h-4 w-48 rounded bg-black/10" />
+                  <div className="h-3 w-full rounded bg-black/5" />
                 </div>
-                <div className="h-12 w-full rounded-xl bg-white/10" />
+                <div className="h-12 w-full rounded-[2px] bg-black/10" />
               </div>
             ))}
           </div>
         ) : matchedProviders.length === 0 ? (
-          <div className="min-h-[72px] rounded-2xl border border-white/10 bg-[#0b0b12] p-5 text-xs text-zinc-300 flex flex-wrap items-center justify-between gap-3">
+          <div className="min-h-[72px] rounded-none border border-black/10 bg-[#F9F9F9] p-5 text-xs text-[#52565E] flex flex-wrap items-center justify-between gap-3">
             <span>
               No hay coincidencias directas en este filtro. Atendemos tu solicitud en Centralita{' '}
-              <strong className="text-[#FFEEC8]">{CENTRALITA_EAR_OS}</strong> o explora{' '}
-              <a href="/proveedores" className="text-[#FFEEC8] underline">
+              <strong className="text-[#050609]">{CENTRALITA_EAR_OS}</strong> o explora{' '}
+              <a href="/proveedores" className="text-[#E5412D] underline">
                 el directorio completo
               </a>
               .
@@ -629,10 +641,10 @@ export function BlackBoxConciergePanel({
               return (
                 <div
                   key={prov.id}
-                  className={`group rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+                  className={`group rounded-none border p-4 flex flex-col justify-between gap-3 transition-colors ${
                     isSelected
-                      ? 'border-emerald-400/50 bg-[#0b120e]'
-                      : 'border-white/10 bg-[#0b0b12] hover:border-[#FFEEC8]/40'
+                      ? 'border-emerald-700/50 bg-emerald-50/40'
+                      : 'border-black/10 bg-[#FFFFFF] hover:border-[#E5412D]'
                   }`}
                 >
                   <div className="space-y-3">
@@ -643,36 +655,36 @@ export function BlackBoxConciergePanel({
                     />
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#52565E]">
                           {prov.category} ·{' '}
                           {prov.municipality ? `${prov.municipality}, ` : ''}
                           {prov.province}
                         </span>
-                        <h4 className="text-sm font-bold text-white truncate">
+                        <h4 className="text-sm font-semibold text-[#050609] truncate">
                           {prov.name}
                         </h4>
                       </div>
                       {prov.rating !== null ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FFEEC8] tabular-nums">
-                          <Star className="h-3 w-3" />
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 py-0.5 text-[11px] font-mono font-semibold text-[#050609] tabular-nums">
+                          <Star className="h-3 w-3 text-[#E5412D]" />
                           {prov.rating.toFixed(1)}
                         </span>
                       ) : null}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums">
-                      <span className="font-semibold text-white">
+                      <span className="font-mono font-semibold text-[#050609]">
                         {formatCents(prov.estimatedPriceCents)}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-zinc-300">
-                        <MapPin className="h-3 w-3 text-[#FFEEC8]" />
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#52565E]">
+                        <MapPin className="h-3 w-3 text-[#E5412D]" />
                         {prov.isNeighborFallback
                           ? prov.neighborNotice
                           : `En ${prov.province} (a ${prov.distanceKm} km)`}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-zinc-400 tabular-nums">
+                    <p className="text-[11px] text-[#52565E] tabular-nums">
                       {prov.depositNote}
                     </p>
                   </div>
@@ -693,10 +705,10 @@ export function BlackBoxConciergePanel({
                           isEdwinAgudelo: prov.isEdwinAgudelo,
                         })
                       }
-                      className={`flex-1 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                      className={`flex-1 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2 spector-mono text-xs font-semibold uppercase tracking-[0.04em] transition-colors cursor-pointer ${
                         isSelected
-                          ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
-                          : 'border-[#FFEEC8]/45 bg-[#FFEEC8] text-[#050507] hover:bg-[#f5c83b]'
+                          ? 'border-emerald-700/40 bg-emerald-50 text-emerald-800'
+                          : 'border-[#050609] bg-[#050609] text-[#FFFFFF] hover:bg-[#E5412D] hover:border-[#E5412D]'
                       }`}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -706,7 +718,7 @@ export function BlackBoxConciergePanel({
                     <button
                       type="button"
                       onClick={() => discardProviderInDraft(prov.id)}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-rose-400/40 hover:text-rose-300 transition"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#52565E] hover:border-red-700 hover:text-red-700 transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Descartar
@@ -714,7 +726,7 @@ export function BlackBoxConciergePanel({
 
                     <a
                       href={`/proveedores/${encodeURIComponent(prov.slug)}`}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/15 hover:text-white transition"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-2 text-xs font-medium text-[#050609] hover:border-[#E5412D] transition-colors"
                     >
                       Ver ficha
                     </a>
