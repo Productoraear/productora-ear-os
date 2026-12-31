@@ -357,6 +357,14 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         description: 'Técnicos plantilla/freelance, solapes de cuadrante, fichajes, ausencias y permisos',
       },
       {
+        id: 'almacen-compras',
+        name: '🧾 Compras & Facturas',
+        href: '/admin/almacen/compras',
+        icon: FileText,
+        badge: 'STOCK',
+        description: 'Pedidos de compra, reparaciones, facturas proveedor, consignas y bajas contables',
+      },
+      {
         id: 'training',
         name: '🎓 Omni Training Center',
         href: '/admin/training',

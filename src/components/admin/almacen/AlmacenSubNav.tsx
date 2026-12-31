@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   Layers,
   Package,
+  ShoppingCart,
   Truck,
   Users,
   Wrench,
@@ -19,7 +20,8 @@ export type AlmacenTabId =
   | 'albaranes'
   | 'incidencias'
   | 'flota'
-  | 'personal';
+  | 'personal'
+  | 'compras';
 
 const TABS: ReadonlyArray<{
   id: AlmacenTabId;
@@ -34,6 +36,7 @@ const TABS: ReadonlyArray<{
   { id: 'incidencias', label: 'Incidencias & Daños', href: '/admin/almacen/incidencias', icon: Wrench },
   { id: 'flota', label: 'Flota ITV', href: '/admin/almacen/flota', icon: Truck },
   { id: 'personal', label: 'Personal & Roles', href: '/admin/almacen/personal', icon: Users },
+  { id: 'compras', label: 'Compras & Bajas', href: '/admin/almacen/compras', icon: ShoppingCart },
 ];
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {

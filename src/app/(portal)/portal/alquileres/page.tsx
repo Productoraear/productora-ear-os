@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import {
   getConflictsAndShortagesOverview,
+  getPurchasingOverview,
   getStaffOverview,
   listAlbaranesWithReservations,
   listFleetWithItvAlerts,
@@ -63,7 +64,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview] = await Promise.all([
+  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview] = await Promise.all([
     listInventoryWithMetrics(ctx.tenantId),
     listKitsWithAvailability(now, weekEnd, ctx.tenantId),
     getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -71,6 +72,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     listIncidentsByTenant(ctx.tenantId),
     listFleetWithItvAlerts(ctx.tenantId, now),
     getStaffOverview(ctx.tenantId),
+    getPurchasingOverview(ctx.tenantId),
   ]);
 
   const initialData: PortalAlquileresInitialData = {
@@ -179,6 +181,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
       },
     })),
     staffOverview,
+    purchasingOverview,
   };
 
   return <PortalAlquileresClient initialData={initialData} />;

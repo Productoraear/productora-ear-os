@@ -10,6 +10,7 @@ import {
   Plus,
   RefreshCw,
   ShieldCheck,
+  ShoppingCart,
   Truck,
   Users,
   X,
@@ -19,6 +20,10 @@ import {
   AlmacenPersonalClient,
   type StaffOverviewData,
 } from '@/components/admin/almacen/AlmacenPersonalClient';
+import {
+  AlmacenComprasClient,
+  type PurchasingOverviewData,
+} from '@/components/admin/almacen/AlmacenComprasClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -143,9 +148,10 @@ export interface PortalAlquileresInitialData {
   readonly incidents: PortalIncident[];
   readonly fleet: PortalFleetUnit[];
   readonly staffOverview?: StaffOverviewData;
+  readonly purchasingOverview?: PurchasingOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff';
+type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -489,6 +495,9 @@ export function PortalAlquileresClient({
     { id: 'fleet', label: 'Flota ITV', count: data.fleet.length, icon: Truck },
     ...(initialData.staffOverview
       ? [{ id: 'staff' as PortalTab, label: 'Personal', count: initialData.staffOverview.staff.length, icon: Users }]
+      : []),
+    ...(initialData.purchasingOverview
+      ? [{ id: 'purchasing' as PortalTab, label: 'Compras', count: initialData.purchasingOverview.orders.length, icon: ShoppingCart }]
       : []),
   ];
 
@@ -1011,6 +1020,16 @@ export function PortalAlquileresClient({
             <AlmacenPersonalClient
               initialData={initialData.staffOverview}
               apiBase="/api/portal/alquileres/personal"
+              showAdminNav={false}
+            />
+          </section>
+        )}
+
+        {activeTab === 'purchasing' && initialData.purchasingOverview && (
+          <section className="space-y-4">
+            <AlmacenComprasClient
+              initialData={initialData.purchasingOverview}
+              apiBase="/api/portal/alquileres/compras"
               showAdminNav={false}
             />
           </section>

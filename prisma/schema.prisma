@@ -979,6 +979,7 @@ model EquipmentInventory {
   dailyRateCents     Int                    @default(0)
   replacementCents   Int?
   condition          String                 @default("OK") // OK | FAIR | DAMAGED | RETIRED
+  consignedUnits     Int                    @default(0)
   checklistOutJson   Json?
   checklistInJson    Json?
   accessoriesJson    Json?
@@ -989,8 +990,79 @@ model EquipmentInventory {
   reservations       InventoryReservation[]
   incidents          EquipmentIncident[]
   subrentals         SubrentalOrder[]
+  disposals          EquipmentDisposal[]
 
   @@index([tenantId])
+}
+
+// ==========================================
+// RFC-OPS-5 · COMPRAS, FACTURAS PROVEEDOR,
+// CONSIGNAS Y BAJAS (MULTI-TENANT · INT)
+// ==========================================
+
+model PurchaseOrder {
+  id                 String            @id @default(cuid())
+  code               String            @unique
+  tenantId           String            @default("ear-core")
+  type               String            @default("STOCK_PURCHASE") // SUBRENTAL | STOCK_PURCHASE | RESALE_PURCHASE | CONSUMABLE | TECHNICIAN | TRANSPORT | REPAIR | CONSIGNMENT
+  providerFichaKey   String?
+  supplierName       String
+  equipmentId        String?
+  quantity           Int               @default(1)
+  sourceIncidentId   String?
+  status             String            @default("DRAFT") // DRAFT | BLOCKED | APPROVED | PENDING | PARTIALLY_RECEIVED | RECEIVED | COMPLETED | CANCELLED
+  approvedNetCents   Int               @default(0)
+  approvedGrossCents Int               @default(0)
+  receivedAt         DateTime?
+  notes              String?
+  invoices           SupplierInvoice[]
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, type])
+}
+
+model SupplierInvoice {
+  id              String         @id @default(cuid())
+  tenantId        String         @default("ear-core")
+  purchaseOrderId String?
+  invoiceNumber   String
+  supplierName    String
+  netCents        Int
+  taxCents        Int
+  grossCents      Int
+  dueDate         DateTime
+  status          String         @default("DRAFT") // DRAFT | VALIDATED | CANCELLED
+  paymentStatus   String         @default("PENDING") // PENDING | SCHEDULED | PAID
+  paidAt          DateTime?
+  notes           String?
+  purchaseOrder   PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: SetNull)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId])
+  @@index([tenantId, status, paymentStatus])
+}
+
+model EquipmentDisposal {
+  id                          String             @id @default(cuid())
+  tenantId                    String             @default("ear-core")
+  equipmentId                 String
+  quantity                    Int
+  reason                      String // SOLD | SCRAPPED | LOST | STOLEN
+  proceedsCents               Int                @default(0)
+  netBookValueAtDisposalCents Int                @default(0)
+  disposalResultCents         Int                @default(0)
+  disposedAt                  DateTime           @default(now())
+  notes                       String?
+  equipment                   EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  createdAt                   DateTime           @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, equipmentId])
 }
 
 // ==========================================
