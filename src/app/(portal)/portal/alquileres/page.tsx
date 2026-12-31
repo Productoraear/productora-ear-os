@@ -15,6 +15,11 @@ import {
 import { getFinanceOverview } from '@/modules/rental-erp/finance-service';
 import { getPortalConfig } from '@/modules/rental-erp/portal-config-service';
 import {
+  getOrdersOverview,
+  getProjectsOverview,
+  getSalesDocumentsOverview,
+} from '@/modules/rental-erp/orders-docs-service';
+import {
   PortalAlquileresClient,
   type PortalAlquileresInitialData,
 } from '@/modules/rental-erp/ui/PortalAlquileresClient';
@@ -66,7 +71,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview, financeOverview, portalConfig] = await Promise.all([
+  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview, financeOverview, portalConfig, projectsOverview, ordersOverview, salesDocsOverview] = await Promise.all([
     listInventoryWithMetrics(ctx.tenantId),
     listKitsWithAvailability(now, weekEnd, ctx.tenantId),
     getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -77,6 +82,9 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     getPurchasingOverview(ctx.tenantId),
     getFinanceOverview(ctx.tenantId),
     getPortalConfig(ctx.tenantId),
+    getProjectsOverview(ctx.tenantId),
+    getOrdersOverview(ctx.tenantId),
+    getSalesDocumentsOverview(ctx.tenantId),
   ]);
 
   const initialData: PortalAlquileresInitialData = {
@@ -188,6 +196,16 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     purchasingOverview,
     financeOverview,
     portalConfig,
+    projectsOverview: portalConfig.visibleSections.Trabajos ? projectsOverview : undefined,
+    ordersOverview: portalConfig.visibleSections.Trabajos ? ordersOverview : undefined,
+    salesDocsOverview: {
+      tenantId: ctx.tenantId,
+      quotes: portalConfig.visibleSections.Presupuestos ? salesDocsOverview.quotes : [],
+      proformas: portalConfig.visibleSections.Proformas ? salesDocsOverview.proformas : [],
+      contracts: portalConfig.visibleSections.Contratos ? salesDocsOverview.contracts : [],
+      creditNotes: portalConfig.visibleSections.Abonos ? salesDocsOverview.creditNotes : [],
+      invoices: portalConfig.visibleSections.Facturas ? salesDocsOverview.invoices : [],
+    },
   };
 
   return <PortalAlquileresClient initialData={initialData} />;

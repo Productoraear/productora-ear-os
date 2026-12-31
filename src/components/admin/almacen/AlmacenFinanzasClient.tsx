@@ -7,10 +7,15 @@ import {
   FileCheck2,
   Landmark,
   Lock,
+  Printer,
   RefreshCw,
   Settings,
 } from 'lucide-react';
 import { AlmacenSubNav } from '@/components/admin/almacen/AlmacenSubNav';
+import {
+  RentalPrintableDocumentModal,
+  type PrintableDocumentData,
+} from '@/components/admin/almacen/RentalPrintableDocumentModal';
 
 export interface FinanceOverviewData {
   tenantId: string;
@@ -46,6 +51,8 @@ export interface FinanceOverviewData {
     taxCents: number;
     retentionCents: number;
     grossCents: number;
+    totalPaidCents?: number;
+    paymentStatus?: string;
     status: string;
     verifactuStatus: string;
     issuedAt: string;
@@ -111,6 +118,7 @@ export function AlmacenFinanzasClient({
   const [data, setData] = useState<FinanceOverviewData>(initialData);
   const [portalCfg, setPortalCfg] = useState<PortalConfigClientDto>(initialPortalConfig);
   const [tab, setTab] = useState<TabKey>('documentos');
+  const [printDoc, setPrintDoc] = useState<PrintableDocumentData | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [sepaXmlPreview, setSepaXmlPreview] = useState<string>('');
@@ -444,9 +452,10 @@ export function AlmacenFinanzasClient({
                   <th className="p-3">N.º</th>
                   <th className="p-3">Cliente</th>
                   <th className="p-3 text-right">Total</th>
+                  <th className="p-3">Cobro</th>
                   <th className="p-3">Estado</th>
                   <th className="p-3">VeriFactu</th>
-                  {!readOnlyFinance ? <th className="p-3">Acción</th> : null}
+                  <th className="p-3">Acción</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/10">
@@ -455,11 +464,12 @@ export function AlmacenFinanzasClient({
                     <td className="p-3 font-mono font-semibold">{d.docNumber}</td>
                     <td className="p-3">{d.customerName}</td>
                     <td className="p-3 text-right font-mono">{eur(d.grossCents)}</td>
+                    <td className="p-3 font-mono text-[10px] uppercase">{d.paymentStatus ?? 'unpaid'}</td>
                     <td className="p-3 font-mono text-[10px]">{d.status}</td>
                     <td className="p-3 font-mono text-[10px]">{d.verifactuStatus}</td>
-                    {!readOnlyFinance ? (
-                      <td className="p-3">
-                        {d.status === 'DRAFT' ? (
+                    <td className="p-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {!readOnlyFinance && d.status === 'DRAFT' ? (
                           <button
                             type="button"
                             onClick={() =>
@@ -469,7 +479,8 @@ export function AlmacenFinanzasClient({
                           >
                             Validar
                           </button>
-                        ) : d.status === 'VALIDATED' && d.series !== 'R' ? (
+                        ) : null}
+                        {!readOnlyFinance && d.status === 'VALIDATED' && d.series !== 'R' ? (
                           <button
                             type="button"
                             onClick={() =>
@@ -480,8 +491,39 @@ export function AlmacenFinanzasClient({
                             Rectificar (R)
                           </button>
                         ) : null}
-                      </td>
-                    ) : null}
+                        {!readOnlyFinance && d.status !== 'VOIDED' && d.status !== 'RECTIFIED' ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void patchAction('void_document', d.id, `${d.docNumber} anulada.`)
+                            }
+                            className="rounded-[2px] border border-[#E5412D]/40 px-2 py-1 font-mono text-[10px] uppercase text-[#C9301F] cursor-pointer"
+                          >
+                            Anular
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPrintDoc({
+                              kindLabel: `Documento fiscal (${d.series})`,
+                              number: d.docNumber,
+                              issuedAt: d.issuedAt,
+                              statusLabel: d.paymentStatus ?? d.status,
+                              customerName: d.customerName,
+                              subTotalCents: d.netCents,
+                              taxesCents: d.taxCents,
+                              netCents: d.netCents,
+                              grossCents: d.grossCents,
+                              lines: [],
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-[2px] border border-black/15 px-2 py-1 font-mono text-[10px] uppercase cursor-pointer"
+                        >
+                          <Printer className="h-3 w-3" /> A4
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -893,6 +935,13 @@ export function AlmacenFinanzasClient({
             </div>
           </div>
         </div>
+      ) : null}
+      {printDoc ? (
+        <RentalPrintableDocumentModal
+          doc={printDoc}
+          companyName={data.fiscalSettings?.legalName ?? 'Productora EAR'}
+          onClose={() => setPrintDoc(null)}
+        />
       ) : null}
     </div>
   );

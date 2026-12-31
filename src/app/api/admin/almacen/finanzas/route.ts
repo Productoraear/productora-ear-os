@@ -21,6 +21,7 @@ import {
   upsertCompanyFiscalSettings,
   upsertTaxProfile,
   validateFiscalDocument,
+  voidFiscalDocument,
 } from '@/modules/rental-erp/finance-service';
 
 export const dynamic = 'force-dynamic';
@@ -145,6 +146,11 @@ export async function PATCH(request: Request): Promise<NextResponse> {
     }
     if (action === 'rectify_document') {
       const item = await rectifyFiscalDocument(id, tenantId);
+      return NextResponse.json({ ok: true, tenantId, item });
+    }
+    if (action === 'void_document') {
+      const reason = typeof body.reason === 'string' ? body.reason : undefined;
+      const item = await voidFiscalDocument(id, reason, tenantId);
       return NextResponse.json({ ok: true, tenantId, item });
     }
     return NextResponse.json({ ok: false, errorCode: 'UNKNOWN_ACTION' }, { status: 400 });

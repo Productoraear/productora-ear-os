@@ -4,3 +4,7 @@ export * from '@/modules/rental-erp/inventory-service';
 export * from '@/modules/rental-erp/ops-service';
 export * from '@/modules/rental-erp/staff-service';
 export * from '@/modules/rental-erp/purchasing-service';
+export * from '@/modules/rental-erp/finance-service';
+export * from '@/modules/rental-erp/importer-service';
+export * from '@/modules/rental-erp/portal-config-service';
+export * from '@/modules/rental-erp/orders-docs-service';

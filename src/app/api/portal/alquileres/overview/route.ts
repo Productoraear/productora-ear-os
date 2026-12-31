@@ -3,6 +3,10 @@ import { requireUser } from '@/lib/security/adminGuard';
 import {
   CrossTenantError,
   getConflictsAndShortagesOverview,
+  getOrdersOverview,
+  getPortalConfig,
+  getProjectsOverview,
+  getSalesDocumentsOverview,
   listAlbaranesWithReservations,
   listFleetWithItvAlerts,
   listIncidentsByTenant,
@@ -34,25 +38,40 @@ export async function GET(request: Request): Promise<NextResponse> {
     const now = new Date();
     const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-    const [inventory, kits, conflicts, albaranes, incidents, fleet] = await Promise.all([
+    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs] = await Promise.all([
       listInventoryWithMetrics(ctx.tenantId),
       listKitsWithAvailability(now, weekEnd, ctx.tenantId),
       getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
       listAlbaranesWithReservations(ctx.tenantId),
       listIncidentsByTenant(ctx.tenantId),
       listFleetWithItvAlerts(ctx.tenantId, now),
+      getPortalConfig(ctx.tenantId),
+      getProjectsOverview(ctx.tenantId),
+      getOrdersOverview(ctx.tenantId),
+      getSalesDocumentsOverview(ctx.tenantId),
     ]);
 
     return NextResponse.json({
       ok: true,
       organization: ctx.organization,
       role: ctx.role,
+      portalConfig,
       inventory,
       kits,
       conflicts,
       albaranes,
       incidents,
       fleet,
+      projectsOverview: portalConfig.visibleSections.Trabajos ? projects : undefined,
+      ordersOverview: portalConfig.visibleSections.Trabajos ? orders : undefined,
+      salesDocsOverview: {
+        tenantId: ctx.tenantId,
+        quotes: portalConfig.visibleSections.Presupuestos ? salesDocs.quotes : [],
+        proformas: portalConfig.visibleSections.Proformas ? salesDocs.proformas : [],
+        contracts: portalConfig.visibleSections.Contratos ? salesDocs.contracts : [],
+        creditNotes: portalConfig.visibleSections.Abonos ? salesDocs.creditNotes : [],
+        invoices: portalConfig.visibleSections.Facturas ? salesDocs.invoices : [],
+      },
     });
   } catch (err) {
     if (err instanceof CrossTenantError) {

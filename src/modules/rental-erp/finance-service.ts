@@ -22,6 +22,32 @@ export const TAX_KINDS = [
 
 export const DOC_SERIES = ['F', 'R', 'T', 'P', 'PF', 'CN', 'SCN', 'CT'] as const;
 export const PAYMENT_METHODS = ['TRANSFER', 'CARD', 'SEPA', 'CASH', 'BIZUM'] as const;
+export const INVOICE_PAYMENT_STATUSES = [
+  'unpaid',
+  'partially_paid',
+  'paid',
+  'overpaid',
+  'overdue',
+  'voided',
+] as const;
+export type InvoicePaymentStatus = (typeof INVOICE_PAYMENT_STATUSES)[number];
+
+export function computeInvoicePaymentStatus(
+  grossCents: number,
+  totalPaidCents: number,
+  status: string,
+  dueDate?: Date | null,
+): InvoicePaymentStatus {
+  const s = status.toUpperCase();
+  if (s === 'VOIDED' || s === 'CANCELLED') return 'voided';
+  const gross = Math.round(grossCents);
+  const paid = Math.round(totalPaidCents);
+  if (gross > 0 && paid > gross) return 'overpaid';
+  if (gross > 0 && paid === gross) return 'paid';
+  if (paid > 0 && paid < gross) return 'partially_paid';
+  if (dueDate && dueDate.getTime() < Date.now() && gross > 0) return 'overdue';
+  return 'unpaid';
+}
 
 export const CANONICAL_TAX_PROFILES: ReadonlyArray<{
   taxKind: (typeof TAX_KINDS)[number];
@@ -372,6 +398,9 @@ export async function getFinanceOverview(tenantId: string) {
     accounts,
     documents: documents.map((d) => ({
       ...d,
+      paymentStatus: computeInvoicePaymentStatus(d.grossCents, d.totalPaidCents, d.status, d.dueDate),
+      dueDate: d.dueDate ? d.dueDate.toISOString() : null,
+      voidedAt: d.voidedAt ? d.voidedAt.toISOString() : null,
       issuedAt: d.issuedAt.toISOString(),
       createdAt: d.createdAt.toISOString(),
       updatedAt: d.updatedAt.toISOString(),
@@ -467,7 +496,7 @@ export async function createTreasuryAccount(
   });
 }
 
-async function nextDocNumber(tenantId: string, series: string): Promise<string> {
+export async function nextDocNumber(tenantId: string, series: string): Promise<string> {
   const year = new Date().getUTCFullYear();
   const count = await prisma.rentalFiscalDocument.count({
     where: scopeByTenant(tenantId, { series }),
@@ -625,6 +654,30 @@ export async function rectifyFiscalDocument(documentId: string, tenantId: string
   );
 }
 
+export async function voidFiscalDocument(
+  documentId: string,
+  reason: string | undefined,
+  tenantId: string,
+) {
+  const tid = assertTenantId(tenantId);
+  const doc = await prisma.rentalFiscalDocument.findUnique({ where: { id: documentId } });
+  if (!doc) {
+    throw new FinanceDomainError('DOCUMENT_NOT_FOUND', 'Documento fiscal no encontrado.', 404);
+  }
+  assertSameTenant(doc.tenantId, tid);
+  if (doc.status === 'VOIDED') return doc;
+  await assertNotFiscalLocked(tid, doc.issuedAt);
+  return prisma.rentalFiscalDocument.update({
+    where: { id: doc.id },
+    data: {
+      status: 'VOIDED',
+      paymentStatus: 'voided',
+      voidedAt: new Date(),
+      voidReason: reason?.trim() || 'Anulación manual',
+    },
+  });
+}
+
 export async function recordRentalPaymentLink(
   input: z.infer<typeof RecordPaymentLinkSchema>,
   tenantId: string,
@@ -645,6 +698,15 @@ export async function recordRentalPaymentLink(
         const doc = await tx.rentalFiscalDocument.findUnique({ where: { id: input.fiscalDocumentId } });
         if (!doc) throw new FinanceDomainError('DOCUMENT_NOT_FOUND', 'Factura vinculada no encontrada.', 404);
         assertSameTenant(doc.tenantId, tid);
+        const nextPaid = doc.totalPaidCents + Math.round(input.amountCents);
+        const nextPaymentStatus = computeInvoicePaymentStatus(doc.grossCents, nextPaid, doc.status, doc.dueDate);
+        await tx.rentalFiscalDocument.update({
+          where: { id: doc.id },
+          data: {
+            totalPaidCents: nextPaid,
+            paymentStatus: nextPaymentStatus,
+          },
+        });
       }
       return tx.rentalPaymentLink.create({
         data: {

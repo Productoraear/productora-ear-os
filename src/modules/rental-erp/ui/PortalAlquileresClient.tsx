@@ -4,8 +4,10 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Boxes,
+  Briefcase,
   CheckCircle2,
   ClipboardCheck,
+  FolderKanban,
   Landmark,
   Package,
   Plus,
@@ -30,6 +32,15 @@ import {
   type FinanceOverviewData,
   type PortalConfigClientDto,
 } from '@/components/admin/almacen/AlmacenFinanzasClient';
+import {
+  AlmacenProyectosClient,
+  type ProjectsOverviewData,
+} from '@/components/admin/almacen/AlmacenProyectosClient';
+import {
+  AlmacenTrabajosClient,
+  type OrdersOverviewData,
+  type SalesDocsOverviewData,
+} from '@/components/admin/almacen/AlmacenTrabajosClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -157,9 +168,12 @@ export interface PortalAlquileresInitialData {
   readonly purchasingOverview?: PurchasingOverviewData;
   readonly financeOverview?: FinanceOverviewData;
   readonly portalConfig?: PortalConfigClientDto;
+  readonly projectsOverview?: ProjectsOverviewData;
+  readonly ordersOverview?: OrdersOverviewData;
+  readonly salesDocsOverview?: SalesDocsOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
+type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -495,6 +509,12 @@ export function PortalAlquileresClient({
   }
 
   const tabs: ReadonlyArray<{ id: PortalTab; label: string; count: number; icon: React.ComponentType<{ className?: string }> }> = [
+    ...(initialData.projectsOverview && (initialData.portalConfig?.visibleSections.Trabajos ?? true)
+      ? [{ id: 'projects' as PortalTab, label: 'Proyectos', count: initialData.projectsOverview.projects.length, icon: FolderKanban }]
+      : []),
+    ...(initialData.ordersOverview && initialData.salesDocsOverview && (initialData.portalConfig?.visibleSections.Trabajos ?? true)
+      ? [{ id: 'orders' as PortalTab, label: 'Trabajos & Docs', count: initialData.ordersOverview.orders.length, icon: Briefcase }]
+      : []),
     { id: 'inventory', label: 'Inventario QR', count: data.inventory.length, icon: Boxes },
     { id: 'kits', label: 'Kits & Packs', count: data.kits.length, icon: Package },
     { id: 'conflicts', label: 'Conflictos', count: data.conflictsSummary.shortageCount, icon: AlertTriangle },
@@ -1023,6 +1043,44 @@ export function PortalAlquileresClient({
                 )}
               </tbody>
             </table>
+          </section>
+        )}
+
+        {activeTab === 'projects' && initialData.projectsOverview && (
+          <section className="space-y-4">
+            <AlmacenProyectosClient
+              initialData={initialData.projectsOverview}
+              apiBase="/api/portal/alquileres/proyectos"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'orders' && initialData.ordersOverview && initialData.salesDocsOverview && (
+          <section className="space-y-4">
+            <AlmacenTrabajosClient
+              initialOrders={initialData.ordersOverview}
+              initialDocs={initialData.salesDocsOverview}
+              projects={
+                initialData.projectsOverview?.projects.map((p) => ({
+                  id: p.id,
+                  projectNumber: p.projectNumber,
+                  name: p.name,
+                })) ?? []
+              }
+              ordersApiBase="/api/portal/alquileres/trabajos"
+              docsApiBase="/api/portal/alquileres/documentos"
+              embeddedInPortal={true}
+              digitalSignatureEnabled={initialData.portalConfig?.digitalSignatureEnabled ?? true}
+              visibleDocTabs={[
+                ...((initialData.portalConfig?.visibleSections.Presupuestos ?? true) ? (['quotes'] as const) : []),
+                ...((initialData.portalConfig?.visibleSections.Proformas ?? true) ? (['proformas'] as const) : []),
+                ...((initialData.portalConfig?.visibleSections.Contratos ?? true) ? (['contracts'] as const) : []),
+                ...((initialData.portalConfig?.visibleSections.Abonos ?? true) ? (['creditNotes'] as const) : []),
+                ...((initialData.portalConfig?.visibleSections.Facturas ?? true) ? (['invoices'] as const) : []),
+              ]}
+              companyName={data.organization.name}
+            />
           </section>
         )}
 

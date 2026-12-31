@@ -301,6 +301,22 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         description: 'Contratos menores de festejos y cultura bajo LCSP',
       },
       {
+        id: 'almacen-proyectos',
+        name: '📁 Proyectos',
+        href: '/admin/almacen/proyectos',
+        icon: Layers,
+        badge: '8 ESTADOS',
+        description: 'Agrupación de trabajos por evento, tipos de proyecto y rentabilidad acumulada',
+      },
+      {
+        id: 'almacen-trabajos',
+        name: '🧰 Trabajos & Documentos',
+        href: '/admin/almacen/trabajos',
+        icon: FileText,
+        badge: '3 CAPAS',
+        description: 'Trabajos, líneas polimórficas, presupuestos versionados, proformas, contratos firmados y abonos',
+      },
+      {
         id: 'almacen-qr',
         name: '📦 Almacén QR & Stock',
         href: '/admin/almacen',

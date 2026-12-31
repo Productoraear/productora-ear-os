@@ -4,8 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  Briefcase,
   ClipboardCheck,
   FileSpreadsheet,
+  FolderKanban,
   Landmark,
   Layers,
   Package,
@@ -18,6 +20,8 @@ import {
 export type AlmacenTabId =
   | 'inventario'
   | 'kits'
+  | 'proyectos'
+  | 'trabajos'
   | 'conflictos'
   | 'albaranes'
   | 'incidencias'
@@ -33,6 +37,8 @@ const TABS: ReadonlyArray<{
   href: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }> = [
+  { id: 'proyectos', label: 'Proyectos', href: '/admin/almacen/proyectos', icon: FolderKanban },
+  { id: 'trabajos', label: 'Trabajos & Docs', href: '/admin/almacen/trabajos', icon: Briefcase },
   { id: 'inventario', label: 'Inventario QR', href: '/admin/almacen', icon: Package },
   { id: 'kits', label: 'Kits & Packs', href: '/admin/almacen/kits', icon: Layers },
   { id: 'conflictos', label: 'Conflictos & Subalquileres', href: '/admin/almacen/conflictos', icon: AlertTriangle },

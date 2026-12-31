@@ -1115,30 +1115,354 @@ model TreasuryAccount {
 }
 
 model RentalFiscalDocument {
-  id              String              @id @default(cuid())
-  tenantId        String              @default("ear-core")
-  series          String // F | R | T | P | PF | CN | SCN | CT
-  docNumber       String
-  customerName    String
-  customerNif     String?
-  eventId         String?
-  issuedAt        DateTime            @default(now())
-  netCents        Int
-  taxCents        Int
-  retentionCents  Int                 @default(0)
-  grossCents      Int
-  taxKind         String              @default("IVA_21")
-  status          String              @default("DRAFT") // DRAFT | VALIDATED | RECTIFIED | CANCELLED
-  rectifiesDocId  String?
-  verifactuStatus String              @default("PENDING") // PENDING | QUEUED | SUBMITTED
-  outboxEventId   String?
-  payments        RentalPaymentLink[]
-  createdAt       DateTime            @default(now())
-  updatedAt       DateTime            @updatedAt
+  id                    String              @id @default(cuid())
+  tenantId              String              @default("ear-core")
+  series                String // F | R | T | P | PF | CN | SCN | CT
+  docNumber             String
+  customerName          String
+  customerNif           String?
+  eventId               String?
+  orderId               String?
+  projectId             String?
+  issuedAt              DateTime            @default(now())
+  dueDate               DateTime?
+  netCents              Int
+  taxCents              Int
+  retentionCents        Int                 @default(0)
+  grossCents            Int
+  productDiscountCents  Int                 @default(0)
+  globalDiscountCents   Int                 @default(0)
+  insuranceCents        Int                 @default(0)
+  depositCents          Int                 @default(0)
+  totalPaidCents        Int                 @default(0)
+  paymentStatus         String              @default("unpaid") // unpaid | partially_paid | paid | overpaid | overdue | voided
+  taxKind               String              @default("IVA_21")
+  taxBreakdownJson      Json?
+  billingAddressJson    Json?
+  sourceQuoteIdsJson    Json?
+  sourceProformaIdsJson Json?
+  status                String              @default("DRAFT") // DRAFT | VALIDATED | RECTIFIED | CANCELLED | VOIDED
+  rectifiesDocId        String?
+  voidedAt              DateTime?
+  voidReason            String?
+  verifactuStatus       String              @default("PENDING") // PENDING | QUEUED | SUBMITTED
+  outboxEventId         String?
+  payments              RentalPaymentLink[]
+  creditNotes           RentalCreditNote[]
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
 
   @@unique([tenantId, docNumber])
   @@index([tenantId])
   @@index([tenantId, series, issuedAt])
+  @@index([tenantId, paymentStatus])
+  @@index([tenantId, orderId])
+  @@index([tenantId, projectId])
+}
+
+// ==========================================
+// RFC-OPS-7 · PROYECTOS, TRABAJOS (ORDERS),
+// LÍNEAS POLIMÓRFICAS Y DOCUMENTOS DE VENTA
+// (MULTI-TENANT · CÉNTIMOS ENTEROS INT)
+// ==========================================
+
+model RentalProjectType {
+  id          String          @id @default(cuid())
+  tenantId    String          @default("ear-core")
+  name        String
+  color       String          @default("#E5412D")
+  description String?
+  projects    RentalProject[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model RentalProject {
+  id                String             @id @default(cuid())
+  tenantId          String             @default("ear-core")
+  projectNumber     String
+  name              String
+  color             String             @default("#050609")
+  externalReference String?
+  projectTypeId     String?
+  contactName       String?
+  contactEmail      String?
+  locationJson      Json?
+  startDate         DateTime
+  endDate           DateTime
+  status            String             @default("draft") // draft | budgeted | confirmed | in_progress | invoiced | completed | cancelled | archived
+  archived          Boolean            @default(false)
+  tagsJson          Json?
+  customFieldsJson  Json?
+  source            String?            @default("manual")
+  notes             String?
+  projectType       RentalProjectType? @relation(fields: [projectTypeId], references: [id], onDelete: SetNull)
+  orders            RentalOrder[]
+  quotes            RentalQuote[]
+  proformas         RentalProforma[]
+  contracts         RentalContract[]
+  creditNotes       RentalCreditNote[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@unique([tenantId, projectNumber])
+  @@index([tenantId])
+  @@index([tenantId, status, archived])
+  @@index([tenantId, startDate, endDate])
+}
+
+model RentalOrder {
+  id                  String             @id @default(cuid())
+  tenantId            String             @default("ear-core")
+  orderNumber         String
+  externalReference   String?
+  status              String             @default("draft") // draft | reserved | prepared_partially | prepared | picked_up_partially | picked_up | returned_partially | returned | checked_in_partially | checked_in | archived | cancelled
+  planningStatus      String             @default("unplanned") // unplanned | partial | planned
+  warehouseId         String?
+  startDate           DateTime
+  endDate             DateTime
+  deliveryDate        DateTime?
+  returnDate          DateTime?
+  rentalDays          Int                @default(1)
+  projectId           String?
+  customerName        String
+  customerNif         String?
+  contactPersonJson   Json?
+  billingAddressJson  Json?
+  shippingAddressJson Json?
+  subTotalCents       Int                @default(0)
+  discountCents       Int                @default(0)
+  insuranceCents      Int                @default(0)
+  depositCents        Int                @default(0)
+  taxesCents          Int                @default(0)
+  netCents            Int                @default(0)
+  grossCents          Int                @default(0)
+  manualDeposit       Boolean            @default(false)
+  manualInsurance     Boolean            @default(false)
+  manualTax           Boolean            @default(false)
+  taxKind             String             @default("IVA_21")
+  ledgerAccountId     String?
+  deliveryGroupsJson  Json?
+  returnGroupsJson    Json?
+  tagsJson            Json?
+  customFieldsJson    Json?
+  source              String?            @default("manual")
+  notes               String?
+  project             RentalProject?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  lines               RentalOrderLine[]
+  quotes              RentalQuote[]
+  proformas           RentalProforma[]
+  contracts           RentalContract[]
+  creditNotes         RentalCreditNote[]
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@unique([tenantId, orderNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, projectId])
+  @@index([tenantId, startDate, endDate])
+}
+
+model RentalOrderLine {
+  id                    String      @id @default(cuid())
+  tenantId              String      @default("ear-core")
+  orderId               String
+  resourceType          String      @default("item") // item | kit | space | vehicle | personnel | service | custom | additional_cost | section | type_group
+  transactionType       String      @default("rental") // rental | sale
+  status                String      @default("draft") // draft | reserved | prepared | picked_up | sold | returned | checked_in | cancelled | lost
+  statusHistoryJson     Json        @default("[]")
+  position              Int         @default(0)
+  addedDuringDelivery   Boolean     @default(false)
+  itemId                String?
+  itemName              String
+  variantId             String?
+  spaceId               String?
+  quantity              Int         @default(1)
+  serialsJson           Json?
+  startDate             DateTime?
+  endDate               DateTime?
+  rentalDays            Int         @default(1)
+  unitPriceCents        Int         @default(0)
+  unitInternalCostCents Int         @default(0)
+  unitExternalCostCents Int         @default(0)
+  linePriceCents        Int         @default(0)
+  free                  Boolean     @default(false)
+  notes                 String?
+  order                 RentalOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, orderId, position])
+  @@index([tenantId, status])
+  @@index([tenantId, resourceType])
+}
+
+model RentalDocumentLine {
+  id              String    @id @default(cuid())
+  tenantId        String    @default("ear-core")
+  documentType    String // quote | proforma | contract | invoice | credit_note
+  documentId      String
+  resourceType    String    @default("item") // item | kit | space | vehicle | personnel | service | custom | additional_cost | section | type_group
+  transactionType String    @default("rental") // rental | sale
+  position        Int       @default(0)
+  itemId          String?
+  itemName        String
+  variantId       String?
+  variantName     String?
+  quantity        Int       @default(1)
+  orderId         String?
+  orderNumber     String?
+  startDate       DateTime?
+  endDate         DateTime?
+  rentalDays      Int       @default(1)
+  unitPriceCents  Int       @default(0)
+  linePriceCents  Int       @default(0)
+  free            Boolean   @default(false)
+  notes           String?
+  createdAt       DateTime  @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, documentType, documentId, position])
+}
+
+model RentalQuote {
+  id               String         @id @default(cuid())
+  tenantId         String         @default("ear-core")
+  quoteNumber      String
+  versionNumber    Int            @default(1)
+  parentQuoteId    String?
+  status           String         @default("draft") // draft | validated
+  operativeStatus  String         @default("pending") // pending | confirmed | cancelled | superseded
+  issueDate        DateTime       @default(now())
+  validUntil       DateTime?
+  startDate        DateTime?
+  endDate          DateTime?
+  currency         String         @default("EUR")
+  customerName     String
+  customerNif      String?
+  orderId          String?
+  projectId        String?
+  subTotalCents    Int            @default(0)
+  discountCents    Int            @default(0)
+  taxesCents       Int            @default(0)
+  netCents         Int            @default(0)
+  grossCents       Int            @default(0)
+  totalPaidCents   Int            @default(0)
+  taxKind          String         @default("IVA_21")
+  taxBreakdownJson Json?
+  notes            String?
+  order            RentalOrder?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  project          RentalProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([tenantId, quoteNumber, versionNumber])
+  @@index([tenantId])
+  @@index([tenantId, operativeStatus])
+  @@index([tenantId, orderId])
+  @@index([tenantId, projectId])
+}
+
+model RentalProforma {
+  id               String         @id @default(cuid())
+  tenantId         String         @default("ear-core")
+  proformaNumber   String
+  status           String         @default("draft") // draft | validated | voided
+  operativeStatus  String         @default("pending") // pending | paid | converted | cancelled
+  issueDate        DateTime       @default(now())
+  currency         String         @default("EUR")
+  customerName     String
+  customerNif      String?
+  orderId          String?
+  projectId        String?
+  sourceQuoteId    String?
+  subTotalCents    Int            @default(0)
+  discountCents    Int            @default(0)
+  taxesCents       Int            @default(0)
+  netCents         Int            @default(0)
+  grossCents       Int            @default(0)
+  totalPaidCents   Int            @default(0)
+  taxKind          String         @default("IVA_21")
+  taxBreakdownJson Json?
+  notes            String?
+  order            RentalOrder?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  project          RentalProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([tenantId, proformaNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, orderId])
+}
+
+model RentalContract {
+  id               String         @id @default(cuid())
+  tenantId         String         @default("ear-core")
+  contractNumber   String
+  status           String         @default("draft") // draft | validated | voided
+  operativeStatus  String         @default("pending") // pending | signed | cancelled
+  signed           Boolean        @default(false)
+  signedAt         DateTime?
+  signerName       String?
+  signatureDataUrl String?        @db.Text
+  signatureHash    String?
+  customerName     String
+  customerNif      String?
+  orderId          String?
+  projectId        String?
+  contractDate     DateTime       @default(now())
+  startDate        DateTime?
+  endDate          DateTime?
+  grossCents       Int            @default(0)
+  termsText        String?        @db.Text
+  notes            String?
+  order            RentalOrder?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  project          RentalProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@unique([tenantId, contractNumber])
+  @@index([tenantId])
+  @@index([tenantId, operativeStatus])
+  @@index([tenantId, orderId])
+}
+
+model RentalCreditNote {
+  id               String                @id @default(cuid())
+  tenantId         String                @default("ear-core")
+  creditNoteNumber String
+  status           String                @default("draft") // draft | validated | voided
+  issueDate        DateTime              @default(now())
+  currency         String                @default("EUR")
+  customerName     String
+  customerNif      String?
+  fiscalDocumentId String?
+  orderId          String?
+  projectId        String?
+  subTotalCents    Int                   @default(0)
+  taxesCents       Int                   @default(0)
+  netCents         Int                   @default(0)
+  grossCents       Int                   @default(0)
+  taxKind          String                @default("IVA_21")
+  reason           String?
+  verifactuStatus  String                @default("PENDING") // PENDING | QUEUED | SUBMITTED
+  outboxEventId    String?
+  fiscalDocument   RentalFiscalDocument? @relation(fields: [fiscalDocumentId], references: [id], onDelete: SetNull)
+  order            RentalOrder?          @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  project          RentalProject?        @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@unique([tenantId, creditNoteNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, fiscalDocumentId])
 }
 
 model RentalPaymentLink {
