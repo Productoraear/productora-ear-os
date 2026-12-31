@@ -840,19 +840,119 @@ model RentalOrganization {
 }
 
 model RentalMember {
-  id             String             @id @default(cuid())
-  organizationId String
-  userId         String?
-  email          String
-  role           String             @default("OPERATOR")
-  isActive       Boolean            @default(true)
-  organization   RentalOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
+  id              String             @id @default(cuid())
+  organizationId  String
+  userId          String?
+  email           String
+  role            String             @default("OPERATOR")
+  rolePreset      String             @default("OPERATOR")
+  permissionsJson Json?
+  isActive        Boolean            @default(true)
+  organization    RentalOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
 
   @@unique([organizationId, email])
   @@index([userId])
   @@index([email])
+}
+
+// ==========================================
+// RFC-OPS-4 · PERSONAL, CUADRANTES, FICHAJES,
+// AUSENCIAS Y ROLES GRANULARES (MULTI-TENANT)
+// ==========================================
+
+model StaffMember {
+  id                String             @id @default(cuid())
+  tenantId          String             @default("ear-core")
+  fullName          String
+  roleType          String             @default("STAFF_PLANTILLA") // STAFF_PLANTILLA | FREELANCE_TECNICO
+  specialty         String
+  hourlyCostCents   Int                @default(0)
+  dailyRateCents    Int                @default(0)
+  phone             String?
+  isActive          Boolean            @default(true)
+  assignments       StaffAssignment[]
+  timeRegistrations TimeRegistration[]
+  leaveRequests     LeaveRequest[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, roleType, isActive])
+}
+
+model StaffAssignment {
+  id          String      @id @default(cuid())
+  tenantId    String      @default("ear-core")
+  staffId     String
+  eventId     String
+  waybillId   String?
+  startsAt    DateTime
+  endsAt      DateTime
+  roleInEvent String
+  status      String      @default("ASSIGNED") // ASSIGNED | CONFIRMED | ACCEPTED | COMPLETED | CANCELLED
+  notes       String?
+  staff       StaffMember @relation(fields: [staffId], references: [id], onDelete: Restrict)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, staffId, startsAt, endsAt])
+  @@index([tenantId, eventId])
+}
+
+model TimeRegistration {
+  id             String      @id @default(cuid())
+  tenantId       String      @default("ear-core")
+  staffId        String
+  assignmentId   String?
+  clockInAt      DateTime
+  clockOutAt     DateTime
+  hourType       String      @default("NORMAL") // NORMAL | EXTRA | NOCTURNA | FESTIVO
+  totalMinutes   Int
+  costCents      Int
+  approvalStatus String      @default("PENDING") // PENDING | APPROVED | MODIFIED
+  notes          String?
+  staff          StaffMember @relation(fields: [staffId], references: [id], onDelete: Restrict)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, staffId, clockInAt])
+  @@index([tenantId, approvalStatus])
+}
+
+model LeaveRequest {
+  id        String      @id @default(cuid())
+  tenantId  String      @default("ear-core")
+  staffId   String
+  type      String      @default("VACACIONES") // VACACIONES | BAJA_MEDICA | ASUNTOS_PROPIOS | FORMACION | OTRO
+  startsAt  DateTime
+  endsAt    DateTime
+  status    String      @default("PENDING") // PENDING | APPROVED | REJECTED | CANCELLED
+  notes     String?
+  staff     StaffMember @relation(fields: [staffId], references: [id], onDelete: Restrict)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, staffId, startsAt, endsAt])
+}
+
+model RentalRolePreset {
+  id          String   @id @default(cuid())
+  tenantId    String   @default("ear-core")
+  code        String
+  name        String
+  description String?
+  scopesJson  Json
+  isSystem    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
 }
 
 model EquipmentInventory {

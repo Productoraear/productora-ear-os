@@ -11,9 +11,14 @@ import {
   RefreshCw,
   ShieldCheck,
   Truck,
+  Users,
   X,
 } from 'lucide-react';
 import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
+import {
+  AlmacenPersonalClient,
+  type StaffOverviewData,
+} from '@/components/admin/almacen/AlmacenPersonalClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -137,9 +142,10 @@ export interface PortalAlquileresInitialData {
   readonly albaranes: PortalAlbaran[];
   readonly incidents: PortalIncident[];
   readonly fleet: PortalFleetUnit[];
+  readonly staffOverview?: StaffOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet';
+type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -481,6 +487,9 @@ export function PortalAlquileresClient({
     { id: 'albaranes', label: 'Albaranes', count: data.albaranes.length, icon: ClipboardCheck },
     { id: 'incidents', label: 'Incidencias', count: data.incidents.length, icon: ShieldCheck },
     { id: 'fleet', label: 'Flota ITV', count: data.fleet.length, icon: Truck },
+    ...(initialData.staffOverview
+      ? [{ id: 'staff' as PortalTab, label: 'Personal', count: initialData.staffOverview.staff.length, icon: Users }]
+      : []),
   ];
 
   return (
@@ -994,6 +1003,16 @@ export function PortalAlquileresClient({
                 )}
               </tbody>
             </table>
+          </section>
+        )}
+
+        {activeTab === 'staff' && initialData.staffOverview && (
+          <section className="space-y-4">
+            <AlmacenPersonalClient
+              initialData={initialData.staffOverview}
+              apiBase="/api/portal/alquileres/personal"
+              showAdminNav={false}
+            />
           </section>
         )}
       </main>

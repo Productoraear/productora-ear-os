@@ -8,6 +8,7 @@ import {
   Layers,
   Package,
   Truck,
+  Users,
   Wrench,
 } from 'lucide-react';
 
@@ -17,7 +18,8 @@ export type AlmacenTabId =
   | 'conflictos'
   | 'albaranes'
   | 'incidencias'
-  | 'flota';
+  | 'flota'
+  | 'personal';
 
 const TABS: ReadonlyArray<{
   id: AlmacenTabId;
@@ -31,6 +33,7 @@ const TABS: ReadonlyArray<{
   { id: 'albaranes', label: 'Albaranes & Firmas', href: '/admin/almacen/albaranes', icon: ClipboardCheck },
   { id: 'incidencias', label: 'Incidencias & Daños', href: '/admin/almacen/incidencias', icon: Wrench },
   { id: 'flota', label: 'Flota ITV', href: '/admin/almacen/flota', icon: Truck },
+  { id: 'personal', label: 'Personal & Roles', href: '/admin/almacen/personal', icon: Users },
 ];
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {

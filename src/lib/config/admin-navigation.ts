@@ -349,6 +349,14 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         description: 'Control ITV <= 30 días, payload/coste km y cadencia 5 alertas operativas n8n',
       },
       {
+        id: 'almacen-personal',
+        name: '👷 Personal & Cuadrantes',
+        href: '/admin/almacen/personal',
+        icon: Users,
+        badge: 'ROLES',
+        description: 'Técnicos plantilla/freelance, solapes de cuadrante, fichajes, ausencias y permisos',
+      },
+      {
         id: 'training',
         name: '🎓 Omni Training Center',
         href: '/admin/training',
