@@ -25,28 +25,26 @@ Gobernanza visual orientada a conversión, cero fricción visual y justificació
 ---
 
 
-## 1. Filosofía Estética: OLED Pura & Lujo Silencioso
-- **Fondo Primario (`bg-void`):** `#030305` (Inmersión OLED absoluta).
-- **Fondo Secundario (`bg-deep`):** `#050507` (Elevación de paneles).
-- **Superficie de Tarjetas (`bg-surface`):** `#09090D` con opacidad al 80%, micro-bordes `border-white/10` y `backdrop-blur-md`.
-- **Acentos Funcionales Únicos:**
-  - **Oro Soberano (`#ECB613`):** Transacciones, depósitos Stripe, gala solista, contratos B2G.
-  - **Cyan Tecnológico (`#00E5FF`):** Telemetría en directo, GPS de flota, conectividad de agenda.
-  - **Rubí de Alerta (`#FF2B44`):** Urgencia, fechas bloqueadas, avisos acústicos.
-- **Regla Anti-Slop (9 Pases de Redlining):**
-  - Prohibidos emojis como iconografía de interfaz (uso exclusivo de `lucide-react` con `strokeWidth={1.5}`).
-  - Prohibidos degradados morado/azul (`from-purple-600 to-indigo-600`) y desenfoques decorativos abstractos (`blur-3xl`).
-  - Prohibido el uso de `w-screen` (usar siempre `w-full overflow-x-hidden`).
-  - Soporte de modo oscuro y modo claro global preservando ratios de contraste institucionales.
+## 1. Filosofía Estética: Prevalencia Spector 90 % (Luminoso) / Vareno 10 % (Media Focus Pull)
+- **Lienzo Principal (90 % Spector):** `#FFFFFF` (blanco puro) y superficie alterna `#F9F9F9`.
+- **Tinta Principal:** `#050609` (alta legibilidad WCAG AAA sobre blanco) · secundaria `#52565E`.
+- **Bordes:** `border-black/10` (`#E5E7EB`) sutiles y limpios en páginas, tablas, tarjetas y paneles (Público + `/admin` + `/admin/almacen*` + Cockpit CEO).
+- **Acento de Marca:** `#E5412D` (rojo Productora EAR). Crema `#FFEEC8` reservado únicamente a detalles puntuales y visor óptico.
+- **Excepción 10 % Vareno (`VarenoFocusCard` / `VarenoFocusMedia` — solo imágenes y vídeos):**
+  - Contenedores multimedia en `rounded-none` (`0px`), CTAs/etiquetas en `rounded-[2px]`.
+  - Imagen/vídeo limpio en reposo (`filter: none`), revelando por scroll de `blur(16px)` a `blur(0px)` (`1.4s cubic-bezier(0.16, 1, 0.3, 1)`, `rootMargin: "300px 0px"`).
+  - En `:hover` / `:focus-within`: capa `Shade` + visor `Focus Pull` (`backdrop-filter: blur(18px)`, retícula `64px × 64px` `scale(2.4) → scale(1)` con esquinas `#FFEEC8`, punto central `4px × 4px` y etiqueta `AF LOCK` en `Fragment Mono`).
+- **Regla Anti-Slop:**
+  - Prohibidos fondos oscuros globales `#080807` / `#11110F` / `#1A1A17` en páginas, tablas o paneles del admin.
+  - Prohibidos emojis como iconografía de interfaz (`lucide-react` `strokeWidth={1.5}`), `w-screen`, `transition: all` y jerga técnica visible en pantallas del CEO.
 
 ---
 
 ## 2. Jerarquía Tipográfica & Rendimiento Zero-CLS
 Carga obligatoria mediante `next/font`:
-- **Display / Títulos:** `Syne` (Pesos 600, 700, 800) para exclusividad e impacto.
-- **Cuerpo de Lectura:** `Inter` (Pesos 400, 500) con espaciado amplio para lectura cómoda en móviles.
-- **Datos y Céntimos:** `JetBrains Mono` para cotizaciones, céntimos enteros, CPVs y hashes SHA-256.
-- **Presupuesto CLS:** `CLS = 0.000` en rutas de conversión (máximo absoluto 0.05). Skeletons geométricos obligatorios con reserva de altura (`min-h-[xxx]`).
+- **Base (Titulares y Cuerpo):** `Plus Jakarta Sans` (`font-sans`, semibold tracking `-0.03em` en titulares, regular en lectura).
+- **Cifras, Metadatos y Etiquetas:** `Fragment Mono` (`font-mono`, `tabular-nums`, contadores y `AF LOCK`).
+- **Presupuesto CLS:** `CLS <= 0.05` (objetivo `0.000`). Las primeras 6 tarjetas visibles cargan con `loading="eager"` y `fetchPriority="high"`.
 
 ---
 

@@ -33,9 +33,9 @@ import type { SkillArtifactKind, SkillRole } from '@/lib/skills/skill-contract';
  * ════════════════════════════════════════════════════════════════════════════
  */
 
-const SURFACE = 'bg-[#09090d]';
-const BORDER = 'border-[#1E1E26]';
-const ACCENT = '#FFEEC8';
+const SURFACE = 'bg-[#FFFFFF]';
+const BORDER = 'border-black/10';
+const ACCENT = '#E5412D';
 
 interface SkillManifestDto {
   readonly id: string;

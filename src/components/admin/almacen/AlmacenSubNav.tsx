@@ -23,7 +23,7 @@ const TABS: ReadonlyArray<{
   id: AlmacenTabId;
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
 }> = [
   { id: 'inventario', label: 'Inventario QR', href: '/admin/almacen', icon: Package },
   { id: 'kits', label: 'Kits & Packs', href: '/admin/almacen/kits', icon: Layers },
@@ -35,7 +35,7 @@ const TABS: ReadonlyArray<{
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {
   return (
-    <nav aria-label="Secciones de Almacén EAR OS" className="mt-3 flex flex-wrap gap-2">
+    <nav aria-label="Secciones de Almacén y Flota" className="mt-3 flex flex-wrap gap-2">
       {TABS.map((tab) => {
         const Icon = tab.icon;
         const isActive = tab.id === active;
@@ -44,13 +44,13 @@ export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {
             key={tab.id}
             href={tab.href}
             aria-current={isActive ? 'page' : undefined}
-            className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 font-mono text-xs transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors ${
               isActive
-                ? 'border-[#FFEEC8]/60 bg-[#FFEEC8]/15 font-semibold text-[#FFEEC8]'
-                : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500 hover:text-white'
+                ? 'border-[#050609] bg-[#050609] text-[#FFFFFF]'
+                : 'border-black/15 bg-[#FFFFFF] text-[#52565E] hover:border-[#E5412D] hover:text-[#050609]'
             }`}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon strokeWidth={1.5} className={`h-3.5 w-3.5 ${isActive ? 'text-[#FFEEC8]' : 'text-[#E5412D]'}`} />
             {tab.label}
           </Link>
         );

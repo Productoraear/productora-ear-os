@@ -44,7 +44,7 @@ export function AlmacenKitsClient({
       startsAt: new Date(s).toISOString(),
       endsAt: new Date(e).toISOString(),
     });
-    const res = await fetch(`/api/admin/almacen/kits?${qs.toString()}`, { cache: 'no-store' });
+    const res = await fetch(`/api/admin/almacen/kits?${qs.toString()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     const data = await res.json();
     if (data?.ok && Array.isArray(data.kits)) setKits(data.kits);
   }
@@ -82,27 +82,27 @@ export function AlmacenKitsClient({
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-2 · Packs Compuestos (Paridad Filmo)
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5412D]">
+            Packs Compuestos · Cálculo en Vivo
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Kits & Disponibilidad por Mínimo Común</h1>
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">Kits & Disponibilidad por Mínimo Común</h2>
           <AlmacenSubNav active="kits" />
         </div>
         <div className="flex flex-wrap items-end gap-2">
-          <label className="text-[11px] text-zinc-400">
+          <label className="text-[11px] text-[#52565E]">
             Inicio
-            <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="mt-1 block h-9 rounded border border-zinc-700 bg-zinc-950 px-2 font-mono text-xs text-white" />
+            <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="mt-1 block h-9 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]" />
           </label>
-          <label className="text-[11px] text-zinc-400">
+          <label className="text-[11px] text-[#52565E]">
             Fin
-            <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 block h-9 rounded border border-zinc-700 bg-zinc-950 px-2 font-mono text-xs text-white" />
+            <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 block h-9 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]" />
           </label>
-          <button type="button" onClick={() => void refreshKits()} className="h-9 rounded border border-zinc-700 bg-zinc-900 px-3 font-mono text-xs text-white cursor-pointer">
+          <button type="button" onClick={() => void refreshKits()} className="h-9 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-xs text-[#050609] cursor-pointer">
             Recalcular
           </button>
-          <button type="button" onClick={() => setShowCreate(true)} className="inline-flex h-9 items-center gap-1.5 rounded bg-[#E5412D] px-4 text-xs font-semibold text-white cursor-pointer">
+          <button type="button" onClick={() => setShowCreate(true)} className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 text-xs font-semibold text-[#FFFFFF] cursor-pointer">
             <Plus className="h-4 w-4" />
             Nuevo kit
           </button>
@@ -110,15 +110,15 @@ export function AlmacenKitsClient({
       </div>
 
       {feedback && (
-        <div className="flex items-center justify-between rounded border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs text-[#FFEEC8]">
+        <div className="flex items-center justify-between rounded-[2px] border border-black/10 bg-[#F9F9F9] px-4 py-2 text-xs text-[#E5412D]">
           <span>{feedback}</span>
           <button type="button" onClick={() => setFeedback(null)} className="cursor-pointer"><X className="h-4 w-4" /></button>
         </div>
       )}
 
       {kits.length === 0 ? (
-        <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-10 text-center text-sm text-zinc-400">
-          <Layers className="mx-auto mb-2 h-6 w-6 text-zinc-600" />
+        <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-10 text-center text-sm text-[#52565E]">
+          <Layers className="mx-auto mb-2 h-6 w-6 text-[#52565E]" />
           Aún no hay kits compuestos. Crea tu primer pack (ej. <em>Pack Sonido + Microfonía</em>) para calcular stock en tiempo real.
         </div>
       ) : (
@@ -136,34 +136,34 @@ export function AlmacenKitsClient({
             );
 
             return (
-              <article key={kit.id} className="overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d10]">
-                <div className="flex flex-col gap-3 border-b border-zinc-800 bg-zinc-950 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <article key={kit.id} className="overflow-hidden rounded-none border border-black/10 bg-[#FFFFFF]">
+                <div className="flex flex-col gap-3 border-b border-black/10 bg-[#F9F9F9] p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{kit.code}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#52565E]">{kit.code}</span>
                       <span
                         className={`rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
                           kit.availability.maxAvailableKits > 0
-                            ? 'bg-emerald-500/15 text-emerald-300'
-                            : 'bg-red-500/15 text-red-300'
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            : 'bg-red-500/15 text-red-700'
                         }`}
                       >
                         {kit.availability.maxAvailableKits} kits disponibles
                       </span>
                     </div>
-                    <h2 className="mt-1 text-base font-bold text-white">{kit.name}</h2>
-                    {kit.description && <p className="mt-0.5 text-xs text-zinc-400">{kit.description}</p>}
+                    <h2 className="mt-1 text-base font-bold text-[#050609]">{kit.name}</h2>
+                    {kit.description && <p className="mt-0.5 text-xs text-[#52565E]">{kit.description}</p>}
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right font-mono">
-                      <span className="block text-[10px] uppercase text-zinc-500">Tarifa Pack / día</span>
-                      <span className="text-lg font-bold text-[#FFEEC8]">{formatEur(kit.dailyCents)}</span>
+                      <span className="block text-[10px] uppercase text-[#52565E]">Tarifa Pack / día</span>
+                      <span className="text-lg font-bold text-[#E5412D]">{formatEur(kit.dailyCents)}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => void handleDeleteKit(kit.id)}
                       aria-label={`Eliminar ${kit.name}`}
-                      className="rounded border border-zinc-800 p-2 text-zinc-500 hover:border-red-500/40 hover:text-red-400 cursor-pointer"
+                      className="rounded-[2px] border border-black/10 p-2 text-[#52565E] hover:border-red-500/40 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -173,7 +173,7 @@ export function AlmacenKitsClient({
                 {/* Component Pricing Table (Filmo 03.png parity) */}
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[680px] text-left text-xs">
-                    <thead className="border-b border-zinc-800/80 font-mono text-[10px] uppercase text-zinc-500">
+                    <thead className="border-b border-black/10 font-mono text-[10px] uppercase text-[#52565E]">
                       <tr>
                         <th className="px-4 py-2.5">Artículo</th>
                         <th className="px-4 py-2.5">Cantidad</th>
@@ -182,51 +182,51 @@ export function AlmacenKitsClient({
                         <th className="px-4 py-2.5 text-right">Subtotal</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-800/50">
+                    <tbody className="divide-y divide-black/10">
                       {kit.items.map((c) => {
                         const eq = equipmentById.get(c.equipmentId);
                         const unitCents = eq?.dailyRateCents ?? 0;
                         const subtotalCents = unitCents * c.quantity;
                         const isBottleneck = kit.availability.bottleneckEquipmentId === c.equipmentId;
                         return (
-                          <tr key={c.equipmentId} className="hover:bg-zinc-900/40">
-                            <td className="px-4 py-2.5 text-zinc-200">
-                              <span className="font-medium text-white">{c.modelName}</span>
-                              {c.sku && <span className="ml-2 font-mono text-[10px] text-zinc-500">{c.sku}</span>}
+                          <tr key={c.equipmentId} className="hover:bg-[#F9F9F9]">
+                            <td className="px-4 py-2.5 text-[#050609]">
+                              <span className="font-medium text-[#050609]">{c.modelName}</span>
+                              {c.sku && <span className="ml-2 font-mono text-[10px] text-[#52565E]">{c.sku}</span>}
                               {isBottleneck && (
-                                <span className="ml-2 rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+                                <span className="ml-2 rounded-[2px] bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-800">
                                   CUELLO DE BOTELLA
                                 </span>
                               )}
                             </td>
-                            <td className="px-4 py-2.5 font-mono text-white">{c.quantity}×</td>
-                            <td className="px-4 py-2.5 font-mono text-zinc-300">{formatEur(unitCents)}</td>
-                            <td className={`px-4 py-2.5 font-mono ${c.availableUnits < c.quantity ? 'text-red-300' : 'text-emerald-300'}`}>
+                            <td className="px-4 py-2.5 font-mono text-[#050609]">{c.quantity}×</td>
+                            <td className="px-4 py-2.5 font-mono text-[#050609]/90">{formatEur(unitCents)}</td>
+                            <td className={`px-4 py-2.5 font-mono ${c.availableUnits < c.quantity ? 'text-red-700' : 'text-emerald-700'}`}>
                               {c.availableUnits} uds
                             </td>
-                            <td className="px-4 py-2.5 text-right font-mono text-white">{formatEur(subtotalCents)}</td>
+                            <td className="px-4 py-2.5 text-right font-mono text-[#050609]">{formatEur(subtotalCents)}</td>
                           </tr>
                         );
                       })}
                     </tbody>
-                    <tfoot className="border-t border-zinc-800 bg-zinc-950/70 font-mono text-xs">
+                    <tfoot className="border-t border-black/10 bg-[#F9F9F9] font-mono text-xs">
                       <tr>
-                        <td colSpan={4} className="px-4 py-2 text-right text-zinc-400">
+                        <td colSpan={4} className="px-4 py-2 text-right text-[#52565E]">
                           Suma componentes por separado
                         </td>
-                        <td className="px-4 py-2 text-right text-zinc-300">{formatEur(sumComponentsCents)}</td>
+                        <td className="px-4 py-2 text-right text-[#050609]/90">{formatEur(sumComponentsCents)}</td>
                       </tr>
                       <tr>
-                        <td colSpan={4} className="px-4 py-2 text-right text-zinc-400">
+                        <td colSpan={4} className="px-4 py-2 text-right text-[#52565E]">
                           Descuento pack incluido
                         </td>
-                        <td className="px-4 py-2 text-right text-emerald-300">-{formatEur(discountCents)}</td>
+                        <td className="px-4 py-2 text-right text-emerald-700">-{formatEur(discountCents)}</td>
                       </tr>
                       <tr>
-                        <td colSpan={4} className="px-4 py-2.5 text-right font-semibold text-white">
+                        <td colSpan={4} className="px-4 py-2.5 text-right font-semibold text-[#050609]">
                           Total Kit / día
                         </td>
-                        <td className="px-4 py-2.5 text-right font-bold text-[#FFEEC8]">
+                        <td className="px-4 py-2.5 text-right font-bold text-[#E5412D]">
                           {formatEur(kit.dailyCents)}
                         </td>
                       </tr>
@@ -235,12 +235,12 @@ export function AlmacenKitsClient({
                 </div>
 
                 {kitAlternatives.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 border-t border-zinc-800/80 px-4 py-2.5 text-[11px]">
-                    <span className="font-mono uppercase text-zinc-500">Alternativas:</span>
+                  <div className="flex flex-wrap items-center gap-2 border-t border-black/10 px-4 py-2.5 text-[11px]">
+                    <span className="font-mono uppercase text-[#52565E]">Alternativas:</span>
                     {kitAlternatives.map((alt) => (
                       <span
                         key={alt}
-                        className="rounded border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[#FFEEC8]"
+                        className="rounded-[2px] border border-[#E5412D]/25 bg-[#FFEEC8]/30 px-2 py-0.5 font-mono text-[#E5412D]"
                       >
                         {alt}
                       </span>
@@ -254,37 +254,37 @@ export function AlmacenKitsClient({
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <form onSubmit={handleCreateKit} className="w-full max-w-lg space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4">
+          <form onSubmit={handleCreateKit} className="w-full max-w-lg space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white">Nuevo Kit / Pack</h2>
-              <button type="button" onClick={() => setShowCreate(false)} className="text-zinc-400 cursor-pointer"><X className="h-5 w-5" /></button>
+              <h2 className="text-lg font-bold text-[#050609]">Nuevo Kit / Pack</h2>
+              <button type="button" onClick={() => setShowCreate(false)} className="text-[#52565E] cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Código *
-                <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="KIT-SONIDO-300" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="KIT-SONIDO-300" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Tarifa día (€)
-                <input value={dailyEur} onChange={(e) => setDailyEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input value={dailyEur} onChange={(e) => setDailyEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Nombre *
-                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Pack Sonido + Microfonía" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Pack Sonido + Microfonía" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Descripción
-                <input value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
             </div>
             <div className="space-y-2">
-              <p className="text-xs font-medium text-zinc-300">Componentes del kit:</p>
-              <div className="max-h-48 space-y-1.5 overflow-y-auto rounded border border-zinc-800 bg-zinc-950 p-2">
+              <p className="text-xs font-medium text-[#050609]/90">Componentes del kit:</p>
+              <div className="max-h-48 space-y-1.5 overflow-y-auto rounded-[2px] border border-black/10 bg-[#F9F9F9] p-2">
                 {inventoryItems.map((eq) => {
                   const found = selectedLines.find((l) => l.equipmentId === eq.id);
                   return (
-                    <div key={eq.id} className="flex items-center justify-between gap-2 text-xs text-zinc-200">
+                    <div key={eq.id} className="flex items-center justify-between gap-2 text-xs text-[#050609]">
                       <label className="flex items-center gap-2">
                         <input
                           type="checkbox"
@@ -305,7 +305,7 @@ export function AlmacenKitsClient({
                             const qty = Math.max(1, Number(e.target.value) || 1);
                             setSelectedLines((prev) => prev.map((l) => (l.equipmentId === eq.id ? { ...l, quantity: qty } : l)));
                           }}
-                          className="h-7 w-16 rounded border border-zinc-700 bg-zinc-900 px-2 font-mono text-white"
+                          className="h-7 w-16 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-[#050609]"
                         />
                       )}
                     </div>
@@ -314,8 +314,8 @@ export function AlmacenKitsClient({
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setShowCreate(false)} className="rounded border border-zinc-700 px-4 py-2 text-xs text-zinc-300 cursor-pointer">Cancelar</button>
-              <button type="submit" className="rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white cursor-pointer">Guardar kit</button>
+              <button type="button" onClick={() => setShowCreate(false)} className="rounded-[2px] border border-black/10 px-4 py-2 text-xs text-[#050609]/90 cursor-pointer">Cancelar</button>
+              <button type="submit" className="rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer">Guardar kit</button>
             </div>
           </form>
         </div>

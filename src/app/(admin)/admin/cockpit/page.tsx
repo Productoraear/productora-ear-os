@@ -5,20 +5,12 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: 'Cockpit CEO · Cartuchos ejecutivos & Matriz 8 Ejes · EAR OS',
+  title: 'Sala de Mando CEO · Dirección Productora EAR',
   description:
-    'Matriz multi-rol de 8 dimensiones y rack de habilidades locales que emiten liquidaciones, contratos y dossiers reales con cierre SHA-256.',
+    'Panel ejecutivo multi-rol de 8 ejes y herramientas locales que generan liquidaciones, contratos y dossiers con sello de integridad.',
   robots: { index: false, follow: false },
 };
 
-/**
- * ════════════════════════════════════════════════════════════════════════════
- * /admin/cockpit — CONSOLA DE EJECUCIÓN DEL CEO
- * ════════════════════════════════════════════════════════════════════════════
- * Aloja la Matriz Canónica Multi-Rol de 8 Ejes (VisionInput) y el Rack de
- * cartuchos ejecutivos del servidor.
- * ════════════════════════════════════════════════════════════════════════════
- */
 export default function CeoCockpitPage() {
   return (
     <div className="mx-auto max-w-6xl pb-16">

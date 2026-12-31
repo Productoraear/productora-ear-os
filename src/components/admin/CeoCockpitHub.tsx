@@ -18,23 +18,26 @@ export default function CeoCockpitHub(): React.JSX.Element {
 
   return (
     <div className="space-y-10">
-      {/* 0. 5 Sondas Accionables del CEO (SIEMPRE visibles y operativas) */}
+      {/* 0. 5 Sondas Ejecutivas del CEO */}
       <section
-        aria-label="Sondas Accionables del CEO"
-        className="rounded-2xl border border-[#2B2A26] bg-[#0B0B09] p-4 sm:p-5"
+        aria-label="Sondas ejecutivas de dirección"
+        className="rounded-none border border-black/10 bg-[#FFFFFF] p-5 sm:p-6"
       >
-        <div className="mb-3">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#FFEEC8]">
-            Centro de Diagnóstico Ejecutivo
+        <div className="mb-4 border-b border-black/10 pb-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E5412D]">
+            01 · Control en vivo
+          </p>
+          <h2 className="mt-1 font-sans text-2xl font-semibold tracking-[-0.03em] text-[#050609]">
+            Diagnóstico Ejecutivo
           </h2>
-          <p className="mt-0.5 text-xs text-[#BDBAB3]">
-            Estado real de producción, catálogo Tier A/B/C, centralita, sitemaps e integraciones críticas.
+          <p className="mt-1 font-sans text-xs text-[#52565E]">
+            Estado real del servicio web, niveles de catálogo, centralita, indexación e integraciones críticas.
           </p>
         </div>
         <DiagnosticsPanel enabled />
       </section>
 
-      {/* 1. Matriz Canónica Multi-Rol de 8 Ejes (Cockpit Vision Input) */}
+      {/* 1. Matriz Canónica Multi-Rol de 8 Ejes */}
       <VisionInput
         selectedDimension={selectedDimension}
         onSelectDimension={setSelectedDimension}
@@ -42,19 +45,19 @@ export default function CeoCockpitHub(): React.JSX.Element {
         onChangeRawVision={setRawVision}
         onRefineComplete={handleRefineComplete}
         showRefinerOutput={true}
-        title="COCKPIT CEO · MATRIZ MULTI-ROL DE 8 EJES"
-        subtitle="Selecciona cualquiera de las 8 dimensiones operativas para compilar la visión en una Pepita de Oro y Megaprompt S-Class sin perder contexto ni invariantes de negocio."
+        title="SALA DE MANDO · MATRIZ DE 8 EJES"
+        subtitle="Selecciona cualquiera de las 8 áreas de negocio para traducir una instrucción en un plan claro y accionable sin perder las tarifas oficiales."
       />
 
-      {/* 2. Plano de Despacho Multi-Rail (7 Disparadores Industriales) */}
+      {/* 2. Plano de Despacho Multi-Canal */}
       <MultiRailExecutionPanel
         selectedDimension={selectedDimension}
         rawVision={rawVision}
         pepitaDeOro={refinedOutput?.pepitaDeOro || ''}
       />
 
-      {/* 3. Cartuchos Ejecutivos Locales (0 Tokens) */}
-      <div className="pt-4 border-t border-neutral-800">
+      {/* 3. Herramientas Ejecutivas Locales */}
+      <div className="border-t border-black/10 pt-6">
         <CeoSkillsRack />
       </div>
     </div>

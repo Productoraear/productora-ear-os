@@ -44,19 +44,19 @@
 
   :root {
     /* --- 🏛️ EAR OS S-CLASS OLED OBSIDIANA (DARK CANÓNICO POR DEFECTO) --- */
-    /* 60% Dominant Canvas (Negro Profundo Ultra) */
-    --background: #080807;
-    --foreground: #f4f4f5;
+    /* 60% Dominant Canvas (Spector Luminoso 90%) */
+    --background: #FFFFFF;
+    --foreground: #050609;
 
-    /* 30% Structure (Tarjetas Cristal, Superficies y Bordes) */
-    --card: #0d0d10;
-    --card-foreground: #e4e4e7;
-    --card-surface-elevated: #15151b;
-    --border: #22222a;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-glass: rgba(255, 255, 255, 0.14);
-    --muted: #16161c;
-    --muted-foreground: #9ca3af;
+    /* 30% Structure (Superficies Claras, Tarjetas y Bordes Sutiles) */
+    --card: #FFFFFF;
+    --card-foreground: #050609;
+    --card-surface-elevated: #F9F9F9;
+    --border: #E5E7EB;
+    --border-subtle: rgba(5, 6, 9, 0.08);
+    --border-glass: rgba(5, 6, 9, 0.12);
+    --muted: #F9F9F9;
+    --muted-foreground: #52565E;
 
     /* 10% Accent (Rubí S-Class & Oro Imperial) */
     --primary: #E5412D;
@@ -137,7 +137,7 @@
      */
     --font-montserrat: var(--font-src-montserrat, 'Montserrat'), 'Montserrat', ui-sans-serif, system-ui, sans-serif;
     --font-inter: var(--font-geist, 'Geist'), 'Geist', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: var(--font-geist, 'Geist'), 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-plus-jakarta-sans, 'Plus Jakarta Sans'), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-serif: var(--font-instrument-serif, 'Instrument Serif'), 'Instrument Serif', Georgia, serif;
     --font-syne: var(--font-src-syne, 'Syne'), 'Syne', ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-fragment-mono, 'Fragment Mono'), 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -188,15 +188,15 @@
 
   .dark {
     --background: #080807;
-    --foreground: #f4f4f5;
-    --card: #0d0d10;
-    --card-foreground: #e4e4e7;
-    --card-surface-elevated: #15151b;
-    --border: #22222a;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-glass: rgba(255, 255, 255, 0.14);
-    --muted: #16161c;
-    --muted-foreground: #9ca3af;
+    --foreground: #FFFBF2;
+    --card: #1A1A17;
+    --card-foreground: #FFFBF2;
+    --card-surface-elevated: #11110F;
+    --border: #2B2A26;
+    --border-subtle: rgba(255, 251, 242, 0.08);
+    --border-glass: rgba(255, 251, 242, 0.14);
+    --muted: #11110F;
+    --muted-foreground: #BDBAB3;
     --primary: #E5412D;
     --primary-foreground: #ffffff;
     --primary-light: #FF6B7D;
@@ -296,6 +296,12 @@
    */
   html {
     max-width: 100%;
+  }
+
+  /* Hallmark Floor 5: foco inmediato de alta visibilidad en todos los controles */
+  :focus-visible {
+    outline: 2px solid #E5412D;
+    outline-offset: 2px;
   }
 
   html,
@@ -1678,10 +1684,22 @@ input[type='range'].ear-oled-slider:disabled::-moz-range-thumb {
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.ear-focus-pull-frame .ear-focus-shade {
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ear-focus-pull-frame:hover .ear-focus-shade,
+.ear-focus-pull-frame:focus-within .ear-focus-shade {
+  opacity: 1;
+}
+
 .ear-focus-pull-frame:hover .ear-focus-reticle,
 .ear-focus-pull-frame:focus-within .ear-focus-reticle {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -102,7 +102,7 @@ export function AlmacenIncidenciasClient({
   }
 
   async function refresh() {
-    const res = await fetch('/api/admin/almacen/incidents', { cache: 'no-store' });
+    const res = await fetch('/api/admin/almacen/incidents', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     const json = await res.json();
     if (json?.ok && Array.isArray(json.incidents)) {
       const mapped: IncidentRowDto[] = json.incidents.map((i: IncidentRowDto & { imageMarkersJson: unknown }) => ({
@@ -187,18 +187,18 @@ export function AlmacenIncidenciasClient({
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-2 · Partes de Daños & Marcadores sobre Foto
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5412D]">
+            Partes de Daños y Registro Fotográfico
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Incidencias, Reparaciones & Bloqueo de Stock</h1>
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">Incidencias, Reparaciones & Bloqueo de Stock</h2>
           <AlmacenSubNav active="incidencias" />
         </div>
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex h-9 items-center gap-1.5 rounded bg-[#E5412D] px-4 text-xs font-semibold text-white cursor-pointer"
+          className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Nueva incidencia
@@ -209,8 +209,8 @@ export function AlmacenIncidenciasClient({
         <div
           className={`flex items-center justify-between rounded border px-4 py-2 text-xs ${
             feedback.kind === 'ok'
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-red-500/40 bg-red-500/10 text-red-200'
+              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800'
+              : 'border-red-500/40 bg-red-50 text-red-800'
           }`}
         >
           <span>{feedback.text}</span>
@@ -222,7 +222,7 @@ export function AlmacenIncidenciasClient({
         {/* List */}
         <aside className="space-y-2">
           {incidents.length === 0 ? (
-            <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-6 text-center text-xs text-zinc-500">
+            <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-6 text-center text-xs text-[#52565E]">
               Sin incidencias registradas.
             </div>
           ) : (
@@ -231,21 +231,21 @@ export function AlmacenIncidenciasClient({
                 key={inc.id}
                 type="button"
                 onClick={() => selectIncident(inc)}
-                className={`w-full rounded-lg border p-3 text-left transition-colors cursor-pointer ${
+                className={`w-full rounded-none border p-3 text-left transition-colors cursor-pointer ${
                   selected?.id === inc.id
-                    ? 'border-[#FFEEC8] bg-[#FFEEC8]/10'
-                    : 'border-zinc-800 bg-[#0d0d10] hover:border-zinc-600'
+                    ? 'border-[#E5412D] bg-[#FFEEC8]/30'
+                    : 'border-black/10 bg-[#FFFFFF] hover:border-black/10'
                 }`}
               >
                 <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="text-[#FFEEC8]">{inc.code}</span>
-                  <span className={inc.blocksAvailability ? 'text-red-400' : 'text-zinc-500'}>
+                  <span className="text-[#E5412D]">{inc.code}</span>
+                  <span className={inc.blocksAvailability ? 'text-red-600' : 'text-[#52565E]'}>
                     {inc.blocksAvailability ? `BLOQUEA (${inc.affectedQty})` : 'NO BLOQUEA'}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-bold text-white">{inc.equipment.modelName}</div>
-                <p className="mt-0.5 line-clamp-2 text-[11px] text-zinc-400">{inc.description}</p>
-                <div className="mt-2 font-mono text-[10px] text-zinc-500">
+                <div className="mt-1 text-xs font-bold text-[#050609]">{inc.equipment.modelName}</div>
+                <p className="mt-0.5 line-clamp-2 text-[11px] text-[#52565E]">{inc.description}</p>
+                <div className="mt-2 font-mono text-[10px] text-[#52565E]">
                   {inc.status} · {inc.severity} · {inc.imageMarkersJson.length} marcas
                 </div>
               </button>
@@ -255,16 +255,16 @@ export function AlmacenIncidenciasClient({
 
         {/* Detail View (Filmo 06.png parity) */}
         {selected && (
-          <section className="space-y-5 rounded-lg border border-zinc-800 bg-[#0d0d10] p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+          <section className="space-y-5 rounded-none border border-black/10 bg-[#FFFFFF] p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/10 pb-4">
               <div>
-                <span className="font-mono text-[10px] uppercase text-[#FFEEC8]">
+                <span className="font-mono text-[10px] uppercase text-[#E5412D]">
                   {selected.code} · {selected.detectedIn} · {selected.severity}
                 </span>
-                <h2 className="mt-0.5 text-lg font-bold text-white">{selected.equipment.modelName}</h2>
-                <p className="mt-1 text-xs text-zinc-400">{selected.description}</p>
+                <h2 className="mt-0.5 text-lg font-bold text-[#050609]">{selected.equipment.modelName}</h2>
+                <p className="mt-1 text-xs text-[#52565E]">{selected.description}</p>
               </div>
-              <label className="inline-flex items-center gap-2 rounded border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-[11px] text-zinc-200 cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 font-mono text-[11px] text-[#050609] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selected.blocksAvailability}
@@ -275,7 +275,7 @@ export function AlmacenIncidenciasClient({
                     )
                   }
                 />
-                <AlertTriangle className={`h-3.5 w-3.5 ${selected.blocksAvailability ? 'text-red-400' : 'text-zinc-500'}`} />
+                <AlertTriangle className={`h-3.5 w-3.5 ${selected.blocksAvailability ? 'text-red-600' : 'text-[#52565E]'}`} />
                 Bloquea disponibilidad
               </label>
             </div>
@@ -292,10 +292,10 @@ export function AlmacenIncidenciasClient({
                     onClick={() => void patchIncident({ id: selected.id, status: step }, `Estado cambiado a ${STEP_LABELS[step]}.`)}
                     className={`rounded border px-2 py-2 text-center font-mono text-[10px] transition-colors cursor-pointer ${
                       selected.status === step
-                        ? 'border-[#FFEEC8] bg-[#FFEEC8] font-bold text-black'
+                        ? 'border-[#E5412D] bg-[#050609] font-bold text-[#FFFFFF]'
                         : isDone
-                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                          : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600'
+                          ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/10'
                     }`}
                   >
                     {idx + 1}. {STEP_LABELS[step]}
@@ -305,9 +305,9 @@ export function AlmacenIncidenciasClient({
             </div>
 
             {/* Costs Panel (Integer Cents) */}
-            <div className="rounded border border-zinc-800 bg-zinc-950 p-4">
+            <div className="rounded-[2px] border border-black/10 bg-[#F9F9F9] p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-mono text-[11px] uppercase text-zinc-300">Costes de reparación (céntimos enteros)</h3>
+                <h3 className="font-mono text-[11px] uppercase text-[#050609]/90">Costes de reparación (importes exactos en euros)</h3>
                 <button
                   type="button"
                   onClick={() =>
@@ -322,38 +322,38 @@ export function AlmacenIncidenciasClient({
                       'Costes de incidencia guardados.',
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded bg-[#E5412D] px-3 py-1 font-mono text-[11px] text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-[2px] bg-[#E5412D] px-3 py-1 font-mono text-[11px] text-[#FFFFFF] cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   Guardar costes
                 </button>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
-                <label className="text-[11px] text-zinc-400">
+                <label className="text-[11px] text-[#52565E]">
                   Coste estimado (€)
                   <input
                     value={costs.est}
                     onChange={(e) => setDraftCosts({ ...costs, est: e.target.value })}
-                    className="mt-1 h-8 w-full rounded border border-zinc-700 bg-zinc-900 px-2 font-mono text-xs text-white"
+                    className="mt-1 h-8 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]"
                   />
                 </label>
-                <label className="text-[11px] text-zinc-400">
+                <label className="text-[11px] text-[#52565E]">
                   Coste real (€)
                   <input
                     value={costs.act}
                     onChange={(e) => setDraftCosts({ ...costs, act: e.target.value })}
-                    className="mt-1 h-8 w-full rounded border border-zinc-700 bg-zinc-900 px-2 font-mono text-xs text-white"
+                    className="mt-1 h-8 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]"
                   />
                 </label>
-                <label className="text-[11px] text-zinc-400">
+                <label className="text-[11px] text-[#52565E]">
                   Cargo cliente (€)
                   <input
                     value={costs.bill}
                     onChange={(e) => setDraftCosts({ ...costs, bill: e.target.value })}
-                    className="mt-1 h-8 w-full rounded border border-zinc-700 bg-zinc-900 px-2 font-mono text-xs text-white"
+                    className="mt-1 h-8 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]"
                   />
                 </label>
-                <label className="mt-5 flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                <label className="mt-5 flex items-center gap-2 text-xs text-[#050609]/90 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={costs.charge}
@@ -365,13 +365,13 @@ export function AlmacenIncidenciasClient({
             </div>
 
             {/* Interactive Click-to-Place Photo Marker Editor */}
-            <div className="space-y-3 rounded border border-zinc-800 bg-zinc-950 p-4">
+            <div className="space-y-3 rounded-[2px] border border-black/10 bg-[#F9F9F9] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#FFEEC8]">
+                <h3 className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase text-[#E5412D]">
                   <MapPin className="h-3.5 w-3.5" />
                   Anotaciones / Marcadores sobre foto ({selected.imageMarkersJson.length})
                 </h3>
-                <span className="font-mono text-[10px] text-zinc-500">
+                <span className="font-mono text-[10px] text-[#52565E]">
                   Haz clic en el recuadro para colocar un marcador (x%, y%)
                 </span>
               </div>
@@ -380,34 +380,53 @@ export function AlmacenIncidenciasClient({
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   placeholder="URL de foto o dejar vacío para lienzo de inspección"
-                  className="h-8 rounded border border-zinc-700 bg-zinc-900 px-2.5 text-xs text-white"
+                  className="h-8 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2.5 text-xs text-[#050609]"
                 />
                 <input
                   value={pendingNote}
                   onChange={(e) => setPendingNote(e.target.value)}
                   placeholder="Nota del próximo marcador"
-                  className="h-8 rounded border border-zinc-700 bg-zinc-900 px-2.5 text-xs text-white"
+                  className="h-8 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2.5 text-xs text-[#050609]"
                 />
               </div>
               <div
                 onClick={handleCanvasClick}
-                className="relative h-64 w-full overflow-hidden rounded border border-dashed border-zinc-600 bg-zinc-900 cursor-crosshair"
+                data-focus-pull-frame="true"
+                data-focused="true"
+                className="ear-focus-pull-frame group relative h-64 w-full overflow-hidden rounded-none border border-dashed border-black/15 bg-[#F9F9F9] cursor-crosshair"
               >
                 {photoUrl.startsWith('http') || photoUrl.startsWith('data:image/') ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={photoUrl} alt="Evidencia de daño" className="h-full w-full object-contain pointer-events-none" />
+                  <img src={photoUrl} alt="Evidencia de daño" className="ear-focus-media h-full w-full object-contain pointer-events-none" style={{ filter: 'none' }} />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center font-mono text-xs text-zinc-500 pointer-events-none">
+                  <div className="flex h-full w-full items-center justify-center font-mono text-xs text-[#52565E] pointer-events-none">
                     Lienzo de inspección del equipo — Haz clic para marcar zonas de daño
                   </div>
                 )}
+                <div aria-hidden="true" className="ear-focus-shade pointer-events-none absolute inset-0 bg-[#050609]/20" />
+                <div
+                  aria-hidden="true"
+                  className="ear-focus-reticle pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none"
+                >
+                  <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-[#FFEEC8]" />
+                  <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-[#FFEEC8]" />
+                  <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#FFEEC8]" />
+                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#FFEEC8]" />
+                  <span className="h-1 w-1 rounded-none bg-[#FFEEC8]" />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 top-2.5 rounded-[2px] border border-[#FFEEC8]/75 bg-[#050609]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFEEC8] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                >
+                  AF LOCK
+                </span>
                 {selected.imageMarkersJson.map((m, idx) => (
                   <div
                     key={`${m.x}-${m.y}-${idx}`}
                     style={{ left: `${m.x}%`, top: `${m.y}%` }}
                     title={m.note}
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-[#E5412D] font-mono text-[10px] font-bold text-white shadow"
+                    className="absolute -translate-x-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-[2px] border-2 border-white bg-[#E5412D] font-mono text-[10px] font-bold text-[#FFFFFF] shadow"
                   >
                     {idx + 1}
                   </div>
@@ -416,15 +435,15 @@ export function AlmacenIncidenciasClient({
               {selected.imageMarkersJson.length > 0 && (
                 <ul className="space-y-1 text-xs">
                   {selected.imageMarkersJson.map((m, idx) => (
-                    <li key={`${m.note}-${idx}`} className="flex items-center justify-between rounded bg-zinc-900 px-3 py-1.5">
-                      <span className="text-zinc-200">
-                        <strong className="font-mono text-[#FFEEC8]">#{idx + 1}</strong> ({m.x}%, {m.y}%) — {m.note}
+                    <li key={`${m.note}-${idx}`} className="flex items-center justify-between rounded-[2px] bg-[#F9F9F9] px-3 py-1.5">
+                      <span className="text-[#050609]">
+                        <strong className="font-mono text-[#E5412D]">#{idx + 1}</strong> ({m.x}%, {m.y}%) — {m.note}
                       </span>
                       <button
                         type="button"
                         onClick={() => removeMarker(idx)}
                         aria-label={`Eliminar marcador ${idx + 1}`}
-                        className="text-zinc-500 hover:text-red-400 cursor-pointer"
+                        className="text-[#52565E] hover:text-red-600 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -439,16 +458,16 @@ export function AlmacenIncidenciasClient({
 
       {/* Create Modal */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <form onSubmit={handleCreate} className="w-full max-w-lg space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4">
+          <form onSubmit={handleCreate} className="w-full max-w-lg space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white">Nueva Incidencia / Daño</h2>
-              <button type="button" onClick={() => setShowCreate(false)} className="text-zinc-400 cursor-pointer"><X className="h-5 w-5" /></button>
+              <h2 className="text-base font-bold text-[#050609]">Nueva Incidencia / Daño</h2>
+              <button type="button" onClick={() => setShowCreate(false)} className="text-[#52565E] cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Equipo
-                <select value={eqId} onChange={(e) => setEqId(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white">
+                <select value={eqId} onChange={(e) => setEqId(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]">
                   {equipmentOptions.map((eq) => (
                     <option key={eq.id} value={eq.id}>
                       {eq.modelName} {eq.sku ? `(${eq.sku})` : ''}
@@ -456,43 +475,43 @@ export function AlmacenIncidenciasClient({
                   ))}
                 </select>
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Severidad
-                <select value={severity} onChange={(e) => setSeverity(e.target.value as typeof severity)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white">
+                <select value={severity} onChange={(e) => setSeverity(e.target.value as typeof severity)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]">
                   <option value="LOW">LOW</option>
                   <option value="MEDIUM">MEDIUM</option>
                   <option value="HIGH">HIGH</option>
                   <option value="CRITICAL">CRITICAL</option>
                 </select>
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Detectado en
-                <select value={detectedIn} onChange={(e) => setDetectedIn(e.target.value as typeof detectedIn)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white">
+                <select value={detectedIn} onChange={(e) => setDetectedIn(e.target.value as typeof detectedIn)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]">
                   <option value="DELIVERY">DELIVERY</option>
                   <option value="RETURN">RETURN</option>
                   <option value="WAREHOUSE">WAREHOUSE</option>
                 </select>
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Unidades afectadas
-                <input type="number" min={1} value={affectedQty} onChange={(e) => setAffectedQty(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input type="number" min={1} value={affectedQty} onChange={(e) => setAffectedQty(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Coste estimado (€)
-                <input value={estEur} onChange={(e) => setEstEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input value={estEur} onChange={(e) => setEstEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Descripción *
-                <textarea required rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded border border-zinc-700 bg-zinc-950 p-2.5 text-white" />
+                <textarea required rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] p-2.5 text-[#050609]" />
               </label>
-              <label className="col-span-2 flex items-center gap-2 text-xs text-zinc-300">
+              <label className="col-span-2 flex items-center gap-2 text-xs text-[#050609]/90">
                 <input type="checkbox" checked={blocksNew} onChange={(e) => setBlocksNew(e.target.checked)} />
-                Bloquear disponibilidad en el motor Sweep-Line
+                Bloquear disponibilidad en el motor de disponibilidad
               </label>
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setShowCreate(false)} className="rounded border border-zinc-700 px-4 py-2 text-xs text-zinc-300 cursor-pointer">Cancelar</button>
-              <button type="submit" className="rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white cursor-pointer">Registrar</button>
+              <button type="button" onClick={() => setShowCreate(false)} className="rounded-[2px] border border-black/10 px-4 py-2 text-xs text-[#050609]/90 cursor-pointer">Cancelar</button>
+              <button type="submit" className="rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer">Registrar</button>
             </div>
           </form>
         </div>

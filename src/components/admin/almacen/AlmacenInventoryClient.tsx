@@ -144,7 +144,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
   }
 
   async function refreshItems() {
-    const res = await fetch('/api/admin/almacen/items', { cache: 'no-store' });
+    const res = await fetch('/api/admin/almacen/items', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     const data = await res.json();
     if (data?.ok && Array.isArray(data.items)) {
       setItems(data.items);
@@ -284,37 +284,37 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
   return (
     <div className="space-y-6 p-4 sm:p-6">
       {/* Header + Nav sub-tabs */}
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between print:hidden">
+      <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between print:hidden">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-2 · Almacén Soberano (Paridad Filmo · 0 €/mes)
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5412D]">
+            Sala de Almacén · Operación Propia
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">
             Almacén QR, Inventario & Amortización
-          </h1>
+          </h2>
           <AlmacenSubNav active="inventario" />
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => void openBatchQrModal()}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-[#FFEEC8]/50 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 text-xs font-medium text-[#050609] hover:border-[#E5412D]/40 cursor-pointer"
           >
-            <Printer className="h-4 w-4 text-[#FFEEC8]" />
+            <Printer className="h-4 w-4 text-[#E5412D]" />
             Imprimir QR lote ({selectedIds.size > 0 ? selectedIds.size : filtered.length})
           </button>
           <button
             type="button"
             onClick={() => void startCameraScanner()}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-[#FFEEC8]/50 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 py-2 text-xs font-medium text-[#050609] hover:border-[#E5412D]/40 cursor-pointer"
           >
-            <Camera className="h-4 w-4 text-[#FFEEC8]" />
+            <Camera className="h-4 w-4 text-[#E5412D]" />
             Escanear QR
           </button>
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#c93624] cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#c93624] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Nuevo equipo
@@ -326,8 +326,8 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
         <div
           className={`flex items-center justify-between rounded border px-4 py-2.5 text-sm print:hidden ${
             feedback.kind === 'ok'
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-red-500/40 bg-red-500/10 text-red-200'
+              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800'
+              : 'border-red-500/40 bg-red-50 text-red-800'
           }`}
         >
           <span>{feedback.text}</span>
@@ -347,8 +347,8 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
               onClick={() => setFilterPill(pill.id)}
               className={`rounded px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                 filterPill === pill.id
-                  ? 'bg-[#FFEEC8] font-semibold text-black'
-                  : 'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600'
+                  ? 'bg-[#050609] font-semibold text-[#FFFFFF]'
+                  : 'border border-black/10 bg-[#F9F9F9] text-[#FFFFFF]/90 hover:border-black/10'
               }`}
             >
               {pill.label}
@@ -356,30 +356,30 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded border border-zinc-800 bg-zinc-950 p-0.5 font-mono text-xs">
+          <div className="inline-flex rounded-[2px] border border-black/10 bg-[#F9F9F9] p-0.5 font-mono text-xs">
             <button
               type="button"
               onClick={() => setViewTab('INVENTORY')}
-              className={`rounded px-2.5 py-1 cursor-pointer ${viewTab === 'INVENTORY' ? 'bg-zinc-800 text-white' : 'text-zinc-400'}`}
+              className={`rounded px-2.5 py-1 cursor-pointer ${viewTab === 'INVENTORY' ? 'bg-[#EFEFEF] text-[#050609]' : 'text-[#52565E]'}`}
             >
               Operativa
             </button>
             <button
               type="button"
               onClick={() => setViewTab('AMORTIZACION')}
-              className={`rounded px-2.5 py-1 cursor-pointer ${viewTab === 'AMORTIZACION' ? 'bg-zinc-800 text-white' : 'text-zinc-400'}`}
+              className={`rounded px-2.5 py-1 cursor-pointer ${viewTab === 'AMORTIZACION' ? 'bg-[#EFEFEF] text-[#050609]' : 'text-[#52565E]'}`}
             >
               Amortización / Costes
             </button>
           </div>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#52565E]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar modelo, SKU, serie, QR..."
-              className="h-9 w-60 rounded border border-zinc-800 bg-zinc-950 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFEEC8] focus:outline-none"
+              className="h-9 w-60 rounded-[2px] border border-black/10 bg-[#F9F9F9] pl-8 pr-3 text-xs text-[#050609] placeholder:text-[#52565E] focus:border-[#E5412D] focus:outline-none"
             />
           </div>
         </div>
@@ -387,9 +387,9 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {/* Main Split: Table + Right Detail Panel (Filmo 02.png parity) */}
       <div className={`grid gap-4 print:hidden ${activeItem ? 'xl:grid-cols-[1fr_360px]' : 'grid-cols-1'}`}>
-        <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
+        <div className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
           <table className="w-full min-w-[820px] text-left text-xs">
-            <thead className="border-b border-zinc-800 bg-zinc-950 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+            <thead className="border-b border-black/10 bg-[#F9F9F9] font-mono text-[11px] uppercase tracking-wider text-[#52565E]">
               {viewTab === 'INVENTORY' ? (
                 <tr>
                   <th className="w-10 px-3 py-3">
@@ -428,11 +428,11 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                 </tr>
               )}
             </thead>
-            <tbody className="divide-y divide-zinc-800/70">
+            <tbody className="divide-y divide-black/10">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-zinc-400">
-                    <Package className="mx-auto mb-2 h-6 w-6 text-zinc-600" />
+                  <td colSpan={8} className="px-4 py-10 text-center text-[#52565E]">
+                    <Package className="mx-auto mb-2 h-6 w-6 text-[#52565E]" />
                     Sin equipos que coincidan. Pulsa <strong>Nuevo equipo</strong> para registrar tu inventario propio.
                   </td>
                 </tr>
@@ -443,7 +443,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                     <tr
                       key={item.id}
                       onClick={() => setActiveItem(item)}
-                      className={`cursor-pointer transition-colors ${isActive ? 'bg-[#FFEEC8]/10' : 'hover:bg-zinc-900/60'}`}
+                      className={`cursor-pointer transition-colors ${isActive ? 'bg-[#FFEEC8]/30' : 'hover:bg-[#F9F9F9]'}`}
                     >
                       <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
                         <input
@@ -454,37 +454,37 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                         />
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-medium text-white">{item.modelName}</div>
-                        <div className="font-mono text-[11px] text-zinc-400">
+                        <div className="font-medium text-[#050609]">{item.modelName}</div>
+                        <div className="font-mono text-[11px] text-[#52565E]">
                           SN: {item.serialNumber} {item.sku ? `· SKU: ${item.sku}` : ''}
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="font-mono text-[11px] text-zinc-300">{item.category}</span>
-                        <div className="text-[11px] text-zinc-500">
+                        <span className="font-mono text-[11px] text-[#050609]/90">{item.category}</span>
+                        <div className="text-[11px] text-[#52565E]">
                           {item.isSerialized ? 'Serializado' : 'Bulk'}
                         </div>
                       </td>
                       <td className="px-4 py-3 font-mono">
-                        <span className="text-white">{Math.max(0, item.quantityTotal - item.openIncidentsQty)}</span>
-                        <span className="text-zinc-500"> / {item.quantityTotal}</span>
+                        <span className="text-[#050609]">{Math.max(0, item.quantityTotal - item.openIncidentsQty)}</span>
+                        <span className="text-[#52565E]"> / {item.quantityTotal}</span>
                         {item.openIncidentsQty > 0 && (
-                          <span className="ml-1.5 inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] text-red-300">
+                          <span className="ml-1.5 inline-flex items-center gap-1 rounded-[2px] bg-red-50 px-1.5 py-0.5 text-[10px] text-red-700">
                             <AlertTriangle className="h-3 w-3" /> -{item.openIncidentsQty}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 font-mono text-zinc-300">
+                      <td className="px-4 py-3 font-mono text-[#050609]/90">
                         -{item.bufferBeforeHours}h / +{item.bufferAfterHours}h
                       </td>
-                      <td className="px-4 py-3 font-mono text-[#FFEEC8]">{formatEur(item.dailyRateCents)}</td>
+                      <td className="px-4 py-3 font-mono text-[#E5412D]">{formatEur(item.dailyRateCents)}</td>
                       <td className="px-4 py-3">
                         {item.openIncidentsQty > 0 ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-[2px] bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-800">
                             <Wrench className="h-3 w-3" /> INCIDENCIA
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-[2px] bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-700">
                             <CheckCircle2 className="h-3 w-3" /> {item.condition}
                           </span>
                         )}
@@ -493,9 +493,9 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                         <button
                           type="button"
                           onClick={() => void openQrModal(item)}
-                          className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-[#FFEEC8] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[11px] text-[#050609] hover:border-[#E5412D] cursor-pointer"
                         >
-                          <QrCode className="h-3.5 w-3.5 text-[#FFEEC8]" />
+                          <QrCode className="h-3.5 w-3.5 text-[#E5412D]" />
                           QR
                         </button>
                       </td>
@@ -507,7 +507,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                   <tr
                     key={item.id}
                     onClick={() => setActiveItem(item)}
-                    className="cursor-pointer font-mono hover:bg-zinc-900/60"
+                    className="cursor-pointer font-mono hover:bg-[#F9F9F9]"
                   >
                     <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}>
                       <input
@@ -518,50 +518,50 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                       />
                     </td>
                     <td className="px-4 py-3 font-sans">
-                      <div className="font-medium text-white">{item.modelName}</div>
-                      <div className="font-mono text-[11px] text-zinc-500">{item.serialNumber}</div>
+                      <div className="font-medium text-[#050609]">{item.modelName}</div>
+                      <div className="font-mono text-[11px] text-[#52565E]">{item.serialNumber}</div>
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">{item.usefulLifeMonths ?? '—'} meses</td>
-                    <td className="px-4 py-3 text-white">{formatEur(item.costCents)}</td>
-                    <td className="px-4 py-3 text-[#FFEEC8]">
+                    <td className="px-4 py-3 text-[#050609]/90">{item.usefulLifeMonths ?? '—'} meses</td>
+                    <td className="px-4 py-3 text-[#050609]">{formatEur(item.costCents)}</td>
+                    <td className="px-4 py-3 text-[#E5412D]">
                       {formatEur(item.depreciation?.monthlyDepreciationCents)}
                     </td>
-                    <td className="px-4 py-3 text-zinc-300">
+                    <td className="px-4 py-3 text-[#050609]/90">
                       {formatEur(item.depreciation?.accumulatedDepreciationCents)}
                     </td>
-                    <td className="px-4 py-3 text-emerald-300">
+                    <td className="px-4 py-3 text-emerald-700">
                       {formatEur(item.depreciation?.netBookValueCents)}
                     </td>
-                    <td className="px-4 py-3 text-zinc-400">{formatEur(item.residualValueCents)}</td>
+                    <td className="px-4 py-3 text-[#52565E]">{formatEur(item.residualValueCents)}</td>
                   </tr>
                 ))
               )}
             </tbody>
             {filtered.length > 0 && (
-              <tfoot className="border-t border-zinc-700 bg-zinc-950 font-mono text-xs text-white">
+              <tfoot className="border-t border-black/10 bg-[#F9F9F9] font-mono text-xs text-[#050609]">
                 {viewTab === 'INVENTORY' ? (
                   <tr>
-                    <td colSpan={3} className="px-4 py-3 text-zinc-400">
+                    <td colSpan={3} className="px-4 py-3 text-[#52565E]">
                       TOTALES ({filtered.length} referencias)
                     </td>
                     <td className="px-4 py-3">
                       {totals.availableUnits} / {totals.totalUnits} uds
                     </td>
-                    <td className="px-4 py-3 text-zinc-500">—</td>
-                    <td className="px-4 py-3 text-[#FFEEC8]">{formatEur(totals.dailyCatalogCents)}/día</td>
-                    <td colSpan={2} className="px-4 py-3 text-right text-zinc-500">
+                    <td className="px-4 py-3 text-[#52565E]">—</td>
+                    <td className="px-4 py-3 text-[#E5412D]">{formatEur(totals.dailyCatalogCents)}/día</td>
+                    <td colSpan={2} className="px-4 py-3 text-right text-[#52565E]">
                       Catálogo total bruto
                     </td>
                   </tr>
                 ) : (
                   <tr>
-                    <td colSpan={3} className="px-4 py-3 text-zinc-400">
+                    <td colSpan={3} className="px-4 py-3 text-[#52565E]">
                       TOTALES ({filtered.length} equipos)
                     </td>
                     <td className="px-4 py-3">{formatEur(totals.costCents)}</td>
-                    <td className="px-4 py-3 text-[#FFEEC8]">{formatEur(totals.monthlyCents)}</td>
+                    <td className="px-4 py-3 text-[#E5412D]">{formatEur(totals.monthlyCents)}</td>
                     <td className="px-4 py-3">{formatEur(totals.accumulatedCents)}</td>
-                    <td className="px-4 py-3 text-emerald-300">{formatEur(totals.netBookCents)}</td>
+                    <td className="px-4 py-3 text-emerald-700">{formatEur(totals.netBookCents)}</td>
                     <td className="px-4 py-3">—</td>
                   </tr>
                 )}
@@ -572,14 +572,14 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
         {/* Right Detail Panel (Filmo 02.png parity) */}
         {activeItem && (
-          <aside className="space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-4 text-xs">
-            <div className="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3">
+          <aside className="space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-4 text-xs">
+            <div className="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#FFEEC8]">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#E5412D]">
                   {activeItem.category} · {activeItem.isSerialized ? 'SERIALIZADO' : 'BULK'}
                 </p>
-                <h2 className="mt-0.5 text-base font-bold text-white">{activeItem.modelName}</h2>
-                <p className="font-mono text-[11px] text-zinc-400">
+                <h2 className="mt-0.5 text-base font-bold text-[#050609]">{activeItem.modelName}</h2>
+                <p className="font-mono text-[11px] text-[#52565E]">
                   {activeItem.sku ?? 'SIN SKU'} · {activeItem.qrCode ?? activeItem.serialNumber}
                 </p>
               </div>
@@ -587,47 +587,47 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                 type="button"
                 onClick={() => setActiveItem(null)}
                 aria-label="Cerrar ficha"
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                className="text-[#52565E] hover:text-[#050609] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-              <div className="rounded bg-zinc-950 p-2.5">
-                <span className="block text-zinc-500">Stock operativo</span>
-                <span className="text-sm font-bold text-white">
+              <div className="rounded-[2px] bg-[#F9F9F9] p-2.5">
+                <span className="block text-[#52565E]">Stock operativo</span>
+                <span className="text-sm font-bold text-[#050609]">
                   {Math.max(0, activeItem.quantityTotal - activeItem.openIncidentsQty)} / {activeItem.quantityTotal}
                 </span>
               </div>
-              <div className="rounded bg-zinc-950 p-2.5">
-                <span className="block text-zinc-500">Tarifa día</span>
-                <span className="text-sm font-bold text-[#FFEEC8]">{formatEur(activeItem.dailyRateCents)}</span>
+              <div className="rounded-[2px] bg-[#F9F9F9] p-2.5">
+                <span className="block text-[#52565E]">Tarifa día</span>
+                <span className="text-sm font-bold text-[#E5412D]">{formatEur(activeItem.dailyRateCents)}</span>
               </div>
-              <div className="rounded bg-zinc-950 p-2.5">
-                <span className="block text-zinc-500">Peso / Potencia</span>
-                <span className="text-white">
+              <div className="rounded-[2px] bg-[#F9F9F9] p-2.5">
+                <span className="block text-[#52565E]">Peso / Potencia</span>
+                <span className="text-[#050609]">
                   {activeItem.weightKg ?? '—'} kg · {activeItem.powerWatts ?? '—'} W
                 </span>
               </div>
-              <div className="rounded bg-zinc-950 p-2.5">
-                <span className="block text-zinc-500">Buffers</span>
-                <span className="text-white">
+              <div className="rounded-[2px] bg-[#F9F9F9] p-2.5">
+                <span className="block text-[#52565E]">Buffers</span>
+                <span className="text-[#050609]">
                   -{activeItem.bufferBeforeHours}h / +{activeItem.bufferAfterHours}h
                 </span>
               </div>
             </div>
 
-            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+            <div className="space-y-1.5 border-t border-black/10 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
                 Accesorios incluidos ({activeItem.accessories.length})
               </h3>
               {activeItem.accessories.length === 0 ? (
-                <p className="text-zinc-500">Sin accesorios declarados.</p>
+                <p className="text-[#52565E]">Sin accesorios declarados.</p>
               ) : (
-                <ul className="space-y-1 text-zinc-300">
+                <ul className="space-y-1 text-[#050609]/90">
                   {activeItem.accessories.map((acc) => (
-                    <li key={acc} className="rounded bg-zinc-950 px-2 py-1">
+                    <li key={acc} className="rounded-[2px] bg-[#F9F9F9] px-2 py-1">
                       • {acc}
                     </li>
                   ))}
@@ -635,18 +635,18 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
               )}
             </div>
 
-            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+            <div className="space-y-1.5 border-t border-black/10 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
                 Alternativas ({activeItem.alternatives.length})
               </h3>
               {activeItem.alternatives.length === 0 ? (
-                <p className="text-zinc-500">Sin equipos alternativos configurados.</p>
+                <p className="text-[#52565E]">Sin equipos alternativos configurados.</p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {activeItem.alternatives.map((alt) => (
                     <span
                       key={alt}
-                      className="rounded border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-2 py-0.5 font-mono text-[11px] text-[#FFEEC8]"
+                      className="rounded-[2px] border border-[#E5412D]/25 bg-[#FFEEC8]/30 px-2 py-0.5 font-mono text-[11px] text-[#E5412D]"
                     >
                       {alt}
                     </span>
@@ -655,11 +655,11 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
               )}
             </div>
 
-            <div className="space-y-1.5 border-t border-zinc-800 pt-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+            <div className="space-y-1.5 border-t border-black/10 pt-3">
+              <h3 className="font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
                 Checklist salida ({activeItem.checklistOut.length})
               </h3>
-              <ul className="space-y-1 text-zinc-400">
+              <ul className="space-y-1 text-[#52565E]">
                 {activeItem.checklistOut.map((c) => (
                   <li key={c}>☐ {c}</li>
                 ))}
@@ -667,21 +667,21 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
             </div>
 
             {activeItem.depreciation && (
-              <div className="rounded border border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px]">
-                <div className="mb-1 text-[10px] uppercase text-zinc-500">Amortización lineal</div>
+              <div className="rounded-[2px] border border-black/10 bg-[#F9F9F9] p-3 font-mono text-[11px]">
+                <div className="mb-1 text-[10px] uppercase text-[#52565E]">Amortización lineal</div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-400">Coste</span>
-                  <span className="text-white">{formatEur(activeItem.depreciation.costCents)}</span>
+                  <span className="text-[#52565E]">Coste</span>
+                  <span className="text-[#050609]">{formatEur(activeItem.depreciation.costCents)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-400">Cuota mensual</span>
-                  <span className="text-[#FFEEC8]">
+                  <span className="text-[#52565E]">Cuota mensual</span>
+                  <span className="text-[#E5412D]">
                     {formatEur(activeItem.depreciation.monthlyDepreciationCents)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-400">Valor neto</span>
-                  <span className="text-emerald-300">
+                  <span className="text-[#52565E]">Valor neto</span>
+                  <span className="text-emerald-700">
                     {formatEur(activeItem.depreciation.netBookValueCents)}
                   </span>
                 </div>
@@ -691,7 +691,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
             <button
               type="button"
               onClick={() => void openQrModal(activeItem)}
-              className="flex w-full items-center justify-center gap-2 rounded bg-[#E5412D] px-3 py-2 font-semibold text-white hover:bg-[#c93624] cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-3 py-2 font-semibold text-[#FFFFFF] hover:bg-[#c93624] cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
               Etiqueta QR imprimible
@@ -702,33 +702,33 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {/* Modal Crear Equipo */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 print:hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4 print:hidden">
           <form
             onSubmit={handleCreateItem}
-            className="w-full max-w-xl space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6"
+            className="w-full max-w-xl space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-6"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white">Registrar equipo</h2>
-              <button type="button" onClick={() => setShowCreate(false)} className="text-zinc-400 hover:text-white cursor-pointer">
+              <h2 className="text-lg font-bold text-[#050609]">Registrar equipo</h2>
+              <button type="button" onClick={() => setShowCreate(false)} className="text-[#52565E] hover:text-[#050609] cursor-pointer">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Modelo *
-                <input required value={modelName} onChange={(e) => setModelName(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input required value={modelName} onChange={(e) => setModelName(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Número de serie *
-                <input required value={serialNumber} onChange={(e) => setSerialNumber(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input required value={serialNumber} onChange={(e) => setSerialNumber(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 SKU (opcional)
-                <input value={sku} onChange={(e) => setSku(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input value={sku} onChange={(e) => setSku(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Categoría
-                <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white">
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]">
                   <option value="SOUND_PA">SOUND_PA</option>
                   <option value="MIXER">MIXER</option>
                   <option value="MICROPHONE">MICROPHONE</option>
@@ -739,52 +739,52 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                   <option value="OTHER">OTHER</option>
                 </select>
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Cantidad total
-                <input type="number" min={1} value={quantityTotal} onChange={(e) => setQuantityTotal(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input type="number" min={1} value={quantityTotal} onChange={(e) => setQuantityTotal(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Stock mínimo
-                <input type="number" min={0} value={minStock} onChange={(e) => setMinStock(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input type="number" min={0} value={minStock} onChange={(e) => setMinStock(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Buffer antes (h)
-                <input type="number" min={0} value={bufferBeforeHours} onChange={(e) => setBufferBeforeHours(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input type="number" min={0} value={bufferBeforeHours} onChange={(e) => setBufferBeforeHours(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Buffer después (h)
-                <input type="number" min={0} value={bufferAfterHours} onChange={(e) => setBufferAfterHours(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input type="number" min={0} value={bufferAfterHours} onChange={(e) => setBufferAfterHours(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Tarifa día (€)
-                <input value={dailyRateEur} onChange={(e) => setDailyRateEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input value={dailyRateEur} onChange={(e) => setDailyRateEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Coste compra (€)
-                <input value={costEur} onChange={(e) => setCostEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input value={costEur} onChange={(e) => setCostEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Vida útil (meses)
-                <input type="number" min={1} value={usefulLifeMonths} onChange={(e) => setUsefulLifeMonths(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white font-mono" />
+                <input type="number" min={1} value={usefulLifeMonths} onChange={(e) => setUsefulLifeMonths(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609] font-mono" />
               </label>
-              <label className="mt-5 flex items-center gap-2 text-xs text-zinc-300">
+              <label className="mt-5 flex items-center gap-2 text-xs text-[#050609]/90">
                 <input type="checkbox" checked={isSerialized} onChange={(e) => setIsSerialized(e.target.checked)} />
                 Control serializado / QR individual
               </label>
-              <label className="text-xs text-zinc-300 sm:col-span-2">
+              <label className="text-xs text-[#050609]/90 sm:col-span-2">
                 Accesorios (separados por comas)
-                <input value={accessoriesText} onChange={(e) => setAccessoriesText(e.target.value)} placeholder="Cable PowerCON, Funda acolchada, Soporte" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input value={accessoriesText} onChange={(e) => setAccessoriesText(e.target.value)} placeholder="Cable PowerCON, Funda acolchada, Soporte" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300 sm:col-span-2">
+              <label className="text-xs text-[#050609]/90 sm:col-span-2">
                 Equipos alternativos (separados por comas)
-                <input value={alternativesText} onChange={(e) => setAlternativesText(e.target.value)} placeholder="EV Evolve 50, LD Maui 28 G3" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input value={alternativesText} onChange={(e) => setAlternativesText(e.target.value)} placeholder="EV Evolve 50, LD Maui 28 G3" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowCreate(false)} className="rounded border border-zinc-700 px-4 py-2 text-xs text-zinc-300 cursor-pointer">
+              <button type="button" onClick={() => setShowCreate(false)} className="rounded-[2px] border border-black/10 px-4 py-2 text-xs text-[#050609]/90 cursor-pointer">
                 Cancelar
               </button>
-              <button type="submit" disabled={saving} className="rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#c93624] cursor-pointer">
+              <button type="submit" disabled={saving} className="rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#c93624] cursor-pointer">
                 {saving ? 'Guardando...' : 'Guardar con QR'}
               </button>
             </div>
@@ -794,21 +794,44 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {/* Modal QR Imprimible Individual */}
       {qrPreview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 print:static print:bg-white">
-          <div className="w-full max-w-sm rounded-lg border border-zinc-700 bg-white p-6 text-center text-black print:border-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4 print:static print:bg-white">
+          <div className="w-full max-w-sm rounded-none border border-black/10 bg-white p-6 text-center text-[#080807] print:border-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#52565E]">
               Productora EAR · Etiqueta de Activo
             </p>
             <h3 className="mt-1 text-base font-bold">{qrPreview.item.modelName}</h3>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qrPreview.dataUrl} alt={`QR ${qrPreview.item.qrCode ?? qrPreview.item.serialNumber}`} className="mx-auto my-3 h-52 w-52" />
+            <div
+              data-focus-pull-frame="true"
+              data-focused="true"
+              className="ear-focus-pull-frame group relative mx-auto my-3 flex h-56 w-56 items-center justify-center overflow-hidden rounded-none border border-black/10 bg-[#FFFFFF]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qrPreview.dataUrl} alt={`QR ${qrPreview.item.qrCode ?? qrPreview.item.serialNumber}`} className="ear-focus-media h-52 w-52" style={{ filter: 'none' }} />
+              <div aria-hidden="true" className="ear-focus-shade pointer-events-none absolute inset-0 bg-[#050609]/20 print:hidden" />
+              <div
+                aria-hidden="true"
+                className="ear-focus-reticle pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none print:hidden"
+              >
+                <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-[#FFEEC8]" />
+                <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-[#FFEEC8]" />
+                <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#FFEEC8]" />
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#FFEEC8]" />
+                <span className="h-1 w-1 rounded-none bg-[#FFEEC8]" />
+              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-2 rounded-[2px] border border-[#FFEEC8]/75 bg-[#050609]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFEEC8] opacity-0 transition-opacity duration-300 group-hover:opacity-100 print:hidden"
+              >
+                AF LOCK
+              </span>
+            </div>
             <p className="font-mono text-xs font-semibold">{qrPreview.item.qrCode ?? qrPreview.item.serialNumber}</p>
-            <p className="font-mono text-[11px] text-zinc-500">SN: {qrPreview.item.serialNumber} · {qrPreview.item.category}</p>
+            <p className="font-mono text-[11px] text-[#52565E]">SN: {qrPreview.item.serialNumber} · {qrPreview.item.category}</p>
             <div className="mt-5 flex justify-center gap-2 print:hidden">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded bg-black px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#050609] px-4 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
               >
                 <Printer className="h-4 w-4" />
                 Imprimir etiqueta
@@ -816,7 +839,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
               <button
                 type="button"
                 onClick={() => setQrPreview(null)}
-                className="rounded border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-700 cursor-pointer"
+                className="rounded-[2px] border border-zinc-300 px-4 py-2 text-xs font-medium text-zinc-700 cursor-pointer"
               >
                 Cerrar
               </button>
@@ -827,19 +850,19 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {/* Modal QR Imprimible en Lote (A4 / Térmica) */}
       {batchQrSheet && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/85 p-4 print:static print:bg-white print:p-0">
-          <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-zinc-700 bg-white p-6 text-black print:max-h-none print:max-w-none print:border-0">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#050609]/45 p-4 print:static print:bg-white print:p-0">
+          <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-none border border-black/10 bg-white p-6 text-[#080807] print:max-h-none print:max-w-none print:border-0">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3 print:hidden">
               <div>
                 <h2 className="text-base font-bold">Hoja de Etiquetas QR ({batchQrSheet.length})</h2>
-                <p className="text-xs text-zinc-600">Elige formato A4 (cuadrícula) o térmica (50×30mm apilada).</p>
+                <p className="text-xs text-[#52565E]">Elige formato A4 (cuadrícula) o térmica (50×30mm apilada).</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setPrintFormat('A4')}
                   className={`rounded border px-3 py-1.5 font-mono text-xs cursor-pointer ${
-                    printFormat === 'A4' ? 'border-black bg-black text-white' : 'border-zinc-300 text-zinc-700'
+                    printFormat === 'A4' ? 'border-black bg-[#050609] text-[#FFFFFF]' : 'border-zinc-300 text-zinc-700'
                   }`}
                 >
                   A4
@@ -848,7 +871,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                   type="button"
                   onClick={() => setPrintFormat('THERMAL')}
                   className={`rounded border px-3 py-1.5 font-mono text-xs cursor-pointer ${
-                    printFormat === 'THERMAL' ? 'border-black bg-black text-white' : 'border-zinc-300 text-zinc-700'
+                    printFormat === 'THERMAL' ? 'border-black bg-[#050609] text-[#FFFFFF]' : 'border-zinc-300 text-zinc-700'
                   }`}
                 >
                   Térmica
@@ -856,7 +879,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded bg-[#E5412D] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 py-1.5 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
                 >
                   <Printer className="h-4 w-4" />
                   Imprimir
@@ -864,7 +887,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                 <button
                   type="button"
                   onClick={() => setBatchQrSheet(null)}
-                  className="rounded border border-zinc-300 px-3 py-1.5 text-xs text-zinc-700 cursor-pointer"
+                  className="rounded-[2px] border border-zinc-300 px-3 py-1.5 text-xs text-zinc-700 cursor-pointer"
                 >
                   Cerrar
                 </button>
@@ -884,7 +907,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                     printFormat === 'THERMAL' ? 'w-56' : ''
                   }`}
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#52565E]">
                     EAR OS · {item.category}
                   </span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -900,16 +923,16 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
 
       {/* Modal Lector QR Cámara + Fallback */}
       {showScanner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 print:hidden">
-          <div className="w-full max-w-md space-y-3 rounded-lg border border-zinc-700 bg-[#0d0d10] p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4 print:hidden">
+          <div className="w-full max-w-md space-y-3 rounded-none border border-black/10 bg-[#FFFFFF] p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white">Lector QR / Código de Barras</h3>
-              <button type="button" onClick={stopCameraScanner} className="text-zinc-400 hover:text-white cursor-pointer">
+              <h3 className="text-sm font-bold text-[#050609]">Lector QR / Código de Barras</h3>
+              <button type="button" onClick={stopCameraScanner} className="text-[#52565E] hover:text-[#050609] cursor-pointer">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <video ref={videoRef} playsInline muted className="h-56 w-full rounded bg-black object-cover" />
-            {scanResult && <p className="font-mono text-xs text-[#FFEEC8]">{scanResult}</p>}
+            <video ref={videoRef} playsInline muted className="h-56 w-full rounded-[2px] bg-black object-cover" />
+            {scanResult && <p className="font-mono text-xs text-[#E5412D]">{scanResult}</p>}
             <input
               type="text"
               placeholder="Fallback manual / lector USB (EAR-EQ-...)"
@@ -919,7 +942,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
                   stopCameraScanner();
                 }
               }}
-              className="h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-xs text-white"
+              className="h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-xs text-[#050609]"
             />
           </div>
         </div>

@@ -114,7 +114,7 @@ export function AlmacenConflictsClient({
       startsAt: new Date(startsAt).toISOString(),
       endsAt: new Date(endsAt).toISOString(),
     });
-    const res = await fetch(`/api/admin/almacen/availability?${qs.toString()}`, { cache: 'no-store' });
+    const res = await fetch(`/api/admin/almacen/availability?${qs.toString()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     const json = await res.json();
     if (json?.ok) {
       setData(json);
@@ -189,7 +189,7 @@ export function AlmacenConflictsClient({
     });
     const json = await res.json();
     if (res.ok && json?.ok) {
-      setFeedback({ kind: 'ok', text: `Subalquiler creado con ${supplierName} (TO_RECEIVE).` });
+      setFeedback({ kind: 'ok', text: `Subalquiler creado con ${supplierName} (pendiente de recepción).` });
       setActiveRow(null);
       setSelectedProvider(null);
       setProviderHits([]);
@@ -201,24 +201,24 @@ export function AlmacenConflictsClient({
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-2 · Sweep-Line Gantt + BD Privada ProviderFicha
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5412D]">
+            Calendario de Ocupación y Red Interna
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Conflictos, Shortages & Subalquileres</h1>
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">Conflictos, Shortages & Subalquileres</h2>
           <AlmacenSubNav active="conflictos" />
         </div>
         <div className="flex flex-wrap items-end gap-2">
-          <label className="text-[11px] text-zinc-400">
+          <label className="text-[11px] text-[#52565E]">
             Desde
-            <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="mt-1 block h-9 rounded border border-zinc-700 bg-zinc-950 px-2 font-mono text-xs text-white" />
+            <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="mt-1 block h-9 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]" />
           </label>
-          <label className="text-[11px] text-zinc-400">
+          <label className="text-[11px] text-[#52565E]">
             Hasta
-            <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 block h-9 rounded border border-zinc-700 bg-zinc-950 px-2 font-mono text-xs text-white" />
+            <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 block h-9 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 font-mono text-xs text-[#050609]" />
           </label>
-          <button type="button" onClick={() => void refreshOverview()} className="h-9 rounded bg-[#E5412D] px-4 font-mono text-xs font-semibold text-white cursor-pointer">
+          <button type="button" onClick={() => void refreshOverview()} className="h-9 rounded-[2px] bg-[#E5412D] px-4 font-mono text-xs font-semibold text-[#FFFFFF] cursor-pointer">
             Analizar ventana
           </button>
         </div>
@@ -226,23 +226,23 @@ export function AlmacenConflictsClient({
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-4">
-          <div className="font-mono text-[10px] uppercase text-zinc-400">Equipos monitorizados</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-white">{data.summary.totalItems}</div>
+        <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-4">
+          <div className="font-mono text-[10px] uppercase text-[#52565E]">Equipos monitorizados</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-[#050609]">{data.summary.totalItems}</div>
         </div>
-        <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-4">
-          <div className="font-mono text-[10px] uppercase text-zinc-400">Escaseces (shortages)</div>
-          <div className={`mt-1 font-mono text-2xl font-bold ${data.summary.shortageCount > 0 ? 'text-red-400' : 'text-emerald-300'}`}>
+        <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-4">
+          <div className="font-mono text-[10px] uppercase text-[#52565E]">Escaseces (shortages)</div>
+          <div className={`mt-1 font-mono text-2xl font-bold ${data.summary.shortageCount > 0 ? 'text-red-600' : 'text-emerald-700'}`}>
             {data.summary.shortageCount}
           </div>
         </div>
-        <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-4">
-          <div className="font-mono text-[10px] uppercase text-zinc-400">Incidencias bloqueantes</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-amber-300">{data.summary.activeIncidentsCount}</div>
+        <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-4">
+          <div className="font-mono text-[10px] uppercase text-[#52565E]">Incidencias bloqueantes</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-amber-800">{data.summary.activeIncidentsCount}</div>
         </div>
-        <div className="rounded-lg border border-zinc-800 bg-[#0d0d10] p-4">
-          <div className="font-mono text-[10px] uppercase text-zinc-400">Subalquileres activos</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-[#FFEEC8]">{data.summary.activeSubrentalsCount}</div>
+        <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-4">
+          <div className="font-mono text-[10px] uppercase text-[#52565E]">Subalquileres activos</div>
+          <div className="mt-1 font-mono text-2xl font-bold text-[#E5412D]">{data.summary.activeSubrentalsCount}</div>
         </div>
       </div>
 
@@ -250,8 +250,8 @@ export function AlmacenConflictsClient({
         <div
           className={`flex items-center justify-between rounded border px-4 py-2 text-xs ${
             feedback.kind === 'ok'
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-red-500/40 bg-red-500/10 text-red-200'
+              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800'
+              : 'border-red-500/40 bg-red-50 text-red-800'
           }`}
         >
           <span>{feedback.text}</span>
@@ -260,34 +260,34 @@ export function AlmacenConflictsClient({
       )}
 
       {/* Visual Gantt Timeline (Filmo 01.png parity) */}
-      <section className="overflow-hidden rounded-lg border border-zinc-800 bg-[#0d0d10]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-950 px-4 py-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-white">
-            <Calendar className="h-4 w-4 text-[#FFEEC8]" />
+      <section className="overflow-hidden rounded-none border border-black/10 bg-[#FFFFFF]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 bg-[#F9F9F9] px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#050609]">
+            <Calendar className="h-4 w-4 text-[#E5412D]" />
             Cronograma Gantt con Buffers & Solapes
           </div>
           <div className="flex items-center gap-2 font-mono text-[10px]">
-            <span className="inline-flex items-center gap-1 text-zinc-400">
-              <span className="h-2.5 w-2.5 rounded bg-emerald-500/80" /> Evento
+            <span className="inline-flex items-center gap-1 text-[#52565E]">
+              <span className="h-2.5 w-2.5 rounded-[2px] bg-emerald-500/80" /> Evento
             </span>
-            <span className="inline-flex items-center gap-1 text-zinc-400">
-              <span className="h-2.5 w-2.5 rounded bg-amber-500/40" /> Buffer
+            <span className="inline-flex items-center gap-1 text-[#52565E]">
+              <span className="h-2.5 w-2.5 rounded-[2px] bg-amber-500/40" /> Buffer
             </span>
-            <span className="inline-flex items-center gap-1 text-zinc-400">
-              <span className="h-2.5 w-2.5 rounded bg-red-500/90" /> Conflicto
+            <span className="inline-flex items-center gap-1 text-[#52565E]">
+              <span className="h-2.5 w-2.5 rounded-[2px] bg-red-500/90" /> Conflicto
             </span>
-            <div className="ml-2 inline-flex rounded border border-zinc-700">
+            <div className="ml-2 inline-flex rounded-[2px] border border-black/10">
               <button
                 type="button"
                 onClick={() => setGanttDays(7)}
-                className={`px-2 py-0.5 cursor-pointer ${ganttDays === 7 ? 'bg-[#FFEEC8] text-black' : 'text-zinc-400'}`}
+                className={`px-2 py-0.5 cursor-pointer ${ganttDays === 7 ? 'bg-[#050609] text-[#FFFFFF]' : 'text-[#52565E]'}`}
               >
                 7d
               </button>
               <button
                 type="button"
                 onClick={() => setGanttDays(14)}
-                className={`px-2 py-0.5 cursor-pointer ${ganttDays === 14 ? 'bg-[#FFEEC8] text-black' : 'text-zinc-400'}`}
+                className={`px-2 py-0.5 cursor-pointer ${ganttDays === 14 ? 'bg-[#050609] text-[#FFFFFF]' : 'text-[#52565E]'}`}
               >
                 14d
               </button>
@@ -297,8 +297,8 @@ export function AlmacenConflictsClient({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] border-collapse text-left text-[11px]">
             <thead>
-              <tr className="border-b border-zinc-800 bg-zinc-950/70 font-mono text-[10px] text-zinc-400">
-                <th className="sticky left-0 z-10 w-56 border-r border-zinc-800 bg-zinc-950 px-3 py-2">
+              <tr className="border-b border-black/10 bg-[#F9F9F9] font-mono text-[10px] text-[#52565E]">
+                <th className="sticky left-0 z-10 w-56 border-r border-black/10 bg-[#F9F9F9] px-3 py-2">
                   Equipo (stock)
                 </th>
                 {dayColumns.map((col) => {
@@ -306,8 +306,8 @@ export function AlmacenConflictsClient({
                   return (
                     <th
                       key={col.iso}
-                      className={`border-r border-zinc-800/60 px-1 py-2 text-center ${
-                        isToday ? 'bg-[#FFEEC8]/15 text-[#FFEEC8]' : ''
+                      className={`border-r border-black/10 px-1 py-2 text-center ${
+                        isToday ? 'bg-[#FFEEC8]/40 text-[#050609]' : ''
                       }`}
                     >
                       {col.label}
@@ -316,14 +316,14 @@ export function AlmacenConflictsClient({
                 })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-black/10">
               {data.rows.map((row) => {
                 const rowRes = reservations.filter((r) => r.equipmentId === row.equipmentId);
                 return (
-                  <tr key={row.equipmentId} className="hover:bg-zinc-900/40">
-                    <td className="sticky left-0 z-10 border-r border-zinc-800 bg-[#0d0d10] px-3 py-2">
-                      <div className="font-medium text-white truncate max-w-[200px]">{row.modelName}</div>
-                      <div className="font-mono text-[10px] text-zinc-500">
+                  <tr key={row.equipmentId} className="hover:bg-[#F9F9F9]">
+                    <td className="sticky left-0 z-10 border-r border-black/10 bg-[#FFFFFF] px-3 py-2">
+                      <div className="font-medium text-[#050609] truncate max-w-[200px]">{row.modelName}</div>
+                      <div className="font-mono text-[10px] text-[#52565E]">
                         Stock {row.availability.totalStock}
                         {row.availability.blockedByIncidentQty > 0
                           ? ` (-${row.availability.blockedByIncidentQty} roto)`
@@ -352,13 +352,13 @@ export function AlmacenConflictsClient({
                       return (
                         <td
                           key={col.iso}
-                          className={`border-r border-zinc-800/40 p-1 text-center font-mono ${
+                          className={`border-r border-black/10 p-1 text-center font-mono ${
                             isOver
-                              ? 'bg-red-500/30 font-bold text-red-200'
+                              ? 'bg-red-100 font-bold text-red-800'
                               : eventQty > 0
-                                ? 'bg-emerald-500/20 text-emerald-200'
+                                ? 'bg-emerald-100 text-emerald-900'
                                 : bufferOnly
-                                  ? 'bg-amber-500/15 text-amber-300'
+                                  ? 'bg-[#FFEEC8]/55 text-[#050609]'
                                   : ''
                           }`}
                         >
@@ -375,9 +375,9 @@ export function AlmacenConflictsClient({
       </section>
 
       {/* Shortages table */}
-      <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
+      <div className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
         <table className="w-full min-w-[820px] text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950 font-mono text-[11px] uppercase text-zinc-400">
+          <thead className="border-b border-black/10 bg-[#F9F9F9] font-mono text-[11px] uppercase text-[#52565E]">
             <tr>
               <th className="px-4 py-3">Equipo</th>
               <th className="px-4 py-3">Ocupación</th>
@@ -387,39 +387,39 @@ export function AlmacenConflictsClient({
               <th className="px-4 py-3 text-right">Acción</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/70">
+          <tbody className="divide-y divide-black/10">
             {data.rows.map((row) => {
               const a = row.availability;
               const pct = a.totalStock > 0 ? Math.min(100, Math.round(((a.peakCommittedQty + a.blockedByIncidentQty) / a.totalStock) * 100)) : 0;
               const hasConflict = a.minRemaining < 0 || a.shortfall > 0;
               return (
-                <tr key={row.equipmentId} className="hover:bg-zinc-900/60">
+                <tr key={row.equipmentId} className="hover:bg-[#F9F9F9]">
                   <td className="px-4 py-3">
-                    <div className="font-medium text-white">{row.modelName}</div>
-                    <div className="font-mono text-[11px] text-zinc-500">{row.sku ?? row.category}</div>
+                    <div className="font-medium text-[#050609]">{row.modelName}</div>
+                    <div className="font-mono text-[11px] text-[#52565E]">{row.sku ?? row.category}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="mb-1 flex justify-between font-mono text-[10px] text-zinc-400">
+                    <div className="mb-1 flex justify-between font-mono text-[10px] text-[#52565E]">
                       <span>Pico: {a.peakCommittedQty}/{a.totalStock}</span>
                       <span>Min libre: {a.minRemaining}</span>
                     </div>
-                    <div className="h-2 w-44 overflow-hidden rounded bg-zinc-800">
+                    <div className="h-2 w-44 overflow-hidden rounded-[2px] bg-[#EFEFEF]">
                       <div className={`h-full ${hasConflict ? 'bg-red-500' : 'bg-emerald-500'}`} style={{ width: `${pct}%` }} />
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-mono text-zinc-300">
+                  <td className="px-4 py-3 font-mono text-[#050609]/90">
                     -{a.blockedByIncidentQty} / +{a.subrentedConfirmedQty}
                   </td>
-                  <td className="px-4 py-3 text-zinc-400">
+                  <td className="px-4 py-3 text-[#52565E]">
                     {row.alternatives.length > 0 ? row.alternatives.join(', ') : '—'}
                   </td>
                   <td className="px-4 py-3">
                     {hasConflict ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-2 py-0.5 font-mono text-[10px] text-red-300">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-red-50 px-2 py-0.5 font-mono text-[10px] text-red-700 border border-red-200">
                         <AlertTriangle className="h-3 w-3" /> FALTA {Math.max(a.shortfall, Math.abs(Math.min(0, a.minRemaining)))}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-700">
                         <CheckCircle2 className="h-3 w-3" /> OK
                       </span>
                     )}
@@ -431,7 +431,7 @@ export function AlmacenConflictsClient({
                         setActiveRow(row);
                         setQty(Math.max(1, a.shortfall || 1));
                       }}
-                      className="inline-flex items-center gap-1.5 rounded border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2.5 py-1 font-mono text-[11px] text-[#FFEEC8] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#E5412D]/35 bg-[#FFEEC8]/30 px-2.5 py-1 font-mono text-[11px] text-[#E5412D] cursor-pointer"
                     >
                       <Truck className="h-3.5 w-3.5" />
                       Subalquilar
@@ -446,12 +446,12 @@ export function AlmacenConflictsClient({
 
       {/* Reservations with 1-click Swap to Alternative */}
       {reservations.length > 0 && (
-        <section className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
-          <div className="border-b border-zinc-800 bg-zinc-950 px-4 py-3 text-xs font-semibold text-white">
-            Reservas activas en ventana — Swap 1-clic a alternativa (`Serializable`)
+        <section className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
+          <div className="border-b border-black/10 bg-[#F9F9F9] px-4 py-3 text-xs font-semibold text-[#050609]">
+            Reservas activas en ventana — Swap 1-clic a alternativa (reasignación segura)
           </div>
           <table className="w-full min-w-[780px] text-left text-xs">
-            <thead className="border-b border-zinc-800 font-mono text-[10px] uppercase text-zinc-400">
+            <thead className="border-b border-black/10 font-mono text-[10px] uppercase text-[#52565E]">
               <tr>
                 <th className="px-4 py-2.5">Evento</th>
                 <th className="px-4 py-2.5">Equipo actual</th>
@@ -461,22 +461,22 @@ export function AlmacenConflictsClient({
                 <th className="px-4 py-2.5 text-right">Reasignar a alternativa</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800/60">
+            <tbody className="divide-y divide-black/10">
               {reservations.map((r) => (
                 <tr key={r.id}>
-                  <td className="px-4 py-2.5 font-mono text-[#FFEEC8]">{r.eventId}</td>
-                  <td className="px-4 py-2.5 text-white">{r.modelName}</td>
+                  <td className="px-4 py-2.5 font-mono text-[#E5412D]">{r.eventId}</td>
+                  <td className="px-4 py-2.5 text-[#050609]">{r.modelName}</td>
                   <td className="px-4 py-2.5 font-mono">{r.quantity}</td>
-                  <td className="px-4 py-2.5 font-mono text-[11px] text-zinc-400">
+                  <td className="px-4 py-2.5 font-mono text-[11px] text-[#52565E]">
                     {r.startsAt.slice(0, 10)} → {r.endsAt.slice(0, 10)}
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-[11px] text-emerald-300">{r.status}</td>
+                  <td className="px-4 py-2.5 font-mono text-[11px] text-emerald-700">{r.status}</td>
                   <td className="px-4 py-2.5 text-right">
                     <div className="inline-flex items-center gap-1.5">
                       <select
                         value={swapSelection[r.id] ?? ''}
                         onChange={(e) => setSwapSelection((prev) => ({ ...prev, [r.id]: e.target.value }))}
-                        className="h-8 rounded border border-zinc-700 bg-zinc-950 px-2 text-[11px] text-zinc-200"
+                        className="h-8 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 text-[11px] text-[#050609]"
                       >
                         <option value="">Elegir equipo...</option>
                         {data.rows
@@ -490,7 +490,7 @@ export function AlmacenConflictsClient({
                       <button
                         type="button"
                         onClick={() => void handleSwapReservation(r.id, swapSelection[r.id] ?? '')}
-                        className="inline-flex h-8 items-center gap-1 rounded bg-zinc-800 px-2.5 font-mono text-[11px] text-white hover:bg-[#E5412D] cursor-pointer"
+                        className="inline-flex h-8 items-center gap-1 rounded-[2px] bg-[#EFEFEF] px-2.5 font-mono text-[11px] text-[#050609] hover:bg-[#E5412D] cursor-pointer"
                       >
                         <ArrowRightLeft className="h-3.5 w-3.5" />
                         Swap
@@ -505,12 +505,12 @@ export function AlmacenConflictsClient({
       )}
 
       {/* Subrentals table with status stepper (Filmo 04.png parity) */}
-      <section className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
-        <div className="border-b border-zinc-800 bg-zinc-950 px-4 py-3 text-xs font-semibold text-white">
+      <section className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
+        <div className="border-b border-black/10 bg-[#F9F9F9] px-4 py-3 text-xs font-semibold text-[#050609]">
           Órdenes de Subalquiler ({data.subrentals.length}) — Stepper de Recepción
         </div>
         <table className="w-full min-w-[820px] text-left text-xs">
-          <thead className="border-b border-zinc-800 font-mono text-[10px] uppercase text-zinc-400">
+          <thead className="border-b border-black/10 font-mono text-[10px] uppercase text-[#52565E]">
             <tr>
               <th className="px-4 py-2.5">Proveedor</th>
               <th className="px-4 py-2.5">Equipo / Cant.</th>
@@ -519,10 +519,10 @@ export function AlmacenConflictsClient({
               <th className="px-4 py-2.5">Ciclo de estado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/60">
+          <tbody className="divide-y divide-black/10">
             {data.subrentals.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-zinc-500">
+                <td colSpan={5} className="px-4 py-6 text-center text-[#52565E]">
                   Sin órdenes de subalquiler registradas.
                 </td>
               </tr>
@@ -530,14 +530,14 @@ export function AlmacenConflictsClient({
               data.subrentals.map((sub) => (
                 <tr key={sub.id}>
                   <td className="px-4 py-2.5">
-                    <div className="font-medium text-white">{sub.supplierName}</div>
-                    <div className="font-mono text-[10px] text-zinc-500">{sub.eventId}</div>
+                    <div className="font-medium text-[#050609]">{sub.supplierName}</div>
+                    <div className="font-mono text-[10px] text-[#52565E]">{sub.eventId}</div>
                   </td>
-                  <td className="px-4 py-2.5 text-zinc-300">
+                  <td className="px-4 py-2.5 text-[#050609]/90">
                     {sub.quantity}× {sub.equipment.modelName}
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-[#FFEEC8]">{formatEur(sub.supplierCostCents)}</td>
-                  <td className="px-4 py-2.5 font-mono text-[11px] text-zinc-400">
+                  <td className="px-4 py-2.5 font-mono text-[#E5412D]">{formatEur(sub.supplierCostCents)}</td>
+                  <td className="px-4 py-2.5 font-mono text-[11px] text-[#52565E]">
                     {sub.pickupAt.slice(0, 10)} → {sub.returnAt.slice(0, 10)}
                   </td>
                   <td className="px-4 py-2.5">
@@ -549,8 +549,8 @@ export function AlmacenConflictsClient({
                           onClick={() => void handleSubrentalStep(sub.id, step)}
                           className={`rounded px-2 py-0.5 font-mono text-[10px] cursor-pointer ${
                             sub.status === step
-                              ? 'bg-[#FFEEC8] font-semibold text-black'
-                              : 'border border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-white'
+                              ? 'bg-[#050609] font-semibold text-[#FFFFFF]'
+                              : 'border border-black/10 bg-[#F9F9F9] text-[#52565E] hover:text-[#FFFFFF]'
                           }`}
                         >
                           {step}
@@ -567,24 +567,24 @@ export function AlmacenConflictsClient({
 
       {/* Subrental Modal (private ProviderFicha search) */}
       {activeRow && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <form onSubmit={submitSubrental} className="w-full max-w-lg space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4">
+          <form onSubmit={submitSubrental} className="w-full max-w-lg space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white">Subalquiler · {activeRow.modelName}</h2>
-              <button type="button" onClick={() => setActiveRow(null)} className="text-zinc-400 cursor-pointer"><X className="h-5 w-5" /></button>
+              <h2 className="text-base font-bold text-[#050609]">Subalquiler · {activeRow.modelName}</h2>
+              <button type="button" onClick={() => setActiveRow(null)} className="text-[#52565E] cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
-            <div className="space-y-2 rounded border border-zinc-800 bg-zinc-950 p-3">
-              <p className="font-mono text-[10px] uppercase text-[#FFEEC8]">
-                Buscar en BD interna privada (11.450 ProviderFicha)
+            <div className="space-y-2 rounded-[2px] border border-black/10 bg-[#F9F9F9] p-3">
+              <p className="font-mono text-[10px] uppercase text-[#E5412D]">
+                Buscar en BD interna privada (red interna de proveedores)
               </p>
               <div className="flex gap-2">
                 <input
                   value={providerQuery}
                   onChange={(e) => setProviderQuery(e.target.value)}
                   placeholder="Ej. sonido Madrid, iluminación..."
-                  className="h-9 flex-1 rounded border border-zinc-700 bg-zinc-900 px-3 text-xs text-white"
+                  className="h-9 flex-1 rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-xs text-[#050609]"
                 />
-                <button type="button" onClick={() => void searchProviders()} className="inline-flex h-9 items-center gap-1 rounded bg-zinc-800 px-3 text-xs text-white cursor-pointer">
+                <button type="button" onClick={() => void searchProviders()} className="inline-flex h-9 items-center gap-1 rounded-[2px] bg-[#EFEFEF] px-3 text-xs text-[#050609] cursor-pointer">
                   <Search className="h-3.5 w-3.5" />
                   Buscar
                 </button>
@@ -597,7 +597,7 @@ export function AlmacenConflictsClient({
                         type="button"
                         onClick={() => setSelectedProvider(p)}
                         className={`w-full rounded px-2 py-1.5 text-left cursor-pointer ${
-                          selectedProvider?.key === p.key ? 'bg-[#FFEEC8]/20 text-[#FFEEC8]' : 'hover:bg-zinc-900 text-zinc-300'
+                          selectedProvider?.key === p.key ? 'bg-[#FFEEC8]/45 text-[#050609]' : 'hover:bg-[#F9F9F9] text-[#050609]/90'
                         }`}
                       >
                         <strong>{p.name}</strong> · {p.province ?? 'ES'} {p.category ? `(${p.category})` : ''}
@@ -608,7 +608,7 @@ export function AlmacenConflictsClient({
               )}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Proveedor seleccionado / manual
                 <input
                   value={selectedProvider?.name ?? manualSupplier}
@@ -617,25 +617,25 @@ export function AlmacenConflictsClient({
                     setManualSupplier(e.target.value);
                   }}
                   placeholder="Nombre del proveedor"
-                  className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white"
+                  className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]"
                 />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 ID Evento
-                <input required value={eventId} onChange={(e) => setEventId(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input required value={eventId} onChange={(e) => setEventId(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Cantidad
-                <input type="number" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value))} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input type="number" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value))} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Coste proveedor (€)
-                <input value={costEur} onChange={(e) => setCostEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input value={costEur} onChange={(e) => setCostEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setActiveRow(null)} className="rounded border border-zinc-700 px-4 py-2 text-xs text-zinc-300 cursor-pointer">Cancelar</button>
-              <button type="submit" className="rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white cursor-pointer">Crear Subalquiler</button>
+              <button type="button" onClick={() => setActiveRow(null)} className="rounded-[2px] border border-black/10 px-4 py-2 text-xs text-[#050609]/90 cursor-pointer">Cancelar</button>
+              <button type="submit" className="rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer">Crear Subalquiler</button>
             </div>
           </form>
         </div>

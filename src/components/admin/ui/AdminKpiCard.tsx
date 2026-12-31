@@ -1,15 +1,9 @@
 import type { AdminMetric } from '@/lib/admin/metrics-provenance';
 
 /**
- * ═══════════════════════════════════════════════════════════════════════════════
- * ADMIN KPI CARD — Tarjeta única de indicador del cockpit (Server Component).
- * Recibe `AdminMetric` de `metrics-provenance.ts` y NUNCA inventa cifras:
- *   - `source` declara la procedencia (EN VIVO / SSOT / SIN DATOS);
- *   - `mode: 'SIMULADO'` se etiqueta en rojo (anti-fachada AF-2);
- *   - `probed: false` fuerza `SIN DATOS` (el valor ya es 0 por contrato).
- * Estética OLED: fondo `#09090d`, borde `border-white/10`, `rounded-3xl`, oro
- * `#FFEEC8`. Sin animación de layout (cero CLS).
- * ═══════════════════════════════════════════════════════════════════════════════
+ * Tarjeta única de indicador del cockpit (90 % Spector Luminoso):
+ * - Fondo `#FFFFFF`, borde `border-black/10`, geometría afilada `rounded-none`.
+ * - Badge `rounded-[2px]` en Fragment Mono, cifras tabulares en `#050609`.
  */
 
 const SOURCE_LABEL: Record<AdminMetric['source'], string> = {
@@ -23,25 +17,27 @@ export default function AdminKpiCard({ metric }: { metric: AdminMetric }) {
   const isSimulado = metric.mode === 'SIMULADO';
 
   return (
-    <div className="flex flex-col gap-2 rounded-3xl border border-white/10 bg-[#09090d]/80 p-4 backdrop-blur-md">
+    <div className="flex flex-col gap-2 rounded-none border border-black/10 bg-[#FFFFFF] p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+        <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#52565E]">
           {metric.label}
         </span>
         <span
-          className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[9px] ${
-            probed ? 'border-[#FFEEC8]/40 text-[#FFEEC8]' : 'border-zinc-700 text-zinc-500'
+          className={`shrink-0 rounded-[2px] border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] ${
+            probed
+              ? 'border-[#E5412D]/30 bg-[#FFEEC8]/35 text-[#050609]'
+              : 'border-black/10 bg-[#F9F9F9] text-[#52565E]'
           }`}
         >
           {SOURCE_LABEL[metric.source]}
         </span>
       </div>
 
-      <div className="font-mono text-2xl font-bold tabular-nums text-white">
+      <div className="font-mono text-2xl font-normal tabular-nums text-[#050609]">
         {metric.formattedValue ?? String(metric.value)}
       </div>
 
-      <div className="flex items-center justify-between gap-2 font-mono text-[9px] text-zinc-500">
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[#52565E]">
         <span className="truncate" title={metric.ref}>
           {metric.ref}
         </span>

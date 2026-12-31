@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ScrollytellingCashTunnel } from '@/components/home/ScrollytellingCashTunnel';
+import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
 import { type VarenoEditorialConfig } from '@/lib/config/vareno-editorial-constants';
 
 interface StudioNumbersProp {
@@ -59,126 +60,119 @@ export function VarenoFeaturedShowcase({
   heroVideoSrc,
   studioNumbers,
 }: VarenoFeaturedShowcaseProps): React.JSX.Element {
-  void heroVideoSrc;
-
   return (
-    <div className="bg-[#080807] text-[#FFFBF2]">
-      {/* 01 · HERO EDITORIAL FULL-VIEWPORT (Lujo Silencioso · sin logos ajenos ni corte borroso) */}
+    <div className="bg-[#FFFFFF] text-[#050609]">
+      {/* 01 · HERO LUMINOSO SPECTOR (90%) + PIEZA VISUAL VARENO FOCUS PULL (10%) */}
       <section
         id="hero-principal"
         aria-label="Productora EAR · Escaparate Principal"
-        className="relative -mt-8 min-h-[calc(100dvh-64px)] w-full overflow-hidden border-b border-white/10 bg-[#080807] flex items-center"
+        className="w-full border-b border-black/10 bg-[#FFFFFF] py-14 sm:py-20"
       >
-        <div className="absolute inset-0">
-          <img
-            src="/images/banana/mariachi_gala_sunset.jpg"
-            alt="Actuación de música en directo al atardecer en finca iluminada con velas"
-            width={1920}
-            height={1080}
-            className="h-full w-full object-cover object-[68%_22%] sm:object-[62%_20%] opacity-70"
-          />
-        </div>
-        {/* Degradado lateral editorial: protege el texto a la izquierda y deja respirar al artista a la derecha */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/80 to-[#080807]/20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/45"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10 lg:px-16">
-          <div className="max-w-2xl space-y-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FFEEC8]/90">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-16">
+          <div className="space-y-6">
+            <p className="inline-block rounded-[2px] border border-[#E5412D]/25 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
               Madrid · Toda España · Tarifa cerrada por escrito
             </p>
 
-            <h1 className="font-serif text-[clamp(42px,5.8vw,80px)] font-normal leading-[0.98] tracking-[-0.02em] text-[#FFFBF2]">
+            <h1 className="font-sans text-[clamp(38px,5.2vw,68px)] font-semibold uppercase leading-[0.98] tracking-[-0.04em] text-[#050609]">
               Menos incertidumbre. Más{' '}
-              <em className="italic text-[#FFEEC8]">historia</em> que contar.
+              <span className="text-[#E5412D]">historia</span> que contar.
             </h1>
 
-            <p className="font-sans max-w-[46ch] text-base sm:text-lg font-normal leading-[1.6] text-[#D6D2C7]">
-              Música en directo, sonido calibrado y red verificada de proveedores en las{' '}
+            <p className="max-w-[46ch] font-sans text-base sm:text-lg leading-[1.6] text-[#52565E]">
+              Música en directo, sonido calibrado y coordinación integral en las{' '}
               {studioNumbers.totalProvinces} provincias, con presupuesto claro desde el primer minuto.
             </p>
 
-            <div className="flex flex-wrap items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/presupuesto"
-                className="inline-flex items-center gap-2.5 rounded-[2px] border border-[#FFEEC8] bg-[#FFEEC8] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#080807] transition-colors hover:bg-[#FFFBF2]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-[#FFFFFF] transition-colors hover:bg-[#c93624]"
               >
                 Calcular Presupuesto
                 <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
                 href="/proveedores"
-                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFFBF2] border-b border-white/30 pb-1 transition-colors hover:border-[#FFEEC8] hover:text-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-[#050609] transition-colors hover:border-[#050609]"
               >
                 Ver catálogo
                 <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 font-mono text-[11px] text-[#C9C4B8] tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-black/10 pt-5 font-mono text-[11px] text-[#52565E] tabular-nums">
               <span>Solista desde 350 €</span>
               <span>·</span>
-              <span>{studioNumbers.totalProviders.toLocaleString('es-ES')} fichas</span>
+              <span>{studioNumbers.totalProviders.toLocaleString('es-ES')} referencias</span>
               <span>·</span>
               <span>Señal 100 % deducible</span>
               <span>·</span>
               <span>{studioNumbers.averageRating} reseñas</span>
             </div>
           </div>
+
+          <VarenoFocusMedia
+            img="/images/banana/mariachi_gala_sunset.jpg"
+            videoSrc={heroVideoSrc ?? undefined}
+            poster="/images/banana/mariachi_gala_sunset.jpg"
+            alt="Actuación de música en directo al atardecer en finca iluminada con velas"
+            width={1200}
+            height={800}
+            priority
+            aspectClass="aspect-[4/3]"
+            className="border border-black/10"
+          />
         </div>
       </section>
 
-      {/* 02 · TRES CAMINOS CLAROS (Retícula editorial con filetes 1px, cero tarjetas SaaS) */}
+      {/* 02 · TRES CAMINOS CLAROS */}
       <section
         id="caminos-ear"
         aria-label="Elige el camino para tu evento"
-        className="mx-auto max-w-[1440px] px-5 py-20 sm:px-10 lg:px-16"
+        className="w-full bg-[#F9F9F9] py-20"
       >
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
-          <div className="space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FFEEC8]">
-              Cómo te ayudamos
-            </p>
-            <h2 className="font-serif text-[clamp(30px,3.6vw,48px)] leading-[1.04] tracking-[-0.015em] text-[#FFFBF2]">
-              Tres caminos directos, sin intermediarios
-            </h2>
-          </div>
-          <Link
-            href="/proveedores"
-            className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8] border-b border-[#FFEEC8]/50 pb-1 hover:text-[#FFFBF2] hover:border-[#FFFBF2] transition-colors"
-          >
-            Explorar directorio completo
-          </Link>
-        </div>
-
-        <div className="grid gap-0 border-t border-white/10 md:grid-cols-3 md:divide-x md:divide-white/10">
-          {THREE_PATHS.map((item) => (
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
+                Cómo te ayudamos
+              </p>
+              <h2 className="font-sans text-[clamp(28px,3.4vw,44px)] font-semibold uppercase leading-[1.04] tracking-[-0.03em] text-[#050609]">
+                Tres caminos directos, sin intermediarios
+              </h2>
+            </div>
             <Link
-              key={item.code}
-              href={item.href}
-              className="group flex flex-col justify-between border-b border-white/10 py-8 md:border-b-0 md:px-8 first:md:pl-0 last:md:pr-0 transition-colors hover:bg-white/[0.02]"
+              href="/proveedores"
+              className="rounded-[2px] border border-black/15 bg-[#FFFFFF] px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-[#050609] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
             >
-              <div className="space-y-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FFEEC8]">
-                  {item.code}
-                </span>
-                <h3 className="font-serif text-3xl leading-[1.1] text-[#FFFBF2] group-hover:text-[#FFEEC8] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="font-sans text-sm leading-[1.6] text-[#C9C4B8]">{item.detail}</p>
-              </div>
-              <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFEEC8]">
-                {item.cta}
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
+              Explorar catálogo completo
             </Link>
-          ))}
+          </div>
+
+          <div className="grid gap-0 border border-black/10 bg-[#FFFFFF] md:grid-cols-3 md:divide-x md:divide-black/10">
+            {THREE_PATHS.map((item) => (
+              <Link
+                key={item.code}
+                href={item.href}
+                className="group flex flex-col justify-between border-b border-black/10 p-8 md:border-b-0 transition-colors hover:bg-[#F9F9F9]"
+              >
+                <div className="space-y-3">
+                  <span className="inline-block rounded-[2px] border border-[#E5412D]/25 bg-[#F9F9F9] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#E5412D]">
+                    {item.code}
+                  </span>
+                  <h3 className="font-sans text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-[#050609] group-hover:text-[#E5412D] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-sm leading-[1.6] text-[#52565E]">{item.detail}</p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[#050609] group-hover:text-[#E5412D]">
+                  {item.cta}
+                  <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -189,29 +183,29 @@ export function VarenoFeaturedShowcase({
       <section
         id="cierre-cta"
         aria-label="Reserva y contacto directo"
-        className="border-t border-white/10 py-20"
+        className="border-t border-black/10 bg-[#FFFFFF] py-20"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-          <div className="flex flex-col gap-6 rounded-[2px] border border-white/10 bg-[#11110F] p-8 sm:p-12 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-3 max-w-xl">
-              <h2 className="font-serif text-3xl sm:text-4xl leading-[1.06] text-[#FFFBF2]">
+          <div className="flex flex-col gap-6 rounded-none border border-black/10 bg-[#F9F9F9] p-8 sm:p-12 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-xl space-y-3">
+              <h2 className="font-sans text-3xl sm:text-4xl font-semibold uppercase leading-[1.06] tracking-[-0.03em] text-[#050609]">
                 Asegura tu fecha con precio cerrado por escrito
               </h2>
-              <p className="font-sans text-sm leading-[1.6] text-[#C9C4B8]">
+              <p className="font-sans text-sm leading-[1.6] text-[#52565E]">
                 Contrato claro, sonido calibrado y coordinación directa con Edwin Agudelo y nuestro equipo.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/presupuesto"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#080807] hover:bg-[#FFFBF2]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#c93624]"
               >
                 Iniciar Presupuesto
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <a
                 href="tel:+34693693048"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/25 px-5 py-3.5 font-mono text-xs text-[#FFFBF2] hover:border-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-5 py-3.5 font-mono text-xs text-[#050609] hover:border-[#050609]"
               >
                 +34 693 693 048
               </a>

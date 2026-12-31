@@ -56,7 +56,7 @@ export function SpectorOdometer({ metrics }: SpectorOdometerProps): React.JSX.El
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-10">
           <div className="space-y-2">
             <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
-              Cifras Auditables · PostgreSQL
+              Cifras Auditables · En Vivo
             </p>
             <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
               LOS NÚMEROS

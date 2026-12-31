@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T15:35:16.351Z",
-  "execution_duration_ms": 506.73,
+  "generated_at": "2026-12-31T10:37:35.849Z",
+  "execution_duration_ms": 757.38,
   "stats": {
     "total_nodes": 886,
     "total_edges": 720,
@@ -3906,7 +3906,7 @@
       "name": "/admin/cockpit",
       "type": "route",
       "path": "src/app/(admin)/admin/cockpit/page.tsx",
-      "integrityHash": "fe6e128e20796e93",
+      "integrityHash": "4a597d2469b129d6",
       "criticality": "HIGH",
       "metadata": {
         "pathname": "/admin/cockpit",
@@ -8995,7 +8995,7 @@
       "name": "/api/admin/vareno-config",
       "type": "api",
       "path": "src/app/api/admin/vareno-config/route.ts",
-      "integrityHash": "f1d24619ba982e3e",
+      "integrityHash": "9e2fc483b2a634cc",
       "criticality": "HIGH",
       "metadata": {
         "endpoint": "/api/admin/vareno-config",
@@ -12981,7 +12981,7 @@
       "name": "/",
       "type": "route",
       "path": "src/app/page.tsx",
-      "integrityHash": "4483054e03b1e634",
+      "integrityHash": "99cf75bc4da684cb",
       "criticality": "MEDIUM",
       "metadata": {
         "pathname": "/",

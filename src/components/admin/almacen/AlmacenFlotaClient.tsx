@@ -73,7 +73,7 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
   }, [data.vehicles, filter]);
 
   async function refresh() {
-    const res = await fetch('/api/admin/almacen/flota', { cache: 'no-store' });
+    const res = await fetch('/api/admin/almacen/flota', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
     const json = await res.json();
     if (json?.ok) setData({ vehicles: json.vehicles, alertsPreview: json.alertsPreview, recentOutbox: json.recentOutbox });
   }
@@ -130,7 +130,7 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
       });
       const json = await res.json();
       if (res.ok && json?.ok) {
-        setFeedback({ kind: 'ok', text: `${json.count} alertas operativas encoladas en N8nOutboxEvent (PENDING_RETRY).` });
+        setFeedback({ kind: 'ok', text: `${json.count} alertas operativas encoladas en cola de avisos automáticos.` });
         await refresh();
       } else {
         setFeedback({ kind: 'err', text: json?.errorCode || 'No se pudieron encolar las alertas.' });
@@ -150,12 +150,12 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
 
   return (
     <div className="space-y-6 p-4 sm:p-6">
-      <div className="flex flex-col gap-4 border-b border-zinc-800 pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#FFEEC8]">
-            RFC-OPS-2 · Flota, ITV & Cadencia de 5 Alertas n8n
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E5412D]">
+            Flota Propia, Control ITV y Avisos Diarios
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Flota Propia, Control ITV & Outbox</h1>
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">Flota Propia, Control ITV & Outbox</h2>
           <AlmacenSubNav active="flota" />
         </div>
         <div className="flex flex-wrap gap-2">
@@ -163,10 +163,10 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
             type="button"
             disabled={enqueueing}
             onClick={() => void handleEnqueueAlerts()}
-            className="inline-flex h-9 items-center gap-1.5 rounded border border-[#FFEEC8]/50 bg-[#FFEEC8]/10 px-3 text-xs font-semibold text-[#FFEEC8] cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[#E5412D]/40 bg-[#FFEEC8]/30 px-3 text-xs font-semibold text-[#E5412D] cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" />
-            {enqueueing ? 'Encolando...' : 'Encolar 5 alertas n8n'}
+            {enqueueing ? 'Programando...' : 'Programar 5 avisos diarios'}
           </button>
           <button
             type="button"
@@ -177,7 +177,7 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
               setNextItvDate('');
               setShowModal(true);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded bg-[#E5412D] px-4 text-xs font-semibold text-white cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Nuevo vehículo
@@ -189,8 +189,8 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
         <div
           className={`flex items-center justify-between rounded border px-4 py-2 text-xs ${
             feedback.kind === 'ok'
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-red-500/40 bg-red-500/10 text-red-200'
+              ? 'border-emerald-500/40 bg-emerald-50 text-emerald-800'
+              : 'border-red-500/40 bg-red-50 text-red-800'
           }`}
         >
           <span>{feedback.text}</span>
@@ -207,8 +207,8 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
             onClick={() => setFilter(p.id)}
             className={`rounded px-3 py-1.5 font-mono text-xs cursor-pointer ${
               filter === p.id
-                ? 'bg-[#FFEEC8] font-semibold text-black'
-                : 'border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600'
+                ? 'bg-[#050609] font-semibold text-[#FFFFFF]'
+                : 'border border-black/10 bg-[#F9F9F9] text-[#FFFFFF]/90 hover:border-black/10'
             }`}
           >
             {p.label}
@@ -217,9 +217,9 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
       </div>
 
       {/* Fleet Table */}
-      <div className="overflow-x-auto rounded-lg border border-zinc-800 bg-[#0d0d10]">
+      <div className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
         <table className="w-full min-w-[820px] text-left text-xs">
-          <thead className="border-b border-zinc-800 bg-zinc-950 font-mono text-[11px] uppercase text-zinc-400">
+          <thead className="border-b border-black/10 bg-[#F9F9F9] font-mono text-[11px] uppercase text-[#52565E]">
             <tr>
               <th className="px-4 py-3">Vehículo</th>
               <th className="px-4 py-3">Matrícula</th>
@@ -230,42 +230,42 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
               <th className="px-4 py-3 text-right">Acción</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800/70">
+          <tbody className="divide-y divide-black/10">
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-zinc-400">
-                  <Truck className="mx-auto mb-2 h-6 w-6 text-zinc-600" />
+                <td colSpan={7} className="px-4 py-8 text-center text-[#52565E]">
+                  <Truck className="mx-auto mb-2 h-6 w-6 text-[#52565E]" />
                   Sin vehículos que coincidan.
                 </td>
               </tr>
             ) : (
               filtered.map((v) => (
-                <tr key={v.id} className="hover:bg-zinc-900/60">
+                <tr key={v.id} className="hover:bg-[#F9F9F9]">
                   <td className="px-4 py-3">
-                    <div className="font-medium text-white">{v.name}</div>
-                    <div className="font-mono text-[10px] text-zinc-500">
+                    <div className="font-medium text-[#050609]">{v.name}</div>
+                    <div className="font-mono text-[10px] text-[#52565E]">
                       {v.unitCode} · {v.currentLocation ?? 'Hub Méntrida'}
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-mono text-zinc-300">{v.registrationNumber ?? '—'}</td>
-                  <td className="px-4 py-3 font-mono text-zinc-300">
+                  <td className="px-4 py-3 font-mono text-[#050609]/90">{v.registrationNumber ?? '—'}</td>
+                  <td className="px-4 py-3 font-mono text-[#050609]/90">
                     {v.payloadKg ?? '—'} kg · {v.seats ?? '—'} pl
                   </td>
-                  <td className="px-4 py-3 font-mono text-[#FFEEC8]">{formatEur(v.costPerKmCents)}</td>
-                  <td className="px-4 py-3 font-mono text-zinc-300">
+                  <td className="px-4 py-3 font-mono text-[#E5412D]">{formatEur(v.costPerKmCents)}</td>
+                  <td className="px-4 py-3 font-mono text-[#050609]/90">
                     {v.nextItvDate ? v.nextItvDate.slice(0, 10) : '—'}
                   </td>
                   <td className="px-4 py-3">
                     {v.itvAlert.itvStatus === 'OVERDUE' ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-red-500/20 px-2 py-0.5 font-mono text-[10px] text-red-300">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-red-50 px-2 py-0.5 font-mono text-[10px] text-red-700 border border-red-200">
                         <AlertTriangle className="h-3 w-3" /> VENCIDA ({v.itvAlert.daysRemaining}d)
                       </span>
                     ) : v.itvAlert.itvStatus === 'DUE_SOON' ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] text-amber-800">
                         <AlertTriangle className="h-3 w-3" /> {v.itvAlert.daysRemaining}d restantes
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-700">
                         <CheckCircle2 className="h-3 w-3" /> {v.itvAlert.itvStatus}
                       </span>
                     )}
@@ -274,7 +274,7 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
                     <button
                       type="button"
                       onClick={() => openEdit(v)}
-                      className="rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-200 hover:border-[#FFEEC8] cursor-pointer"
+                      className="rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[11px] text-[#050609] hover:border-[#E5412D] cursor-pointer"
                     >
                       Editar
                     </button>
@@ -287,33 +287,33 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
       </div>
 
       {/* 5-Cadence Operational Alerts (07:00..09:05) */}
-      <section className="space-y-3 rounded-lg border border-zinc-800 bg-[#0d0d10] p-5">
+      <section className="space-y-3 rounded-none border border-black/10 bg-[#FFFFFF] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="inline-flex items-center gap-2 text-sm font-bold text-white">
-            <Bell className="h-4 w-4 text-[#FFEEC8]" />
-            Cadencia Operativa Diaria (5 Alertas → N8nOutboxEvent)
+          <h2 className="inline-flex items-center gap-2 text-sm font-bold text-[#050609]">
+            <Bell className="h-4 w-4 text-[#E5412D]" />
+            Cadencia Operativa Diaria (5 Alertas → Cola de avisos automáticos)
           </h2>
-          <span className="font-mono text-[10px] text-zinc-400">
+          <span className="font-mono text-[10px] text-[#52565E]">
             07:00 · 08:05 · 08:15 · 08:30 · 09:05 UTC
           </span>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
           {data.alertsPreview.map((alert) => (
-            <div key={alert.slug} className="rounded border border-zinc-800 bg-zinc-950 p-3 text-xs">
-              <div className="font-mono text-[10px] text-[#FFEEC8]">{alert.cadenceTime}</div>
-              <div className="mt-1 font-semibold text-white">{alert.title}</div>
-              <div className="mt-1 font-mono text-[10px] text-zinc-500 break-all">{alert.slug}</div>
+            <div key={alert.slug} className="rounded-[2px] border border-black/10 bg-[#F9F9F9] p-3 text-xs">
+              <div className="font-mono text-[10px] text-[#E5412D]">{alert.cadenceTime}</div>
+              <div className="mt-1 font-semibold text-[#050609]">{alert.title}</div>
+              <div className="mt-1 font-mono text-[10px] text-[#52565E] break-all">{alert.slug}</div>
             </div>
           ))}
         </div>
         {data.recentOutbox.length > 0 && (
           <div className="pt-2">
-            <h3 className="mb-2 font-mono text-[10px] uppercase text-zinc-500">Últimos envíos en cola outbox</h3>
+            <h3 className="mb-2 font-mono text-[10px] uppercase text-[#52565E]">Últimos envíos en cola outbox</h3>
             <ul className="max-h-40 space-y-1 overflow-y-auto font-mono text-[11px]">
               {data.recentOutbox.map((ev) => (
-                <li key={ev.id} className="flex items-center justify-between rounded bg-zinc-950 px-3 py-1.5 text-zinc-300">
+                <li key={ev.id} className="flex items-center justify-between rounded-[2px] bg-[#F9F9F9] px-3 py-1.5 text-[#050609]/90">
                   <span>{ev.slug}</span>
-                  <span className="text-[#FFEEC8]">{ev.status} · {ev.createdAt.slice(0, 16).replace('T', ' ')}</span>
+                  <span className="text-[#E5412D]">{ev.status} · {ev.createdAt.slice(0, 16).replace('T', ' ')}</span>
                 </li>
               ))}
             </ul>
@@ -323,44 +323,44 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
 
       {/* Modal Upsert Vehicle */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <form onSubmit={handleSaveVehicle} className="w-full max-w-lg space-y-4 rounded-lg border border-zinc-700 bg-[#0d0d10] p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050609]/45 p-4">
+          <form onSubmit={handleSaveVehicle} className="w-full max-w-lg space-y-4 rounded-none border border-black/10 bg-[#FFFFFF] p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white">Guardar vehículo</h2>
-              <button type="button" onClick={() => setShowModal(false)} className="text-zinc-400 cursor-pointer"><X className="h-5 w-5" /></button>
+              <h2 className="text-base font-bold text-[#050609]">Guardar vehículo</h2>
+              <button type="button" onClick={() => setShowModal(false)} className="text-[#52565E] cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Código unidad *
-                <input required value={unitCode} onChange={(e) => setUnitCode(e.target.value)} placeholder="VAN-03" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input required value={unitCode} onChange={(e) => setUnitCode(e.target.value)} placeholder="VAN-03" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Matrícula
-                <input value={registrationNumber} onChange={(e) => setRegistrationNumber(e.target.value)} placeholder="4821 MNB" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input value={registrationNumber} onChange={(e) => setRegistrationNumber(e.target.value)} placeholder="4821 MNB" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="col-span-2 text-xs text-zinc-300">
+              <label className="col-span-2 text-xs text-[#050609]/90">
                 Nombre *
-                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Mercedes Sprinter 314" className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Mercedes Sprinter 314" className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Carga útil (kg)
-                <input type="number" value={payloadKg} onChange={(e) => setPayloadKg(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input type="number" value={payloadKg} onChange={(e) => setPayloadKg(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Plazas
-                <input type="number" min={1} value={seats} onChange={(e) => setSeats(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input type="number" min={1} value={seats} onChange={(e) => setSeats(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Coste €/km
-                <input value={costPerKmEur} onChange={(e) => setCostPerKmEur(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input value={costPerKmEur} onChange={(e) => setCostPerKmEur(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Próxima ITV
-                <input type="date" value={nextItvDate} onChange={(e) => setNextItvDate(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 font-mono text-white" />
+                <input type="date" value={nextItvDate} onChange={(e) => setNextItvDate(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 font-mono text-[#050609]" />
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Estado
-                <select value={status} onChange={(e) => setStatus(e.target.value as typeof status)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white">
+                <select value={status} onChange={(e) => setStatus(e.target.value as typeof status)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]">
                   <option value="ACTIVE">ACTIVE</option>
                   <option value="IDLE">IDLE</option>
                   <option value="IN_TRANSIT">IN_TRANSIT</option>
@@ -368,14 +368,14 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
                   <option value="INACTIVE">INACTIVE</option>
                 </select>
               </label>
-              <label className="text-xs text-zinc-300">
+              <label className="text-xs text-[#050609]/90">
                 Ubicación
-                <input value={currentLocation} onChange={(e) => setCurrentLocation(e.target.value)} className="mt-1 h-9 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-white" />
+                <input value={currentLocation} onChange={(e) => setCurrentLocation(e.target.value)} className="mt-1 h-9 w-full rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3 text-[#050609]" />
               </label>
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setShowModal(false)} className="rounded border border-zinc-700 px-4 py-2 text-xs text-zinc-300 cursor-pointer">Cancelar</button>
-              <button type="submit" className="rounded bg-[#E5412D] px-4 py-2 text-xs font-semibold text-white cursor-pointer">Guardar</button>
+              <button type="button" onClick={() => setShowModal(false)} className="rounded-[2px] border border-black/10 px-4 py-2 text-xs text-[#050609]/90 cursor-pointer">Cancelar</button>
+              <button type="submit" className="rounded-[2px] bg-[#E5412D] px-4 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer">Guardar</button>
             </div>
           </form>
         </div>

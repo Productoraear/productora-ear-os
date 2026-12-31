@@ -1,0 +1,160 @@
+{
+  "name": "EAR OS · Almacen Operational Alerts (5 Cadences)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 7 * * *" }]
+        }
+      },
+      "id": "cron-0700",
+      "name": "07:00 Salidas y Retornos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 100]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "5 8 * * *" }]
+        }
+      },
+      "id": "cron-0805",
+      "name": "08:05 Sin Asignar Mañana",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 200]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "15 8 * * 1" }]
+        }
+      },
+      "id": "cron-0815",
+      "name": "08:15 Lunes ITV <=30d",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "30 8 * * *" }]
+        }
+      },
+      "id": "cron-0830",
+      "name": "08:30 Subalquileres Vencidos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 400]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "5 9 * * *" }]
+        }
+      },
+      "id": "cron-0905",
+      "name": "09:05 Stock Bajo",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 500]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [{ "id": "c1", "name": "cadence", "value": "07:00", "type": "string" }]
+        }
+      },
+      "id": "set-0700",
+      "name": "Set 07:00",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 100]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [{ "id": "c2", "name": "cadence", "value": "08:05", "type": "string" }]
+        }
+      },
+      "id": "set-0805",
+      "name": "Set 08:05",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [{ "id": "c3", "name": "cadence", "value": "08:15", "type": "string" }]
+        }
+      },
+      "id": "set-0815",
+      "name": "Set 08:15",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [{ "id": "c4", "name": "cadence", "value": "08:30", "type": "string" }]
+        }
+      },
+      "id": "set-0830",
+      "name": "Set 08:30",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 400]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [{ "id": "c5", "name": "cadence", "value": "09:05", "type": "string" }]
+        }
+      },
+      "id": "set-0905",
+      "name": "Set 09:05",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.productoraear.com/api/cron/almacen-alerts?cadence={{ $json.cadence }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $vars.EAR_CRON_SECRET }}" }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "http-almacen-cron",
+      "name": "POST /api/cron/almacen-alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [780, 300]
+    }
+  ],
+  "connections": {
+    "07:00 Salidas y Retornos": { "main": [[{ "node": "Set 07:00", "type": "main", "index": 0 }]] },
+    "08:05 Sin Asignar Mañana": { "main": [[{ "node": "Set 08:05", "type": "main", "index": 0 }]] },
+    "08:15 Lunes ITV <=30d": { "main": [[{ "node": "Set 08:15", "type": "main", "index": 0 }]] },
+    "08:30 Subalquileres Vencidos": { "main": [[{ "node": "Set 08:30", "type": "main", "index": 0 }]] },
+    "09:05 Stock Bajo": { "main": [[{ "node": "Set 09:05", "type": "main", "index": 0 }]] },
+    "Set 07:00": { "main": [[{ "node": "POST /api/cron/almacen-alerts", "type": "main", "index": 0 }]] },
+    "Set 08:05": { "main": [[{ "node": "POST /api/cron/almacen-alerts", "type": "main", "index": 0 }]] },
+    "Set 08:15": { "main": [[{ "node": "POST /api/cron/almacen-alerts", "type": "main", "index": 0 }]] },
+    "Set 08:30": { "main": [[{ "node": "POST /api/cron/almacen-alerts", "type": "main", "index": 0 }]] },
+    "Set 09:05": { "main": [[{ "node": "POST /api/cron/almacen-alerts", "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "timezone": "Europe/Madrid"
+  }
+}

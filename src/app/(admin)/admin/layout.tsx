@@ -54,15 +54,12 @@ const KPI_METRICS: AdminMetric[] = [
 
 export default function CatminAdminMasterLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  // Colapsado por defecto en escritorio para erradicar la doble navegación redundante
-  // (la Barra Superior de Pestañas Maestras + Sub-Pestañas ya gobierna toda la vista).
   const [collapsed, setCollapsed] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeTabId, setActiveTabId] = useState<string>('prospeccion');
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [showDecisionHelp, setShowDecisionHelp] = useState<boolean>(false);
 
-  // Sincronizar automáticamente la pestaña activa según la URL actual
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdownId(null);
@@ -75,15 +72,13 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
   const pageSubtitle = breadcrumb?.sub.description ?? `${currentTab.subTabs.length} módulos en ${currentTab.shortTitle}`;
 
   return (
-    <div className="min-h-screen bg-[#080807] text-zinc-100 flex flex-col font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
+    <div className="min-h-screen bg-[#F9F9F9] text-[#050609] flex flex-col font-sans antialiased overflow-x-clip" suppressHydrationWarning>
 
-      {/* ===================================================================== */}
-      {/* 1. HEADER SUPERIOR STICKY                                             */}
-      {/* ===================================================================== */}
-      <header className="sticky top-0 z-50 w-full bg-[#06060a]/95 backdrop-blur-md border-b border-[#1a1a24] px-4 flex flex-col justify-center">
+      {/* 1. HEADER SUPERIOR STICKY */}
+      <header className="sticky top-0 z-50 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-black/10 px-4 flex flex-col justify-center">
 
         {/* FILA 1: LOGO, BUSCADOR, ESTADO DEL MOTOR Y PERFIL */}
-        <div className="h-14 flex items-center justify-between gap-3 border-b border-white/[0.04]">
+        <div className="h-14 flex items-center justify-between gap-3 border-b border-black/10">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -94,59 +89,59 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                   setCollapsed(!collapsed);
                 }
               }}
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[2px] bg-[#FFFFFF] hover:bg-[#EFEFEF] border border-black/10 text-[#52565E] hover:text-[#050609] transition-colors cursor-pointer"
               title="Alternar Menú Lateral"
               aria-label="Alternar Menú Lateral"
             >
-              <PanelLeft className="w-4 h-4 text-[#FFEEC8]" />
+              <PanelLeft strokeWidth={1.5} className="w-4 h-4 text-[#E5412D]" />
             </button>
 
             <Link href="/admin" className="min-h-[44px] flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#FFEEC8]/40 flex items-center justify-center shadow-[0_0_10px_rgba(236,182,19,0.15)]">
-                <span className="text-[#FFEEC8] font-mono font-black text-xs">EAR</span>
+              <div className="w-8 h-8 rounded-[2px] bg-[#FFFFFF] border border-[#E5412D]/50 flex items-center justify-center">
+                <span className="text-[#E5412D] font-mono text-xs">EAR</span>
               </div>
               <div className="hidden sm:block">
-                <div className="text-xs font-bold text-white font-mono tracking-wider">
-                  PRODUCTORA <span className="text-[#FFEEC8]">EAR · MESA DE MANDO</span>
+                <div className="text-xs text-[#050609] font-mono uppercase tracking-[0.12em]">
+                  PRODUCTORA <span className="text-[#E5412D]">EAR · SALA DE MANDO</span>
                 </div>
-                <div className="text-[11px] font-sans text-zinc-400">
+                <div className="text-[11px] font-sans text-[#52565E]">
                   Operación diaria y dirección
                 </div>
               </div>
             </Link>
 
-            <div className="hidden md:block w-[1px] h-5 bg-zinc-800 mx-1" />
+            <div className="hidden md:block w-[1px] h-5 bg-[#2B2A26] mx-1" />
 
-            {/* Buscador Soberano (⌘K / Ctrl+K) — paleta de comandos única del cockpit */}
+            {/* Buscador Único (⌘K / Ctrl+K) */}
             <AdminCommandPalette />
           </div>
 
           {/* DERECHA: ESTADO OPERATIVO Y PERFIL */}
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Motor local ·</span>
-              <span className="text-emerald-400 font-semibold">En línea</span>
+            <div className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-[2px] bg-[#FFFFFF] border border-black/10 font-mono text-[11px] text-[#52565E]">
+              <ShieldCheck strokeWidth={1.5} className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Sistema ·</span>
+              <span className="text-emerald-700">En línea</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-xs text-[#FFEEC8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] animate-pulse" />
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-[#E5412D]/30 border border-[#E5412D]/30 font-mono text-[11px] text-[#E5412D]">
+              <span className="w-1.5 h-1.5 rounded-[2px] bg-[#E5412D]" />
               <span>Reparto 80/10/10</span>
             </div>
 
             <Link
               href="/admin/command-center"
-              className="min-h-[44px] flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-zinc-900 transition-colors group"
-              title="Perfil de Edwin Agudelo (CEO)"
+              className="min-h-[44px] flex items-center gap-2 px-2 py-1 rounded-[2px] hover:bg-[#EFEFEF] transition-colors group"
+              title="Perfil de Edwin Agudelo (Dirección)"
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#FFEEC8] to-amber-200 text-black font-black text-xs flex items-center justify-center shadow-sm">
+              <div className="w-7 h-7 rounded-[2px] bg-[#E5412D] text-[#FFFFFF] font-mono font-semibold text-xs flex items-center justify-center">
                 EA
               </div>
               <div className="hidden xl:block text-left">
-                <div className="text-xs font-bold text-white group-hover:text-[#FFEEC8] transition-colors leading-none">
+                <div className="text-xs font-medium text-[#050609] group-hover:text-[#E5412D] transition-colors leading-none">
                   Edwin Agudelo
                 </div>
-                <div className="text-[11px] text-zinc-400 leading-none mt-1">
+                <div className="text-[11px] text-[#52565E] leading-none mt-1">
                   Dirección · Productora EAR
                 </div>
               </div>
@@ -154,18 +149,16 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
 
             <a
               href="/api/auth/logout"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-[#E5412D] transition-colors"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[2px] bg-[#FFFFFF] hover:bg-[#EFEFEF] border border-black/10 text-[#52565E] hover:text-[#E5412D] transition-colors"
               title="Cerrar Sesión"
               aria-label="Cerrar Sesión"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut strokeWidth={1.5} className="w-4 h-4" />
             </a>
           </div>
         </div>
 
-        {/* ===================================================================== */}
-        {/* FILA 2: BARRA DE PESTAÑAS MAESTRAS (TOP TABS RIBBON)                  */}
-        {/* ===================================================================== */}
+        {/* FILA 2: BARRA DE PESTAÑAS MAESTRAS */}
         <div className="relative">
           <div className="py-2 flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
             {MASTER_TABS.map((tab) => {
@@ -176,31 +169,32 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               return (
                 <div key={tab.id} className="shrink-0">
                   <button
+                    type="button"
                     onClick={() => {
                       setActiveTabId(tab.id);
                       setOpenDropdownId(openDropdownId === tab.id ? null : tab.id);
                     }}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-tight transition-all cursor-pointer ${isSelected
-                      ? 'bg-[#FFEEC8] text-black shadow-[0_0_12px_rgba(236,182,19,0.3)]'
-                      : 'bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800'
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-[2px] text-xs font-mono uppercase tracking-[0.06em] transition-colors cursor-pointer ${isSelected
+                      ? 'bg-[#050609] text-[#FFFFFF] border border-[#050609]'
+                      : 'bg-[#FFFFFF] hover:bg-[#EFEFEF] text-[#52565E] hover:text-[#050609] border border-black/10'
                       }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-[#FFEEC8]'}`} />
+                    <Icon strokeWidth={1.5} className={`w-3.5 h-3.5 ${isSelected ? 'text-[#FFFFFF]' : 'text-[#E5412D]'}`} />
                     <span>{tab.title}</span>
-                    <span className={`text-[9px] px-1 py-0.2 rounded border ${isSelected
-                      ? 'bg-black/20 border-black/30 text-black'
-                      : 'bg-black/40 border-white/10 text-zinc-400'
+                    <span className={`text-[9px] px-1 py-0.5 rounded-[2px] border ${isSelected
+                      ? 'bg-white/15 border-white/25 text-[#FFFFFF]'
+                      : 'bg-[#F9F9F9] border-black/10 text-[#52565E]'
                       }`}>
                       {tab.badge}
                     </span>
-                    <ChevronDown className={`w-3 h-3 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown strokeWidth={1.5} className={`w-3 h-3 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
               );
             })}
           </div>
 
-          {/* DROPDOWN SUB-MENÚ FLOTANTE ELEVADO (FUERA DEL OVERFLOW-X-AUTO) */}
+          {/* DROPDOWN SUB-MENÚ FLOTANTE */}
           {openDropdownId && (() => {
             const openTab = MASTER_TABS.find((t) => t.id === openDropdownId);
             if (!openTab) return null;
@@ -211,17 +205,19 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                   onClick={() => setOpenDropdownId(null)}
                   aria-hidden="true"
                 />
-                <div className="absolute left-0 top-full mt-1 w-full max-w-3xl p-3 bg-[#09090f] border border-[#FFEEC8]/40 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-1.5 mb-2 text-[10px] font-mono text-[#FFEEC8] font-bold uppercase tracking-wider border-b border-white/10 flex items-center justify-between">
+                <div className="absolute left-0 top-full mt-1 w-full max-w-3xl p-3 bg-[#FFFFFF] border border-black/10 rounded-none shadow-xl z-50">
+                  <div className="px-3 py-1.5 mb-2 text-[10px] font-mono text-[#E5412D] uppercase tracking-[0.12em] border-b border-black/10 flex items-center justify-between">
                     <span>Sub-menús de {openTab.title} ({openTab.shortTitle})</span>
                     <div className="flex items-center gap-3">
-                      <span className="text-zinc-400">{openTab.subTabs.length} módulos operativos</span>
+                      <span className="text-[#52565E]">{openTab.subTabs.length} módulos operativos</span>
                       <button
+                        type="button"
                         onClick={() => setOpenDropdownId(null)}
-                        className="text-zinc-400 hover:text-white p-0.5 rounded"
+                        className="text-[#52565E] hover:text-[#050609] p-0.5 rounded-[2px]"
                         title="Cerrar menú"
+                        aria-label="Cerrar menú"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X strokeWidth={1.5} className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -236,20 +232,20 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                           key={sub.id}
                           href={sub.href}
                           onClick={() => setOpenDropdownId(null)}
-                          className={`flex items-start gap-2.5 p-2.5 rounded-xl text-xs transition-colors group ${isSubActive
-                            ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold border border-[#FFEEC8]/40'
-                            : 'text-zinc-300 hover:bg-zinc-800/90 hover:text-white border border-transparent'
+                          className={`flex items-start gap-2.5 p-2.5 rounded-none text-xs transition-colors group border ${isSubActive
+                            ? 'bg-[#E5412D]/35 text-[#E5412D] border-[#E5412D]/40'
+                            : 'text-[#52565E] hover:bg-[#EFEFEF] hover:text-[#050609] border-transparent'
                             }`}
                         >
-                          <SubIcon className={`w-4 h-4 mt-0.5 shrink-0 ${isSubActive ? 'text-[#FFEEC8]' : 'text-zinc-400 group-hover:text-[#FFEEC8]'}`} />
+                          <SubIcon strokeWidth={1.5} className={`w-4 h-4 mt-0.5 shrink-0 ${isSubActive ? 'text-[#E5412D]' : 'text-[#52565E] group-hover:text-[#E5412D]'}`} />
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-2">
                               <span className="truncate font-medium">{sub.name}</span>
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/40 border border-white/10 text-zinc-400 group-hover:text-[#FFEEC8] shrink-0">
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#52565E] group-hover:text-[#E5412D] shrink-0">
                                 {sub.badge}
                               </span>
                             </div>
-                            <p className="text-[10px] text-zinc-400 line-clamp-1 mt-0.5">{sub.description}</p>
+                            <p className="text-[11px] text-[#52565E] line-clamp-1 mt-0.5">{sub.description}</p>
                           </div>
                         </Link>
                       );
@@ -261,11 +257,9 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
           })()}
         </div>
 
-        {/* ===================================================================== */}
-        {/* FILA 3: BARRA DE SUB-PESTAÑAS DINÁMICA (SUB-TABS DIRECTAS)            */}
-        {/* ===================================================================== */}
-        <div className="py-2 border-t border-white/[0.04] flex items-center gap-2 overflow-x-auto custom-scrollbar">
-          <span className="text-[10px] font-mono text-zinc-500 font-bold uppercase shrink-0 mr-1">
+        {/* FILA 3: BARRA DE SUB-PESTAÑAS DINÁMICA */}
+        <div className="py-2 border-t border-black/10 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+          <span className="text-[10px] font-mono text-[#52565E] uppercase tracking-[0.1em] shrink-0 mr-1">
             {currentTab.shortTitle} →
           </span>
           {currentTab.subTabs.map((sub) => {
@@ -276,16 +270,16 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               <Link
                 key={sub.id}
                 href={sub.href}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono shrink-0 transition-all ${isSubActive
-                  ? 'bg-[#FFEEC8]/20 text-[#FFEEC8] font-bold border border-[#FFEEC8]/50 shadow-[0_0_8px_rgba(236,182,19,0.2)]'
-                  : 'bg-zinc-950/70 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800/60'
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] text-xs font-mono shrink-0 transition-colors border ${isSubActive
+                  ? 'bg-[#E5412D]/40 text-[#E5412D] border-[#E5412D]/50'
+                  : 'bg-[#FFFFFF] hover:bg-[#EFEFEF] text-[#52565E] hover:text-[#050609] border-black/10'
                   }`}
               >
-                <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? 'text-[#FFEEC8]' : 'text-zinc-500'}`} />
+                <SubIcon strokeWidth={1.5} className={`w-3.5 h-3.5 ${isSubActive ? 'text-[#E5412D]' : 'text-[#52565E]'}`} />
                 <span>{sub.name}</span>
-                <span className={`text-[9px] px-1 py-0.2 rounded border ${isSubActive
-                  ? 'bg-[#FFEEC8]/30 border-[#FFEEC8]/40 text-[#FFEEC8]'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-500'
+                <span className={`text-[9px] px-1 py-0.5 rounded-[2px] border ${isSubActive
+                  ? 'bg-[#E5412D]/45 border-[#E5412D]/35 text-[#E5412D]'
+                  : 'bg-[#F9F9F9] border-black/10 text-[#52565E]'
                   }`}>
                   {sub.badge}
                 </span>
@@ -296,57 +290,55 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
 
       </header>
 
-      {/* ===================================================================== */}
-      {/* 2. CUERPO PRINCIPAL (SIDEBAR + CONTENIDO FLEXIBLE)                     */}
-      {/* ===================================================================== */}
+      {/* 2. CUERPO PRINCIPAL */}
       <div className="flex flex-1 relative min-h-[calc(100vh-7rem)]">
 
-        {/* BACKDROP PARA MÓVILES */}
+        {/* BACKDROP MÓVIL */}
         {mobileOpen && (
           <div
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden"
+            className="fixed inset-0 bg-[#050609]/40 backdrop-blur-sm z-40 lg:hidden"
           />
         )}
 
-        {/* SIDEBAR CATMÍN RESPONSIVE (Oculto en escritorio cuando está colapsado para evitar doble menú junto al Top Ribbon) */}
+        {/* SIDEBAR RESPONSIVE */}
         <aside
-          className={`fixed lg:sticky top-28 h-[calc(100vh-7rem)] bg-[#050508] border-r border-[#1a1a24] z-40 transition-all duration-300 flex flex-col justify-between overflow-hidden ${mobileOpen ? 'left-0 w-72 shadow-2xl' : '-left-72 lg:left-0'
+          className={`fixed lg:sticky top-28 h-[calc(100vh-7rem)] bg-[#FFFFFF] border-r border-black/10 z-40 transition-transform duration-300 flex flex-col justify-between overflow-hidden ${mobileOpen ? 'left-0 w-72 shadow-xl' : '-left-72 lg:left-0'
             } ${collapsed ? 'lg:hidden' : 'lg:w-64'}`}
         >
-          {/* Header del Sidebar con Marca */}
-          <div className="p-3 border-b border-[#1a1a24] flex items-center justify-between">
+          <div className="p-3 border-b border-black/10 flex items-center justify-between">
             {(!collapsed || mobileOpen) ? (
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#0d0d10] border border-[#FFEEC8]/30 flex items-center justify-center shrink-0 shadow-sm">
-                  <span className="text-[#FFEEC8] font-mono font-black text-xs">EAR</span>
+                <div className="w-8 h-8 rounded-[2px] bg-[#F9F9F9] border border-[#E5412D]/35 flex items-center justify-center shrink-0">
+                  <span className="text-[#E5412D] font-mono text-xs">EAR</span>
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-white font-mono truncate">
-                    CATMİN <span className="text-[#FFEEC8]">S-CLASS</span>
+                  <div className="text-xs text-[#050609] font-mono uppercase tracking-[0.1em] truncate">
+                    PRODUCTORA <span className="text-[#E5412D]">EAR</span>
                   </div>
-                  <div className="text-[10px] font-mono text-zinc-500 truncate">
-                    Navegación 2050
+                  <div className="text-[10px] font-mono text-[#52565E] truncate">
+                    Sala de mando
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="w-8 h-8 mx-auto rounded-xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 flex items-center justify-center">
-                <span className="text-[#FFEEC8] font-mono font-bold text-xs">E</span>
+              <div className="w-8 h-8 mx-auto rounded-[2px] bg-[#E5412D]/30 border border-[#E5412D]/25 flex items-center justify-center">
+                <span className="text-[#E5412D] font-mono text-xs">E</span>
               </div>
             )}
 
             {mobileOpen && (
               <button
+                type="button"
                 onClick={() => setMobileOpen(false)}
-                className="p-1 rounded-lg text-zinc-400 hover:text-white lg:hidden"
+                aria-label="Cerrar menú lateral"
+                className="p-1 rounded-[2px] text-[#52565E] hover:text-[#050609] lg:hidden"
               >
-                <X className="w-4 h-4" />
+                <X strokeWidth={1.5} className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Menú de Navegación Scrolleable agrupado por Pestañas */}
           <nav className="flex-1 overflow-y-auto p-2 space-y-4 custom-scrollbar">
             {MASTER_TABS.map((tab) => {
               const isColl = collapsed && !mobileOpen;
@@ -354,9 +346,9 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
               return (
                 <div key={tab.id} className="space-y-1">
                   {!isColl && (
-                    <div className="px-2 pt-2 pb-1 text-[9px] font-mono font-black uppercase tracking-widest text-[#FFEEC8]/70 border-b border-white/5 flex items-center justify-between">
+                    <div className="px-2 pt-2 pb-1 text-[9px] font-mono uppercase tracking-[0.14em] text-[#E5412D] border-b border-black/10 flex items-center justify-between">
                       <span>{tab.title}</span>
-                      <span className="text-zinc-600">{tab.subTabs.length}</span>
+                      <span className="text-[#52565E]">{tab.subTabs.length}</span>
                     </div>
                   )}
                   {tab.subTabs.map((item) => {
@@ -368,21 +360,21 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
                         key={item.id}
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center gap-3 px-2.5 py-2 rounded-xl text-xs transition-all group ${isActive
-                          ? 'bg-[#FFEEC8]/15 text-[#FFEEC8] font-bold border border-[#FFEEC8]/30 shadow-[0_0_12px_rgba(236,182,19,0.1)]'
-                          : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60 border border-transparent'
+                        className={`flex items-center gap-3 px-2.5 py-2 rounded-[2px] text-xs transition-colors group border ${isActive
+                          ? 'bg-[#E5412D]/40 text-[#E5412D] border-[#E5412D]/35'
+                          : 'text-[#52565E] hover:text-[#050609] hover:bg-[#EFEFEF] border-transparent'
                           }`}
                         title={isColl ? item.name : undefined}
                       >
-                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#FFEEC8]' : 'group-hover:text-[#FFEEC8] transition-colors'}`} />
+                        <Icon strokeWidth={1.5} className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#E5412D]' : 'group-hover:text-[#E5412D] transition-colors'}`} />
 
                         {!isColl && (
                           <div className="flex items-center justify-between w-full min-w-0">
                             <span className="truncate">{item.name}</span>
                             <span
-                              className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ml-1.5 shrink-0 ${isActive
-                                ? 'bg-[#FFEEC8]/20 border-[#FFEEC8]/40 text-[#FFEEC8]'
-                                : 'bg-zinc-900 border-zinc-800 text-zinc-500 group-hover:text-zinc-300'
+                              className={`text-[9px] font-mono px-1.5 py-0.5 rounded-[2px] border ml-1.5 shrink-0 ${isActive
+                                ? 'bg-[#E5412D]/45 border-[#E5412D]/35 text-[#E5412D]'
+                                : 'bg-[#F9F9F9] border-black/10 text-[#52565E] group-hover:text-[#050609]'
                                 }`}
                             >
                               {item.badge}
@@ -397,85 +389,83 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
             })}
           </nav>
 
-          {/* Footer del Sidebar Catmín (Perfil Edwin Agudelo) */}
-          <div className="p-3 border-t border-[#1a1a24] bg-[#080807]">
+          <div className="p-3 border-t border-black/10 bg-[#F9F9F9]">
             {(!collapsed || mobileOpen) ? (
-              <div className="flex items-center justify-between p-2 rounded-xl bg-zinc-950/80 border border-zinc-900">
+              <div className="flex items-center justify-between p-2 rounded-none bg-[#FFFFFF] border border-black/10">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-zinc-800 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-[2px] bg-[#F9F9F9] text-[#050609] font-mono text-xs flex items-center justify-center shrink-0">
                     EA
                   </div>
                   <div className="min-w-0 text-left">
-                    <div className="text-[11px] font-bold text-white truncate">
+                    <div className="text-[11px] font-medium text-[#050609] truncate">
                       Edwin Agudelo
                     </div>
-                    <div className="text-[9px] font-mono text-zinc-500 truncate">
+                    <div className="text-[9px] font-mono text-[#52565E] truncate">
                       edwin@productoraear.com
                     </div>
                   </div>
                 </div>
-                <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Online" />
+                <div className="w-2 h-2 rounded-[2px] bg-emerald-600 shrink-0" title="En línea" />
               </div>
             ) : (
               <div className="flex justify-center py-1">
-                <div className="w-2 h-2 rounded-full bg-emerald-400" title="Sistema Soberano Activo" />
+                <div className="w-2 h-2 rounded-[2px] bg-emerald-600" title="Sistema activo" />
               </div>
             )}
           </div>
         </aside>
 
         {/* ÁREA DE CONTENIDO PRINCIPAL */}
-        <main className="flex-1 min-w-0 bg-[#080807] p-4 sm:p-6 lg:p-8 relative overflow-y-auto">
-          {/* Puente de sesión: mantiene __session/ear_role sincronizadas con Firebase */}
+        <main className="flex-1 min-w-0 bg-[#F9F9F9] p-4 sm:p-6 lg:p-8 relative overflow-y-auto">
           <AdminSessionBridge />
 
-          {/* Cabecera única + Botón de Ayuda Contextual (?) en Lenguaje Natural */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <AdminPageHeader title={pageTitle} subtitle={pageSubtitle} />
             <button
               type="button"
               onClick={() => setShowDecisionHelp(!showDecisionHelp)}
-              className="min-h-[44px] self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/40 text-[#FFEEC8] text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
-              title="Explicación en lenguaje natural y decisión recomendada en 1 clic"
+              className="min-h-[44px] self-start sm:self-auto px-3.5 py-2 rounded-[2px] bg-[#FFFFFF] hover:bg-[#EFEFEF] border border-black/10 hover:border-[#E5412D]/50 text-[#E5412D] font-mono text-xs uppercase tracking-[0.06em] flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              title="Explicación en lenguaje natural y decisión recomendada"
             >
-              <HelpCircle className="w-4 h-4" />
-              <span>¿Para qué sirve esta pantalla y qué me recomiendas? (?)</span>
+              <HelpCircle strokeWidth={1.5} className="w-4 h-4" />
+              <span>Guía rápida</span>
             </button>
           </div>
 
           {showDecisionHelp && (
-            <div className="mb-6 p-5 rounded-2xl bg-[#090910] border border-[#FFEEC8]/40 space-y-3 shadow-2xl">
+            <div className="mb-6 p-5 rounded-none bg-[#FFFFFF] border border-[#E5412D]/35 space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#FFEEC8] font-mono text-xs font-bold uppercase">
-                  <Sparkles className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-[#E5412D] font-mono text-xs uppercase tracking-[0.1em]">
+                  <Sparkles strokeWidth={1.5} className="w-4 h-4" />
                   <span>Asistente de Decisión Ejecutiva · {pageTitle}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowDecisionHelp(false)}
-                  className="text-xs font-mono text-zinc-400 hover:text-white"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-[#52565E] hover:text-[#050609]"
                 >
-                  Cerrar ✕
+                  <span>Cerrar</span>
+                  <X strokeWidth={1.5} className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. Recuerda la regla de oro del sistema: el <strong>Hub Méntrida ({TARIFA_BASE_SOLISTA_EUR.toFixed(0)} € base + {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km &gt; {SOLISTA_KM_INCLUIDOS} km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; todos los demás proveedores calculan tarifas y distancias desde su propia sede registrada con <strong>Match Bilateral de Expectativas</strong>.
+              <p className="text-xs sm:text-sm text-[#050609]/90 leading-relaxed">
+                <strong>En lenguaje claro:</strong> Estás en <strong>{pageTitle}</strong> ({pageSubtitle}). Aquí controlas la operación sin depender de programadores. La regla base de <strong>Hub Méntrida ({TARIFA_BASE_SOLISTA_EUR.toFixed(0)} € base + {LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',')} €/km &gt; {SOLISTA_KM_INCLUIDOS} km)</strong> aplica exclusivamente a <strong>Edwin Agudelo</strong>; los demás proveedores calculan tarifas desde su propia sede.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <Link
                   href="/admin/compiler"
                   onClick={() => setShowDecisionHelp(false)}
-                  className="px-3.5 py-2 rounded-xl bg-[#FFEEC8] text-black font-mono text-xs font-bold flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-[2px] bg-[#E5412D] text-[#FFFFFF] font-mono text-xs uppercase tracking-[0.06em] flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Ir al Estudio de Prompts (Editable Palabra por Palabra)</span>
+                  <CheckCircle2 strokeWidth={1.5} className="w-3.5 h-3.5" />
+                  <span>Abrir estudio de textos</span>
                 </Link>
                 <Link
                   href="/artistas/edwin-agudelo"
                   onClick={() => setShowDecisionHelp(false)}
-                  className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs"
+                  className="px-3.5 py-2 rounded-[2px] bg-[#F9F9F9] hover:bg-[#2B2A26] border border-black/10 text-[#050609] font-mono text-xs uppercase tracking-[0.06em]"
                 >
-                  Ver Escaparate 13 Pestañas (e78903)
+                  Ver escaparate Edwin Agudelo
                 </Link>
               </div>
             </div>
@@ -493,7 +483,6 @@ export default function CatminAdminMasterLayout({ children }: { children: React.
         </main>
       </div>
 
-      {/* Sensor de Emergencia SOS Silencioso e Indetectable (40s ratón / 60s táctil) */}
       <SilentPanicDetector />
     </div>
   );

@@ -12,6 +12,7 @@ import { SpectorProcess0123 } from '@/components/spector/SpectorProcess0123';
 import { SpectorClientStory } from '@/components/spector/SpectorClientStory';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
 import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { VarenoFocusCard } from '@/components/ui/VarenoFocusCard';
 
 export const metadata: Metadata = {
   ...buildCanonicalMetadata({
@@ -82,63 +83,45 @@ export default async function Home(): Promise<React.JSX.Element> {
   const primaryStory = showcase.caseStudies[0] ?? null;
 
   return (
-    <div className="spector-root pt-16 sm:pt-20 lg:pt-24 relative w-full max-w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-16 sm:pt-20 lg:pt-24 relative w-full max-w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <SpectorNavbar activePath="/" />
       <SpectorHero variant="home" />
 
       <section
-        className="w-full bg-[#FFFFFF] text-[#262A2D] py-20 lg:py-28 border-t border-black/10"
+        className="w-full border-t border-black/10 bg-[#FFFFFF] py-20 text-[#050609] lg:py-28"
         data-spector-section="featured-projects"
       >
         <div className="mx-auto max-w-[1440px] px-6 lg:px-10 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-black/10 pb-8">
             <div>
-              <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D] mb-3">
+              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-[#E5412D] mb-3">
                 Proyectos &amp; Verticales
               </p>
-              <h2 className="text-[36px] sm:text-[60px] lg:text-[90px] font-normal leading-[0.97] tracking-[-0.05em] uppercase text-[#ADADAD]">
+              <h2 className="font-sans text-[36px] sm:text-[56px] lg:text-[78px] font-semibold leading-[0.98] tracking-[-0.04em] uppercase text-[#050609]">
                 SELECCIÓN EAR
               </h2>
             </div>
             <Link
               href="/proveedores"
-              className="inline-flex items-center gap-2 spector-mono text-[12px] uppercase tracking-[0.08em] text-[#262A2D] hover:text-[#E5412D]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.08em] text-[#050609] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
             >
-              Ver todo el catálogo <ArrowRight className="w-4 h-4" />
+              Ver todo el catálogo <ArrowRight strokeWidth={1.5} className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {FEATURED_VERTICALS.map((item, idx) => (
               <SpectorReveal key={item.code} delayMs={idx * 50}>
-              <Link
-                href={item.href}
-                className="spector-card-hover group block border border-black/15 bg-[#FFFFFF] overflow-hidden"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#050609]">
-                  <img
-                    src={item.img}
-                    alt={item.alt}
-                    width={800}
-                    height={500}
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6 flex items-start justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
-                      {item.code} / {item.category}
-                    </p>
-                    <h3 className="text-[28px] sm:text-[34px] font-normal leading-[1.1] tracking-[-0.04em] text-[#262A2D] group-hover:text-[#E5412D] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-[16px] leading-[1.35] text-[#262A2D]/75">
-                      {item.summary}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-5 h-5 shrink-0 text-[#262A2D]/60 group-hover:text-[#E5412D] transition-colors mt-2" />
-                </div>
-              </Link>
+                <VarenoFocusCard
+                  href={item.href}
+                  code={item.code}
+                  category={item.category}
+                  title={item.title}
+                  summary={item.summary}
+                  img={item.img}
+                  alt={item.alt}
+                  priority={idx < 6}
+                />
               </SpectorReveal>
             ))}
           </div>

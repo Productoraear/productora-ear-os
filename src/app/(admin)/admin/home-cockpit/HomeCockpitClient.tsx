@@ -82,7 +82,10 @@ export function HomeCockpitClient({ initial }: { readonly initial: HomeActsSnaps
 
   const refresh = useCallback(async (): Promise<void> => {
     try {
-      const res = await fetch('/api/home-acts', { cache: 'no-store' });
+      const res = await fetch('/api/home-acts', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      });
       const data = (await res.json()) as ApiSnapshot;
       if (res.ok && data.ok && Array.isArray(data.acts)) {
         setActs(data.acts);
@@ -109,6 +112,7 @@ export function HomeCockpitClient({ initial }: { readonly initial: HomeActsSnaps
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body),
+          signal: AbortSignal.timeout(8000),
         });
         const data = (await res.json()) as ApiSnapshot;
         if (res.ok && data.ok && Array.isArray(data.acts)) {
@@ -296,6 +300,80 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
     { mode: 'form' } | { mode: 'card'; act: HomeAct } | null
   >(null);
   const [uploadingActId, setUploadingActId] = useState<string | null>(null);
+  const [editorialFlags, setEditorialFlags] = useState<{
+    showQuickSearch: boolean;
+    showFeaturedFilm: boolean;
+    showParallaxJourney: boolean;
+  }>({
+    showQuickSearch: true,
+    showFeaturedFilm: true,
+    showParallaxJourney: true,
+  });
+  const [flagsLoaded, setFlagsLoaded] = useState(false);
+  const [savingFlag, setSavingFlag] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadFlags() {
+      try {
+        const res = await fetch('/api/admin/vareno-config', {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          ok?: boolean;
+          config?: Partial<typeof editorialFlags>;
+          data?: Partial<typeof editorialFlags>;
+        };
+        const cfg = json.config ?? json.data;
+        if (active && cfg) {
+          setEditorialFlags({
+            showQuickSearch: Boolean(cfg.showQuickSearch ?? true),
+            showFeaturedFilm: Boolean(cfg.showFeaturedFilm ?? true),
+            showParallaxJourney: Boolean(cfg.showParallaxJourney ?? true),
+          });
+          setFlagsLoaded(true);
+        }
+      } catch {
+        // Keep defaults gracefully
+      }
+    }
+    void loadFlags();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const toggleEditorialFlag = async (
+    key: 'showQuickSearch' | 'showFeaturedFilm' | 'showParallaxJourney',
+    label: string,
+  ) => {
+    const nextValue = !editorialFlags[key];
+    setSavingFlag(key);
+    props.setNotice(null);
+    try {
+      const res = await fetch('/api/admin/vareno-config', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [key]: nextValue }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) {
+        props.setNotice({ kind: 'error', text: `No se pudo actualizar "${label}".` });
+        return;
+      }
+      setEditorialFlags((prev) => ({ ...prev, [key]: nextValue }));
+      props.setNotice({
+        kind: 'ok',
+        text: `"${label}" ${nextValue ? 'activado' : 'ocultado'} · portada revalidada en vivo.`,
+      });
+    } catch {
+      props.setNotice({ kind: 'error', text: 'Error de red al guardar el ajuste editorial.' });
+    } finally {
+      setSavingFlag(null);
+    }
+  };
 
   const persistActImage = async (act: HomeAct, url: string) => {
     setUploadingActId(act.id);
@@ -304,6 +382,7 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: act.id, imageUrl: url }),
+        signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
@@ -330,7 +409,11 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
     try {
       const fd = new FormData();
       fd.append('file', file);
-      const uploadRes = await fetch('/api/admin/media', { method: 'POST', body: fd });
+      const uploadRes = await fetch('/api/admin/media', {
+        method: 'POST',
+        body: fd,
+        signal: AbortSignal.timeout(8000),
+      });
       const uploadBody = (await uploadRes.json().catch(() => ({}))) as {
         url?: string;
         error?: string;
@@ -353,75 +436,154 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
   return (
     <div className="space-y-6 max-w-7xl mx-auto font-sans">
       {/* Cabecera */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-black/10 pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-500">
-            <Link href="/admin" className="hover:text-zinc-300 transition-colors">Admin</Link>
-            <span>/</span>
-            <span>Experiencia</span>
-            <span>/</span>
-            <span className="text-[#FFEEC8]">Home Cockpit Visual</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white uppercase mt-2">
-            🏠 Cockpit de Experiencia Visual
-          </h1>
-          <p className="text-xs font-mono text-zinc-400 mt-1">
-            Edita fotos, textos, orden y verticales del scroll de la Home sin tocar código.
-            Cada guardado invalida la caché de Next.js para reflejo instantáneo.
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5412D]">
+            Control Editorial en Vivo
+          </p>
+          <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">
+            Gestor Visual de Portada
+          </h2>
+          <p className="text-xs font-sans text-[#52565E] mt-1">
+            Edita fotos, textos, orden y visibilidad de la portada sin tocar código. Cada cambio actualiza la portada en vivo.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <span
-            className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold border flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-[2px] text-[11px] font-mono uppercase tracking-[0.06em] border flex items-center gap-1.5 ${
               meta.mode === 'REAL'
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                : 'bg-[#FFEEC8]/40 border-[#E5412D]/25 text-[#050609]'
             }`}
-            title={`probed=${meta.probed} · source=${meta.source}`}
           >
             {meta.mode === 'REAL' ? (
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 strokeWidth={1.5} className="w-3.5 h-3.5" />
             ) : (
-              <TriangleAlert className="w-3.5 h-3.5" />
+              <TriangleAlert strokeWidth={1.5} className="w-3.5 h-3.5" />
             )}
-            {meta.mode === 'REAL' ? 'PostgreSQL · modo REAL' : 'Almacén SIMULADO (JSON/fallback)'}
+            {meta.mode === 'REAL' ? 'Base de datos · en vivo' : 'Respaldo local temporal'}
           </span>
           <button
+            type="button"
             onClick={props.onRefresh}
-            className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-[#FFEEC8]/50 transition-colors"
+            className="p-2.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#52565E] hover:text-[#050609] hover:border-[#E5412D] transition-colors cursor-pointer"
             title="Refrescar datos"
+            aria-label="Refrescar datos"
           >
-            <RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin text-[#FFEEC8]' : ''}`} />
+            <RefreshCw strokeWidth={1.5} className={`w-4 h-4 ${busy ? 'animate-spin text-[#E5412D]' : ''}`} />
           </button>
           <button
+            type="button"
             onClick={props.onOpenCreate}
-            className="px-4 py-2.5 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 transition-colors"
+            className="px-4 py-2.5 rounded-[2px] bg-[#E5412D] hover:bg-[#c93624] text-[#FFFFFF] font-mono uppercase tracking-[0.08em] text-xs flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <Plus className="w-4 h-4" /> Añadir Acto
+            <Plus strokeWidth={1.5} className="w-4 h-4" /> Añadir Acto
           </button>
         </div>
       </div>
 
-      {/* Aviso SIMULADO (AF-2 · disclaimer explícito) */}
+      {/* Controles en Vivo de Bloques de Portada */}
+      <section
+        aria-label="Controles en vivo de bloques editoriales"
+        className="rounded-none border border-black/10 bg-[#F9F9F9] p-5 space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E5412D]">
+              Interruptores de Portada
+            </p>
+            <h3 className="mt-0.5 font-sans font-semibold text-xl font-normal uppercase tracking-[-0.02em] text-[#050609]">
+              Bloques Visibles en Vivo
+            </h3>
+          </div>
+          <span className="rounded-[2px] border border-black/10 bg-[#FFFFFF] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#52565E]">
+            {flagsLoaded ? 'Sincronizado con portada' : 'Cargando estado...'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {(
+            [
+              {
+                key: 'showQuickSearch',
+                title: 'Buscador rápido',
+                desc: 'Muestra la barra de búsqueda directa en la parte superior.',
+              },
+              {
+                key: 'showFeaturedFilm',
+                title: 'Película editorial',
+                desc: 'Activa la pieza audiovisual destacada de apertura.',
+              },
+              {
+                key: 'showParallaxJourney',
+                title: 'Recorrido 4 actos',
+                desc: 'Despliega el recorrido interactivo de producción.',
+              },
+            ] as const
+          ).map((item) => {
+            const active = editorialFlags[item.key];
+            const isSaving = savingFlag === item.key;
+            return (
+              <div
+                key={item.key}
+                className="flex flex-col justify-between gap-3 rounded-none border border-black/10 bg-[#FFFFFF] p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#050609]">
+                      {item.title}
+                    </span>
+                    <span
+                      className={`rounded-[2px] border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
+                        active
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                          : 'border-black/10 bg-[#F9F9F9] text-[#52565E]'
+                      }`}
+                    >
+                      {active ? 'ACTIVO' : 'OCULTO'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-sans text-xs text-[#52565E]">{item.desc}</p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={active}
+                  disabled={isSaving}
+                  onClick={() => void toggleEditorialFlag(item.key, item.title)}
+                  className={`inline-flex h-8 w-full items-center justify-center gap-2 rounded-[2px] border font-mono text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer disabled:opacity-50 ${
+                    active
+                      ? 'border-[#050609] bg-[#050609] text-[#FFFFFF] hover:bg-[#E5412D] hover:border-[#E5412D]'
+                      : 'border-black/10 bg-[#F9F9F9] text-[#050609] hover:border-[#E5412D]'
+                  }`}
+                >
+                  {isSaving ? <Loader2 strokeWidth={1.5} className="h-3.5 w-3.5 animate-spin" /> : null}
+                  {active ? 'Ocultar bloque' : 'Activar bloque'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Aviso respaldo temporal */}
       {meta.mode !== 'REAL' && (
-        <div className="p-3 rounded-2xl bg-amber-500/5 border border-amber-500/20 text-[11px] font-mono text-amber-300/90">
-          ⚠️ El almacén primario PostgreSQL no está disponible en esta estación. Los cambios se
-          persisten en el JSON-SSOT respaldado (`.data/home-acts.json`) y la Home los muestra con
-          la marca «SIMULADO». El modo REAL se restaura en cuanto la BD responde.
+        <div className="p-3 rounded-none bg-[#FFEEC8]/35 border border-[#E5412D]/25 font-mono text-[11px] text-[#050609]">
+          La base de datos principal no responde en esta estación. Los cambios se guardan en un respaldo local temporal y se reflejan en la portada.
         </div>
       )}
 
       {notice && (
         <div
-          className={`p-3 rounded-2xl border text-xs font-mono flex items-center justify-between gap-3 ${
+          className={`p-3 rounded-none border text-xs font-mono flex items-center justify-between gap-3 ${
             notice.kind === 'ok'
-              ? 'bg-emerald-500/5 border-emerald-500/30 text-emerald-300'
-              : 'bg-red-500/5 border-red-500/30 text-red-300'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+              : 'bg-[#E5412D]/10 border-[#E5412D]/40 text-[#050609]'
           }`}
         >
           <span>{notice.text}</span>
-          <button onClick={() => props.setNotice(null)} className="text-zinc-400 hover:text-white">
-            <X className="w-4 h-4" />
+          <button type="button" onClick={() => props.setNotice(null)} className="text-[#52565E] hover:text-[#050609]">
+            <X strokeWidth={1.5} className="w-4 h-4" />
           </button>
         </div>
       )}
@@ -447,7 +609,7 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
         ))}
       </div>
 
-      <div className="text-[10px] font-mono text-zinc-500">
+      <div className="text-[10px] font-mono text-[#52565E]">
         {visibleActs.length} de {acts.length} actos visibles en la Home · el orden del grid es el
         orden del scroll (acto 1 arriba-izquierda).
       </div>
@@ -487,26 +649,28 @@ function HomeCockpitView(props: HomeCockpitViewProps) {
 
       {/* Confirmación de borrado */}
       {confirmDelete !== null && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#09090d] border border-red-500/40 rounded-2xl max-w-md w-full p-6 space-y-4">
-            <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
+        <div className="fixed inset-0 z-50 bg-[#050609]/45 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] border border-[#E5412D]/45 rounded-none max-w-md w-full p-6 space-y-4">
+            <h3 className="font-sans font-semibold text-xl font-normal text-[#050609] uppercase tracking-[-0.01em]">
               Eliminar Acto
             </h3>
-            <p className="text-xs text-zinc-300">
+            <p className="text-xs text-[#52565E]">
               ¿Seguro que quieres eliminar este Acto del scroll? La acción es irreversible.
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
+                type="button"
                 onClick={() => props.setConfirmDelete(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+                className="px-4 py-2 rounded-[2px] bg-[#F9F9F9] border border-black/10 hover:border-[#E5412D]/40 text-[#050609] text-xs"
               >
                 Cancelar
               </button>
               <button
+                type="button"
                 onClick={props.onDelete}
-                className="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-bold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-[2px] bg-[#E5412D] hover:bg-[#c93624] text-[#FFFFFF] text-xs font-mono uppercase tracking-[0.06em] flex items-center gap-1.5"
               >
-                <Trash2 className="w-3.5 h-3.5" /> Eliminar
+                <Trash2 strokeWidth={1.5} className="w-3.5 h-3.5" /> Eliminar
               </button>
             </div>
           </div>
@@ -547,10 +711,10 @@ function ActCard({
 
   return (
     <div
-      className={`p-4 rounded-3xl border transition-all ${
+      className={`p-4 rounded-none border transition-colors ${
         editing
-          ? 'bg-[#0d0d12] border-[#FFEEC8]/60 shadow-[0_0_24px_rgba(236,182,19,0.12)]'
-          : 'bg-[#09090d] border-white/10 hover:border-[#FFEEC8]/40'
+          ? 'bg-[#FFFFFF] border-[#E5412D]'
+          : 'bg-[#FFFFFF] border-black/10 hover:border-[#E5412D]'
       } ${act.isActive ? '' : 'opacity-55'}`}
     >
       {/* Previsualización de la tarjeta del Acto + Dropzone directa */}
@@ -566,9 +730,11 @@ function ActCard({
           const file = e.dataTransfer.files?.[0];
           if (file) onDirectDropImage(file);
         }}
-        className={`relative w-full h-40 rounded-2xl overflow-hidden bg-zinc-900 border transition-colors ${
-          dragOver ? 'border-[#FFEEC8] ring-2 ring-[#FFEEC8]/50' : 'border-white/5'
+        className={`ear-focus-pull-frame group relative w-full h-40 rounded-none overflow-hidden bg-[#F9F9F9] border transition-colors ${
+          dragOver ? 'border-[#E5412D]' : 'border-black/10'
         }`}
+        data-focus-pull-frame="true"
+        data-focused="true"
       >
         <Image
           src={act.imageUrl}
@@ -576,11 +742,29 @@ function ActCard({
           fill
           unoptimized
           sizes="(max-width: 1280px) 50vw, 33vw"
-          className="object-cover"
+          className="ear-focus-media object-cover"
+          style={{ filter: 'none' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div aria-hidden="true" className="ear-focus-shade pointer-events-none absolute inset-0 bg-[#050609]/30" />
+        <div
+          aria-hidden="true"
+          className="ear-focus-reticle pointer-events-none absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none"
+        >
+          <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-[#FFEEC8]" />
+          <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-[#FFEEC8]" />
+          <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-[#FFEEC8]" />
+          <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-[#FFEEC8]" />
+          <span className="h-1 w-1 rounded-none bg-[#FFEEC8]" />
+        </div>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 top-8 rounded-[2px] border border-[#FFEEC8]/75 bg-[#050609]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#FFEEC8] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        >
+          AF LOCK
+        </span>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050609]/70 via-transparent to-transparent" />
         {uploadingImage ? (
-          <div className="absolute inset-0 bg-black/75 flex items-center justify-center gap-2 text-xs font-mono text-[#FFEEC8]">
+          <div className="absolute inset-0 bg-black/75 flex items-center justify-center gap-2 text-xs font-mono text-[#E5412D]">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>Subiendo WebP…</span>
           </div>
@@ -588,44 +772,44 @@ function ActCard({
         <button
           type="button"
           onClick={onOpenMediaPicker}
-          className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-lg border border-[#FFEEC8]/50 bg-black/85 px-2.5 py-1.5 text-[10px] font-mono font-bold text-[#FFEEC8] hover:bg-[#FFEEC8] hover:text-black transition-colors"
+          className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 rounded-[2px] border border-[#E5412D] bg-black/85 px-2.5 py-1.5 text-[10px] font-mono font-bold text-[#E5412D] hover:bg-[#E5412D] hover:text-[#FFFFFF] transition-colors"
         >
           <ImageIcon className="w-3 h-3" />
           <span>Reemplazar imagen</span>
         </button>
-        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 border border-[#FFEEC8]/40 text-[9px] font-mono text-[#FFEEC8] uppercase tracking-wider">
+        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-[2px] bg-[#050609]/80 border border-[#E5412D]/40 text-[9px] font-mono text-[#E5412D] uppercase tracking-wider">
           ACTO {roman} · {act.verticalKey}
         </span>
         <span
-          className={`absolute top-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-mono font-bold ${
+          className={`absolute top-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[9px] font-mono font-bold ${
             act.isActive
-              ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300'
-              : 'bg-zinc-800 border border-zinc-600 text-zinc-400'
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-700'
+              : 'bg-[#EFEFEF] border border-black/15 text-[#52565E]'
           }`}
         >
           {act.isActive ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
           {act.isActive ? 'ACTIVO' : 'OCULTO'}
         </span>
         <div className="absolute bottom-2 left-2 right-2">
-          <div className="text-[10px] font-mono text-[#FFEEC8] uppercase tracking-wider truncate">
+          <div className="text-[10px] font-mono text-[#E5412D] uppercase tracking-wider truncate">
             {act.badgeText ?? '—'}
           </div>
-          <div className="text-xs font-bold text-white leading-tight line-clamp-2 mt-0.5">
+          <div className="text-xs font-bold text-[#050609] leading-tight line-clamp-2 mt-0.5">
             {act.title}
           </div>
         </div>
       </div>
 
       {/* Subtítulo y KPIs */}
-      <p className="text-[11px] text-zinc-400 leading-relaxed mt-3 line-clamp-2">{act.subtitle}</p>
+      <p className="text-[11px] text-[#52565E] leading-relaxed mt-3 line-clamp-2">{act.subtitle}</p>
       <div className="flex flex-wrap gap-1.5 mt-2.5">
         {act.kpiMetrics.map((kpi, i) => (
           <span
             key={`${kpi.label}-${i}`}
-            className="px-2 py-0.5 rounded-md bg-black/50 border border-white/10 text-[9px] font-mono text-zinc-300"
+            className="px-2 py-0.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[9px] font-mono text-[#050609]"
           >
-            <span className="text-zinc-500">{kpi.label}: </span>
-            <span className="text-[#f5d97a]">{kpi.value}</span>
+            <span className="text-[#52565E]">{kpi.label}: </span>
+            <span className="text-[#E5412D]">{kpi.value}</span>
           </span>
         ))}
       </div>
@@ -634,19 +818,19 @@ function ActCard({
       <Link
         href={act.destinationUrl}
         target="_blank"
-        className="mt-2.5 inline-flex items-center gap-1 text-[10px] font-mono text-zinc-500 hover:text-[#FFEEC8] transition-colors"
+        className="mt-2.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#52565E] hover:text-[#E5412D] transition-colors"
       >
         <ExternalLink className="w-3 h-3" />
         {act.destinationUrl}
       </Link>
 
       {/* Controles */}
-      <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
+      <div className="mt-3 pt-3 border-t border-black/10 flex items-center justify-between">
         <div className="flex items-center gap-1">
           <button
             onClick={() => onMove(-1)}
             disabled={index === 0}
-            className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-1.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#52565E] hover:text-[#050609] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             title="Subir en el scroll"
           >
             <ArrowUp className="w-3.5 h-3.5" />
@@ -654,22 +838,22 @@ function ActCard({
           <button
             onClick={() => onMove(1)}
             disabled={index === total - 1}
-            className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+            className="p-1.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#52565E] hover:text-[#050609] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             title="Bajar en el scroll"
           >
             <ArrowDown className="w-3.5 h-3.5" />
           </button>
-          <span className="text-[9px] font-mono text-zinc-600 ml-1">
+          <span className="text-[9px] font-mono text-[#52565E] ml-1">
             {index + 1}/{total}
           </span>
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={onToggle}
-            className={`p-1.5 rounded-lg border text-[10px] font-mono font-bold transition-colors ${
+            className={`p-1.5 rounded-[2px] border text-[10px] font-mono font-bold transition-colors ${
               act.isActive
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
-                : 'bg-zinc-900 border-zinc-700 text-zinc-400 hover:text-white'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-50'
+                : 'bg-[#F9F9F9] border-black/15 text-[#52565E] hover:text-[#050609]'
             }`}
             title={act.isActive ? 'Desactivar acto' : 'Activar acto'}
           >
@@ -677,14 +861,14 @@ function ActCard({
           </button>
           <button
             onClick={onDelete}
-            className="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-red-400/70 hover:text-red-300 hover:border-red-500/40 transition-colors"
+            className="p-1.5 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-red-400/70 hover:text-red-300 hover:border-red-500/40 transition-colors"
             title="Eliminar acto"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onEdit}
-            className="px-2.5 py-1.5 rounded-lg bg-[#FFEEC8]/15 border border-[#FFEEC8]/40 text-[#FFEEC8] text-[10px] font-mono font-bold hover:bg-[#FFEEC8]/25 flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1.5 rounded-[2px] bg-[#050609] border border-[#050609] text-[#FFFFFF] text-[10px] font-mono font-bold hover:bg-[#FFEEC8]/25 flex items-center gap-1 transition-colors"
           >
             <Pencil className="w-3 h-3" /> Editar
           </button>
@@ -718,23 +902,23 @@ function ActEditor({
   readonly onOpenMediaPicker: () => void;
 }) {
   const inputClass =
-    'w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 text-white text-xs focus:outline-none focus:border-[#FFEEC8] placeholder-zinc-600';
-  const labelClass = 'text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1';
+    'w-full px-3 py-2 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#050609] text-xs focus:outline-none focus:border-[#E5412D] placeholder-[#BDBAB3]/50';
+  const labelClass = 'text-[10px] font-mono text-[#52565E] uppercase tracking-[0.08em] block mb-1';
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#050609]/45 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto">
       <form
         onSubmit={onSave}
-        className="bg-[#09090d] border border-[#FFEEC8]/40 rounded-3xl max-w-3xl w-full p-6 space-y-5 shadow-2xl my-8"
+        className="bg-[#FFFFFF] border border-black/10 rounded-none max-w-3xl w-full p-6 space-y-5 shadow-2xl my-8"
       >
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold font-mono text-white uppercase tracking-wider">
-            {mode === 'create' ? '➕ Nuevo Acto' : `✏️ Editar Acto · ${form.title || 'sin título'}`}
+        <div className="flex items-center justify-between border-b border-black/10 pb-3">
+          <h2 className="font-sans font-semibold text-xl font-normal text-[#050609] uppercase tracking-[-0.02em]">
+            {mode === 'create' ? 'Nuevo Acto' : `Editar Acto · ${form.title || 'sin título'}`}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+            className="p-1.5 rounded-[2px] text-[#52565E] hover:text-[#050609] hover:bg-[#F9F9F9] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -758,14 +942,14 @@ function ActEditor({
           </div>
           <div>
             <label className={labelClass}>Estado</label>
-            <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-950 border border-white/10 cursor-pointer">
+            <label className="flex items-center gap-2 px-3 py-2 rounded-[2px] bg-[#F9F9F9] border border-black/10 cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.isActive}
                 onChange={(e) => onUpdateForm('isActive', e.target.checked)}
                 className="accent-[#FFEEC8]"
               />
-              <span className="text-xs text-zinc-300">
+              <span className="text-xs text-[#050609]">
                 {form.isActive ? 'Activo (visible en la Home)' : 'Inactivo (oculto en la Home)'}
               </span>
             </label>
@@ -811,7 +995,7 @@ function ActEditor({
             <button
               type="button"
               onClick={onOpenMediaPicker}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#FFEEC8]/40 bg-[#FFEEC8]/10 px-2.5 py-1 text-[10px] font-mono font-bold text-[#FFEEC8] hover:bg-[#FFEEC8]/20"
+              className="inline-flex items-center gap-1 rounded-[2px] border border-[#E5412D]/40 bg-[#FFEEC8]/10 px-2.5 py-1 text-[10px] font-mono font-bold text-[#E5412D] hover:bg-[#FFEEC8]/20"
             >
               <ImageIcon className="w-3 h-3" />
               <span>Reemplazar imagen</span>
@@ -823,7 +1007,7 @@ function ActEditor({
             placeholder="/images/banana/mariachi_gala_sunset.jpg"
             className={inputClass}
           />
-          <div className="relative w-full h-32 rounded-xl overflow-hidden bg-zinc-950 border border-white/10 mt-2">
+          <div className="relative w-full h-32 rounded-[2px] overflow-hidden bg-[#F9F9F9] border border-black/10 mt-2">
             <Image
               src={form.imageUrl || '/images/cinematic/acto-01-sala.webp'}
               alt="Previsualización"
@@ -849,7 +1033,7 @@ function ActEditor({
           <Link
             href={form.destinationUrl}
             target="_blank"
-            className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#FFEEC8] hover:underline"
+            className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono text-[#E5412D] hover:underline"
           >
             <ExternalLink className="w-3 h-3" /> Comprobar portal
           </Link>
@@ -862,7 +1046,7 @@ function ActEditor({
             <button
               type="button"
               onClick={addKpiRow}
-              className="text-[10px] font-mono text-[#FFEEC8] hover:text-white flex items-center gap-1"
+              className="text-[10px] font-mono text-[#E5412D] hover:text-[#050609] flex items-center gap-1"
             >
               <Plus className="w-3 h-3" /> Añadir métrica
             </button>
@@ -886,7 +1070,7 @@ function ActEditor({
                   type="button"
                   onClick={() => removeKpiRow(i)}
                   disabled={form.kpiMetrics.length <= 1}
-                  className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-red-400/70 hover:text-red-300 disabled:opacity-30 transition-colors"
+                  className="p-2 rounded-[2px] bg-[#F9F9F9] border border-black/10 text-red-400/70 hover:text-red-300 disabled:opacity-30 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -896,21 +1080,21 @@ function ActEditor({
         </div>
 
         {/* Acciones */}
-        <div className="pt-3 border-t border-white/10 flex items-center justify-end gap-2">
+        <div className="pt-3 border-t border-black/10 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs"
+            className="px-4 py-2 rounded-[2px] bg-[#F9F9F9] hover:bg-[#EFEFEF] text-[#050609] text-xs"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={busy}
-            className="px-5 py-2 rounded-xl bg-[#FFEEC8] hover:bg-[#d8a510] text-black font-bold text-xs flex items-center gap-2 disabled:opacity-60 transition-colors"
+            className="px-5 py-2 rounded-[2px] bg-[#E5412D] hover:bg-[#c93624] text-[#FFFFFF] font-mono uppercase tracking-[0.06em] text-xs flex items-center gap-2 disabled:opacity-60 transition-colors"
           >
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            Guardar y refrescar Home
+            {busy ? <Loader2 strokeWidth={1.5} className="w-4 h-4 animate-spin" /> : <Save strokeWidth={1.5} className="w-4 h-4" />}
+            Guardar y refrescar portada
           </button>
         </div>
       </form>
