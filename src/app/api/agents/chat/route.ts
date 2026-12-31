@@ -13,7 +13,9 @@ import {
   recordConciergeAuditEvent,
   sanitizeConciergePublicReply,
   validateConciergeDateInText,
+  type CeoLiveSnapshot,
 } from '@/lib/concierge/concierge-block7-policy';
+import { ROOT_TENANT_ID } from '@/modules/rental-erp/tenant-context';
 import { z } from 'zod';
 import {
   isBudgetOutOfBounds,
@@ -933,11 +935,61 @@ export async function POST(req: Request): Promise<NextResponse> {
         );
       }
       if (rawRecord.adminAssistantMode === true) {
+        let liveSnapshot: CeoLiveSnapshot | null = null;
+        try {
+          const { prisma } = await import('@/lib/prisma');
+          const [
+            itemsCount,
+            kitsCount,
+            openIncidentsCount,
+            blockingIncidentsCount,
+            fleetCount,
+            pendingSubrentalsCount,
+            unsignedWaybillsCount,
+          ] = await Promise.all([
+            prisma.equipmentInventory.count({ where: { tenantId: ROOT_TENANT_ID } }),
+            prisma.equipmentKit.count({ where: { tenantId: ROOT_TENANT_ID, isActive: true } }),
+            prisma.equipmentIncident.count({
+              where: {
+                tenantId: ROOT_TENANT_ID,
+                status: { in: ['OPEN', 'WAITING', 'REPAIRING'] },
+              },
+            }),
+            prisma.equipmentIncident.count({
+              where: {
+                tenantId: ROOT_TENANT_ID,
+                status: { in: ['OPEN', 'WAITING', 'REPAIRING'] },
+                blocksAvailability: true,
+              },
+            }),
+            prisma.fleetUnit.count({ where: { tenantId: ROOT_TENANT_ID } }),
+            prisma.subrentalOrder.count({
+              where: {
+                tenantId: ROOT_TENANT_ID,
+                status: { in: ['TO_RECEIVE', 'RECEIVED', 'IN_PROGRESS', 'TO_RETURN'] },
+              },
+            }),
+            prisma.waybill.count({
+              where: { tenantId: ROOT_TENANT_ID, signedAt: null },
+            }),
+          ]);
+          liveSnapshot = {
+            itemsCount,
+            kitsCount,
+            openIncidentsCount,
+            blockingIncidentsCount,
+            fleetCount,
+            pendingSubrentalsCount,
+            unsignedWaybillsCount,
+          };
+        } catch {
+          liveSnapshot = null;
+        }
         return NextResponse.json({
           success: true,
           ok: true,
           traceId,
-          reply: buildCeoAssistantReply(message),
+          reply: buildCeoAssistantReply(message, liveSnapshot),
           agentUsed: 'ceo-admin-assistant',
           traces: [],
         });

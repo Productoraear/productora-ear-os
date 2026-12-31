@@ -4,6 +4,11 @@ import {
   AJUSTE_PREVENTIVO_B2G_EUR,
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
+  HORA_FIN_HOTEL,
+  LOGISTICA_EUR_PER_KM,
+  LOGISTICA_KM_EXENTOS,
+  LOGISTICA_KM_HOTEL,
+  SUPLEMENTO_HOTEL_EUR,
   TARIFA_BASE_SOLISTA_EUR,
 } from '../constants/ear-os-ssot';
 import {
@@ -284,31 +289,164 @@ export function buildNeighborProvinceSuggestions(province: string): string[] {
     .map((n) => `${n.name} (~${n.km} km)`);
 }
 
-export function buildCeoAssistantReply(message: string): string {
-  const q = message.trim().toLowerCase();
+export interface CeoLiveSnapshot {
+  itemsCount: number;
+  kitsCount: number;
+  openIncidentsCount: number;
+  blockingIncidentsCount: number;
+  fleetCount: number;
+  pendingSubrentalsCount: number;
+  unsignedWaybillsCount: number;
+}
 
-  // Saludo breve: nunca lanzar un párrafo enorme ni jerga técnica.
-  if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey|qu[eé] tal|empecemos)[!.,\s]*$/i.test(q)) {
+export function buildCeoAssistantReply(
+  message: string,
+  liveSnapshot?: CeoLiveSnapshot | null
+): string {
+  // Normalizamos tildes para que \b funcione de forma exacta en español y evitar
+  // falsas colisiones de subcadena (ej. "inventario"/"reventaron"/"preventa" -> "venta").
+  const q = message
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  // 1) Saludo breve: cero párrafos largos y cero jerga técnica.
+  if (
+    /^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|empecemos)[!.,\s]*$/.test(
+      q
+    )
+  ) {
     return 'Hola Edwin. ¿Qué revisamos hoy: producción, ventas, agenda o tarifas?';
   }
-  if (/venta|cobro|ingreso|caja|dinero|factur|margen|reparto|80\/10/.test(q)) {
-    return 'En cada contratación propia el reparto es 80 % artista, 10 % producción y 10 % obra social. Para revisar cobros y cierres del mes, dime si quieres revisar un evento concreto o la previsión de tesorería.';
+
+  // 2) Cancelaciones y devoluciones (prioridad sobre "cliente").
+  if (/\b(cancel\w*|reembols\w*|devoluc\w*|devolver\w*|anular)\b/.test(q)) {
+    return `Las cancelaciones y devoluciones las revisa siempre dirección caso por caso según el expediente y condiciones firmadas. Confirma el estado por la centralita ${CENTRALITA_EAR_OS} antes de emitir reembolso.`;
   }
-  if (/producci[oó]n|almac[eé]n|equipo|sonido|flota|itv|montaje|kit|albar[aá]n|stock/.test(q)) {
-    return 'En Almacén tienes el stock en tiempo real, kits, posibles faltantes, albaranes firmados y avisos de ITV. ¿Qué fecha o evento estás preparando?';
+
+  // 3) Bajas RGPD y retirada de ficha/fotos (prioridad sobre "correo" o "cliente").
+  if (
+    /\b(rgpd|privacidad|florister\w*|madi)\b/.test(q) ||
+    /\b(retir\w*|baja|ocult\w*|borr\w*)\b.*\b(ficha|fotos?|perfil|negocio|datos?)\b/.test(q) ||
+    /\b(ficha|fotos?)\b.*\b(retir\w*|baja|ocult\w*|borr\w*|permiso)\b/.test(q)
+  ) {
+    return 'Para una baja o retirada por RGPD, oculta la ficha y sus fotos de inmediato en catálogo, confirma la retirada por escrito y añade el negocio a la lista de exclusión.';
   }
-  if (/agenda|fecha|evento|reserva|disponib|bolo/.test(q)) {
+
+  // 4) Incidencias, daños y equipos rotos ("reventaron", "avería", etc.).
+  if (/\b(incidenc\w*|rot[oa]s?|averi\w*|dan[oa]s?|revent\w*|repar\w*|sustitu\w*)\b/.test(q)) {
+    if (liveSnapshot) {
+      const incTxt = `${liveSnapshot.openIncidentsCount} ${liveSnapshot.openIncidentsCount === 1 ? 'abierta' : 'abiertas'}`;
+      return `En Incidencias de Almacén hay ${incTxt} (${liveSnapshot.blockingIncidentsCount} bloqueando stock). Abre parte de daño, aparta el equipo roto y asigna sustituto o reparación.`;
+    }
+    return 'Abre parte de daño en Incidencias de Almacén, aparta el equipo roto para que no bloquee otros eventos y asigna sustituto o reparación antes de la próxima salida.';
+  }
+
+  // 5) Almacén y submódulos operativos (antes que ventas para blindar inventario/kits/preventa).
+  if (/\b(albaran\w*|firmas?|firmar|entregas?)\b/.test(q)) {
+    if (liveSnapshot) {
+      const albTxt = `${liveSnapshot.unsignedWaybillsCount} ${liveSnapshot.unsignedWaybillsCount === 1 ? 'albarán pendiente' : 'albaranes pendientes'}`;
+      return `Ahora mismo tienes ${albTxt} de firma en Almacén. Revísalos para cerrar cada entrega y retorno con respaldo.`;
+    }
+    return 'En Albaranes de Almacén puedes comprobar las salidas, retornos y entregas pendientes de firma antes y después de cada evento.';
+  }
+  if (/\b(flota|itv|vehicul\w*|furgon\w*|camion\w*|transporte)\b/.test(q)) {
+    if (liveSnapshot) {
+      const fltTxt = `${liveSnapshot.fleetCount} ${liveSnapshot.fleetCount === 1 ? 'vehículo registrado' : 'vehículos registrados'}`;
+      return `Tienes ${fltTxt} en Flota. Revisa en Almacén los próximos vencimientos de ITV y la carga disponible antes de asignar ruta.`;
+    }
+    return 'En Flota de Almacén controlas los vehículos, su capacidad de carga y los avisos de próximas ITV para no frenar ningún montaje.';
+  }
+  if (/\b(subalquil\w*|faltantes?|rotura\s+de\s+stock|sin\s+stock)\b/.test(q)) {
+    if (liveSnapshot) {
+      const subTxt = `${liveSnapshot.pendingSubrentalsCount} ${liveSnapshot.pendingSubrentalsCount === 1 ? 'subalquiler activo' : 'subalquileres activos'}`;
+      return `Tienes ${subTxt} en Almacén. Revisa Faltantes y Subalquileres para cubrir picos de demanda sin perder ningún evento.`;
+    }
+    return 'En Faltantes y Subalquileres de Almacén ves si falta stock por fecha y tramitas subalquileres urgentes sin perder el evento.';
+  }
+  if (/\b(kits?|packs?|preventa\w*|combos?)\b/.test(q)) {
+    if (liveSnapshot) {
+      const kitTxt = `${liveSnapshot.kitsCount} ${liveSnapshot.kitsCount === 1 ? 'kit activo' : 'kits activos'}`;
+      const eqTxt = `${liveSnapshot.itemsCount} ${liveSnapshot.itemsCount === 1 ? 'equipo' : 'equipos'}`;
+      return `En Almacén tienes ${kitTxt} (${eqTxt} en catálogo). Revisa sus componentes para preparar la preventa sin roturas de stock.`;
+    }
+    return 'En Kits y Packs de Almacén ves cada conjunto y su stock real por componente para preparar la preventa sin comprometer fechas.';
+  }
+  if (
+    /\b(inventario|equipos?|stock|almacen\w*|sonido|iluminacion|luces|microfonos?|altavo\w*|mesas?\s+de\s+mezcla|produccion|montaje)\b/.test(
+      q
+    )
+  ) {
+    if (liveSnapshot) {
+      const eqTxt = `${liveSnapshot.itemsCount} ${liveSnapshot.itemsCount === 1 ? 'equipo activo' : 'equipos activos'}`;
+      const kitTxt = `${liveSnapshot.kitsCount} ${liveSnapshot.kitsCount === 1 ? 'kit' : 'kits'}`;
+      const incTxt = `${liveSnapshot.openIncidentsCount} ${liveSnapshot.openIncidentsCount === 1 ? 'incidencia abierta' : 'incidencias abiertas'}`;
+      return `En Almacén tienes ${eqTxt}, ${kitTxt} y ${incTxt}. Dime si revisamos stock por fecha, kits o faltantes.`;
+    }
+    return 'En Almacén tienes el inventario y stock en tiempo real de equipos de sonido, iluminación y microfonía, junto a kits, albaranes y faltantes. ¿Qué fecha o equipo revisamos?';
+  }
+
+  // 6) Contratación pública (B2G).
+  if (
+    /\b(ayuntamiento\w*|b2g|instituc\w*|public[oa]s?|concurso\w*|licitac\w*|14\.?250|15\.?000|lcsp|19\.?500)\b/.test(
+      q
+    )
+  ) {
+    return `Hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € sin IVA se gestiona como contrato directo (límite legal 15.000 €). Por encima conviene preparar concurso público.`;
+  }
+
+  // 7) Alta de artistas o mariachis nuevos.
+  if (
+    /\b(mariachis?|musicos?|artistas?)\b.*\b(nuev\w*|entrar|alta|trabajar|unir\w*|cuota|colaborar)\b/.test(
+      q
+    ) ||
+    /\balta\s+de\s+artista\b/.test(q)
+  ) {
+    return `Alta de artista o mariachi: sin cuota fija, reparto 80 % artista, 10 % producción y 10 % obra social. Pide audio o vídeo reciente y coordina el alta por ${CENTRALITA_EAR_OS}.`;
+  }
+
+  // 8) Proveedores que pagan por el portal de alquileres.
+  if (
+    /\b(proveedor\w*|empresas?)\b.*\b(pagar\w*|portal|alquiler\w*|suscrip\w*|plan|entrar|alta|contratar)\b/.test(
+      q
+    ) ||
+    /\bportal\s+de\s+alquileres\b/.test(q)
+  ) {
+    return `Si un proveedor quiere pagar para entrar en el portal de alquileres, proponle un plan de alta mensual con espacio propio de inventario y albaranes. Cierra el acuerdo por ${CENTRALITA_EAR_OS}.`;
+  }
+
+  // 9) Logística (km, desplazamiento y hotel).
+  if (/\b(km|kilometros?|desplazamiento|hotel|pernocta|madrugada|distancia)\b/.test(q)) {
+    const eurPerKm = LOGISTICA_EUR_PER_KM.toFixed(2).replace('.', ',');
+    return `Desplazamiento: ${LOGISTICA_KM_EXENTOS} km incluidos y luego ${eurPerKm} €/km. Suplemento de hotel: ${SUPLEMENTO_HOTEL_EUR} € si supera ${LOGISTICA_KM_HOTEL} km o termina desde la 0${HORA_FIN_HOTEL}:00.`;
+  }
+
+  // 10) Tarifas, suelo mínimo de Edwin, señales y descuentos.
+  if (/\b(tarifas?|edwin|precios?|fianza|senal|deposito|descuentos?|suelo|minimo)\b/.test(q)) {
+    return `Edwin Agudelo parte de un suelo mínimo de ${TARIFA_BASE_SOLISTA_EUR} € (reserva del 50 %, sin descuentos por debajo). En terceros la señal estándar es ${DEPOSITO_STRIPE_EUR} €. Centralita: ${CENTRALITA_EAR_OS}.`;
+  }
+
+  // 11) Agenda y fechas.
+  if (/\b(agenda|fechas?|reservas?|disponib\w*|bolos?|calendario)\b/.test(q)) {
     return 'Indícame la fecha y ciudad del evento y te ayudo a organizar el enfoque comercial, la logística y las prioridades de producción.';
   }
-  if (/ayuntamiento|b2g|instituc|p[uú]blic|concurso|licitac|14\.?250|15\.?000|lcsp/.test(q)) {
-    return `Hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € sin IVA se gestiona como contrato directo (límite legal 15.000 €). Por encima de esa cifra conviene preparar concurso público.`;
+
+  // 12) Ventas, cobros, facturación y márgenes (con \b estricto!).
+  if (
+    /\b(ventas?|cobros?|ingresos?|caja|dinero|factur\w*|margen\w*|margenes|reparto|80\/10|tesoreria)\b/.test(
+      q
+    )
+  ) {
+    return 'En cada contratación propia el reparto es 80 % artista, 10 % producción y 10 % obra social. Para revisar cobros, facturación y márgenes del mes, dime el periodo o evento concreto.';
   }
-  if (/tarifa|edwin|precio|fianza|se[ñn]al|dep[oó]sito|descuento/.test(q)) {
-    return `Edwin Agudelo parte de ${TARIFA_BASE_SOLISTA_EUR} € (reserva del 50 %). Para otros servicios del catálogo la señal estándar es ${DEPOSITO_STRIPE_EUR} €. Atención directa: ${CENTRALITA_EAR_OS}.`;
+
+  // 13) Cierre comercial y negociación de clientes.
+  if (/\b(clientes?|cerrar|negoci\w*|presupuest\w*|propuest\w*|llamar|dudando)\b/.test(q)) {
+    return 'Dime el tipo de cliente, ciudad y presupuesto aproximado, y te propongo el siguiente paso para cerrar fecha con margen sano y sin rodeos.';
   }
-  if (/cliente|cerrar|negoci|presupuest|propuest|correo|mensaje|llamar/.test(q)) {
-    return 'Dime el tipo de cliente, ciudad y presupuesto aproximado, y te propongo el siguiente paso para cerrar con margen sano y sin rodeos.';
-  }
+
+  // 14) Respuesta por defecto breve y útil.
   return 'Dime en una frase qué necesitas revisar hoy: ventas, producción, tarifas, agenda o un acuerdo comercial.';
 }
 
