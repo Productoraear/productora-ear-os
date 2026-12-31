@@ -285,14 +285,31 @@ export function buildNeighborProvinceSuggestions(province: string): string[] {
 }
 
 export function buildCeoAssistantReply(message: string): string {
-  const q = message.toLowerCase();
-  if (q.includes('b2g') || q.includes('14.250') || q.includes('lcsp')) {
-    return `Modo Asistente CEO: El techo B2G Art. 118 LCSP está fijado en ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € (14.250,00 €). Cualquier expediente superior activa el aviso de licitación abierta / procedimiento ordinario con campos DIR3/FACe.`;
+  const q = message.trim().toLowerCase();
+
+  // Saludo breve: nunca lanzar un párrafo enorme ni jerga técnica.
+  if (/^(hola|buenas|buenos d[ií]as|buenas tardes|buenas noches|hey|qu[eé] tal|empecemos)[!.,\s]*$/i.test(q)) {
+    return 'Hola Edwin. ¿Qué revisamos hoy: producción, ventas, agenda o tarifas?';
   }
-  if (q.includes('tarifa') || q.includes('edwin') || q.includes('fianza') || q.includes('deposito')) {
-    return `Modo Asistente CEO: Suelo canónico Edwin Agudelo en ${TARIFA_BASE_SOLISTA_EUR} € (reserva 50 %), fianza general de terceros en ${DEPOSITO_STRIPE_EUR} € en Stripe, y Centralita oficial en ${CENTRALITA_EAR_OS}.`;
+  if (/venta|cobro|ingreso|caja|dinero|factur|margen|reparto|80\/10/.test(q)) {
+    return 'En cada contratación propia el reparto es 80 % artista, 10 % producción y 10 % obra social. Para revisar cobros y cierres del mes, dime si quieres revisar un evento concreto o la previsión de tesorería.';
   }
-  return `Modo Asistente CEO activo. Puedo explicarte reglas de tarifas, límites B2G Art. 118 LCSP, modo anti-bypass, cupones y estado de los flujos de /presupuesto y /proveedores sin exponer esta vista en la web pública.`;
+  if (/producci[oó]n|almac[eé]n|equipo|sonido|flota|itv|montaje|kit|albar[aá]n|stock/.test(q)) {
+    return 'En Almacén tienes el stock en tiempo real, kits, posibles faltantes, albaranes firmados y avisos de ITV. ¿Qué fecha o evento estás preparando?';
+  }
+  if (/agenda|fecha|evento|reserva|disponib|bolo/.test(q)) {
+    return 'Indícame la fecha y ciudad del evento y te ayudo a organizar el enfoque comercial, la logística y las prioridades de producción.';
+  }
+  if (/ayuntamiento|b2g|instituc|p[uú]blic|concurso|licitac|14\.?250|15\.?000|lcsp/.test(q)) {
+    return `Hasta ${AJUSTE_PREVENTIVO_B2G_EUR.toLocaleString('es-ES')} € sin IVA se gestiona como contrato directo (límite legal 15.000 €). Por encima de esa cifra conviene preparar concurso público.`;
+  }
+  if (/tarifa|edwin|precio|fianza|se[ñn]al|dep[oó]sito|descuento/.test(q)) {
+    return `Edwin Agudelo parte de ${TARIFA_BASE_SOLISTA_EUR} € (reserva del 50 %). Para otros servicios del catálogo la señal estándar es ${DEPOSITO_STRIPE_EUR} €. Atención directa: ${CENTRALITA_EAR_OS}.`;
+  }
+  if (/cliente|cerrar|negoci|presupuest|propuest|correo|mensaje|llamar/.test(q)) {
+    return 'Dime el tipo de cliente, ciudad y presupuesto aproximado, y te propongo el siguiente paso para cerrar con margen sano y sin rodeos.';
+  }
+  return 'Dime en una frase qué necesitas revisar hoy: ventas, producción, tarifas, agenda o un acuerdo comercial.';
 }
 
 interface FailedConciergeQueryRecord {

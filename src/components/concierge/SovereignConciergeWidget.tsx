@@ -350,10 +350,10 @@ function getContextForRoute(pathname: string): RouteContextConfig {
   }
 
   return {
-    title: pathname.startsWith('/admin') ? 'Asistente CEO · EAR OS' : 'Asesor Productora EAR',
-    badge: pathname.startsWith('/admin') ? 'Modo Operativo CEO' : 'Atención Personalizada',
+    title: pathname.startsWith('/admin') ? 'Asistente CEO · EAR' : 'Asesor Productora EAR',
+    badge: pathname.startsWith('/admin') ? 'Dirección · Negocio' : 'Atención Personalizada',
     greeting: pathname.startsWith('/admin')
-      ? 'Modo Asistente Avanzado CEO activo. Pregúntame sobre métricas, reglas B2G Art. 118 LCSP, tarifas o flujos operativos.'
+      ? 'Hola Edwin. ¿Qué revisamos hoy?'
       : 'Bienvenido a Productora EAR. Dime qué celebras, en qué provincia y para cuándo, y te ayudo a encajar espacios, música y presupuesto sin rodeos.',
     category: 'General',
     providerName: 'Productora EAR',
@@ -402,6 +402,26 @@ export function SovereignConciergeWidget({
   const isDespeinadasSurface = pathname === '/despeinadas' || pathname.startsWith('/despeinadas/');
 
   const initialQuickOptions = useMemo<NonNullable<ChatMessage['quickOptions']>>(() => {
+    if (pathname.startsWith('/admin')) {
+      return [
+        {
+          label: 'Ventas y márgenes',
+          prompt: '¿Cómo están las ventas y el reparto?',
+        },
+        {
+          label: 'Producción y almacén',
+          prompt: '¿Qué reviso de producción y almacén?',
+        },
+        {
+          label: 'Tarifas y señal',
+          prompt: 'Recuérdame tarifas base y señal de reserva',
+        },
+        {
+          label: 'Ayuntamientos',
+          prompt: '¿Cuál es el límite para contratos con ayuntamientos?',
+        },
+      ];
+    }
     if (isDespeinadasSurface) {
       return [
         {
@@ -1252,7 +1272,7 @@ export function SovereignConciergeWidget({
 
           {/* Quick Prompts Bar (<= 3 chips, embudo FIFO dinámico sin repetición en Ezkertza Berria) */}
           <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#080A0F] px-3 py-2 text-xs">
-            {isDespeinadasSurface
+            {isDespeinadasSurface || isAdminSurface
               ? initialQuickOptions.map((opt) => (
                   <button
                     key={opt.label}
