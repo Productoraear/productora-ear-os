@@ -980,19 +980,242 @@ model EquipmentInventory {
   replacementCents   Int?
   condition          String                 @default("OK") // OK | FAIR | DAMAGED | RETIRED
   consignedUnits     Int                    @default(0)
+  itemType           String                 @default("fixed") // fixed | variant
+  collectionId       String?
+  bufferBeforeUnit   String                 @default("hour") // hour | day
+  bufferAfterUnit    String                 @default("hour") // hour | day
+  lengthCm           Int?
+  widthCm            Int?
+  heightCm           Int?
+  volumeM3           Float?
+  salePriceCents     Int?
+  depositValueCents  Int?
   checklistOutJson   Json?
   checklistInJson    Json?
   accessoriesJson    Json?
   alternativesJson   Json?
   createdAt          DateTime               @default(now())
   updatedAt          DateTime               @updatedAt
+  collection         RentalCollection?      @relation(fields: [collectionId], references: [id], onDelete: SetNull)
   kitItems           EquipmentKitItem[]
   reservations       InventoryReservation[]
   incidents          EquipmentIncident[]
   subrentals         SubrentalOrder[]
   disposals          EquipmentDisposal[]
+  serializedItems    SerializedItem[]
+  bulkEntries        BulkStockEntry[]
+  stockAdditions     StockAddition[]
+  stockCounts        StockCount[]
+  stockTransfers     StockTransfer[]
 
   @@index([tenantId])
+  @@index([tenantId, collectionId])
+}
+
+// ==========================================
+// RFC-OPS-8 · COLECCIONES JERÁRQUICAS,
+// SERIALIZADOS, BULTOS, ENTRADAS, RECUENTOS,
+// TRANSFERENCIAS, ESPACIOS E INDISPONIBILIDADES
+// ==========================================
+
+model RentalCollection {
+  id               String               @id @default(cuid())
+  tenantId         String               @default("ear-core")
+  name             String
+  path             String
+  entityType       String               @default("item") // item | space | vehicle | staff | service
+  parentId         String?
+  depth            Int                  @default(0)
+  sortOrder        Int                  @default(0)
+  checklistOutJson Json?
+  checklistInJson  Json?
+  parent           RentalCollection?    @relation("RentalCollectionTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children         RentalCollection[]   @relation("RentalCollectionTree")
+  items            EquipmentInventory[]
+  spaces           RentalSpace[]
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@unique([tenantId, entityType, path])
+  @@index([tenantId])
+  @@index([tenantId, entityType, parentId])
+}
+
+model SerializedItem {
+  id                    String             @id @default(cuid())
+  tenantId              String             @default("ear-core")
+  equipmentId           String
+  code                  String
+  serialNumber          String?
+  status                String             @default("available") // available | reserved | in_use | maintenance | damaged | lost | retired
+  condition             String             @default("OK") // OK | FAIR | DAMAGED | RETIRED
+  inventoryType         String             @default("rental") // rental | sale | consumable
+  variantName           String?
+  warehouseId           String?
+  locationId            String?
+  currentOrderId        String?
+  purchaseDate          DateTime?
+  depreciationStartDate DateTime?
+  usefulLifeMonths      Int?               @default(60)
+  costCents             Int?
+  residualValueCents    Int                @default(0)
+  ownedPercentBps       Int                @default(10000) // 10000 = 100,00%
+  notes                 String?
+  equipment             EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, equipmentId, status])
+  @@index([tenantId, warehouseId])
+}
+
+model RentalSpace {
+  id                String              @id @default(cuid())
+  tenantId          String              @default("ear-core")
+  name              String
+  internalReference String?
+  isWarehouse       Boolean             @default(false)
+  collectionId      String?
+  building          String?
+  floor             Int?
+  locationLabel     String?
+  description       String?
+  capacity          Int?
+  areaM2            Float?
+  dimensions        String?
+  amenitiesJson     Json?
+  equipmentsJson    Json?
+  dailyRateCents    Int                 @default(0)
+  depositValueCents Int                 @default(0)
+  insuranceEnabled  Boolean             @default(false)
+  discountEnabled   Boolean             @default(true)
+  bufferBeforeHours Int                 @default(0)
+  bufferAfterHours  Int                 @default(0)
+  bufferBeforeUnit  String              @default("hour")
+  bufferAfterUnit   String              @default("hour")
+  isActive          Boolean             @default(true)
+  collection        RentalCollection?   @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  locations         WarehouseLocation[]
+  bulkEntries       BulkStockEntry[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@index([tenantId, isWarehouse, isActive])
+}
+
+model WarehouseLocation {
+  id        String      @id @default(cuid())
+  tenantId  String      @default("ear-core")
+  spaceId   String
+  aisle     String
+  rack      String
+  level     String
+  code      String
+  notes     String?
+  space     RentalSpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@unique([tenantId, spaceId, code])
+  @@index([tenantId])
+  @@index([tenantId, spaceId])
+}
+
+model BulkStockEntry {
+  id          String             @id @default(cuid())
+  tenantId    String             @default("ear-core")
+  equipmentId String
+  spaceId     String
+  locationId  String?
+  variantName String             @default("DEFAULT")
+  stockType   String             @default("rental") // rental | sale | consumable
+  quantity    Int                @default(0)
+  equipment   EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  space       RentalSpace        @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([tenantId, equipmentId, spaceId, variantName, stockType])
+  @@index([tenantId])
+  @@index([tenantId, equipmentId])
+  @@index([tenantId, spaceId])
+}
+
+model StockAddition {
+  id            String             @id @default(cuid())
+  tenantId      String             @default("ear-core")
+  equipmentId   String
+  spaceId       String
+  locationId    String?
+  quantity      Int
+  unitCostCents Int                @default(0)
+  reason        String             @default("Entrada manual")
+  referenceCode String?
+  actorEmail    String?
+  equipment     EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  createdAt     DateTime           @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, equipmentId, createdAt])
+}
+
+model StockCount {
+  id          String             @id @default(cuid())
+  tenantId    String             @default("ear-core")
+  equipmentId String
+  spaceId     String
+  expectedQty Int
+  countedQty  Int
+  deltaQty    Int
+  reason      String
+  actorEmail  String?
+  countedAt   DateTime           @default(now())
+  equipment   EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, equipmentId, countedAt])
+}
+
+model StockTransfer {
+  id            String             @id @default(cuid())
+  tenantId      String             @default("ear-core")
+  code          String
+  equipmentId   String
+  fromSpaceId   String
+  toSpaceId     String
+  quantity      Int
+  status        String             @default("completed") // pending | in_transit | completed | cancelled
+  notes         String?
+  transferredAt DateTime           @default(now())
+  actorEmail    String?
+  equipment     EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, equipmentId])
+}
+
+model ResourceUnavailability {
+  id           String   @id @default(cuid())
+  tenantId     String   @default("ear-core")
+  resourceType String // item | serializedItem | space | vehicle | staff
+  resourceId   String
+  resourceName String?
+  startsAt     DateTime
+  endsAt       DateTime
+  quantity     Int      @default(1)
+  state        String   @default("active") // active | resolved | cancelled
+  absenceType  String   @default("maintenance") // maintenance | repair | internal_use | inspection | blocked | other
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, resourceType, resourceId, state])
+  @@index([tenantId, startsAt, endsAt])
 }
 
 // ==========================================
@@ -1514,14 +1737,16 @@ model RentalPortalConfig {
 // ==========================================
 
 model EquipmentKit {
-  id          String             @id @default(cuid())
-  tenantId    String             @default("ear-core")
-  code        String             @unique
-  name        String
-  description String?
-  dailyCents  Int                @default(0)
-  isActive    Boolean            @default(true)
-  items       EquipmentKitItem[]
+  id           String             @id @default(cuid())
+  tenantId     String             @default("ear-core")
+  code         String             @unique
+  name         String
+  description  String?
+  collectionId String?
+  imageUrl     String?
+  dailyCents   Int                @default(0)
+  isActive     Boolean            @default(true)
+  items        EquipmentKitItem[]
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
 

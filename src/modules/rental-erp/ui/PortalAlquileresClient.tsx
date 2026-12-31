@@ -3,8 +3,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   Boxes,
   Briefcase,
+  Building2,
+  CalendarRange,
   CheckCircle2,
   ClipboardCheck,
   FolderKanban,
@@ -41,6 +44,18 @@ import {
   type OrdersOverviewData,
   type SalesDocsOverviewData,
 } from '@/components/admin/almacen/AlmacenTrabajosClient';
+import {
+  AlmacenEspaciosClient,
+  type SpacesOverviewData,
+} from '@/components/admin/almacen/AlmacenEspaciosClient';
+import {
+  AlmacenTransferenciasClient,
+  type StockOperationsData,
+} from '@/components/admin/almacen/AlmacenTransferenciasClient';
+import {
+  AlmacenCalendarioClient,
+  type CalendarOverviewData,
+} from '@/components/admin/almacen/AlmacenCalendarioClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -171,9 +186,12 @@ export interface PortalAlquileresInitialData {
   readonly projectsOverview?: ProjectsOverviewData;
   readonly ordersOverview?: OrdersOverviewData;
   readonly salesDocsOverview?: SalesDocsOverviewData;
+  readonly spacesOverview?: SpacesOverviewData;
+  readonly stockOverview?: StockOperationsData;
+  readonly calendarOverview?: CalendarOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
+type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'spaces' | 'stockOps' | 'calendar' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -514,6 +532,15 @@ export function PortalAlquileresClient({
       : []),
     ...(initialData.ordersOverview && initialData.salesDocsOverview && (initialData.portalConfig?.visibleSections.Trabajos ?? true)
       ? [{ id: 'orders' as PortalTab, label: 'Trabajos & Docs', count: initialData.ordersOverview.orders.length, icon: Briefcase }]
+      : []),
+    ...(initialData.spacesOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
+      ? [{ id: 'spaces' as PortalTab, label: 'Espacios', count: initialData.spacesOverview.spaces.length, icon: Building2 }]
+      : []),
+    ...(initialData.stockOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
+      ? [{ id: 'stockOps' as PortalTab, label: 'Stock & Traslados', count: initialData.stockOverview.transfers.length, icon: ArrowLeftRight }]
+      : []),
+    ...(initialData.calendarOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
+      ? [{ id: 'calendar' as PortalTab, label: 'Calendario', count: initialData.calendarOverview.unavailabilities.length, icon: CalendarRange }]
       : []),
     { id: 'inventory', label: 'Inventario QR', count: data.inventory.length, icon: Boxes },
     { id: 'kits', label: 'Kits & Packs', count: data.kits.length, icon: Package },
@@ -1080,6 +1107,36 @@ export function PortalAlquileresClient({
                 ...((initialData.portalConfig?.visibleSections.Facturas ?? true) ? (['invoices'] as const) : []),
               ]}
               companyName={data.organization.name}
+            />
+          </section>
+        )}
+
+        {activeTab === 'spaces' && initialData.spacesOverview && (
+          <section className="space-y-4">
+            <AlmacenEspaciosClient
+              initialData={initialData.spacesOverview}
+              apiBase="/api/portal/alquileres/espacios"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'stockOps' && initialData.stockOverview && (
+          <section className="space-y-4">
+            <AlmacenTransferenciasClient
+              initialData={initialData.stockOverview}
+              apiBase="/api/portal/alquileres/stock"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'calendar' && initialData.calendarOverview && (
+          <section className="space-y-4">
+            <AlmacenCalendarioClient
+              initialData={initialData.calendarOverview}
+              apiBase="/api/portal/alquileres/calendario"
+              embeddedInPortal={true}
             />
           </section>
         )}

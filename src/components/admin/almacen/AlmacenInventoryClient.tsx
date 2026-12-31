@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import QRCode from 'qrcode';
 import {
   AlertTriangle,
@@ -348,7 +349,7 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
               className={`rounded px-3 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
                 filterPill === pill.id
                   ? 'bg-[#050609] font-semibold text-[#FFFFFF]'
-                  : 'border border-black/10 bg-[#F9F9F9] text-[#FFFFFF]/90 hover:border-black/10'
+                  : 'border border-black/15 bg-[#FFFFFF] text-[#050609] hover:border-[#E5412D]'
               }`}
             >
               {pill.label}
@@ -371,6 +372,9 @@ export function AlmacenInventoryClient({ initialItems }: AlmacenInventoryClientP
             >
               Amortización / Costes
             </button>
+            <Link href="/admin/almacen/transferencias" className="rounded px-2.5 py-1 text-[#52565E] hover:text-[#E5412D]">
+              Serializados / Bultos / Entradas / Recuentos
+            </Link>
           </div>
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#52565E]" />

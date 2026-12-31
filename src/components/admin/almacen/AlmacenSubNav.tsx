@@ -4,7 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   Briefcase,
+  Building2,
+  CalendarRange,
   ClipboardCheck,
   FileSpreadsheet,
   FolderKanban,
@@ -20,6 +23,9 @@ import {
 export type AlmacenTabId =
   | 'inventario'
   | 'kits'
+  | 'espacios'
+  | 'transferencias'
+  | 'calendario'
   | 'proyectos'
   | 'trabajos'
   | 'conflictos'
@@ -41,6 +47,9 @@ const TABS: ReadonlyArray<{
   { id: 'trabajos', label: 'Trabajos & Docs', href: '/admin/almacen/trabajos', icon: Briefcase },
   { id: 'inventario', label: 'Inventario QR', href: '/admin/almacen', icon: Package },
   { id: 'kits', label: 'Kits & Packs', href: '/admin/almacen/kits', icon: Layers },
+  { id: 'espacios', label: 'Espacios & Almacenes', href: '/admin/almacen/espacios', icon: Building2 },
+  { id: 'transferencias', label: 'Stock & Traslados', href: '/admin/almacen/transferencias', icon: ArrowLeftRight },
+  { id: 'calendario', label: 'Calendario', href: '/admin/almacen/calendario', icon: CalendarRange },
   { id: 'conflictos', label: 'Conflictos & Subalquileres', href: '/admin/almacen/conflictos', icon: AlertTriangle },
   { id: 'albaranes', label: 'Albaranes & Firmas', href: '/admin/almacen/albaranes', icon: ClipboardCheck },
   { id: 'incidencias', label: 'Incidencias & Daños', href: '/admin/almacen/incidencias', icon: Wrench },

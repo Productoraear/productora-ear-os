@@ -6,12 +6,15 @@ import {
   getOrdersOverview,
   getPortalConfig,
   getProjectsOverview,
+  getResourceCalendarOverview,
   getSalesDocumentsOverview,
+  getStockOperationsOverview,
   listAlbaranesWithReservations,
   listFleetWithItvAlerts,
   listIncidentsByTenant,
   listInventoryWithMetrics,
   listKitsWithAvailability,
+  listSpacesOverview,
   resolvePortalTenantForIdentity,
 } from '@/modules/rental-erp';
 
@@ -38,7 +41,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const now = new Date();
     const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs] = await Promise.all([
+    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs, spaces, stock, calendar] = await Promise.all([
       listInventoryWithMetrics(ctx.tenantId),
       listKitsWithAvailability(now, weekEnd, ctx.tenantId),
       getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -49,6 +52,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       getProjectsOverview(ctx.tenantId),
       getOrdersOverview(ctx.tenantId),
       getSalesDocumentsOverview(ctx.tenantId),
+      listSpacesOverview(ctx.tenantId),
+      getStockOperationsOverview(ctx.tenantId),
+      getResourceCalendarOverview(ctx.tenantId),
     ]);
 
     return NextResponse.json({
@@ -64,6 +70,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       fleet,
       projectsOverview: portalConfig.visibleSections.Trabajos ? projects : undefined,
       ordersOverview: portalConfig.visibleSections.Trabajos ? orders : undefined,
+      spacesOverview: portalConfig.visibleSections.Material ? spaces : undefined,
+      stockOverview: portalConfig.visibleSections.Material ? stock : undefined,
+      calendarOverview: portalConfig.visibleSections.Material ? calendar : undefined,
       salesDocsOverview: {
         tenantId: ctx.tenantId,
         quotes: portalConfig.visibleSections.Presupuestos ? salesDocs.quotes : [],
