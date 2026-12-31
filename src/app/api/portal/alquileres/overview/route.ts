@@ -3,17 +3,20 @@ import { requireUser } from '@/lib/security/adminGuard';
 import {
   CrossTenantError,
   getConflictsAndShortagesOverview,
+  getConsignmentsAndRequestsOverview,
   getOrdersOverview,
   getPortalConfig,
   getProjectsOverview,
   getResourceCalendarOverview,
   getSalesDocumentsOverview,
   getStockOperationsOverview,
+  getTreasuryAdvancedOverview,
   listAlbaranesWithReservations,
   listFleetWithItvAlerts,
   listIncidentsByTenant,
   listInventoryWithMetrics,
   listKitsWithAvailability,
+  listRepairTicketsOverview,
   listSpacesOverview,
   resolvePortalTenantForIdentity,
 } from '@/modules/rental-erp';
@@ -41,7 +44,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const now = new Date();
     const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs, spaces, stock, calendar] = await Promise.all([
+    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs, spaces, stock, calendar, repairs, treasuryAdv, consignments] = await Promise.all([
       listInventoryWithMetrics(ctx.tenantId),
       listKitsWithAvailability(now, weekEnd, ctx.tenantId),
       getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -55,6 +58,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       listSpacesOverview(ctx.tenantId),
       getStockOperationsOverview(ctx.tenantId),
       getResourceCalendarOverview(ctx.tenantId),
+      listRepairTicketsOverview(ctx.tenantId),
+      getTreasuryAdvancedOverview(ctx.tenantId),
+      getConsignmentsAndRequestsOverview(ctx.tenantId),
     ]);
 
     return NextResponse.json({
@@ -73,6 +79,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       spacesOverview: portalConfig.visibleSections.Material ? spaces : undefined,
       stockOverview: portalConfig.visibleSections.Material ? stock : undefined,
       calendarOverview: portalConfig.visibleSections.Material ? calendar : undefined,
+      repairsOverview: portalConfig.visibleSections.Material ? repairs : undefined,
+      treasuryAdvancedOverview: portalConfig.visibleSections.Facturas ? treasuryAdv : undefined,
+      consignmentsOverview: portalConfig.visibleSections.Material ? consignments : undefined,
       salesDocsOverview: {
         tenantId: ctx.tenantId,
         quotes: portalConfig.visibleSections.Presupuestos ? salesDocs.quotes : [],

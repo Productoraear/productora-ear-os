@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ArrowLeftRight,
+  Banknote,
   Briefcase,
   Building2,
   CalendarRange,
@@ -15,6 +16,7 @@ import {
   Layers,
   Package,
   ShoppingCart,
+  TrendingUp,
   Truck,
   Users,
   Wrench,
@@ -31,11 +33,14 @@ export type AlmacenTabId =
   | 'conflictos'
   | 'albaranes'
   | 'incidencias'
+  | 'reparaciones'
   | 'flota'
   | 'personal'
   | 'compras'
   | 'importar'
-  | 'finanzas';
+  | 'finanzas'
+  | 'caja'
+  | 'prevision';
 
 const TABS: ReadonlyArray<{
   id: AlmacenTabId;
@@ -53,11 +58,14 @@ const TABS: ReadonlyArray<{
   { id: 'conflictos', label: 'Conflictos & Subalquileres', href: '/admin/almacen/conflictos', icon: AlertTriangle },
   { id: 'albaranes', label: 'Albaranes & Firmas', href: '/admin/almacen/albaranes', icon: ClipboardCheck },
   { id: 'incidencias', label: 'Incidencias & Daños', href: '/admin/almacen/incidencias', icon: Wrench },
+  { id: 'reparaciones', label: 'Reparaciones', href: '/admin/almacen/reparaciones', icon: Wrench },
   { id: 'flota', label: 'Flota ITV', href: '/admin/almacen/flota', icon: Truck },
   { id: 'personal', label: 'Personal & Roles', href: '/admin/almacen/personal', icon: Users },
   { id: 'compras', label: 'Compras & Bajas', href: '/admin/almacen/compras', icon: ShoppingCart },
   { id: 'importar', label: 'Importar CSV/XLSX', href: '/admin/almacen/importar', icon: FileSpreadsheet },
   { id: 'finanzas', label: 'Finanzas & SEPA', href: '/admin/almacen/finanzas', icon: Landmark },
+  { id: 'caja', label: 'Caja & Arqueos', href: '/admin/almacen/caja', icon: Banknote },
+  { id: 'prevision', label: 'Previsión & Consignas', href: '/admin/almacen/prevision', icon: TrendingUp },
 ];
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
+  Banknote,
   Boxes,
   Briefcase,
   Building2,
@@ -17,8 +18,10 @@ import {
   RefreshCw,
   ShieldCheck,
   ShoppingCart,
+  TrendingUp,
   Truck,
   Users,
+  Wrench,
   X,
 } from 'lucide-react';
 import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
@@ -56,6 +59,18 @@ import {
   AlmacenCalendarioClient,
   type CalendarOverviewData,
 } from '@/components/admin/almacen/AlmacenCalendarioClient';
+import {
+  AlmacenReparacionesClient,
+  type RepairTicketsOverviewData,
+} from '@/components/admin/almacen/AlmacenReparacionesClient';
+import {
+  AlmacenCajaClient,
+  type TreasuryAdvancedData,
+} from '@/components/admin/almacen/AlmacenCajaClient';
+import {
+  AlmacenPrevisionClient,
+  type ConsignmentsOverviewData,
+} from '@/components/admin/almacen/AlmacenPrevisionClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -189,9 +204,12 @@ export interface PortalAlquileresInitialData {
   readonly spacesOverview?: SpacesOverviewData;
   readonly stockOverview?: StockOperationsData;
   readonly calendarOverview?: CalendarOverviewData;
+  readonly repairsOverview?: RepairTicketsOverviewData;
+  readonly treasuryAdvancedOverview?: TreasuryAdvancedData;
+  readonly consignmentsOverview?: ConsignmentsOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'spaces' | 'stockOps' | 'calendar' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
+type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'spaces' | 'stockOps' | 'calendar' | 'repairs' | 'cash' | 'forecast' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -541,6 +559,15 @@ export function PortalAlquileresClient({
       : []),
     ...(initialData.calendarOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
       ? [{ id: 'calendar' as PortalTab, label: 'Calendario', count: initialData.calendarOverview.unavailabilities.length, icon: CalendarRange }]
+      : []),
+    ...(initialData.repairsOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
+      ? [{ id: 'repairs' as PortalTab, label: 'Reparaciones', count: initialData.repairsOverview.tickets.length, icon: Wrench }]
+      : []),
+    ...(initialData.treasuryAdvancedOverview && (initialData.portalConfig?.visibleSections.Facturas ?? true)
+      ? [{ id: 'cash' as PortalTab, label: 'Caja & Métodos', count: initialData.treasuryAdvancedOverview.cashSessions.length, icon: Banknote }]
+      : []),
+    ...(initialData.treasuryAdvancedOverview && initialData.consignmentsOverview && (initialData.portalConfig?.visibleSections.Material ?? true)
+      ? [{ id: 'forecast' as PortalTab, label: 'Previsión & Consignas', count: initialData.consignmentsOverview.settlements.length, icon: TrendingUp }]
       : []),
     { id: 'inventory', label: 'Inventario QR', count: data.inventory.length, icon: Boxes },
     { id: 'kits', label: 'Kits & Packs', count: data.kits.length, icon: Package },
@@ -1136,6 +1163,37 @@ export function PortalAlquileresClient({
             <AlmacenCalendarioClient
               initialData={initialData.calendarOverview}
               apiBase="/api/portal/alquileres/calendario"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'repairs' && initialData.repairsOverview && (
+          <section className="space-y-4">
+            <AlmacenReparacionesClient
+              initialData={initialData.repairsOverview}
+              apiBase="/api/portal/alquileres/reparaciones"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'cash' && initialData.treasuryAdvancedOverview && (
+          <section className="space-y-4">
+            <AlmacenCajaClient
+              initialData={initialData.treasuryAdvancedOverview}
+              apiBase="/api/portal/alquileres/tesoreria"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'forecast' && initialData.treasuryAdvancedOverview && initialData.consignmentsOverview && (
+          <section className="space-y-4">
+            <AlmacenPrevisionClient
+              initialForecast={initialData.treasuryAdvancedOverview.forecast}
+              initialConsignments={initialData.consignmentsOverview}
+              consignmentsApiBase="/api/portal/alquileres/consignaciones"
               embeddedInPortal={true}
             />
           </section>

@@ -9,3 +9,4 @@ export * from '@/modules/rental-erp/importer-service';
 export * from '@/modules/rental-erp/portal-config-service';
 export * from '@/modules/rental-erp/orders-docs-service';
 export * from '@/modules/rental-erp/spaces-stock-service';
+export * from '@/modules/rental-erp/repairs-treasury-service';

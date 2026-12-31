@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
   MapPin,
@@ -68,6 +69,7 @@ export function AlmacenIncidenciasClient({
   const [selectedId, setSelectedId] = useState<string | null>(initialIncidents[0]?.id ?? null);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const [showCreate, setShowCreate] = useState(false);
+  const [viewMode, setViewMode] = useState<'list' | 'kanban'>('list');
 
   // Create form state
   const [eqId, setEqId] = useState(equipmentOptions[0]?.id ?? '');
@@ -195,15 +197,62 @@ export function AlmacenIncidenciasClient({
           <h2 className="mt-1 font-sans font-semibold text-2xl sm:text-3xl font-normal uppercase tracking-[-0.02em] text-[#050609]">Incidencias, Reparaciones & Bloqueo de Stock</h2>
           <AlmacenSubNav active="incidencias" />
         </div>
-        <button
-          type="button"
-          onClick={() => setShowCreate(true)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" />
-          Nueva incidencia
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <div className="inline-flex rounded-[2px] border border-black/15 bg-[#F9F9F9] p-0.5 font-mono text-[11px] uppercase">
+            <button type="button" onClick={() => setViewMode('list')} className={`cursor-pointer px-2.5 py-1 ${viewMode === 'list' ? 'bg-[#050609] text-[#FFFFFF]' : 'text-[#52565E]'}`}>Lista</button>
+            <button type="button" onClick={() => setViewMode('kanban')} className={`cursor-pointer px-2.5 py-1 ${viewMode === 'kanban' ? 'bg-[#050609] text-[#FFFFFF]' : 'text-[#52565E]'}`}>Kanban (6)</button>
+          </div>
+          <Link href="/admin/almacen/reparaciones" className="inline-flex h-9 items-center rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 font-mono text-[11px] uppercase text-[#050609] hover:border-[#E5412D]">
+            Partes de reparación
+          </Link>
+          <button
+            type="button"
+            onClick={() => setShowCreate(true)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-[#E5412D] px-4 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            Nueva incidencia
+          </button>
+        </div>
       </div>
+
+      {viewMode === 'kanban' ? (
+        <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
+          {([
+            ['draft', 'Borrador'],
+            ['open', 'Abierta'],
+            ['waiting', 'En espera'],
+            ['repairing', 'Reparando'],
+            ['complete', 'Completa'],
+            ['lost', 'Perdida'],
+          ] as const).map(([colKey, colLabel]) => {
+            const colItems = incidents.filter((inc) => {
+              const s = inc.status.toLowerCase();
+              if (colKey === 'complete') return s === 'complete' || s === 'closed' || s === 'invoiced';
+              return s === colKey;
+            });
+            return (
+              <div key={colKey} className="space-y-2 border border-black/15 bg-[#F9F9F9] p-3">
+                <div className="flex items-center justify-between border-b border-black/10 pb-1.5 font-mono text-[10px] uppercase">
+                  <span>{colLabel}</span>
+                  <span className="font-semibold text-[#E5412D]">{colItems.length}</span>
+                </div>
+                {colItems.length === 0 ? (
+                  <p className="py-4 text-center text-[11px] text-[#52565E]">—</p>
+                ) : (
+                  colItems.map((inc) => (
+                    <div key={inc.id} className="space-y-1 border border-black/10 bg-[#FFFFFF] p-2.5 text-[12px]">
+                      <p className="font-mono text-[10px] text-[#E5412D]">{inc.code}</p>
+                      <p className="font-semibold text-[#050609]">{inc.equipment.modelName}</p>
+                      <p className="text-[11px] text-[#52565E] line-clamp-2">{inc.description}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
 
       {feedback && (
         <div

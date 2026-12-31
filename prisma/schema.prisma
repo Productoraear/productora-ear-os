@@ -607,12 +607,23 @@ model fleetUnit {
   seats              Int?
   costPerKmCents     Int?
   nextItvDate        DateTime?
+  widthCm            Int?
+  heightCm           Int?
+  lengthCm           Int?
+  areaM2             Float?
+  internalCostCents  Int?
+  fixedRateCents     Int?
+  subrentalCostCents Int?
+  collectionId       String?
+  showInPlanner      Boolean             @default(true)
+  tagsJson           Json?
   workspaceId        String?
-  workspace       workspace?      @relation(fields: [workspaceId], references: [id])
-  waybills        waybill[]
-  positions       FleetPosition[]
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  workspace          workspace?          @relation(fields: [workspaceId], references: [id])
+  waybills           waybill[]
+  positions          FleetPosition[]
+  serviceHistory     VehicleServiceLog[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 
   @@index([tenantId])
 }
@@ -1224,23 +1235,32 @@ model ResourceUnavailability {
 // ==========================================
 
 model PurchaseOrder {
-  id                 String            @id @default(cuid())
-  code               String            @unique
-  tenantId           String            @default("ear-core")
-  type               String            @default("STOCK_PURCHASE") // SUBRENTAL | STOCK_PURCHASE | RESALE_PURCHASE | CONSUMABLE | TECHNICIAN | TRANSPORT | REPAIR | CONSIGNMENT
+  id                 String              @id @default(cuid())
+  code               String              @unique
+  tenantId           String              @default("ear-core")
+  type               String              @default("STOCK_PURCHASE") // SUBRENTAL | STOCK_PURCHASE | RESALE_PURCHASE | CONSUMABLE | TECHNICIAN | TRANSPORT | REPAIR | CONSIGNMENT
+  customTypeId       String?
   providerFichaKey   String?
   supplierName       String
   equipmentId        String?
-  quantity           Int               @default(1)
+  quantity           Int                 @default(1)
   sourceIncidentId   String?
-  status             String            @default("DRAFT") // DRAFT | BLOCKED | APPROVED | PENDING | PARTIALLY_RECEIVED | RECEIVED | COMPLETED | CANCELLED
-  approvedNetCents   Int               @default(0)
-  approvedGrossCents Int               @default(0)
+  orderId            String?
+  projectId          String?
+  repairTicketId     String?
+  supplierQuoteRef   String?
+  currency           String              @default("EUR")
+  exchangeRateBps    Int                 @default(10000)
+  isLocked           Boolean             @default(false)
+  status             String              @default("DRAFT") // DRAFT | BLOCKED | APPROVED | PENDING | PARTIALLY_RECEIVED | RECEIVED | COMPLETED | CANCELLED
+  approvedNetCents   Int                 @default(0)
+  approvedGrossCents Int                 @default(0)
   receivedAt         DateTime?
   notes              String?
   invoices           SupplierInvoice[]
-  createdAt          DateTime          @default(now())
-  updatedAt          DateTime          @updatedAt
+  lines              PurchaseOrderLine[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
 
   @@index([tenantId])
   @@index([tenantId, status])
@@ -1248,22 +1268,31 @@ model PurchaseOrder {
 }
 
 model SupplierInvoice {
-  id              String         @id @default(cuid())
-  tenantId        String         @default("ear-core")
-  purchaseOrderId String?
-  invoiceNumber   String
-  supplierName    String
-  netCents        Int
-  taxCents        Int
-  grossCents      Int
-  dueDate         DateTime
-  status          String         @default("DRAFT") // DRAFT | VALIDATED | CANCELLED
-  paymentStatus   String         @default("PENDING") // PENDING | SCHEDULED | PAID
-  paidAt          DateTime?
-  notes           String?
-  purchaseOrder   PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: SetNull)
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  id                    String         @id @default(cuid())
+  tenantId              String         @default("ear-core")
+  purchaseOrderId       String?
+  invoiceNumber         String
+  supplierInvoiceNumber String?
+  supplierName          String
+  netCents              Int
+  taxCents              Int
+  grossCents            Int
+  dueDate               DateTime
+  accountingDate        DateTime?
+  purchaseRequestId     String?
+  orderId               String?
+  projectId             String?
+  ledgerBreakdownJson   Json?
+  isLocked              Boolean        @default(false)
+  status                String         @default("DRAFT") // DRAFT | VALIDATED | CANCELLED | VOIDED
+  paymentStatus         String         @default("PENDING") // PENDING | SCHEDULED | PAID
+  paidAt                DateTime?
+  voidedAt              DateTime?
+  voidReason            String?
+  notes                 String?
+  purchaseOrder         PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: SetNull)
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
 
   @@unique([tenantId, invoiceNumber])
   @@index([tenantId])
@@ -1324,16 +1353,230 @@ model CompanyFiscalSettings {
 }
 
 model TreasuryAccount {
-  id           String              @id @default(cuid())
-  tenantId     String              @default("ear-core")
-  name         String
-  iban         String?
-  isOpen       Boolean             @default(true)
-  balanceCents Int                 @default(0)
-  payments     RentalPaymentLink[]
-  createdAt    DateTime            @default(now())
-  updatedAt    DateTime            @updatedAt
+  id            String              @id @default(cuid())
+  tenantId      String              @default("ear-core")
+  name          String
+  iban          String?
+  accountType   String              @default("bank") // bank | cash | manual
+  currency      String              @default("EUR")
+  accountStatus String              @default("active") // active | needs_reauth | disconnected | archived
+  isOpen        Boolean             @default(true)
+  balanceCents  Int                 @default(0)
+  payments      RentalPaymentLink[]
+  cashSessions  CashSession[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
 
+  @@index([tenantId])
+}
+
+// ==========================================
+// RFC-OPS-9 · INCIDENCIAS KANBAN, REPAIR TICKETS,
+// FLOTA EXTENDIDA, COMPRAS MULTI-LÍNEA,
+// CONSIGNACIONES Y TESORERÍA AVANZADA
+// ==========================================
+
+model IncidentComment {
+  id         String            @id @default(cuid())
+  tenantId   String            @default("ear-core")
+  incidentId String
+  authorName String
+  body       String
+  incident   EquipmentIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  createdAt  DateTime          @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, incidentId])
+}
+
+model RepairTicket {
+  id                       String             @id @default(cuid())
+  tenantId                 String             @default("ear-core")
+  ticketNumber             String
+  date                     DateTime           @default(now())
+  status                   String             @default("draft") // draft | sent | partially_converted | fully_invoiced | closed
+  orderId                  String?
+  projectId                String?
+  contactName              String
+  contactNif               String?
+  subTotalCents            Int                @default(0)
+  taxTotalCents            Int                @default(0)
+  totalCents               Int                @default(0)
+  taxKind                  String             @default("IVA_21")
+  sourceIncidentIdsJson    Json?
+  convertedInvoiceId       String?
+  convertedQuoteId         String?
+  convertedPurchaseOrderId String?
+  notes                    String?
+  lines                    RepairTicketLine[]
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+
+  @@unique([tenantId, ticketNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+}
+
+model RepairTicketLine {
+  id             String       @id @default(cuid())
+  tenantId       String       @default("ear-core")
+  ticketId       String
+  description    String
+  quantity       Int          @default(1)
+  unitPriceCents Int          @default(0)
+  lineTotalCents Int          @default(0)
+  incidentId     String?
+  ticket         RepairTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, ticketId])
+}
+
+model VehicleServiceLog {
+  id          String    @id @default(cuid())
+  tenantId    String    @default("ear-core")
+  vehicleId   String
+  serviceDate DateTime  @default(now())
+  serviceType String    @default("maintenance") // maintenance | repair | itv | transport | inspection
+  costCents   Int       @default(0)
+  odometerKm  Int?
+  provider    String?
+  notes       String?
+  vehicle     fleetUnit @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, vehicleId, serviceDate])
+}
+
+model PurchaseRequest {
+  id            String   @id @default(cuid())
+  tenantId      String   @default("ear-core")
+  requestNumber String
+  title         String
+  supplierName  String?
+  equipmentId   String?
+  quantity      Int      @default(1)
+  estNetCents   Int      @default(0)
+  orderId       String?
+  projectId     String?
+  status        String   @default("open") // open | approved | converted | rejected
+  convertedPoId String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([tenantId, requestNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+}
+
+model PurchaseOrderLine {
+  id              String        @id @default(cuid())
+  tenantId        String        @default("ear-core")
+  purchaseOrderId String
+  lineType        String        @default("STOCK_PURCHASE")
+  description     String
+  equipmentId     String?
+  quantity        Int           @default(1)
+  unitCostCents   Int           @default(0)
+  lineTotalCents  Int           @default(0)
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  createdAt       DateTime      @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, purchaseOrderId])
+}
+
+model PurchaseOrderCustomType {
+  id          String   @id @default(cuid())
+  tenantId    String   @default("ear-core")
+  code        String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+}
+
+model ConsignmentSettlement {
+  id                String    @id @default(cuid())
+  tenantId          String    @default("ear-core")
+  settlementNumber  String
+  ownerName         String
+  ownerNif          String?
+  orderId           String?
+  periodLabel       String?
+  grossRevenueCents Int
+  commissionBps     Int       @default(2000) // 20,00%
+  companyFeeCents   Int
+  ownerShareCents   Int
+  lockedLineIdsJson Json      @default("[]")
+  supplierInvoiceId String?
+  status            String    @default("draft") // draft | settled | reversed
+  settledAt         DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([tenantId, settlementNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+}
+
+model CashSession {
+  id                   String          @id @default(cuid())
+  tenantId             String          @default("ear-core")
+  treasuryAccountId    String
+  openedByEmail        String?
+  closedByEmail        String?
+  status               String          @default("open") // open | closed
+  openingBalanceCents  Int             @default(0)
+  cashInCents          Int             @default(0)
+  cashOutCents         Int             @default(0)
+  expectedClosingCents Int             @default(0)
+  countedClosingCents  Int?
+  discrepancyCents     Int?
+  openedAt             DateTime        @default(now())
+  closedAt             DateTime?
+  notes                String?
+  treasuryAccount      TreasuryAccount @relation(fields: [treasuryAccountId], references: [id], onDelete: Restrict)
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, status, openedAt])
+}
+
+model RentalPaymentMethod {
+  id         String   @id @default(cuid())
+  tenantId   String   @default("ear-core")
+  name       String
+  methodType String   @default("bank_transfer") // bank_transfer | card | cash | other | sepa_direct_debit
+  isSystem   Boolean  @default(false)
+  isDefault  Boolean  @default(false)
+  isArchived Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+}
+
+model LedgerAccount {
+  id                 String   @id @default(cuid())
+  tenantId           String   @default("ear-core")
+  code               String
+  name               String
+  accountClass       String   @default("income") // income | expense | asset | liability
+  isDefaultSales     Boolean  @default(false)
+  isDefaultPurchases Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([tenantId, code])
   @@index([tenantId])
 }
 
@@ -1794,6 +2037,19 @@ model EquipmentIncident {
   equipmentId        String
   eventId            String?
   waybillId          String?
+  scope              String             @default("item") // item | serializedItem | space | kit | vehicle | custom
+  priority           String             @default("medium") // low | medium | high | urgent
+  incidentType       String             @default("damage") // damage | loss | breakdown | maintenance | missing
+  serializedItemId   String?
+  spaceId            String?
+  vehicleId          String?
+  orderId            String?
+  orderLineId        String?
+  projectId          String?
+  dueDate            DateTime?
+  clientVisible      Boolean            @default(false)
+  reminderEnabled    Boolean            @default(false)
+  annotationsJson    Json?
   severity           String             @default("MEDIUM")
   detectedIn         String             @default("RETURN")
   blocksAvailability Boolean            @default(true)
@@ -1806,6 +2062,7 @@ model EquipmentIncident {
   chargeToClient     Boolean            @default(false)
   status             String             @default("OPEN")
   equipment          EquipmentInventory @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  comments           IncidentComment[]
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 

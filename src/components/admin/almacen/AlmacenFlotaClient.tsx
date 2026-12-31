@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
   Bell,
@@ -159,6 +160,9 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
           <AlmacenSubNav active="flota" />
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/admin/almacen/calendario" className="inline-flex h-9 items-center rounded-[2px] border border-black/15 bg-[#FFFFFF] px-3 font-mono text-[11px] uppercase text-[#050609] hover:border-[#E5412D]">
+            Indisponibilidades
+          </Link>
           <button
             type="button"
             disabled={enqueueing}
@@ -208,7 +212,7 @@ export function AlmacenFlotaClient({ initialData }: { initialData: FleetOverview
             className={`rounded px-3 py-1.5 font-mono text-xs cursor-pointer ${
               filter === p.id
                 ? 'bg-[#050609] font-semibold text-[#FFFFFF]'
-                : 'border border-black/10 bg-[#F9F9F9] text-[#FFFFFF]/90 hover:border-black/10'
+                : 'border border-black/15 bg-[#FFFFFF] text-[#050609] hover:border-[#E5412D]'
             }`}
           >
             {p.label}
