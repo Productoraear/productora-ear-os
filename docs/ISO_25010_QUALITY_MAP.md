@@ -3,13 +3,13 @@
 > **Regla rectora:** Cada característica se apoya exclusivamente en evidencia ejecutable verificada el `2026-12-28` sobre `HEAD c2c7b937b386eb0f5d47fa95f439058cf20bb93e`. No es un certificado externo; los fallos reales y las deudas se exponen literalmente.
 
 <!-- AUTO-SYNC:START -->
-> **AUTO-SYNC (2026-12-31T10:37:37.125Z · HEAD `b182e6d0`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
+> **AUTO-SYNC (2026-12-31T11:20:32.762Z · HEAD `eb855fa5`)** — Generado por `scripts/sync_ear_docs_and_graphs.cjs` (0 tokens).
 
 | Métrica / Compuerta | Estado Actual |
 |---|---|
-| Topología Control Plane | `886` nodos / `720` aristas (`route=361`, `api=287`, `data=124`) |
-| Criticidad Control Plane | `CRITICAL=134` · `HIGH=291` · `MEDIUM=461` · `LOW=0` |
-| Modelos Prisma | `124` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
+| Topología Control Plane | `892` nodos / `716` aristas (`route=362`, `api=290`, `data=126`) |
+| Criticidad Control Plane | `CRITICAL=134` · `HIGH=293` · `MEDIUM=465` · `LOW=0` |
+| Modelos Prisma | `126` (incl. `n8n_outbox_events`, `idempotency_key_records`, `n8n_inbound_dedup`) |
 | Mapa Obsidian HTML | `103794 bytes` |
 | ASVS L3 (estático) | `PASS (17/17)` |
 | SEO Metadata | `publicViolations=0, totalViolations=18, verdict=FAIL` |

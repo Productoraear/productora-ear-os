@@ -284,6 +284,7 @@ model smartContract {
 
 model waybill {
   id                String           @id @default(cuid())
+  tenantId          String           @default("ear-core")
   referenceCode     String?          @unique
   bookingId         String?
   status            WaybillStatus    @default(PENDING)
@@ -320,6 +321,8 @@ model waybill {
   items             WaybillItem[]
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
+
+  @@index([tenantId])
 }
 
 model WaybillItem {
@@ -593,6 +596,7 @@ model workspace {
 
 model fleetUnit {
   id              String          @id @default(cuid())
+  tenantId        String          @default("ear-core")
   unitCode        String?         @unique
   code            String?         @unique
   status             String          @default("IDLE")
@@ -609,6 +613,8 @@ model fleetUnit {
   positions       FleetPosition[]
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
+
+  @@index([tenantId])
 }
 
 model fleetTelemetryEvent {
@@ -817,8 +823,41 @@ model VendorBooking {
   @@index([status], name: "idx_vendor_booking_status")
 }
 
+// ==========================================
+// RFC-OPS-3 · MULTI-TENANT RENTAL ERP
+// ==========================================
+
+model RentalOrganization {
+  id        String         @id
+  slug      String         @unique
+  name      String
+  cif       String?
+  planTier  String         @default("STARTER")
+  isActive  Boolean        @default(true)
+  members   RentalMember[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model RentalMember {
+  id             String             @id @default(cuid())
+  organizationId String
+  userId         String?
+  email          String
+  role           String             @default("OPERATOR")
+  isActive       Boolean            @default(true)
+  organization   RentalOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@unique([organizationId, email])
+  @@index([userId])
+  @@index([email])
+}
+
 model EquipmentInventory {
   id                 String                 @id @default(uuid())
+  tenantId           String                 @default("ear-core")
   modelName          String // Ej: "Bose F1 Model 812"
   serialNumber       String                 @unique
   category           String // SOUND_PA, MIXER, MICROPHONE, LIGHTING
@@ -850,6 +889,8 @@ model EquipmentInventory {
   reservations       InventoryReservation[]
   incidents          EquipmentIncident[]
   subrentals         SubrentalOrder[]
+
+  @@index([tenantId])
 }
 
 // ==========================================
@@ -859,6 +900,7 @@ model EquipmentInventory {
 
 model EquipmentKit {
   id          String             @id @default(cuid())
+  tenantId    String             @default("ear-core")
   code        String             @unique
   name        String
   description String?
@@ -867,6 +909,8 @@ model EquipmentKit {
   items       EquipmentKitItem[]
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
+
+  @@index([tenantId])
 }
 
 model EquipmentKitItem {
@@ -883,6 +927,7 @@ model EquipmentKitItem {
 
 model InventoryReservation {
   id                String             @id @default(cuid())
+  tenantId          String             @default("ear-core")
   eventId           String
   waybillId         String?
   equipmentId       String
@@ -897,12 +942,14 @@ model InventoryReservation {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
+  @@index([tenantId])
   @@index([equipmentId, effectiveStart, effectiveEnd])
   @@index([eventId, status])
 }
 
 model EquipmentIncident {
   id                 String             @id @default(cuid())
+  tenantId           String             @default("ear-core")
   code               String             @unique
   equipmentId        String
   eventId            String?
@@ -922,11 +969,13 @@ model EquipmentIncident {
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 
+  @@index([tenantId])
   @@index([equipmentId, status, blocksAvailability])
 }
 
 model SubrentalOrder {
   id                String             @id @default(cuid())
+  tenantId          String             @default("ear-core")
   eventId           String
   equipmentId       String
   providerFichaKey  String?
@@ -941,6 +990,7 @@ model SubrentalOrder {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
+  @@index([tenantId])
   @@index([eventId, status])
   @@index([equipmentId, pickupAt, returnAt])
 }

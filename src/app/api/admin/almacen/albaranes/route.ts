@@ -3,11 +3,13 @@ import { Prisma } from '@prisma/client';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
   CreateAlbaranSchema,
+  CrossTenantError,
   UpdateAlbaranSchema,
   createAlbaran,
   listAlbaranesWithReservations,
+  resolveAdminTenantId,
   updateAlbaranChecklistAndSignature,
-} from '@/lib/inventory/almacen-ops2-service';
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -17,8 +19,9 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
-    const waybills = await listAlbaranesWithReservations();
-    return NextResponse.json({ ok: true, waybills, total: waybills.length });
+    const tenantId = await resolveAdminTenantId(request);
+    const waybills = await listAlbaranesWithReservations(tenantId);
+    return NextResponse.json({ ok: true, tenantId, waybills, total: waybills.length });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'ERROR_LISTING_ALBARANES';
     return NextResponse.json({ ok: false, errorCode: 'ALBARANES_ERROR', message }, { status: 500 });
@@ -42,7 +45,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const created = await createAlbaran(parsed.data);
+    const tenantId = await resolveAdminTenantId(request);
+    const created = await createAlbaran(parsed.data, tenantId);
     return NextResponse.json({ ok: true, waybill: created }, { status: 201 });
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
@@ -70,9 +74,13 @@ export async function PATCH(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const updated = await updateAlbaranChecklistAndSignature(parsed.data, auth.uid);
+    const tenantId = await resolveAdminTenantId(request);
+    const updated = await updateAlbaranChecklistAndSignature(parsed.data, auth.uid, tenantId);
     return NextResponse.json({ ok: true, waybill: updated });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_UPDATING_ALBARAN';
     const status = message === 'WAYBILL_NOT_FOUND' ? 404 : 500;
     return NextResponse.json({ ok: false, errorCode: message }, { status });

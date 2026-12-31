@@ -3,11 +3,13 @@ import { Prisma } from '@prisma/client';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
   CreateInventoryItemSchema,
+  CrossTenantError,
   UpdateInventoryItemSchema,
   createInventoryItem,
   listInventoryWithMetrics,
+  resolveAdminTenantId,
   updateInventoryItem,
-} from '@/lib/inventory/almacen-service';
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -17,9 +19,13 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
-    const items = await listInventoryWithMetrics();
-    return NextResponse.json({ ok: true, items, total: items.length });
+    const tenantId = await resolveAdminTenantId(request);
+    const items = await listInventoryWithMetrics(tenantId);
+    return NextResponse.json({ ok: true, tenantId, items, total: items.length });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_LISTING_INVENTORY';
     return NextResponse.json({ ok: false, errorCode: 'INVENTORY_ERROR', message }, { status: 500 });
   }
@@ -45,9 +51,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const created = await createInventoryItem(parsed.data);
-    return NextResponse.json({ ok: true, item: created }, { status: 201 });
+    const tenantId = await resolveAdminTenantId(request);
+    const created = await createInventoryItem(parsed.data, tenantId);
+    return NextResponse.json({ ok: true, tenantId, item: created }, { status: 201 });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
       return NextResponse.json({ ok: false, errorCode: 'DUPLICATE_KEY', message: 'Ya existe un equipo con ese número de serie, SKU o QR.' }, { status: 409 });
     }
@@ -76,10 +86,15 @@ export async function PATCH(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const updated = await updateInventoryItem(parsed.data);
-    return NextResponse.json({ ok: true, item: updated });
+    const tenantId = await resolveAdminTenantId(request);
+    const updated = await updateInventoryItem(parsed.data, tenantId);
+    return NextResponse.json({ ok: true, tenantId, item: updated });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_UPDATING_ITEM';
-    return NextResponse.json({ ok: false, errorCode: 'UPDATE_ERROR', message }, { status: 500 });
+    const status = message === 'EQUIPMENT_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ ok: false, errorCode: 'UPDATE_ERROR', message }, { status });
   }
 }

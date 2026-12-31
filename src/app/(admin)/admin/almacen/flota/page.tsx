@@ -24,6 +24,7 @@ export default async function AdminAlmacenFlotaPage(): Promise<React.JSX.Element
   }
 
   let initialData: Awaited<ReturnType<typeof listFleetWithItvAlerts>> = {
+    tenantId: 'ear-core',
     vehicles: [],
     alertsPreview: [],
     recentOutbox: [],

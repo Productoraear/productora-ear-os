@@ -1,9 +1,14 @@
-import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
-import { CreateIncidentSchema } from '@/lib/inventory/almacen-service';
-import { UpdateIncidentOps2Schema } from '@/lib/inventory/almacen-ops2-service';
+import {
+  CreateIncidentSchema,
+  CrossTenantError,
+  UpdateIncidentOps2Schema,
+  createIncidentForTenant,
+  listIncidentsByTenant,
+  resolveAdminTenantId,
+  updateIncidentForTenant,
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -13,12 +18,9 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
-    const incidents = await prisma.equipmentIncident.findMany({
-      include: { equipment: { select: { modelName: true, sku: true, serialNumber: true } } },
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-    });
-    return NextResponse.json({ ok: true, incidents });
+    const tenantId = await resolveAdminTenantId(request);
+    const incidents = await listIncidentsByTenant(tenantId);
+    return NextResponse.json({ ok: true, tenantId, incidents });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'ERROR_LISTING_INCIDENTS';
     return NextResponse.json({ ok: false, errorCode: 'INCIDENTS_ERROR', message }, { status: 500 });
@@ -45,28 +47,16 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const code = `INC-${new Date().getUTCFullYear()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-    const created = await prisma.equipmentIncident.create({
-      data: {
-        code,
-        equipmentId: parsed.data.equipmentId,
-        eventId: parsed.data.eventId ?? null,
-        waybillId: parsed.data.waybillId ?? null,
-        severity: parsed.data.severity,
-        detectedIn: parsed.data.detectedIn,
-        blocksAvailability: parsed.data.blocksAvailability,
-        affectedQty: parsed.data.affectedQty,
-        description: parsed.data.description,
-        estimatedCostCents: parsed.data.estimatedCostCents ?? null,
-        chargeToClient: parsed.data.chargeToClient,
-        billableCents: parsed.data.billableCents ?? null,
-        status: 'OPEN',
-      },
-    });
+    const tenantId = await resolveAdminTenantId(request);
+    const created = await createIncidentForTenant(parsed.data, tenantId);
     return NextResponse.json({ ok: true, incident: created }, { status: 201 });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_CREATING_INCIDENT';
-    return NextResponse.json({ ok: false, errorCode: 'INCIDENT_CREATE_ERROR', message }, { status: 500 });
+    const status = message === 'EQUIPMENT_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ ok: false, errorCode: 'INCIDENT_CREATE_ERROR', message }, { status });
   }
 }
 
@@ -90,9 +80,10 @@ export async function PATCH(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const updated = await prisma.equipmentIncident.update({
-      where: { id: parsed.data.id },
-      data: {
+    const tenantId = await resolveAdminTenantId(request);
+    const updated = await updateIncidentForTenant(
+      parsed.data.id,
+      {
         ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
         ...(parsed.data.blocksAvailability !== undefined ? { blocksAvailability: parsed.data.blocksAvailability } : {}),
         ...(parsed.data.estimatedCostCents !== undefined ? { estimatedCostCents: parsed.data.estimatedCostCents } : {}),
@@ -102,10 +93,15 @@ export async function PATCH(request: Request): Promise<NextResponse> {
         ...(parsed.data.description !== undefined ? { description: parsed.data.description } : {}),
         ...(parsed.data.imageMarkers !== undefined ? { imageMarkersJson: parsed.data.imageMarkers } : {}),
       },
-    });
+      tenantId,
+    );
     return NextResponse.json({ ok: true, incident: updated });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_UPDATING_INCIDENT';
-    return NextResponse.json({ ok: false, errorCode: 'INCIDENT_UPDATE_ERROR', message }, { status: 500 });
+    const status = message === 'INCIDENT_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ ok: false, errorCode: 'INCIDENT_UPDATE_ERROR', message }, { status });
   }
 }

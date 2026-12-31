@@ -1,13 +1,15 @@
 import { NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
   CreateKitSchema,
+  CrossTenantError,
   createKit,
+  deleteKit,
   listKitsWithAvailability,
-} from '@/lib/inventory/almacen-service';
+  resolveAdminTenantId,
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -31,15 +33,20 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
+    const tenantId = await resolveAdminTenantId(request);
     const { startsAt, endsAt } = resolveWindow(new URL(request.url));
-    const kits = await listKitsWithAvailability(startsAt, endsAt);
+    const kits = await listKitsWithAvailability(startsAt, endsAt, tenantId);
     return NextResponse.json({
       ok: true,
+      tenantId,
       windowStart: startsAt.toISOString(),
       windowEnd: endsAt.toISOString(),
       kits,
     });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_LISTING_KITS';
     return NextResponse.json({ ok: false, errorCode: 'KITS_ERROR', message }, { status: 500 });
   }
@@ -65,9 +72,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const kit = await createKit(parsed.data);
-    return NextResponse.json({ ok: true, kit }, { status: 201 });
+    const tenantId = await resolveAdminTenantId(request);
+    const kit = await createKit(parsed.data, tenantId);
+    return NextResponse.json({ ok: true, tenantId, kit }, { status: 201 });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
       return NextResponse.json({ ok: false, errorCode: 'DUPLICATE_KIT_CODE' }, { status: 409 });
     }
@@ -87,10 +98,15 @@ export async function DELETE(request: Request): Promise<NextResponse> {
   }
 
   try {
-    await prisma.equipmentKit.delete({ where: { id: parsed.data.id } });
-    return NextResponse.json({ ok: true, deletedId: parsed.data.id });
+    const tenantId = await resolveAdminTenantId(request);
+    await deleteKit(parsed.data.id, tenantId);
+    return NextResponse.json({ ok: true, tenantId, deletedId: parsed.data.id });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_DELETING_KIT';
-    return NextResponse.json({ ok: false, errorCode: 'KIT_DELETE_ERROR', message }, { status: 500 });
+    const status = message === 'KIT_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ ok: false, errorCode: 'KIT_DELETE_ERROR', message }, { status });
   }
 }

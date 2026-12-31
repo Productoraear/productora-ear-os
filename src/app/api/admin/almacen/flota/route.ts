@@ -2,11 +2,13 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
+  CrossTenantError,
   UpsertFleetUnitSchema,
   enqueueOperationalOutboxAlerts,
   listFleetWithItvAlerts,
+  resolveAdminTenantId,
   upsertFleetUnit,
-} from '@/lib/inventory/almacen-ops2-service';
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -18,7 +20,8 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
-    const overview = await listFleetWithItvAlerts();
+    const tenantId = await resolveAdminTenantId(request);
+    const overview = await listFleetWithItvAlerts(tenantId);
     return NextResponse.json({ ok: true, ...overview });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'ERROR_LISTING_FLEET';
@@ -40,7 +43,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   const enqueueParsed = EnqueueAlertsSchema.safeParse(body);
   if (enqueueParsed.success) {
     try {
-      const result = await enqueueOperationalOutboxAlerts(auth.uid);
+      const tenantId = await resolveAdminTenantId(request);
+      const result = await enqueueOperationalOutboxAlerts(auth.uid, 'all', false, tenantId);
       return NextResponse.json({ ok: true, ...result }, { status: 201 });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'ERROR_ENQUEUE_ALERTS';
@@ -54,9 +58,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const unit = await upsertFleetUnit(parsed.data);
+    const tenantId = await resolveAdminTenantId(request);
+    const unit = await upsertFleetUnit(parsed.data, tenantId);
     return NextResponse.json({ ok: true, unit }, { status: 201 });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_SAVING_FLEET_UNIT';
     return NextResponse.json({ ok: false, errorCode: 'FLEET_SAVE_ERROR', message }, { status: 500 });
   }
@@ -79,9 +87,13 @@ export async function PATCH(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const unit = await upsertFleetUnit(parsed.data);
+    const tenantId = await resolveAdminTenantId(request);
+    const unit = await upsertFleetUnit(parsed.data, tenantId);
     return NextResponse.json({ ok: true, unit });
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_UPDATING_FLEET_UNIT';
     return NextResponse.json({ ok: false, errorCode: 'FLEET_UPDATE_ERROR', message }, { status: 500 });
   }

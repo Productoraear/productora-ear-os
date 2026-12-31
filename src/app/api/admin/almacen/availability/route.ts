@@ -1,15 +1,15 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { requireAdmin } from '@/lib/security/adminGuard';
 import {
   CreateReservationSchema,
+  CrossTenantError,
+  TransitionReservationSchema,
   createSerializableReservation,
   getConflictsAndShortagesOverview,
-} from '@/lib/inventory/almacen-service';
-import {
-  TransitionReservationSchema,
+  listReservationsInWindow,
+  resolveAdminTenantId,
   transitionOrSwapReservation,
-} from '@/lib/inventory/almacen-ops2-service';
+} from '@/modules/rental-erp';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -31,19 +31,11 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (!auth.ok) return auth.response;
 
   try {
+    const tenantId = await resolveAdminTenantId(request);
     const { startsAt, endsAt } = resolveWindow(new URL(request.url));
     const [overview, reservations] = await Promise.all([
-      getConflictsAndShortagesOverview(startsAt, endsAt),
-      prisma.inventoryReservation.findMany({
-        where: {
-          status: { not: 'CANCELLED' },
-          effectiveStart: { lt: endsAt },
-          effectiveEnd: { gt: startsAt },
-        },
-        include: { equipment: { select: { modelName: true, sku: true } } },
-        orderBy: { startsAt: 'asc' },
-        take: 200,
-      }),
+      getConflictsAndShortagesOverview(startsAt, endsAt, tenantId),
+      listReservationsInWindow(startsAt, endsAt, tenantId),
     ]);
     return NextResponse.json({
       ok: true,
@@ -88,7 +80,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const res = await createSerializableReservation(parsed.data, auth.uid);
+    const tenantId = await resolveAdminTenantId(request);
+    const res = await createSerializableReservation(parsed.data, auth.uid, tenantId);
     if (!res.ok) {
       return NextResponse.json(
         { ok: false, errorCode: 'STOCK_CONFLICT', availability: res.availability },
@@ -100,6 +93,9 @@ export async function POST(request: Request): Promise<NextResponse> {
       { status: 201 },
     );
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_CREATING_RESERVATION';
     const status = message === 'EQUIPMENT_NOT_FOUND' ? 404 : message.startsWith('INVALID_TIME_WINDOW') ? 400 : 500;
     return NextResponse.json({ ok: false, errorCode: message }, { status });
@@ -126,12 +122,16 @@ export async function PATCH(request: Request): Promise<NextResponse> {
   }
 
   try {
-    const result = await transitionOrSwapReservation(parsed.data, auth.uid);
+    const tenantId = await resolveAdminTenantId(request);
+    const result = await transitionOrSwapReservation(parsed.data, auth.uid, tenantId);
     if (!result.ok) {
       return NextResponse.json(result, { status: 409 });
     }
     return NextResponse.json(result);
   } catch (err) {
+    if (err instanceof CrossTenantError) {
+      return NextResponse.json({ ok: false, errorCode: err.code }, { status: 403 });
+    }
     const message = err instanceof Error ? err.message : 'ERROR_TRANSITIONING_RESERVATION';
     const status =
       message === 'RESERVATION_NOT_FOUND' || message === 'TARGET_EQUIPMENT_NOT_FOUND' ? 404 : 500;

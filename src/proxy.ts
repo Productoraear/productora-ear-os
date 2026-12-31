@@ -62,6 +62,7 @@ const ADMIN_PATHS: readonly string[] = [
   //   sesión) hasta que la página resolvía por su cuenta. Aquí el proxy los
   //   replega a `/login?from=…` ANTES de renderizar (SEC-1: default-deny).
   '/portal/artista',
+  '/portal/alquileres',
   '/artist',
   '/dashboard/paciente-cero',
   '/studio/artist',
@@ -249,6 +250,7 @@ const CERTIFIED_PRODUCTION_ROUTES: readonly string[] = Object.freeze([
   '/portal/proveedor',
   '/login',
   '/portal/artista',
+  '/portal/alquileres',
   '/artist',
   '/dashboard/paciente-cero',
   '/studio/artist',
@@ -266,6 +268,7 @@ const ROUTE_GATING_BYPASS_PREFIXES: readonly string[] = Object.freeze([
   '/sitemaps',
   '/manifest.webmanifest',
   '/portal/artista',
+  '/portal/alquileres',
   '/artist',
   '/dashboard/paciente-cero',
   '/studio/artist',
