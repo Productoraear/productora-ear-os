@@ -944,6 +944,99 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
     }
 
+    // Guardias universales fail-safe (aplican a TODAS las URLs: /, /despeinadas, /b2g, /ezkertza-berria, /artistas/*):
+    const universalDateValidation = validateConciergeDateInText(message);
+    if (!universalDateValidation.valid) {
+      void recordConciergeAuditEvent({
+        traceId,
+        action: 'agents.chat.invalid_date',
+        decision: 'DENY',
+        pathname: pathname ?? '/',
+        reason: universalDateValidation.errorCode,
+      });
+      return NextResponse.json(
+        {
+          ok: false,
+          success: false,
+          errorCode: universalDateValidation.errorCode,
+          traceId,
+          error: universalDateValidation.reason,
+          reply: `${universalDateValidation.reason} Indícame una fecha válida del calendario para comprobar disponibilidad real.`,
+        },
+        { status: 400 },
+      );
+    }
+
+    if (/\b(cancel(ar|aci[oó]n)|reembols(o|ar)|devoluci[oó]n|devolver(me)?\s+el\s+dinero|anular\s+(la\s+)?reserva)\b/i.test(message)) {
+      const waCancelUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+        `Hola Productora EAR, solicito atención personal para gestión de cancelación/reembolso: "${message.slice(0, 120)}"`,
+      )}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        traceId,
+        reply:
+          `Las cancelaciones y solicitudes de devolución las gestiona siempre personalmente nuestro equipo de dirección para revisar tu expediente y condiciones exactas.\n\n` +
+          `Escríbenos o llámanos ahora mismo al **${CENTRALITA_EAR_OS}** con tu nombre y fecha del evento para darte respuesta prioritaria.\n\n` +
+          `[Hablar con dirección por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waCancelUrl})`,
+        agentUsed: 'hitl-cancellation-guard',
+        handoff: {
+          requiresHuman: true,
+          reason: 'CANCELLATION_OR_REFUND_HITL',
+          whatsappUrl: waCancelUrl,
+        },
+        source: 'deterministic_hitl_guard',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
+    // Pregunta directa de fianza/señal deducible: siempre responder con las reglas exactas oficiales en cualquier URL.
+    if (
+      /^\s*¿?\s*(cu[aá]nto\s+es\s+la\s+|cu[aá]l\s+es\s+la\s+|hay\s+que\s+dejar\s+)?(fianza|se[ñn]al|dep[oó]sito)/i.test(message)
+    ) {
+      const isB2GPath = Boolean(pathname && /\/b2g|\/ayuntamientos|\/licitaciones/i.test(pathname));
+      const waDepUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+        'Hola Productora EAR, deseo confirmar condiciones de fianza/señal deducible para mi fecha.',
+      )}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        traceId,
+        reply: isB2GPath
+          ? `En contratación pública (ayuntamientos y organismos, techo de contrato menor hasta **14.250 €** sin IVA), no exigimos fianza por tarjeta: se formaliza mediante expediente, aprobación administrativa y facturación oficial.\n\nPara particulares y empresas, la reserva se bloquea con **100 €** de señal deducible (o **50 %** en actuaciones propias de Edwin Agudelo).\n\n[Hablar con coordinación (${CENTRALITA_EAR_OS}) ➔](${waDepUrl})`
+          : `Para bloquear fecha en **Productora EAR**:\n\n` +
+            `• **Servicios propios de Edwin Agudelo:** reserva del **50 %** del importe (o señal oficial de **${DEPOSITO_STRIPE_EUR} €** deducible al 100 % en el flujo de catálogo).\n` +
+            `• **Otros servicios del catálogo:** señal fija de **${DEPOSITO_STRIPE_EUR} €**, 100 % deducible del total el día del evento.\n\n` +
+            `El pago se realiza de forma segura una vez confirmada disponibilidad real.\n\n` +
+            `[Consultar disponibilidad (${CENTRALITA_EAR_OS}) ➔](${waDepUrl})`,
+        agentUsed: 'deposit-policy-guard',
+        source: 'deterministic_deposit_guard',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
+    // Guardia universal B2G Art. 118 LCSP (incluso si preguntan desde otra vertical):
+    if (/\b(ayuntamiento|contrato menor|lcsp)\b/i.test(message) && /\b(1[5-9][.,]?\d{3}|[2-9]\d[.,]?\d{3})\b/.test(message)) {
+      const waB2GUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+        'Hola Productora EAR, consulta institucional sobre contratación pública y techo de contrato menor.',
+      )}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        traceId,
+        reply:
+          `Aviso importante de contratación pública: el límite legal del contrato menor de servicios es **15.000 €** sin IVA (**14.250 €** techo operativo preventivo). Un importe superior no puede tramitarse como contrato menor y requiere procedimiento abierto o licitación.\n\n` +
+          `Nuestro equipo institucional prepara el expediente técnico y administrativo completo en el **${CENTRALITA_EAR_OS}**.\n\n` +
+          `[Contactar mesa institucional (${CENTRALITA_EAR_OS}) ➔](${waB2GUrl})`,
+        agentUsed: 'b2g-lcsp-guard',
+        source: 'deterministic_b2g_guard',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
     // Modo dedicado Despeinadas Estilistas (Méntrida · Demo real Tere):
     // Aislamiento total ANTES de dateValidation, isEzkertzaFichaContext, islandEvalEarly,
     // bookingSlots, concierge-guided-slots, logistics-pricer y omni-supervisor-daemon.
@@ -1801,13 +1894,42 @@ export async function POST(req: Request): Promise<NextResponse> {
     // agente ofrece coordinar la visita técnica con la dirección del recinto.
 
     // 1. Detección de Población / Ciudad y Km desde Hub Méntrida.
-    //    Orden de precedencia: mensaje actual -> memoria del hilo -> heurística.
+    //    Orden de precedencia: mensaje actual -> URL/query actual -> entidad de página -> memoria del hilo.
+    //    PROHIBIDO inventar 'Madrid' o 'Méntrida' por defecto en una plataforma global de 52 provincias.
     const kmMatch: RegExpMatchArray | null = message.match(/(\d+)\s*(km|kilometros|kilómetros)/i);
     const resolvedCity = resolveCityDistance(lower);
+
+    let urlLocationCandidate: string | null = null;
+    if (pathname) {
+      const qIdx = pathname.indexOf('?');
+      if (qIdx >= 0) {
+        const sp = new URLSearchParams(pathname.slice(qIdx + 1));
+        const qProv = sp.get('provincia') || sp.get('province') || sp.get('city') || sp.get('localidad');
+        if (qProv && qProv.trim().length > 1) urlLocationCandidate = qProv.trim();
+      }
+      if (!urlLocationCandidate) {
+        const pathOnly = (qIdx >= 0 ? pathname.slice(0, qIdx) : pathname).toLowerCase();
+        const nonCitySlugs = new Set([
+          'precios', 'unirse', 'tracking', 'red', 'bodas', 'boda', 'serenatas', 'serenata',
+          'cumpleanos', 'quinceanera', 'aniversarios', 'empresas', 'ayuntamientos', 'funerales',
+          'eventos', 'fincas', 'gala', 'solista', 'trio', 'cuarteto', 'p', 'residencias',
+        ]);
+        const routeCityMatch =
+          pathOnly.match(/^\/mariachis\/(?:red\/)?([^/?#]+)/) ||
+          pathOnly.match(/^\/fincas\/p\/([^/?#]+)/) ||
+          pathOnly.match(/^\/servicios\/[^/?#]+\/([^/?#]+)/) ||
+          pathOnly.match(/^\/vimume\/residencias\/([^/?#]+)/);
+        const seg = routeCityMatch?.[1] ? decodeURIComponent(routeCityMatch[1]).replace(/-/g, ' ').trim() : '';
+        if (seg && !nonCitySlugs.has(seg)) urlLocationCandidate = seg;
+      }
+    }
+    const resolvedUrlCity = urlLocationCandidate ? resolveCityDistance(urlLocationCandidate.toLowerCase()) : null;
 
     let detectedCity: string;
     if (resolvedCity) {
       detectedCity = resolvedCity.city;
+    } else if (resolvedUrlCity) {
+      detectedCity = resolvedUrlCity.city;
     } else if (pageContext.municipality !== null) {
       detectedCity = pageContext.municipality;
     } else if (memorySlots.city) {
@@ -1815,22 +1937,21 @@ export async function POST(req: Request): Promise<NextResponse> {
     } else if (lower.includes('toledo')) {
       detectedCity = 'Toledo';
     } else {
-      detectedCity = 'Méntrida';
+      detectedCity = '';
     }
 
-    // `null` = desplazamiento NO confirmado (fuera de la matriz del Hub).
-    // Jamás se inventa un kilometraje: ni 0 km ni los 58 km por defecto.
+    // `null` = desplazamiento NO confirmado (fuera de la matriz del Hub o sin localidad indicada).
+    // Jamás se inventa un kilometraje ni ciudad por defecto.
     let distanceKm: number | null;
     if (kmMatch) {
       distanceKm = Number(kmMatch[1]);
     } else if (resolvedCity) {
       distanceKm = resolvedCity.distanceKm;
+    } else if (resolvedUrlCity) {
+      distanceKm = resolvedUrlCity.distanceKm;
     } else if (pageContext.distanceKmFromHub !== null) {
       distanceKm = pageContext.distanceKmFromHub;
     } else if (memorySlots.distanceKm !== null) {
-      // Provenance: la localidad viene de un turno anterior y así consta en el
-      // bloque de memoria del prompt (ciudad + km), de modo que el modelo puede
-      // recalcular si el cliente corrige el destino.
       distanceKm = memorySlots.distanceKm;
     } else if (lower.includes('toledo')) {
       distanceKm = TOLEDO_DISTANCE_KM;
@@ -1839,7 +1960,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     } else if (isFincaContext) {
       distanceKm = FINCA_DISTANCE_KM;
     } else {
-      distanceKm = DEFAULT_DISTANCE_KM;
+      distanceKm = null;
     }
 
     // 2. Detección precisa de Hora de Fin (`00:59`, `01:30`, `20:00`, `20h`, `a las 21`)
@@ -2383,7 +2504,7 @@ export async function POST(req: Request): Promise<NextResponse> {
               : `¿Para qué localidad y horario sería el evento? Indícamelo y te calculo el presupuesto con el desplazamiento exacto.\n\n`) +
             `[💬 Consultar disponibilidad por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
         }
-      } else if (calculatedQuote) {
+      } else if (calculatedQuote && detectedCity.trim().length > 0 && distanceKm !== null) {
         const cleanTotal = calculatedQuote.total % 1 === 0 ? calculatedQuote.total : calculatedQuote.total.toFixed(2);
         const cleanBase = calculatedQuote.base % 1 === 0 ? calculatedQuote.base : calculatedQuote.base.toFixed(2);
         const cleanLogistica = calculatedQuote.logistica % 1 === 0 ? calculatedQuote.logistica : calculatedQuote.logistica.toFixed(2);
