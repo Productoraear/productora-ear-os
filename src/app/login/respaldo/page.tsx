@@ -1,44 +1,24 @@
-/**
- * 🔐 /login/respaldo — ACCESO DE RESPALDO OPERATIVO (PIN · 2FA · RECUPERACIÓN)
- * ============================================================================
- * Origen: era `src/app/(public)/(auth)/login/page.tsx`, la única página que
- * resolvía a `/login` hasta W41. Al añadirse `src/app/login/page.tsx` (gate SSO
- * Google + `POST /api/admin/session`, cookie `__session` HttpOnly) Next.js
- * abortaba el build con "two parallel pages that resolve to the same path".
- *
- * Resolución (sin pérdida de capacidad):
- *   · `/login`          → gate SSO soberano (RBAC verificado server-side).
- *   · `/login/respaldo` → este fichero: PIN maestro (`EAR_MASTER_PIN`), 2FA
- *                         TOTP, OTP firmado y recuperación en 3 fases. La
- *                         «fórmula del día» (`DD24`) fue erradicada: era un
- *                         segundo factor público (día + 24), no un secreto.
- *
- * Este flujo escribe `ear_admin_token` + `ear_role` vía `/api/auth/admin-verify`
- * y `/api/auth/recovery-3phase`, cookies que `src/middleware.ts` valida igual
- * que `__session`. Es la vía de continuidad si Firebase Admin no está
- * configurado en el despliegue (el endpoint de sesión responde 503).
- * ============================================================================
- */
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { 
-  Lock, 
-  KeyRound, 
-  ArrowRight, 
-  AlertCircle, 
-  ShieldCheck, 
-  Edit3, 
-  UserCheck, 
-  Eye, 
-  EyeOff, 
-  Mail, 
-  RefreshCw, 
-  CheckCircle2, 
-  Sparkles
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Edit3,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+  UserCheck,
 } from 'lucide-react';
 import { SignIn2 } from '@/components/ui/clean-minimal-sign-in';
+import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
 
 interface TeamQuickAccount {
   name: string;
@@ -52,29 +32,33 @@ const AUTHORIZED_ACCOUNTS: TeamQuickAccount[] = [
     name: 'Edwin Agudelo',
     email: 'productoraear@gmail.com',
     role: 'admin',
-    desc: 'CEO & Fundador'
+    desc: 'Dirección',
   },
   {
     name: 'Adriana',
     email: 'adri521@hotmail.com',
     role: 'editor',
-    desc: 'Marketing & Relaciones'
+    desc: 'Marketing',
   },
   {
     name: 'Leire Agudelo',
     email: 'agudeloleire@gmail.com',
     role: 'editor',
-    desc: 'Campañas & Redes'
-  }
+    desc: 'Campañas',
+  },
 ];
 
-function OmniAuthLoginForm() {
+function safeInternalTarget(raw: string | null): string {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return '/admin';
+  return raw;
+}
+
+function OmniAuthLoginForm(): React.JSX.Element | null {
   const searchParams = useSearchParams();
 
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<'login' | 'recovery'>('login');
 
-  // Login normal
   const [authRole, setAuthRole] = useState<'admin' | 'editor' | 'partner'>('admin');
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState('productoraear@gmail.com');
@@ -85,7 +69,6 @@ function OmniAuthLoginForm() {
   const [loading, setLoading] = useState(false);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
 
-  // Recuperación en 3 Fases
   const [recPhase, setRecPhase] = useState<1 | 2 | 3>(1);
   const [recEmail, setRecEmail] = useState('productoraear@gmail.com');
   const [recOtp, setRecOtp] = useState('');
@@ -94,16 +77,13 @@ function OmniAuthLoginForm() {
   const [phase2Token, setPhase2Token] = useState('');
   const [recSuccessMsg, setRecSuccessMsg] = useState<string | null>(null);
 
-  const fromPath = searchParams.get('from') || '/admin';
+  const fromPath = safeInternalTarget(searchParams.get('from'));
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // ─────────────────────────────────────────────────────────────
-  // FLUJO DE LOGIN REGULAR
-  // ─────────────────────────────────────────────────────────────
-  const handleStep1 = async (e: React.FormEvent) => {
+  const handleStep1 = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setError(null);
     setInfoMsg(null);
@@ -111,26 +91,21 @@ function OmniAuthLoginForm() {
 
     try {
       if (authRole === 'admin') {
-        // 🔐 P0 — PURGA DEL PIN MAESTRO EN CLIENTE (CERO LITERALES EN EL BUNDLE):
-        // el navegador ya NO compara credenciales ni transporta el PIN. La única
-        // autoridad es `/api/auth/admin-verify`, que aplica el pin configurado en
-        // servidor (`EAR_MASTER_PIN`, fail-closed) y la verificación 2FA real.
-        //   · `bypass` presente  → el servidor ya emitió las cookies: acceso directo.
-        //   · `success` sin bypass → credencial válida: se exige el segundo factor.
         const checkRes = await fetch('/api/auth/admin-verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, role: 'admin', action: 'check-password' }),
         });
 
-        const checkData: { success?: boolean; bypass?: string; message?: string } = await checkRes.json();
+        const checkData: { success?: boolean; bypass?: string; message?: string } =
+          await checkRes.json().catch(() => ({}));
 
         if (checkRes.ok && checkData.success === true) {
           if (typeof checkData.bypass === 'string' && checkData.bypass.length > 0) {
             window.location.href = fromPath || '/admin';
             return;
           }
-          setInfoMsg('Abre Google Authenticator e introduce tu código de verificación.');
+          setInfoMsg('Abre tu aplicación de autenticación e introduce el código de 6 dígitos.');
           setStep(2);
           return;
         }
@@ -143,39 +118,31 @@ function OmniAuthLoginForm() {
         await handleEditorLogin();
       }
     } catch {
-      setError('Error conectando con el servidor de autenticación.');
+      setError('No se pudo conectar con el servidor. Vuelve a intentarlo.');
     } finally {
       setLoading(false);
     }
   };
 
-  // Acceso Soberano Directo — RETIRADO (P0).
-  // Este handler enviaba `password || 'Ear2024Ear*'` al servidor: un literal
-  // dentro del bundle del navegador (violación SEC-3) y la puerta que activaba
-  // la rama `bypassSovereign` de `/api/auth/admin-verify`. Ambas cosas fueron
-  // eliminadas (S2-bis). El acceso de emergencia exige contraseña + 2FA real.
-
-  // Login directo para Editores Autorizados (Marketing / Campañas)
-  const handleEditorLogin = async () => {
+  const handleEditorLogin = async (): Promise<void> => {
     try {
       const res = await fetch('/api/auth/admin-verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, role: 'editor' }),
       });
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
       if (res.ok && data.success) {
         window.location.href = fromPath || '/admin';
       } else {
-        setError(data.message || 'Acceso de editor denegado.');
+        setError(data.message || 'Acceso de marketing no autorizado.');
       }
     } catch {
-      setError('Fallo de verificación de editor.');
+      setError('No se pudo verificar la cuenta de marketing.');
     }
   };
 
-  // Paso 2: Verificar Google Authenticator (TOTP) — la fórmula del día está erradicada
-  const handleStep2 = async (e: React.FormEvent) => {
+  const handleStep2 = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setError(null);
     setLoading(true);
@@ -186,25 +153,21 @@ function OmniAuthLoginForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, code2fa, role: 'admin' }),
       });
-
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
 
       if (res.ok && data.success) {
         window.location.href = fromPath || '/admin';
       } else {
-        setError(data.message || 'Código 2FA incorrecto o expirado.');
+        setError(data.message || 'Código incorrecto o caducado.');
       }
     } catch {
-      setError('Fallo de verificación en el servidor.');
+      setError('No se pudo validar el código de verificación.');
     } finally {
       setLoading(false);
     }
   };
 
-  // ─────────────────────────────────────────────────────────────
-  // FLUJO DE RECUPERACIÓN EN 3 FASES
-  // ─────────────────────────────────────────────────────────────
-  const handleRecoveryPhase1 = async (e: React.FormEvent) => {
+  const handleRecoveryPhase1 = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setError(null);
     setRecSuccessMsg(null);
@@ -216,22 +179,22 @@ function OmniAuthLoginForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'phase1_send_otp', email: recEmail }),
       });
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
 
       if (res.ok && data.success) {
-        setRecSuccessMsg(data.message);
+        setRecSuccessMsg(data.message ?? 'Código enviado.');
         setRecPhase(2);
       } else {
-        setError(data.message || 'Error al enviar código OTP.');
+        setError(data.message || 'No se pudo enviar el código de verificación.');
       }
     } catch {
-      setError('Fallo al conectar con el servicio de recuperación.');
+      setError('No se pudo conectar con el servicio de recuperación.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleRecoveryPhase2 = async (e: React.FormEvent) => {
+  const handleRecoveryPhase2 = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setError(null);
     setRecSuccessMsg(null);
@@ -241,29 +204,33 @@ function OmniAuthLoginForm() {
       const res = await fetch('/api/auth/recovery-3phase', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          action: 'phase2_verify_password', 
-          otpCode: recOtp, 
-          password: recPassword 
+        body: JSON.stringify({
+          action: 'phase2_verify_password',
+          otpCode: recOtp,
+          password: recPassword,
         }),
       });
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: boolean;
+        phase2Token?: string;
+        message?: string;
+      };
 
       if (res.ok && data.success) {
-        setPhase2Token(data.phase2Token);
-        setRecSuccessMsg(data.message);
+        setPhase2Token(data.phase2Token ?? '');
+        setRecSuccessMsg(data.message ?? 'Contraseña verificada.');
         setRecPhase(3);
       } else {
-        setError(data.message || 'Código OTP o contraseña incorrecta.');
+        setError(data.message || 'Código o contraseña incorrectos.');
       }
     } catch {
-      setError('Fallo al validar Fase 2.');
+      setError('No se pudo validar el paso 2.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleRecoveryPhase3 = async (e: React.FormEvent) => {
+  const handleRecoveryPhase3 = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setError(null);
     setLoading(true);
@@ -272,24 +239,24 @@ function OmniAuthLoginForm() {
       const res = await fetch('/api/auth/recovery-3phase', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          action: 'phase3_verify_authenticator', 
-          phase2Token, 
-          code2fa: rec2fa 
+        body: JSON.stringify({
+          action: 'phase3_verify_authenticator',
+          phase2Token,
+          code2fa: rec2fa,
         }),
       });
-      const data = await res.json();
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
 
       if (res.ok && data.success) {
-        setRecSuccessMsg('¡Identidad y acceso restaurados con éxito! Redirigiendo...');
-        setTimeout(() => {
+        setRecSuccessMsg('Acceso restaurado correctamente. Entrando...');
+        window.setTimeout(() => {
           window.location.href = fromPath || '/admin';
-        }, 1000);
+        }, 900);
       } else {
-        setError(data.message || 'Código Authenticator 2FA incorrecto.');
+        setError(data.message || 'Código de autenticación incorrecto.');
       }
     } catch {
-      setError('Fallo al validar Fase 3.');
+      setError('No se pudo completar la recuperación.');
     } finally {
       setLoading(false);
     }
@@ -297,559 +264,600 @@ function OmniAuthLoginForm() {
 
   if (!mounted) return null;
 
+  const loginBackHref = fromPath !== '/admin' ? `/login?from=${encodeURIComponent(fromPath)}` : '/login';
+
   return (
-    <div suppressHydrationWarning className="min-h-screen bg-[#080807] text-white flex items-center justify-center p-4 font-sans selection:bg-amber-500 selection:text-black">
-      <div className="max-w-md w-full bg-[#080807]/95 border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl">
+    <div className="min-h-dvh w-full pt-16 bg-[#FFFFFF] text-[#050609] font-sans grid grid-cols-1 lg:grid-cols-12">
+      {/* Columna izquierda · Base 90 % Spector Luminoso */}
+      <section className="flex flex-col justify-between px-6 py-10 sm:px-12 lg:col-span-6 lg:px-16 xl:px-20 border-b lg:border-b-0 lg:border-r border-black/10">
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href={loginBackHref}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#050609] hover:text-[#E5412D] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5412D]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Volver a Google</span>
+          </Link>
+          <span className="rounded-[2px] border border-black/15 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">
+            Acceso directo
+          </span>
+        </div>
 
-        {/* CABECERA */}
-        <div className="text-center mb-6">
-          <div className="inline-flex p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-amber-400 mb-2">
-            <Lock className="w-7 h-7" />
+        <div className="mx-auto w-full max-w-md py-10 space-y-6">
+          <header className="space-y-2.5">
+            <span className="inline-block rounded-[2px] border border-[#E5412D]/30 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5412D]">
+              Destino · {fromPath}
+            </span>
+            <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#050609]">
+              Correo y contraseña
+            </h1>
+            <p className="text-[14px] leading-[1.55] text-[#52565E]">
+              Accede con tu perfil autorizado o restaura tu entrada en tres pasos.
+            </p>
+          </header>
+
+          {/* Pestañas: Acceso directo / Recuperación */}
+          <div className="grid grid-cols-2 border border-black/15 bg-[#F9F9F9] p-1 rounded-[2px]">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('login');
+                setError(null);
+              }}
+              className={`min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[2px] font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+                activeTab === 'login'
+                  ? 'bg-[#050609] text-[#FFFFFF]'
+                  : 'text-[#52565E] hover:text-[#050609]'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Entrar</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('recovery');
+                setError(null);
+                setRecPhase(1);
+              }}
+              className={`min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-[2px] font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+                activeTab === 'recovery'
+                  ? 'bg-[#050609] text-[#FFFFFF]'
+                  : 'text-[#52565E] hover:text-[#050609]'
+              }`}
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Recuperar</span>
+            </button>
           </div>
-          <h1 className="text-2xl font-black tracking-tight text-white uppercase">IDENTIDAD S-CLASS</h1>
-          <p className="text-xs text-neutral-400 mt-1">Acceso Soberano Productora EAR • Blindaje 3 Fases</p>
-        </div>
 
-        {/* PESTAÑAS PRINCIPALES: LOGIN VS RECUPERACIÓN */}
-        <div className="flex border border-neutral-800 rounded-xl p-1 bg-black/40 mb-6">
-          <button
-            type="button"
-            onClick={() => { setActiveTab('login'); setError(null); }}
-            className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
-              activeTab === 'login' 
-                ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20' 
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Acceso Directo
-          </button>
-          <button
-            type="button"
-            onClick={() => { setActiveTab('recovery'); setError(null); setRecPhase(1); }}
-            className={`flex-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
-              activeTab === 'recovery' 
-                ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20' 
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Recuperación 3 Fases
-          </button>
-        </div>
-
-        {/* ───────────────────────────────────────────────────────────── */}
-        {/* PESTAÑA: ACCESO DIRECTO (LOGIN) */}
-        {/* ───────────────────────────────────────────────────────────── */}
-        {activeTab === 'login' && (
-          <>
-            {/* SELECTOR DE PERFIL DE ENTRADA */}
-            <div className="grid grid-cols-3 gap-2 mb-6">
-              <button
-                type="button"
-                onClick={() => { 
-                  setAuthRole('admin'); 
-                  setEmail('productoraear@gmail.com');
-                  setStep(1); 
-                  setError(null); 
-                }}
-                className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'admin' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
-                }`}
-              >
-                <ShieldCheck className="w-4 h-4 text-amber-400 mb-1" />
-                <div>
-                  <div className="text-[11px] font-bold">ADMIN</div>
-                  <div className="text-[8px] text-neutral-500">Edwin Agudelo</div>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { 
-                  setAuthRole('editor'); 
-                  setStep(1); 
-                  setError(null); 
-                }}
-                className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'editor' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
-                }`}
-              >
-                <Edit3 className="w-4 h-4 text-amber-400 mb-1" />
-                <div>
-                  <div className="text-[11px] font-bold">MARKETING</div>
-                  <div className="text-[8px] text-neutral-500">Adriana / Leire</div>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { setAuthRole('partner'); setError(null); }}
-                className={`p-2.5 rounded-xl border text-left transition flex flex-col justify-between cursor-pointer ${
-                  authRole === 'partner' ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-[#080807] border-neutral-800 text-neutral-500'
-                }`}
-              >
-                <UserCheck className="w-4 h-4 text-amber-400 mb-1" />
-                <div>
-                  <div className="text-[11px] font-bold">PARTNERS</div>
-                  <div className="text-[8px] text-neutral-500">Clientes</div>
-                </div>
-              </button>
-            </div>
-
-            {/* MODO PARTNERS / CLIENTES */}
-            {authRole === 'partner' && (
-              <div className="w-full">
-                <SignIn2
-                  onSuccess={() => {
-                    window.location.href = '/panel';
+          {activeTab === 'login' && (
+            <div className="space-y-5">
+              {/* Selector de perfil */}
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthRole('admin');
+                    setEmail('productoraear@gmail.com');
+                    setStep(1);
+                    setError(null);
                   }}
-                />
-              </div>
-            )}
-
-            {/* PASO 1 (ADMIN / EDITOR) */}
-            {authRole !== 'partner' && step === 1 && (
-              <form onSubmit={handleStep1} className="space-y-4">
-                <div className="p-3 bg-[#080807] border border-neutral-800 rounded-xl text-xs font-mono text-neutral-400 flex items-center justify-between">
-                  <span className="truncate">Destino: {fromPath}</span>
-                  <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded border border-amber-500/30 uppercase">
-                    {authRole}
-                  </span>
-                </div>
-
-                {/* SELECTOR RÁPIDO DE CUENTA CEO / ADMIN */}
-                {authRole === 'admin' && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setEmail('productoraear@gmail.com')}
-                      className={`p-2 rounded-lg border text-left text-xs transition cursor-pointer ${
-                        email === 'productoraear@gmail.com'
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
-                          : 'bg-black/40 border-neutral-800 text-neutral-400 hover:text-white'
-                      }`}
-                    >
-                      <div className="text-[11px]">Edwin Agudelo (CEO)</div>
-                      <div className="text-[9px] font-mono opacity-70 truncate">productoraear@gmail.com</div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEmail('edwin@productoraear.com')}
-                      className={`p-2 rounded-lg border text-left text-xs transition cursor-pointer ${
-                        email === 'edwin@productoraear.com'
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
-                          : 'bg-black/40 border-neutral-800 text-neutral-400 hover:text-white'
-                      }`}
-                    >
-                      <div className="text-[11px]">CEO Soberano</div>
-                      <div className="text-[9px] font-mono opacity-70 truncate">edwin@productoraear.com</div>
-                    </button>
-                  </div>
-                )}
-
-                {/* SELECTOR RÁPIDO DE CUENTAS AUTORIZADAS DE MARKETING */}
-                {authRole === 'editor' && (
-                  <div>
-                    <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                      Selecciona Tu Cuenta de Marketing
-                    </label>
-                    <div className="grid grid-cols-2 gap-2 mb-2">
-                      <button
-                        type="button"
-                        onClick={() => setEmail('adri521@hotmail.com')}
-                        className={`p-2 rounded-lg border text-left text-xs transition cursor-pointer ${
-                          email === 'adri521@hotmail.com'
-                            ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
-                            : 'bg-black/40 border-neutral-800 text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        <div className="text-[11px]">Adriana</div>
-                        <div className="text-[9px] font-mono opacity-70 truncate">adri521@hotmail.com</div>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEmail('agudeloleire@gmail.com')}
-                        className={`p-2 rounded-lg border text-left text-xs transition cursor-pointer ${
-                          email === 'agudeloleire@gmail.com'
-                            ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
-                            : 'bg-black/40 border-neutral-800 text-neutral-400 hover:text-white'
-                        }`}
-                      >
-                        <div className="text-[11px]">Leire Agudelo</div>
-                        <div className="text-[9px] font-mono opacity-70 truncate">agudeloleire@gmail.com</div>
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Email Autorizado
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="email@productoraear.com"
-                      className="w-full pl-10 pr-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
-                    />
-                    <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    {authRole === 'admin' ? 'Contraseña Master' : 'Contraseña del Sistema'}
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••••••••••"
-                      className="w-full pl-4 pr-11 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-amber-400 transition cursor-pointer"
-                      title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                {error && (
-                  <div className="p-3 bg-red-950/40 border border-red-900/60 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/10 disabled:opacity-50 cursor-pointer"
+                  className={`rounded-none border p-3 text-left transition-colors cursor-pointer ${
+                    authRole === 'admin'
+                      ? 'border-[#E5412D] bg-[#FFFFFF] text-[#050609]'
+                      : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/30'
+                  }`}
                 >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{loading ? 'Verificando...' : authRole === 'admin' ? 'Continuar a Google Authenticator (2FA)' : 'Acceder al Panel de Marketing'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-
-            {/* PASO 2: VERIFICACIÓN 2FA PARA ADMIN */}
-            {step === 2 && authRole === 'admin' && (
-              <form onSubmit={handleStep2} className="space-y-4">
-                <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs flex flex-col gap-1.5">
-                  <span className="font-bold flex items-center gap-1.5 text-amber-400">
-                    <ShieldCheck className="w-4 h-4 shrink-0" />
-                    Doble Factor Requerido:
-                  </span>
-                  <span className="text-neutral-300 leading-relaxed text-[11px]">{infoMsg}</span>
-                  {/*
-                    P0 — CERO EXFILTRACIÓN DE FACTORES: aquí se imprimía el PIN de
-                    respaldo del día (`DD24`), un segundo factor válido en servidor
-                    expuesto a cualquiera que abriera esta ruta. Eliminado.
-                  */}
-                </div>
-
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Código de 6 Cifras (Google Authenticator)
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={12}
-                    autoFocus
-                    required
-                    value={code2fa}
-                    onChange={(e) => setCode2fa(e.target.value)}
-                    placeholder="000000"
-                    className="w-full px-4 py-3.5 bg-[#080807] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
-                  />
-                </div>
-
-                {error && (
-                  <div className="p-3 bg-red-950/40 border border-red-900/60 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/10 disabled:opacity-50 cursor-pointer"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{loading ? 'Validando 2FA...' : 'DESBLOQUEAR PANELES SOBERANOS'}</span>
+                  <ShieldCheck className="mb-1.5 h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] font-medium">Dirección</div>
+                  <div className="text-[11px] text-[#52565E]">Edwin Agudelo</div>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => { setStep(1); setError(null); }}
-                  className="w-full text-center text-xs text-neutral-500 hover:text-amber-400 transition py-1 block cursor-pointer"
+                  onClick={() => {
+                    setAuthRole('editor');
+                    setEmail('adri521@hotmail.com');
+                    setStep(1);
+                    setError(null);
+                  }}
+                  className={`rounded-none border p-3 text-left transition-colors cursor-pointer ${
+                    authRole === 'editor'
+                      ? 'border-[#E5412D] bg-[#FFFFFF] text-[#050609]'
+                      : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/30'
+                  }`}
                 >
-                  ← Volver a introducir contraseña
+                  <Edit3 className="mb-1.5 h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] font-medium">Marketing</div>
+                  <div className="text-[11px] text-[#52565E]">Adriana / Leire</div>
                 </button>
-              </form>
-            )}
-          </>
-        )}
 
-        {/* ───────────────────────────────────────────────────────────── */}
-        {/* PESTAÑA: RECUPERACIÓN SOBERANA EN 3 FASES */}
-        {/* ───────────────────────────────────────────────────────────── */}
-        {activeTab === 'recovery' && (
-          <div className="space-y-4">
-            {/* Indicador de Fases */}
-            <div className="flex items-center justify-between p-3 bg-black/60 border border-neutral-800 rounded-xl text-xs font-mono">
-              <div className={`flex items-center gap-1.5 ${recPhase >= 1 ? 'text-amber-400 font-bold' : 'text-neutral-600'}`}>
-                <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px]">1</span>
-                <span>Email OTP</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthRole('partner');
+                    setError(null);
+                  }}
+                  className={`rounded-none border p-3 text-left transition-colors cursor-pointer ${
+                    authRole === 'partner'
+                      ? 'border-[#E5412D] bg-[#FFFFFF] text-[#050609]'
+                      : 'border-black/10 bg-[#F9F9F9] text-[#52565E] hover:border-black/30'
+                  }`}
+                >
+                  <UserCheck className="mb-1.5 h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] font-medium">Clientes</div>
+                  <div className="text-[11px] text-[#52565E]">Empresas</div>
+                </button>
               </div>
-              <div className="text-neutral-700">→</div>
-              <div className={`flex items-center gap-1.5 ${recPhase >= 2 ? 'text-amber-400 font-bold' : 'text-neutral-600'}`}>
-                <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px]">2</span>
-                <span>Password</span>
-              </div>
-              <div className="text-neutral-700">→</div>
-              <div className={`flex items-center gap-1.5 ${recPhase >= 3 ? 'text-amber-400 font-bold' : 'text-neutral-600'}`}>
-                <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center text-[10px]">3</span>
-                <span>2FA PIN</span>
-              </div>
-            </div>
 
-            {/* SELECCIÓN RÁPIDA DE CUENTA EN RECUPERACIÓN */}
-            {recPhase === 1 && (
-              <div>
-                <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                  Selecciona la Cuenta a Recuperar
-                </label>
-                <div className="space-y-1.5 mb-3">
-                  {AUTHORIZED_ACCOUNTS.map((acc) => (
-                    <button
-                      key={acc.email}
-                      type="button"
-                      onClick={() => setRecEmail(acc.email)}
-                      className={`w-full p-2.5 rounded-xl border text-left text-xs transition flex items-center justify-between cursor-pointer ${
-                        recEmail === acc.email
-                          ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                          : 'bg-black/40 border-neutral-800 text-neutral-400 hover:text-white'
-                      }`}
-                    >
-                      <div>
-                        <div className="font-bold text-white text-[12px]">{acc.name}</div>
-                        <div className="text-[10px] font-mono text-neutral-400">{acc.email}</div>
-                      </div>
-                      <span className="text-[9px] uppercase px-2 py-0.5 rounded border border-neutral-700 font-mono">
-                        {acc.desc}
-                      </span>
-                    </button>
-                  ))}
+              {authRole === 'partner' && (
+                <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-4">
+                  <SignIn2
+                    onSuccess={() => {
+                      window.location.href = fromPath !== '/admin' ? fromPath : '/portal/alquileres';
+                    }}
+                  />
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* FASE 1: ENVIAR CÓDIGO AL EMAIL */}
-            {recPhase === 1 && (
-              <form onSubmit={handleRecoveryPhase1} className="space-y-4">
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Email Autorizado de Destino
-                  </label>
-                  <div className="relative">
+              {authRole !== 'partner' && step === 1 && (
+                <form onSubmit={handleStep1} className="space-y-4">
+                  {authRole === 'admin' && (
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { label: 'Edwin Agudelo', mail: 'productoraear@gmail.com' },
+                        { label: 'Cuenta Corporativa', mail: 'edwin@productoraear.com' },
+                      ].map((acc) => (
+                        <button
+                          key={acc.mail}
+                          type="button"
+                          onClick={() => setEmail(acc.mail)}
+                          className={`rounded-[2px] border px-3 py-2 text-left transition-colors cursor-pointer ${
+                            email === acc.mail
+                              ? 'border-[#050609] bg-[#050609] text-[#FFFFFF]'
+                              : 'border-black/15 bg-[#F9F9F9] text-[#050609] hover:border-[#E5412D]'
+                          }`}
+                        >
+                          <div className="text-[11px] font-medium">{acc.label}</div>
+                          <div className="truncate font-mono text-[10px] opacity-75">{acc.mail}</div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {authRole === 'editor' && (
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { label: 'Adriana', mail: 'adri521@hotmail.com' },
+                        { label: 'Leire Agudelo', mail: 'agudeloleire@gmail.com' },
+                      ].map((acc) => (
+                        <button
+                          key={acc.mail}
+                          type="button"
+                          onClick={() => setEmail(acc.mail)}
+                          className={`rounded-[2px] border px-3 py-2 text-left transition-colors cursor-pointer ${
+                            email === acc.mail
+                              ? 'border-[#050609] bg-[#050609] text-[#FFFFFF]'
+                              : 'border-black/15 bg-[#F9F9F9] text-[#050609] hover:border-[#E5412D]'
+                          }`}
+                        >
+                          <div className="text-[11px] font-medium">{acc.label}</div>
+                          <div className="truncate font-mono text-[10px] opacity-75">{acc.mail}</div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="login-email"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Correo autorizado
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="correo@productoraear.com"
+                        className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] py-3 pl-10 pr-4 font-mono text-[13px] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                      />
+                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52565E]" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="login-password"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Contraseña
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="login-password"
+                        name="password"
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Introduce tu contraseña"
+                        className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] py-3 pl-4 pr-11 text-[14px] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#52565E] hover:text-[#050609] cursor-pointer"
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {error && (
+                    <div role="alert" className="flex items-center gap-2 rounded-none border border-[#E5412D]/40 bg-[#E5412D]/5 px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#050609] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#E5412D] disabled:opacity-60 cursor-pointer"
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {loading
+                        ? 'Comprobando...'
+                        : authRole === 'admin'
+                          ? 'Continuar al código 2FA'
+                          : 'Entrar al panel'}
+                    </span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </form>
+              )}
+
+              {step === 2 && authRole === 'admin' && (
+                <form onSubmit={handleStep2} className="space-y-4">
+                  <div className="rounded-none border border-black/15 bg-[#F9F9F9] p-4 space-y-1 text-[13px]">
+                    <p className="flex items-center gap-1.5 font-medium text-[#050609]">
+                      <ShieldCheck className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                      Verificación en dos pasos
+                    </p>
+                    <p className="text-[#52565E]">{infoMsg}</p>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="login-2fa"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Código de 6 cifras
+                    </label>
                     <input
+                      id="login-2fa"
+                      name="code2fa"
+                      type="text"
+                      maxLength={12}
+                      autoFocus
+                      required
+                      value={code2fa}
+                      onChange={(e) => setCode2fa(e.target.value)}
+                      placeholder="000000"
+                      className="w-full rounded-[2px] border border-black/25 bg-[#FFFFFF] px-4 py-3.5 text-center font-mono text-[22px] tracking-[0.28em] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                    />
+                  </div>
+
+                  {error && (
+                    <div role="alert" className="flex items-center gap-2 rounded-none border border-[#E5412D]/40 bg-[#E5412D]/5 px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] transition-colors hover:bg-[#c83422] disabled:opacity-60 cursor-pointer"
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    <span>{loading ? 'Validando...' : 'Confirmar y entrar'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStep(1);
+                      setError(null);
+                    }}
+                    className="w-full py-1 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[#52565E] hover:text-[#050609] cursor-pointer"
+                  >
+                    ← Volver a la contraseña
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'recovery' && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-3 border border-black/10 bg-[#F9F9F9] p-2.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                {[
+                  { n: 1, label: 'Correo' },
+                  { n: 2, label: 'Contraseña' },
+                  { n: 3, label: 'Código 2FA' },
+                ].map((s) => (
+                  <div
+                    key={s.n}
+                    className={`flex items-center justify-center gap-1.5 ${
+                      recPhase >= s.n ? 'text-[#E5412D] font-medium' : 'text-[#52565E]'
+                    }`}
+                  >
+                    <span>0{s.n}</span>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {recPhase === 1 && (
+                <form onSubmit={handleRecoveryPhase1} className="space-y-3">
+                  <div className="space-y-1.5">
+                    {AUTHORIZED_ACCOUNTS.map((acc) => (
+                      <button
+                        key={acc.email}
+                        type="button"
+                        onClick={() => setRecEmail(acc.email)}
+                        className={`flex w-full items-center justify-between rounded-[2px] border px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                          recEmail === acc.email
+                            ? 'border-[#050609] bg-[#050609] text-[#FFFFFF]'
+                            : 'border-black/15 bg-[#F9F9F9] text-[#050609] hover:border-[#E5412D]'
+                        }`}
+                      >
+                        <div>
+                          <div className="text-[12px] font-medium">{acc.name}</div>
+                          <div className="font-mono text-[10px] opacity-75">{acc.email}</div>
+                        </div>
+                        <span className="font-mono text-[10px] uppercase opacity-75">{acc.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="rec-email"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Correo de recuperación
+                    </label>
+                    <input
+                      id="rec-email"
+                      name="recEmail"
                       type="email"
                       required
                       value={recEmail}
                       onChange={(e) => setRecEmail(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition font-mono"
+                      className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-3.5 py-3 font-mono text-[13px] text-[#050609] focus:border-[#E5412D] focus:outline-none"
                     />
-                    <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   </div>
-                  <p className="text-[10px] text-neutral-500 mt-1">
-                    El código se enviará a tu correo y se respaldará en el canal de Telegram oficial de la dirección.
-                  </p>
-                </div>
 
-                {error && (
-                  <div className="p-3 bg-red-950/40 border border-red-900/60 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{error}</span>
+                  {error && (
+                    <div role="alert" className="flex items-center gap-2 rounded-none border border-[#E5412D]/40 bg-[#E5412D]/5 px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#050609] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#E5412D] disabled:opacity-60 cursor-pointer"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>{loading ? 'Enviando...' : 'Enviar código temporal'}</span>
+                  </button>
+                </form>
+              )}
+
+              {recPhase === 2 && (
+                <form onSubmit={handleRecoveryPhase2} className="space-y-4">
+                  {recSuccessMsg && (
+                    <div className="flex items-center gap-2 rounded-none border border-black/15 bg-[#F9F9F9] px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{recSuccessMsg}</span>
+                    </div>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="rec-otp"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Código recibido (6 cifras)
+                    </label>
+                    <input
+                      id="rec-otp"
+                      name="recOtp"
+                      type="text"
+                      required
+                      maxLength={6}
+                      autoFocus
+                      value={recOtp}
+                      onChange={(e) => setRecOtp(e.target.value)}
+                      placeholder="123456"
+                      className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-center font-mono text-[18px] tracking-[0.25em] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                    />
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/10 disabled:opacity-50 cursor-pointer"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>{loading ? 'Generando código...' : 'Fase 1: Enviar Código de Verificación'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-
-            {/* FASE 2: INTRODUCIR OTP + CONTRASEÑA */}
-            {recPhase === 2 && (
-              <form onSubmit={handleRecoveryPhase2} className="space-y-4">
-                {recSuccessMsg && (
-                  <div className="p-3 bg-emerald-950/40 border border-emerald-900/60 rounded-xl text-emerald-400 text-xs flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>{recSuccessMsg}</span>
+                  <div>
+                    <label
+                      htmlFor="rec-password"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Contraseña
+                    </label>
+                    <input
+                      id="rec-password"
+                      name="recPassword"
+                      type="password"
+                      required
+                      value={recPassword}
+                      onChange={(e) => setRecPassword(e.target.value)}
+                      placeholder="Introduce tu contraseña"
+                      className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-3.5 py-3 text-[14px] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                    />
                   </div>
-                )}
 
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Código OTP Recibido (6 cifras)
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={6}
-                    autoFocus
-                    value={recOtp}
-                    onChange={(e) => setRecOtp(e.target.value)}
-                    placeholder="123456"
-                    className="w-full px-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-center text-lg font-mono tracking-widest text-amber-400 focus:outline-none focus:border-amber-500 transition"
-                  />
-                </div>
+                  {error && (
+                    <div role="alert" className="flex items-center gap-2 rounded-none border border-[#E5412D]/40 bg-[#E5412D]/5 px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  )}
 
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Contraseña del Sistema (Master / Editor)
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    value={recPassword}
-                    onChange={(e) => setRecPassword(e.target.value)}
-                    placeholder="••••••••••••••••"
-                    className="w-full px-4 py-3 bg-[#080807] border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500 transition"
-                  />
-                </div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#050609] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#E5412D] disabled:opacity-60 cursor-pointer"
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    <span>{loading ? 'Validando...' : 'Confirmar paso 2'}</span>
+                  </button>
 
-                {error && (
-                  <div className="p-3 bg-red-950/40 border border-red-900/60 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{error}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRecPhase(1);
+                      setError(null);
+                    }}
+                    className="w-full py-1 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[#52565E] hover:text-[#050609] cursor-pointer"
+                  >
+                    ← Reenviar a otro correo
+                  </button>
+                </form>
+              )}
+
+              {recPhase === 3 && (
+                <form onSubmit={handleRecoveryPhase3} className="space-y-4">
+                  <div className="rounded-none border border-black/15 bg-[#F9F9F9] p-3.5 text-[12px] leading-[1.5] text-[#52565E]">
+                    Introduce el código temporal de tu aplicación autenticadora para restaurar tu sesión.
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/10 disabled:opacity-50 cursor-pointer"
-                >
-                  <KeyRound className="w-4 h-4" />
-                  <span>{loading ? 'Validando...' : 'Fase 2: Validar OTP + Contraseña'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setRecPhase(1); setError(null); }}
-                  className="w-full text-center text-xs text-neutral-500 hover:text-amber-400 transition py-1 block cursor-pointer"
-                >
-                  ← Reenviar código a otro email
-                </button>
-              </form>
-            )}
-
-            {/* FASE 3: TOTP (dirección) · OTP firmado de Fase 1 (editor) */}
-            {recPhase === 3 && (
-              <form onSubmit={handleRecoveryPhase3} className="space-y-4">
-                <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs flex flex-col gap-1.5">
-                  <span className="font-bold flex items-center gap-1.5 text-amber-400">
-                    <Sparkles className="w-4 h-4 shrink-0" />
-                    Fase 3: Doble Factor Militar
-                  </span>
-                  <span className="text-neutral-300 text-[11px] leading-relaxed">
-                    Introduce el código de Google Authenticator de 6 cifras (dirección) o el OTP firmado que recibiste en la Fase 1 (editores).
-                  </span>
-                  {/* P0 — El PIN del día ya NO se imprime aquí (exfiltración de 2FA). */}
-                </div>
-
-                <div>
-                  <label className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider block mb-1.5">
-                    Código 2FA (Google Authenticator)
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={12}
-                    autoFocus
-                    required
-                    value={rec2fa}
-                    onChange={(e) => setRec2fa(e.target.value)}
-                    placeholder="000000"
-                    className="w-full px-4 py-3.5 bg-[#080807] border border-amber-500/40 rounded-xl text-xl font-mono tracking-widest text-center text-amber-400 focus:outline-none focus:border-amber-400 transition"
-                  />
-                </div>
-
-                {error && (
-                  <div className="p-3 bg-red-950/40 border border-red-900/60 rounded-xl text-red-400 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{error}</span>
+                  <div>
+                    <label
+                      htmlFor="rec-2fa"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]"
+                    >
+                      Código de verificación
+                    </label>
+                    <input
+                      id="rec-2fa"
+                      name="rec2fa"
+                      type="text"
+                      maxLength={12}
+                      autoFocus
+                      required
+                      value={rec2fa}
+                      onChange={(e) => setRec2fa(e.target.value)}
+                      placeholder="000000"
+                      className="w-full rounded-[2px] border border-black/25 bg-[#FFFFFF] px-4 py-3.5 text-center font-mono text-[22px] tracking-[0.28em] text-[#050609] focus:border-[#E5412D] focus:outline-none"
+                    />
                   </div>
-                )}
 
-                {recSuccessMsg && (
-                  <div className="p-3 bg-emerald-950/40 border border-emerald-900/60 rounded-xl text-emerald-400 text-xs flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>{recSuccessMsg}</span>
-                  </div>
-                )}
+                  {error && (
+                    <div role="alert" className="flex items-center gap-2 rounded-none border border-[#E5412D]/40 bg-[#E5412D]/5 px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{error}</span>
+                    </div>
+                  )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/10 disabled:opacity-50 cursor-pointer"
-                >
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>{loading ? 'Restaurando Sesión...' : 'Fase 3: Completar Restauración y Acceder'}</span>
-                </button>
+                  {recSuccessMsg && (
+                    <div className="flex items-center gap-2 rounded-none border border-black/15 bg-[#F9F9F9] px-3.5 py-2.5 text-[12px] text-[#050609]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E5412D]" aria-hidden="true" />
+                      <span>{recSuccessMsg}</span>
+                    </div>
+                  )}
 
-                <button
-                  type="button"
-                  onClick={() => { setRecPhase(2); setError(null); }}
-                  className="w-full text-center text-xs text-neutral-500 hover:text-amber-400 transition py-1 block cursor-pointer"
-                >
-                  ← Volver a Fase 2
-                </button>
-              </form>
-            )}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#FFFFFF] hover:bg-[#c83422] disabled:opacity-60 cursor-pointer"
+                  >
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <span>{loading ? 'Entrando...' : 'Restaurar acceso'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRecPhase(2);
+                      setError(null);
+                    }}
+                    className="w-full py-1 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-[#52565E] hover:text-[#050609] cursor-pointer"
+                  >
+                    ← Volver al paso 2
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+        </div>
+
+        <footer className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#52565E]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#050609]" aria-hidden="true" />
+          <span>Acceso privado protegido · Productora EAR</span>
+        </footer>
+      </section>
+
+      {/* Columna derecha · Excepción 10 % Vareno AF LOCK */}
+      <aside className="hidden lg:flex lg:col-span-6 flex-col justify-between bg-[#F9F9F9] p-10 xl:p-14">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#52565E]">
+          <span>Productora EAR · España</span>
+          <span>Recuperación 3 Pasos</span>
+        </div>
+
+        <div className="my-auto py-8 space-y-5">
+          <VarenoFocusMedia
+            img="/images/banana/bose_sound_gala.jpg"
+            alt="Equipo de producción y sonido Productora EAR"
+            priority
+            aspectClass="aspect-[4/3]"
+            badgeLabel="AF LOCK"
+          />
+          <div className="border border-black/10 bg-[#FFFFFF] p-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E5412D]">
+              Continuidad garantizada
+            </p>
+            <p className="mt-2 text-[14px] leading-[1.55] text-[#52565E]">
+              ¿No recuerdas tu clave? Usa la pestaña «Recuperar» para recibir un código temporal en tu correo autorizado y entrar sin esperas.
+            </p>
           </div>
-        )}
-
-        <div className="mt-6 text-center">
-          <a
-            href="/login"
-            className="text-[11px] text-neutral-400 hover:text-amber-400 transition underline decoration-neutral-700 underline-offset-4"
-          >
-            ← Volver al acceso SSO (Google · sesión firmada en servidor)
-          </a>
         </div>
 
-        <div className="mt-3 text-center text-[10px] text-neutral-600 font-mono">
-          E2EE STATELESS PASSTHROUGH • EAR OS V2.6
-        </div>
-      </div>
+        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">
+          Artistas · Alquileres · Proveedores · Dirección
+        </p>
+      </aside>
     </div>
   );
 }
 
-export default function OmniAuthLoginPage() {
+export default function OmniAuthLoginPage(): React.JSX.Element {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#080807] flex items-center justify-center text-amber-400 font-mono text-xs">Cargando Identidad S-Class...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-dvh bg-[#FFFFFF] flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#52565E]">
+          Cargando acceso...
+        </div>
+      }
+    >
       <OmniAuthLoginForm />
     </Suspense>
   );

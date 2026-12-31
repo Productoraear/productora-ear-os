@@ -19,13 +19,13 @@ import {
   TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import { MARIACHI_FAQS } from '@/lib/constants/mariachi-faqs';
-import { SpectorAmbientCanvas } from '@/components/spector/SpectorAmbientCanvas';
 import { SpectorClients3D } from '@/components/spector/SpectorClients3D';
 import { SpectorMonoBadge } from '@/components/spector/SpectorMonoBadge';
 import { SpectorOdometer } from '@/components/spector/SpectorOdometer';
 import { SpectorProcess0123 } from '@/components/spector/SpectorProcess0123';
 import { SpectorReveal } from '@/components/spector/SpectorReveal';
 import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
+import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
 import { MariachiActProgressNav } from '@/components/mariachi/MariachiActProgressNav';
 import { MariachiCopyPhoneButton } from '@/components/mariachi/MariachiCopyPhoneButton';
 import MariachiPricingPacks from '@/components/mariachi/MariachiPricingPacks';
@@ -150,7 +150,7 @@ export default function MariachisPage(): React.JSX.Element {
   };
 
   return (
-    <div className="spector-root pt-14 sm:pt-16 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-14 sm:pt-16 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
@@ -159,42 +159,40 @@ export default function MariachisPage(): React.JSX.Element {
       <MariachiActProgressNav />
 
       <main>
-        {/* ACTO 01 · HERO DE PROMESA CLARA */}
+        {/* ACTO 01 · HERO LUMINOSO 90 % SPECTOR + 10 % VARENO AF LOCK EN FOTOGRAFÍA */}
         <section
           id="acto-01"
-          className="relative scroll-mt-28 overflow-hidden border-b border-white/10 bg-[#050609]"
+          className="relative scroll-mt-28 border-b border-black/10 bg-[#FFFFFF]"
           data-mariachi-act="01"
         >
-          <SpectorAmbientCanvas />
-
-          <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-24">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-20">
             <div className="lg:col-span-7 space-y-7">
               <div className="flex flex-wrap items-center gap-2.5">
                 <SpectorMonoBadge variant="accent">Acto 01 / Centralita de Artistas</SpectorMonoBadge>
-                <span className="spector-mono inline-flex items-center gap-1.5 rounded-[2px] border border-white/15 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.06em] text-[#FFEEC8]">
+                <span className="spector-mono inline-flex items-center gap-1.5 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-1 text-[11px] uppercase tracking-[0.06em] text-[#050609]">
                   <MapPin className="h-3 w-3 text-[#E5412D]" aria-hidden="true" />
                   52 provincias · España
                 </span>
               </div>
 
               <h1
-                className="font-semibold tracking-[-0.045em] leading-[1.0] text-white"
-                style={{ fontSize: 'clamp(40px, 5.8vw, 80px)' }}
+                className="font-semibold tracking-[-0.045em] leading-[1.0] text-[#050609]"
+                style={{ fontSize: 'clamp(40px, 5.6vw, 76px)' }}
               >
                 Mariachis en vivo que convierten tu evento en un recuerdo{' '}
                 <span className="text-[#E5412D]">inolvidable.</span>
               </h1>
 
-              <p className="max-w-2xl text-[17px] leading-[1.6] text-[#ADADAD] sm:text-[18px]">
+              <p className="max-w-2xl text-[17px] leading-[1.6] text-[#52565E] sm:text-[18px]">
                 La centralita de artistas que funciona como un escaparate directo: elige formato, añádelo a tu evento o bloquea tu fecha con{' '}
-                <strong className="text-white">{DEPOSITO_STRIPE_EUR} € deducibles</strong> y respaldo real en el{' '}
-                <strong className="text-[#FFEEC8]">{CENTRALITA_EAR_OS}</strong>.
+                <strong className="font-semibold text-[#050609]">{DEPOSITO_STRIPE_EUR} € deducibles</strong> y respaldo real en el{' '}
+                <strong className="font-semibold text-[#050609]">{CENTRALITA_EAR_OS}</strong>.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/presupuesto?artista=edwin-agudelo"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 text-[14px] font-semibold text-white transition-colors duration-[280ms] hover:bg-[#c93523]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors duration-[280ms] hover:bg-[#c93523]"
                 >
                   <span>Calcular presupuesto cerrado</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -202,22 +200,22 @@ export default function MariachisPage(): React.JSX.Element {
 
                 <a
                   href="#acto-02"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-white/20 bg-[#0D0F14] px-6 text-[14px] font-medium text-[#F2F2F2] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-[#E5412D]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-6 text-[14px] font-medium text-[#050609] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-[#E5412D]"
                 >
                   Ver los 4 packs
                 </a>
 
-                <MariachiCopyPhoneButton variant="dark" />
+                <MariachiCopyPhoneButton variant="light" />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-4 border-t border-black/10 pt-6 sm:grid-cols-3">
                 <div>
-                  <p className="spector-mono text-[22px] text-[#FFEEC8]">Desde {TARIFA_BASE_SOLISTA_EUR} €</p>
-                  <p className="text-[12px] text-[#ADADAD]">Solista ({SOLISTA_KM_INCLUIDOS} km incluidos)</p>
+                  <p className="spector-mono text-[22px] text-[#050609] tabular-nums">Desde {TARIFA_BASE_SOLISTA_EUR} €</p>
+                  <p className="text-[12px] text-[#52565E]">Solista ({SOLISTA_KM_INCLUIDOS} km incluidos)</p>
                 </div>
                 <div>
-                  <p className="spector-mono text-[22px] text-white">{DEPOSITO_STRIPE_EUR} €</p>
-                  <p className="text-[12px] text-[#ADADAD]">Fianza 100 % deducible</p>
+                  <p className="spector-mono text-[22px] text-[#050609] tabular-nums">{DEPOSITO_STRIPE_EUR} €</p>
+                  <p className="text-[12px] text-[#52565E]">Fianza 100 % deducible</p>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <MariachiCtaLink
@@ -227,33 +225,32 @@ export default function MariachisPage(): React.JSX.Element {
                     surface="inline"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.06em] text-[#FFEEC8] hover:text-[#E5412D] transition-colors"
+                    className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.06em] text-[#050609] hover:text-[#E5412D] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
                     <span>WhatsApp directo</span>
                   </MariachiCtaLink>
-                  <p className="text-[12px] text-[#ADADAD]">Respuesta humana rápida</p>
+                  <p className="text-[12px] text-[#52565E]">Respuesta humana rápida</p>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <figure className="relative overflow-hidden border border-white/15 bg-[#0D0F14]">
-                <img
-                  src="/images/banana/mariachi_gala_sunset.jpg"
+              <figure className="rounded-none border border-black/10 bg-[#F9F9F9]">
+                <VarenoFocusMedia
+                  img="/images/banana/mariachi_gala_sunset.jpg"
                   alt="Mariachi de gala en directo al atardecer con Productora EAR"
                   width={960}
                   height={1120}
-                  className="aspect-[4/5] w-full rounded-none object-cover object-center"
+                  priority
+                  aspectClass="aspect-[4/5]"
+                  badgeLabel="AF LOCK"
                 />
-                <figcaption
-                  className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-[#050609]/85 px-5 py-4"
-                  style={{ backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
-                >
+                <figcaption className="border-t border-black/10 bg-[#FFFFFF] px-5 py-4">
                   <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
                     Dirección Musical · Edwin Agudelo
                   </p>
-                  <p className="mt-1 text-[14px] text-[#F2F2F2]">
+                  <p className="mt-1 text-[14px] text-[#52565E]">
                     Vestuario de gran gala, sonido calibrado y repertorio a medida para bodas, serenatas y escenarios.
                   </p>
                 </figcaption>
@@ -265,7 +262,7 @@ export default function MariachisPage(): React.JSX.Element {
         {/* ACTO 02 · AUTOSEGMENTACIÓN + ESCALERA TÁCTICA DE 4 PACKS */}
         <section
           id="acto-02"
-          className="scroll-mt-28 w-full border-b border-black/10 bg-[#FFFFFF] py-20 text-[#262A2D] lg:py-28"
+          className="scroll-mt-28 w-full border-b border-black/10 bg-[#F9F9F9] py-20 text-[#050609] lg:py-24"
           data-mariachi-act="02"
         >
           <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-6 lg:px-10">
@@ -275,11 +272,11 @@ export default function MariachisPage(): React.JSX.Element {
                   <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
                     Acto 02 / Escalera de Formatos &amp; Carrito Directo
                   </p>
-                  <h2 className="text-[36px] sm:text-[56px] lg:text-[76px] font-normal leading-[0.98] tracking-[-0.05em] text-[#050609]">
+                  <h2 className="text-[36px] sm:text-[54px] lg:text-[72px] font-normal leading-[0.98] tracking-[-0.045em] text-[#050609]">
                     Elige tu formato en un clic
                   </h2>
                 </div>
-                <p className="max-w-md text-[16px] leading-[1.55] text-[#262A2D]/75">
+                <p className="max-w-md text-[16px] leading-[1.55] text-[#52565E]">
                   Añade el formato a tu evento para combinarlo con DJ, finca o sonido, o bloquea tu fecha directamente con {DEPOSITO_STRIPE_EUR} € deducibles.
                 </p>
               </div>
@@ -289,10 +286,10 @@ export default function MariachisPage(): React.JSX.Element {
           </div>
         </section>
 
-        {/* ACTO 03 · REDUCCIÓN TOTAL DE RIESGO + ODÓMETRO + PROCESO */}
+        {/* ACTO 03 · REDUCCIÓN TOTAL DE RIESGO (90 % SPECTOR LUMINOSO) */}
         <section
           id="acto-03"
-          className="scroll-mt-28 w-full border-b border-white/10 bg-[#050609] py-20 text-[#F2F2F2] lg:py-28"
+          className="scroll-mt-28 w-full border-b border-black/10 bg-[#FFFFFF] py-20 text-[#050609] lg:py-24"
           data-mariachi-act="03"
         >
           <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
@@ -301,15 +298,15 @@ export default function MariachisPage(): React.JSX.Element {
               asideClassName="lg:col-span-5"
               asideFirstOnMobile
               aside={
-                <div className="spector-sticky-panel space-y-5 p-7">
+                <div className="rounded-none border border-black/10 bg-[#F9F9F9] space-y-5 p-7 lg:sticky lg:top-32">
                   <SpectorMonoBadge variant="accent">Acto 03 / Cero Riesgo</SpectorMonoBadge>
-                  <h2 className="text-[32px] sm:text-[44px] font-semibold leading-[1.04] tracking-[-0.04em] text-white">
+                  <h2 className="text-[32px] sm:text-[42px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#050609]">
                     Todo claro por escrito antes de mover un solo músico.
                   </h2>
-                  <p className="text-[16px] leading-[1.6] text-[#ADADAD]">
+                  <p className="text-[16px] leading-[1.6] text-[#52565E]">
                     Sin comisiones sorpresa, sin teléfonos perdidos y sin improvisaciones el día de tu celebración.
                   </p>
-                  <div className="space-y-2.5 border-t border-white/10 pt-5 text-[14px] text-[#F2F2F2]/90">
+                  <div className="space-y-2.5 border-t border-black/10 pt-5 text-[14px] text-[#050609]">
                     <p className="flex items-center gap-2.5">
                       <ShieldCheck className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
                       <span>Pago protegido en Stripe</span>
@@ -324,7 +321,7 @@ export default function MariachisPage(): React.JSX.Element {
                     </p>
                   </div>
                   <div className="pt-2">
-                    <MariachiCopyPhoneButton variant="dark" className="w-full" />
+                    <MariachiCopyPhoneButton variant="light" className="w-full" />
                   </div>
                 </div>
               }
@@ -332,13 +329,13 @@ export default function MariachisPage(): React.JSX.Element {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {GUARANTEE_CARDS.map((card, idx) => (
                     <SpectorReveal key={card.code} variant="sweep" delayMs={idx * 60}>
-                      <article className="spector-card-hover h-full rounded-[2px] border border-white/12 bg-[#0D0F14] p-6 space-y-3">
+                      <article className="h-full rounded-none border border-black/10 bg-[#FFFFFF] p-6 space-y-3 transition-colors hover:border-[#E5412D]/60">
                         <span className="spector-mono text-[12px] text-[#E5412D]">{card.code}</span>
-                        <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-white">
+                        <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#050609]">
                           {card.title}
                         </h3>
-                        <p className="text-[15px] leading-[1.6] text-[#ADADAD]">{card.body}</p>
-                        <div className="pt-2 inline-flex items-center gap-1.5 spector-mono text-[11px] uppercase tracking-[0.06em] text-[#FFEEC8]">
+                        <p className="text-[15px] leading-[1.6] text-[#52565E]">{card.body}</p>
+                        <div className="pt-2 inline-flex items-center gap-1.5 spector-mono text-[11px] uppercase tracking-[0.06em] text-[#050609]">
                           <CheckCircle2 className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
                           <span>Incluido en contrato</span>
                         </div>
@@ -371,7 +368,7 @@ export default function MariachisPage(): React.JSX.Element {
         <div id="acto-04" className="scroll-mt-28" data-mariachi-act="04">
           <SpectorClients3D includeInsigniaVenue={false} />
 
-          <section className="w-full border-b border-black/10 bg-[#F9F9F9] py-20 text-[#262A2D] lg:py-24">
+          <section className="w-full border-b border-black/10 bg-[#F9F9F9] py-20 text-[#050609] lg:py-24">
             <div className="mx-auto max-w-[1440px] space-y-20 px-5 sm:px-6 lg:px-10">
               <MariachiReviews />
               <MariachiRepertoirePanel />

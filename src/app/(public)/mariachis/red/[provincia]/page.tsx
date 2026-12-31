@@ -179,18 +179,18 @@ export default async function MariachiNetworkPlazaPage({
     };
 
     return (
-        <main className="spector-root pt-20 w-full overflow-x-hidden bg-[#050609] text-[#F2F2F2] selection:bg-[#E5412D] selection:text-white">
+        <main className="spector-root pt-20 w-full overflow-x-hidden bg-[#FFFFFF] text-[#050609] selection:bg-[#FFEEC8] selection:text-[#050609]">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
             {/* Barra contextual */}
-            <div className="w-full border-b border-white/10 bg-[#050609]/90 px-6 py-2.5 sticky top-0 z-40 backdrop-blur-md">
+            <div className="w-full border-b border-black/10 bg-[#FFFFFF]/95 px-6 py-2.5 sticky top-0 z-40 backdrop-blur-md">
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 font-mono text-xs">
                     <Link
                         href="/mariachis"
-                        className="inline-flex items-center gap-1.5 text-white/70 transition-colors duration-300 ease-out hover:text-white"
+                        className="inline-flex items-center gap-1.5 text-[#52565E] transition-colors duration-300 ease-out hover:text-[#E5412D]"
                     >
                         <ChevronRight
                             size={12}
@@ -200,8 +200,8 @@ export default async function MariachiNetworkPlazaPage({
                         Centralita de Mariachis
                     </Link>
                     <div className="flex items-center gap-3">
-                        <span className="text-white/40">Red de agrupaciones</span>
-                        <span className="font-bold text-[#FFEEC8]">
+                        <span className="text-[#52565E]">Red de agrupaciones</span>
+                        <span className="font-semibold text-[#050609]">
                             {market.name}
                         </span>
                     </div>
@@ -211,17 +211,17 @@ export default async function MariachiNetworkPlazaPage({
             <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
                 {/* HERO */}
                 <header className="mb-16">
-                    <p className="inline-flex items-center gap-2 rounded-full border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
+                    <p className="inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/30 bg-[#F9F9F9] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5412D]">
                         <Music size={13} aria-hidden="true" />
                         Plaza de red · {market.name}
                     </p>
-                    <h1 className="mt-6 font-sans text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
+                    <h1 className="mt-6 font-sans text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-[#050609] sm:text-5xl">
                         Tu grupo en {market.name},
-                        <span className="block text-[#FFEEC8]">
+                        <span className="block text-[#E5412D]">
                             sin pagar por adelantado.
                         </span>
                     </h1>
-                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+                    <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#52565E] sm:text-lg">
                         Ni alta, ni cuota mensual, ni coste por contacto. Entras en
                         la Centralita, recibes el evento con los datos completos y
                         solo compartes infraestructura cuando el bolo se cobra.
@@ -229,14 +229,14 @@ export default async function MariachiNetworkPlazaPage({
                         {market.corridor} hacia {market.landmark}.
                     </p>
                     {invitationCode ? (
-                        <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090d]/80 px-4 py-2 font-mono text-xs text-white/60 backdrop-blur-md">
+                        <p className="mt-6 inline-flex items-center gap-2 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-4 py-2 font-mono text-xs text-[#52565E]">
                             <Lock
                                 size={13}
-                                className="text-[#FFEEC8]"
+                                className="text-[#E5412D]"
                                 aria-hidden="true"
                             />
                             Invitación verificada ·{' '}
-                            <strong className="tracking-[0.2em] text-white">
+                            <strong className="tracking-[0.2em] text-[#050609]">
                                 {invitationCode}
                             </strong>
                         </p>
@@ -247,55 +247,55 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="cuenta" className="mb-16">
                     <h2
                         id="cuenta"
-                        className="mb-6 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-6 font-sans text-2xl font-semibold tracking-[-0.02em] text-[#050609] sm:text-3xl"
                     >
                         La cuenta que nadie te hace
                     </h2>
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-3xl border border-white/10 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:border-white/20">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+                        <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-6">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#52565E]">
                                 Modelo de cuota fija
                             </p>
-                            <p className="mt-3 font-sans text-3xl font-black text-[#E5412D]">
+                            <p className="mt-3 font-sans text-3xl font-semibold text-[#52565E] tabular-nums">
                                 {euro(offer.observedAnnualCostEur)}
                             </p>
-                            <p className="mt-2 text-sm leading-relaxed text-white/60">
+                            <p className="mt-2 text-sm leading-relaxed text-[#52565E]">
                                 Al año, cierres o no cierres. Y encima pagas{' '}
-                                <strong className="text-white/80">
+                                <strong className="text-[#050609]">
                                     4 € por cada lead aceptado
                                 </strong>
                                 , a ciegas: sin precio publicado, todo es
                                 «consultar».
                             </p>
                         </div>
-                        <div className="rounded-3xl border border-[#FFEEC8]/30 bg-[#09090d]/80 p-6 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/60">
-                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFEEC8]">
+                        <div className="rounded-none border border-[#E5412D] border-t-2 bg-[#FFFFFF] p-6">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5412D]">
                                 Centralita de Mariachis
                             </p>
-                            <p className="mt-3 font-sans text-3xl font-black text-[#FFEEC8]">
+                            <p className="mt-3 font-sans text-3xl font-semibold text-[#050609] tabular-nums">
                                 {euro(offer.fixedAnnualCostEur)} fijos
                             </p>
-                            <p className="mt-2 text-sm leading-relaxed text-white/60">
+                            <p className="mt-2 text-sm leading-relaxed text-[#52565E]">
                                 Pagas {infraPct} % de infraestructura solo cuando
                                 el bolo está cobrado. Tú te quedas el{' '}
-                                <strong className="text-white/80">
+                                <strong className="text-[#050609]">
                                     {artistPct} %
                                 </strong>
                                 . Sin permanencia: sales cuando quieras.
                             </p>
                         </div>
                     </div>
-                    <div className="mt-4 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs leading-relaxed text-white/50">
+                    <div className="mt-4 flex items-start gap-3 rounded-none border border-black/10 bg-[#F9F9F9] p-4 text-xs leading-relaxed text-[#52565E]">
                         <AlertCircle
                             size={15}
-                            className="mt-0.5 shrink-0 text-[#FFEEC8]"
+                            className="mt-0.5 shrink-0 text-[#E5412D]"
                             aria-hidden="true"
                         />
                         <p>
                             Transparencia total: con un bolo medio de{' '}
                             {euro(offer.averageBookingValueEur)}, nuestro modelo
                             solo cuesta más que su cuota fija a partir de{' '}
-                            <strong className="text-white/80">
+                            <strong className="text-[#050609]">
                                 {offer.breakEvenBookings} bolos al año
                             </strong>{' '}
                             ({euro(offer.breakEvenGrossRevenueEur)} facturados).
@@ -308,7 +308,7 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="recibes" className="mb-16">
                     <h2
                         id="recibes"
-                        className="mb-6 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-6 font-sans text-2xl font-semibold tracking-[-0.02em] text-[#050609] sm:text-3xl"
                     >
                         Qué recibes desde el minuto uno
                     </h2>
@@ -316,23 +316,23 @@ export default async function MariachiNetworkPlazaPage({
                         {offer.valueLines.map((line) => (
                             <li
                                 key={line.label}
-                                className="flex items-start gap-3 rounded-3xl border border-white/10 bg-[#09090d]/80 p-5 backdrop-blur-md transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:bg-[#0d0d13]"
+                                className="flex items-start gap-3 rounded-none border border-black/10 bg-[#FFFFFF] p-5 transition-colors hover:border-[#E5412D]/60"
                             >
                                 <Check
                                     size={16}
-                                    className="mt-0.5 shrink-0 text-[#FFEEC8]"
+                                    className="mt-0.5 shrink-0 text-[#E5412D]"
                                     aria-hidden="true"
                                 />
                                 <div>
-                                    <p className="font-sans text-sm font-bold text-white">
+                                    <p className="font-sans text-sm font-semibold text-[#050609]">
                                         {line.label}
                                         {line.valueEur !== null ? (
-                                            <span className="ml-2 font-mono text-[11px] font-normal text-white/40">
+                                            <span className="ml-2 font-mono text-[11px] font-normal text-[#52565E]">
                                                 {euro(line.valueEur)}
                                             </span>
                                         ) : null}
                                     </p>
-                                    <p className="mt-1 text-xs leading-relaxed text-white/55">
+                                    <p className="mt-1 text-xs leading-relaxed text-[#52565E]">
                                         {line.detail}
                                     </p>
                                 </div>
@@ -345,18 +345,18 @@ export default async function MariachiNetworkPlazaPage({
                 <section aria-labelledby="formatos" className="mb-16">
                     <h2
                         id="formatos"
-                        className="mb-2 font-sans text-2xl font-bold tracking-tight sm:text-3xl"
+                        className="mb-2 font-sans text-2xl font-semibold tracking-[-0.02em] text-[#050609] sm:text-3xl"
                     >
                         Lo que cobra el cliente en {market.name}
                     </h2>
-                    <p className="mb-6 text-sm text-white/50">
+                    <p className="mb-6 text-sm text-[#52565E]">
                         Precio cerrado, publicado y sin «consultar». Tu neto es el{' '}
                         {artistPct} % de cada línea.
                     </p>
-                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#09090d]/80 backdrop-blur-md">
+                    <div className="overflow-x-auto rounded-none border border-black/10 bg-[#FFFFFF]">
                         <table className="w-full text-left text-sm">
                             <thead>
-                                <tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+                                <tr className="border-b border-black/10 bg-[#F9F9F9] font-mono text-[10px] uppercase tracking-[0.16em] text-[#52565E]">
                                     <th scope="col" className="px-5 py-3">
                                         Formación
                                     </th>
@@ -375,18 +375,18 @@ export default async function MariachiNetworkPlazaPage({
                                 {MARIACHI_FORMATS.map((format) => (
                                     <tr
                                         key={format.id}
-                                        className="border-b border-white/5 transition-colors duration-300 ease-out last:border-0 hover:bg-white/[0.03]"
+                                        className="border-b border-black/10 last:border-0 hover:bg-[#F9F9F9]"
                                     >
-                                        <td className="px-5 py-3 font-medium text-white">
+                                        <td className="px-5 py-3 font-medium text-[#050609]">
                                             {format.name}
                                         </td>
-                                        <td className="px-5 py-3 font-mono text-white/60">
+                                        <td className="px-5 py-3 font-mono text-[#52565E]">
                                             {format.members}
                                         </td>
-                                        <td className="px-5 py-3 text-right font-mono text-white">
+                                        <td className="px-5 py-3 text-right font-mono text-[#050609] tabular-nums">
                                             {euro(format.basePrice)}
                                         </td>
-                                        <td className="px-5 py-3 text-right font-mono text-[#FFEEC8]">
+                                        <td className="px-5 py-3 text-right font-mono font-semibold text-[#E5412D] tabular-nums">
                                             {euro(
                                                 Math.round(
                                                     format.basePrice *
@@ -399,7 +399,7 @@ export default async function MariachiNetworkPlazaPage({
                             </tbody>
                         </table>
                     </div>
-                    <p className="mt-3 text-[11px] leading-relaxed text-white/40">
+                    <p className="mt-3 text-[11px] leading-relaxed text-[#52565E]">
                         Tarifas base sin logística variable (0,50 €/km desde el km
                         50 y 120 € de hotel cuando procede).{' '}
                         {UNCOVERED_PROVINCES_COUNT} provincias del país siguen sin
@@ -408,11 +408,11 @@ export default async function MariachiNetworkPlazaPage({
                 </section>
 
                 {/* CTA */}
-                <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-b from-[#FFEEC8]/10 to-transparent p-8 backdrop-blur-md sm:p-10">
-                    <h2 className="font-sans text-2xl font-black tracking-tight sm:text-3xl">
+                <section className="rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-8 sm:p-10">
+                    <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-[#050609] sm:text-3xl">
                         Dos formas de entrar. Elige la tuya.
                     </h2>
-                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/60">
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52565E]">
                         Sin formularios eternos ni llamadas de insistencia. Si te
                         interesa, hablas con {CENTRALITA_MARIACHIS_ENTITY.operator}{' '}
                         directamente.
@@ -420,7 +420,7 @@ export default async function MariachiNetworkPlazaPage({
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                         <Link
                             href={joinHref}
-                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#FFEEC8] px-6 py-4 text-sm font-black uppercase tracking-wider text-black shadow-xl shadow-[#FFEEC8]/20 transition-all duration-300 ease-out hover:bg-amber-300"
+                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#c83422]"
                         >
                             <ShieldCheck size={16} aria-hidden="true" />
                             Activar mi perfil
@@ -430,36 +430,36 @@ export default async function MariachiNetworkPlazaPage({
                             href={whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 ease-out hover:border-[#FFEEC8]/50 hover:bg-white/10"
+                            className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#FFFFFF] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-[#050609] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
                         >
                             <MessageCircle size={16} aria-hidden="true" />
                             Hablar por WhatsApp
                         </a>
                     </div>
-                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 font-mono text-[11px] text-white/40">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-black/10 pt-5 font-mono text-[11px] text-[#52565E]">
                         <a
                             href={`tel:${CENTRALITA_MARIACHIS_ENTITY.officialLineRaw}`}
-                            className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#050609]"
                         >
-                            <PhoneCall size={12} className="text-[#FFEEC8]" />
+                            <PhoneCall size={12} className="text-[#E5412D]" />
                             {CENTRALITA_MARIACHIS_ENTITY.officialLine}
                         </a>
                         <span className="inline-flex items-center gap-1.5">
-                            <Wallet size={12} className="text-[#FFEEC8]" />
+                            <Wallet size={12} className="text-[#E5412D]" />
                             {euro(offer.depositEur)} deducible al cliente
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <TrendingUp size={12} className="text-[#FFEEC8]" />
+                            <TrendingUp size={12} className="text-[#E5412D]" />
                             {artistPct} % neto al grupo
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <Lock size={12} className="text-[#FFEEC8]" />
+                            <Lock size={12} className="text-[#E5412D]" />
                             Fecha bloqueada de forma atómica
                         </span>
                     </div>
                 </section>
 
-                <p className="mt-10 text-[11px] leading-relaxed text-white/30">
+                <p className="mt-10 text-[11px] leading-relaxed text-[#52565E]">
                     Datos de mercado observados el 2026-10-28 sobre páginas públicas
                     de intermediación en España. No reproducimos catálogos, textos
                     ni marcas de terceros: este documento describe únicamente

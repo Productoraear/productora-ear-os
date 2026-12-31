@@ -160,28 +160,28 @@ export default async function MariachiOccasionOrProvincePage({
     };
 
     return (
-      <main className="spector-root min-h-screen bg-[#050609] text-[#F2F2F2] pt-28 pb-24 px-5 sm:px-8">
+      <main className="spector-root min-h-screen bg-[#FFFFFF] text-[#050609] pt-28 pb-24 px-5 sm:px-8">
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <div className="mx-auto max-w-5xl space-y-14">
-          <header className="space-y-5 border-b border-white/10 pb-10">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
+          <header className="space-y-5 border-b border-black/10 pb-10">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-[#E5412D]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{landing.navLabel} · Productora EAR</span>
             </div>
-            <h1 className="font-sans font-semibold text-4xl sm:text-5xl text-white leading-tight tracking-[-0.04em]">
+            <h1 className="font-sans font-semibold text-4xl sm:text-5xl text-[#050609] leading-tight tracking-[-0.04em]">
               {landing.h1}
             </h1>
-            <p className="max-w-3xl text-base sm:text-lg text-[#C9C4B8] leading-relaxed">
+            <p className="max-w-3xl text-base sm:text-lg text-[#52565E] leading-relaxed">
               {landing.heroSubheadline}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={prefillHref}
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#050609] transition-colors hover:bg-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs font-mono font-semibold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#c83422]"
               >
                 <CreditCard className="h-4 w-4" aria-hidden="true" />
                 {landing.finalCta}
@@ -189,7 +189,7 @@ export default async function MariachiOccasionOrProvincePage({
               </Link>
               <Link
                 href="/artistas/edwin-agudelo"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-5 py-3 text-xs font-mono uppercase tracking-wider text-[#F4F1EA] transition-colors hover:border-[#FFEEC8]"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-5 py-3 text-xs font-mono uppercase tracking-wider text-[#050609] transition-colors hover:border-[#E5412D]"
               >
                 Ver ficha de Edwin Agudelo
               </Link>
@@ -197,27 +197,27 @@ export default async function MariachiOccasionOrProvincePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs font-mono text-emerald-300 transition-colors hover:bg-emerald-500/20"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-black/20 bg-[#FFFFFF] px-5 py-3 text-xs font-mono text-[#050609] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
                 Centralita {CENTRALITA_EAR_OS}
               </a>
             </div>
           </header>
 
           <section className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#0d0d10] p-6 space-y-4">
-              <h2 className="font-serif text-2xl text-[#FFFBF2]">
+            <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-6 space-y-4">
+              <h2 className="font-sans font-semibold text-2xl text-[#050609] tracking-[-0.02em]">
                 Qué resolvemos en tu evento
               </h2>
-              <p className="text-sm text-[#C9C4B8] leading-relaxed">
+              <p className="text-sm text-[#52565E] leading-relaxed">
                 {landing.dreamOutcome}
               </p>
-              <ul className="space-y-2 pt-2 text-sm text-[#F4F1EA]">
+              <ul className="space-y-2 pt-2 text-sm text-[#050609]">
                 {landing.outcomes.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <CheckCircle2
-                      className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5"
+                      className="h-4 w-4 shrink-0 text-[#E5412D] mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -226,28 +226,28 @@ export default async function MariachiOccasionOrProvincePage({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#FFEEC8]/25 bg-[#0d0d10] p-6 space-y-4">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#FFEEC8]">
+            <div className="rounded-none border border-[#E5412D]/40 bg-[#FFFFFF] p-6 space-y-4">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#E5412D]">
                 Formación recomendada
               </span>
-              <h2 className="font-serif text-2xl text-[#FFFBF2]">
+              <h2 className="font-sans font-semibold text-2xl text-[#050609] tracking-[-0.02em]">
                 {format.name}
               </h2>
-              <p className="text-sm text-[#C9C4B8]">{format.description}</p>
-              <p className="font-mono text-2xl font-bold text-[#FFEEC8] tabular-nums">
+              <p className="text-sm text-[#52565E]">{format.description}</p>
+              <p className="font-mono text-2xl font-semibold text-[#050609] tabular-nums">
                 Desde {format.basePrice} € · Reserva con {DEPOSITO_STRIPE_EUR} € deducibles
               </p>
               <div className="pt-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#C9C4B8] mb-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#52565E] mb-2">
                   Repertorio sugerido para {landing.navLabel}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {repertoire.map((song) => (
                     <span
                       key={song}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-[#F4F1EA]"
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-1 text-xs text-[#050609]"
                     >
-                      <Music className="h-3 w-3 text-[#FFEEC8]" aria-hidden="true" />
+                      <Music className="h-3 w-3 text-[#E5412D]" aria-hidden="true" />
                       {song}
                     </span>
                   ))}
@@ -257,22 +257,22 @@ export default async function MariachiOccasionOrProvincePage({
           </section>
 
           <section className="space-y-5">
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#FFFBF2]">
+            <h2 className="font-sans font-semibold text-2xl sm:text-3xl text-[#050609] tracking-[-0.03em]">
               Cómo se coordina paso a paso
             </h2>
             <div className="grid gap-4 md:grid-cols-3">
               {landing.processSteps.map((step, idx) => (
                 <div
                   key={step.title}
-                  className="rounded-2xl border border-white/10 bg-[#0d0d10] p-5 space-y-2"
+                  className="rounded-none border border-black/10 bg-[#F9F9F9] p-5 space-y-2"
                 >
-                  <span className="font-mono text-xs text-[#FFEEC8]">
+                  <span className="font-mono text-xs text-[#E5412D]">
                     0{idx + 1}
                   </span>
-                  <h3 className="font-semibold text-base text-white">
+                  <h3 className="font-semibold text-base text-[#050609]">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-[#C9C4B8] leading-relaxed">
+                  <p className="text-xs text-[#52565E] leading-relaxed">
                     {step.detail}
                   </p>
                 </div>
@@ -281,20 +281,20 @@ export default async function MariachiOccasionOrProvincePage({
           </section>
 
           {relevantFaqs.length > 0 && (
-            <section className="space-y-4 border-t border-white/10 pt-10">
-              <h2 className="font-serif text-2xl text-[#FFFBF2]">
+            <section className="space-y-4 border-t border-black/10 pt-10">
+              <h2 className="font-sans font-semibold text-2xl text-[#050609] tracking-[-0.02em]">
                 Preguntas frecuentes
               </h2>
               <div className="space-y-3">
                 {relevantFaqs.map((faq) => (
                   <details
                     key={faq.question}
-                    className="rounded-xl border border-white/10 bg-[#0d0d10] p-4"
+                    className="rounded-none border border-black/10 bg-[#F9F9F9] p-4"
                   >
-                    <summary className="cursor-pointer font-medium text-sm text-[#FFFBF2]">
+                    <summary className="cursor-pointer font-medium text-sm text-[#050609]">
                       {faq.question}
                     </summary>
-                    <p className="mt-2 text-xs text-[#C9C4B8] leading-relaxed">
+                    <p className="mt-2 text-xs text-[#52565E] leading-relaxed">
                       {faq.answer}
                     </p>
                   </details>
@@ -305,20 +305,20 @@ export default async function MariachiOccasionOrProvincePage({
 
           <nav
             aria-label="Otras ocasiones de mariachi"
-            className="border-t border-white/10 pt-8 space-y-4"
+            className="border-t border-black/10 pt-8 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-mono text-xs uppercase tracking-widest text-[#FFEEC8]">
+              <h2 className="font-mono text-xs uppercase tracking-widest text-[#E5412D]">
                 Explorar todas las ocasiones y enlaces directos
               </h2>
               <div className="flex flex-wrap gap-3 text-xs font-mono">
-                <Link href="/mariachis" className="text-[#FFEEC8] underline">
+                <Link href="/mariachis" className="text-[#050609] hover:text-[#E5412D] underline">
                   Centralita de Mariachis
                 </Link>
-                <Link href="/artistas/edwin-agudelo" className="text-[#FFEEC8] underline">
+                <Link href="/artistas/edwin-agudelo" className="text-[#050609] hover:text-[#E5412D] underline">
                   Edwin Agudelo
                 </Link>
-                <Link href="/reservar/solista" className="text-[#FFEEC8] underline">
+                <Link href="/reservar/solista" className="text-[#050609] hover:text-[#E5412D] underline">
                   Reservar Solista
                 </Link>
               </div>
@@ -328,7 +328,7 @@ export default async function MariachiOccasionOrProvincePage({
                 <Link
                   key={item.slug}
                   href={`/mariachis/${item.slug}`}
-                  className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
+                  className="rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-1.5 text-xs text-[#52565E] transition-colors hover:border-[#E5412D] hover:text-[#050609]"
                 >
                   {item.navLabel}
                 </Link>
@@ -360,35 +360,35 @@ export default async function MariachiOccasionOrProvincePage({
   });
 
   return (
-    <main className="spector-root min-h-screen bg-[#050609] text-[#F2F2F2] pt-28 pb-24 px-5 sm:px-8">
+    <main className="spector-root min-h-screen bg-[#FFFFFF] text-[#050609] pt-28 pb-24 px-5 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(provinceJsonLd) }}
       />
       <div className="mx-auto max-w-5xl space-y-10">
-        <header className="space-y-4 border-b border-white/10 pb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
+        <header className="space-y-4 border-b border-black/10 pb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#E5412D]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Cobertura Nacional · {provinceName}</span>
           </div>
-          <h1 className="font-sans font-semibold text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.04em] text-white">
-            Mariachis en <em className="italic text-[#FFEEC8]">{provinceName}</em> con contratación directa
+          <h1 className="font-sans font-semibold text-[clamp(38px,5.2vw,70px)] leading-[1.02] tracking-[-0.04em] text-[#050609]">
+            Mariachis en <em className="italic text-[#E5412D]">{provinceName}</em> con contratación directa
           </h1>
-          <p className="font-sans max-w-2xl text-base sm:text-lg text-[#C9C4B8] leading-[1.6]">
+          <p className="font-sans max-w-2xl text-base sm:text-lg text-[#52565E] leading-[1.6]">
             Reserva solista o formación completa en {provinceName} desde {TARIFA_BASE_SOLISTA_EUR} €
             con depósito de {DEPOSITO_STRIPE_EUR} € deducible, vestuario de gran gala y sonido propio calibrado.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href={`/presupuesto?artista=edwin-agudelo&vertical=mariachi&provincia=${encodeURIComponent(provinceName)}&province=${encodeURIComponent(provinceName)}&entitySlug=${encodeURIComponent(decoded)}`}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#FFEEC8] px-5 py-3 text-xs font-mono font-bold uppercase tracking-wider text-[#050609]"
+              className="inline-flex items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs font-mono font-semibold uppercase tracking-wider text-[#FFFFFF] hover:bg-[#c83422] transition-colors"
             >
               Calcular presupuesto en {provinceName}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/artistas/edwin-agudelo"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-white/20 px-5 py-3 text-xs font-mono uppercase tracking-wider text-[#F4F1EA]"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-5 py-3 text-xs font-mono uppercase tracking-wider text-[#050609] hover:border-[#E5412D] transition-colors"
             >
               Ver Edwin Agudelo
             </Link>
@@ -404,7 +404,7 @@ export default async function MariachiOccasionOrProvincePage({
               step="mariachi_province_hero"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs font-mono text-emerald-300"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-black/20 bg-[#FFFFFF] px-5 py-3 text-xs font-mono text-[#050609] hover:border-[#E5412D] hover:text-[#E5412D] transition-colors"
             >
               Centralita {CENTRALITA_EAR_OS}
             </MariachiCtaLink>
@@ -416,7 +416,7 @@ export default async function MariachiOccasionOrProvincePage({
         <BeliefLadderBand vertical="mariachi" locationLabel={provinceName} />
 
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl text-[#FFFBF2]">
+          <h2 className="font-sans font-semibold text-2xl text-[#050609] tracking-[-0.02em]">
             Ocasiones disponibles en {provinceName}
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -424,7 +424,7 @@ export default async function MariachiOccasionOrProvincePage({
               <Link
                 key={item.slug}
                 href={`/mariachis/${item.slug}`}
-                className="rounded-[2px] border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[#C9C4B8] transition-colors hover:border-[#FFEEC8] hover:text-white"
+                className="rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-1.5 text-xs text-[#52565E] transition-colors hover:border-[#E5412D] hover:text-[#050609]"
               >
                 {item.navLabel}
               </Link>

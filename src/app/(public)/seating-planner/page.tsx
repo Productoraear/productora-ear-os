@@ -70,7 +70,7 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
   const presupuestoHref = `/presupuesto?pax=${pax}${venueCapacity > 0 ? `&aforo=${venueCapacity}` : ''}`;
 
   return (
-    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-24 min-h-screen overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <SpectorNavbar activePath="/seating-planner" />
       <main className="px-4 pb-20 pt-8 md:px-8">
         <div className="mx-auto max-w-[1440px] space-y-10">
@@ -83,15 +83,15 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             ctaHref: '/presupuesto',
           }}
         />
-        <header className="grid gap-8 lg:grid-cols-12 lg:items-end border-b border-white/10 pb-8">
+        <header className="grid gap-8 lg:grid-cols-12 lg:items-end border-b border-black/10 pb-8">
           <div className="lg:col-span-8">
             <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D] mb-3">
               Seating Planner · Vista 2D / 3D y Modo Enfoque
             </p>
-            <h1 className="text-[38px] sm:text-[60px] lg:text-[82px] font-normal leading-[0.96] tracking-[-0.05em] text-[#F2F2F2] [overflow-wrap:break-word] [min-width:0]">
+            <h1 className="text-[38px] sm:text-[60px] lg:text-[82px] font-normal leading-[0.96] tracking-[-0.05em] text-[#050609] [overflow-wrap:break-word] [min-width:0]">
               Planifica las mesas sobre tu presupuesto cerrado
             </h1>
-            <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-[#ADADAD] sm:text-base">
+            <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-[#52565E] sm:text-base">
               Mesas redondas, rectangulares y presidenciales en vista cenital 2D o perspectiva 3D. Pulsa
               cualquier mesa para entrar en modo enfoque de mesa única, gestionar plazas y alérgenos sin
               obstáculos, y pasar el plano directo a tu presupuesto.
@@ -99,13 +99,13 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#plano"
-                className="spector-mono inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#c93523] transition-colors"
+                className="spector-mono inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#c93523] transition-colors"
               >
                 Abrir el plano interactivo
               </a>
               <Link
                 href={presupuestoHref}
-                className="spector-mono inline-flex min-h-[46px] items-center gap-2 rounded-[2px] border border-white/20 bg-[#0D0F14] px-5 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#E5412D] transition-colors"
+                className="spector-mono inline-flex min-h-[46px] items-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-5 text-xs uppercase tracking-[0.08em] text-[#050609] hover:border-[#E5412D] transition-colors"
               >
                 Pasar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -113,24 +113,24 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
           </div>
 
           {/* Ficha técnica del lienzo */}
-          <dl className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <dl className="grid grid-cols-3 gap-4 border-t border-black/10 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <div>
-              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Rejilla</dt>
-              <dd className="mt-1 spector-mono text-2xl tabular-nums text-[#F2F2F2]">1 m</dd>
+              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Rejilla</dt>
+              <dd className="mt-1 spector-mono text-2xl tabular-nums text-[#050609]">1 m</dd>
             </div>
             <div>
-              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Plazas</dt>
-              <dd className="mt-1 spector-mono text-2xl tabular-nums text-[#F2F2F2]">2 a 12</dd>
+              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Plazas</dt>
+              <dd className="mt-1 spector-mono text-2xl tabular-nums text-[#050609]">2 a 12</dd>
             </div>
             <div>
-              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Salida</dt>
-              <dd className="mt-1 spector-mono text-2xl text-[#FFEEC8]">A4 / SVG</dd>
+              <dt className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Salida</dt>
+              <dd className="mt-1 spector-mono text-2xl text-[#E5412D]">A4 / SVG</dd>
             </div>
           </dl>
         </header>
 
         {/* Lienzo interactivo 2D/3D + Modo Enfoque de mesa única */}
-        <div id="plano" className="scroll-mt-28 rounded-[2px] border border-white/15 bg-[#0D0F14] p-2 sm:p-4">
+        <div id="plano" className="scroll-mt-28 rounded-none border border-black/15 bg-[#F9F9F9] p-2 sm:p-4">
           <div className="rounded-[2px]">
             <SeatingPlanner
               initialPax={pax}
@@ -146,47 +146,47 @@ export default async function SeatingPlannerPage({ searchParams }: { searchParam
 
         {/* Evidencia operativa: cifras leídas del catálogo oficial */}
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-[2px] border border-white/15 bg-[#0D0F14] p-5 space-y-1.5">
-            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Aforo salón / carpa</p>
-            <p className="spector-mono text-xl font-semibold text-[#F2F2F2] tabular-nums">
+          <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-5 space-y-1.5">
+            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Aforo salón / carpa</p>
+            <p className="spector-mono text-xl font-semibold text-[#050609] tabular-nums">
               {EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.capacityPax} /{' '}
               {EZKERTZA_BERRIA_SEATING_PRESET.exteriorGarden.capacityPax}
             </p>
-            <p className="text-xs leading-relaxed text-[#ADADAD]">
+            <p className="text-xs leading-relaxed text-[#52565E]">
               {EZKERTZA_BERRIA_SEATING_PRESET.interiorSalon.label} y {EZKERTZA_BERRIA_SEATING_PRESET.exteriorGarden.label}
             </p>
           </div>
-          <div className="rounded-[2px] border border-white/15 bg-[#0D0F14] p-5 space-y-1.5">
-            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Pago directo transparente</p>
-            <p className="spector-mono text-xl font-semibold text-[#F2F2F2] tabular-nums">
+          <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-5 space-y-1.5">
+            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Pago directo transparente</p>
+            <p className="spector-mono text-xl font-semibold text-[#050609] tabular-nums">
               {Math.round(SPLIT_SOBERANO.artista * 100)} / {Math.round(SPLIT_SOBERANO.earOs * 100)} /{' '}
               {Math.round(SPLIT_SOBERANO.vimume * 100)}
             </p>
-            <p className="text-xs leading-relaxed text-[#ADADAD]">Artista, infraestructura y VIMUME</p>
+            <p className="text-xs leading-relaxed text-[#52565E]">Artista, infraestructura y VIMUME</p>
           </div>
-          <div className="rounded-[2px] border border-white/15 bg-[#0D0F14] p-5 space-y-1.5">
-            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#ADADAD]">Sonido profesional</p>
-            <p className="spector-mono text-xl font-semibold text-[#F2F2F2]">
+          <div className="rounded-none border border-black/10 bg-[#FFFFFF] p-5 space-y-1.5">
+            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#52565E]">Sonido profesional</p>
+            <p className="spector-mono text-xl font-semibold text-[#050609]">
               Calibrado, &lt; {LIMITE_SPL_DB} dB
             </p>
-            <p className="text-xs leading-relaxed text-[#ADADAD]">Ley 37/2003, control acústico</p>
+            <p className="text-xs leading-relaxed text-[#52565E]">Ley 37/2003, control acústico</p>
           </div>
-          <div className="rounded-[2px] border border-[#FFEEC8]/35 bg-[#0D0F14] p-5 space-y-1.5">
-            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#FFEEC8]">Canal único</p>
-            <p className="spector-mono text-xl font-semibold text-[#FFEEC8] tabular-nums">{CENTRALITA_EAR_OS}</p>
-            <p className="text-xs leading-relaxed text-[#ADADAD]">Revisión humana del plano</p>
+          <div className="rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-5 space-y-1.5">
+            <p className="spector-mono text-[10px] uppercase tracking-[0.12em] text-[#E5412D]">Canal único</p>
+            <p className="spector-mono text-xl font-semibold text-[#050609] tabular-nums">{CENTRALITA_EAR_OS}</p>
+            <p className="text-xs leading-relaxed text-[#52565E]">Revisión humana del plano</p>
           </div>
         </section>
 
         <SpectorReveal>
-          <section className="flex flex-wrap items-center justify-between gap-4 border border-white/15 bg-[#050609] p-6">
-            <p className="flex items-center gap-2 text-xs leading-relaxed text-[#ADADAD]">
+          <section className="flex flex-wrap items-center justify-between gap-4 rounded-none border border-black/10 bg-[#F9F9F9] p-6">
+            <p className="flex items-center gap-2 text-xs leading-relaxed text-[#52565E]">
               <ShieldCheck size={15} className="shrink-0 text-[#E5412D]" aria-hidden="true" />
               El plano no cotiza: organiza. Cualquier importe del evento nace del presupuesto sellado.
             </p>
             <Link
               href={presupuestoHref}
-              className="spector-mono inline-flex items-center gap-2 bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#c93523] transition-colors"
+              className="spector-mono inline-flex items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#c93523] transition-colors"
             >
               Llevar {pax} invitados a presupuesto <ArrowRight size={15} aria-hidden="true" />
             </Link>

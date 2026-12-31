@@ -50,11 +50,11 @@ export default async function MariachiJoinPage({
         inv && isInvitationCode(inv) ? inv.toUpperCase() : null;
 
     return (
-        <main className="spector-root pt-20 w-full min-h-screen overflow-x-hidden bg-[#050609] px-6 py-24 text-white selection:bg-[#FFEEC8] selection:text-black">
+        <main className="spector-root pt-24 w-full min-h-screen overflow-x-hidden bg-[#FFFFFF] px-6 py-20 text-[#050609] selection:bg-[#FFEEC8] selection:text-[#050609]">
             <div className="mx-auto max-w-7xl space-y-8">
                 <Link
                     href="/mariachis"
-                    className="inline-flex items-center gap-2 font-mono text-xs text-white/50 transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#52565E] transition-colors hover:text-[#E5412D]"
                 >
                     <ArrowLeft size={14} aria-hidden="true" />
                     Volver al Contratador de Mariachis

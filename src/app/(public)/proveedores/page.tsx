@@ -87,7 +87,7 @@ export default function ProveedoresSolutionPage() {
   )}`;
 
   return (
-    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -109,17 +109,17 @@ export default function ProveedoresSolutionPage() {
       />
 
       {/* HERO */}
-      <section className="border-b border-white/10 bg-[#050609]">
+      <section className="border-b border-black/10 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1440px] px-4 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
           <SpectorReveal>
-            <p className="spector-mono mb-5 inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/40 bg-[#E5412D]/10 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#FFEEC8]">
+            <p className="spector-mono mb-5 inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/30 bg-[#F9F9F9] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
               Selección interna · Sin fichas públicas de terceros
             </p>
-            <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-white">
+            <h1 className="max-w-4xl text-[clamp(2.25rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#050609]">
               Seleccionamos y coordinamos todo tu evento en un solo punto.
             </h1>
-            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/75 sm:text-[18px]">
+            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[#52565E] sm:text-[18px]">
               Ya no mostramos escaparates públicos ni datos de terceros sin contrato activo.
               Dinos qué necesitas y nuestro equipo busca, contrasta y coordina internamente la
               finca, el sonido o el servicio ideal para tu fecha.
@@ -127,7 +127,7 @@ export default function ProveedoresSolutionPage() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href="/presupuesto"
-                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors duration-[280ms] hover:bg-[#c93624]"
+                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.06em] text-[#FFFFFF] transition-colors duration-[280ms] hover:bg-[#c93624]"
               >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                 Solicitar solución a medida
@@ -137,12 +137,12 @@ export default function ProveedoresSolutionPage() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-white/20 bg-[#0D0F14] px-5 py-3 text-[13px] text-[#F2F2F2] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-white"
+                className="spector-mono inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-5 py-3 text-[13px] text-[#050609] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-[#E5412D]"
               >
                 <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
                 WhatsApp centralita
               </a>
-              <ProveedoresCopyPhoneButton variant="dark" className="min-h-[48px]" />
+              <ProveedoresCopyPhoneButton variant="light" className="min-h-[48px]" />
             </div>
           </SpectorReveal>
         </div>
@@ -194,20 +194,20 @@ export default function ProveedoresSolutionPage() {
       </section>
 
       {/* SOLUCIONES PROPIAS */}
-      <section className="border-b border-white/10 bg-[#050609]">
+      <section className="border-b border-black/10 bg-[#F9F9F9] text-[#050609]">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-24">
           <div className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="spector-mono text-[11px] uppercase tracking-[0.14em] text-[#E5412D]">
                 Servicios propios activos
               </p>
-              <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold tracking-[-0.025em] text-white">
+              <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.75rem)] font-semibold tracking-[-0.025em] text-[#050609]">
                 Lo que puedes gestionar hoy mismo
               </h2>
             </div>
             <Link
               href="/artistas/edwin-agudelo"
-              className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#FFEEC8] transition-colors hover:text-[#E5412D]"
+              className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#050609] transition-colors hover:text-[#E5412D]"
             >
               Ver perfil Edwin Agudelo
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -218,23 +218,23 @@ export default function ProveedoresSolutionPage() {
             {OWN_SOLUTIONS.map(({ tag, title, body, href, cta, Icon }) => (
               <article
                 key={href}
-                className="flex flex-col justify-between border border-white/12 bg-[#0D0F14] p-7 sm:p-8"
+                className="flex flex-col justify-between rounded-none border border-black/10 bg-[#FFFFFF] p-7 sm:p-8 transition-colors hover:border-[#E5412D]/60"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
                       {tag}
                     </span>
-                    <Icon className="h-4 w-4 text-white/60" aria-hidden="true" />
+                    <Icon className="h-4 w-4 text-[#52565E]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-white">
+                  <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-[#050609]">
                     {title}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-white/70">{body}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#52565E]">{body}</p>
                 </div>
                 <Link
                   href={href}
-                  className="spector-mono mt-7 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#F2F2F2] transition-colors hover:text-[#E5412D]"
+                  className="spector-mono mt-7 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.08em] text-[#050609] transition-colors hover:text-[#E5412D]"
                 >
                   {cta}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

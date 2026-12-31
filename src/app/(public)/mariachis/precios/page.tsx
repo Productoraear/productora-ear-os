@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function MariachisPreciosPage() {
   return (
-    <div className="spector-root pt-20 min-h-screen bg-[#050609] text-[#F2F2F2] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="spector-root pt-24 min-h-screen bg-[#FFFFFF] text-[#050609] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto mb-6">
-        <Link 
-          href="/mariachis" 
-          className="text-xs text-amber-400 hover:text-amber-300 font-bold uppercase tracking-wider inline-flex items-center gap-2"
+        <Link
+          href="/mariachis"
+          className="font-mono text-[11px] text-[#52565E] hover:text-[#E5412D] font-medium uppercase tracking-[0.1em] inline-flex items-center gap-2 transition-colors"
         >
           ← Volver a Mariachis
         </Link>
@@ -22,7 +22,7 @@ export default function MariachisPreciosPage() {
 
       <div className="max-w-4xl mx-auto">
         <Suspense fallback={null}>
-          <UniversalPricingEngine 
+          <UniversalPricingEngine
             categorySlug="mariachis"
             title="Precios Oficiales de Mariachis y Reserva Garantizada"
           />

@@ -24,18 +24,18 @@ export default async function MunicipioPreciosPage({ params }: Props) {
   const capitalizedCity = decodedCity.charAt(0).toUpperCase() + decodedCity.slice(1);
 
   return (
-    <div className="spector-root pt-20 min-h-screen bg-[#050609] text-[#F2F2F2] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="spector-root pt-24 min-h-screen bg-[#FFFFFF] text-[#050609] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto mb-6">
-        <Link 
-          href="/mariachis/precios" 
-          className="text-xs text-amber-400 hover:text-amber-300 font-bold uppercase tracking-wider inline-flex items-center gap-2"
+        <Link
+          href="/mariachis/precios"
+          className="font-mono text-[11px] text-[#52565E] hover:text-[#E5412D] font-medium uppercase tracking-[0.1em] inline-flex items-center gap-2 transition-colors"
         >
           ← Ver Todas las Zonas
         </Link>
       </div>
 
       <div className="max-w-4xl mx-auto">
-        <Suspense fallback={<div className="p-12 text-center text-zinc-500">Cargando sala de contratación...</div>}>
+        <Suspense fallback={<div className="p-12 text-center font-mono text-[12px] text-[#52565E]">Cargando sala de contratación...</div>}>
           <UniversalPricingEngine 
             categorySlug="mariachis"
             initialMunicipio={capitalizedCity}

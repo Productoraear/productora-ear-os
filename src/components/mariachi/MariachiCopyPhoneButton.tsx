@@ -10,7 +10,7 @@ interface MariachiCopyPhoneButtonProps {
 }
 
 export function MariachiCopyPhoneButton({
-  variant = 'dark',
+  variant = 'light',
   className = '',
 }: MariachiCopyPhoneButtonProps): React.JSX.Element {
   const [copied, setCopied] = useState(false);
@@ -26,11 +26,11 @@ export function MariachiCopyPhoneButton({
   };
 
   const baseClasses =
-    variant === 'light'
-      ? 'border-[#262A2D]/20 bg-[#FFFFFF] text-[#262A2D] hover:border-[#E5412D] hover:text-[#E5412D]'
-      : variant === 'compact'
-        ? 'border-white/15 bg-white/5 px-3 py-1.5 text-[11px] text-[#F2F2F2] hover:border-[#E5412D] hover:text-[#E5412D]'
-        : 'border-white/20 bg-[#0D0F14] px-5 py-3 text-[13px] text-[#F2F2F2] hover:border-[#E5412D] hover:text-[#E5412D]';
+    variant === 'compact'
+      ? 'border-black/15 bg-[#FFFFFF] px-3 py-1.5 text-[11px] text-[#050609] hover:border-[#E5412D] hover:text-[#E5412D]'
+      : variant === 'dark'
+        ? 'border-[#050609] bg-[#050609] px-5 py-3 text-[13px] text-[#FFFFFF] hover:border-[#E5412D] hover:bg-[#E5412D]'
+        : 'border-black/20 bg-[#FFFFFF] px-5 py-3 text-[13px] text-[#050609] hover:border-[#E5412D] hover:text-[#E5412D]';
 
   return (
     <button
@@ -39,12 +39,12 @@ export function MariachiCopyPhoneButton({
       data-mariachi-copy-phone="true"
       aria-label={`Copiar teléfono de centralita ${CENTRALITA_EAR_OS}`}
       className={`spector-mono inline-flex items-center justify-center gap-2 rounded-[2px] border transition-colors duration-[280ms] whitespace-nowrap cursor-pointer ${
-        variant === 'compact' ? '' : 'min-h-[44px]'
+        variant === 'compact' ? '' : 'min-h-[48px]'
       } ${baseClasses} ${className}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+          <Check className={`h-3.5 w-3.5 ${variant === 'dark' ? 'text-[#FFEEC8]' : 'text-emerald-700'}`} aria-hidden="true" />
           <span aria-live="polite">Teléfono copiado</span>
         </>
       ) : (

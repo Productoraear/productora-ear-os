@@ -1042,6 +1042,29 @@ export function SovereignConciergeWidget({
           }
         }
 
+        if (!res.ok) {
+          const errPayload = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+          const friendly =
+            (typeof errPayload.reply === 'string' && errPayload.reply.trim()) ||
+            (res.status === 400 && typeof errPayload.error === 'string' && errPayload.error.trim()) ||
+            '';
+          if (friendly) {
+            const valMsg: ChatMessage = {
+              id: `assistant-val-${Date.now()}`,
+              role: 'assistant',
+              text: friendly,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            };
+            setMessages((prev) => {
+              const next = [...prev, valMsg];
+              messagesRef.current = next;
+              return next;
+            });
+            speakText(friendly);
+            return;
+          }
+        }
+
         // BUG P0 2026-11-21 «chip muerto»: cualquier respuesta no utilizable
         // (HTTP != 2xx, `success:false` o cuerpo vacío) se tragaba en silencio y
         // el chip parecía no responder. Nunca más: se pinta un aviso con el canal
@@ -1108,8 +1131,8 @@ export function SovereignConciergeWidget({
     <div
       className={
         isOpen
-          ? 'spector-root fixed inset-x-2 bottom-3 sm:inset-x-auto sm:bottom-6 sm:right-6 z-[95] flex flex-col items-end select-none pointer-events-none'
-          : 'spector-root fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-[90] flex flex-col items-end select-none pointer-events-none'
+          ? 'spector-root fixed inset-x-2 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-[110] flex flex-col items-end select-none pointer-events-none'
+          : 'spector-root fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-[110] flex flex-col items-end select-none pointer-events-none'
       }
     >
       {/* ─── MODAL CONCIERGE SPECTOR PRO ─── */}
@@ -1119,19 +1142,22 @@ export function SovereignConciergeWidget({
           role="dialog"
           aria-modal="true"
           aria-label="Asesor Productora EAR"
-          className="pointer-events-auto mb-0 sm:mb-3 flex h-[min(78dvh,calc(100dvh-var(--ear-dock-h,5.5rem)-1.5rem))] w-full sm:h-[min(600px,85svh)] sm:w-[420px] flex-col overflow-hidden border border-white/15 bg-[#050609] text-[#F2F2F2]"
+          className="pointer-events-auto mb-0 sm:mb-3 flex h-[min(78dvh,calc(100dvh-6.75rem))] w-full sm:h-[min(560px,calc(100dvh-8.5rem))] sm:w-[420px] flex-col overflow-hidden border border-white/15 bg-[#050609] text-[#F2F2F2]"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex h-9 w-9 items-center justify-center border border-[#E5412D]/50 bg-[#050609] text-[#E5412D]">
-                <Bot size={18} aria-hidden="true" />
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/15 px-3 py-2.5 overflow-hidden">
+            <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
+              <div className="relative flex h-8 w-8 shrink-0 items-center justify-center border border-[#E5412D]/50 bg-[#050609] text-[#E5412D]">
+                <Bot size={16} aria-hidden="true" />
                 <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-[2px] bg-[#E5412D] ring-2 ring-[#050609]" />
               </div>
-              <div className="min-w-0">
-                <h3 className="truncate text-sm font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
-                <p className="spector-mono truncate text-xs leading-tight text-[#ADADAD]">{routeContext.badge}</p>
+              <div className="min-w-0 flex-1">
+                <h3 className="truncate text-[13px] font-semibold leading-tight text-[#F2F2F2]">{routeContext.title}</h3>
+                <p className="spector-mono truncate text-[10px] leading-tight text-[#ADADAD]">{routeContext.badge}</p>
               </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => {
@@ -1155,18 +1181,14 @@ export function SovereignConciergeWidget({
                   }
                   setInputQuery('');
                 }}
-                className="ml-auto mr-1 shrink-0 whitespace-nowrap rounded-[2px] border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-[#F2F2F2]/80 hover:border-[#E5412D]/40 hover:text-[#E5412D] transition-colors"
+                className="inline-flex shrink-0 whitespace-nowrap items-center rounded-[2px] border border-white/15 bg-white/5 px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[#F2F2F2]/85 hover:border-[#E5412D]/40 hover:text-[#E5412D] transition-colors cursor-pointer"
                 title="Iniciar nueva consulta"
+                aria-label="Nueva consulta"
               >
-                Nueva consulta
+                Nueva
               </button>
-            </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              {/* Handoff al AGENTE humano por WhatsApp (voz o nota de audio).
-                  Requisito del CEO: el canal conversacional por WhatsApp es el
-                  agente; el widget no puede ser un chatbot cerrado. El mensaje
-                  viaja ya redactado con el contexto exacto de la página. */}
+              {/* Handoff al AGENTE humano por WhatsApp */}
               <a
                 href={waUrl}
                 target="_blank"
@@ -1176,8 +1198,8 @@ export function SovereignConciergeWidget({
                 title={isDespeinadasSurface ? 'Confirmar cita con Tere' : `Pasar con humano (WhatsApp) · ${CENTRALITA_EAR_OS}`}
                 aria-label="Pasar con humano (WhatsApp)"
               >
-                <MessageSquare size={13} />
-                <span className="hidden sm:inline">{isDespeinadasSurface ? 'Cita Tere' : 'Humano'}</span>
+                <MessageSquare size={12} />
+                <span className="hidden sm:inline">{isDespeinadasSurface ? 'Tere' : 'Humano'}</span>
               </a>
 
               {/* Speaker TTS Toggle */}
@@ -1202,13 +1224,16 @@ export function SovereignConciergeWidget({
                     primeSpeechSynthesis();
                   }
                 }}
-                className={`p-1.5 rounded-[2px] transition-colors ${
-                  ttsEnabled ? 'text-[#E5412D] bg-[#E5412D]/10 hover:bg-[#E5412D]/20' : 'text-[#9CA3AF] hover:text-[#D4D4D4]'
+                className={`inline-flex shrink-0 items-center gap-1 px-2 py-1 rounded-[2px] border font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                  ttsEnabled
+                    ? 'border-[#E5412D] text-[#FFFFFF] bg-[#E5412D] hover:bg-[#c83422]'
+                    : 'border-white/20 text-[#F2F2F2] bg-white/5 hover:border-[#E5412D] hover:text-[#E5412D]'
                 }`}
-                title={ttsEnabled ? 'Voz activada (clic para silenciar)' : 'Voz desactivada (clic para activar)'}
+                title={ttsEnabled ? 'Voz activada (clic para silenciar)' : 'Voz desactivada (clic para escuchar)'}
                 aria-label="Alternar voz del asistente"
               >
-                {ttsEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                {ttsEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+                <span>{ttsEnabled ? 'ON' : 'Voz'}</span>
               </button>
 
               <button
@@ -1217,10 +1242,10 @@ export function SovereignConciergeWidget({
                   setIsOpen(false);
                   stopSpeech();
                 }}
-                className="rounded-[2px] p-1.5 text-[#D4D4D4] transition-colors hover:bg-white/[0.06] hover:text-[#F2F2F2]"
+                className="shrink-0 rounded-[2px] p-1 text-[#D4D4D4] transition-colors hover:bg-white/[0.06] hover:text-[#F2F2F2] cursor-pointer"
                 aria-label="Cerrar Conserjería"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
           </div>

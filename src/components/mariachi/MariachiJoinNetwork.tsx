@@ -193,136 +193,134 @@ export default function MariachiJoinNetwork({
   };
 
   return (
-    <div className="w-full overflow-x-hidden max-w-6xl mx-auto space-y-16 py-4">
+    <div className="w-full overflow-x-hidden max-w-6xl mx-auto space-y-16 py-4 text-[#050609]">
       {/* 1. CABECERA: CERO CUOTAS, CERO LEADS FRÍOS */}
       <header className="text-center space-y-5">
-        <div className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 rounded-full text-[#FFEEC8] text-[11px] font-mono uppercase tracking-[0.3em]">
-          <Globe2 size={14} />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#F9F9F9] border border-[#E5412D]/30 rounded-[2px] text-[#E5412D] text-[11px] font-mono uppercase tracking-[0.2em]">
+          <Globe2 size={14} aria-hidden="true" />
           Centralita Nacional de Mariachis · Red de directores
         </div>
-        <h1 className="font-sans text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight">
-          Cero Cuotas. Cero Leads Fríos. <br />
-          <span className="text-[#FFEEC8]">80 % Directo a Tu Bolsillo.</span>
+        <h1 className="font-sans text-4xl sm:text-6xl font-semibold tracking-[-0.035em] leading-[1.04] text-[#050609]">
+          Cero cuotas. Cero contactos fríos.{' '}
+          <span className="text-[#E5412D]">80 % directo a tu grupo.</span>
         </h1>
-        <p className="text-sm sm:text-base text-zinc-300 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-[#52565E] max-w-3xl mx-auto leading-relaxed">
           Edwin Agudelo no te vende una cuota: dirige la red. Él firma la voz tenor y la dirección
-          artística; tú aportas la formación local de élite en tu provincia. El cliente paga un
-          depósito de {euro(DEPOSITO_STRIPE_EUR)} con Stripe y la fecha se bloquea antes de que
-          nadie toque un instrumento.
+          artística; tú aportas la formación local de referencia en tu provincia. El cliente abona un
+          depósito de {euro(DEPOSITO_STRIPE_EUR)} en Stripe y la fecha queda bloqueada antes de mover
+          un solo instrumento.
         </p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-[11px] font-mono">
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#FFEEC8] text-xl font-black">0 €</span>
-            <span className="text-white/50 uppercase tracking-wider">Cuota fija</span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-black/10 border border-black/10 pt-0 text-[11px] font-mono">
+          <div className="bg-[#FFFFFF] p-5">
+            <span className="block text-[#050609] text-2xl font-semibold tabular-nums">0 €</span>
+            <span className="text-[#52565E] uppercase tracking-wider">Cuota fija</span>
           </div>
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#FFEEC8] text-xl font-black">0 €</span>
-            <span className="text-white/50 uppercase tracking-wider">Por lead</span>
+          <div className="bg-[#F9F9F9] p-5">
+            <span className="block text-[#050609] text-2xl font-semibold tabular-nums">0 €</span>
+            <span className="text-[#52565E] uppercase tracking-wider">Por contacto</span>
           </div>
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#FFEEC8] text-xl font-black">
+          <div className="bg-[#FFFFFF] p-5">
+            <span className="block text-[#E5412D] text-2xl font-semibold tabular-nums">
               {Math.round(SPLIT_SOBERANO.artista * 100)} %
             </span>
-            <span className="text-white/50 uppercase tracking-wider">Neto artista</span>
+            <span className="text-[#52565E] uppercase tracking-wider">Neto artista</span>
           </div>
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
-            <span className="block text-[#FFEEC8] text-xl font-black">60 s</span>
-            <span className="text-white/50 uppercase tracking-wider">Cotización</span>
+          <div className="bg-[#F9F9F9] p-5">
+            <span className="block text-[#050609] text-2xl font-semibold tabular-nums">60 s</span>
+            <span className="text-[#52565E] uppercase tracking-wider">Cotización</span>
           </div>
         </div>
 
         <div className="pt-2 flex flex-wrap justify-center gap-3 text-xs font-mono">
           <Link
             href="/studio/artist"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white/90 hover:text-white transition-all duration-300 ease-out group"
+            className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#FFFFFF] hover:border-[#E5412D] border border-black/20 text-[#050609] transition-colors"
           >
-            <Lock size={13} className="text-[#FFEEC8]" />
+            <Lock size={13} className="text-[#E5412D]" aria-hidden="true" />
             <span>Área privada de artista</span>
-            <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+            <ArrowRight size={13} aria-hidden="true" />
           </Link>
           <a
             href="#alta-red"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFEEC8]/15 hover:bg-[#FFEEC8]/25 border border-[#FFEEC8]/30 text-[#FFEEC8] transition-all duration-300 ease-out"
+            className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#E5412D] hover:bg-[#c83422] text-[#FFFFFF] transition-colors"
           >
-            <Sparkles size={13} />
+            <Sparkles size={13} aria-hidden="true" />
             <span>Dar de alta mi agrupación</span>
           </a>
         </div>
       </header>
 
-      {/* 2. COMPARATIVA DEMOLEDORA */}
+      {/* 2. COMPARATIVA */}
       <section id="comparativa" className="space-y-6 scroll-mt-24">
         <div className="text-center space-y-2">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
-            <TrendingUp size={13} />
-            Auditoría comparativa · 27/10/2026
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E5412D]">
+            <TrendingUp size={13} aria-hidden="true" />
+            Comparativa transparente
           </span>
-          <h2 className="font-sans text-3xl sm:text-4xl font-black uppercase text-white">
-            Directorio de cuotas vs Centralita soberana
+          <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#050609]">
+            Directorio de cuotas frente a la centralita
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mx-auto">
-            Los datos del directorio tradicional proceden de su página pública de planes para
-            grupos. No son una opinión: son su tarifa publicada.
+          <p className="text-xs sm:text-sm text-[#52565E] max-w-2xl mx-auto">
+            Comparamos el modelo tradicional de cuotas mensuales fijas con el cobro únicamente por
+            actuación confirmada.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-[#050609] overflow-hidden">
-          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-white/[0.03] border-b border-white/10 text-[10px] font-mono uppercase tracking-[0.25em] text-white/50">
+        <div className="rounded-none border border-black/15 bg-[#FFFFFF] overflow-hidden">
+          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-[#F9F9F9] border-b border-black/10 text-[10px] font-mono uppercase tracking-[0.2em] text-[#52565E]">
             <span className="col-span-3">Concepto</span>
             <span className="col-span-4">Directorio tradicional</span>
-            <span className="col-span-5 text-[#FFEEC8]">Centralita EAR OS</span>
+            <span className="col-span-5 text-[#E5412D]">Centralita Productora EAR</span>
           </div>
 
           {COMPARISON_ROWS.map((row) => (
             <div
               key={row.label}
-              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-4 border-b border-white/5 last:border-0 transition-all duration-300 ease-out hover:bg-white/[0.02]"
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-5 sm:px-6 py-4 border-b border-black/10 last:border-0 hover:bg-[#F9F9F9]"
             >
               <div className="md:col-span-3 flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-white/80">
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#050609]">
                   {row.label}
                 </span>
                 {row.critical ? (
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#E5412D]/15 border border-[#E5412D]/30 text-[#E5412D]">
-                    P0
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-[2px] bg-[#E5412D]/10 border border-[#E5412D]/30 text-[#E5412D]">
+                    CLAVE
                   </span>
                 ) : null}
               </div>
-              <div className="md:col-span-4 flex items-start gap-2 text-xs text-zinc-400">
+              <div className="md:col-span-4 flex items-start gap-2 text-xs text-[#52565E]">
                 <span aria-hidden="true" className="mt-0.5 shrink-0 font-bold text-[#E5412D]">
                   ✕
                 </span>
                 <span>{row.traditional}</span>
               </div>
-              <div className="md:col-span-5 flex items-start gap-2 text-xs text-zinc-100">
-                <Check size={14} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <div className="md:col-span-5 flex items-start gap-2 text-xs text-[#050609]">
+                <Check size={14} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden="true" />
                 <span>{row.sovereign}</span>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-[10px] font-mono text-white/35 leading-relaxed">
-          Fuente interna: <code className="text-white/50">reports/INFORME_FORENSE_MARIACHIS_ES_PLANES_B2B_2026.md</code>.
-          Su propia página declara 79 € de bienvenida, 208 €/mes en la cabecera y 250 €/mes en la
-          tarjeta: la contradicción está documentada con captura de texto y fecha de consulta.
+        <p className="text-[11px] font-mono text-[#52565E] leading-relaxed">
+          Condiciones de referencia obtenidas de tarifas públicas de portales de intermediación en España.
         </p>
       </section>
 
-      {/* 3. ECONOMÍA REAL: TARIFAS OFICIALES Y pago directo transparente */}
+      {/* 3. ECONOMÍA REAL */}
       <section id="economia" className="space-y-6 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
-              <Wallet size={13} />
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E5412D]">
+              <Wallet size={13} aria-hidden="true" />
               Tarifas oficiales garantizadas
             </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-black uppercase text-white">
-              Lo que cobra el cliente, sin regateo
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#050609]">
+              Lo que abona el cliente, sin regateo
             </h2>
           </div>
-          <p className="text-xs font-mono text-white/40 max-w-md">
+          <p className="text-xs font-mono text-[#52565E] max-w-md">
             Precios base sin IVA. El depósito de {euro(DEPOSITO_STRIPE_EUR)} se descuenta íntegro de
             la liquidación final.
           </p>
@@ -332,94 +330,93 @@ export default function MariachiJoinNetwork({
           {MARIACHI_FORMATS.map((format) => (
             <article
               key={format.id}
-              className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-5 space-y-3 transition-all duration-300 ease-out hover:border-[#FFEEC8]/40 hover:-translate-y-0.5"
+              className="rounded-none bg-[#FFFFFF] border border-black/15 p-5 space-y-3 transition-colors hover:border-[#E5412D]/60"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
-                  <Music size={16} />
+                <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#F9F9F9] border border-black/10 text-[#E5412D]">
+                  <Music size={16} aria-hidden="true" />
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-white/45">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#52565E]">
                   {format.members} {format.members === 1 ? 'músico' : 'músicos'}
                 </span>
               </div>
-              <h3 className="font-sans text-base font-bold uppercase text-white leading-tight">
+              <h3 className="font-sans text-base font-semibold text-[#050609] leading-tight">
                 {format.name}
               </h3>
-              <p className="font-sans text-3xl font-black text-[#FFEEC8]">{euro(format.basePrice)}</p>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-white/40">
+              <p className="font-mono text-2xl font-semibold text-[#050609] tabular-nums">{euro(format.basePrice)}</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#52565E]">
                 Depósito {euro(format.depositAmount)} · deducible
               </p>
-              <p className="text-xs text-white/60 leading-relaxed">{format.recommendedFor}</p>
+              <p className="text-xs text-[#52565E] leading-relaxed">{format.recommendedFor}</p>
             </article>
           ))}
         </div>
 
-        <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 backdrop-blur-md p-6 sm:p-8 space-y-5">
+        <div className="rounded-none bg-[#F9F9F9] border border-black/15 p-6 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 font-sans text-lg font-bold uppercase text-white">
-              <Zap size={16} className="text-[#FFEEC8]" />
-              pago directo transparente 80 / 10 / 10
+            <h3 className="flex items-center gap-2 font-sans text-lg font-semibold text-[#050609]">
+              <Zap size={16} className="text-[#E5412D]" aria-hidden="true" />
+              Reparto transparente 80 / 10 / 10
             </h3>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#52565E]">
               Sobre base imponible (pre-IVA)
             </span>
           </div>
 
           <div
-            className="flex h-3 w-full overflow-hidden rounded-full bg-white/5"
+            className="flex h-2.5 w-full overflow-hidden rounded-[2px] bg-black/10"
             role="img"
             aria-label={`Reparto: ${Math.round(SPLIT_SOBERANO.artista * 100)} % artista, ${Math.round(SPLIT_SOBERANO.earOs * 100)} % infraestructura, ${Math.round(SPLIT_SOBERANO.vimume * 100)} % obra social`}
           >
-            <div className="bg-[#FFEEC8]" style={{ width: `${SPLIT_SOBERANO.artista * 100}%` }} />
-            <div className="bg-[#FFEEC8]/70" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
-            <div className="bg-emerald-500/80" style={{ width: `${SPLIT_SOBERANO.vimume * 100}%` }} />
+            <div className="bg-[#050609]" style={{ width: `${SPLIT_SOBERANO.artista * 100}%` }} />
+            <div className="bg-[#E5412D]" style={{ width: `${SPLIT_SOBERANO.earOs * 100}%` }} />
+            <div className="bg-emerald-700" style={{ width: `${SPLIT_SOBERANO.vimume * 100}%` }} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] font-mono">
-            <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 p-4">
-              <span className="block text-[#FFEEC8] text-lg font-black">
+            <div className="rounded-none bg-[#FFFFFF] border border-black/10 p-4">
+              <span className="block text-[#050609] text-lg font-semibold tabular-nums">
                 {Math.round(SPLIT_SOBERANO.artista * 100)} %
               </span>
-              <span className="text-white/60">Artista ejecutante, el mismo día del bolo.</span>
+              <span className="text-[#52565E]">Artista ejecutante, el mismo día del evento.</span>
             </div>
-            <div className="rounded-2xl bg-[#FFEEC8]/5 border border-[#FFEEC8]/20 p-4">
-              <span className="block text-[#FFEEC8] text-lg font-black">
+            <div className="rounded-none bg-[#FFFFFF] border border-black/10 p-4">
+              <span className="block text-[#E5412D] text-lg font-semibold tabular-nums">
                 {Math.round(SPLIT_SOBERANO.earOs * 100)} %
               </span>
-              <span className="text-white/60">Stripe, lock de fecha, telemetría y soporte.</span>
+              <span className="text-[#52565E]">Pasarela Stripe, reserva de fecha y soporte.</span>
             </div>
-            <div className="rounded-2xl bg-emerald-500/5 border border-emerald-500/20 p-4">
-              <span className="block text-emerald-400 text-lg font-black">
+            <div className="rounded-none bg-[#FFFFFF] border border-black/10 p-4">
+              <span className="block text-emerald-700 text-lg font-semibold tabular-nums">
                 {Math.round(SPLIT_SOBERANO.vimume * 100)} %
               </span>
-              <span className="text-white/60">Obra social VIMUME y certificado RSC.</span>
+              <span className="text-[#52565E]">Obra social VIMUME y certificado RSC.</span>
             </div>
           </div>
 
-          <p className="flex items-start gap-2 text-[11px] text-white/50 leading-relaxed">
-            <CreditCard size={14} className="mt-0.5 shrink-0 text-[#FFEEC8]" aria-hidden="true" />
+          <p className="flex items-start gap-2 text-[11px] text-[#52565E] leading-relaxed">
+            <CreditCard size={14} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
             <span>
               Logística profesional: {euro(LOGISTICA_EUR_PER_KM).replace('.', ',')} / km a partir del km{' '}
-              {LOGISTICA_KM_EXENTOS} desde la base fiscal del proveedor hasta el evento. El Hub
-              Méntrida solo aplica a Edwin Agudelo y empresas con base en Méntrida.
+              {LOGISTICA_KM_EXENTOS} desde la base fiscal del grupo hasta el evento.
             </span>
           </p>
         </div>
       </section>
 
-      {/* 4. FLUJO DE 60 SEGUNDOS */}
-      <section className="rounded-3xl bg-[#050609] border border-white/10 p-6 sm:p-8 space-y-6">
+      {/* 4. FLUJO */}
+      <section className="rounded-none bg-[#FFFFFF] border border-black/15 p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
-              <Zap size={13} />
-              Despacho matemático
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E5412D]">
+              <Zap size={13} aria-hidden="true" />
+              Coordinación rápida
             </span>
-            <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#050609]">
               De la consulta al depósito en 4 pasos
             </h2>
           </div>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-[#52565E]">
             Sin llamadas a ciegas
           </span>
         </div>
@@ -428,58 +425,56 @@ export default function MariachiJoinNetwork({
           {FLOW_STEPS.map((step) => (
             <li
               key={step.title}
-              className="rounded-2xl bg-white/[0.02] border border-white/5 p-5 space-y-3 transition-all duration-300 ease-out hover:bg-white/[0.04] hover:border-[#FFEEC8]/25"
+              className="rounded-none bg-[#F9F9F9] border border-black/10 p-5 space-y-3 hover:border-[#E5412D]/60 transition-colors"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8]/25 text-[#FFEEC8]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#FFFFFF] border border-black/10 text-[#E5412D]">
                 {step.icon === 'lock' ? (
-                  <Lock size={15} />
+                  <Lock size={15} aria-hidden="true" />
                 ) : step.icon === 'wallet' ? (
-                  <Wallet size={15} />
+                  <Wallet size={15} aria-hidden="true" />
                 ) : step.icon === 'calendar' ? (
-                  <ShieldCheck size={15} />
+                  <ShieldCheck size={15} aria-hidden="true" />
                 ) : (
-                  <Sparkles size={15} />
+                  <Sparkles size={15} aria-hidden="true" />
                 )}
               </span>
-              <h3 className="text-sm font-bold text-white">{step.title}</h3>
-              <p className="text-[11px] text-white/55 leading-relaxed">{step.text}</p>
+              <h3 className="text-sm font-semibold text-[#050609]">{step.title}</h3>
+              <p className="text-[12px] text-[#52565E] leading-relaxed">{step.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       {/* 5. RECLAMACIÓN DE PERFIL VERIFICADO */}
-      <section className="rounded-3xl border border-[#FFEEC8]/25 bg-gradient-to-r from-[#0d0d14] via-[#0D0F14] to-[#0d0d14] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <section className="rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
-            <BadgeCheck size={14} />
-            Reclamación de perfil · sin coste
+          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E5412D]">
+            <BadgeCheck size={14} aria-hidden="true" />
+            Alta de agrupación · sin coste
           </span>
-          <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
-            ¿Diriges una agrupación? Reclama tu ficha oficial
+          <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#050609]">
+            ¿Diriges una agrupación? Activa tu ficha oficial
           </h2>
-          <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
-            Si tu grupo ya aparece en el mapa de la centralita, reclama la ficha para pasar de
-            &quot;perfil básico&quot; a <strong className="text-white">verificado</strong>: teléfono
-            propio visible, auditoría de audio/vídeo y acceso a bolos con depósito ya cobrado.
-            Mantienes tu nombre y tu repertorio; la centralita aporta la demanda y el blindaje.
+          <p className="text-xs sm:text-sm text-[#52565E] leading-relaxed">
+            Solo trabajamos con agrupaciones verificadas con audio, vídeo y documentación al día.
+            Mantienes tu nombre y tu repertorio; la centralita aporta la demanda y el cobro protegido.
           </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-white/60">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] text-[#050609]">
             <li className="flex items-start gap-2">
-              <Check size={13} className="mt-0.5 shrink-0 text-emerald-400" />
+              <Check size={13} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
               <span>Sin cuota de alta ni permanencia.</span>
             </li>
             <li className="flex items-start gap-2">
-              <Check size={13} className="mt-0.5 shrink-0 text-emerald-400" />
+              <Check size={13} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
               <span>Conservas el 80 % neto de cada actuación.</span>
             </li>
             <li className="flex items-start gap-2">
-              <Check size={13} className="mt-0.5 shrink-0 text-emerald-400" />
+              <Check size={13} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
               <span>Ficha con tu provincia, formatos y repertorio real.</span>
             </li>
             <li className="flex items-start gap-2">
-              <Check size={13} className="mt-0.5 shrink-0 text-emerald-400" />
-              <span>Los clientes llegan con la fecha ya blindada.</span>
+              <Check size={13} className="mt-0.5 shrink-0 text-[#E5412D]" aria-hidden="true" />
+              <span>Los clientes llegan con la fecha reservada.</span>
             </li>
           </ul>
         </div>
@@ -487,71 +482,69 @@ export default function MariachiJoinNetwork({
         <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
           <a
             href="#alta-red"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 text-black font-mono text-xs uppercase font-bold tracking-wider transition-all duration-300 ease-out shadow-lg shadow-[#FFEEC8]/20"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-3 rounded-[2px] bg-[#E5412D] hover:bg-[#c83422] text-[#FFFFFF] font-mono text-xs uppercase font-semibold tracking-wider transition-colors"
           >
-            <Award size={14} />
-            Reclamar mi perfil
+            <Award size={14} aria-hidden="true" />
+            Solicitar mi alta
           </a>
           <a
-            href="https://wa.me/34693693048?text=Hola,%20quiero%20reclamar%20el%20perfil%20verificado%20de%20mi%20agrupaci%C3%B3n%20en%20la%20Centralita%20Nacional%20de%20Mariachis"
+            href="https://wa.me/34693693048?text=Hola,%20quiero%20informaci%C3%B3n%20para%20sumar%20mi%20agrupaci%C3%B3n%20a%20la%20Centralita%20de%20Mariachis"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs uppercase tracking-wider transition-all duration-300 ease-out"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-3 rounded-[2px] bg-[#FFFFFF] hover:border-[#E5412D] border border-black/20 text-[#050609] font-mono text-xs uppercase tracking-wider transition-colors"
           >
-            <MessageCircle size={14} className="text-emerald-400" />
+            <MessageCircle size={14} className="text-[#E5412D]" aria-hidden="true" />
             Dudas por WhatsApp
           </a>
         </div>
       </section>
 
-      {/* 6. ALTA EN LA RED (ESCRITURA REAL) */}
+      {/* 6. ALTA EN LA RED */}
       <section
         id="alta-red"
-        className="scroll-mt-24 rounded-[2.5rem] bg-[#050609] border border-[#FFEEC8]/30 shadow-2xl p-6 sm:p-10 relative overflow-hidden"
+        className="scroll-mt-24 rounded-none bg-[#FFFFFF] border border-black/15 p-6 sm:p-10"
       >
-        <div className="absolute -top-28 -right-20 h-64 w-64 rounded-full bg-[#FFEEC8]/10 blur-[110px] pointer-events-none" />
-
-        <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+        <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.3em] text-[#FFEEC8]">
-              <Users size={13} />
+            <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E5412D]">
+              <Users size={13} aria-hidden="true" />
               Alta en la red nacional
             </span>
-            <h2 className="font-sans text-2xl sm:text-3xl font-black uppercase text-white">
+            <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#050609]">
               Conecta tu agrupación a la Centralita
             </h2>
-            <p className="text-xs text-white/55 leading-relaxed">
-              Revisamos tu audio y tu documentación antes de activar el perfil. Sin coste de alta y
-              sin permanencia: si no recibes bolos, no pagas nada porque nunca hubo cuota.
+            <p className="text-xs sm:text-sm text-[#52565E] leading-relaxed">
+              Revisamos tu audio y documentación antes de activar el perfil. Sin coste de alta y
+              sin permanencia.
             </p>
           </div>
 
           {status === 'done' ? (
-            <div className="rounded-2xl bg-[#FFEEC8]/10 border border-[#FFEEC8] p-6 sm:p-8 text-center space-y-4">
-              <CheckCircle2 size={40} className="mx-auto text-[#FFEEC8]" aria-hidden="true" />
-              <h3 className="font-sans text-xl font-bold text-white">Alta registrada</h3>
-              <p className="text-xs text-white/70 leading-relaxed">{feedback}</p>
+            <div className="rounded-none bg-[#F9F9F9] border border-[#E5412D] p-6 sm:p-8 text-center space-y-4">
+              <CheckCircle2 size={40} className="mx-auto text-[#E5412D]" aria-hidden="true" />
+              <h3 className="font-sans text-xl font-semibold text-[#050609]">Alta registrada</h3>
+              <p className="text-xs text-[#52565E] leading-relaxed">{feedback}</p>
               {receipt ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono text-left">
-                  <div className="rounded-xl bg-black/30 border border-white/10 p-3">
-                    <span className="block text-white/40 uppercase tracking-wider">Expediente</span>
-                    <span className="text-white break-all">{receipt.applicationId}</span>
+                  <div className="rounded-none bg-[#FFFFFF] border border-black/10 p-3">
+                    <span className="block text-[#52565E] uppercase tracking-wider">Referencia</span>
+                    <span className="text-[#050609] break-all">{receipt.applicationId}</span>
                   </div>
-                  <div className="rounded-xl bg-black/30 border border-white/10 p-3 space-y-1">
-                    <span className="block text-white/40 uppercase tracking-wider">Estado</span>
-                    <span className="flex items-center gap-1.5 text-white">
+                  <div className="rounded-none bg-[#FFFFFF] border border-black/10 p-3 space-y-1">
+                    <span className="block text-[#52565E] uppercase tracking-wider">Estado</span>
+                    <span className="flex items-center gap-1.5 text-[#050609]">
                       <Check
                         size={12}
-                        className={receipt.persisted ? 'text-emerald-400' : 'text-amber-400'}
+                        className={receipt.persisted ? 'text-emerald-700' : 'text-[#E5412D]'}
                       />
-                      {receipt.persisted ? 'Persistido en base de datos' : 'Reintento de persistencia'}
+                      {receipt.persisted ? 'Solicitud guardada correctamente' : 'Reintento pendiente'}
                     </span>
-                    <span className="flex items-center gap-1.5 text-white">
+                    <span className="flex items-center gap-1.5 text-[#050609]">
                       <Check
                         size={12}
-                        className={receipt.automationDispatched ? 'text-emerald-400' : 'text-amber-400'}
+                        className={receipt.automationDispatched ? 'text-emerald-700' : 'text-[#52565E]'}
                       />
-                      {receipt.automationDispatched ? 'Despachado a n8n' : 'Cola n8n no disponible'}
+                      {receipt.automationDispatched ? 'Equipo notificado' : 'Revisión programada'}
                     </span>
                   </div>
                 </div>
@@ -559,18 +552,18 @@ export default function MariachiJoinNetwork({
               <div className="pt-1 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/studio/artist"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FFEEC8] text-black font-bold font-mono text-xs uppercase tracking-wider hover:bg-amber-300 transition-all duration-300 ease-out"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#050609] text-[#FFFFFF] font-semibold font-mono text-xs uppercase tracking-wider hover:bg-[#E5412D] transition-colors"
                 >
-                  <Lock size={14} />
+                  <Lock size={14} aria-hidden="true" />
                   Ir al área privada
                 </Link>
                 <a
-                  href="https://wa.me/34693693048?text=Hola,%20acabo%20de%20registrar%20mi%20agrupaci%C3%B3n%20en%20la%20Centralita%20Nacional%20de%20Mariachis"
+                  href="https://wa.me/34693693048?text=Hola,%20acabo%20de%20registrar%20mi%20agrupaci%C3%B3n%20en%20la%20Centralita%20de%20Mariachis"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs uppercase tracking-wider transition-all duration-300 ease-out"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#FFFFFF] hover:border-[#E5412D] border border-black/20 text-[#050609] font-mono text-xs uppercase tracking-wider transition-colors"
                 >
-                  <MessageCircle size={14} className="text-emerald-400" />
+                  <MessageCircle size={14} className="text-[#E5412D]" aria-hidden="true" />
                   Abrir WhatsApp
                 </a>
               </div>
@@ -582,14 +575,14 @@ export default function MariachiJoinNetwork({
             className={`space-y-4 text-xs font-mono ${status === 'done' ? 'hidden' : ''}`}
           >
             {invitationCode ? (
-              <p className="inline-flex items-center gap-2 rounded-xl border border-[#FFEEC8]/30 bg-[#FFEEC8]/10 px-3 py-2 text-[10px] uppercase tracking-wider text-[#FFEEC8]">
+              <p className="inline-flex items-center gap-2 rounded-[2px] border border-[#E5412D]/30 bg-[#F9F9F9] px-3 py-2 text-[10px] uppercase tracking-wider text-[#E5412D]">
                 <BadgeCheck size={13} aria-hidden="true" />
-                Plaza {defaultProvince || 'de red'} · invitación {invitationCode} · se adjunta a tu expediente
+                Plaza {defaultProvince || 'de red'} · invitación {invitationCode}
               </p>
             ) : null}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="red-group" className="block text-zinc-300 mb-1">
+                <label htmlFor="red-group" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
                   Nombre de la agrupación *
                 </label>
                 <input
@@ -599,14 +592,14 @@ export default function MariachiJoinNetwork({
                   minLength={2}
                   maxLength={120}
                   autoComplete="organization"
-                  placeholder="Ej. Mariachi de Gala Edwin Agudelo"
+                  placeholder="Ej. Mariachi de Gala"
                   value={form.groupName}
                   onChange={(event) => updateField('groupName', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="red-leader" className="block text-zinc-300 mb-1">
+                <label htmlFor="red-leader" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
                   Director o portavoz *
                 </label>
                 <input
@@ -619,15 +612,15 @@ export default function MariachiJoinNetwork({
                   placeholder="Nombre y apellidos"
                   value={form.leaderName}
                   onChange={(event) => updateField('leaderName', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="red-phone" className="block text-zinc-300 mb-1">
-                  Teléfono propio / WhatsApp *
+                <label htmlFor="red-phone" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
+                  Teléfono / WhatsApp *
                 </label>
                 <input
                   id="red-phone"
@@ -640,11 +633,11 @@ export default function MariachiJoinNetwork({
                   placeholder="+34 600 000 000"
                   value={form.phone}
                   onChange={(event) => updateField('phone', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="red-province" className="block text-zinc-300 mb-1">
+                <label htmlFor="red-province" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
                   Provincia base *
                 </label>
                 <input
@@ -656,14 +649,14 @@ export default function MariachiJoinNetwork({
                   placeholder="Ej. Toledo"
                   value={form.province}
                   onChange={(event) => updateField('province', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="red-city" className="block text-zinc-300 mb-1">
+                <label htmlFor="red-city" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
                   Municipio
                 </label>
                 <input
@@ -673,11 +666,11 @@ export default function MariachiJoinNetwork({
                   placeholder="Ej. Méntrida"
                   value={form.city}
                   onChange={(event) => updateField('city', event.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="red-formation" className="block text-zinc-300 mb-1">
+                <label htmlFor="red-formation" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
                   Formación habitual *
                 </label>
                 <select
@@ -685,7 +678,7 @@ export default function MariachiJoinNetwork({
                   required
                   value={form.formation}
                   onChange={(event) => updateField('formation', event.target.value as FormationId)}
-                  className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-white focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40"
+                  className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] focus:border-[#E5412D] focus:outline-none"
                 >
                   {FORMATION_OPTIONS.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -697,8 +690,8 @@ export default function MariachiJoinNetwork({
             </div>
 
             <div>
-              <label htmlFor="red-repertoire" className="block text-zinc-300 mb-1">
-                Repertorio, vídeos o notas de auditoría
+              <label htmlFor="red-repertoire" className="block text-[#52565E] mb-1 uppercase tracking-wider text-[10px]">
+                Repertorio, vídeos o notas
               </label>
               <textarea
                 id="red-repertoire"
@@ -707,14 +700,14 @@ export default function MariachiJoinNetwork({
                 placeholder="Enlaces a audio/vídeo, instrumentos disponibles, repertorio propio…"
                 value={form.repertoireNote}
                 onChange={(event) => updateField('repertoireNote', event.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-zinc-500 focus:border-[#FFEEC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8]/40 resize-y"
+                className="w-full rounded-[2px] border border-black/20 bg-[#FFFFFF] px-4 py-3 text-[#050609] placeholder-[#52565E]/50 focus:border-[#E5412D] focus:outline-none resize-y"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full min-h-[50px] py-4 rounded-2xl bg-[#FFEEC8] hover:bg-amber-300 disabled:opacity-60 disabled:cursor-wait text-black font-black font-sans uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all duration-300 ease-out shadow-xl shadow-[#FFEEC8]/20"
+              className="w-full min-h-[50px] py-4 rounded-[2px] bg-[#E5412D] hover:bg-[#c83422] disabled:opacity-60 disabled:cursor-wait text-[#FFFFFF] font-semibold font-sans uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Send size={16} aria-hidden="true" />
               {status === 'sending' ? 'Registrando alta…' : 'Activar mi perfil en la red'}
@@ -724,7 +717,7 @@ export default function MariachiJoinNetwork({
               {feedback ? (
                 <p
                   className={`flex items-start gap-2 text-[11px] leading-relaxed ${
-                    status === 'error' ? 'text-[#E5412D]' : 'text-emerald-300'
+                    status === 'error' ? 'text-[#E5412D]' : 'text-emerald-700'
                   }`}
                 >
                   <AlertCircle size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -733,20 +726,20 @@ export default function MariachiJoinNetwork({
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/5 text-[10px] text-white/40">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 text-[10px] text-[#52565E]">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-emerald-400" />
-                Split {Math.round(SPLIT_SOBERANO.artista * 100)} % garantizado
+                <ShieldCheck size={13} className="text-[#E5412D]" aria-hidden="true" />
+                {Math.round(SPLIT_SOBERANO.artista * 100)} % garantizado al grupo
               </span>
               <span className="flex items-center gap-1.5">
-                <Lock size={13} className="text-[#FFEEC8]" />
+                <Lock size={13} className="text-[#050609]" aria-hidden="true" />
                 Depósito {euro(DEPOSITO_STRIPE_EUR)} deducible
               </span>
               <a
                 href="tel:+34693693048"
-                className="flex items-center gap-1.5 hover:text-white transition-colors"
+                className="flex items-center gap-1.5 hover:text-[#050609] transition-colors"
               >
-                <PhoneCall size={13} className="text-[#FFEEC8]" />
+                <PhoneCall size={13} className="text-[#E5412D]" aria-hidden="true" />
                 +34 693 693 048
               </a>
             </div>

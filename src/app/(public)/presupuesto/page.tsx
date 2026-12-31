@@ -81,23 +81,23 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
   return (
     <section
       aria-labelledby="seating-courtesy-title"
-      className="rounded-[2px] border border-[#E5412D]/40 bg-[#0D0F14] p-5"
+      className="rounded-none border border-[#E5412D]/40 bg-[#F9F9F9] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1.5">
-          <p className="flex items-center gap-2 spector-mono text-[10px] uppercase tracking-[0.2em] text-[#FFEEC8]">
+          <p className="flex items-center gap-2 spector-mono text-[10px] uppercase tracking-[0.2em] text-[#E5412D]">
             <LayoutList size={12} aria-hidden="true" /> Plano de mesas vinculado
           </p>
           <h2
             id="seating-courtesy-title"
-            className="font-sans text-lg font-semibold leading-tight tracking-[-0.02em] text-[#F2F2F2] sm:text-xl"
+            className="font-sans text-lg font-semibold leading-tight tracking-[-0.02em] text-[#050609] sm:text-xl"
           >
             Seating Planner Pro ({EUR_FORMAT.format(SEATING_PLANNER_CATALOG_VALUE_EUR)} €) incluido de cortesía con tu depósito de {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
           </h2>
-          <p className="max-w-3xl text-xs leading-relaxed text-[#ADADAD]">
+          <p className="max-w-3xl text-xs leading-relaxed text-[#52565E]">
             Tu plano viaja con este presupuesto (referencia{' '}
-            <span className="font-mono text-[#FFEEC8]">{planHash}</span>). El depósito de{' '}
-            <span className="font-mono text-white">
+            <span className="font-mono text-[#050609]">{planHash}</span>). El depósito de{' '}
+            <span className="font-mono font-semibold text-[#050609]">
               {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €
             </span>{' '}
             es 100 % deducible del importe total del evento: no hay un segundo cobro por el plano.
@@ -105,13 +105,13 @@ function SeatingPlanningBanner({ planHash }: { readonly planHash: string }) {
         </div>
         <a
           href="#configurador-partidas"
-          className="inline-flex shrink-0 items-center gap-2 rounded-[2px] bg-[#E5412D] px-4 py-2.5 spector-mono text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#c93523]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-[2px] bg-[#E5412D] px-4 py-2.5 spector-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors hover:bg-[#c93523]"
         >
           Cotizar ahora <ArrowRight size={14} aria-hidden="true" />
         </a>
       </div>
-      <p className="mt-3 flex items-center gap-2 text-[11px] text-[#ADADAD]">
-        <ShieldCheck size={13} className="text-emerald-400" aria-hidden="true" />
+      <p className="mt-3 flex items-center gap-2 text-[11px] text-[#52565E]">
+        <ShieldCheck size={13} className="text-[#E5412D]" aria-hidden="true" />
         El plano organiza la sala; el importe del evento nace siempre del presupuesto sellado.
       </p>
     </section>
@@ -136,15 +136,15 @@ function SeatingValuationPanel({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2
           id="seating-valuation-title"
-          className="font-sans text-lg font-semibold leading-tight tracking-[-0.02em] text-[#F2F2F2] sm:text-xl"
+          className="font-sans text-lg font-semibold leading-tight tracking-[-0.02em] text-[#050609] sm:text-xl"
         >
           Coste del plano para {pax} comensales
         </h2>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-          plano referenciado <span className="text-[#FFEEC8]">{planHash}</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-[#52565E]">
+          plano referenciado <span className="text-[#050609]">{planHash}</span>
         </span>
       </div>
-      <p className="max-w-3xl text-xs leading-relaxed text-zinc-400">
+      <p className="max-w-3xl text-xs leading-relaxed text-[#52565E]">
         Cada concepto del montaje se detalla por separado y se puede ajustar: mesas, etiquetas de sitio, carteles y gestión de invitados.
       </p>
       <SeatingValuePanel
@@ -261,20 +261,20 @@ export default async function PresupuestoPage({
     showSeatingBanner && seatingPlanHash !== null ? seatingPlanHash : null;
 
   return (
-    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <SpectorNavbar activePath="/presupuesto" />
       <main className="pb-20 pt-8">
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 space-y-8">
-          <div className="min-h-[136px] border-b border-white/15 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="min-h-[136px] border-b border-black/10 pb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <SpectorMonoBadge variant="accent">
                 Configurador paso a paso · Resumen en vivo
               </SpectorMonoBadge>
-              <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-normal leading-[0.98] tracking-[-0.05em] text-[#F2F2F2]">
+              <h1 className="mt-3 text-[36px] sm:text-[58px] lg:text-[78px] font-normal leading-[0.98] tracking-[-0.05em] text-[#050609]">
                 Presupuesto <span className="text-[#E5412D]">transparente</span>
               </h1>
             </div>
-            <p className="max-w-md text-[16px] leading-[1.5] text-[#ADADAD]">
+            <p className="max-w-md text-[16px] leading-[1.5] text-[#52565E]">
               Selecciona tu evento, fecha y provincia para ver el desglose oficial en directo sin registro previo.
             </p>
           </div>
@@ -309,8 +309,8 @@ export default async function PresupuestoPage({
                 />
 
                 <SpectorReveal>
-                  <details className="border border-white/15 bg-[#050609] p-5">
-                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
+                  <details className="rounded-none border border-black/15 bg-[#F9F9F9] p-5">
+                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#050609] select-none">
                       Ver desglose avanzado por partidas y rol de evento
                     </summary>
                     <div className="mt-5">
@@ -330,8 +330,8 @@ export default async function PresupuestoPage({
                 </SpectorReveal>
 
                 <SpectorReveal>
-                  <details className="border border-white/15 bg-[#050609] p-5">
-                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#F2F2F2] select-none">
+                  <details className="rounded-none border border-black/15 bg-[#F9F9F9] p-5">
+                    <summary className="cursor-pointer spector-mono text-xs uppercase tracking-[0.12em] text-[#050609] select-none">
                       Preguntas frecuentes sobre tarifas y reserva
                     </summary>
                     <div className="mt-4">
@@ -342,41 +342,41 @@ export default async function PresupuestoPage({
               </div>
             }
             aside={
-              <div className="spector-sticky-panel p-6 space-y-5">
+              <div className="rounded-none border border-black/10 bg-[#F9F9F9] p-6 space-y-5 lg:sticky lg:top-28">
                 <div>
                   <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
                     Resumen de Garantías
                   </p>
-                  <h2 className="mt-2 text-[22px] font-medium tracking-[-0.03em] text-[#F2F2F2]">
+                  <h2 className="mt-2 text-[22px] font-medium tracking-[-0.03em] text-[#050609]">
                     {provinceParam} · {safePackPax} invitados
                   </h2>
-                  <p className="mt-1 text-sm text-[#ADADAD]">
+                  <p className="mt-1 text-sm text-[#52565E]">
                     Presupuesto orientativo cerrado con desglose por escrito antes de pagar.
                   </p>
                 </div>
-                <dl className="divide-y divide-white/10 border-y border-white/10 spector-mono text-xs">
+                <dl className="divide-y divide-black/10 border-y border-black/10 spector-mono text-xs">
                   <div className="flex justify-between py-2.5">
-                    <dt className="text-[#ADADAD]">Respuesta</dt>
-                    <dd className="text-[#F2F2F2]">&lt; 2 horas garantizadas</dd>
+                    <dt className="text-[#52565E]">Respuesta</dt>
+                    <dd className="text-[#050609]">&lt; 2 horas garantizadas</dd>
                   </div>
                   <div className="flex justify-between py-2.5">
-                    <dt className="text-[#ADADAD]">Señal</dt>
-                    <dd className="text-[#F2F2F2]">100 % deducible</dd>
+                    <dt className="text-[#52565E]">Señal</dt>
+                    <dd className="text-[#050609]">100 % deducible</dd>
                   </div>
                   <div className="flex justify-between py-2.5">
-                    <dt className="text-[#ADADAD]">Centralita</dt>
-                    <dd className="text-[#F2F2F2]">{CENTRALITA_EAR_OS}</dd>
+                    <dt className="text-[#52565E]">Centralita</dt>
+                    <dd className="text-[#050609]">{CENTRALITA_EAR_OS}</dd>
                   </div>
                 </dl>
                 <a
                   href="#configurador-partidas"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-white hover:bg-[#c93523] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#c93523] transition-colors"
                 >
                   Ajustar partidas <ArrowRight size={14} aria-hidden="true" />
                 </a>
                 <a
                   href="/reservar/solista"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#FFEEC8]/40 bg-[#0D0F14] px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#FFEEC8] hover:border-[#FFEEC8] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#050609] px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#FFFFFF] hover:bg-[#E5412D] transition-colors"
                 >
                   Reservar solista (señal {EUR_FORMAT.format(DEPOSITO_STRIPE_EUR)} €) <ArrowRight size={14} aria-hidden="true" />
                 </a>
@@ -384,7 +384,7 @@ export default async function PresupuestoPage({
                   href={`https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-white/20 px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#F2F2F2] hover:border-[#E5412D] transition-colors"
+                  className="spector-mono inline-flex w-full items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#FFFFFF] px-5 py-3 text-xs uppercase tracking-[0.08em] text-[#050609] hover:border-[#E5412D] transition-colors"
                 >
                   Hablar con producción
                 </a>

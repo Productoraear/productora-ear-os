@@ -38,15 +38,15 @@ export function RgpdConsentBanner(): React.JSX.Element | null {
     <aside
       aria-label="Preferencias de privacidad y cookies"
       data-testid="rgpd-cookie-banner"
-      className="fixed bottom-[var(--ear-dock-h,0px)] lg:bottom-3 left-0 right-0 lg:left-3 lg:right-3 z-[85] mx-auto max-w-xl rounded-none lg:rounded-[2px] border-t lg:border border-white/15 bg-[#050609]/98 px-3 py-2 text-[#F4F1EA] flex items-center justify-between gap-2"
+      className="fixed bottom-[var(--ear-dock-h,0px)] lg:bottom-3 left-0 right-0 lg:left-3 lg:right-3 z-[85] mx-auto max-w-xl rounded-none lg:rounded-[2px] border-t lg:border border-black/15 bg-[#FFFFFF] px-4 py-2.5 text-[#050609] flex items-center justify-between gap-3"
     >
-      <p className="min-w-0 truncate text-[11px] leading-snug text-[#C9C4B8] sm:whitespace-normal">
+      <p className="min-w-0 truncate text-[11px] leading-snug text-[#52565E] sm:whitespace-normal">
         Cookies técnicas y analítica opcional.{' '}
-        <Link href="/privacidad" className="text-[#FFEEC8] underline underline-offset-2">
+        <Link href="/privacidad" className="font-medium text-[#050609] underline underline-offset-2 hover:text-[#E5412D]">
           Privacidad
         </Link>{' '}
         ·{' '}
-        <Link href="/cookies" className="text-[#FFEEC8] underline underline-offset-2">
+        <Link href="/cookies" className="font-medium text-[#050609] underline underline-offset-2 hover:text-[#E5412D]">
           Cookies
         </Link>
       </p>
@@ -54,14 +54,14 @@ export function RgpdConsentBanner(): React.JSX.Element | null {
         <button
           type="button"
           onClick={() => handleDecision(false)}
-          className="rounded-[2px] border border-white/20 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#C9C4B8] transition-colors hover:border-white/40 hover:text-white"
+          className="rounded-[2px] border border-black/20 bg-[#F9F9F9] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#050609] transition-colors hover:border-[#050609] cursor-pointer"
         >
           Rechazar
         </button>
         <button
           type="button"
           onClick={() => handleDecision(true)}
-          className="rounded-[2px] bg-[#E5412D] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#c93523]"
+          className="rounded-[2px] bg-[#E5412D] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#c93523] cursor-pointer"
         >
           Aceptar
         </button>

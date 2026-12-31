@@ -1008,9 +1008,11 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json(
         {
           ok: false,
+          success: false,
           errorCode: dateValidation.errorCode,
           traceId,
           error: dateValidation.reason,
+          reply: `${dateValidation.reason} Indícame una fecha válida del calendario para comprobar disponibilidad real.`,
         },
         { status: 400 },
       );
@@ -1020,11 +1022,65 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json(
         {
           ok: false,
+          success: false,
           errorCode: 'OUT_OF_BOUNDS_QUOTE',
           error: 'El importe indicado supera el límite operativo máximo de 1.000.000,00 €.',
+          reply: 'El importe indicado supera el límite operativo automático. Para producciones de gran escala te atiende directamente dirección en el +34 693 693 048.',
         },
         { status: 400 },
       );
+    }
+
+    // Guardia HITL obligatoria (AGENTS.md §2): cancelaciones y devoluciones siempre escalan a humano.
+    if (/\b(cancel(ar|aci[oó]n)|reembols(o|ar)|devoluci[oó]n|devolver(me)?\s+el\s+dinero|anular\s+(la\s+)?reserva)\b/i.test(message)) {
+      const waCancelUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+        `Hola Productora EAR, solicito atención personal para gestión de cancelación/reembolso: "${message.slice(0, 120)}"`,
+      )}`;
+      return NextResponse.json({
+        success: true,
+        ok: true,
+        traceId,
+        reply:
+          `Las cancelaciones y solicitudes de devolución las gestiona siempre personalmente nuestro equipo de dirección para revisar tu expediente y condiciones exactas.\n\n` +
+          `Escríbenos o llámanos ahora mismo al **${CENTRALITA_EAR_OS}** con tu nombre y fecha del evento para darte respuesta prioritaria.\n\n` +
+          `[Hablar con dirección por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waCancelUrl})`,
+        agentUsed: 'hitl-cancellation-guard',
+        handoff: {
+          requiresHuman: true,
+          reason: 'CANCELLATION_OR_REFUND_HITL',
+          whatsappUrl: waCancelUrl,
+        },
+        source: 'deterministic_hitl_guard',
+        latencyMs: Date.now() - startedAt,
+        traces: [],
+      });
+    }
+
+    // Guardia de presupuesto claramente insuficiente para eventos de gran aforo (evita confirmar bodas de 300 pax por 150 €).
+    {
+      const paxMatch = message.match(/\b(\d{2,4})\s*(personas?|invitados?|pax|comensales?|asistentes?)\b/i);
+      const eurMatch = message.match(/\b(\d{1,4}(?:[.,]\d{1,2})?)\s*(€|euros?)\b/i);
+      const parsedPax = paxMatch ? Number(paxMatch[1]) : 0;
+      const parsedEur = eurMatch ? Number(eurMatch[1].replace(',', '.')) : 0;
+      if (parsedPax >= 20 && parsedEur > 0 && parsedEur < parsedPax * 5 && parsedEur < TARIFA_BASE_SOLISTA_EUR) {
+        const waBudgetUrl = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
+          `Hola Productora EAR, busco orientarme sobre presupuesto para ${parsedPax} personas.`,
+        )}`;
+        return NextResponse.json({
+          success: true,
+          ok: true,
+          traceId,
+          reply:
+            `Con **${parsedEur} €** no es posible cubrir la producción de un evento para **${parsedPax} invitados**. Para que tengas una referencia real, una actuación solista parte de **${TARIFA_BASE_SOLISTA_EUR} €** (con 100 km incluidos), y los eventos completos se ajustan por partidas según fecha, recinto y servicios.\n\n` +
+            `Si me indicas tu prioridad principal (música, sonido, espacio o pack parcial), te preparo una alternativa realista o puedes hablar con nuestro equipo en el **${CENTRALITA_EAR_OS}**.\n\n` +
+            `[Calcular presupuesto orientativo ➔](/presupuesto)\n\n` +
+            `[Consultar con el equipo (${CENTRALITA_EAR_OS}) ➔](${waBudgetUrl})`,
+          agentUsed: 'budget-reality-guard',
+          source: 'deterministic_budget_guard',
+          latencyMs: Date.now() - startedAt,
+          traces: [],
+        });
+      }
     }
 
     const isEzkertzaFichaContext =
@@ -2312,13 +2368,21 @@ export async function POST(req: Request): Promise<NextResponse> {
           detectedCity && detectedCity.trim().length > 0 && detectedCity !== 'España'
             ? ` en **${detectedCity}**`
             : '';
-        aiReply =
-          `Para el **${explicitDate.formattedSpanish}**${locationText}, reviso disponibilidad real de ${serviceLabel} antes de confirmarte fecha y presupuesto cerrado. ` +
-          `La reserva se bloquea con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total).\n\n` +
-          (locationText
-            ? `Indícame el horario aproximado y te calculo el presupuesto exacto con desplazamiento (100 km exentos desde Hub Méntrida, luego 0,50 €/km).\n\n`
-            : `¿Para qué localidad y horario sería el evento? Indícamelo y te calculo el presupuesto con el desplazamiento exacto.\n\n`) +
-          `[💬 Consultar disponibilidad por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if (explicitDate.dateIso < todayIso) {
+          aiReply =
+            `La fecha indicada (**${explicitDate.formattedSpanish}**) ya ha pasado, por lo que no es posible reservarla ni bloquear disponibilidad.\n\n` +
+            `Dime una **fecha futura**${locationText ? ` para ${locationText.replace(/^ en /, '')}` : ' y localidad'} y te reviso disponibilidad y presupuesto cerrado al instante.\n\n` +
+            `[💬 Consultar nueva fecha por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
+        } else {
+          aiReply =
+            `Para el **${explicitDate.formattedSpanish}**${locationText}, reviso disponibilidad real de ${serviceLabel} antes de confirmarte fecha y presupuesto cerrado. ` +
+            `La reserva se bloquea con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total).\n\n` +
+            (locationText
+              ? `Indícame el horario aproximado y te calculo el presupuesto exacto con desplazamiento (100 km exentos desde Hub Méntrida, luego 0,50 €/km).\n\n`
+              : `¿Para qué localidad y horario sería el evento? Indícamelo y te calculo el presupuesto con el desplazamiento exacto.\n\n`) +
+            `[💬 Consultar disponibilidad por WhatsApp (${CENTRALITA_EAR_OS}) ➔](${waUrl})`;
+        }
       } else if (calculatedQuote) {
         const cleanTotal = calculatedQuote.total % 1 === 0 ? calculatedQuote.total : calculatedQuote.total.toFixed(2);
         const cleanBase = calculatedQuote.base % 1 === 0 ? calculatedQuote.base : calculatedQuote.base.toFixed(2);
@@ -2327,7 +2391,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
         const closingNoDateBlock =
           stripeBookingUrl.length > 0
-            ? `Puedes bloquear la fecha ahora mismo con el depósito de ${DEPOSITO_STRIPE_EUR} € (100% deducible del total):\n\n` +
+            ? `Puedes bloquear la fecha ahora mismo con el depósito de **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total):\n\n` +
               `[🔒 Bloquear Fecha (${cleanTotal} €) con Depósito de ${DEPOSITO_STRIPE_EUR} € ➔](${stripeBookingUrl})\n\n` +
               `[💬 Confirmar por WhatsApp (+34 693 693 048) ➔](${waUrl})`
             : `¿Qué fecha aproximada barajáis para el evento? Cuando la tengas clara, revisamos disponibilidad real sin compromiso.\n\n` +
@@ -2336,6 +2400,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         aiReply = `La actuación como solista de **Edwin Agudelo** en **${detectedCity}** tiene una tarifa oficial de **${cleanTotal} €**:\n\n` +
           `• Tarifa base solista: **${cleanBase} €**\n` +
           `• Desplazamiento (${distanceKm} km desde Hub Méntrida): **${cleanLogistica} €**\n` +
+          `• Señal / fianza de reserva: **${DEPOSITO_STRIPE_EUR} €** (100% deducible del total)\n` +
           (calculatedQuote.hotel > 0 ? `• Suplemento hotel/nocturnidad: **${cleanHotel} €** (por finalizar de madrugada o superar ${LOGISTICA_KM_HOTEL} km).\n\n` : '\n') +
           (calculatedSplit && (lower.includes('reparto') || lower.includes('donacion') || lower.includes('donación') || lower.includes('obra social'))
             ? `• Destino transparente del presupuesto: Artista **${calculatedSplit.artista.toFixed(2)} €** · Producción y plataforma **${calculatedSplit.earOs.toFixed(2)} €** · Obra social musical **${calculatedSplit.vimume.toFixed(2)} €**\n\n`

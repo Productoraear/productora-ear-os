@@ -272,8 +272,8 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                 onClick={() => setActiveSegment(seg.id)}
                 className={`spector-mono rounded-[2px] border px-4 py-2 text-[12px] uppercase tracking-[0.06em] transition-colors duration-[280ms] cursor-pointer ${
                   isSelected
-                    ? 'border-[#E5412D] bg-[#050609] text-white'
-                    : 'border-black/15 bg-[#F9F9F9] text-[#262A2D] hover:border-[#E5412D]'
+                    ? 'border-[#050609] bg-[#050609] text-[#FFFFFF]'
+                    : 'border-black/15 bg-[#FFFFFF] text-[#050609] hover:border-[#E5412D]'
                 }`}
               >
                 {seg.label}
@@ -301,19 +301,19 @@ export default function MariachiPricingPacks(): React.JSX.Element {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
         {packs.map((pack) => {
           const isMatched = pack.audienceMatch.includes(activeSegment);
-          const isDark = pack.featured;
+          const isFeatured = pack.featured;
           const isAdded = addedId === pack.id;
 
           return (
             <article
               key={pack.id}
               data-mariachi-pack={pack.id}
-              className={`spector-card-hover relative flex flex-col justify-between rounded-[2px] border p-6 transition-all duration-[280ms] ${
-                isDark
-                  ? 'border-[#E5412D] bg-[#050609] text-[#F2F2F2]'
+              className={`relative flex flex-col justify-between rounded-none border p-6 transition-colors duration-[280ms] ${
+                isFeatured
+                  ? 'border-[#E5412D] border-t-2 bg-[#FFFFFF] text-[#050609]'
                   : isMatched
-                    ? 'border-[#E5412D]/80 bg-[#FFFFFF] text-[#262A2D]'
-                    : 'border-black/15 bg-[#F9F9F9] text-[#262A2D]'
+                    ? 'border-black/25 bg-[#FFFFFF] text-[#050609]'
+                    : 'border-black/10 bg-[#FFFFFF] text-[#050609] hover:border-black/30'
               }`}
             >
               <div className="space-y-5">
@@ -323,11 +323,11 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                   </span>
                   <span
                     className={`spector-mono rounded-[2px] px-2.5 py-1 text-[10px] uppercase tracking-[0.08em] ${
-                      isDark
-                        ? 'bg-[#E5412D] text-white'
+                      isFeatured
+                        ? 'bg-[#E5412D] text-[#FFFFFF]'
                         : isMatched
-                          ? 'bg-[#050609] text-[#FFEEC8]'
-                          : 'border border-black/15 bg-white text-[#262A2D]/75'
+                          ? 'bg-[#050609] text-[#FFFFFF]'
+                          : 'border border-black/15 bg-[#F9F9F9] text-[#52565E]'
                     }`}
                   >
                     {pack.featured ? (
@@ -342,29 +342,25 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                 </div>
 
                 <div>
-                  <h3
-                    className={`text-[24px] font-semibold tracking-[-0.03em] leading-[1.1] ${
-                      isDark ? 'text-white' : 'text-[#262A2D]'
-                    }`}
-                  >
+                  <h3 className="text-[24px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#050609]">
                     {pack.title}
                   </h3>
-                  <p className={`mt-2 spector-mono text-[28px] leading-none tracking-[-0.04em] ${isDark ? 'text-[#FFEEC8]' : 'text-[#050609]'}`}>
+                  <p className="mt-2 spector-mono text-[28px] leading-none tracking-[-0.04em] text-[#050609] tabular-nums">
                     {pack.priceHeadline}
                   </p>
-                  <p className={`mt-2 text-[13px] ${isDark ? 'text-[#ADADAD]' : 'text-[#262A2D]/70'}`}>
+                  <p className="mt-2 text-[13px] text-[#52565E]">
                     {pack.priceSubline} · {pack.duration}
                   </p>
                 </div>
 
-                <ul className="space-y-2.5 border-t pt-4 text-[14px] leading-[1.4] border-current/10">
+                <ul className="space-y-2.5 border-t border-black/10 pt-4 text-[14px] leading-[1.4]">
                   {pack.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-[#E5412D]"
                         aria-hidden="true"
                       />
-                      <span className={isDark ? 'text-[#F2F2F2]/90' : 'text-[#262A2D]/85'}>
+                      <span className="text-[#52565E]">
                         {feat}
                       </span>
                     </li>
@@ -372,14 +368,14 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                 </ul>
               </div>
 
-              <div className="mt-6 space-y-2.5 pt-4 border-t border-current/10">
+              <div className="mt-6 space-y-2.5 border-t border-black/10 pt-4">
                 <button
                   type="button"
                   onClick={() => handleAddToCart(pack)}
                   className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] px-4 text-[13px] font-semibold transition-colors duration-[280ms] cursor-pointer ${
-                    isDark
-                      ? 'bg-[#E5412D] text-white hover:bg-[#c93523]'
-                      : 'bg-[#050609] text-white hover:bg-[#E5412D]'
+                    isFeatured
+                      ? 'bg-[#E5412D] text-[#FFFFFF] hover:bg-[#c93523]'
+                      : 'bg-[#050609] text-[#FFFFFF] hover:bg-[#E5412D]'
                   }`}
                 >
                   <ShoppingBag className="h-4 w-4" aria-hidden="true" />
@@ -390,9 +386,7 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                   <button
                     type="button"
                     onClick={() => setCartOpen(true)}
-                    className={`spector-mono w-full text-center text-[11px] uppercase tracking-[0.08em] underline cursor-pointer ${
-                      isDark ? 'text-[#FFEEC8]' : 'text-[#E5412D]'
-                    }`}
+                    className="spector-mono w-full text-center text-[11px] uppercase tracking-[0.08em] text-[#E5412D] underline cursor-pointer"
                   >
                     Ver carrito ahora
                   </button>
@@ -402,11 +396,7 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                   type="button"
                   disabled={loadingId === pack.id}
                   onClick={() => void handleStripeCheckout(pack)}
-                  className={`inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[2px] border px-4 text-[12px] font-medium transition-colors duration-[280ms] cursor-pointer disabled:opacity-60 ${
-                    isDark
-                      ? 'border-white/25 bg-white/5 text-[#F2F2F2] hover:border-[#FFEEC8] hover:text-[#FFEEC8]'
-                      : 'border-black/20 bg-transparent text-[#262A2D] hover:border-[#E5412D] hover:text-[#E5412D]'
-                  }`}
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-4 text-[12px] font-medium text-[#050609] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-[#E5412D] cursor-pointer disabled:opacity-60"
                 >
                   <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -423,11 +413,7 @@ export default function MariachiPricingPacks(): React.JSX.Element {
                   surface="inline"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`spector-mono inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-[11px] uppercase tracking-[0.06em] transition-colors ${
-                    isDark
-                      ? 'text-[#ADADAD] hover:text-white'
-                      : 'text-[#262A2D]/65 hover:text-[#E5412D]'
-                  }`}
+                  className="spector-mono inline-flex w-full items-center justify-center gap-1.5 py-1.5 text-[11px] uppercase tracking-[0.06em] text-[#52565E] transition-colors hover:text-[#E5412D]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Consultar por WhatsApp</span>
