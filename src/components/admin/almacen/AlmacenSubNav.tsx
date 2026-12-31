@@ -5,6 +5,8 @@ import Link from 'next/link';
 import {
   AlertTriangle,
   ClipboardCheck,
+  FileSpreadsheet,
+  Landmark,
   Layers,
   Package,
   ShoppingCart,
@@ -21,7 +23,9 @@ export type AlmacenTabId =
   | 'incidencias'
   | 'flota'
   | 'personal'
-  | 'compras';
+  | 'compras'
+  | 'importar'
+  | 'finanzas';
 
 const TABS: ReadonlyArray<{
   id: AlmacenTabId;
@@ -37,6 +41,8 @@ const TABS: ReadonlyArray<{
   { id: 'flota', label: 'Flota ITV', href: '/admin/almacen/flota', icon: Truck },
   { id: 'personal', label: 'Personal & Roles', href: '/admin/almacen/personal', icon: Users },
   { id: 'compras', label: 'Compras & Bajas', href: '/admin/almacen/compras', icon: ShoppingCart },
+  { id: 'importar', label: 'Importar CSV/XLSX', href: '/admin/almacen/importar', icon: FileSpreadsheet },
+  { id: 'finanzas', label: 'Finanzas & SEPA', href: '/admin/almacen/finanzas', icon: Landmark },
 ];
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {

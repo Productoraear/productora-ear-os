@@ -12,6 +12,8 @@ import {
   requirePortalSessionFromHeaders,
   resolvePortalTenantForIdentity,
 } from '@/modules/rental-erp';
+import { getFinanceOverview } from '@/modules/rental-erp/finance-service';
+import { getPortalConfig } from '@/modules/rental-erp/portal-config-service';
 import {
   PortalAlquileresClient,
   type PortalAlquileresInitialData,
@@ -64,7 +66,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview] = await Promise.all([
+  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview, financeOverview, portalConfig] = await Promise.all([
     listInventoryWithMetrics(ctx.tenantId),
     listKitsWithAvailability(now, weekEnd, ctx.tenantId),
     getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -73,6 +75,8 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     listFleetWithItvAlerts(ctx.tenantId, now),
     getStaffOverview(ctx.tenantId),
     getPurchasingOverview(ctx.tenantId),
+    getFinanceOverview(ctx.tenantId),
+    getPortalConfig(ctx.tenantId),
   ]);
 
   const initialData: PortalAlquileresInitialData = {
@@ -182,6 +186,8 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     })),
     staffOverview,
     purchasingOverview,
+    financeOverview,
+    portalConfig,
   };
 
   return <PortalAlquileresClient initialData={initialData} />;

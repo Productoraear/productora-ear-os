@@ -365,6 +365,22 @@ export const ADMIN_MASTER_TABS: AdminMasterTab[] = [
         description: 'Pedidos de compra, reparaciones, facturas proveedor, consignas y bajas contables',
       },
       {
+        id: 'almacen-importar',
+        name: '📥 Importar Excel / CSV',
+        href: '/admin/almacen/importar',
+        icon: Layers,
+        badge: 'DRY-RUN',
+        description: 'Importador asistido CSV/TSV/XLSX con mapeo de columnas y validación estricta',
+      },
+      {
+        id: 'almacen-finanzas',
+        name: '🏦 Finanzas, SEPA & Portal',
+        href: '/admin/almacen/finanzas',
+        icon: Landmark,
+        badge: 'SEPA',
+        description: 'Impuestos, series fiscales, cierre contable, remesas XML SEPA y portal cliente',
+      },
+      {
         id: 'training',
         name: '🎓 Omni Training Center',
         href: '/admin/training',

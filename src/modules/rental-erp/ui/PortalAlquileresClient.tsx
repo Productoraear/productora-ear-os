@@ -6,6 +6,7 @@ import {
   Boxes,
   CheckCircle2,
   ClipboardCheck,
+  Landmark,
   Package,
   Plus,
   RefreshCw,
@@ -24,6 +25,11 @@ import {
   AlmacenComprasClient,
   type PurchasingOverviewData,
 } from '@/components/admin/almacen/AlmacenComprasClient';
+import {
+  AlmacenFinanzasClient,
+  type FinanceOverviewData,
+  type PortalConfigClientDto,
+} from '@/components/admin/almacen/AlmacenFinanzasClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -149,9 +155,11 @@ export interface PortalAlquileresInitialData {
   readonly fleet: PortalFleetUnit[];
   readonly staffOverview?: StaffOverviewData;
   readonly purchasingOverview?: PurchasingOverviewData;
+  readonly financeOverview?: FinanceOverviewData;
+  readonly portalConfig?: PortalConfigClientDto;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing';
+type PortalTab = 'inventory' | 'kits' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -498,6 +506,9 @@ export function PortalAlquileresClient({
       : []),
     ...(initialData.purchasingOverview
       ? [{ id: 'purchasing' as PortalTab, label: 'Compras', count: initialData.purchasingOverview.orders.length, icon: ShoppingCart }]
+      : []),
+    ...(initialData.financeOverview && initialData.portalConfig
+      ? [{ id: 'finance' as PortalTab, label: 'Finanzas & Ajustes', count: initialData.financeOverview.documents.length, icon: Landmark }]
       : []),
   ];
 
@@ -1031,6 +1042,19 @@ export function PortalAlquileresClient({
               initialData={initialData.purchasingOverview}
               apiBase="/api/portal/alquileres/compras"
               showAdminNav={false}
+            />
+          </section>
+        )}
+
+        {activeTab === 'finance' && initialData.financeOverview && initialData.portalConfig && (
+          <section className="space-y-4">
+            <AlmacenFinanzasClient
+              initialData={initialData.financeOverview}
+              initialPortalConfig={initialData.portalConfig}
+              apiBase="/api/portal/alquileres/finanzas"
+              portalConfigApi="/api/portal/alquileres/config"
+              showAdminNav={false}
+              readOnlyFinance={true}
             />
           </section>
         )}

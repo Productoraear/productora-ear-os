@@ -1066,6 +1066,125 @@ model EquipmentDisposal {
 }
 
 // ==========================================
+// RFC-OPS-6 · FINANZAS, IMPUESTOS, CIERRE,
+// TESORERÍA Y PORTAL CLIENTE CONFIGURABLE
+// ==========================================
+
+model CompanyTaxProfile {
+  id        String   @id @default(cuid())
+  tenantId  String   @default("ear-core")
+  taxName   String
+  rateBps   Int // Ej: 2100 = 21,00% · -1500 = -15,00% (cero floats)
+  taxKind   String // IVA_21 | IVA_10 | IVA_7_5 | IVA_5 | IVA_4 | IVA_2 | IVA_0 | RET_19 | RET_15 | RET_7
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, taxKind])
+  @@index([tenantId])
+}
+
+model CompanyFiscalSettings {
+  id               String   @id @default(cuid())
+  tenantId         String   @unique
+  legalName        String
+  nif              String
+  vat              String?
+  fiscalAddress    String
+  paperSize        String   @default("A4")
+  unitSystem       String   @default("METRIC")
+  seriesConfigJson Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model TreasuryAccount {
+  id           String              @id @default(cuid())
+  tenantId     String              @default("ear-core")
+  name         String
+  iban         String?
+  isOpen       Boolean             @default(true)
+  balanceCents Int                 @default(0)
+  payments     RentalPaymentLink[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([tenantId])
+}
+
+model RentalFiscalDocument {
+  id              String              @id @default(cuid())
+  tenantId        String              @default("ear-core")
+  series          String // F | R | T | P | PF | CN | SCN | CT
+  docNumber       String
+  customerName    String
+  customerNif     String?
+  eventId         String?
+  issuedAt        DateTime            @default(now())
+  netCents        Int
+  taxCents        Int
+  retentionCents  Int                 @default(0)
+  grossCents      Int
+  taxKind         String              @default("IVA_21")
+  status          String              @default("DRAFT") // DRAFT | VALIDATED | RECTIFIED | CANCELLED
+  rectifiesDocId  String?
+  verifactuStatus String              @default("PENDING") // PENDING | QUEUED | SUBMITTED
+  outboxEventId   String?
+  payments        RentalPaymentLink[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@unique([tenantId, docNumber])
+  @@index([tenantId])
+  @@index([tenantId, series, issuedAt])
+}
+
+model RentalPaymentLink {
+  id                String                @id @default(cuid())
+  tenantId          String                @default("ear-core")
+  treasuryAccountId String?
+  fiscalDocumentId  String?
+  eventId           String?
+  amountCents       Int
+  method            String                @default("TRANSFER") // TRANSFER | CARD | SEPA | CASH | BIZUM
+  paidAt            DateTime              @default(now())
+  reference         String?
+  treasuryAccount   TreasuryAccount?      @relation(fields: [treasuryAccountId], references: [id], onDelete: SetNull)
+  fiscalDocument    RentalFiscalDocument? @relation(fields: [fiscalDocumentId], references: [id], onDelete: SetNull)
+  createdAt         DateTime              @default(now())
+
+  @@index([tenantId])
+  @@index([tenantId, paidAt])
+}
+
+model FiscalPeriodLock {
+  id            String   @id @default(cuid())
+  tenantId      String   @unique
+  lockedUntil   DateTime
+  lockedByEmail String?
+  notes         String?
+  updatedAt     DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model RentalPortalConfig {
+  id                      String   @id @default(cuid())
+  tenantId                String   @unique
+  visibleSectionsJson     Json
+  onlinePaymentsEnabled   Boolean  @default(true)
+  digitalSignatureEnabled Boolean  @default(true)
+  digitalWaybillEnabled   Boolean  @default(true)
+  brandAccentHex          String   @default("#E5412D")
+  welcomeHeadline         String?
+  updatedAt               DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+// ==========================================
 // RFC-OPS-1 · ALMACÉN QR, KITS, RESERVAS,
 // INCIDENCIAS Y SUBALQUILERES (CÉNTIMOS INT)
 // ==========================================
