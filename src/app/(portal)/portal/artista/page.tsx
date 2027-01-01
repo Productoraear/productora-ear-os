@@ -23,6 +23,8 @@ import {
 import ArtistPlatformCockpit from '@/components/artists/ArtistPlatformCockpit';
 import ArtistNotificationPreferences from '@/components/artists/ArtistNotificationPreferences';
 import ArtistMediaUploader from '@/components/artists/ArtistMediaUploader';
+import Artist360ControlHub from '@/components/artists/Artist360ControlHub';
+import { EdwinArtistRoyalties } from '@/features/artists/ui/EdwinArtistRoyalties';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
@@ -416,6 +418,10 @@ export default function ArtistPortalHubPage() {
                 </p>
               </div>
             </div>
+
+            <div className="pt-4">
+              <EdwinArtistRoyalties />
+            </div>
           </div>
         )}
 
@@ -424,6 +430,10 @@ export default function ArtistPortalHubPage() {
             <ArtistNotificationPreferences />
           </div>
         )}
+
+        <section className="space-y-4">
+          <Artist360ControlHub />
+        </section>
 
       </div>
     </main>

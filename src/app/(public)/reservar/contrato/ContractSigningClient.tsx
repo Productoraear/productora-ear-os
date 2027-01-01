@@ -15,6 +15,7 @@ import {
     AlertCircle,
 } from 'lucide-react';
 import { DigitalSignaturePad, SignatureData } from '@/components/booking/DigitalSignaturePad';
+import { DigitalSignatureModal } from '@/features/contracts/ui/DigitalSignatureModal';
 import {
     DEPOSITO_STRIPE_EUR,
     VAT_RATE,
@@ -88,6 +89,7 @@ export function ContractSigningClient({
     const depositDeducted = Math.max(DEPOSITO_STRIPE_EUR, Math.round(rawDeposit * 100) / 100);
     const depositCents = Math.round(depositDeducted * 100);
     const remainingToPay = Math.max(0, totalCents - depositCents) / 100;
+    const [showSignatureModal, setShowSignatureModal] = useState(false);
     const providerConfirmed = initial.providerConfirmed === true;
 
     const artistCents = Math.round(baseCents * SPLIT_SOBERANO.artista);
@@ -423,7 +425,14 @@ export function ContractSigningClient({
                             </label>
                         </div>
 
-                        <div className="flex justify-end">
+                        <div className="flex flex-wrap items-center justify-end gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setShowSignatureModal(true)}
+                                className="px-5 py-3 rounded-xl font-semibold text-xs border border-white/20 bg-white/5 text-white hover:border-[#FFEEC8] hover:text-[#FFEEC8] transition-colors cursor-pointer"
+                            >
+                                Abrir firma manuscrita
+                            </button>
                             <button
                                 type="button"
                                 onClick={handleSealContract}
@@ -434,6 +443,16 @@ export function ContractSigningClient({
                                 Sellar Contrato y Confirmar Convocatoria
                             </button>
                         </div>
+                        <DigitalSignatureModal
+                            isOpen={showSignatureModal}
+                            onClose={() => setShowSignatureModal(false)}
+                            quoteHash={requestId}
+                            serviceName={providerName}
+                            totalAmount={totalCents / 100}
+                            eventDate={eventDate}
+                            location={eventCity}
+                            initialName={clientName}
+                        />
                     </div>
                 ) : (
                     /* Confirmación formal del contrato sellado */

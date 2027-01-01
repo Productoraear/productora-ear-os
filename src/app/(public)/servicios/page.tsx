@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Car, Heart, Music, ShieldCheck, Sparkles, Users } from 'lucide-react';
-import { prisma } from '@/lib/prisma';
+import { listKitsWithAvailability } from '@/modules/rental-erp/inventory-service';
 import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import {
   CENTRALITA_EAR_OS,
@@ -33,20 +33,21 @@ export const metadata: Metadata = {
 
 async function loadEarCoreKitsSafe(): Promise<EarCoreKitDTO[]> {
   try {
-    const rows = await prisma.equipmentKit.findMany({
-      where: { tenantId: 'ear-core', isActive: true },
-      include: { _count: { select: { items: true } } },
-      orderBy: { name: 'asc' },
-      take: 12,
-    });
-    return rows.map((row) => ({
-      id: row.id,
-      code: row.code,
-      name: row.name,
-      description: row.description,
-      dailyCents: row.dailyCents,
-      componentsCount: row._count.items,
-    }));
+    const startsAt = new Date(Date.now() + 7 * 86_400_000);
+    const endsAt = new Date(startsAt.getTime() + 86_400_000);
+    const rows = await listKitsWithAvailability(startsAt, endsAt, 'ear-core');
+    return rows
+      .filter((row) => row.isActive)
+      .slice(0, 12)
+      .map((row) => ({
+        id: row.id,
+        code: row.code,
+        name: row.name,
+        description: row.description,
+        dailyCents: row.dailyCents,
+        componentsCount: row.items.length,
+        availableKits: row.availability.maxAvailableKits,
+      }));
   } catch {
     return [];
   }

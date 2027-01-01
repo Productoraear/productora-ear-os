@@ -1,109 +1,92 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { Brain, Heart, Shield, Globe, ArrowRight, FileText, Landmark } from "lucide-react";
-import Link from "next/link";
-import { ROUTES } from "@/lib/routes";
-import PublicFooter from "@/app/components/public/PublicFooter";
-import { SubPageNavigation } from "@/app/components/public/SubPageNavigation";
+import React from 'react';
+import Link from 'next/link';
+import { ArrowRight, Brain, Heart, Landmark } from 'lucide-react';
+import { ROUTES } from '@/lib/routes';
+import { TARIFA_BASE_SOLISTA_EUR } from '@/lib/constants/ear-os-ssot';
+import { VimumeClinicalPortal } from '@/components/vimume/VimumeClinicalPortal';
+import VimumeFiscalCertificateModal from '@/components/vimume/VimumeFiscalCertificateModal';
 
-const sections = [
-  // ... (keep sections as they were)
+const PILLARS = [
   {
-    title: "Memoria e Identidad",
-    id: "identidad",
+    title: 'Memoria e Identidad',
     icon: Landmark,
-    content: "VIMUME nace como una respuesta a la erosión de la identidad en procesos de envejecimiento. No tratamos síntomas; preservamos la historia viva de las personas a través de su mapa sonoro emocional.",
-    subtopics: ["Genealogía del Proyecto", "Valores Fundacionales", "Compromiso Ético"]
+    content:
+      'Preservamos la historia viva de cada residente a través de su mapa sonoro y canciones significativas.',
   },
   {
-    title: "Marco Científico",
-    id: "ciencia",
+    title: 'Marco Científico',
     icon: Brain,
-    content: "Basado en principios de neuropsicología y musicoterapia avanzada. Nuestra intervención se apoya en la plasticidad neuronal y la evocación de recuerdos a largo plazo mediante estímulos auditivos de alta fidelidad.",
-    subtopics: ["Investigación Clínica", "Publicaciones Relacionadas", "Validación Académica"]
+    content:
+      'Intervenciones basadas en neuropsicología y estimulación auditiva calibrada para entornos sociosanitarios.',
   },
   {
-    title: "Relación Humana",
-    id: "humana",
+    title: 'Relación Humana',
     icon: Heart,
-    content: "El centro de nuestra arquitectura es el vínculo. El protocolo asegura una interacción digna, respetuosa y profesional, eliminando la infantilización habitual en el trato sociosanitario.",
-    subtopics: ["Protocolo de Acompañamiento", "Formación de Interventores", "Impacto Familiar"]
-  }
-];
+    content:
+      'Acompañamiento digno, cercano y profesional junto a familias, equipos médicos y residencias.',
+  },
+] as const;
 
-export default function FundacionPage() {
+export default function FundacionPage(): React.JSX.Element {
   return (
-    <main className="bg-black text-white min-h-screen">
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FFEEC8]/5 blur-[150px] rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-8"
-          >
-            <span className="text-[#FFEEC8] text-[10px] font-black uppercase tracking-[0.5em] block">VIMUME • FUNDACIÓN</span>
-            <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter uppercase leading-[0.8] max-w-4xl">
-              El Fundamento de la <br /> <span className="text-[#FFEEC8]">Dignidad Sonora</span>
-            </h1>
-            <p className="text-white/40 text-xl max-w-2xl leading-relaxed italic">
-              "Una infraestructura dedicada a la preservación del legado humano y la salud emocional mediante la excelencia técnica."
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Grid de Navegación Profunda */}
-      <section className="py-32 px-6 border-t border-white/5 bg-white/[0.01]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {sections.map((s, i) => (
-            <motion.div
-              key={s.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="glass-panel p-12 rounded-[3rem] border-white/5 flex flex-col gap-8 group hover:border-[#FFEEC8]/30 transition-all"
+    <main className="spector-root min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609] pt-24 pb-24 px-5 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl space-y-12">
+        <header className="space-y-4 border-b border-black/10 pb-8 max-w-4xl">
+          <p className="spector-mono text-[11px] uppercase tracking-[0.12em] text-[#E5412D]">
+            VIMUME · Fundación e Impacto Social
+          </p>
+          <h1 className="text-[36px] sm:text-[54px] font-semibold leading-[1.0] tracking-[-0.04em] text-[#050609]">
+            El fundamento de la <span className="text-[#E5412D]">dignidad sonora</span>.
+          </h1>
+          <p className="text-base sm:text-lg text-[#050609]/75 max-w-2xl">
+            Financiada en parte con el 10 % de cada contratación de Productora EAR y abierta a mecenazgo con deducción fiscal Ley 49/2002 (Modelo 182 AEAT).
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <VimumeFiscalCertificateModal
+              triggerLabel="Emitir certificado fiscal (Modelo 182)"
+              initialAmount={TARIFA_BASE_SOLISTA_EUR}
+              centerName="Fundación VIMUME"
+            />
+            <Link
+              href={ROUTES.blogInvestigacion}
+              className="spector-mono inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-4 py-2 text-xs uppercase tracking-[0.06em] text-[#050609] hover:border-[#E5412D] hover:text-[#E5412D]"
             >
-              <div className="w-16 h-16 rounded-2xl bg-[#FFEEC8]/5 flex items-center justify-center text-[#FFEEC8]">
-                <s.icon size={32} />
-              </div>
-              <h2 className="text-3xl font-black uppercase tracking-tighter italic">{s.title}</h2>
-              <p className="text-white/40 text-sm leading-relaxed italic">"{s.content}"</p>
-              
-              <div className="space-y-4 pt-8 border-t border-white/5">
-                <p className="text-[9px] font-black uppercase tracking-widest text-[#FFEEC8]/60">Áreas de profundización:</p>
-                <div className="flex flex-col gap-3">
-                  {s.subtopics.map(sub => (
-                    <Link 
-                      key={sub} 
-                      href={ROUTES.blogInvestigacion}
-                      className="flex items-center justify-between text-[10px] font-black uppercase tracking-widest text-white/30 hover:text-white transition-all group/link"
-                    >
-                      {sub} <ArrowRight size={12} className="opacity-0 group-hover/link:opacity-100 -translate-x-2 group-hover/link:translate-x-0 transition-all" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+              <span>Ver investigación</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </header>
 
-      {/* 🧬 PROFUNDIZACIÓN & NAVEGACIÓN */}
-      <SubPageNavigation 
-        relatedLinks={[
-          { label: "Metodología", title: "Protocolo Operativo VIMUME", href: ROUTES.protocolo },
-          { label: "Trayectoria", title: "Edwin Agudelo Dossier", href: ROUTES.dossier },
-          { label: "Evidencia", title: "Casos de Éxito & Blog", href: ROUTES.blog }
-        ]}
-        nextStep={{
-          label: "Consultar Alianza",
-          title: "La autoridad nace del rigor científico. ¿Desea integrar VIMUME en su institución?",
-          href: ROUTES.contacto
-        }}
-      />
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {PILLARS.map((p) => {
+            const Icon = p.icon;
+            return (
+              <article
+                key={p.title}
+                className="rounded-[2px] border border-black/12 bg-[#F9F9F9] p-6 space-y-3"
+              >
+                <Icon className="h-5 w-5 text-[#E5412D]" aria-hidden="true" />
+                <h2 className="text-xl font-semibold text-[#050609]">{p.title}</h2>
+                <p className="text-sm leading-relaxed text-[#050609]/75">{p.content}</p>
+              </article>
+            );
+          })}
+        </section>
+
+        <section className="rounded-[2px] border border-black/12 bg-[#FFFFFF] p-4 sm:p-6 space-y-4">
+          <div className="border-b border-black/10 pb-3">
+            <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
+              Portal clínico y simulador fiscal
+            </p>
+            <h2 className="text-2xl font-semibold text-[#050609]">
+              Colaboración, mecenazgo e impacto verificable
+            </h2>
+          </div>
+          <VimumeClinicalPortal />
+        </section>
+      </div>
     </main>
   );
 }

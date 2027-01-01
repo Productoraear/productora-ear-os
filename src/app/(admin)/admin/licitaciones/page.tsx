@@ -34,6 +34,7 @@ import {
   executeEidasContract,
   type MultiRailExecutionResult,
 } from '@/lib/compiler/multi-rail-execution';
+import { B2GTenderFeedCard } from '@/components/admin/B2GTenderFeedCard';
 
 /* ========================================================================== */
 /* CONTRATO DE DATOS ZOD ESTRICTO (NIVEL 5)                                   */
@@ -600,6 +601,12 @@ export default function LicitacionesAdminCatminPage(): ReactNode {
             onTriggerFacturae={handleTriggerFacturae}
             onTriggerEidas={handleTriggerEidas}
           />
+        </Suspense>
+      </ErrorBoundary>
+
+      <ErrorBoundary label="Feed-Licitaciones-B2G">
+        <Suspense fallback={<ListSkeleton />}>
+          <B2GTenderFeedCard />
         </Suspense>
       </ErrorBoundary>
 

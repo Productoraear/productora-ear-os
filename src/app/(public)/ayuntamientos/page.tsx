@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { B2GMunicipalFastTrackPortal } from '@/components/b2g/B2GMunicipalFastTrackPortal';
+import TownhallInstitutionalFastTrack from '@/components/b2g/TownhallInstitutionalFastTrack';
 import {
   Building2,
   ShieldCheck,
@@ -44,9 +45,9 @@ export default function AyuntamientosB2GPage() {
   const whatsappText = 'Hola Productora EAR, solicito pliego técnico y propuesta de contrato menor Art. 118 LCSP para nuestro municipio.';
 
   return (
-    <div className="spector-root pt-24 min-h-screen w-full overflow-x-clip bg-[#050609] text-[#F2F2F2]">
+    <div className="spector-root pt-20 sm:pt-24 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <SpectorNavbar activePath="/ayuntamientos" />
-      <main className="w-full overflow-x-clip bg-[#050609] text-[#F2F2F2] pt-10 pb-24 px-4 md:px-8">
+      <main className="w-full overflow-x-clip bg-[#FFFFFF] text-[#050609] pt-8 pb-20 px-4 md:px-8">
         <B2GFaqJsonLd />
         <script
           type="application/ld+json"
@@ -288,8 +289,11 @@ export default function AyuntamientosB2GPage() {
           </div>
 
           {/* COMPONENTE PRINCIPAL UNIFICADO: FAST-TRACK B2G & GENERADOR DE MEMORIAS */}
-          <section id="fast-track" className="scroll-mt-24">
+          <section id="fast-track" className="scroll-mt-24 space-y-8">
             <B2GMunicipalFastTrackPortal />
+            <div className="rounded-[2px] border border-black/12 bg-[#F9F9F9] p-4 sm:p-6">
+              <TownhallInstitutionalFastTrack />
+            </div>
           </section>
 
         </div>

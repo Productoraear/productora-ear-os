@@ -35,6 +35,7 @@ export interface EarCoreKitDTO {
   readonly description: string | null;
   readonly dailyCents: number;
   readonly componentsCount: number;
+  readonly availableKits?: number;
 }
 
 interface ServicePack {
@@ -581,7 +582,7 @@ export function ServiciosCatalogPacks({
                           {kit.code}
                         </span>
                         <span className="spector-mono rounded-[2px] border border-black/10 bg-[#F9F9F9] px-2 py-0.5 text-[10px] uppercase text-[#050609]/70">
-                          {kit.componentsCount} componentes
+                          {kit.componentsCount} comp.{typeof kit.availableKits === 'number' ? ` · ${kit.availableKits} disp.` : ''}
                         </span>
                       </div>
                       <h3 className="text-lg font-semibold text-[#050609]">{kit.name}</h3>

@@ -2,8 +2,6 @@
 
 import * as React from 'react';
 import { Command } from 'cmdk';
-import { loadStripe } from '@stripe/stripe-js';
-import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { usePathname } from 'next/navigation';
 import { Sparkles, Bot, Zap, Loader2, MessageSquare, ArrowRight, RotateCcw, Send, Link2, X } from 'lucide-react';
 import { MAX_HISTORY_TURNS } from '@/lib/agents/consultationTypes';
@@ -14,12 +12,7 @@ import type {
   ConversationTurn,
 } from '@/lib/agents/consultationTypes';
 
-// Initialize Stripe (uses public key)
-// 🔒 FAIL-CLOSED STRIPE CLIENT (BLINDAJE SESSION_SECRET P0): sin public key real, no hay cliente Stripe.
-const STRIPE_PUBLIC_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
-const stripePromise = STRIPE_PUBLIC_KEY && STRIPE_PUBLIC_KEY !== 'pk_test_placeholder'
-  ? loadStripe(STRIPE_PUBLIC_KEY)
-  : null;
+// Stripe Checkout 100 % server-side redirect (0 JS de Stripe en cliente).
 
 /* ─── Memoria del hilo (multi-turno persistente) ────────────────────────────
  * El cliente puede cerrar la pestaña y volver horas después: la conversación
@@ -114,89 +107,9 @@ function loadPersistedThread(): PersistedThread | null {
   }
 }
 
-interface StripeCheckoutFormProps {
-  clientSecret: string;
-  onSuccess: () => void;
-}
-
-function StripeCheckoutForm({ onSuccess }: StripeCheckoutFormProps): React.JSX.Element {
-  const stripe = useStripe();
-  const elements = useElements();
-  const [error, setError] = React.useState<string | null>(null);
-  const [isProcessing, setIsProcessing] = React.useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
-    e.preventDefault();
-    if (!stripe || !elements) return;
-
-    setIsProcessing(true);
-    const { error: submitError } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: `${window.location.origin}/success`,
-      },
-      redirect: 'if_required',
-    });
-
-    if (submitError) {
-      setError(submitError.message || 'Payment failed');
-      setIsProcessing(false);
-    } else {
-      onSuccess();
-    }
-  };
-
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className="p-4 bg-black/50 rounded-lg border border-[#BDBAB3]/30 mt-4"
-      aria-label="Formulario de reserva y bloqueo de fecha"
-      role="form"
-      noValidate
-    >
-      <h3
-        id="stripe-checkout-heading"
-        className="text-[#FFEEC8] mb-4 text-sm uppercase tracking-widest font-bold"
-      >
-        Reserva &amp; Bloqueo ({DEPOSITO_STRIPE_EUR} €)
-      </h3>
-      <div
-        className="bg-white p-3 rounded-md mb-4"
-        role="group"
-        aria-label="Datos de pago seguros"
-        aria-describedby="stripe-checkout-heading"
-      >
-        <PaymentElement />
-      </div>
-      {error && (
-        <div
-          role="alert"
-          aria-live="assertive"
-          aria-atomic="true"
-          className="text-[#FF455B] text-xs mb-4"
-        >
-          {error}
-        </div>
-      )}
-      <button
-        type="submit"
-        disabled={isProcessing || !stripe || !elements}
-        aria-label={isProcessing ? 'Procesando pago de reserva' : 'Confirmar reserva por 100 euros'}
-        aria-busy={isProcessing}
-        aria-disabled={isProcessing || !stripe || !elements}
-        className="w-full bg-[#BDBAB3] text-white py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-[#BDBAB3]/80 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEEC8] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-      >
-        {isProcessing ? 'Procesando...' : 'Confirmar Reserva'}
-      </button>
-    </form>
-  );
-}
-
 export function EarConcierge(): React.JSX.Element {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
-  const [clientSecret, setClientSecret] = React.useState<string | null>(null);
-  const [isFetchingSecret, setIsFetchingSecret] = React.useState(false);
   const [isAskingAi, setIsAskingAi] = React.useState(false);
   const [aiModelUsed, setAiModelUsed] = React.useState<string | null>(null);
   // 🧠 Memoria real del hilo: sustituye al parpadeo de una única respuesta.
@@ -314,7 +227,6 @@ export function EarConcierge(): React.JSX.Element {
     setMessages([]);
     setConsultation(null);
     setAiModelUsed(null);
-    setClientSecret(null);
     setQuery('');
     try {
       window.localStorage.removeItem(THREAD_STORAGE_KEY);
@@ -374,26 +286,7 @@ export function EarConcierge(): React.JSX.Element {
     placeholder = 'Solicitar dossier clínico VIMUME...';
   }
 
-  // Predictive Inference (Zero-Lag)
-  // If user types 'reservar', trigger Stripe PaymentIntent fetch
-  React.useEffect(() => {
-    if (query.toLowerCase().includes('reservar') && !clientSecret && !isFetchingSecret) {
-      setIsFetchingSecret(true);
-      fetch('/api/astra/payment-intent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount: DEPOSITO_STRIPE_EUR, concept: 'Reserva vía Concierge' }),
-      })
-        .then((res) => res.json() as Promise<{ clientSecret?: string }>)
-        .then((data) => {
-          if (data.clientSecret) {
-            setClientSecret(data.clientSecret);
-          }
-          setIsFetchingSecret(false);
-        })
-        .catch(() => setIsFetchingSecret(false));
-    }
-  }, [query, clientSecret, isFetchingSecret]);
+  // Stripe Checkout opera 100 % mediante redirección en servidor (/presupuesto).
 
   /** Último turno del hilo (para mostrar las acciones de cierre junto a la respuesta). */
   const lastTurn: ChatTurn | null =
@@ -567,10 +460,10 @@ export function EarConcierge(): React.JSX.Element {
             aria-live="polite"
             aria-atomic="true"
           >
-            {isFetchingSecret ? 'Invocando motor transaccional...' : 'El Oráculo está analizando tu petición.'}
+            El Oráculo está analizando tu petición.
           </Command.Empty>
 
-          {!clientSecret && query.length > 0 && !query.toLowerCase().includes('reservar') && (
+          {query.length > 0 && !query.toLowerCase().includes('reservar') && (
             <Command.Group
               heading="Acciones Sugeridas"
               className="text-[#FFEEC8] text-xs px-2 py-3 uppercase tracking-widest"
@@ -606,25 +499,25 @@ export function EarConcierge(): React.JSX.Element {
             </Command.Group>
           )}
 
-          {/* Checkout Inyectado */}
-          {clientSecret && (
+          {/* Redirección segura a Checkout server-side (0 Stripe.js en cliente) */}
+          {query.toLowerCase().includes('reservar') && (
             <div
-              className="p-2 animate-in fade-in zoom-in duration-300"
+              className="p-4 bg-black/50 rounded-lg border border-[#BDBAB3]/30 mt-2 space-y-3"
               role="region"
-              aria-label="Módulo de pago seguro Stripe"
+              aria-label="Reserva segura en servidor"
             >
-              <Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: 'night' } }}>
-                <StripeCheckoutForm
-                  clientSecret={clientSecret}
-                  onSuccess={() => {
-                    setQuery('');
-                    setClientSecret(null);
-                    setOpen(false);
-                    // trigger success redirect or animation
-                    window.location.href = '/success?source=concierge';
-                  }}
-                />
-              </Elements>
+              <p className="text-xs text-[#FFEEC8] uppercase tracking-wider font-bold">
+                Reserva &amp; Bloqueo ({DEPOSITO_STRIPE_EUR} €)
+              </p>
+              <p className="text-xs text-white/75">
+                Completa tu fecha y confirma mediante redirección segura de pago en servidor.
+              </p>
+              <a
+                href="/presupuesto"
+                className="inline-flex w-full items-center justify-center rounded-md bg-[#E5412D] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#c83523]"
+              >
+                Continuar a presupuesto y reserva →
+              </a>
             </div>
           )}
         </Command.List>

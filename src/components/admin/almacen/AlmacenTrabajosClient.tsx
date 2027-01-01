@@ -16,6 +16,7 @@ import {
   RentalPrintableDocumentModal,
   type PrintableDocumentData,
 } from '@/components/admin/almacen/RentalPrintableDocumentModal';
+import { DigitalSignatureModal } from '@/features/contracts/ui/DigitalSignatureModal';
 
 export interface OrderLineDto {
   readonly id: string;
@@ -316,6 +317,7 @@ export function AlmacenTrabajosClient({
   const [profitLayer, setProfitLayer] = useState<'virtual' | 'prevista' | 'real'>('virtual');
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [signModalOpen, setSignModalOpen] = useState(false);
   const [printDoc, setPrintDoc] = useState<PrintableDocumentData | null>(null);
 
   // Form nuevo trabajo
@@ -1556,6 +1558,25 @@ export function AlmacenTrabajosClient({
           onClose={() => setPrintDoc(null)}
         />
       ) : null}
+
+      <div className="flex justify-end px-4 pb-6">
+        <button
+          type="button"
+          onClick={() => setSignModalOpen(true)}
+          className="cursor-pointer rounded-[2px] border border-black/15 bg-[#FFFFFF] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-[#050609] hover:border-[#E5412D] hover:text-[#E5412D]"
+        >
+          Firmar contrato manuscrito
+        </button>
+      </div>
+
+      <DigitalSignatureModal
+        isOpen={signModalOpen}
+        onClose={() => setSignModalOpen(false)}
+        quoteHash={selectedOrder?.orderNumber ?? selectedOrder?.id ?? 'ERP-CONTRACT'}
+        serviceName={selectedOrder ? `Trabajo ${selectedOrder.orderNumber} · ${selectedOrder.customerName}` : 'Contrato ERP Productora EAR'}
+        totalAmount={(selectedOrder?.grossCents ?? 0) / 100}
+        eventDate={new Date().toISOString().slice(0, 10)}
+      />
     </div>
   );
 }

@@ -25,6 +25,7 @@ import {
   SPLIT_SOBERANO
 } from '@/lib/constants/ear-os-ssot';
 import { maskPhoneForDisplay } from '@/lib/providers/contact-gate';
+import { ProviderAcquisitionShowcase } from '@/components/providers/ProviderAcquisitionShowcase';
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}`;
 
@@ -341,6 +342,7 @@ function ReclamarPerfilContent() {
         )}
 
       </div>
+      <ProviderAcquisitionShowcase />
     </div>
   );
 }

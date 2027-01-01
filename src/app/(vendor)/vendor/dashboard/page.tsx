@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { CheckCircle2, Clock, Euro, ShieldCheck } from 'lucide-react';
 
 import LeadsPipeline, { type PipelineLead } from '@/components/vendor/LeadsPipeline';
+import B2bQuoteSimulator from '@/components/vendor/B2bQuoteSimulator';
 import type { VendorBookingStatus } from '@/lib/vendor/vendorCrmTypes';
 import { respondToBookingAction } from '../actions';
 
@@ -166,6 +167,13 @@ export default function VendorDashboardPage() {
           ) : (
             <LeadsPipeline leads={pipelineLeads} onRespond={handleRespond} />
           )}
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-syne font-bold text-white">Simulador de Cotización B2B</h2>
+          <div className="rounded-2xl border border-white/10 bg-[#050508] p-4 sm:p-6">
+            <B2bQuoteSimulator />
+          </div>
         </section>
       </section>
     </main>

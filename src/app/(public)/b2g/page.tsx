@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import B2GInstitutionalPortal from '@/components/b2g/B2GInstitutionalPortal';
+import TownhallInstitutionalFastTrack from '@/components/b2g/TownhallInstitutionalFastTrack';
 import {
   TARIFA_BASE_SOLISTA_EUR,
   DEPOSITO_STRIPE_EUR,
@@ -149,6 +150,11 @@ export default function B2GPage() {
         <div className="bg-[#050609] text-[#F2F2F2]">
           <B2GInstitutionalPortal />
         </div>
+        <section className="mx-auto w-full max-w-[1440px] px-5 pt-10 md:px-10">
+          <div className="rounded-[2px] border border-black/12 bg-[#F9F9F9] p-4 sm:p-6">
+            <TownhallInstitutionalFastTrack />
+          </div>
+        </section>
 
         <section id="tarifas-face" className="mx-auto w-full max-w-[1440px] px-5 py-16 md:px-10 space-y-6 bg-[#FFFFFF] text-[#262A2D]">
           <SceneRule

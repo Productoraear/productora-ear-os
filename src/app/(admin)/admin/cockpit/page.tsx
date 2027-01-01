@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CeoCockpitHub from '@/components/admin/CeoCockpitHub';
+import { B2GTenderFeedCard } from '@/components/admin/B2GTenderFeedCard';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -13,8 +14,9 @@ export const metadata: Metadata = {
 
 export default function CeoCockpitPage() {
   return (
-    <div className="mx-auto max-w-6xl pb-16">
+    <div className="mx-auto max-w-6xl space-y-6 pb-16">
       <CeoCockpitHub />
+      <B2GTenderFeedCard />
     </div>
   );
 }

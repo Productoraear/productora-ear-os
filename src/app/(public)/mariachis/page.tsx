@@ -1,38 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  CheckCircle2,
-  CreditCard,
-  FileCheck2,
-  MapPin,
-  MessageCircle,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import { buildCanonicalMetadata } from '@/lib/seo/metadata-builder';
 import {
   CENTRALITA_EAR_OS,
   DEPOSITO_STRIPE_EUR,
   SOLISTA_KM_INCLUIDOS,
   TARIFA_BASE_SOLISTA_EUR,
-  TARIFA_ESTANDAR_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
 import { MARIACHI_FAQS } from '@/lib/constants/mariachi-faqs';
-import { SpectorClients3D } from '@/components/spector/SpectorClients3D';
 import { SpectorMonoBadge } from '@/components/spector/SpectorMonoBadge';
 import { SpectorOdometer } from '@/components/spector/SpectorOdometer';
-import { SpectorProcess0123 } from '@/components/spector/SpectorProcess0123';
-import { SpectorReveal } from '@/components/spector/SpectorReveal';
-import { SpectorStickySplit } from '@/components/spector/SpectorStickySplit';
 import { VarenoFocusMedia } from '@/components/ui/VarenoFocusCard';
-import { MariachiActProgressNav } from '@/components/mariachi/MariachiActProgressNav';
 import { MariachiCopyPhoneButton } from '@/components/mariachi/MariachiCopyPhoneButton';
+import { MariachiUberTinderHub } from '@/components/mariachi/MariachiUberTinderHub';
 import MariachiPricingPacks from '@/components/mariachi/MariachiPricingPacks';
-import { MariachiRepertoirePanel } from '@/components/mariachi/MariachiRepertoirePanel';
 import MariachiReviews from '@/components/mariachi/MariachiReviews';
 import MariachiFaqSection from '@/components/mariachi/MariachiFaqSection';
-import MariachiLandingDirectory from '@/components/mariachi/MariachiLandingDirectory';
 import MariachiCtaLink from '@/components/mariachis/MariachiCtaLink';
 
 const CANONICAL_URL = 'https://www.productoraear.com/mariachis';
@@ -53,56 +38,6 @@ export const metadata: Metadata = {
   },
 };
 
-const GUARANTEE_CARDS: ReadonlyArray<{
-  readonly code: string;
-  readonly title: string;
-  readonly body: string;
-}> = [
-  {
-    code: '01 /',
-    title: 'Precio claro antes de pagar',
-    body: `Solista desde ${TARIFA_BASE_SOLISTA_EUR} € con cupón (${TARIFA_ESTANDAR_SOLISTA_EUR} € estándar) y ${SOLISTA_KM_INCLUIDOS} km incluidos. El desplazamiento adicional se calcula siempre antes de confirmar.`,
-  },
-  {
-    code: '02 /',
-    title: `Fianza de ${DEPOSITO_STRIPE_EUR} € 100 % deducible`,
-    body: `Bloqueas tu fecha de forma segura en Stripe con ${DEPOSITO_STRIPE_EUR} € que se descuentan íntegramente del importe final el día del evento. Cero sobrecostes ocultos.`,
-  },
-  {
-    code: '03 /',
-    title: 'Factura oficial y Seguro RC',
-    body: 'Contratación con respaldo jurídico, facturación legal en España y seguro de responsabilidad civil para fincas, restaurantes, empresas y ayuntamientos.',
-  },
-  {
-    code: '04 /',
-    title: 'Centralita humana en toda España',
-    body: `Un equipo real coordina horarios, repertorio y accesos desde el primer mensaje hasta el último aplauso en el ${CENTRALITA_EAR_OS}.`,
-  },
-];
-
-const PROCESS_STEPS = [
-  {
-    num: '01 /',
-    title: 'Elige tu formato y fecha',
-    body: 'Selecciona el pack que encaja con tu celebración o añádelo a tu evento como en una tienda online.',
-  },
-  {
-    num: '02 /',
-    title: 'Desglose exacto sin sorpresas',
-    body: `Confirmamos provincia, duración y desplazamiento con ${SOLISTA_KM_INCLUIDOS} km incluidos antes de comprometer tu fecha.`,
-  },
-  {
-    num: '03 /',
-    title: `Bloqueo protegido (${DEPOSITO_STRIPE_EUR} €)`,
-    body: `Tu fianza se paga en Stripe y se descuenta íntegramente del total. Recibes confirmación y repertorio al instante.`,
-  },
-  {
-    num: '04 /',
-    title: 'Llegada puntual y show en directo',
-    body: 'Vestuario de gran gala, sonido calibrado al espacio y acompañamiento directo hasta el final del concierto.',
-  },
-] as const;
-
 export default function MariachisPage(): React.JSX.Element {
   const jsonLdData = {
     '@context': 'https://schema.org',
@@ -112,30 +47,14 @@ export default function MariachisPage(): React.JSX.Element {
         '@id': `${CANONICAL_URL}/#website`,
         url: CANONICAL_URL,
         name: 'Mariachis en España — Productora EAR',
-        publisher: { '@id': 'https://www.productoraear.com/#organization' },
       },
       {
         '@type': 'MusicGroup',
         '@id': `${CANONICAL_URL}/#mariachi-gala-edwin-agudelo`,
         name: 'Mariachi de Gala Edwin Agudelo',
-        genre: ['Mariachi', 'Ranchera', 'Bolero Ranchero', 'Música Tradicional Mexicana'],
+        genre: ['Mariachi', 'Ranchera', 'Bolero Ranchero'],
         url: CANONICAL_URL,
-        description:
-          'Agrupación y solista tenor de música mexicana tradicional y contemporánea de gala para bodas, serenatas y festivales.',
         founder: { '@type': 'Person', name: 'Edwin Agudelo' },
-      },
-      {
-        '@type': 'LocalBusiness',
-        '@id': 'https://www.productoraear.com/#organization',
-        name: 'Productora EAR',
-        url: 'https://www.productoraear.com',
-        telephone: `+${WA_DIGITS}`,
-        priceRange: '€€',
-        address: {
-          '@type': 'PostalAddress',
-          addressCountry: 'ES',
-          addressRegion: 'Toledo / Madrid',
-        },
       },
       {
         '@type': 'FAQPage',
@@ -150,88 +69,77 @@ export default function MariachisPage(): React.JSX.Element {
   };
 
   return (
-    <div className="spector-root pt-14 sm:pt-16 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
+    <div className="spector-root pt-16 sm:pt-20 min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
       />
 
-      <MariachiActProgressNav />
-
       <main>
-        {/* ACTO 01 · HERO LUMINOSO 90 % SPECTOR + 10 % VARENO AF LOCK EN FOTOGRAFÍA */}
+        {/* PANTALLA 1 · HERO + SELECTOR RÁPIDO */}
         <section
           id="acto-01"
-          className="relative scroll-mt-28 border-b border-black/10 bg-[#FFFFFF]"
-          data-mariachi-act="01"
+          data-mariachi-screen="1"
+          className="border-b border-black/10 bg-[#FFFFFF] py-10 sm:py-14"
         >
-          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 py-14 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-20">
-            <div className="lg:col-span-7 space-y-7">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <SpectorMonoBadge variant="accent">Acto 01 / Centralita de Artistas</SpectorMonoBadge>
-                <span className="spector-mono inline-flex items-center gap-1.5 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-3 py-1 text-[11px] uppercase tracking-[0.06em] text-[#050609]">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-10">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <SpectorMonoBadge variant="accent">Mariachis de gala · En directo</SpectorMonoBadge>
+                <span className="spector-mono inline-flex items-center gap-1.5 rounded-[2px] border border-black/12 bg-[#F9F9F9] px-3 py-1 text-[11px] uppercase tracking-[0.06em] text-[#050609]">
                   <MapPin className="h-3 w-3 text-[#E5412D]" aria-hidden="true" />
                   52 provincias · España
                 </span>
               </div>
 
-              <h1
-                className="font-semibold tracking-[-0.045em] leading-[1.0] text-[#050609]"
-                style={{ fontSize: 'clamp(40px, 5.6vw, 76px)' }}
-              >
+              <h1 className="text-[36px] sm:text-[52px] lg:text-[64px] font-semibold tracking-[-0.04em] leading-[0.98] text-[#050609]">
                 Mariachis en vivo que convierten tu evento en un recuerdo{' '}
                 <span className="text-[#E5412D]">inolvidable.</span>
               </h1>
 
-              <p className="max-w-2xl text-[17px] leading-[1.6] text-[#52565E] sm:text-[18px]">
-                La centralita de artistas que funciona como un escaparate directo: elige formato, añádelo a tu evento o bloquea tu fecha con{' '}
-                <strong className="font-semibold text-[#050609]">{DEPOSITO_STRIPE_EUR} € deducibles</strong> y respaldo real en el{' '}
-                <strong className="font-semibold text-[#050609]">{CENTRALITA_EAR_OS}</strong>.
+              <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#050609]/75">
+                Solista desde <strong className="font-semibold text-[#050609]">{TARIFA_BASE_SOLISTA_EUR} €</strong> ({SOLISTA_KM_INCLUIDOS} km incluidos) o formación completa con vestuario de gran gala y fianza deducible de{' '}
+                <strong className="font-semibold text-[#050609]">{DEPOSITO_STRIPE_EUR} €</strong>.
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/presupuesto?artista=edwin-agudelo"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-6 text-[14px] font-semibold text-[#FFFFFF] transition-colors duration-[280ms] hover:bg-[#c93523]"
+                  className="spector-mono inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] bg-[#E5412D] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] transition-colors hover:bg-[#c93523]"
                 >
                   <span>Calcular presupuesto cerrado</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-
                 <a
-                  href="#acto-02"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[2px] border border-black/20 bg-[#F9F9F9] px-6 text-[14px] font-medium text-[#050609] transition-colors duration-[280ms] hover:border-[#E5412D] hover:text-[#E5412D]"
+                  href="#consola-uber-tinder"
+                  className="spector-mono inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[2px] border border-black/15 bg-[#F9F9F9] px-5 text-xs font-medium uppercase tracking-[0.06em] text-[#050609] transition-colors hover:border-[#E5412D] hover:text-[#E5412D]"
                 >
-                  Ver los 4 packs
+                  Cotizador Uber &amp; Tinder
                 </a>
-
                 <MariachiCopyPhoneButton variant="light" />
               </div>
 
-              <div className="grid grid-cols-2 gap-4 border-t border-black/10 pt-6 sm:grid-cols-3">
+              <div className="flex flex-wrap items-center gap-5 border-t border-black/10 pt-5 text-xs">
                 <div>
-                  <p className="spector-mono text-[22px] text-[#050609] tabular-nums">Desde {TARIFA_BASE_SOLISTA_EUR} €</p>
-                  <p className="text-[12px] text-[#52565E]">Solista ({SOLISTA_KM_INCLUIDOS} km incluidos)</p>
+                  <span className="spector-mono block text-lg font-semibold text-[#050609]">Desde {TARIFA_BASE_SOLISTA_EUR} €</span>
+                  <span className="text-[#050609]/65">{SOLISTA_KM_INCLUIDOS} km incluidos</span>
                 </div>
                 <div>
-                  <p className="spector-mono text-[22px] text-[#050609] tabular-nums">{DEPOSITO_STRIPE_EUR} €</p>
-                  <p className="text-[12px] text-[#52565E]">Fianza 100 % deducible</p>
+                  <span className="spector-mono block text-lg font-semibold text-[#050609]">{DEPOSITO_STRIPE_EUR} €</span>
+                  <span className="text-[#050609]/65">Fianza 100 % deducible</span>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <MariachiCtaLink
-                    href={`https://wa.me/${WA_DIGITS}?text=${encodeURIComponent('Hola Productora EAR, deseo consultar disponibilidad de mariachis.')}`}
-                    channel="whatsapp"
-                    intent="mariachi_hero_wa"
-                    surface="inline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="spector-mono inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.06em] text-[#050609] hover:text-[#E5412D] transition-colors"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
-                    <span>WhatsApp directo</span>
-                  </MariachiCtaLink>
-                  <p className="text-[12px] text-[#52565E]">Respuesta humana rápida</p>
-                </div>
+                <MariachiCtaLink
+                  href={`https://wa.me/${WA_DIGITS}?text=${encodeURIComponent('Hola Productora EAR, deseo consultar disponibilidad de mariachis.')}`}
+                  channel="whatsapp"
+                  intent="mariachi_hero_wa"
+                  surface="inline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="spector-mono inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.06em] text-[#E5412D] hover:underline"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>WhatsApp directo</span>
+                </MariachiCtaLink>
               </div>
             </div>
 
@@ -241,139 +149,94 @@ export default function MariachisPage(): React.JSX.Element {
                   img="/images/banana/mariachi_gala_sunset.jpg"
                   alt="Mariachi de gala en directo al atardecer con Productora EAR"
                   width={960}
-                  height={1120}
+                  height={720}
                   priority
-                  aspectClass="aspect-[4/5]"
+                  aspectClass="aspect-[4/3]"
                   badgeLabel="AF LOCK"
                 />
-                <figcaption className="border-t border-black/10 bg-[#FFFFFF] px-5 py-4">
-                  <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
-                    Dirección Musical · Edwin Agudelo
-                  </p>
-                  <p className="mt-1 text-[14px] text-[#52565E]">
-                    Vestuario de gran gala, sonido calibrado y repertorio a medida para bodas, serenatas y escenarios.
-                  </p>
-                </figcaption>
               </figure>
             </div>
           </div>
         </section>
 
-        {/* ACTO 02 · AUTOSEGMENTACIÓN + ESCALERA TÁCTICA DE 4 PACKS */}
+        {/* PANTALLA 2 · CONSOLA UBER & TINDER + 4 PACKS */}
         <section
-          id="acto-02"
-          className="scroll-mt-28 w-full border-b border-black/10 bg-[#F9F9F9] py-20 text-[#050609] lg:py-24"
-          data-mariachi-act="02"
+          id="consola-uber-tinder"
+          data-mariachi-screen="2"
+          className="scroll-mt-24 border-b border-black/10 bg-[#F9F9F9] py-12 sm:py-16"
         >
-          <div className="mx-auto max-w-[1440px] space-y-12 px-5 sm:px-6 lg:px-10">
-            <SpectorReveal variant="sweep">
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div className="space-y-3">
-                  <p className="spector-mono text-[12px] uppercase tracking-[0.08em] text-[#E5412D]">
-                    Acto 02 / Escalera de Formatos &amp; Carrito Directo
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10 space-y-12">
+            <MariachiUberTinderHub />
+
+            <div className="space-y-6 pt-4 border-t border-black/10">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="spector-mono text-[11px] uppercase tracking-[0.1em] text-[#E5412D]">
+                    Tarifas claras
                   </p>
-                  <h2 className="text-[36px] sm:text-[54px] lg:text-[72px] font-normal leading-[0.98] tracking-[-0.045em] text-[#050609]">
-                    Elige tu formato en un clic
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#050609]">
+                    Los 4 formatos oficiales
                   </h2>
                 </div>
-                <p className="max-w-md text-[16px] leading-[1.55] text-[#52565E]">
-                  Añade el formato a tu evento para combinarlo con DJ, finca o sonido, o bloquea tu fecha directamente con {DEPOSITO_STRIPE_EUR} € deducibles.
-                </p>
+                <Link
+                  href="/reservar/solista"
+                  className="spector-mono text-xs uppercase tracking-[0.06em] text-[#E5412D] hover:underline"
+                >
+                  Reservar solista directo →
+                </Link>
               </div>
-            </SpectorReveal>
-
-            <MariachiPricingPacks />
+              <MariachiPricingPacks />
+            </div>
           </div>
         </section>
 
-        {/* ACTO 03 · REDUCCIÓN TOTAL DE RIESGO (90 % SPECTOR LUMINOSO) */}
-        <section
-          id="acto-03"
-          className="scroll-mt-28 w-full border-b border-black/10 bg-[#FFFFFF] py-20 text-[#050609] lg:py-24"
-          data-mariachi-act="03"
-        >
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
-            <SpectorStickySplit
-              mainClassName="lg:col-span-7"
-              asideClassName="lg:col-span-5"
-              asideFirstOnMobile
-              aside={
-                <div className="rounded-none border border-black/10 bg-[#F9F9F9] space-y-5 p-7 lg:sticky lg:top-32">
-                  <SpectorMonoBadge variant="accent">Acto 03 / Cero Riesgo</SpectorMonoBadge>
-                  <h2 className="text-[32px] sm:text-[42px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#050609]">
-                    Todo claro por escrito antes de mover un solo músico.
-                  </h2>
-                  <p className="text-[16px] leading-[1.6] text-[#52565E]">
-                    Sin comisiones sorpresa, sin teléfonos perdidos y sin improvisaciones el día de tu celebración.
-                  </p>
-                  <div className="space-y-2.5 border-t border-black/10 pt-5 text-[14px] text-[#050609]">
-                    <p className="flex items-center gap-2.5">
-                      <ShieldCheck className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
-                      <span>Pago protegido en Stripe</span>
-                    </p>
-                    <p className="flex items-center gap-2.5">
-                      <CreditCard className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
-                      <span>Fianza de {DEPOSITO_STRIPE_EUR} € deducible al 100 %</span>
-                    </p>
-                    <p className="flex items-center gap-2.5">
-                      <FileCheck2 className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
-                      <span>Factura legal y seguro RC</span>
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <MariachiCopyPhoneButton variant="light" className="w-full" />
-                  </div>
-                </div>
-              }
-              main={
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {GUARANTEE_CARDS.map((card, idx) => (
-                    <SpectorReveal key={card.code} variant="sweep" delayMs={idx * 60}>
-                      <article className="h-full rounded-none border border-black/10 bg-[#FFFFFF] p-6 space-y-3 transition-colors hover:border-[#E5412D]/60">
-                        <span className="spector-mono text-[12px] text-[#E5412D]">{card.code}</span>
-                        <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#050609]">
-                          {card.title}
-                        </h3>
-                        <p className="text-[15px] leading-[1.6] text-[#52565E]">{card.body}</p>
-                        <div className="pt-2 inline-flex items-center gap-1.5 spector-mono text-[11px] uppercase tracking-[0.06em] text-[#050609]">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
-                          <span>Incluido en contrato</span>
-                        </div>
-                      </article>
-                    </SpectorReveal>
-                  ))}
-                </div>
-              }
-            />
-          </div>
-        </section>
+        {/* PANTALLA 3 · PRUEBA SOCIAL + FAQS + CIERRE DIRECTO */}
+        <div data-mariachi-screen="3" className="w-full">
+          <SpectorOdometer
+            metrics={[
+              { key: 'provinces', label: 'Provincias con cobertura', value: 52, suffix: '' },
+              { key: 'solo_floor', label: 'Solista desde', value: TARIFA_BASE_SOLISTA_EUR, suffix: '€' },
+              { key: 'free_km', label: 'Kilómetros incluidos', value: SOLISTA_KM_INCLUIDOS, suffix: 'km' },
+              { key: 'deposit', label: 'Fianza deducible', value: DEPOSITO_STRIPE_EUR, suffix: '€' },
+            ]}
+          />
 
-        <SpectorOdometer
-          metrics={[
-            { key: 'provinces', label: 'Provincias con cobertura', value: 52, suffix: '' },
-            { key: 'solo_floor', label: 'Solista con cupón desde', value: TARIFA_BASE_SOLISTA_EUR, suffix: '€' },
-            { key: 'free_km', label: 'Kilómetros incluidos', value: SOLISTA_KM_INCLUIDOS, suffix: 'km' },
-            { key: 'deposit', label: 'Fianza deducible Stripe', value: DEPOSITO_STRIPE_EUR, suffix: '€' },
-          ]}
-        />
-
-        <SpectorProcess0123
-          eyebrow="Cómo reservamos"
-          heading="EN 4 PASOS"
-          subtitle="Desde la consulta inicial hasta el último aplauso, cada detalle queda cerrado y coordinado."
-          steps={PROCESS_STEPS}
-        />
-
-        {/* ACTO 04 · PRUEBA SOCIAL, CARRUSEL 3D, REPERTORIO Y FAQS */}
-        <div id="acto-04" className="scroll-mt-28" data-mariachi-act="04">
-          <SpectorClients3D includeInsigniaVenue={false} />
-
-          <section className="w-full border-b border-black/10 bg-[#F9F9F9] py-20 text-[#050609] lg:py-24">
-            <div className="mx-auto max-w-[1440px] space-y-20 px-5 sm:px-6 lg:px-10">
+          <section className="border-b border-black/10 bg-[#FFFFFF] py-12 sm:py-16">
+            <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10 space-y-12">
               <MariachiReviews />
-              <MariachiRepertoirePanel />
               <MariachiFaqSection />
-              <MariachiLandingDirectory />
+
+              <div className="rounded-[2px] border border-black/12 bg-[#F9F9F9] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-1.5">
+                  <p className="spector-mono text-[11px] uppercase tracking-[0.1em] text-[#E5412D]">
+                    Cierre directo · {CENTRALITA_EAR_OS}
+                  </p>
+                  <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#050609]">
+                    ¿Fecha confirmada? Asegura tu mariachi hoy.
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/presupuesto?artista=edwin-agudelo"
+                    className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#c83523]"
+                  >
+                    <span>Presupuesto ahora</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <MariachiCtaLink
+                    href={`https://wa.me/${WA_DIGITS}?text=${encodeURIComponent('Hola Productora EAR, quiero bloquear fecha para mariachis.')}`}
+                    channel="whatsapp"
+                    intent="mariachi_close_wa"
+                    surface="inline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[#050609] hover:border-[#050609]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </MariachiCtaLink>
+                </div>
+              </div>
             </div>
           </section>
         </div>

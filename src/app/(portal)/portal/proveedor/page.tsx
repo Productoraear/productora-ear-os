@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { cookies, headers } from 'next/headers';
 import EntityCalendarBoard from '@/components/calendar/EntityCalendarBoard';
 import { ProviderUniversalCockpitGate } from '@/components/providers/ProviderUniversalCockpitGate';
+import { ProviderPortalWave2Tabs } from '@/components/providers/ProviderPortalWave2Tabs';
+import B2bQuoteSimulator from '@/components/vendor/B2bQuoteSimulator';
 import {
   getEntityCalendar,
   setEntityExternalIcal,
@@ -247,6 +249,13 @@ export default async function PortalProveedorPage({ searchParams }: PortalProvee
         initialTier="CLAIMED_PRO"
         initialValues={initialValues}
       />
+
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 space-y-6">
+        <ProviderPortalWave2Tabs providerSlug={slug} mode="embudo" />
+        <div className="rounded-3xl border border-white/10 bg-[#09090D] p-4 sm:p-6">
+          <B2bQuoteSimulator />
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,34 +1,29 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, FileText, Brain, Sparkles, MessageCircle, CalendarCheck } from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
+import { ArrowLeft, CalendarCheck, FileText, MessageCircle, ShieldCheck } from 'lucide-react';
 import {
-  TARIFA_BASE_SOLISTA_EUR,
-  DEPOSITO_STRIPE_EUR,
   CENTRALITA_EAR_OS,
+  DEPOSITO_STRIPE_EUR,
+  TARIFA_BASE_SOLISTA_EUR,
 } from '@/lib/constants/ear-os-ssot';
-
-const VIMUMEClinicalBlock = dynamic(
-  () => import('@/modules/SClassScreens/PRO_VIMUMECLINICALBLOCK').then(m => m.VIMUMEClinicalBlock),
-  { ssr: false }
-);
+import { VimumeClinicalPortal } from '@/components/vimume/VimumeClinicalPortal';
+import VimumeFiscalCertificateModal from '@/components/vimume/VimumeFiscalCertificateModal';
 
 const WHATSAPP_HREF = `https://wa.me/${CENTRALITA_EAR_OS.replace(/\D/g, '')}?text=${encodeURIComponent(
-  'Hola, quiero información sobre el protocolo clínico VIMUME y la Tarifa Solista.'
+  'Hola, quiero información sobre el protocolo clínico VIMUME y la colaboración para residencias.',
 )}`;
 
 const PRICE_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'VIMUME — Autoridad Clínica & Pliegos B2G (Protocolo Gamma 40Hz)',
+  name: 'VIMUME — Autoridad Clínica & Bienestar Senior (Protocolo 40 Hz)',
   description:
-    'Protocolo de estimulación Gamma 40Hz (MIT), generación de memorias técnicas bajo Art. 118 LCSP y fondos NextGenerationEU.',
+    'Protocolo de estimulación musical 40 Hz, memorias técnicas para centros de mayores y colaboración social con certificado fiscal Ley 49/2002.',
   brand: {
     '@type': 'Brand',
-    name: 'EAR OS',
+    name: 'Productora EAR · VIMUME',
   },
   offers: {
     '@type': 'Offer',
@@ -36,132 +31,108 @@ const PRICE_JSON_LD = {
     price: TARIFA_BASE_SOLISTA_EUR.toFixed(2),
     availability: 'https://schema.org/InStock',
     url: '/reservar/solista',
-    priceValidUntil: '2026-12-31',
+    priceValidUntil: '2027-12-31',
   },
 };
 
-function VimumeClinicaContent() {
-  const searchParams = useSearchParams();
-  void searchParams.get('mode');
-
+function VimumeClinicaContent(): React.JSX.Element {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#050505] text-[#f5f1e8] selection:bg-[#FFEEC8] selection:text-black font-sans pt-28 pb-32 px-4 md:px-8">
+    <div className="spector-root min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#050609] pt-24 pb-24 px-5 sm:px-6 lg:px-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PRICE_JSON_LD) }}
       />
 
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* Header Breadcrumb & Context */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-white/10">
-          <div className="space-y-1">
+      <div className="mx-auto max-w-7xl space-y-10">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-black/10">
+          <div className="space-y-2 max-w-3xl">
             <Link
               href="/vimume"
-              className="inline-flex items-center gap-2 text-xs font-mono text-pink-400 hover:text-pink-300 transition-colors mb-2"
+              className="spector-mono inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-[#E5412D] hover:underline"
             >
-              <ArrowLeft size={14} />
-              <span>Volver al Hub VIMUME</span>
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Volver a VIMUME</span>
             </Link>
-            <h1 className="text-3xl md:text-5xl font-black uppercase text-white font-syne">
-              AUTORIDAD CLÍNICA & <span className="text-[#FFEEC8]">PLIEGOS B2G</span>
+            <h1 className="text-[32px] sm:text-[48px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#050609]">
+              Protocolo clínico <span className="text-[#E5412D]">VIMUME 40 Hz</span>
             </h1>
-            <p className="text-xs md:text-sm text-white/60">
-              Protocolo de estimulación Gamma 40Hz (MIT), generación de memorias técnicas bajo normativa de contratación pública y fondos NextGenerationEU.
+            <p className="text-sm sm:text-base text-[#050609]/75">
+              Intervenciones musicales en vivo para residencias, centros de día y fundaciones. Certificado fiscal Ley 49/2002 / Modelo 182 disponible para mecenas y entidades colaboradoras.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEEC8]/10 border border-[#FFEEC8]/30 text-[#FFEEC8] text-xs font-mono">
-              <ShieldCheck size={14} />
-              <span>normativa de contratación pública (&lt;15.000€) Habilitado</span>
-            </div>
-            <Link
-              href="/dossier"
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2"
-            >
-              <FileText size={14} className="text-pink-400" />
-              <span>Descargar Pliego B2G</span>
-            </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="spector-mono inline-flex items-center gap-1.5 rounded-[2px] border border-black/12 bg-[#F9F9F9] px-3 py-2 text-[11px] uppercase tracking-[0.06em] text-[#050609]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
+              <span>Contrato menor &lt; 14.250 €</span>
+            </span>
+            <VimumeFiscalCertificateModal
+              triggerLabel="Certificado fiscal Ley 49/2002"
+              initialAmount={TARIFA_BASE_SOLISTA_EUR}
+              centerName="VIMUME · Fundación y Residencias"
+            />
           </div>
-        </div>
+        </header>
 
-        {/* Bloque de Precio Transparente SSOT + CTA de Cierre Real */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 md:p-8 hover:border-[#FFEEC8]/40 transition-all duration-300">
-            <div className="flex items-center gap-2 mb-4">
-              <Sparkles size={16} className="text-[#FFEEC8]" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FFEEC8]">
-                Tarifa Oficial oficial
+        <section className="rounded-[2px] border border-black/12 bg-[#F9F9F9] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <p className="spector-mono text-[11px] uppercase tracking-[0.08em] text-[#E5412D]">
+              Sesión en vivo homologada
+            </p>
+            <div className="flex items-baseline gap-2">
+              <span className="spector-mono text-4xl font-semibold text-[#050609] tabular-nums">
+                {TARIFA_BASE_SOLISTA_EUR} €
+              </span>
+              <span className="text-xs text-[#050609]/65">
+                · fianza deducible de {DEPOSITO_STRIPE_EUR} €
               </span>
             </div>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-              <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-white/50 mb-1">
-                  Tarifa Solista
-                </p>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl md:text-6xl font-black text-white font-syne">
-                    {TARIFA_BASE_SOLISTA_EUR}
-                  </span>
-                  <span className="text-2xl font-bold text-[#FFEEC8]">€</span>
-                </div>
-                <p className="text-xs text-white/50 mt-2 font-mono">
-                  Reserva garantizada con depósito de {DEPOSITO_STRIPE_EUR} € vía Stripe.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/reservar/solista"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FFEEC8] hover:bg-[#f5c93a] text-black text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.02]"
-                >
-                  <CalendarCheck size={14} />
-                  <span>Reservar Solista</span>
-                </Link>
-                <a
-                  href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.02]"
-                >
-                  <MessageCircle size={14} className="text-emerald-400" />
-                  <span>WhatsApp Directo</span>
-                </a>
-              </div>
-            </div>
           </div>
 
-          <div className="rounded-3xl bg-[#09090d]/80 border border-white/10 p-6 md:p-8 hover:border-pink-400/40 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Brain size={16} className="text-pink-400" />
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-pink-400">
-                  Packs de Inventario
-                </span>
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Combina el protocolo clínico con packs de inventario B2G para licitaciones y despliegues institucionales.
-              </p>
-            </div>
+          <div className="flex flex-wrap gap-3">
             <Link
-              href="/alquiler"
-              className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all hover:scale-[1.02]"
+              href="/reservar/solista"
+              className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-[#E5412D] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#c83523]"
             >
-              <FileText size={14} className="text-pink-400" />
-              <span>Ver Packs de Inventario</span>
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Reservar sesión</span>
             </Link>
+            <Link
+              href="/dossier"
+              className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[#050609] hover:border-[#050609]"
+            >
+              <FileText className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+              <span>Dossier técnico</span>
+            </Link>
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="spector-mono inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-black/15 bg-[#FFFFFF] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[#050609] hover:border-[#050609]"
+            >
+              <MessageCircle className="h-4 w-4 text-[#E5412D]" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
           </div>
-        </div>
+        </section>
 
-        {/* Dynamic Clinical Block */}
-        <VIMUMEClinicalBlock />
+        <section className="rounded-[2px] border border-black/12 bg-[#FFFFFF] p-4 sm:p-6">
+          <VimumeClinicalPortal />
+        </section>
       </div>
     </div>
   );
 }
 
-export default function VimumeClinicaPage() {
+export default function VimumeClinicaPage(): React.JSX.Element {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center spector-mono text-xs text-[#050609]/60">
+          Cargando portal clínico VIMUME...
+        </div>
+      }
+    >
       <VimumeClinicaContent />
     </Suspense>
   );

@@ -39,6 +39,7 @@ import {
 } from '@/lib/reservar/landing-attribution';
 import { SpectorNavbar } from '@/components/spector/SpectorNavbar';
 import { SpectorFooter } from '@/components/spector/SpectorFooter';
+import { EdwinPricingEngine } from '@/components/booking/EdwinPricingEngine';
 
 interface CalendarDay {
   day: number;
@@ -1232,6 +1233,12 @@ export default function SolistaReservationPage() {
           </div>
 
         </div>
+
+        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+          <div className="rounded-[2px] border border-white/10 bg-[#0D0F14] p-4 sm:p-6">
+            <EdwinPricingEngine fechaEvento={selectedDate} />
+          </div>
+        </section>
       </main>
       <SpectorFooter sourceRoute="/reservar/solista" />
     </div>
