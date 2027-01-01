@@ -10,3 +10,7 @@ export * from '@/modules/rental-erp/portal-config-service';
 export * from '@/modules/rental-erp/orders-docs-service';
 export * from '@/modules/rental-erp/spaces-stock-service';
 export * from '@/modules/rental-erp/repairs-treasury-service';
+export * from '@/modules/rental-erp/planner-crm-service';
+export * from '@/modules/rental-erp/meta-files-comms-service';
+export * from '@/modules/rental-erp/catalogs-v1';
+export * from '@/modules/rental-erp/workflows-api-skills-service';

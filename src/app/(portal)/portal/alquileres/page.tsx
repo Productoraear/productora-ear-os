@@ -30,6 +30,22 @@ import {
   listRepairTicketsOverview,
 } from '@/modules/rental-erp/repairs-treasury-service';
 import {
+  getCrmOverview,
+  getPlannerGanttOverview,
+  listContactsOverview,
+  listServicesOverview,
+  listTasksOverview,
+} from '@/modules/rental-erp/planner-crm-service';
+import {
+  getCommunicationOverview,
+  listFilesOverview,
+} from '@/modules/rental-erp/meta-files-comms-service';
+import {
+  getRentalAnalyticsOverview,
+  listAiSkillsAndProposals,
+  listWorkflowsOverview,
+} from '@/modules/rental-erp/workflows-api-skills-service';
+import {
   PortalAlquileresClient,
   type PortalAlquileresInitialData,
 } from '@/modules/rental-erp/ui/PortalAlquileresClient';
@@ -81,7 +97,7 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
   const now = new Date();
   const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview, financeOverview, portalConfig, projectsOverview, ordersOverview, salesDocsOverview, spacesOverview, stockOverview, calendarOverview, repairsOverview, treasuryAdvancedOverview, consignmentsOverview] = await Promise.all([
+  const [inventory, kits, conflicts, albaranes, incidents, fleet, staffOverview, purchasingOverview, financeOverview, portalConfig, projectsOverview, ordersOverview, salesDocsOverview, spacesOverview, stockOverview, calendarOverview, repairsOverview, treasuryAdvancedOverview, consignmentsOverview, plannerOverview, tasksOverview, servicesOverview, crmOverview, contactsOverview, filesOverview, commsOverview, workflowsOverview, analyticsOverview, skillsOverview] = await Promise.all([
     listInventoryWithMetrics(ctx.tenantId),
     listKitsWithAvailability(now, weekEnd, ctx.tenantId),
     getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -101,6 +117,16 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     listRepairTicketsOverview(ctx.tenantId),
     getTreasuryAdvancedOverview(ctx.tenantId),
     getConsignmentsAndRequestsOverview(ctx.tenantId),
+    getPlannerGanttOverview(ctx.tenantId),
+    listTasksOverview(ctx.tenantId),
+    listServicesOverview(ctx.tenantId),
+    getCrmOverview(ctx.tenantId),
+    listContactsOverview(ctx.tenantId),
+    listFilesOverview(ctx.tenantId),
+    getCommunicationOverview(ctx.tenantId),
+    listWorkflowsOverview(ctx.tenantId),
+    getRentalAnalyticsOverview(ctx.tenantId),
+    listAiSkillsAndProposals(ctx.tenantId),
   ]);
 
   const initialData: PortalAlquileresInitialData = {
@@ -220,6 +246,16 @@ export default async function PortalAlquileresPage(): Promise<React.JSX.Element>
     repairsOverview: portalConfig.visibleSections.Material ? repairsOverview : undefined,
     treasuryAdvancedOverview: portalConfig.visibleSections.Facturas ? treasuryAdvancedOverview : undefined,
     consignmentsOverview: portalConfig.visibleSections.Material ? consignmentsOverview : undefined,
+    plannerOverview: portalConfig.visibleSections.Trabajos ? plannerOverview : undefined,
+    tasksOverview: portalConfig.visibleSections.Trabajos ? tasksOverview : undefined,
+    servicesOverview: portalConfig.visibleSections.Catálogo ? servicesOverview : undefined,
+    crmOverview: portalConfig.visibleSections.Presupuestos ? crmOverview : undefined,
+    contactsOverview: portalConfig.visibleSections.Presupuestos ? contactsOverview : undefined,
+    filesOverview: portalConfig.visibleSections.Material ? filesOverview : undefined,
+    commsOverview: portalConfig.visibleSections.Mensajes ? commsOverview : undefined,
+    workflowsOverview: portalConfig.visibleSections.Trabajos ? workflowsOverview : undefined,
+    analyticsOverview: portalConfig.visibleSections.Facturas ? analyticsOverview : undefined,
+    skillsOverview: portalConfig.visibleSections.Inicio ? skillsOverview : undefined,
     salesDocsOverview: {
       tenantId: ctx.tenantId,
       quotes: portalConfig.visibleSections.Presupuestos ? salesDocsOverview.quotes : [],

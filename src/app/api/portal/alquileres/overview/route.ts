@@ -2,22 +2,32 @@ import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/security/adminGuard';
 import {
   CrossTenantError,
+  getCommunicationOverview,
   getConflictsAndShortagesOverview,
   getConsignmentsAndRequestsOverview,
+  getCrmOverview,
   getOrdersOverview,
+  getPlannerGanttOverview,
   getPortalConfig,
   getProjectsOverview,
+  getRentalAnalyticsOverview,
   getResourceCalendarOverview,
   getSalesDocumentsOverview,
   getStockOperationsOverview,
   getTreasuryAdvancedOverview,
+  listAiSkillsAndProposals,
   listAlbaranesWithReservations,
+  listContactsOverview,
+  listFilesOverview,
   listFleetWithItvAlerts,
   listIncidentsByTenant,
   listInventoryWithMetrics,
   listKitsWithAvailability,
   listRepairTicketsOverview,
+  listServicesOverview,
   listSpacesOverview,
+  listTasksOverview,
+  listWorkflowsOverview,
   resolvePortalTenantForIdentity,
 } from '@/modules/rental-erp';
 
@@ -44,7 +54,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     const now = new Date();
     const weekEnd = new Date(now.getTime() + 7 * 86_400_000);
 
-    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs, spaces, stock, calendar, repairs, treasuryAdv, consignments] = await Promise.all([
+    const [inventory, kits, conflicts, albaranes, incidents, fleet, portalConfig, projects, orders, salesDocs, spaces, stock, calendar, repairs, treasuryAdv, consignments, planner, tasks, services, crm, contacts, files, comms, workflows, analytics, skills] = await Promise.all([
       listInventoryWithMetrics(ctx.tenantId),
       listKitsWithAvailability(now, weekEnd, ctx.tenantId),
       getConflictsAndShortagesOverview(now, weekEnd, ctx.tenantId),
@@ -61,6 +71,16 @@ export async function GET(request: Request): Promise<NextResponse> {
       listRepairTicketsOverview(ctx.tenantId),
       getTreasuryAdvancedOverview(ctx.tenantId),
       getConsignmentsAndRequestsOverview(ctx.tenantId),
+      getPlannerGanttOverview(ctx.tenantId),
+      listTasksOverview(ctx.tenantId),
+      listServicesOverview(ctx.tenantId),
+      getCrmOverview(ctx.tenantId),
+      listContactsOverview(ctx.tenantId),
+      listFilesOverview(ctx.tenantId),
+      getCommunicationOverview(ctx.tenantId),
+      listWorkflowsOverview(ctx.tenantId),
+      getRentalAnalyticsOverview(ctx.tenantId),
+      listAiSkillsAndProposals(ctx.tenantId),
     ]);
 
     return NextResponse.json({
@@ -82,6 +102,16 @@ export async function GET(request: Request): Promise<NextResponse> {
       repairsOverview: portalConfig.visibleSections.Material ? repairs : undefined,
       treasuryAdvancedOverview: portalConfig.visibleSections.Facturas ? treasuryAdv : undefined,
       consignmentsOverview: portalConfig.visibleSections.Material ? consignments : undefined,
+      plannerOverview: portalConfig.visibleSections.Trabajos ? planner : undefined,
+      tasksOverview: portalConfig.visibleSections.Trabajos ? tasks : undefined,
+      servicesOverview: portalConfig.visibleSections.Catálogo ? services : undefined,
+      crmOverview: portalConfig.visibleSections.Presupuestos ? crm : undefined,
+      contactsOverview: portalConfig.visibleSections.Presupuestos ? contacts : undefined,
+      filesOverview: portalConfig.visibleSections.Material ? files : undefined,
+      commsOverview: portalConfig.visibleSections.Mensajes ? comms : undefined,
+      workflowsOverview: portalConfig.visibleSections.Trabajos ? workflows : undefined,
+      analyticsOverview: portalConfig.visibleSections.Facturas ? analytics : undefined,
+      skillsOverview: portalConfig.visibleSections.Inicio ? skills : undefined,
       salesDocsOverview: {
         tenantId: ctx.tenantId,
         quotes: portalConfig.visibleSections.Presupuestos ? salesDocs.quotes : [],

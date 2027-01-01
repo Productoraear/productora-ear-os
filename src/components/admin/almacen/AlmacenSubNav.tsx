@@ -6,19 +6,28 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   Banknote,
+  BarChart3,
   Briefcase,
   Building2,
+  CalendarClock,
+  CalendarDays,
   CalendarRange,
+  CheckSquare,
   ClipboardCheck,
+  Contact2,
   FileSpreadsheet,
+  Folder,
   FolderKanban,
+  Kanban,
   Landmark,
   Layers,
+  MessageSquare,
   Package,
   ShoppingCart,
   TrendingUp,
   Truck,
   Users,
+  Workflow,
   Wrench,
 } from 'lucide-react';
 
@@ -40,7 +49,17 @@ export type AlmacenTabId =
   | 'importar'
   | 'finanzas'
   | 'caja'
-  | 'prevision';
+  | 'prevision'
+  | 'planner'
+  | 'agenda'
+  | 'tareas'
+  | 'servicios'
+  | 'crm'
+  | 'contactos'
+  | 'archivos'
+  | 'bandeja'
+  | 'workflows'
+  | 'analitica';
 
 const TABS: ReadonlyArray<{
   id: AlmacenTabId;
@@ -66,6 +85,16 @@ const TABS: ReadonlyArray<{
   { id: 'finanzas', label: 'Finanzas & SEPA', href: '/admin/almacen/finanzas', icon: Landmark },
   { id: 'caja', label: 'Caja & Arqueos', href: '/admin/almacen/caja', icon: Banknote },
   { id: 'prevision', label: 'Previsión & Consignas', href: '/admin/almacen/prevision', icon: TrendingUp },
+  { id: 'planner', label: 'Planner Gantt', href: '/admin/almacen/planner', icon: CalendarDays },
+  { id: 'agenda', label: 'Agenda', href: '/admin/almacen/agenda', icon: CalendarClock },
+  { id: 'tareas', label: 'Tareas', href: '/admin/almacen/tareas', icon: CheckSquare },
+  { id: 'servicios', label: 'Servicios', href: '/admin/almacen/servicios', icon: Briefcase },
+  { id: 'crm', label: 'CRM Pipeline', href: '/admin/almacen/crm', icon: Kanban },
+  { id: 'contactos', label: 'Contactos', href: '/admin/almacen/contactos', icon: Contact2 },
+  { id: 'archivos', label: 'Archivos (13)', href: '/admin/almacen/archivos', icon: Folder },
+  { id: 'bandeja', label: 'Bandeja & Chat', href: '/admin/almacen/bandeja', icon: MessageSquare },
+  { id: 'workflows', label: 'Workflows (68)', href: '/admin/almacen/workflows', icon: Workflow },
+  { id: 'analitica', label: 'Analítica', href: '/admin/almacen/analitica', icon: BarChart3 },
 ];
 
 export function AlmacenSubNav({ active }: { active: AlmacenTabId }) {

@@ -71,6 +71,46 @@ import {
   AlmacenPrevisionClient,
   type ConsignmentsOverviewData,
 } from '@/components/admin/almacen/AlmacenPrevisionClient';
+import {
+  AlmacenPlannerClient,
+  type PlannerOverviewData,
+} from '@/components/admin/almacen/AlmacenPlannerClient';
+import {
+  AlmacenTareasClient,
+  type TasksOverviewData,
+} from '@/components/admin/almacen/AlmacenTareasClient';
+import {
+  AlmacenServiciosClient,
+  type ServicesOverviewData,
+} from '@/components/admin/almacen/AlmacenServiciosClient';
+import {
+  AlmacenCrmClient,
+  type CrmOverviewData,
+} from '@/components/admin/almacen/AlmacenCrmClient';
+import {
+  AlmacenContactosClient,
+  type ContactsOverviewData,
+} from '@/components/admin/almacen/AlmacenContactosClient';
+import {
+  AlmacenArchivosClient,
+  type FilesOverviewData,
+} from '@/components/admin/almacen/AlmacenArchivosClient';
+import {
+  AlmacenBandejaClient,
+  type CommsOverviewData,
+} from '@/components/admin/almacen/AlmacenBandejaClient';
+import {
+  AlmacenWorkflowsClient,
+  type WorkflowsOverviewData,
+} from '@/components/admin/almacen/AlmacenWorkflowsClient';
+import {
+  AlmacenAnaliticaClient,
+  type AnalyticsOverviewData,
+} from '@/components/admin/almacen/AlmacenAnaliticaClient';
+import {
+  AlmacenAjustesIaClient,
+  type AiSkillsOverviewData,
+} from '@/components/admin/almacen/AlmacenAjustesIaClient';
 
 export interface PortalOrg {
   readonly id: string;
@@ -207,9 +247,19 @@ export interface PortalAlquileresInitialData {
   readonly repairsOverview?: RepairTicketsOverviewData;
   readonly treasuryAdvancedOverview?: TreasuryAdvancedData;
   readonly consignmentsOverview?: ConsignmentsOverviewData;
+  readonly plannerOverview?: PlannerOverviewData;
+  readonly tasksOverview?: TasksOverviewData;
+  readonly servicesOverview?: ServicesOverviewData;
+  readonly crmOverview?: CrmOverviewData;
+  readonly contactsOverview?: ContactsOverviewData;
+  readonly filesOverview?: FilesOverviewData;
+  readonly commsOverview?: CommsOverviewData;
+  readonly workflowsOverview?: WorkflowsOverviewData;
+  readonly analyticsOverview?: AnalyticsOverviewData;
+  readonly skillsOverview?: AiSkillsOverviewData;
 }
 
-type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'spaces' | 'stockOps' | 'calendar' | 'repairs' | 'cash' | 'forecast' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
+type PortalTab = 'inventory' | 'kits' | 'projects' | 'orders' | 'spaces' | 'stockOps' | 'calendar' | 'repairs' | 'cash' | 'forecast' | 'planner' | 'tasks' | 'services' | 'crm' | 'contacts' | 'files' | 'inbox' | 'workflows' | 'analytics' | 'skills' | 'conflicts' | 'albaranes' | 'incidents' | 'fleet' | 'staff' | 'purchasing' | 'finance';
 
 function formatEuros(cents: number | null | undefined): string {
   const safe = typeof cents === 'number' && Number.isFinite(cents) ? cents : 0;
@@ -583,6 +633,36 @@ export function PortalAlquileresClient({
       : []),
     ...(initialData.financeOverview && initialData.portalConfig
       ? [{ id: 'finance' as PortalTab, label: 'Finanzas & Ajustes', count: initialData.financeOverview.documents.length, icon: Landmark }]
+      : []),
+    ...(initialData.plannerOverview
+      ? [{ id: 'planner' as PortalTab, label: 'Planner Gantt', count: initialData.plannerOverview.ganttRows.length, icon: CalendarRange }]
+      : []),
+    ...(initialData.tasksOverview
+      ? [{ id: 'tasks' as PortalTab, label: 'Tareas', count: initialData.tasksOverview.tasks.length, icon: ClipboardCheck }]
+      : []),
+    ...(initialData.servicesOverview
+      ? [{ id: 'services' as PortalTab, label: 'Servicios', count: initialData.servicesOverview.services.length, icon: Briefcase }]
+      : []),
+    ...(initialData.crmOverview
+      ? [{ id: 'crm' as PortalTab, label: 'CRM', count: initialData.crmOverview.opportunities.length, icon: TrendingUp }]
+      : []),
+    ...(initialData.contactsOverview
+      ? [{ id: 'contacts' as PortalTab, label: 'Contactos', count: initialData.contactsOverview.contacts.length, icon: Users }]
+      : []),
+    ...(initialData.filesOverview
+      ? [{ id: 'files' as PortalTab, label: 'Archivos (13)', count: initialData.filesOverview.assets.length, icon: FolderKanban }]
+      : []),
+    ...(initialData.commsOverview
+      ? [{ id: 'inbox' as PortalTab, label: 'Mensajes', count: initialData.commsOverview.channels.length, icon: ClipboardCheck }]
+      : []),
+    ...(initialData.workflowsOverview
+      ? [{ id: 'workflows' as PortalTab, label: 'Workflows', count: initialData.workflowsOverview.templatesCount, icon: RefreshCw }]
+      : []),
+    ...(initialData.analyticsOverview
+      ? [{ id: 'analytics' as PortalTab, label: 'Analítica', count: initialData.analyticsOverview.kpis.ordersCount, icon: TrendingUp }]
+      : []),
+    ...(initialData.skillsOverview
+      ? [{ id: 'skills' as PortalTab, label: 'Skills IA', count: initialData.skillsOverview.skills.length, icon: ShieldCheck }]
       : []),
   ];
 
@@ -1194,6 +1274,104 @@ export function PortalAlquileresClient({
               initialForecast={initialData.treasuryAdvancedOverview.forecast}
               initialConsignments={initialData.consignmentsOverview}
               consignmentsApiBase="/api/portal/alquileres/consignaciones"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'planner' && initialData.plannerOverview && (
+          <section className="space-y-4">
+            <AlmacenPlannerClient
+              initialData={initialData.plannerOverview}
+              apiBase="/api/portal/alquileres/planner"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'tasks' && initialData.tasksOverview && (
+          <section className="space-y-4">
+            <AlmacenTareasClient
+              initialData={initialData.tasksOverview}
+              apiBase="/api/portal/alquileres/tareas"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'services' && initialData.servicesOverview && (
+          <section className="space-y-4">
+            <AlmacenServiciosClient
+              initialData={initialData.servicesOverview}
+              apiBase="/api/portal/alquileres/servicios"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'crm' && initialData.crmOverview && (
+          <section className="space-y-4">
+            <AlmacenCrmClient
+              initialData={initialData.crmOverview}
+              apiBase="/api/portal/alquileres/crm"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'contacts' && initialData.contactsOverview && (
+          <section className="space-y-4">
+            <AlmacenContactosClient
+              initialData={initialData.contactsOverview}
+              apiBase="/api/portal/alquileres/contactos"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'files' && initialData.filesOverview && (
+          <section className="space-y-4">
+            <AlmacenArchivosClient
+              initialData={initialData.filesOverview}
+              apiBase="/api/portal/alquileres/archivos"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'inbox' && initialData.commsOverview && (
+          <section className="space-y-4">
+            <AlmacenBandejaClient
+              initialData={initialData.commsOverview}
+              apiBase="/api/portal/alquileres/comunicacion"
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'workflows' && initialData.workflowsOverview && (
+          <section className="space-y-4">
+            <AlmacenWorkflowsClient
+              initialData={initialData.workflowsOverview}
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'analytics' && initialData.analyticsOverview && (
+          <section className="space-y-4">
+            <AlmacenAnaliticaClient
+              initialData={initialData.analyticsOverview}
+              embeddedInPortal={true}
+            />
+          </section>
+        )}
+
+        {activeTab === 'skills' && initialData.skillsOverview && (
+          <section className="space-y-4">
+            <AlmacenAjustesIaClient
+              initialData={initialData.skillsOverview}
+              apiBase="/api/portal/alquileres/skills"
               embeddedInPortal={true}
             />
           </section>
