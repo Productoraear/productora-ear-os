@@ -32,6 +32,7 @@ import {
   Info
 } from 'lucide-react';
 import { CENTRALITA } from '@/lib/phone-constants';
+import { useCart } from '@/components/checkout/CartContext';
 import MADRID_CATALOG from '@/data/madridalquiler_catalog.json';
 
 export interface ArsenalItem {
@@ -62,6 +63,7 @@ export const ArsenalTecnicoView: React.FC = () => {
     : (paramCat === 'led' ? 'Pantallas LED' : 'Todos');
   const initialQ = paramQ || '';
 
+  const { addItem, setIsOpen: setCartOpen } = useCart();
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCat);
   const [searchQuery, setSearchQuery] = useState<string>(initialQ);
   const [planoTecnico, setPlanoTecnico] = useState<{ item: ArsenalItem; quantity: number }[]>([]);
@@ -110,6 +112,18 @@ export const ArsenalTecnicoView: React.FC = () => {
       }
       return [...prev, { item, quantity: 1 }];
     });
+    addItem({
+      id: `arsenal-${item.id}`,
+      name: item.name,
+      category: 'SONIDO',
+      providerName: 'Productora EAR · Arsenal Técnico',
+      unitPriceEur: item.priceNumeric,
+      priceEur: item.priceNumeric,
+      priceCents: Math.round(item.priceNumeric * 100),
+      description: item.category,
+      availabilityStatus: 'CONFIRMED',
+    });
+    setCartOpen(true);
     setIsDrawerOpen(true);
   };
 
@@ -149,7 +163,7 @@ export const ArsenalTecnicoView: React.FC = () => {
       `📋 *EQUIPAMIENTO & ACTIVOS SELECCIONADOS:*`,
       itemsList,
       ``,
-      `🛡️ *CONDICIONES & GARANTÍAS S-CLASS:*`,
+      `🛡️ *CONDICIONES & GARANTÍAS:*`,
       `• Montaje Certificado y Cableado Oculto`,
       `• Asistencia Técnica In Situ / Sustitución en <60 min`,
       `• Póliza de Responsabilidad Civil de 1.000.000 €`,

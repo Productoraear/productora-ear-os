@@ -1,21 +1,20 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
-  Heart,
+  Activity,
   Building2,
-  Music,
-  Landmark,
   Crown,
+  Heart,
+  Hotel,
+  Landmark,
+  Music,
+  SlidersHorizontal,
   Users2,
   Volume2,
-  Hotel,
-  Activity,
-  Sparkles,
-  SlidersHorizontal,
-} from "lucide-react";
+} from 'lucide-react';
 
-export type CatalogVertical = "all" | "artistas" | "fincas";
+export type CatalogVertical = 'all' | 'artistas' | 'fincas';
 
 export interface IntentDefinition {
   id: string;
@@ -24,80 +23,100 @@ export interface IntentDefinition {
   badge: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
+  profile?: 'particular' | 'empresa' | 'ayuntamiento';
+  route?: string;
 }
 
 export const CANONICAL_INTENTS: readonly IntentDefinition[] = Object.freeze([
   {
-    id: "boda_gala",
-    name: "Boda de Gala",
-    verticals: ["all", "artistas", "fincas"],
-    badge: "Solista 350 € • Bose F1",
-    description: "Ceremonia, cóctel y banquete con solista y rider acústico sonido profesional calibrado.",
+    id: 'boda_gala',
+    name: 'Boda completa',
+    verticals: ['all', 'artistas', 'fincas'],
+    badge: 'Desde 350 €',
+    description: 'Ceremonia, cóctel, banquete y fiesta con música en directo y sonido calibrado.',
     icon: Heart,
+    profile: 'particular',
+    route: '/presupuesto?tipo=boda_gala&perfil=particular',
   },
   {
-    id: "corporativo",
-    name: "Evento Corporativo",
-    verticals: ["all", "artistas", "fincas"],
-    badge: "Microfonía Axient • NIF",
-    description: "Convenciones y cenas de gala con facturación desglosada y sonido blindado.",
+    id: 'corporativo',
+    name: 'Evento corporativo',
+    verticals: ['all', 'artistas', 'fincas'],
+    badge: 'Empresas y galas',
+    description: 'Convenciones, entregas de premios y cenas con microfonía y facturación desglosada.',
     icon: Building2,
+    profile: 'empresa',
+    route: '/presupuesto?tipo=corporativo&perfil=empresa',
   },
   {
-    id: "serenata_intima",
-    name: "Serenata Íntima",
-    verticals: ["all", "artistas"],
-    badge: "Sorpresa GPS • Acústico",
-    description: "Actuación cercana y personalizada con llegada sincronizada vía satélite.",
+    id: 'serenata_intima',
+    name: 'Mariachis y serenatas',
+    verticals: ['all', 'artistas'],
+    badge: '52 provincias',
+    description: 'Serenatas, entradas nupciales y actuaciones en directo con llegada coordinada.',
     icon: Music,
+    profile: 'particular',
+    route: '/presupuesto?tipo=serenata_intima&perfil=particular',
   },
   {
-    id: "b2g_fiestas",
-    name: "Festejos B2G",
-    verticals: ["all", "artistas"],
-    badge: "Art. 118 LCSP < 14.250 €",
-    description: "Plazas mayores y conciertos patronales bajo el techo legal de contrato menor.",
+    id: 'b2g_fiestas',
+    name: 'Ayuntamientos',
+    verticals: ['all', 'artistas'],
+    badge: 'Contrato menor < 14.250 €',
+    description: 'Plazas mayores, conciertos patronales y alumbrado para contratación pública.',
     icon: Landmark,
+    profile: 'ayuntamiento',
+    route: '/b2g?tipo=b2g_fiestas&perfil=ayuntamiento',
   },
   {
-    id: "exclusiva_1dia",
-    name: "Exclusiva 1 Día",
-    verticals: ["all", "fincas"],
-    badge: "1 Evento por Jornada",
-    description: "Fincas de élite que garantizan exclusividad absoluta de la propiedad para la pareja.",
+    id: 'exclusiva_1dia',
+    name: 'Exclusiva 1 día',
+    verticals: ['all', 'fincas'],
+    badge: '1 evento por jornada',
+    description: 'Espacios singulares que reservan la propiedad completa para tu celebración.',
     icon: Crown,
+    profile: 'particular',
+    route: '/presupuesto?tipo=exclusiva_1dia&perfil=particular',
   },
   {
-    id: "gran_aforo",
-    name: "Gran Aforo",
-    verticals: ["all", "fincas"],
-    badge: "> 300 Pax • Bus 55 Plazas",
-    description: "Espacios de alta capacidad con logística de accesos, parking y potencia CETAC 32A.",
+    id: 'gran_aforo',
+    name: 'Gran aforo',
+    verticals: ['all', 'fincas'],
+    badge: 'Más de 300 invitados',
+    description: 'Producción ampliada con logística de accesos, sonido multizona y técnicos en sitio.',
     icon: Users2,
+    profile: 'empresa',
+    route: '/presupuesto?tipo=gran_aforo&perfil=empresa',
   },
   {
-    id: "sin_limitador",
-    name: "Sin Limitador",
-    verticals: ["all", "fincas"],
-    badge: "90 dBA Aislamiento",
-    description: "Propiedades con aislamiento natural certificadas para presión acústica de 90 dBA.",
+    id: 'sin_limitador',
+    name: 'Sonido controlado',
+    verticals: ['all', 'fincas'],
+    badge: 'Calibrado en sala',
+    description: 'Espacios y montaje acústico ajustado para disfrutar sin cortes ni incidencias.',
     icon: Volume2,
+    profile: 'particular',
+    route: '/presupuesto?tipo=sin_limitador&perfil=particular',
   },
   {
-    id: "alojamiento_vip",
-    name: "Alojamiento VIP",
-    verticals: ["all", "fincas"],
-    badge: "Suites Integradas",
-    description: "Complejos con alojamiento in-situ para familiares e invitados sin necesidad de desplazamiento nocturno.",
+    id: 'alojamiento_vip',
+    name: 'Alojamiento incluido',
+    verticals: ['all', 'fincas'],
+    badge: 'Estancia en finca',
+    description: 'Complejos con habitaciones integradas para familia e invitados.',
     icon: Hotel,
+    profile: 'particular',
+    route: '/presupuesto?tipo=alojamiento_vip&perfil=particular',
   },
   {
-    id: "vimume_clinico",
-    name: "VIMUME Clínico",
-    verticals: ["all", "artistas"],
-    badge: "Protocolo 40 Hz < 75 dB",
-    description: "Intervenciones neuroacústicas para bienestar cognitivo en centros asistenciales y personas mayores.",
+    id: 'vimume_clinico',
+    name: 'VIMUME Social',
+    verticals: ['all', 'artistas'],
+    badge: 'Bienestar senior',
+    description: 'Sesiones de música en vivo diseñadas para residencias y centros de mayores.',
     icon: Activity,
+    profile: 'ayuntamiento',
+    route: '/vimume',
   },
 ]);
 
@@ -110,26 +129,26 @@ export interface DynamicIntentSelectorProps {
   onChange?: (intentId: string) => void;
   className?: string;
   showBadges?: boolean;
+  compact?: boolean;
 }
 
 export function DynamicIntentSelector({
-  vertical = "all",
+  vertical = 'all',
   activeIntent,
   selectedIntent,
   onIntentChange,
   onSelectIntent,
   onChange,
-  className = "",
+  className = '',
   showBadges = true,
-}: DynamicIntentSelectorProps) {
-  // Determine controlled vs uncontrolled state
+  compact = false,
+}: DynamicIntentSelectorProps): React.JSX.Element {
   const controlledValue = activeIntent ?? selectedIntent;
-  const [internalIntent, setInternalIntent] = useState<string>("boda_gala");
+  const [internalIntent, setInternalIntent] = useState<string>('boda_gala');
   const currentActive = controlledValue ?? internalIntent;
 
-  // Filter available intents based on vertical
   const availableIntents = CANONICAL_INTENTS.filter(
-    (item) => vertical === "all" || item.verticals.includes(vertical)
+    (item) => vertical === 'all' || item.verticals.includes(vertical),
   );
 
   const handleSelect = (intentId: string) => {
@@ -141,92 +160,91 @@ export function DynamicIntentSelector({
     onChange?.(intentId);
   };
 
-  const selectedDef = CANONICAL_INTENTS.find((i) => i.id === currentActive) || availableIntents[0];
+  const selectedDef =
+    CANONICAL_INTENTS.find((i) => i.id === currentActive) || availableIntents[0];
 
   return (
     <div
       role="region"
-      aria-label="Selector Dinámico de Intención"
-      className={`w-full space-y-3 ${className}`}
+      aria-label="Selector de tipo de evento"
+      className={`w-full space-y-2.5 ${className}`}
     >
-      {/* Header bar with indicator */}
-      <div className="flex items-center justify-between text-xs font-mono text-zinc-400 px-1">
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFEEC8]" />
-          <span className="uppercase tracking-wider text-zinc-300 font-semibold">
-            Selector de Intención • {vertical === "artistas" ? "Artistas de Gala" : vertical === "fincas" ? "Fincas de Élite" : "Catálogo Unificado"}
-          </span>
+      {!compact && (
+        <div className="flex items-center justify-between spector-mono text-[11px] uppercase tracking-[0.08em] text-[#050609]/65 px-0.5">
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#E5412D]" aria-hidden="true" />
+            <span>
+              Tipo de evento ·{' '}
+              {vertical === 'artistas'
+                ? 'Artistas en directo'
+                : vertical === 'fincas'
+                  ? 'Espacios y fincas'
+                  : 'Acceso rápido'}
+            </span>
+          </div>
         </div>
-        <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-[#FFEEC8]">
-          <Sparkles className="w-3 h-3" />
-          <span>Filtro reactivo activo</span>
-        </div>
-      </div>
+      )}
 
-      {/* Horizontal Scrollable Bar */}
-      <div className="relative w-full">
-        <div
-          role="tablist"
-          aria-label="Intenciones de búsqueda"
-          className="flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 scrollbar-thin scrollbar-thumb-zinc-800 scrollbar-track-transparent -mx-1 px-1"
-        >
-          {availableIntents.map((intent) => {
-            const Icon = intent.icon;
-            const isSelected = intent.id === currentActive;
+      <div
+        role="tablist"
+        aria-label="Opciones rápidas de evento"
+        className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5"
+      >
+        {availableIntents.map((intent) => {
+          const Icon = intent.icon;
+          const isSelected = intent.id === currentActive;
 
-            return (
-              <button
-                key={intent.id}
-                role="tab"
-                id={`tab-intent-${intent.id}`}
-                aria-selected={isSelected}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => handleSelect(intent.id)}
-                className={`group flex items-center gap-2.5 px-4 py-2.5 min-h-[46px] rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-200 border shrink-0 ${
-                  isSelected
-                    ? "bg-gradient-to-r from-[#FFEEC8] to-[#d4a010] text-black border-[#FFEEC8] shadow-lg shadow-[#FFEEC8]/15 font-semibold"
-                    : "bg-[#08080c]/80 text-zinc-300 border-zinc-800/80 hover:border-zinc-700 hover:text-white hover:bg-zinc-900/60"
-                }`}
-              >
-                <Icon
-                  className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                    isSelected ? "text-black" : "text-[#FFEEC8]"
+          return (
+            <button
+              key={intent.id}
+              type="button"
+              role="tab"
+              id={`tab-intent-${intent.id}`}
+              aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => handleSelect(intent.id)}
+              className={`inline-flex items-center gap-2 rounded-[2px] border px-3 py-2 text-xs whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                isSelected
+                  ? 'border-[#E5412D] bg-[#050609] text-[#FFFFFF]'
+                  : 'border-black/12 bg-[#FFFFFF] text-[#050609]/85 hover:border-[#E5412D] hover:text-[#E5412D]'
+              }`}
+            >
+              <Icon
+                className={`h-3.5 w-3.5 shrink-0 ${isSelected ? 'text-[#FFEEC8]' : 'text-[#E5412D]'}`}
+                aria-hidden="true"
+              />
+              <span className="font-medium">{intent.name}</span>
+
+              {showBadges && !compact && (
+                <span
+                  className={`spector-mono text-[10px] px-1.5 py-0.5 rounded-[2px] ${
+                    isSelected
+                      ? 'bg-[#E5412D] text-white'
+                      : 'bg-[#F9F9F9] text-[#050609]/65 border border-black/8'
                   }`}
-                />
-                <span className="font-['Syne'] font-semibold tracking-wide">
-                  {intent.name}
+                >
+                  {intent.badge}
                 </span>
-
-                {showBadges && (
-                  <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-full transition-colors ${
-                      isSelected
-                        ? "bg-black/20 text-black font-bold border border-black/10"
-                        : "bg-zinc-900/90 text-zinc-400 border border-zinc-800 group-hover:text-zinc-200 group-hover:border-zinc-700"
-                    }`}
-                  >
-                    {intent.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Dynamic Intent Description Box */}
-      {selectedDef && (
-        <div className="rounded-xl border border-zinc-800/70 bg-[#060609]/70 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-zinc-400">
-          <div className="flex items-center gap-2 truncate">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFEEC8] shrink-0" />
+      {!compact && selectedDef && (
+        <div className="rounded-[2px] border border-black/10 bg-[#F9F9F9] px-3.5 py-2 flex items-center justify-between gap-3 text-xs text-[#050609]/75">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#E5412D] shrink-0" aria-hidden="true" />
             <span className="truncate">
-              <strong className="text-zinc-200 font-['Syne']">{selectedDef.name}:</strong>{" "}
+              <strong className="font-semibold text-[#050609]">{selectedDef.name}:</strong>{' '}
               {selectedDef.description}
             </span>
           </div>
-          <span className="shrink-0 font-mono text-[10px] text-zinc-400 uppercase tracking-widest hidden md:inline-block">
-            Modo: {selectedDef.id}
-          </span>
+          {showBadges && (
+            <span className="hidden sm:inline-block shrink-0 spector-mono text-[10px] uppercase tracking-[0.06em] text-[#E5412D]">
+              {selectedDef.badge}
+            </span>
+          )}
         </div>
       )}
     </div>

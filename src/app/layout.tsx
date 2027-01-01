@@ -62,7 +62,7 @@ import { TenantRoleProvider } from "@/contexts/TenantRoleContext";
 import { MobileExperienceProvider } from "@/lib/config/mobile-experience-store";
 
 import SovereignNavbar from "@/app/components/layout/SovereignNavbar";
-import { UnifiedSearch } from '@/components/search/UnifiedSearch';
+import { PublicCommandPalette } from '@/components/search/PublicCommandPalette';
 import { BespokePricerModal } from "@/features/finance/ui/BespokePricerModal";
 import SovereignFooter from "@/app/components/layout/SovereignFooter";
 import { SovereignMobileHUD } from "@/components/sclass/SovereignMobileHUD";
@@ -240,7 +240,7 @@ export default function RootLayout({
                                 <AdminOnlyOmniConsole />
                               </React.Suspense>
                               <BespokePricerModal />
-                              <UnifiedSearch />
+                              <PublicCommandPalette />
                               <SovereignCartDrawer />
                               <GlobalLiveVisualEditor />
                               <RgpdConsentBanner />

@@ -21,91 +21,91 @@ const ZONES_LIST: ZoneItem[] = [
   {
     name: 'Madrid',
     count: 419,
-    image: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/finca_luxury_gala.jpg',
     slug: 'madrid'
   },
   {
     name: 'Barcelona',
     count: 524,
-    image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/finca_minimalist.jpg',
     slug: 'barcelona'
   },
   {
     name: 'Valencia',
     count: 235,
-    image: 'https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/mariachi_gala_sunset.jpg',
     slug: 'valencia'
   },
   {
     name: 'Sevilla',
     count: 237,
-    image: 'https://images.unsplash.com/photo-1559564484-e48b3e040ff4?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/mariachi_minimal.jpg',
     slug: 'sevilla'
   },
   {
     name: 'Málaga',
     count: 290,
-    image: 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/bose_sound_gala.jpg',
     slug: 'malaga'
   },
   {
     name: 'Toledo',
     count: 185,
-    image: 'https://images.unsplash.com/photo-1569949381669-ecf31ae8e613?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/bose_minimal.jpg',
     slug: 'toledo'
   },
   {
     name: 'Murcia',
     count: 162,
-    image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/catering_minimal.jpg',
     slug: 'murcia'
   },
   {
     name: 'Granada',
     count: 126,
-    image: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/vimume_minimal.jpg',
     slug: 'granada'
   },
   {
     name: 'Zaragoza',
     count: 75,
-    image: 'https://images.unsplash.com/photo-1628172902347-19cb98ec5613?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/finca_luxury_gala.jpg',
     slug: 'zaragoza'
   },
   {
     name: 'Alicante',
     count: 289,
-    image: 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/finca_minimalist.jpg',
     slug: 'alicante'
   },
   {
     name: 'Córdoba',
     count: 108,
-    image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/mariachi_gala_sunset.jpg',
     slug: 'cordoba'
   },
   {
     name: 'Las Palmas',
     count: 134,
-    image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/mariachi_minimal.jpg',
     slug: 'las-palmas'
   },
   {
     name: 'Valladolid',
     count: 60,
-    image: 'https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/bose_sound_gala.jpg',
     slug: 'valladolid'
   },
   {
     name: 'A Coruña',
     count: 83,
-    image: 'https://images.unsplash.com/photo-1591825729269-caeb344f6df2?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/bose_minimal.jpg',
     slug: 'a-coruna'
   },
   {
     name: 'Cádiz',
     count: 227,
-    image: 'https://images.unsplash.com/photo-1579282240050-352db0a14c21?q=80&w=400&auto=format&fit=crop',
+    image: '/images/banana/catering_minimal.jpg',
     slug: 'cadiz'
   }
 ];
